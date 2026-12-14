@@ -296,8 +296,9 @@ function drawSeries(ctx: Ctx2D, r: Rect, run: LorenzRun, k: number, view: View, 
   const t0 = frameTime(run.config, 0);
   const t1 = frameTime(run.config, run.config.frames);
   const [ylo, yhi] = padded(-b.xMax, b.xMax, plot.height, 20, 10);
+  // On a phone the panel is about 60 units tall: spacing ticks a third of it apart keeps at least two labels.
   const vp = createViewport({ x0: t0, x1: t1 > t0 ? t1 : t0 + 1, y0: ylo, y1: yhi }, plot);
-  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t (s)", yLabel: "x", xSpacing: 70, ySpacing: 34, fontSize: 11, edges: true });
+  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t (s)", yLabel: "x", xSpacing: 70, ySpacing: Math.min(34, plot.height / 3), fontSize: 11, edges: true });
   const tl = run.timeline[0]!;
   ctx.save();
   clipTo(ctx, plot);
@@ -328,7 +329,7 @@ function drawSeparation(ctx: Ctx2D, r: Rect, run: LorenzRun, k: number, view: Vi
   const half = Math.max(1, (b.logHi - b.logLo) / 2);
   const [y0, y1] = padded(mid - half, mid + half, plot.height, 20, 10);
   const vp = createViewport({ x0: t0, x1: t1 > t0 ? t1 : t0 + 1, y0, y1 }, plot);
-  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t (s)", yLabel: "log₁₀|δ|", xSpacing: 70, ySpacing: 30, fontSize: 11, edges: true });
+  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t (s)", yLabel: "log₁₀|δ|", xSpacing: 70, ySpacing: Math.min(30, plot.height / 3), fontSize: 11, edges: true });
   const tl = run.timeline[0]!;
   ctx.save();
   clipTo(ctx, plot);

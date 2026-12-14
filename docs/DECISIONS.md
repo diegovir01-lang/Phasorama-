@@ -136,6 +136,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Per-simulation loading:** the Player now receives a module instead of an id, and `SimPlayer` loads one module per simulation with a dynamic import (`components/sim/players/<id>.tsx`, `@phasorama/sims/<id>`). Measured by gzipping each script: before, the home page and the pendulum page both loaded 207 KiB, the home page including the pendulum module; now the home page loads 206 KiB with no simulation module but its own, and the pendulum and Lorenz pages 208 KiB each, each with only its own. Adding a simulation now touches the registry, the package's `exports` and the web's `PLAYERS` map.
 - **sim-core addition:** `drawAxes({ edges: true })` keeps the axes on the left and bottom edges even when the origin is inside the window, and puts the x-axis name under the axis. Time plots use it, so curves no longer run through the time labels. The default is unchanged, so the pendulum and Van der Pol fingerprints did not move.
 - **Fix found by the browser checks:** the Spanish description wrote the starting point as "(1,0, 1,0, 20,0)". Spanish lists of numbers now use semicolons, "(1,0; 1,0; 20,0)", and a test rejects a comma between two values in any Spanish message.
+- **Fix found on the live site:** on a phone the log₁₀|δ| panel is about 60 units tall and labeled a single value. Tick spacing in the time plots is now at most a third of the panel's height, and a test requires at least two labeled values on each time plot's vertical axis at 360 × 480.
 
 ---
 

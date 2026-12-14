@@ -270,6 +270,22 @@ describe("lorenz: contract", () => {
     }
   });
 
+  it("labels at least two values on each time plot's vertical axis, down to a phone-sized canvas", () => {
+    for (const name of ["butterfly", "spiral", "rest"]) {
+      const run = lorenz.simulate(configFor(lorenz, name));
+      for (const [w, h] of [[360, 480], [390, 520], [1280, 760]] as const) {
+        const lay = lorenzLayout(w, h);
+        const ctx = new RecordingCtx();
+        lorenz.draw(ctx, run, run.config.frames, { ...STANDARD_VIEW, width: w, height: h }, STANDARD_THEME);
+        for (const [panel, r] of [["series", lay.series], ["separation", lay.separation]] as const) {
+          // y tick labels are right-aligned 5 units left of the plot, which starts 30 units into the panel.
+          const ticks = ctx.calls.filter((c) => c[0] === "fillText" && c[2] === r.x + 25 && (c[3] as number) >= r.y && (c[3] as number) <= r.y + r.height);
+          expect(ticks.length, `${name} ${w}×${h} ${panel}`).toBeGreaterThanOrEqual(2);
+        }
+      }
+    }
+  });
+
   it("describes each preset: regime, and whether the starts drifted apart", () => {
     const d = (name: string) => lorenz.describe!(lorenz.simulate(configFor(lorenz, name)), { decimal: ".", digits: 2 });
     expect(d("butterfly")).toMatchObject({ regime: "wander", grew: "yes", separation: "10⁻⁹", duration: "40", rho: "28.00", x0: "1.0", z0: "20.0" });
