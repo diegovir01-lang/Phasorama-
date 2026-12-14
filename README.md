@@ -6,7 +6,13 @@ explanations, worked examples and quizzes that explain every wrong answer. The f
 
 ## Status
 
-**Phase 0 (research and planning) is done; waiting for approval to start Phase 1.** There is no application code yet.
+**Phase 1, week 1 in progress.** The architecture was approved on 2026-12-14 (ADR-002 to ADR-008), and Phases 2 and 3
+follow Phase 1 without a gate review (ADR-009).
+
+| Done | Next |
+|---|---|
+| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; 84 tests | `apps/web`: Next.js scaffold with `/en` `/es`, brand tokens, fonts |
+| `science/`: SciPy reference fixtures (damped oscillator, Van der Pol) with 7 checks | Week 2: Newton, Jacobians, eigenvalues, drawing helpers, web Player |
 
 ## Read this first (resuming work)
 
@@ -27,6 +33,30 @@ explanations, worked examples and quizzes that explain every wrong answer. The f
 - No production deploys, destructive migrations, payment changes or spending without explicit approval.
 - No fake testimonials, user counts, reviews or statistics.
 - Every simulation is tested against analytic solutions, SciPy references and invariants, and is deterministic (ADR-001).
+
+## Repository layout
+
+```
+packages/sim-core/   pure TypeScript simulation core (no DOM, no clock, no engine math)
+science/             the only Python: SciPy reference solutions and their checks
+docs/                decisions, architecture, schema draft, simulations, roadmap, research, brand
+.github/workflows/   CI: lint, typecheck, Vitest, pytest
+```
+
+## Running the checks
+
+Requirements: Node 22.12 or later, pnpm 10, Python 3.11 or later.
+
+```bash
+pnpm install
+pnpm check                      # lint + typecheck + tests (sim-core: 84 tests)
+
+cd science
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest -q   # 7 checks of the reference fixtures
+.venv/bin/python -m phasorama_science.references          # regenerate fixtures
+.venv/bin/python -m phasorama_science.references --check  # compare with the committed ones
+```
 
 ## Re-running the schema tests
 

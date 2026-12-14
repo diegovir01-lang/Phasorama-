@@ -54,57 +54,32 @@ CI may use Docker inside GitHub Actions to run the Supabase CLI for RLS tests.
 | Draw commands | Identical sequence of canvas calls | A recording `Ctx2D` in tests hashes the call stream |
 | Pixels | Identical **for a given renderer** (same browser build, or the same `@napi-rs/canvas` version, same bundled font files) | Golden PNG hashes rendered in CI by the Node renderer. Different browsers anti-alias differently, so pixel identity across browsers is not promised |
 
-### 3.3 Types (sketch, final code after approval)
+### 3.3 Types
+
+The source of truth is [`packages/sim-core/src/contract.ts`](../packages/sim-core/src/contract.ts). In short:
 
 ```ts
-// packages/sim-core/src/contract.ts (compiled with lib: ["ES2022"], no DOM types)
-export interface RunConfig<P> {
-  simId: string;          // "lorenz"
-  simVersion: string;     // "1.0.0": must match the module's version
-  params: P;              // validated by the module's zod schema
-  initial: number[][];    // one initial state per trajectory
-  seed: number;           // uint32, for any randomness
-  dt: number;             // fixed internal step
-  substeps: number;       // internal steps per frame
-  frames: number;         // frames after t0
-  t0?: number;
-}
+interface RunConfig<P> { simId; simVersion; params: P; initial: number[][]; seed /* uint32 */; dt; substeps; frames; t0? }
+interface Run<P, S>    { config; frameCount /* frames + 1 */; dim; timeline: Float64Array[] /* per trajectory, frame-major */; scene: S }
+interface View         { width; height; window?; camera?; layers?; text: Record<string, string>; number: { decimal: "." | ","; digits }; aspect? }
+interface Theme        { surface; ink; muted; grid; field; series: [string, string, string]; fontSans; fontMono }
+interface RunLimits    { dim; dt: { min; max }; maxSubsteps; maxFrames; maxTrajectories; maxSteps }
+interface Runner<P, S> { readonly run: Run<P, S>; readonly ready: number; advance(maxFrames): number }
 
-export interface Run<P, S = unknown> {
-  config: RunConfig<P>;
-  frameCount: number;              // frames + 1
-  dim: number;                     // state dimension
-  timeline: Float64Array[];        // per trajectory: frameCount * dim values
-  scene: S;                        // precomputed static layers: vector field, nullclines, equilibria…
-}
-
-export interface View {
-  width: number; height: number;   // drawing units (the host applies device-pixel scaling)
-  window?: { x0: number; x1: number; y0: number; y1: number };
-  camera?: { yaw: number; pitch: number; zoom: number };   // may be keyframed by frame index in a video script
-  layers?: Record<string, boolean>;                       // e.g. { field: true, nullclines: false }
-  text: Record<string, string>;                           // translated labels, passed in
-  number: { decimal: "." | ","; digits: number };         // deterministic formatting, no Intl
-  aspect?: "16:9" | "9:16" | "1:1";
-}
-
-export interface Theme {
-  surface: string; ink: string; muted: string; grid: string; field: string;
-  series: [string, string, string];    // validated colorblind-safe trio
-  fontSans: string; fontMono: string;  // family names; the host guarantees they are loaded
-}
-
-export interface SimModule<P, S = unknown> {
-  id: string; version: string;
-  meta: SimMeta;                       // subject, level, plan, i18n slugs, equations (TeX)
-  schema: ZodType<P>; defaults: P; presets: Record<string, Partial<RunConfig<P>>>;
-  simulate(config: RunConfig<P>): Run<P, S>;
-  createRunner?(config: RunConfig<P>): Iterator<number>;  // yields frame indices as they become ready; same numbers
-  draw(ctx: Ctx2D, run: Run<P, S>, k: number, view: View, theme: Theme): void;
+interface SimModule<P, S> {
+  id; version; meta: SimMeta; schema: ZodType<P>; limits: RunLimits; defaults: P; presets;
+  simulate(config): Run<P, S>;
+  createRunner?(config): Runner<P, S>;        // fills run.timeline in place; must end with the same bytes as simulate
+  draw(ctx: Ctx2D, run, k, view, theme): void;
 }
 ```
 
-`Ctx2D` is a structural subset of `CanvasRenderingContext2D`: paths, `arc`, `fill`/`stroke`, `fillRect`, `fillText`/`strokeText`, `setLineDash`, `save`/`restore`, `setTransform`, and the style properties. Shadows, filters and `measureText`-driven layout are not allowed because they vary by renderer. Browser canvases, `OffscreenCanvas` and `@napi-rs/canvas` all satisfy it.
+Changes from the approved sketch, made while implementing it:
+- **`limits`** joined the module. `parseRunConfig(module, json)` rejects unknown keys, another sim's id or version, non-finite numbers, and runs beyond the limits. Share links and video scripts are untrusted input, and an unbounded `frames` would be an easy way to freeze a visitor's tab.
+- **`createRunner`** returns a `Runner` that fills the run in place, instead of an iterator of frame indices. The host can then draw frames that are already final while the rest compute. Both `simulate` and the runner use the same `TrajectoryIntegrator`, so equality holds by construction and is tested.
+- **`Ctx2D`** leaves out `rotate`, which would use the engine's own trigonometry; draw code builds the matrix with `dmath` and `setTransform`. `fillStyle`/`strokeStyle` are typed `string | object` so real canvas contexts type-check as `Ctx2D` (checked against `CanvasRenderingContext2D` and `OffscreenCanvasRenderingContext2D`), but the recording context throws on anything other than a color string.
+
+Building blocks in sim-core today: `dmath` (deterministic transcendental functions), `createRng` (PCG32), `createRk4`, `createTrajectoryIntegrator` / `integrateTrajectory`, `frameTime`, `stateAt`, `parseRunConfig`, `timelineDigest` and `RecordingCtx` (draw-call digests). Week 2 adds Newton, Jacobians, eigenvalues and the drawing helpers.
 
 ### 3.4 Video script
 

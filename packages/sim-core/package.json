@@ -1,0 +1,41 @@
+{
+  "name": "@phasorama/sim-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic simulation core: contract types, numerics and drawing helpers. Pure TypeScript, no DOM.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json && tsc -p tsconfig.dom.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.5.0",
+    "@stdlib/math-base-special-acos": "0.2.4",
+    "@stdlib/math-base-special-asin": "0.2.4",
+    "@stdlib/math-base-special-atan": "0.2.4",
+    "@stdlib/math-base-special-atan2": "0.3.1",
+    "@stdlib/math-base-special-cbrt": "0.2.3",
+    "@stdlib/math-base-special-cos": "0.3.1",
+    "@stdlib/math-base-special-cosh": "0.2.4",
+    "@stdlib/math-base-special-exp": "0.2.5",
+    "@stdlib/math-base-special-expm1": "0.2.4",
+    "@stdlib/math-base-special-hypot": "0.2.4",
+    "@stdlib/math-base-special-ln": "0.2.5",
+    "@stdlib/math-base-special-log10": "0.3.1",
+    "@stdlib/math-base-special-log1p": "0.2.4",
+    "@stdlib/math-base-special-pow": "0.3.1",
+    "@stdlib/math-base-special-sin": "0.3.1",
+    "@stdlib/math-base-special-sinh": "0.2.4",
+    "@stdlib/math-base-special-tan": "0.3.1",
+    "@stdlib/math-base-special-tanh": "0.2.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

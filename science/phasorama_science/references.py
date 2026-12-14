@@ -1,0 +1,88 @@
+"""Generates and checks reference fixtures.
+
+Each fixture holds a SciPy solve_ivp solution (DOP853, rtol = atol = 1e-12) at the frame times of a
+fixed-step run. The TypeScript tests must match it within 1e-9 scaled error, so the reference is computed
+about 1000 times tighter than the tolerance and the test measures our error, not SciPy's.
+
+Usage (from science/):  python -m phasorama_science.references [--check]
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import scipy
+from scipy.integrate import solve_ivp
+
+from .systems import SYSTEMS, System
+
+FIXTURES = Path(__file__).resolve().parent.parent / "fixtures"
+RTOL = 1e-12
+ATOL = 1e-12
+
+
+def solve(system: System, method: str = "DOP853", rtol: float = RTOL, atol: float = ATOL) -> np.ndarray:
+    t = system.times()
+    sol = solve_ivp(system.rhs, (t[0], t[-1]), list(system.initial), method=method, t_eval=t, rtol=rtol, atol=atol)
+    if not sol.success:
+        raise RuntimeError(f"{system.id}: {sol.message}")
+    return sol.y.T
+
+
+def scaled_error(a: np.ndarray, b: np.ndarray) -> float:
+    """max |a - b| over all frames and components, divided by max |b|: the metric the TS tests use."""
+    return float(np.max(np.abs(a - b)) / np.max(np.abs(b)))
+
+
+def build(system: System) -> dict:
+    states = solve(system)
+    return {
+        "id": system.id,
+        "description": system.description,
+        "params": system.params,
+        "initial": list(system.initial),
+        "t0": system.t0,
+        "dt": system.dt,
+        "substeps": system.substeps,
+        "frames": system.frames,
+        "tolerance": 1e-9,
+        "reference": {
+            "method": "DOP853",
+            "rtol": RTOL,
+            "atol": ATOL,
+            "scipy": scipy.__version__,
+            "numpy": np.__version__,
+        },
+        "times": system.times().tolist(),
+        "states": states.tolist(),
+    }
+
+
+def path_for(system_id: str) -> Path:
+    return FIXTURES / f"{system_id}.json"
+
+
+def main(argv: list[str]) -> int:
+    check = "--check" in argv
+    FIXTURES.mkdir(exist_ok=True)
+    status = 0
+    for system in SYSTEMS.values():
+        data = build(system)
+        path = path_for(system.id)
+        if check:
+            stored = json.loads(path.read_text())
+            err = scaled_error(np.array(data["states"]), np.array(stored["states"]))
+            ok = err <= 1e-11
+            print(f"{system.id}: regenerated vs stored scaled error {err:.2e} {'ok' if ok else 'MISMATCH'}")
+            status |= 0 if ok else 1
+        else:
+            path.write_text(json.dumps(data, indent=None, separators=(",", ":")) + "\n")
+            print(f"wrote {path.relative_to(FIXTURES.parent)} ({len(data['states'])} frames)")
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

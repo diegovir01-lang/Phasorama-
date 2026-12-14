@@ -1,0 +1,9 @@
+[project]
+name = "phasorama-science"
+version = "0.1.0"
+description = "Reference solutions and checks for Phasorama simulations"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

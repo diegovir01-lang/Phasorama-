@@ -42,6 +42,24 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 ## ADR-008 · Frame-exact offline video export · accepted · 2026-12-14
 - Phase 1: a Node CLI (`@napi-rs/canvas` + ffmpeg) renders `k = 0…N` from a script. Phase 2: in-browser export with WebCodecs + Mediabunny. No real-time screen capture.
 
+## ADR-009 · Phases 2 and 3 start without a gate review · accepted (your instruction) · 2026-12-14
+- **Decision:** once Phase 1 is built, work continues into Phase 2 and then Phase 3 without waiting for approval at each gate ("Puedes iniciar la fase 2 y 3 cuando acabes la fase 1, no necesitas mi autorización").
+- **Still needs your explicit approval:** any production deploy, destructive migration, spending or plan upgrade, and payment-provider configuration. The provider (P-2) and prices (P-3) stay your decisions; billing is built behind a provider interface and tested with a fake provider until then. Legal texts are drafted for review by a lawyer before publication.
+- **Risk and mitigation:** skipping the validation window means building Phases 2–3 before knowing whether students want the product. Recommendation: publish the landing page and waitlist as soon as they exist (week 3, needs your deploy approval) so validation data accumulates while the MVP is built, and review the numbers before Phase 3 work on pricing.
+
+## ADR-010 · Toolchain for the deterministic core · accepted · 2026-12-14
+- **TypeScript 6.0.3**, pinned: typescript-eslint 8.75 supports TypeScript below 6.1, and TypeScript 7 (the native port) does not yet expose the stable compiler API it needs. Revisit when typescript-eslint supports 7.x.
+- **ESLint 10** (flat config with the purity rules), **Vitest 5**, **zod 4.6**, pnpm 10.28, Node 22.
+- **dmath = stdlib-js** (Apache-2.0) special functions. Checked: their code calls only exactly-rounded engine functions (`sqrt`, `abs`, `floor`, `ceil`, `round`, `fround`). A third-party notices file ships with the web app's bundle (Apache-2.0 requires it).
+- **PRNG = PCG32** (XSH-RR 64/32), bit-compatible with the reference C library, checked against its published test vectors (values, bounded integers and a shuffle).
+- **SHA-256 = @noble/hashes** for golden digests.
+- Workspace packages export TypeScript source directly (no build step); Next.js transpiles them.
+- **Python 3.13** with numpy 2.5.5, SciPy 1.18.1 and pytest 9.2.0, pinned in `science/requirements.txt`.
+
+## ADR-011 · Repository, branches and cloud environment · accepted · 2026-12-14
+- **Repository:** GitHub `diegovir01-lang/Phasorama-`. One branch per feature; it is pushed, and merged into `main` once lint, typecheck and tests pass. Pull requests only if you ask for them.
+- **Cloud environment "phasorama"** (personal): allows `vercel.com`; its setup script installs the pnpm workspace and the Python venv. Credentials live only as network secrets on that environment (currently a Vercel access token for `api.vercel.com`), never in the repository or in `.env` files.
+
 ---
 
 ## Pending decisions (yours)
