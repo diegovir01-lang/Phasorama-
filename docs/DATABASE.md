@@ -5,7 +5,7 @@ On approval it is split into three Supabase migrations, one per phase.
 
 | Migration | Phase | State |
 |---|---|---|
-| [`supabase/migrations/20261214120000_waitlist.sql`](../supabase/migrations/20261214120000_waitlist.sql): the `waitlist` table | 1 | written and tested (ADR-023); **not yet run** in Supabase: you paste it into the SQL editor once |
+| [`supabase/migrations/20261214120000_waitlist.sql`](../supabase/migrations/20261214120000_waitlist.sql): the `waitlist` table | 1 | written and tested (ADR-023); you run it once in the Supabase SQL editor |
 | profiles, plans, experiments, quizzes, progress | 2 | draft |
 | billing | 3 | draft |
 
