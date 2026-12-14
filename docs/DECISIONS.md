@@ -64,9 +64,11 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 ## ADR-012 · Placeholder home page and Vercel configuration · accepted · 2026-12-14
 - **Context:** you connected the repository to Vercel, which deploys `main` to production, and bought `phasorama.site`. `main` had no web app yet, so Vercel published the repository files as a static site, and internal documents were reachable at `phasorama.vercel.app/docs/…`. The repository is also public on GitHub.
 - **Decision:** `apps/web` (Next.js 16, next-intl, Tailwind CSS 4) with a bilingual placeholder home page. It has the brand, the value proposition, an "in development" note, and the Van der Pol portrait computed with sim-core at build time (no client JavaScript for it). The page is `noindex` until the real landing page (week 3). There is no waitlist until Supabase and the consent notice exist (ADR-006).
-- **Vercel settings (yours, or mine once the API token works):**
-  - Root Directory = `apps/web`, framework Next.js. Vercel then serves only the app's build output and no repository files.
-  - Add `phasorama.site` and `www.phasorama.site` under Domains, with the DNS records Vercel shows.
+- **Vercel state (checked through the API on 2026-12-14):**
+  - Team `phasorama`, Hobby plan; project `phasorama`, production branch `main`.
+  - Root Directory set to `apps/web` and framework to Next.js (done by Claude with your token). A preview of `feat/web-scaffold` built on Vercel in 32 s with `/en` and `/es`.
+  - Previews need a Vercel login (Standard Protection); production domains are public.
+  - `phasorama.site` was bought through Vercel and uses Vercel DNS. It redirects to `www.phasorama.site`, the primary domain, and Vercel reports no misconfiguration. Auto-renew is **off**, and the domain expires 2027-12-14.
 - **Notes:** Next.js 16 renamed `middleware.ts` to `proxy.ts`. shadcn/ui is deferred until the first interactive components: its registry host is not reachable from these cloud sessions, and components can be added as source files. The web typecheck runs `next typegen` first, so it works on a clean checkout.
 
 ---
