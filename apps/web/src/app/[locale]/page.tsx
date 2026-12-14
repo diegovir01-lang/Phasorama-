@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Mark } from "@/components/Mark";
 import { Portrait } from "@/components/Portrait";
-import { Player } from "@/components/sim/Player";
+import { SimPlayer } from "@/components/sim/SimPlayer";
 import { registry } from "@phasorama/sims";
 import { SIM_PAGES } from "@/content/sim-pages";
 import { Link } from "@/i18n/navigation";
@@ -50,9 +50,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p className="mt-4 max-w-xl leading-relaxed text-muted">{t("hero.soon")}</p>
           </div>
           <figure className="m-0 mx-auto w-full max-w-sm md:max-w-md">
-            <Player simId="van-der-pol" preset="portrait" autoplay speed={2}>
+            <SimPlayer simId="van-der-pol" preset="portrait" autoplay speed={2}>
               <Portrait label={t("portrait.label")} />
-            </Player>
+            </SimPlayer>
             <figcaption className="mt-3 text-sm text-muted">{t("portrait.caption")}</figcaption>
           </figure>
         </section>

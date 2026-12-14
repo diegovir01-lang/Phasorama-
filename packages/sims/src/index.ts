@@ -1,4 +1,18 @@
 export {
+  equilibria as lorenzEquilibria,
+  hopfRho,
+  lorenz,
+  lorenzCamera,
+  lorenzLayout,
+  powerLabel,
+  powerOfTen,
+  separationAt,
+  separationRate,
+  type LorenzEquilibrium,
+  type LorenzParams,
+  type LorenzScene,
+} from "./lorenz";
+export {
   energy,
   motionFor,
   pendulum,

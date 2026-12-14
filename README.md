@@ -6,15 +6,15 @@ explanations, worked examples and quizzes that explain every wrong answer. The f
 
 ## Status
 
-**Phase 1: weeks 2 and 4 done; week 3 waits on your inputs, so week 4 went first.** The architecture was approved on 2026-12-14 (ADR-002 to ADR-008), and Phases 2 and 3
+**Phase 1: weeks 2, 4 and 5 done; week 3 waits on your inputs, so weeks 4 and 5 went first.** The architecture was approved on 2026-12-14 (ADR-002 to ADR-008), and Phases 2 and 3
 follow Phase 1 without a gate review (ADR-009).
 
 | Done | Next |
 |---|---|
-| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; drawing helpers (axes, ticks, number format, vector fields, trails, markers, 3D projection); `ellipticK`; 129 tests | Week 3: landing page with waitlist, consent notice and Umami analytics (needs your Supabase project, decision P-1 and the Umami website ID) |
-| `packages/sims`: registry, Van der Pol (the contract's toy simulation), **pendulum lab** (week 4: model, references, four-panel drawing, presets, layers), golden-hash harness; 33 tests | Week 5: Lorenz |
-| `science/`: SciPy reference fixtures (damped oscillator, Van der Pol, two pendulum runs), exact pendulum periods (`ellipk`, checked by quadrature) and NumPy eigenvalue fixtures, with 19 checks | |
-| `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, home page with the live Van der Pol hero (Player, μ slider, keyboard, reduced motion); **pendulum page** `/en/simulations/pendulum`, `/es/simulaciones/pendulo` (presets, starting state, layers, MDX article with KaTeX, ADR-019); live at www.phasorama.site; 37 tests | Weeks 6–7: Taylor; video mode; accessibility pass |
+| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; drawing helpers (axes, ticks, number format, vector fields, trails, markers, 3D projection); `ellipticK`; 130 tests | Week 3: landing page with waitlist, consent notice and Umami analytics (needs your Supabase project, decision P-1 and the Umami website ID) |
+| `packages/sims`: registry, Van der Pol (the contract's toy simulation), **pendulum lab** (week 4: model, references, four-panel drawing, presets, layers), **Lorenz lab** (week 5: two starts 10ⁿ apart, equilibria and the Hopf value, 3D view, x(t) and log₁₀\|δ\|), golden-hash harness; 54 tests | Week 6: Taylor, and the cross-engine determinism test |
+| `science/`: SciPy reference fixtures (damped oscillator, Van der Pol, two pendulum runs, Lorenz), exact pendulum periods (`ellipk`, checked by quadrature), NumPy eigenvalue fixtures, Lorenz equilibria and divergence, with 30 checks | |
+| `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, home page with the live Van der Pol hero (Player, μ slider, keyboard, reduced motion); **pendulum page** `/en/simulations/pendulum`, `/es/simulaciones/pendulo` (presets, starting state, layers, MDX article with KaTeX, ADR-019); **Lorenz page** `/en/simulations/lorenz-attractor`, `/es/simulaciones/atractor-de-lorenz`; each simulation's code loads only where it is used (ADR-020); live at www.phasorama.site; 45 tests | Week 7: video mode; accessibility pass |
 
 **Deploys:** Vercel builds `main` for production. Claude merges into `main` on its own once CI and the Vercel preview pass, except for the cases in ADR-013 that still need the founder's approval.
 

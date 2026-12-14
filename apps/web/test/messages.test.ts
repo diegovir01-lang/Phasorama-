@@ -21,4 +21,12 @@ describe("messages", () => {
       }
     }
   });
+
+  it("separates Spanish lists of values with semicolons, because the comma is the decimal separator", () => {
+    // "(1,0, 1,0, 20,0)" cannot be read; "(1,0; 1,0; 20,0)" can.
+    for (const key of keys(es)) {
+      const value = key.split(".").reduce<unknown>((o, k) => (o as Record<string, unknown>)[k], es) as string;
+      expect(value, key).not.toMatch(/\}, \{/);
+    }
+  });
 });

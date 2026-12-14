@@ -48,7 +48,7 @@ def build(system: System) -> dict:
         "dt": system.dt,
         "substeps": system.substeps,
         "frames": system.frames,
-        "tolerance": 1e-9,
+        "tolerance": system.tolerance,
         "reference": {
             "method": "DOP853",
             "rtol": RTOL,
@@ -99,11 +99,41 @@ def write_period(check: bool) -> int:
     return 0
 
 
+def write_lorenz(check: bool) -> int:
+    from .lorenz import build_divergence, build_equilibria
+
+    status = 0
+    eq = build_equilibria()
+    path = path_for("lorenz-equilibria")
+    if check:
+        stored = json.loads(path.read_text())
+        a = np.array([z for c in eq["cases"] for z in c["eig"]])
+        b = np.array([z for c in stored["cases"] for z in c["eig"]])
+        ok = a.shape == b.shape and float(np.max(np.abs(a - b))) <= 1e-13 * float(np.max(np.abs(b)))
+        print(f"lorenz-equilibria: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        status |= 0 if ok else 1
+    else:
+        path.write_text(json.dumps(eq, separators=(",", ":")) + "\n")
+        print(f"wrote {path.relative_to(FIXTURES.parent)} ({len(eq['cases'])} equilibria)")
+    div = build_divergence()
+    path = path_for("lorenz-divergence")
+    if check:
+        stored = json.loads(path.read_text())
+        ok = abs(div["rate"] - stored["rate"]) <= 1e-6 * abs(stored["rate"])
+        print(f"lorenz-divergence: rate {div['rate']:.6f} vs stored {stored['rate']:.6f} {'ok' if ok else 'MISMATCH'}")
+        status |= 0 if ok else 1
+    else:
+        path.write_text(json.dumps(div, separators=(",", ":")) + "\n")
+        print(f"wrote {path.relative_to(FIXTURES.parent)} (rate {div['rate']:.4f}, |delta| > 1 at t = {div['firstAboveOne']})")
+    return status
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     FIXTURES.mkdir(exist_ok=True)
     status = write_eigen(check)
     status |= write_period(check)
+    status |= write_lorenz(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

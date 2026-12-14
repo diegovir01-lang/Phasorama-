@@ -47,6 +47,7 @@ sin θ, and the pendulum's phase plane leads into chaos and the Lorenz attractor
 | Integrator | RK4, dt = 1e-3 internal. The right-hand side is only + − ×, so it is bit-identical on every engine even without `dmath` |
 | Tests | (1) Equilibria analytic. (2) Eigenvalues within 1e-12 of `numpy.linalg.eigvals`. (3) The computed real part of the C± eigenvalue pair crosses zero at ρ_H. (4) Short horizon only (t ≤ 5) against SciPy DOP853, 1e-8 relative. (5) The divergence slope in butterfly mode is compared with our own SciPy estimate (±5%), never a literature constant. (6) Golden hashes and cross-engine hashes. |
 | Video presets | "Two butterflies 10⁻⁹ apart" / "Dos mariposas separadas por 10⁻⁹"; "ρ from 10 to 28: from rest to chaos" (ρ animated by the script) |
+| Status | Done (week 5): module, references, tests 1–5 and golden hashes, public page `/en/simulations/lorenz-attractor`, `/es/simulaciones/atractor-de-lorenz` (ADR-020). Cross-engine hashes come with week 6 |
 | Advanced mode (paid) | Lorenz map (successive z maxima), Lyapunov estimate, ρ sweep |
 
 ## Phase 2: five more, for eight in total

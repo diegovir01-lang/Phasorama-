@@ -21,6 +21,8 @@ class System:
     substeps: int
     frames: int
     rhs: RHS
+    # Scaled error the TypeScript run must stay under (written into the fixture).
+    tolerance: float = 1e-9
 
     def times(self) -> np.ndarray:
         # Same formula as sim-core's frameTime: t0 + (k * substeps) * dt, never accumulated.
@@ -58,6 +60,16 @@ def pendulum(g: float, length: float, gamma: float) -> RHS:
 
     def f(_t: float, y: np.ndarray) -> np.ndarray:
         return np.array([y[1], -(g / length) * np.sin(y[0]) - gamma * y[1]])
+
+    return f
+
+
+def lorenz(sigma: float, rho: float, beta: float) -> RHS:
+    """x' = sigma (y - x), y' = x (rho - z) - y, z' = x y - beta z. Same as packages/sims/src/lorenz/model.ts."""
+
+    def f(_t: float, u: np.ndarray) -> np.ndarray:
+        x, y, z = u
+        return np.array([sigma * (y - x), x * (rho - z) - y, x * y - beta * z])
 
     return f
 
@@ -108,5 +120,18 @@ SYSTEMS: dict[str, System] = {
         substeps=20,
         frames=1000,
         rhs=pendulum(9.81, 1.0, 0.1),
+    ),
+    # Chaotic: errors grow about e^(0.9 t), so only a short horizon (5 s) is compared, at 1e-8.
+    "lorenz": System(
+        id="lorenz",
+        description="Lorenz system, sigma = 10, rho = 28, beta = 8/3, state [x, y, z], first 5 s",
+        params={"sigma": 10.0, "rho": 28.0, "beta": 8.0 / 3.0},
+        initial=(1.0, 1.0, 20.0),
+        t0=0.0,
+        dt=0.001,
+        substeps=10,
+        frames=500,
+        rhs=lorenz(10.0, 28.0, 8.0 / 3.0),
+        tolerance=1e-8,
     ),
 }

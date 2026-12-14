@@ -1,0 +1,22 @@
+"use client";
+
+import type { SimId } from "@phasorama/sims";
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+import type { PlayerProps } from "./Player";
+
+type LoadedProps = Omit<PlayerProps, "mod">;
+
+// One chunk per simulation, so a page downloads only the simulation it shows. Each call is written out in
+// full because Next.js preloads a dynamic import rendered on the server only when it can read the path here.
+const PLAYERS: Record<SimId, ComponentType<LoadedProps>> = {
+  lorenz: dynamic(() => import("./players/lorenz")),
+  pendulum: dynamic(() => import("./players/pendulum")),
+  "van-der-pol": dynamic(() => import("./players/van-der-pol")),
+};
+
+/** A Player for the simulation with this id, rendered on the server and loaded on the client by id. */
+export function SimPlayer({ simId, ...props }: LoadedProps & { simId: SimId }) {
+  const Loaded = PLAYERS[simId];
+  return <Loaded {...props} />;
+}

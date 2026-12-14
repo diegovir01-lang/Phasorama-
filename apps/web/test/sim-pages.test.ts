@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { catalogue, registry } from "@phasorama/sims";
+import { catalogue, lorenz, registry } from "@phasorama/sims";
 import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
@@ -83,11 +83,23 @@ describe("simulation articles", () => {
       const en = page.values(".");
       const es = page.values(",");
       for (const [k, v] of Object.entries(en)) {
-        expect(es[k]!.replace(/,/g, ".").replace("\u00a0%", "%"), k).toBe(v);
+        // Spanish lists use "; " because the comma is the decimal separator.
+        expect(es[k]!.replace(/; /g, "|").replace(/,/g, ".").replace(/\|/g, ", ").replace("\u00a0%", "%"), k).toBe(v);
         expect(es[k], k).not.toMatch(/\d\.\d/);
       }
     });
   }
+
+  it("lorenz: the article's fixed values are the module's defaults, and its numbers match the SciPy divergence reference", () => {
+    // The article writes σ = 10, β = 8/3 and ρ = 28 in TeX, where no Value can go.
+    expect(lorenz.defaults).toMatchObject({ sigma: 10, rho: 28, beta: 8 / 3, separation: -9 });
+    expect(lorenz.presets["butterfly"]!.params).toMatchObject({ rho: 28 });
+    const fx = JSON.parse(readFileSync(repo("science/fixtures/lorenz-divergence.json"), "utf8")) as { rate: number; firstAboveOne: number };
+    const v = SIM_PAGES.find((p) => p.simId === "lorenz")!.values(".");
+    expect(v.rate).toBe(`${fx.rate.toFixed(2)}\u00a0s⁻¹`);
+    expect(v.measured9).toBe(`${fx.firstAboveOne.toFixed(1)}\u00a0s`);
+    expect(v.rhoH).toBe("24.74");
+  });
 
   it("pendulum: the worked example agrees with the SciPy period reference", () => {
     const fx = JSON.parse(readFileSync(repo("science/fixtures/pendulum-period.json"), "utf8")) as {

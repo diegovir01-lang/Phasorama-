@@ -1,0 +1,30 @@
+{
+  "id": "lorenz",
+  "version": "1.0.0",
+  "presets": {
+    "butterfly": {
+      "timeline": "56c3899d0fa83f4e0fc75f879f7aa729f97b3874fa4ab9e6574d5ab4a9f12123",
+      "draw": {
+        "0": "5ca8d3857d5f98016fc8d7b34c0f987b662386eace012397aedd1df3d0b8bbda",
+        "2000": "bd8e439128722160ea2a1ee97976ea54c2de0604f48e7b1dc6aaf64b3bffe56b",
+        "4000": "d66073474661525572a7cdf5b352a9b1280e23066f7ee52aa954eb10d13a9091"
+      }
+    },
+    "rest": {
+      "timeline": "82aad0b1bdc5d7c17d0905c2b1338d8181ed9a17dcdfb6ac5f6ffdbdd3defb96",
+      "draw": {
+        "0": "34d3e8c96b687ea7402bbab6bc96b647ae19cd8fc6a8600543be365f66d0b285",
+        "2000": "c653719545db81346ed18f83878a573a43b76c13fd641dcf3853c43f6b9411c2",
+        "4000": "e18cd79daee2b991a6e43f9b6c42b9390cbac05b2edc9f0495b5dd8ec5411799"
+      }
+    },
+    "spiral": {
+      "timeline": "876b9957cbb92c5132cfa72fae4c1046b31ade9aa183cc62b8bc280baddeecb2",
+      "draw": {
+        "0": "4de330411aea70fbde4168700fb707f4ecd07854867b7e8e7a36e4352f8c8265",
+        "2000": "3c6140f0b3054be689df46d79b72d7044db643395c41b971d104885b4c59da4c",
+        "4000": "5aab224892c7cfe0600b6996a5ed2ed9ee4b6ddcc480bc7e9829d15bb6d60800"
+      }
+    }
+  }
+}

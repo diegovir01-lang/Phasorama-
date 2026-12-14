@@ -9,7 +9,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Mark } from "@/components/Mark";
-import { Player } from "@/components/sim/Player";
+import { SimPlayer } from "@/components/sim/SimPlayer";
 import { ARTICLES } from "@/content/articles";
 import { SIM_PAGES, type SimPage } from "@/content/sim-pages";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -132,11 +132,11 @@ export default async function SimulationPage({ params }: { params: Params }) {
         <p className="mt-4 max-w-3xl text-lg leading-relaxed">{t(`sims.${page.simId}.page.lead`)}</p>
 
         <section aria-label={t("simPage.simulation")} className="mt-8">
-          <Player simId={page.simId} preset={page.preset} presets={page.presets} full aspect="aspect-[3/4] sm:aspect-[4/3] lg:aspect-[16/9]">
+          <SimPlayer simId={page.simId} preset={page.preset} presets={page.presets} full aspect="aspect-[3/4] sm:aspect-[4/3] lg:aspect-[16/9]">
             <div className="grid h-full place-items-center p-6">
               <p className="max-w-prose text-sm leading-relaxed text-muted">{standIn}</p>
             </div>
-          </Player>
+          </SimPlayer>
         </section>
 
         <article className="mt-6 max-w-3xl">

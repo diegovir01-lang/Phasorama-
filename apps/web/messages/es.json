@@ -48,6 +48,39 @@
     "show": "Mostrar"
   },
   "sims": {
+    "lorenz": {
+      "title": "Atractor de Lorenz",
+      "describe": "El sistema de Lorenz con σ = {sigma}, ρ = {rho} y β = {beta}, que parte de ({x0}; {y0}; {z0}) y de un segundo punto a {separation} en la dirección x. {regime, select, origin {Con ρ menor o igual que 1 el origen es el único equilibrio, y toda trayectoria decae hacia él.} settle {Los equilibrios C+ y C− son estables: atraen a las trayectorias que pasan cerca.} other {Los tres equilibrios son inestables: ninguno atrae a las trayectorias que pasan cerca.}} Después de {duration} s las dos trayectorias están a {final} de distancia{grew, select, yes {: la diferencia diminuta ha crecido.} other {: la diferencia se ha reducido.}}",
+      "params": {
+        "sigma": "σ, número de Prandtl",
+        "rho": "ρ, calentamiento (razón de Rayleigh)",
+        "beta": "β, forma de la celda",
+        "separation": "n: el inicio B está a 10ⁿ del inicio A"
+      },
+      "initial": {
+        "x0": "x₀",
+        "y0": "y₀",
+        "z0": "z₀"
+      },
+      "canvas": {
+        "startA": "inicio A",
+        "startB": "inicio B (A + δ en x)"
+      },
+      "presets": {
+        "butterfly": "Efecto mariposa",
+        "spiral": "Se asienta",
+        "rest": "Reposo"
+      },
+      "layers": {
+        "twin": "Inicio B",
+        "equilibria": "Equilibrios",
+        "rotate": "Girar la vista"
+      },
+      "page": {
+        "lead": "Dos puntos de partida más cercanos de lo que cualquier medición podría distinguir siguen un mismo camino durante un rato y luego se van por caminos completamente distintos. Míralo pasar, mide qué tan rápido, y encuentra el valor de ρ donde empieza.",
+        "description": "Atractor de Lorenz interactivo: el efecto mariposa medido, los equilibrios y sus valores propios, el valor de Hopf de ρ y un ejemplo resuelto sobre predictibilidad. Comprobado con referencias independientes."
+      }
+    },
     "pendulum": {
       "title": "Laboratorio del péndulo",
       "describe": "Un péndulo de {L} m con g = {g} m/s², que parte de {theta0}°{moving, select, yes { con una velocidad de {omega0} rad/s} other {}}. {motion, select, swing {Oscila con un período de {period} s, {ratio} veces la predicción de ángulo pequeño, {smallAnglePeriod} s.} spin {Pasa por encima del punto más alto y da una vuelta completa cada {period} s.} separatrix {Sube lentamente hacia el punto más alto sin llegar nunca.} damped {Un amortiguamiento de {gamma} por segundo le quita energía, y se detiene abajo.} other {Cuelga en reposo.}} El péndulo discontinuo sigue la aproximación de ángulo pequeño.",

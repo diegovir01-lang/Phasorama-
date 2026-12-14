@@ -323,6 +323,50 @@ describe("axes", () => {
       ["moveTo", 10, 10], // vertical axis along the left edge
     ]);
   });
+
+  it("stay on the edges when asked, even with the origin inside the window, and label 0 on both", () => {
+    const vp = createViewport({ x0: 0, x1: 40, y0: -10, y1: 2 }, { x: 10, y: 10, width: 400, height: 240 });
+    const ctx = new RecordingCtx();
+    drawAxes(ctx, vp, THEME, { number: { decimal: ".", digits: 2 }, edges: true, xSpacing: 70, ySpacing: 30 });
+    let axisPath = -1;
+    ctx.calls.forEach((c, i) => {
+      if (c[0] === "set:lineWidth" && c[1] === 1.25) axisPath = i;
+    });
+    const moves = ctx.calls.slice(axisPath).filter((c) => c[0] === "moveTo").slice(0, 2);
+    expect(moves).toEqual([
+      ["moveTo", 10, 250],
+      ["moveTo", 10, 10],
+    ]);
+    const texts = ops(ctx.calls, "fillText");
+    // The y tick 0 is labeled at the left edge, at the height of y = 0; time labels sit under the bottom edge.
+    expect(texts.find((c) => c[1] === "0" && c[2] === 5)?.[3]).toBeCloseTo(vp.y(0), 9);
+    for (const c of texts.filter((c) => ["10", "20", "30"].includes(c[1] as string))) expect(c[3]).toBe(254);
+    // The x-axis name goes under the axis at its right end; a tick label it would cover is skipped.
+    const narrow = createViewport({ x0: 0, x1: 40, y0: -10, y1: 2 }, { x: 10, y: 10, width: 160, height: 240 });
+    const named = new RecordingCtx();
+    const t = drawAxes(named, narrow, THEME, { number: { decimal: ".", digits: 2 }, edges: true, xLabel: "t (s)", xSpacing: 40 });
+    expect(t.x.values).toEqual([0, 10, 20, 30, 40]);
+    const namedTexts = ops(named.calls, "fillText");
+    expect(namedTexts.find((c) => c[1] === "t (s)")?.slice(2)).toEqual([170, 254]);
+    expect(namedTexts.map((c) => c[1])).not.toContain("30");
+    const bare = new RecordingCtx();
+    drawAxes(bare, narrow, THEME, { number: { decimal: ".", digits: 2 }, edges: true, xSpacing: 40 });
+    expect(ops(bare.calls, "fillText").map((c) => c[1])).toContain("30");
+    // A y tick 7.7 units above the bottom edge is labeled on the edges (half the 12-unit font fits) but not
+    // with centered axes, where corner text may sit there.
+    const low = createViewport({ x0: 0, x1: 40, y0: -10.4, y1: 2 }, { x: 10, y: 10, width: 400, height: 240 });
+    const yLabels = (edges: boolean) => {
+      const c = new RecordingCtx();
+      drawAxes(c, low, THEME, { number: { decimal: ".", digits: 2 }, edges, ySpacing: 30 });
+      return ops(c.calls, "fillText").map((x) => x[1]);
+    };
+    expect(yLabels(true)).toContain("\u221210");
+    expect(yLabels(false)).not.toContain("\u221210");
+    // Without the option the same window puts the horizontal axis through y = 0.
+    const origin = new RecordingCtx();
+    drawAxes(origin, vp, THEME, { number: { decimal: ".", digits: 2 }, xSpacing: 70, ySpacing: 30 });
+    expect(origin.digest()).not.toBe(ctx.digest());
+  });
 });
 
 describe("a full frame", () => {

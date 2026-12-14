@@ -1,4 +1,5 @@
 import type { AnySimModule } from "@phasorama/sim-core";
+import { lorenz } from "./lorenz";
 import { pendulum } from "./pendulum";
 import { vanDerPol } from "./van-der-pol";
 
@@ -7,6 +8,7 @@ import { vanDerPol } from "./van-der-pol";
  * the repository changes. Keys are the modules' ids.
  */
 export const registry = {
+  lorenz,
   pendulum,
   "van-der-pol": vanDerPol,
 } as const satisfies Record<string, AnySimModule>;

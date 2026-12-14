@@ -1,7 +1,6 @@
 "use client";
 
 import { formatFixed, frameTime, parseRunConfig, type AnySimModule, type RunConfig, type Theme } from "@phasorama/sim-core";
-import { registry, type SimId } from "@phasorama/sims";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { CanvasHost, type Paint } from "./CanvasHost";
@@ -59,7 +58,8 @@ function useFontsReady(): boolean {
 }
 
 export interface PlayerProps {
-  simId: SimId;
+  /** The simulation. Pages render SimPlayer, which loads it by id. */
+  mod: AnySimModule;
   /** The preset shown first. */
   preset: string;
   /** Presets offered as buttons (labels: sims.<id>.presets.<name>). */
@@ -92,8 +92,8 @@ function setupFor(mod: AnySimModule, preset: string): Setup {
  * module's pure draw. Keyboard: Space/K play-pause, ← → step (Shift ×10), Home/End. With reduced motion it
  * never autoplays and opens on the last frame, the complete picture.
  */
-export function Player({ simId, preset, presets, full = false, autoplay = false, speed = 1, aspect = "aspect-[3/4]", children }: PlayerProps) {
-  const mod: AnySimModule = registry[simId];
+export function Player({ mod, preset, presets, full = false, autoplay = false, speed = 1, aspect = "aspect-[3/4]", children }: PlayerProps) {
+  const simId = mod.id;
   const t = useTranslations();
   const locale = useLocale();
   const decimal = locale === "es" ? "," : ".";

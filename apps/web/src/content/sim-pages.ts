@@ -1,5 +1,16 @@
-import { ellipticK, formatFixed } from "@phasorama/sim-core";
-import { pendulum, swingPeriod, type SimId } from "@phasorama/sims";
+import { dmath, ellipticK, formatFixed, frameTime, parseRunConfig, type Complex } from "@phasorama/sim-core";
+import {
+  hopfRho,
+  lorenz,
+  lorenzEquilibria,
+  pendulum,
+  powerLabel,
+  separationAt,
+  separationRate,
+  swingPeriod,
+  type LorenzParams,
+  type SimId,
+} from "@phasorama/sims";
 
 /** The lab a simulation page belongs to (labels: labs.<lab>.title). */
 export type Lab = "dynamics" | "physics" | "math";
@@ -50,6 +61,57 @@ function pendulumValues(decimal: "." | ","): Record<string, string> {
   };
 }
 
+
+/** One run of the butterfly preset with another separation: when |δ| first reaches 1, and its growth rate. */
+function lorenzDivergence(separation: number): { firstAboveOne: number; rate: number } {
+  const preset = lorenz.presets["butterfly"]!;
+  const params: LorenzParams = { ...lorenz.defaults, ...preset.params, separation };
+  const run = lorenz.simulate(parseRunConfig(lorenz, { simId: lorenz.id, simVersion: lorenz.version, seed: 0, ...preset, params }));
+  const tl = run.timeline[0]!;
+  const d = Array.from({ length: run.frameCount }, (_, k) => separationAt(tl, k));
+  const t = Array.from({ length: run.frameCount }, (_, k) => frameTime(run.config, k));
+  const above = d.findIndex((v) => v >= 1);
+  return { firstAboveOne: above < 0 ? Number.NaN : t[above]!, rate: separationRate(t, d) };
+}
+
+/** The worked example: the classic parameters, σ = 10, ρ = 28, β = 8/3 (a test pins them). */
+function lorenzValues(decimal: "." | ","): Record<string, string> {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const classic = lorenz.defaults;
+  const eqs = lorenzEquilibria(classic);
+  const cPlus = eqs.find((e) => e.id === "cPlus")!;
+  const origin = eqs.find((e) => e.id === "origin")!;
+  const real = (zs: Complex[]) => zs.filter((z) => z.im === 0).map((z) => z.re);
+  const pair = cPlus.eigenvalues.find((z) => z.im > 0)!;
+  const nine = lorenzDivergence(-9);
+  const twelve = lorenzDivergence(-12);
+  const s = (x: number, digits: number) => `${f(x, digits)}\u00a0s`;
+  const spiral = lorenzEquilibria({ ...classic, ...lorenz.presets["spiral"]!.params }).find((e) => e.id === "cPlus")!;
+  return {
+    duration: s(lorenz.presets["butterfly"]!.frames! * lorenz.presets["butterfly"]!.substeps! * lorenz.presets["butterfly"]!.dt!, 0),
+    delta9: powerLabel(-9),
+    delta12: powerLabel(-12),
+    c28: f(cPlus.point[0], 2),
+    z28: f(cPlus.point[2], 0),
+    rhoH: f(hopfRho(classic), 2),
+    eigCReal: f(real(cPlus.eigenvalues)[0]!, 2),
+    eigCRe: f(pair.re, 3),
+    eigCIm: f(pair.im, 2),
+    eigOrigin: real(origin.eigenvalues).map((x) => f(x, 2)).join(decimal === "," ? "; " : ", "),
+    spiralC: `(${[spiral.point[0], spiral.point[1]].map((v) => f(v, 2)).concat(f(spiral.point[2], 0)).join(decimal === "," ? "; " : ", ")})`,
+    rate: `${f(nine.rate, 2)}\u00a0s⁻¹`,
+    doubling: s(dmath.ln(2) / nine.rate, 2),
+    perDecade: s(dmath.ln(10) / nine.rate, 1),
+    predicted9: s((9 * dmath.ln(10)) / nine.rate, 1),
+    measured9: s(nine.firstAboveOne, 1),
+    gain: s((3 * dmath.ln(10)) / nine.rate, 1),
+    measured12: s(twelve.firstAboveOne, 1),
+    later: s(twelve.firstAboveOne - nine.firstAboveOne, 1),
+    step: `${f(lorenz.presets["butterfly"]!.dt! * 1000, 0)}\u00a0ms`,
+    roundingFloor: powerLabel(Math.floor(dmath.log10(Number.EPSILON * spiral.point[2]))),
+  };
+}
+
 export const SIM_PAGES: readonly SimPage[] = [
   {
     simId: "pendulum",
@@ -57,6 +119,13 @@ export const SIM_PAGES: readonly SimPage[] = [
     preset: "large",
     presets: ["large", "small", "damped", "swing-or-spin"],
     values: pendulumValues,
+  },
+  {
+    simId: "lorenz",
+    lab: "dynamics",
+    preset: "butterfly",
+    presets: ["butterfly", "spiral", "rest"],
+    values: lorenzValues,
   },
 ];
 
