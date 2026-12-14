@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Mark } from "@/components/Mark";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { robotsFor } from "@/lib/site";
 import { CONSENT_VERSION, CONTROLLER, LEGAL_APPROVED, legalLive, type Controller } from "@/lib/legal";
 
 const NOTICE: Record<AppLocale, () => Promise<{ default: MDXContent }>> = {
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `${t("title")} · Phasorama`,
     description: t("description"),
     alternates: { canonical: pathFor(locale), languages: { en: pathFor("en"), es: pathFor("es"), "x-default": pathFor("en") } },
-    robots: { index: false, follow: false },
+    robots: robotsFor(process.env.VERCEL_ENV),
   };
 }
 

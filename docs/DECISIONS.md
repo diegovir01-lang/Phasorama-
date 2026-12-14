@@ -164,6 +164,13 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Opened and closed again (2026-12-14):** you approved the texts and gave the controller's details, and the form went live; the first test sign-up in production was not stored (the form gave its generic error), so `LEGAL_APPROVED` went back to `false` within minutes. The likely causes are the table not existing yet in Supabase, or the project not giving new tables to the API's roles; the migration now grants `insert` to `service_role` itself and can be run again safely. You ran that version in the Supabase SQL editor the same day, and the waitlist reopened.
 - **Not legal advice:** the texts follow the law's requirements as I read them; a lawyer's review before opening is cheap insurance.
 
+## ADR-024 · Open to search engines · accepted · 2026-12-14
+- **Decision:** with the landing page, the three simulation pages and the waitlist live, the site is indexable. You approved it on 2026-12-14.
+- **Canonical host:** `https://www.phasorama.site` (`SITE_URL` in `src/lib/site.ts`). The apex `phasorama.site` redirects to it, and canonical links used to point at the apex, that is at a redirect; they now point at the page that answers. The unused `NEXT_PUBLIC_SITE_URL` variable is gone.
+- **Only production is indexable:** `robotsFor(VERCEL_ENV)` gives `index, follow` in production and `noindex, nofollow` elsewhere, and `/robots.txt` disallows everything outside production, so a preview never competes with the real page.
+- **Sitemap:** `/sitemap.xml` lists each public page in both languages (home, every simulation page, and the privacy notice while it is published), each with its translations and the English page as `x-default`. It has no `lastModified`: there is no honest per-page date to give. Paths come from the router's own localized-pathname table.
+- **Search Console:** you verify the domain with a DNS TXT record and submit the sitemap; it shows which searches find the site.
+
 ---
 
 ## Pending decisions (yours)

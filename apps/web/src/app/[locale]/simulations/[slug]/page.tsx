@@ -10,6 +10,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Mark } from "@/components/Mark";
 import { SimPlayer } from "@/components/sim/SimPlayer";
+import { robotsFor } from "@/lib/site";
 import { ARTICLES } from "@/content/articles";
 import { SIM_PAGES, type SimPage } from "@/content/sim-pages";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -47,8 +48,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       canonical: pathFor(page, locale),
       languages: { en: pathFor(page, "en"), es: pathFor(page, "es"), "x-default": pathFor(page, "en") },
     },
-    // Kept out of search results until the landing page launches with analytics and the waitlist (roadmap week 3).
-    robots: { index: false, follow: false },
+    robots: robotsFor(process.env.VERCEL_ENV),
   };
 }
 

@@ -12,8 +12,8 @@ import Script from "next/script";
 import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
 import { ANALYTICS_DOMAIN, ANALYTICS_SCRIPT, analyticsWebsiteId } from "@/lib/analytics";
+import { robotsFor, SITE_URL } from "@/lib/site";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://phasorama.site";
 const ANALYTICS_ID = analyticsWebsiteId({
   NEXT_PUBLIC_ANALYTICS_WEBSITE_ID: process.env.NEXT_PUBLIC_ANALYTICS_WEBSITE_ID,
   VERCEL_ENV: process.env.VERCEL_ENV,
@@ -34,8 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       canonical: `/${locale}`,
       languages: { en: "/en", es: "/es", "x-default": "/en" },
     },
-    // Placeholder page: kept out of search results until the real landing page launches (roadmap week 3).
-    robots: { index: false, follow: false },
+    robots: robotsFor(process.env.VERCEL_ENV),
   };
 }
 
