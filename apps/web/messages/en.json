@@ -30,9 +30,25 @@
   },
   "portrait": {
     "label": "Phase portrait of the Van der Pol oscillator with mu = 1.5: three trajectories starting at different points all approach the same closed orbit, a limit cycle, around an unstable equilibrium at the origin.",
-    "caption": "Van der Pol oscillator, μ = 1.5. Three starting points, one limit cycle."
+    "caption": "Van der Pol oscillator: three starting points, one limit cycle. Change μ to reshape it."
   },
   "footer": {
     "rights": "© 2026 Phasorama"
+  },
+  "player": {
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Play again",
+    "time": "Time",
+    "keys": "Keyboard: Space plays or pauses, ← and → step one frame (Shift: ten), Home and End jump to the start and the end."
+  },
+  "sims": {
+    "van-der-pol": {
+      "title": "Van der Pol oscillator",
+      "describe": "Phase portrait of the Van der Pol oscillator with μ = {mu}. {kind, select, center {Every orbit is a closed loop around the origin, a center: nothing attracts or repels.} unstable_focus {Trajectories spiral away from the origin, an unstable focus, and settle on a single closed orbit, the limit cycle.} unstable_node {Trajectories leave the origin, an unstable node, without spiraling and settle on a single closed orbit, the limit cycle.} other {Trajectories settle on a single closed orbit, the limit cycle.}}",
+      "params": {
+        "mu": "μ, nonlinear damping"
+      }
+    }
   }
 }

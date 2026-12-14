@@ -11,7 +11,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  transpilePackages: ["@phasorama/sim-core"],
+  transpilePackages: ["@phasorama/sim-core", "@phasorama/sims"],
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

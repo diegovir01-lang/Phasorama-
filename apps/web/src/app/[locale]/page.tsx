@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Mark } from "@/components/Mark";
 import { Portrait } from "@/components/Portrait";
+import { Player } from "@/components/sim/Player";
 import { Link } from "@/i18n/navigation";
 
 const LABS = ["dynamics", "physics", "math"] as const;
@@ -42,9 +43,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink">{t("hero.lead")}</p>
             <p className="mt-4 max-w-xl leading-relaxed text-muted">{t("hero.soon")}</p>
           </div>
-          <div className="mx-auto w-full max-w-sm md:max-w-md">
-            <Portrait label={t("portrait.label")} caption={t("portrait.caption")} />
-          </div>
+          <figure className="m-0 mx-auto w-full max-w-sm md:max-w-md">
+            <Player simId="van-der-pol" preset="portrait" autoplay speed={2}>
+              <Portrait label={t("portrait.label")} />
+            </Player>
+            <figcaption className="mt-3 text-sm text-muted">{t("portrait.caption")}</figcaption>
+          </figure>
         </section>
 
         <section aria-labelledby="labs" className="border-t border-border py-12">

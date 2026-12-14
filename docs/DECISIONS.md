@@ -94,6 +94,13 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Contract additions in sim-core:** `simulateOde` / `createOdeRunner` (shared ODE boilerplate; streaming and one-shot runs give identical bytes) and `AnySimModule`, the one sanctioned `any`, for code that handles the whole catalogue.
 - **Lessons from rendering it:** axes skip tick labels within 12 units of the plot edge, and simulations whose two axes share units use equal scales so circles stay round.
 
+## ADR-016 · The web Player and the live hero · accepted · 2026-12-14
+- **Decision:** `apps/web/src/components/sim/` holds `Player` (clock → frame, play/pause, scrub, keyboard), `CanvasHost` (sizes the canvas to its box at the device-pixel ratio, so `draw` works in CSS pixels) and `ParamPanel` (controls generated from the module's zod schema through JSON Schema, with `.meta({ step })`). The pure logic is in `src/lib/player.ts` and is unit-tested.
+- **Behaviour:** the run is computed once per parameter change. Playback speed is in simulated seconds per second, and one tick never advances more than 0.1 s of wall clock, so a backgrounded tab does not jump. The clock stops while the player is off screen. With `prefers-reduced-motion` the player never autoplays and opens on the last frame, the complete picture. Changing a parameter shows the complete new portrait at once.
+- **Accessibility:** the canvas has `role="img"` with a translated description that follows the parameters and the equilibrium type (center, unstable focus, unstable node). Keyboard: Space/K, ← → (Shift ×10), Home/End. The keyboard hint only shows on devices with a fine pointer. Colors come from the CSS tokens, so the canvas follows light and dark mode.
+- **Home page:** the hero is the live Van der Pol player (preset `portrait`, 2× speed). The build-time SVG portrait is its server-rendered stand-in, shown until the first frame is painted and to readers without JavaScript.
+- **Cost:** the simulation chunk (sim-core, the module and zod) is 55 KiB gzipped; the home page loads 239 KiB of JavaScript in total. The SHA-256 and recording code is tree-shaken. Candidate optimization when the landing is measured: generate the controls on the server so the client does not ship zod's JSON Schema converter.
+
 ---
 
 ## Pending decisions (yours)

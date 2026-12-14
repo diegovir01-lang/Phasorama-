@@ -30,9 +30,25 @@
   },
   "portrait": {
     "label": "Retrato de fase del oscilador de Van der Pol con mu = 1,5: tres trayectorias que parten de puntos distintos se acercan a la misma órbita cerrada, un ciclo límite, alrededor de un equilibrio inestable en el origen.",
-    "caption": "Oscilador de Van der Pol, μ = 1,5. Tres puntos de partida, un ciclo límite."
+    "caption": "Oscilador de Van der Pol: tres puntos de partida, un solo ciclo límite. Cambia μ para deformarlo."
   },
   "footer": {
     "rights": "© 2026 Phasorama"
+  },
+  "player": {
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "replay": "Reproducir de nuevo",
+    "time": "Tiempo",
+    "keys": "Teclado: Espacio reproduce o pausa, ← y → avanzan un fotograma (Mayús: diez), Inicio y Fin saltan al principio y al final."
+  },
+  "sims": {
+    "van-der-pol": {
+      "title": "Oscilador de Van der Pol",
+      "describe": "Retrato de fase del oscilador de Van der Pol con μ = {mu}. {kind, select, center {Cada órbita es un lazo cerrado alrededor del origen, un centro: nada atrae ni repele.} unstable_focus {Las trayectorias se alejan en espiral del origen, un foco inestable, y se asientan en una sola órbita cerrada, el ciclo límite.} unstable_node {Las trayectorias salen del origen, un nodo inestable, sin girar en espiral, y se asientan en una sola órbita cerrada, el ciclo límite.} other {Las trayectorias se asientan en una sola órbita cerrada, el ciclo límite.}}",
+      "params": {
+        "mu": "μ, amortiguamiento no lineal"
+      }
+    }
   }
 }

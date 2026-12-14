@@ -6,15 +6,15 @@ explanations, worked examples and quizzes that explain every wrong answer. The f
 
 ## Status
 
-**Phase 1, week 2 in progress.** The architecture was approved on 2026-12-14 (ADR-002 to ADR-008), and Phases 2 and 3
+**Phase 1, week 2 done; week 3 next.** The architecture was approved on 2026-12-14 (ADR-002 to ADR-008), and Phases 2 and 3
 follow Phase 1 without a gate review (ADR-009).
 
 | Done | Next |
 |---|---|
-| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; drawing helpers (axes, ticks, number format, vector fields, trails, markers, 3D projection); 125 tests | Week 2: web Player, live Van der Pol hero |
+| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; drawing helpers (axes, ticks, number format, vector fields, trails, markers, 3D projection); 125 tests | Week 3: landing page with waitlist and consent notice (needs your Supabase project and decisions P-1, P-4) |
 | `packages/sims`: registry, Van der Pol (the contract's toy simulation), golden-hash harness; 12 tests | |
-| `science/`: SciPy reference fixtures (damped oscillator, Van der Pol) and NumPy eigenvalue fixtures, with 10 checks | Week 3: landing page with waitlist and consent notice |
-| `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, placeholder home page, live at www.phasorama.site (ADR-012) | Weeks 4–7: pendulum, Lorenz, Taylor; video mode |
+| `science/`: SciPy reference fixtures (damped oscillator, Van der Pol) and NumPy eigenvalue fixtures, with 10 checks | |
+| `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, home page with the live Van der Pol hero (Player, μ slider, keyboard, reduced motion), live at www.phasorama.site; 16 tests | Weeks 4–7: pendulum, Lorenz, Taylor; video mode |
 
 **Deploys:** Vercel builds `main` for production. Claude merges into `main` on its own once CI and the Vercel preview pass, except for the cases in ADR-013 that still need the founder's approval.
 
@@ -55,7 +55,7 @@ Requirements: Node 22.12 or later, pnpm 10, Python 3.11 or later.
 
 ```bash
 pnpm install
-pnpm check                      # lint + typecheck + tests (sim-core 125, sims 12, web 4)
+pnpm check                      # lint + typecheck + tests (sim-core 125, sims 12, web 16)
 pnpm --filter @phasorama/web dev    # http://localhost:3000 → /en or /es
 pnpm --filter @phasorama/web build
 

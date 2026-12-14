@@ -15,10 +15,12 @@
     "@fontsource/dm-mono": "5.3.1",
     "@fontsource/unbounded": "5.3.1",
     "@phasorama/sim-core": "workspace:*",
+    "@phasorama/sims": "workspace:*",
     "next": "16.5.1",
     "next-intl": "4.17.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
