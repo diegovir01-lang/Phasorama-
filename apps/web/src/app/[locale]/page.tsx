@@ -6,8 +6,10 @@ import { Portrait } from "@/components/Portrait";
 import { SimPlayer } from "@/components/sim/SimPlayer";
 import { registry } from "@phasorama/sims";
 import { SIM_PAGES } from "@/content/sim-pages";
+import { WaitlistForm } from "@/components/WaitlistForm";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { legalLive } from "@/lib/legal";
 
 const LABS = ["dynamics", "physics", "math"] as const;
 
@@ -57,6 +59,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </figure>
         </section>
 
+        {legalLive(process.env.VERCEL_ENV) && (
+          <section aria-labelledby="waitlist" className="grid gap-8 border-t border-border py-12 md:grid-cols-[1fr_1.1fr]">
+            <div>
+              <h2 id="waitlist" className="font-display text-2xl font-semibold tracking-tight">
+                {t("waitlist.heading")}
+              </h2>
+              <p className="mt-4 max-w-md leading-relaxed text-muted">{t("waitlist.lead")}</p>
+            </div>
+            <WaitlistForm />
+          </section>
+        )}
+
         <section aria-labelledby="labs" className="border-t border-border py-12">
           <h2 id="labs" className="font-display text-2xl font-semibold tracking-tight">
             {t("labs.heading")}
@@ -82,7 +96,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
       </main>
 
-      <footer className="border-t border-border py-6 text-sm text-muted">{t("footer.rights")}</footer>
+      <footer className="flex flex-wrap justify-between gap-4 border-t border-border py-6 text-sm text-muted">
+        <span>{t("footer.rights")}</span>
+        {legalLive(process.env.VERCEL_ENV) && (
+          <Link href="/privacy" className="hover:text-primary">
+            {t("privacy.link")}
+          </Link>
+        )}
+      </footer>
     </div>
   );
 }

@@ -1,0 +1,65 @@
+import type { MDXComponents, MDXContent } from "mdx/types";
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { Mark } from "@/components/Mark";
+import { getPathname, Link } from "@/i18n/navigation";
+import { routing, type AppLocale } from "@/i18n/routing";
+import { CONSENT_VERSION, CONTROLLER, LEGAL_APPROVED, legalLive, type Controller } from "@/lib/legal";
+
+const NOTICE: Record<AppLocale, () => Promise<{ default: MDXContent }>> = {
+  en: () => import("../../../../../../content/legal/privacy/en.mdx"),
+  es: () => import("../../../../../../content/legal/privacy/es.mdx"),
+};
+
+type Params = Promise<{ locale: string }>;
+const pathFor = (locale: AppLocale) => getPathname({ locale, href: "/privacy" });
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "privacy" });
+  return {
+    title: `${t("title")} · Phasorama`,
+    description: t("description"),
+    alternates: { canonical: pathFor(locale), languages: { en: pathFor("en"), es: pathFor("es"), "x-default": pathFor("en") } },
+    robots: { index: false, follow: false },
+  };
+}
+
+/** The privacy notice (ADR-023). Until the owner approves it, production answers 404; previews show the draft. */
+export default async function PrivacyPage({ params }: { params: Params }) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale) || !legalLive(process.env.VERCEL_ENV)) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations();
+  const { default: Notice } = await NOTICE[locale]();
+  const pending = locale === "es" ? "[pendiente]" : "[pending]";
+  const components: MDXComponents = {
+    Controller: ({ field }: { field: keyof Controller }) =>
+      CONTROLLER ? <span>{CONTROLLER[field]}</span> : <mark className="bg-accent/20 px-1 text-ink">{pending}</mark>,
+    ConsentVersion: () => <span className="font-mono">{CONSENT_VERSION}</span>,
+  };
+  const other: AppLocale = locale === "es" ? "en" : "es";
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-5 sm:px-8">
+      <header className="flex items-center justify-between py-6">
+        <Link href="/" className="flex items-center gap-3 rounded-lg text-primary">
+          <Mark className="h-9 w-9" />
+          <span className="font-display text-xl font-semibold tracking-tight text-ink">Phasorama</span>
+        </Link>
+        <Link href="/privacy" locale={other} hrefLang={other} aria-label={t("nav.switchLocaleLabel")} className="rounded-full border border-border px-4 py-2 text-sm text-ink hover:border-primary hover:text-primary">
+          {t("nav.switchLocale")}
+        </Link>
+      </header>
+      <main className="flex-1 pb-16">
+        {!LEGAL_APPROVED && <p className="mb-6 rounded-xl border border-accent p-3 text-sm font-bold">{t("privacy.draft")}</p>}
+        <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight">{t("privacy.title")}</h1>
+        <article className="mt-6">
+          <Notice components={components} />
+        </article>
+      </main>
+    </div>
+  );
+}

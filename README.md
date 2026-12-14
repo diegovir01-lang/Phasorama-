@@ -6,15 +6,15 @@ explanations, worked examples and quizzes that explain every wrong answer. The f
 
 ## Status
 
-**Phase 1: weeks 2, 4 and 5 done; week 3 waits on your inputs, so weeks 4 and 5 went first.** The architecture was approved on 2026-12-14 (ADR-002 to ADR-008), and Phases 2 and 3
+**Phase 1: weeks 2, 4, 5 and 6 done; week 3's waitlist is built and waits on your approval of the privacy notice (ADR-023).** The architecture was approved on 2026-12-14 (ADR-002 to ADR-008), and Phases 2 and 3
 follow Phase 1 without a gate review (ADR-009).
 
 | Done | Next |
 |---|---|
-| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; drawing helpers (axes, ticks, number format, vector fields, trails, markers, 3D projection); `ellipticK`; 130 tests | Week 3: landing page with waitlist, consent notice and Umami analytics (Supabase connected, ADR-021; Umami reporting, ADR-018; Vercel stays on Hobby until the first payment, P-1) |
+| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; drawing helpers (axes, ticks, number format, vector fields, trails, markers, 3D projection); `ellipticK`; 130 tests | Week 3: open the waitlist once you approve the privacy notice and give the controller's details, and run its migration in Supabase (ADR-023). Done: Umami reporting (ADR-018), Supabase connected (ADR-021), Vercel on Hobby until the first payment (P-1) |
 | `packages/sims`: registry, Van der Pol (the contract's toy simulation), **pendulum lab** (week 4: model, references, four-panel drawing, presets, layers), **Lorenz lab** (week 5: two starts 10ⁿ apart, equilibria and the Hopf value, 3D view, x(t) and log₁₀\|δ\|), **Taylor lab** (week 6: seven functions, error on a log scale, Lagrange bound, complex singularities), golden-hash harness; 80 tests | Week 6: the cross-engine determinism test |
 | `science/`: SciPy reference fixtures (damped oscillator, Van der Pol, two pendulum runs, Lorenz), exact pendulum periods (`ellipk`, checked by quadrature), NumPy eigenvalue fixtures, Lorenz equilibria and divergence, exact Taylor coefficients and values (SymPy, mpmath), with 67 checks | |
-| `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, home page with the live Van der Pol hero (Player, μ slider, keyboard, reduced motion); **pendulum page** `/en/simulations/pendulum`, `/es/simulaciones/pendulo` (presets, starting state, layers, MDX article with KaTeX, ADR-019); **Lorenz page** `/en/simulations/lorenz-attractor`, `/es/simulaciones/atractor-de-lorenz`; **Taylor page** `/en/simulations/taylor-polynomials`, `/es/simulaciones/polinomios-de-taylor`; each simulation's code loads only where it is used (ADR-020); live at www.phasorama.site; 53 tests | Week 7: video mode; accessibility pass |
+| `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, home page with the live Van der Pol hero (Player, μ slider, keyboard, reduced motion); **pendulum page** `/en/simulations/pendulum`, `/es/simulaciones/pendulo` (presets, starting state, layers, MDX article with KaTeX, ADR-019); **Lorenz page** `/en/simulations/lorenz-attractor`, `/es/simulaciones/atractor-de-lorenz`; **Taylor page** `/en/simulations/taylor-polynomials`, `/es/simulaciones/polinomios-de-taylor`; each simulation's code loads only where it is used (ADR-020); **waitlist** form, server action and privacy notice `/en/privacy`, `/es/privacidad` (hidden in production until the notice is approved, ADR-023); live at www.phasorama.site; 67 tests | Week 7: video mode; accessibility pass |
 
 **Deploys:** Vercel builds `main` for production. Claude merges into `main` on its own once CI and the Vercel preview pass, except for the cases in ADR-013 that still need the founder's approval.
 
@@ -55,7 +55,7 @@ Requirements: Node 22.12 or later, pnpm 10, Python 3.11 or later.
 
 ```bash
 pnpm install
-pnpm check                      # lint + typecheck + tests (sim-core 129, sims 33, web 37)
+pnpm check                      # lint + typecheck + tests (sim-core 130, sims 80, web 67)
 pnpm --filter @phasorama/web dev    # http://localhost:3000 → /en or /es
 pnpm --filter @phasorama/web build
 

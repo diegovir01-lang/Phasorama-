@@ -175,5 +175,33 @@
     "breadcrumb": "Ruta de navegación",
     "home": "Inicio",
     "simulation": "Simulación"
+  },
+  "waitlist": {
+    "heading": "Acceso anticipado",
+    "lead": "Déjanos tu correo y te avisaremos cuando Phasorama abra, con una invitación para probarlo primero. Sin spam: unos pocos correos antes del lanzamiento, y puedes salir cuando quieras.",
+    "email": "Correo electrónico",
+    "role": "Eres… (opcional)",
+    "roleNone": "Prefiero no decirlo",
+    "roles": {
+      "hs_student": "Estudiante de colegio",
+      "uni_student": "Estudiante universitario",
+      "teacher": "Docente o profesor",
+      "self_learner": "Aprendo por mi cuenta",
+      "other": "Otro"
+    },
+    "consent": "Autorizo a Phasorama a tratar mi correo, mi idioma y, si lo indico, mi perfil, para avisarme del lanzamiento, invitarme a la versión de prueba y pedirme opinión, según la <link>política de tratamiento de datos</link>. Soy mayor de 18 años, o mi representante legal autoriza este registro.",
+    "submit": "Unirme a la lista",
+    "sending": "Enviando…",
+    "ok": "¡Gracias! Ya estás en la lista. Te escribiremos cuando Phasorama abra. Si cambias de opinión, escríbenos y borraremos tu correo.",
+    "invalidEmail": "Ese correo no parece correcto. Revísalo, por favor.",
+    "consentRequired": "Para unirte, marca la casilla que nos autoriza a usar tu correo.",
+    "unavailable": "La lista de espera todavía no está abierta. Vuelve pronto.",
+    "error": "Algo falló de nuestro lado. Inténtalo de nuevo en unos minutos."
+  },
+  "privacy": {
+    "title": "Política de tratamiento de datos",
+    "description": "Cómo trata Phasorama los datos personales de quienes se unen a su lista de espera, y cómo ejercer tus derechos.",
+    "draft": "Borrador pendiente de aprobación: no publicado.",
+    "link": "Privacidad"
   }
 }

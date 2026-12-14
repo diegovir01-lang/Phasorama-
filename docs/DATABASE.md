@@ -1,7 +1,15 @@
 # Database
 
 Status: **draft for approval.** The full SQL is in [`database/schema-draft.sql`](database/schema-draft.sql).
-On approval it is split into three Supabase migrations, one per phase. Nothing has been applied to any database.
+On approval it is split into three Supabase migrations, one per phase.
+
+| Migration | Phase | State |
+|---|---|---|
+| [`supabase/migrations/20261214120000_waitlist.sql`](../supabase/migrations/20261214120000_waitlist.sql): the `waitlist` table | 1 | written and tested (ADR-023); **not yet run** in Supabase: you paste it into the SQL editor once |
+| profiles, plans, experiments, quizzes, progress | 2 | draft |
+| billing | 3 | draft |
+
+The waitlist migration is tested on its own by `apps/web/test/waitlist-db.test.ts` (PGlite, part of `pnpm check`): the server inserts and the database stamps the consent time; duplicates in another letter case, malformed emails and unknown roles are refused; the anonymous and signed-in roles are refused reading, inserting and deleting.
 
 ## Verified
 

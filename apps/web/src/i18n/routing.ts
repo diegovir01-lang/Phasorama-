@@ -8,6 +8,7 @@ export const routing = defineRouting({
   pathnames: {
     "/": "/",
     "/simulations/[slug]": { en: "/simulations/[slug]", es: "/simulaciones/[slug]" },
+    "/privacy": { en: "/privacy", es: "/privacidad" },
   },
 });
 

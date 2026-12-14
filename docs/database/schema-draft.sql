@@ -32,7 +32,7 @@ create table public.waitlist (
   role            text check (role in ('hs_student', 'uni_student', 'teacher', 'self_learner', 'other')),
   country         text check (country ~ '^[A-Z]{2}$'),          -- self-reported, optional
   source          text check (length(source) <= 64),            -- utm_source or referrer bucket
-  consent_version text not null,                                -- version of the data-treatment notice accepted
+  consent_version text not null check (length(consent_version) <= 32), -- version of the notice accepted
   consent_at      timestamptz not null default now(),
   created_at      timestamptz not null default now()
 );
@@ -40,6 +40,7 @@ alter table public.waitlist enable row level security;
 -- No policies on purpose: anon and authenticated can neither read nor write.
 -- The landing page's server action validates input (zod, honeypot, timing) and inserts
 -- with the service-role key, which bypasses RLS and exists only on the server.
+revoke all on table public.waitlist from anon, authenticated;
 
 -- =====================================================================
 -- PHASE 2: accounts, plans and entitlements, experiments, quizzes, progress
