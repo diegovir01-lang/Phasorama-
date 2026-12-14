@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import es from "../messages/es.json";
-import { CONSENT_VERSION, CONTROLLER, LEGAL_APPROVED, legalLive } from "../src/lib/legal";
+import { CONSENT_VERSION, CONTROLLER, controllerComplete, LEGAL_APPROVED, legalLive } from "../src/lib/legal";
 import { MIN_FILL_MS, parseWaitlistForm, ROLES, submitWaitlist, type InsertRow, type WaitlistRow } from "../src/lib/waitlist";
 
 const NOW = 1_800_000_000_000;
@@ -74,14 +74,15 @@ describe("waitlist form", () => {
 
 describe("legal gate", () => {
   it("keeps the privacy page and the form out of production until approved and filled in", () => {
-    const filled = { name: "x", id: "x", city: "x", address: "x", email: "x@y.co", phone: "1" };
+    const filled = { name: "x", city: "x", address: "x", email: "x@y.co", phone: "1" };
     expect(legalLive("production", false, filled)).toBe(false);
     expect(legalLive("production", true, null)).toBe(false);
     expect(legalLive("production", true, filled)).toBe(true);
+    expect(legalLive("production", true, { ...filled, address: " " })).toBe(false);
     expect(legalLive("preview", false, null)).toBe(true);
     expect(legalLive(undefined, false, null)).toBe(true);
     // As committed today: not approved, so production shows neither.
-    expect(legalLive("production")).toBe(LEGAL_APPROVED && CONTROLLER !== null);
+    expect(legalLive("production")).toBe(LEGAL_APPROVED && controllerComplete(CONTROLLER));
   });
 
   it("has the same sections and fields in both languages of the notice", () => {
@@ -93,6 +94,6 @@ describe("legal gate", () => {
       version: s.includes("<ConsentVersion />"),
     });
     expect(shape(read("es"))).toEqual(shape(read("en")));
-    expect(shape(read("en")).fields).toEqual(["name", "id", "city", "address", "email", "phone"]);
+    expect(shape(read("en")).fields).toEqual(["name", "city", "address", "email", "phone"]);
   });
 });

@@ -38,7 +38,7 @@ export default async function PrivacyPage({ params }: { params: Params }) {
   const pending = locale === "es" ? "[pendiente]" : "[pending]";
   const components: MDXComponents = {
     Controller: ({ field }: { field: keyof Controller }) =>
-      CONTROLLER ? <span>{CONTROLLER[field]}</span> : <mark className="bg-accent/20 px-1 text-ink">{pending}</mark>,
+      CONTROLLER?.[field] ? <span>{CONTROLLER[field]}</span> : <mark className="bg-accent/20 px-1 text-ink">{pending}</mark>,
     ConsentVersion: () => <span className="font-mono">{CONSENT_VERSION}</span>,
   };
   const other: AppLocale = locale === "es" ? "en" : "es";

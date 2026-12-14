@@ -9,22 +9,35 @@
 /** The version of the notice a person accepts; stored with every waitlist row. Change it when the text changes. */
 export const CONSENT_VERSION = "2026-12-14";
 
-/** Who is responsible for the data (Decree 1377, art. 13): to be filled in by the owner, never guessed. */
+/**
+ * Who is responsible for the data: what Decree 1377, art. 13 asks the notice to name (name, domicile, address,
+ * email, phone). Given by the owner, never guessed; an empty field shows as pending and keeps the gate shut.
+ * The cédula is left out on purpose: the decree does not ask for it, and a published ID number invites fraud.
+ */
 export interface Controller {
   name: string;
-  /** Cédula or NIT. */
-  id: string;
   city: string;
   address: string;
   email: string;
   phone: string;
 }
-export const CONTROLLER: Controller | null = null;
+export const CONTROLLER: Controller | null = {
+  name: "Diego Virguez",
+  city: "Bogotá, Colombia",
+  address: "",
+  email: "diegovir01@gmail.com",
+  phone: "+57 300 370 1473",
+};
+
+/** Whether every detail of the controller is filled in. */
+export function controllerComplete(controller: Controller | null): controller is Controller {
+  return controller !== null && Object.values(controller).every((v) => v.trim() !== "");
+}
 
 /** Set to true only when the owner approves the privacy notice and the consent text. */
 export const LEGAL_APPROVED = false;
 
 /** Whether the privacy page and the waitlist form may be shown in this build. */
 export function legalLive(vercelEnv: string | undefined, approved = LEGAL_APPROVED, controller: Controller | null = CONTROLLER): boolean {
-  return vercelEnv !== "production" || (approved && controller !== null);
+  return vercelEnv !== "production" || (approved && controllerComplete(controller));
 }
