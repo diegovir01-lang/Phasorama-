@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand options</title>
+<meta name="claude:search" content="The chosen brand lockup (Phasorama with a slope-field mark) and a comparison board of four brand directions for a bilingual math and physics simulation platform: Isoclina, Oscila, Atractora and Phasorama. Each band shows the wordmark, English and Spanish positioning, domain status, fonts, light and dark palettes, and the same Van der Pol phase portrait drawn in that brand's colors. Similar to a brand style tile or mood board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono&family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&family=Inter:wght@400;600&family=JetBrains+Mono&family=Sora:wght@600&family=Source+Code+Pro&family=Source+Sans+3:wght@400;600&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--mu:light-dark(#596070,#9ba3b1);--line:light-dark(#e2e5eb,#272c36);--acc:light-dark(#c1121f,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 14px;font-weight:600}
+.lead{max-width:68ch;margin:0 0 10px;font-size:17px}
+.pick{max-width:68ch;margin:0 0 20px}
+.pick b{color:var(--acc)}
+.lock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.lock div{border-radius:14px;padding:clamp(18px,3vw,32px);display:flex;align-items:center;gap:.4em;font:600 clamp(24px,4.4vw,44px)/1.05 'Unbounded',system-ui,sans-serif}
+.lock svg{width:1.05em;height:1.05em;flex:none}
+@media(max-width:520px){.lock{grid-template-columns:minmax(0,1fr)}}
+nav{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--line);padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--acc)}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;margin-left:auto}
+button:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.brand{background:var(--b-bg);color:var(--b-tx)}
+.id{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:clamp(20px,3vw,36px)}
+.word{display:flex;align-items:center;gap:14px;margin:0 0 10px;font-size:clamp(38px,6vw,60px);line-height:1.05;font-weight:600;font-family:var(--fd)}
+.word svg{width:.9em;height:.9em;flex:none}
+.pos{font-family:var(--fb);font-size:clamp(19px,2.2vw,23px);line-height:1.3;margin:0 0 4px}
+.pos.es{color:var(--b-mu)}
+.note{font-family:var(--fb);color:var(--b-mu);margin:12px 0 0;max-width:60ch}
+.facts{font-family:var(--fb);display:grid;gap:12px}
+.facts h3{font-size:14px;font-weight:600;margin:0 0 2px;color:var(--b-mu)}
+.facts p{margin:0}
+.doms{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--fm);font-size:14px}
+.doms .ok::before{content:"✓ ";color:var(--b-pr);font-weight:700}
+.doms .no{color:var(--b-mu);text-decoration:line-through}
+.doms .no::after{content:" registered";text-decoration:none;display:inline-block;margin-left:4px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.panel{background:var(--p-bg);color:var(--p-tx);border-radius:14px;padding:clamp(14px,2vw,22px);font-family:var(--fb)}
+.panel h4{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--p-mu)}
+canvas{display:block;width:100%;aspect-ratio:1/.72;border-radius:10px}
+.spec{margin:14px 0 12px}
+.spec .d{font-family:var(--fd);font-size:22px;line-height:1.15;font-weight:600;margin:0 0 6px}
+.spec .eq{margin:0 0 6px;font-size:17px;overflow-x:auto}
+.spec .b{margin:0 0 6px}
+.spec .m{font-family:var(--fm);font-size:14px;color:var(--p-mu);margin:0}
+.ui{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
+.cta{background:var(--p-pr);color:var(--p-op);border-radius:8px;padding:10px 16px;font-weight:600;font-size:15px}
+.lnk{color:var(--p-ac);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px 10px;margin:0;padding:0;list-style:none}
+.sw li{display:flex;gap:8px;align-items:center;font-size:13px;line-height:1.25}
+.sw i{width:26px;height:26px;border-radius:6px;flex:none;box-shadow:inset 0 0 0 1px var(--p-bd)}
+.sw span{display:block;color:var(--p-mu)}
+.sw code{font-family:var(--fm);color:var(--p-tx)}
+.notes h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 16px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}
+.cols p{margin:0 0 12px;max-width:62ch}
+.cols b{font-weight:600}
+@media(max-width:820px){.id,.modes,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){button{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Four brand directions</h1>
+    <p class="lead">Pick one, or ask for a mix. Each band shows a brand in its light and dark themes, with the same Van der Pol phase portrait drawn in that brand's data colors.</p>
+    <p class="pick">Chosen on 14 December 2026: <b>Phasorama</b>, with the Isoclina mark, Phasorama's palette and Phasorama's fonts.</p>
+    <div class="lock" id="lock"></div>
+    <nav id="nav" class="scroll" aria-label="Brands"><button id="replay" type="button">Replay animation</button></nav>
+  </div>
+</header>
+<main id="brands"></main>
+<section class="band notes">
+  <div class="wrap">
+    <h2>How these were checked</h2>
+    <div class="cols">
+      <p><b>Domains.</b> Queried the official registries (Verisign RDAP for .com, Google Registry RDAP for .app) on 14 December 2026. "Available" means no registration record existed at that moment. It does not rule out premium pricing, and names can be taken at any time, so register the chosen one promptly.</p>
+      <p><b>Name conflicts.</b> Web searches found no product using these exact names. The closest hits were Equanima, a Spanish startup (which is why Ecuanima was dropped), and Oscillia, a sleep-sounds app. Before committing, run a formal search at SIC (Colombia), USPTO and WIPO's Global Brand Database in classes 9, 41 and 42.</p>
+      <p><b>Colors.</b> The three data colors of every palette were checked with a protanopia and deuteranopia simulation and stay distinguishable across all pairs (ΔE ≥ 8 in OKLab) in both themes. Plots use at most three colored series. A vector field stays neutral, and stable or unstable equilibria are shown by filled or hollow markers, never by color alone. All interface text passes WCAG AA, and body text passes AAA.</p>
+      <p><b>Type.</b> All fonts are free Google Fonts under the SIL Open Font License, with full Spanish accents and ¿¡ñ. Math is set with KaTeX in every option. The plot is computed with a fixed-step RK4 run that is precomputed once, then drawn by a pure function of frame index, which is the same contract the real simulations will follow.</p>
+    </div>
+  </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const B=[
+ {id:'isoclina',name:'Isoclina',mark:'iso',fd:"'IBM Plex Sans',system-ui,sans-serif",fb:"'IBM Plex Sans',system-ui,sans-serif",fm:"'IBM Plex Mono',ui-monospace,monospace",fonts:'IBM Plex Sans 600 · IBM Plex Sans · IBM Plex Mono',
+  en:'A precision lab for mathematics and physics.',es:'Un laboratorio de precisión para matemáticas y física.',
+  note:'An isocline is a curve along which a differential equation keeps the same slope. The word is identical in Spanish.',
+  who:'University STEM students and their professors. Calm, exact, instrument-like.',
+  doms:[['isoclina.com',1],['isoclina.app',1]],
+  plus:'Both domains available. Distinctive, credible with professors, the same word in both languages.',
+  minus:'Obscure to high-school students and less playful on social video.',
+  L:{bg:'#F6F8FB',sf:'#FFFFFF',tx:'#0E1726',mu:'#556072',bd:'#DCE2EA',pr:'#0F6E66',op:'#FFFFFF',ac:'#C2381F',vf:'#C3CBD6',s:['#2563EB','#E8590C','#0E9F8A']},
+  D:{bg:'#0A0F17',sf:'#121A26',tx:'#E6ECF4',mu:'#93A0B4',bd:'#243044',pr:'#3CC7B4',op:'#06201C',ac:'#FF7A5C',vf:'#33405A',s:['#4D8DF7','#E86A22','#14A88F']}},
+ {id:'oscila',name:'Oscila',mark:'osc',fd:"'Sora',system-ui,sans-serif",fb:"'Inter',system-ui,sans-serif",fm:"'JetBrains Mono',ui-monospace,monospace",fonts:'Sora 600 · Inter · JetBrains Mono',
+  en:'Math and physics you can move.',es:'Matemáticas y física que puedes mover.',
+  note:'Spanish for "it oscillates". English speakers read it as oscillate.',
+  who:'Advanced high-school and first-year university students, built for short video. Warm, energetic.',
+  doms:[['oscila.app',1],['oscila.com',0],['getoscila.com',1],['oscilalab.com',1]],
+  plus:'Short, easy to say in both languages, and works as a social handle.',
+  minus:'The .com is registered, so the site would live on oscila.app. A similarly named sleep app, Oscillia, exists.',
+  L:{bg:'#FBF8F4',sf:'#FFFFFF',tx:'#1C1633',mu:'#5E5873',bd:'#E7E1EC',pr:'#5B3FD6',op:'#FFFFFF',ac:'#C93A26',vf:'#D5CEDF',s:['#6A4CE2','#E5533D','#00A888']},
+  D:{bg:'#110E1D',sf:'#1B1730',tx:'#F1EEF9',mu:'#A59FBF',bd:'#2E2848',pr:'#A596FF',op:'#160F33',ac:'#FF7A63',vf:'#3D365C',s:['#8E7CF5','#F06650','#12AD8C']}},
+ {id:'atractora',name:'Atractora',mark:'atr',fd:"'Fraunces',Georgia,serif",fb:"'Source Sans 3',system-ui,sans-serif",fm:"'Source Code Pro',ui-monospace,monospace",fonts:'Fraunces 600 · Source Sans 3 · Source Code Pro',
+  en:'The lab for systems that change.',es:'El laboratorio de los sistemas que cambian.',
+  note:'Built on attractor (atractor), the dynamical-systems idea at the heart of the flagship lab.',
+  who:'Science, engineering and biology students who model change. Curious and deep, with Latin American roots.',
+  doms:[['atractora.com',1],['atractora.app',1]],
+  plus:'Both domains available. Ties the brand to the dynamical-systems flagship.',
+  minus:'Reads Spanish-first while English is the default, and the standard Spanish term is atractor, so some people will misspell it.',
+  L:{bg:'#F5F6F0',sf:'#FFFFFF',tx:'#11201C',mu:'#52615C',bd:'#DCE2DA',pr:'#0B6B52',op:'#FFFFFF',ac:'#B0306E',vf:'#C8D2CC',s:['#0B8F6A','#D9480F','#5B4BD6']},
+  D:{bg:'#07110F',sf:'#0F1C19',tx:'#E3EEE9',mu:'#8FA39B',bd:'#1F332E',pr:'#3DD6A5',op:'#04140F',ac:'#F072B0',vf:'#2B423B',s:['#17A67E','#EA6630','#8C7CF0']}},
+ {id:'phasorama',name:'Phasorama',mark:'iso',fd:"'Unbounded',system-ui,sans-serif",fb:"'Atkinson Hyperlegible',system-ui,sans-serif",fm:"'DM Mono',ui-monospace,monospace",fonts:'Unbounded 600 · Atkinson Hyperlegible · DM Mono',
+  en:'Every equation, in motion.',es:'Cada ecuación, en movimiento.',
+  note:'Phase plus panorama. The Spanish spelling, fasorama, can redirect to it. Shown here with the Isoclina mark, as chosen.',
+  who:'Curious learners from high school to university. The most show-like option: playful but exact.',
+  doms:[['phasorama.com',1],['phasorama.app',1],['fasorama.com',1],['fasorama.app',1]],
+  plus:'All four domains, in both spellings, are available. Memorable and strong in video titles.',
+  minus:'The -orama suffix can feel retro or gimmicky, and phasor is an engineering term few students know.',
+  L:{bg:'#FFFCF6',sf:'#FFFFFF',tx:'#211B15',mu:'#6B6157',bd:'#EAE2D6',pr:'#1F4FC4',op:'#FFFFFF',ac:'#B4500A',vf:'#DED4C6',s:['#2457C9','#E0730E','#BE3D8C']},
+  D:{bg:'#13100C',sf:'#1E1A15',tx:'#F6F0E7',mu:'#B5AA9B',bd:'#352E25',pr:'#7FA6FF',op:'#0D1630',ac:'#FF9A4D',vf:'#40382D',s:['#4A7FE8','#E07A18','#D6559F']}}
+];
+
+const marks={
+ iso:'<path d="M5 30 L15 18 M17 30 L27 18 M29 30 L39 18" stroke-width="3.5" stroke-linecap="round"/><path d="M4 12 C14 4 30 4 40 12" stroke-width="2" stroke-linecap="round" opacity=".55"/>',
+ osc:'<path d="M3 22 C9 4 15 4 21 22 S33 40 41 22" stroke-width="3.5" stroke-linecap="round" fill="none"/>',
+ atr:'<path d="M22 22 m0 -2 a2 2 0 1 1 -2 2 a5 5 0 1 1 5 5 a9 9 0 1 1 -9 -9 a13 13 0 1 1 13 13" stroke-width="3" stroke-linecap="round" fill="none"/>',
+ pha:'<circle cx="22" cy="22" r="17" stroke-width="3" fill="none"/><path d="M22 22 L34 10 M27 10 H34 V17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vars=(p,c)=>Object.entries(c).filter(([k])=>k!=='s').map(([k,v])=>`--${p}-${k}:${v}`).join(';');
+const roles=[['bg','Ground'],['sf','Surface'],['tx','Ink'],['mu','Muted'],['pr','Primary'],['ac','Accent']];
+const EQ='\\ddot{x}-\\mu\\,(1-x^{2})\\,\\dot{x}+x=0';
+const panel=(b,m)=>{const c=b[m];return `<div class="panel" style="${vars('p',c)}">
+  <h4>${m==='L'?'Light theme':'Dark theme'}</h4>
+  <canvas data-b="${b.id}" data-m="${m}" role="img" aria-label="${esc(b.name)} ${m==='L'?'light':'dark'} theme: Van der Pol phase portrait, three trajectories converging to a limit cycle around an unstable equilibrium"></canvas>
+  <div class="spec"><p class="d">Van der Pol oscillator</p><p class="eq" data-tex>x'' − μ(1 − x²)x' + x = 0</p>
+  <p class="b">Three starting points, one destination: every trajectory settles onto the same limit cycle.</p>
+  <p class="m">μ = 1.50 · dt = 0.002 · t = 0 → 20</p></div>
+  <div class="ui"><span class="cta">Start experimenting</span><span class="lnk">Open video mode</span></div>
+  <ul class="sw">${roles.map(([k,n])=>`<li><i style="background:${c[k]}"></i><div><span>${n}</span><code>${c[k]}</code></div></li>`).join('')}${c.s.map((h,i)=>`<li><i style="background:${h}"></i><div><span>Series ${i+1}</span><code>${h}</code></div></li>`).join('')}</ul>
+ </div>`;};
+document.getElementById('brands').innerHTML=B.map(b=>`<section class="band brand" id="${b.id}" style="${vars('b',b.L)};--fd:${b.fd};--fb:${b.fb};--fm:${b.fm}">
+ <div class="wrap">
+  <div class="id">
+   <div>
+    <h2 class="word"><svg viewBox="0 0 44 44" stroke="${b.L.pr}" fill="none" aria-hidden="true">${marks[b.mark]}</svg>${esc(b.name)}</h2>
+    <p class="pos">${esc(b.en)}</p><p class="pos es" lang="es">${esc(b.es)}</p>
+    <p class="note">${esc(b.note)}</p>
+   </div>
+   <div class="facts">
+    <div><h3>Audience and voice</h3><p>${esc(b.who)}</p></div>
+    <div><h3>Domains</h3><div class="doms">${b.doms.map(([d,ok])=>`<span class="${ok?'ok':'no'}">${esc(d)}</span>`).join('')}</div></div>
+    <div><h3>Type</h3><p>${esc(b.fonts)}</p></div>
+    <div><h3>Strength</h3><p>${esc(b.plus)}</p></div>
+    <div><h3>Risk</h3><p>${esc(b.minus)}</p></div>
+   </div>
+  </div>
+  <div class="modes">${panel(b,'L')}${panel(b,'D')}</div>
+ </div></section>`).join('');
+document.getElementById('lock').innerHTML=[['#FFFCF6','#1F4FC4','#211B15'],['#13100C','#7FA6FF','#F6F0E7']].map(([bg,pr,tx])=>`<div style="background:${bg};color:${tx}"><svg viewBox="0 0 44 44" stroke="${pr}" fill="none" aria-hidden="true">${marks.iso}</svg>Phasorama</div>`).join('');
+document.getElementById('nav').insertAdjacentHTML('afterbegin',B.map(b=>`<a href="#${b.id}">${esc(b.name)}</a>`).join(''));
+if(window.katex)for(const e of document.querySelectorAll('[data-tex]')){try{katex.render(EQ,e,{throwOnError:false})}catch(_){}}
+
+/* ---- Simulation following the sim-core contract ----
+   simulate(config): fixed-step RK4, precomputed ahead of time, uses only + - * / on float64 → bit-identical everywhere.
+   draw(ctx, run, k, view, theme): pure; reads nothing from the page, the clock or the DOM. */
+const vdp={
+ id:'van-der-pol',version:'0.1.0',
+ simulate(cfg){
+  const {mu,dt,substeps,frames,starts}=cfg,n=frames+1,h=dt/2,f=(x,y)=>[y,mu*(1-x*x)*y-x];
+  const traj=starts.map(([x0,y0])=>{const o=new Float64Array(2*n);let x=x0,y=y0;o[0]=x;o[1]=y;
+   for(let k=1;k<n;k++){for(let s=0;s<substeps;s++){
+    const [a1,b1]=f(x,y),[a2,b2]=f(x+h*a1,y+h*b1),[a3,b3]=f(x+h*a2,y+h*b2),[a4,b4]=f(x+dt*a3,y+dt*b3);
+    x+=dt*(a1+2*a2+2*a3+a4)/6;y+=dt*(b1+2*b2+2*b3+b4)/6;}
+    o[2*k]=x;o[2*k+1]=y;}
+   return o;});
+  return {cfg,frames:n,traj};
+ },
+ draw(ctx,run,k,v,th){
+  const {w,h}=v,sx=w/(v.x1-v.x0),sy=h/(v.y1-v.y0),X=x=>(x-v.x0)*sx,Y=y=>h-(y-v.y0)*sy,mu=run.cfg.mu;
+  ctx.fillStyle=th.sf;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle=th.bd;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),h);ctx.stroke();
+  const step=Math.max(26,w/16),r=step*0.32;ctx.strokeStyle=th.vf;ctx.lineWidth=1.4;ctx.lineCap='round';ctx.beginPath();
+  for(let py=step/2;py<h;py+=step)for(let px=step/2;px<w;px+=step){
+   const x=v.x0+px/sx,y=v.y0+(h-py)/sy,dx=y*sx,dy=-(mu*(1-x*x)*y-x)*sy,m=Math.sqrt(dx*dx+dy*dy)||1,ux=dx/m,uy=dy/m;
+   const ex=px+ux*r,ey=py+uy*r;ctx.moveTo(px-ux*r,py-uy*r);ctx.lineTo(ex,ey);
+   ctx.moveTo(ex-ux*5-uy*3.5,ey-uy*5+ux*3.5);ctx.lineTo(ex,ey);ctx.lineTo(ex-ux*5+uy*3.5,ey-uy*5-ux*3.5);}
+  ctx.stroke();
+  ctx.lineWidth=2;ctx.lineJoin='round';
+  run.traj.forEach((o,j)=>{ctx.strokeStyle=th.s[j];ctx.beginPath();ctx.moveTo(X(o[0]),Y(o[1]));for(let i=1;i<=k;i++)ctx.lineTo(X(o[2*i]),Y(o[2*i+1]));ctx.stroke();});
+  run.traj.forEach((o,j)=>{const cx=X(o[2*k]),cy=Y(o[2*k+1]);ctx.beginPath();ctx.arc(cx,cy,5,0,6.283185307179586);ctx.fillStyle=th.s[j];ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=th.sf;ctx.stroke();});
+  ctx.beginPath();ctx.arc(X(0),Y(0),5.5,0,6.283185307179586);ctx.fillStyle=th.sf;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=th.tx;ctx.stroke();
+  ctx.font=`13px ${th.fm}`;ctx.lineJoin='round';
+  const label=(t,x,y,al)=>{ctx.textAlign=al;ctx.lineWidth=4;ctx.strokeStyle=th.sf;ctx.strokeText(t,x,y);ctx.fillStyle=th.mu;ctx.fillText(t,x,y);};
+  label('unstable',X(0)+10,Y(0)+20,'left');label('equilibrium',X(0)+10,Y(0)+36,'left');
+  if(k===run.frames-1)label('limit cycle',X(1.12),Y(3.5),'left');
+ }
+};
+const run=vdp.simulate({mu:1.5,dt:0.002,substeps:25,frames:400,starts:[[0.1,0],[-3.2,4.2],[3.2,-4.2]]});
+const view={x0:-3.6,x1:3.6,y0:-4.8,y1:4.8};
+const last=run.frames-1;
+let k=last;
+const cans=[...document.querySelectorAll('canvas[data-b]')].map(el=>{const b=B.find(x=>x.id===el.dataset.b),c=b[el.dataset.m];return {el,th:{...c,fm:b.fm}};});
+const paint=c=>{const dpr=window.devicePixelRatio||1,w=c.el.clientWidth,h=c.el.clientHeight;if(!w||!h)return;
+ if(c.el.width!==Math.round(w*dpr)){c.el.width=Math.round(w*dpr);c.el.height=Math.round(h*dpr);}
+ const ctx=c.el.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);vdp.draw(ctx,run,k,{...view,w,h},c.th);};
+const paintAll=()=>cans.forEach(paint);
+const sizer=new ResizeObserver(paintAll);cans.forEach(c=>sizer.observe(c.el));
+document.fonts&&document.fonts.ready.then(paintAll);
+const still=window.matchMedia('(prefers-reduced-motion: reduce)');
+let raf=0;
+const play=()=>{cancelAnimationFrame(raf);if(still.matches){k=last;paintAll();return;}const t0=performance.now(),dur=5000;
+ const tick=now=>{k=Math.min(last,Math.floor((now-t0)/dur*last));paintAll();if(k<last)raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);};
+document.getElementById('replay').addEventListener('click',play);
+play();
+}
+</script>
+</body>
+</html>

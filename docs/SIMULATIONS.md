@@ -1,0 +1,95 @@
+# Simulations
+
+Status: **proposal for approval.** Every simulation follows the deterministic contract in
+`ARCHITECTURE.md` §3: `simulate(config)` with a fixed step, ahead of time, plus a pure `draw(ctx, run, k, view, theme)`.
+Non-ODE simulations, such as Taylor polynomials, also have a timeline: the animated parameter (order, center,
+matrix interpolation) is a deterministic function of the frame index.
+
+Tolerances below are targets. The final value per test is fixed once measured, and never loosened to make a test pass.
+
+## Phase 1: three public simulations (one per lab)
+
+They are chosen to share one story. The pendulum's small-angle approximation is the first Taylor polynomial of
+sin θ, and the pendulum's phase plane leads into chaos and the Lorenz attractor. Their pages link to each other.
+
+### 1. Taylor polynomials (Mathematics), `taylor`
+
+| | |
+|---|---|
+| Model | f ∈ {sin x, cos x, eˣ, ln(1+x), 1/(1−x), arctan x, √(1+x)}; center a; order n ≤ 20; Tₙ(x) = Σ f⁽ᵏ⁾(a)(x−a)ᵏ/k! |
+| Views | f and Tₙ together; error \|f − Tₙ\| on a log scale; radius of convergence shaded; Lagrange bound where available |
+| Teaching point | Why ln(1+x) and arctan x fail past a distance from the center: R is the distance to the nearest complex singularity (arctan at center a has R = √(1+a²)) |
+| Timeline | order grows 0 → N with a smooth morph between orders, or the center sweeps |
+| Physics link | sin θ ≈ θ, the pendulum's small-angle approximation |
+| Tests | Coefficients equal SymPy `series` exactly (rationals). Values within 1e-12 relative of mpmath inside the radius. Radii analytic. Remainder bound holds at 10⁴ sampled points. Golden hashes. |
+| Video presets | "Building sin x term by term" / "Construyendo sen x término a término"; "Why ln(1+x) breaks at x = 1" |
+
+### 2. Pendulum lab (Physics), `pendulum`
+
+| | |
+|---|---|
+| Model | θ'' = −(g/L) sin θ − γ θ', next to the linearized θ'' = −(g/L) θ − γ θ' |
+| Views | Swinging pendulum, θ(t) for both models, phase plane (θ, ω) with energy contours and the separatrix, energy bars (kinetic, potential, total) |
+| Integrator | RK4, dt = 1e-3 s internal, frames at 60 fps (time scale adjustable in the script) |
+| Assumptions stated on the page | point mass, rigid massless rod, no air drag except the linear γ term, uniform g |
+| Tests | (1) Linear case against the closed-form solution (underdamped, critical, overdamped). (2) Undamped nonlinear period against T = 4√(L/g)·K(m = sin²(θ₀/2)) (SciPy `ellipk`), measured from interpolated zero crossings, within 1e-8 relative. (3) Energy drift \|ΔE/E₀\| ≤ 1e-9 over 100 s when γ = 0. (4) SciPy DOP853 reference, 1e-9 relative over 20 s. (5) RK4 convergence order 4. (6) Golden hashes. Uses `dmath.sin`. |
+| Video presets | "At 170° the small-angle formula is wrong by a factor of …" (factor computed and checked, not typed in); "Swing or spin: the separatrix" |
+| Advanced mode (paid, Phase 3) | driven pendulum (chaotic) with a Poincaré section |
+
+### 3. Lorenz attractor (Dynamical systems), `lorenz`
+
+| | |
+|---|---|
+| Model | ẋ = σ(y − x), ẏ = x(ρ − z) − y, ż = xy − βz; defaults σ = 10, ρ = 28, β = 8/3 |
+| Views | 3D trajectory (Canvas 2D projection, orbiting camera keyed to frame index), x(t), and "butterfly mode": two trajectories 10⁻⁹ apart with log₁₀\|δ(t)\| |
+| Analysis shown | Equilibria: the origin and C± = (±√(β(ρ−1)), ±√(β(ρ−1)), ρ−1). Jacobian eigenvalues at each, with stability. ρ slider showing the pitchfork at ρ = 1 and the Hopf value ρ_H = σ(σ+β+3)/(σ−β−1) ≈ 24.74 |
+| Integrator | RK4, dt = 1e-3 internal. The right-hand side is only + − ×, so it is bit-identical on every engine even without `dmath` |
+| Tests | (1) Equilibria analytic. (2) Eigenvalues within 1e-12 of `numpy.linalg.eigvals`. (3) The computed real part of the C± eigenvalue pair crosses zero at ρ_H. (4) Short horizon only (t ≤ 5) against SciPy DOP853, 1e-8 relative. (5) The divergence slope in butterfly mode is compared with our own SciPy estimate (±5%), never a literature constant. (6) Golden hashes and cross-engine hashes. |
+| Video presets | "Two butterflies 10⁻⁹ apart" / "Dos mariposas separadas por 10⁻⁹"; "ρ from 10 to 28: from rest to chaos" (ρ animated by the script) |
+| Advanced mode (paid) | Lorenz map (successive z maxima), Lyapunov estimate, ρ sweep |
+
+## Phase 2: five more, for eight in total
+
+| # | Simulation | Lab | Why it's here | Verification |
+|---|---|---|---|---|
+| 4 | **Linear systems and the trace–determinant plane** (`linear-2d`) | Dynamical systems | Core of every ODE course: drag a point in the (τ, Δ) plane and watch the phase portrait become a saddle, node, spiral or center. Eigenvectors drawn. | Matrix exponential vs SciPy `expm`; classification boundaries τ² = 4Δ, Δ = 0, τ = 0; eigenpairs vs NumPy |
+| 5 | **Predator–prey (Lotka–Volterra)** with optional logistic prey (`lotka-volterra`) | Dynamical systems / biology | Ecology interpretation (your biomedical background). Closed orbits become a stable spiral when prey are self-limiting. | Conserved V = δx − γ ln x + βy − α ln y drift ≤ 1e-9 (classic); small-oscillation period 2π/√(αγ); SciPy reference |
+| 6 | **Driven damped oscillator and resonance** (`driven-oscillator`) | Physics | Resonance curve, phase lag, Q factor, transients vs steady state | Steady-state amplitude F₀/m / √((ω₀² − ω²)² + (γω)²) and phase analytic; transient closed form; energy balance |
+| 7 | **Matrices as transformations** (`linear-maps`) | Mathematics (linear algebra) | The grid and unit circle morph from I to A; the determinant is the area; eigenvectors stay on their own line. Prepares #4. | Eigenpairs and determinant vs NumPy; exact endpoints of the morph |
+| 8 | **Riemann sums and numerical integration** (`riemann`) | Mathematics (integrals) | Left, right, midpoint, trapezoid and Simpson rules, with an error-vs-n log-log plot; physics link: work from a variable force | Exact integrals from SymPy; measured convergence slopes 1, 2, 2, 4 |
+| stretch | **SIR epidemic model** (`sir`) | Dynamical systems / biology | R₀, herd-immunity threshold, final size | Final-size relation ln s∞ = R₀(s∞ − 1) (for s₀ ≈ 1); conservation S + I + R = 1 |
+
+Balance after Phase 2: 3 mathematics (Taylor, linear maps, Riemann), 2 physics (pendulum, driven oscillator),
+3 dynamical systems (Lorenz, linear 2D, Lotka–Volterra), plus SIR if time allows.
+
+## Rules every simulation follows
+
+- **Parameters** have a zod schema with physical ranges that keep the fixed step accurate. Out-of-range values cannot be entered. RK4 is explicit, so stiff regimes are excluded by range, not hidden.
+- **Colors**: at most three colored series per plot. The vector field is neutral gray. Stable equilibria are filled markers and unstable ones hollow.
+- **Explanation page** (MDX, en + es): what you see, the equations (KaTeX), assumptions and limits, a worked example, the link to the other labs, and a "How we tested this" box listing the checks above.
+- **Quiz** (YAML, en + es): 4–6 questions. Every answer is verified by `/science` (SymPy or a numerical check), and every wrong option carries its own explanation.
+- **Public SEO page** per language with a free demo, a short explanation and a sign-up call to action.
+- **Video presets**: 2–3 scripts per simulation, with captions in both languages.
+
+### Quiz format (sketch)
+
+```yaml
+id: pendulum-1
+version: 1
+sim: pendulum
+questions:
+  - id: q1
+    type: numeric
+    prompt:
+      en: "A 1.00 m pendulum swings with small amplitude on Earth (g = 9.81 m/s²). What is its period, in seconds?"
+      es: "Un péndulo de 1,00 m oscila con amplitud pequeña en la Tierra (g = 9,81 m/s²). ¿Cuál es su período, en segundos?"
+    answer: { value: 2.006, rel_tol: 0.005 }
+    verify: { sympy: "2*pi*sqrt(L/g)", subs: { L: 1.0, g: 9.81 } }   # checked by science/tests/test_quizzes.py
+    feedback:
+      - match: { value: 0.319, rel_tol: 0.01 }     # forgot the 2π
+        en: "That is √(L/g) alone. The period of one full swing is 2π√(L/g)."
+        es: "Eso es solo √(L/g). El período de una oscilación completa es 2π√(L/g)."
+      - match: { value: 19.68, rel_tol: 0.01 }     # used g/L instead of L/g: 2π·√9.81
+        en: "Check the ratio: the period grows with length, so L goes on top: 2π√(L/g)."
+        es: "Revisa la razón: el período crece con la longitud, así que L va arriba: 2π√(L/g)."
+```

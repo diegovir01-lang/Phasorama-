@@ -1,0 +1,57 @@
+# Decisions
+
+One entry per decision: what, why, consequences. Newest last. Status is **accepted** (you decided or approved),
+**proposed** (waiting for you) or **pending** (needs information or a choice from you).
+
+---
+
+## ADR-000 · Brand: Phasorama with the slope-field mark · accepted · 2026-12-14
+- **Decision:** the name is **Phasorama** (Spanish spelling *fasorama* can redirect). The mark is the one first drawn for the Isoclina option: three parallel slope segments under an arc. Palette and type stay Phasorama's: Unbounded 600 (display), Atkinson Hyperlegible (body), DM Mono (numbers), and KaTeX for math.
+- **Domains:** phasorama.com, phasorama.app, fasorama.com and fasorama.app had no registration record on 2026-12-14 (Verisign and Google Registry RDAP). Not registered yet; that's an action for you.
+- **To do before public launch:** a formal trademark search at SIC (Colombia), USPTO and WIPO, classes 9, 41 and 42.
+- **Tokens:** `docs/brand/BRAND.md`. Board: `docs/brand/brand-options.html`.
+
+## ADR-001 · Deterministic simulation contract · accepted (your rule) · 2026-12-14
+- **Decision:** each simulation is precomputed with a fixed time step by a pure `simulate(config)`, and drawn by a pure `draw(ctx, run, k, view, theme)` with no dependency on the page, sliders or Web Workers. Same script + same sim version → same frames.
+- **Interpretation:** `draw` receives the precomputed run (read-only) plus frame index `k`, so trails and history can be drawn without breaking purity.
+- **Guarantee levels:** bit-identical states everywhere; identical draw-call streams; identical pixels for a given renderer (browsers anti-alias differently).
+- **Consequences:** `dmath` (pure-JS transcendental functions), seeded PRNG, no clock or DOM in sim packages, enforced by tsconfig (no DOM lib) and ESLint; golden hashes in CI; a version bump for any numeric or visual change; saved experiments, share links and video scripts are all the same JSON.
+
+## ADR-002 · Fixed-step integrators; adaptive Dormand–Prince deferred · accepted · 2026-12-14
+- **Why:** ADR-001 requires fixed steps in timelines. SciPy already supplies adaptive reference solutions for tests. Less code to maintain.
+- **Consequence:** RK4 (default) and velocity Verlet. Parameter ranges in each zod schema keep the step accurate and exclude stiff regimes. Revisit if the custom-system explorer needs step-size control.
+
+## ADR-003 · Canvas 2D for all simulations, including 3D curves; no Plotly · accepted · 2026-12-14
+- **Why:** Plotly is several MB, not deterministic frame by frame, and can't be called from a pure `draw(ctx…)`.
+- **Consequence:** a small projection helper in sim-core. Revisit for surface plots (multivariable calculus, Phase 4).
+
+## ADR-004 · Web Workers belong to the app layer · accepted · 2026-12-14
+- **Why:** typical runs take about a millisecond, and sim-core must not depend on workers (ADR-001).
+- **Consequence:** the app sends heavy jobs (sweeps, bifurcation diagrams, long chaotic runs) to a worker. Results are identical because the same pure function runs.
+
+## ADR-005 · Monorepo with pnpm workspaces, no Turborepo · accepted · 2026-12-14
+- `apps/web`, `packages/{sim-core, sims, brand, render-node}`, `content/`, `science/`, `supabase/`. Turborepo only if build times hurt.
+
+## ADR-006 · Privacy notice and consent from Phase 1 · accepted · 2026-12-14
+- **Why:** the waitlist collects personal data; Law 1581 requires prior, express and informed authorization.
+- **Consequence:** a short data-treatment notice and unticked consent checkbox in week 3. Full Terms and Privacy Policy in Phase 3.
+
+## ADR-007 · Entitlements in SQL, plans as configuration · accepted · 2026-12-14
+- `plans` / `plan_entitlements` / `plan_prices` tables, and `current_plan()`, `has_feature()` and `feature_quota()` used inside RLS policies and server actions. Verified with 21 PGlite checks (`docs/database/`).
+
+## ADR-008 · Frame-exact offline video export · accepted · 2026-12-14
+- Phase 1: a Node CLI (`@napi-rs/canvas` + ffmpeg) renders `k = 0…N` from a script. Phase 2: in-browser export with WebCodecs + Mediabunny. No real-time screen capture.
+
+---
+
+## Pending decisions (yours)
+
+| Id | Decision | Needed by | My recommendation |
+|---|---|---|---|
+| P-1 | Vercel plan at public launch: Vercel's docs restrict Hobby to non-commercial use | Week 3 | Pro from public launch, or ask Vercel support whether a pre-revenue waitlist counts as commercial |
+| P-2 | Payment provider | Week 20 | A merchant of record (Paddle or Polar); Wompi later for local COP methods if the data asks for it |
+| P-3 | Prices | Week 24 | US$7.99/month or US$59/year globally; US$29/year in Latin America (see ROADMAP) |
+| P-4 | Analytics provider | Week 3 | Umami Cloud (cookieless, free tier; verify its current limit) |
+| P-5 | Email provider for the beta invite and receipts beyond the payment provider's own | Week 22 | Decide then; several have free tiers |
+| P-6 | Free plan sharing | Phase 2 | Free sharing of unlisted links (growth loop), public gallery for Pro |
+| P-7 | ~~Approve the architecture to start Phase 1~~ | — | **Resolved 2026-12-14**: architecture approved (ADR-002 to ADR-008 accepted). The database schema stays a draft until the `waitlist` migration in week 3; the simulation list and roadmap can be adjusted at any phase gate |

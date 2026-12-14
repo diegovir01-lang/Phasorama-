@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+.next/
+out/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.venv/
+*.egg-info/
+docs/database/package.json
+docs/database/package-lock.json
