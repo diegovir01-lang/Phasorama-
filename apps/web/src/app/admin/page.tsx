@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BarChart } from "@/components/admin/BarChart";
+import { OwnVisits } from "@/components/admin/OwnVisits";
 import { MIN_PASSWORD } from "@/lib/admin-auth";
 import { change, summarizeWaitlist, type Count } from "@/lib/admin-data";
 import { adminState, readUmami, readWaitlist } from "@/lib/admin-sources";
@@ -75,6 +76,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       </Section>
 
       <Section title={`Visitas (últimos ${days} días)`}>
+        <OwnVisits />
         {umami.state === "missing" && (
           <div className="rounded-xl border border-border bg-surface p-4 text-sm">
             <p>Las visitas, las páginas más vistas, los países y las acciones (play, ejemplos) están en Umami.</p>
