@@ -35,7 +35,7 @@ export function controllerComplete(controller: Controller | null): controller is
 }
 
 /** Set to true only when the owner approves the privacy notice and the consent text. */
-export const LEGAL_APPROVED = true;
+export const LEGAL_APPROVED = false;
 
 /** Whether the privacy page and the waitlist form may be shown in this build. */
 export function legalLive(vercelEnv: string | undefined, approved = LEGAL_APPROVED, controller: Controller | null = CONTROLLER): boolean {
