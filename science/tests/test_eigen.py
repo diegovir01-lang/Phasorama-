@@ -11,8 +11,16 @@ from phasorama_science.references import path_for
 
 
 def test_fixture_is_reproducible() -> None:
-    stored = json.loads(path_for("eigen").read_text())
-    assert stored["cases"] == build()["cases"]
+    # The matrices come from NumPy's seeded PCG64 and must match bit for bit. The eigenvalues come from
+    # LAPACK, whose last bits depend on the CPU and BLAS kernels, so they are compared within 1e-13.
+    stored = json.loads(path_for("eigen").read_text())["cases"]
+    fresh = build()["cases"]
+    assert len(stored) == len(fresh)
+    for old, new in zip(stored, fresh, strict=True):
+        assert (old["n"], old.get("label"), old["m"]) == (new["n"], new.get("label"), new["m"])
+        a, b = np.array(old["eig"]), np.array(new["eig"])
+        assert a.shape == b.shape
+        assert float(np.max(np.abs(a - b))) <= 1e-13 * max(1.0, float(np.max(np.abs(a))))
 
 
 def test_eigenvalues_are_roots_of_the_characteristic_polynomial() -> None:
