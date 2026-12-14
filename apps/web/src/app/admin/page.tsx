@@ -33,7 +33,7 @@ async function load(days: number) {
 export default async function AdminPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const state = await adminState();
   const params = await searchParams;
-  if (state === "unconfigured") return <Unconfigured />;
+  if (state === "unconfigured") return <Unconfigured short={Boolean(process.env.ADMIN_PASSWORD)} />;
   if (state === "out") return <Login failed={params.error === "1"} />;
 
   const days = PERIODS.find((p) => String(p) === params.dias) ?? 30;
@@ -244,12 +244,23 @@ function Login({ failed }: { failed: boolean }) {
   );
 }
 
-function Unconfigured() {
+/** Says whether the password is missing or too short, never anything else about it. */
+function Unconfigured({ short }: { short: boolean }) {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5">
       <h1 className="font-display text-2xl font-semibold">Panel de Phasorama</h1>
       <p className="mt-4">
-        El panel está apagado: falta la variable <code>ADMIN_PASSWORD</code> (al menos {MIN_PASSWORD} caracteres) en este despliegue. Se configura en Vercel, en Settings → Environment Variables.
+        El panel está apagado:{" "}
+        {short ? (
+          <>
+            la variable <code>ADMIN_PASSWORD</code> existe, pero tiene menos de {MIN_PASSWORD} caracteres.
+          </>
+        ) : (
+          <>
+            este despliegue no tiene la variable <code>ADMIN_PASSWORD</code>.
+          </>
+        )}{" "}
+        Se configura en Vercel, en Settings → Environment Variables (Production), y se aplica al volver a publicar.
       </p>
     </main>
   );
