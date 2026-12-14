@@ -19,11 +19,11 @@ import { z } from "zod";
  */
 export const schema = z.strictObject({
   /** Gravitational acceleration, m/s² (the Moon is 1.62, Earth 9.81, Jupiter 24.79). */
-  g: z.number().min(1).max(25).meta({ step: 0.01 }),
+  g: z.number().min(1).max(25).meta({ step: 0.01, unit: "m/s²" }),
   /** Rod length, m. */
-  L: z.number().min(0.1).max(5).meta({ step: 0.05 }),
+  L: z.number().min(0.1).max(5).meta({ step: 0.05, unit: "m" }),
   /** Damping rate, s⁻¹. */
-  gamma: z.number().min(0).max(8).meta({ step: 0.05 }),
+  gamma: z.number().min(0).max(8).meta({ step: 0.05, unit: "s⁻¹" }),
 });
 export type PendulumParams = z.infer<typeof schema>;
 

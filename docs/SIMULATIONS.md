@@ -34,7 +34,7 @@ sin θ, and the pendulum's phase plane leads into chaos and the Lorenz attractor
 | Assumptions stated on the page | point mass, rigid massless rod, no air drag except the linear γ term, uniform g |
 | Tests | (1) Linear case against the closed-form solution (underdamped, critical, overdamped). (2) Undamped nonlinear period against T = 4√(L/g)·K(m = sin²(θ₀/2)) (SciPy `ellipk`), measured from interpolated zero crossings, within 1e-8 relative. (3) Energy drift \|ΔE/E₀\| ≤ 1e-9 over 100 s when γ = 0. (4) SciPy DOP853 reference, 1e-9 relative over 20 s. (5) RK4 convergence order 4. (6) Golden hashes. Uses `dmath.sin`. |
 | Video presets | "At 170° the small-angle formula is wrong by a factor of 2.44" (computed from K and checked against SciPy, not typed in); "Swing or spin: the separatrix" |
-| Status | Module, references and tests done (week 4a, ADR-017); public page next (week 4b) |
+| Status | Done (week 4): module, references and tests (ADR-017); public page `/en/simulations/pendulum`, `/es/simulaciones/pendulo` with the worked example and the checks listed (ADR-019) |
 | Advanced mode (paid, Phase 3) | driven pendulum (chaotic) with a Poincaré section |
 
 ### 3. Lorenz attractor (Dynamical systems), `lorenz`

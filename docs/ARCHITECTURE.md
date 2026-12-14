@@ -18,7 +18,7 @@ The same module runs in the browser, in tests and in a future video tool.
 | Simulations | `packages/sim-core` (contract, numerics, drawing primitives) + `packages/sims` (one folder per simulation) | Pure TS, **no DOM**, deterministic. See §3. |
 | Rendering | Canvas 2D for everything, including 3D curves (own projection) | One renderer that the draw contract can target anywhere. Plotly dropped (§2). |
 | Science | `/science` (Python): pytest, NumPy, SciPy, SymPy, mpmath | Generates reference JSON fixtures that the TS tests compare against, and verifies quiz answers. |
-| Analytics | Cookieless analytics (Umami Cloud proposed) + custom events | No cookie banner needed. Provider to confirm (pending decision P-4). |
+| Analytics | Umami Cloud, cookieless, + custom events (ADR-018) | No cookie banner needed. Loads only in production when `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` is set. |
 | Payments | Provider-agnostic `BillingProvider` interface, webhook-driven `subscriptions` table | Provider undecided (pending decision P-2, Phase 3). |
 
 Not used until real usage demands it: Redis, Docker in production, microservices, FastAPI.

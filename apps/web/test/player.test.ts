@@ -12,11 +12,15 @@ import {
   controlsFromSchema,
   FONT_MONO,
   FONT_SANS,
+  initialControlsFor,
+  initialValues,
   keyToAction,
   MAX_TICK_SECONDS,
   playerReducer,
+  stepDecimals,
   themeFromCss,
   type PlayerState,
+  withInitial,
 } from "../src/lib/player";
 
 describe("clock → frame", () => {
@@ -170,4 +174,56 @@ describe("simulation messages", () => {
       expect(t("sims.pendulum.describe", { ...values, moving: "yes", omega0: "6.10" })).toContain("6.10");
     });
   }
+});
+
+describe("starting-state controls", () => {
+  const [theta, omega] = pendulum.initialControls!;
+
+  it("reads units from the schema and the module", () => {
+    expect(controlsFromSchema(pendulum.schema).map((c) => (c.kind === "range" ? c.unit : undefined))).toEqual(["m/s²", "m", "s⁻¹"]);
+    expect(initialControlsFor(pendulum.initialControls, [[0, 0]])).toEqual([
+      { key: "theta0", kind: "range", min: -179, max: 179, step: 1, unit: "°" },
+      { key: "omega0", kind: "range", min: -30, max: 30, step: 0.1, unit: "rad/s" },
+    ]);
+  });
+
+  it("offers controls only for trajectories the run has", () => {
+    const second = { ...theta!, key: "theta1", traj: 1 };
+    expect(initialControlsFor([theta!, second], [[0, 0]]).map((c) => c.key)).toEqual(["theta0"]);
+    expect(initialControlsFor([theta!, second], [[0, 0], [1, 0]]).map((c) => c.key)).toEqual(["theta0", "theta1"]);
+    expect(initialControlsFor(undefined, [[0, 0]])).toEqual([]);
+  });
+
+  it("counts a step's decimals", () => {
+    expect([1, 0.1, 0.05, 0.25, 2.5, 1e-7, 1.5e-7, 100].map(stepDecimals)).toEqual([0, 1, 2, 2, 1, 7, 8, 0]);
+  });
+
+  it("shows the state in display units, rounded to the step, without -0", () => {
+    const values = initialValues(pendulum.initialControls, [[(170 * Math.PI) / 180, -1e-12]]);
+    expect(values).toEqual({ theta0: 170, omega0: 0 });
+    expect(Object.is(values.omega0, -0)).toBe(false);
+    expect(initialValues(pendulum.initialControls, [[0.1, 6.149]])).toEqual({ theta0: 6, omega0: 6.1 });
+    expect(initialValues(pendulum.initialControls, [])).toEqual({});
+  });
+
+  it("sets one component from its display value and leaves the rest untouched", () => {
+    const start = [[1, 2], [3, 4]];
+    const next = withInitial(start, theta!, 90);
+    expect(next[0]![0]).toBeCloseTo(Math.PI / 2, 15);
+    expect(next[0]![1]).toBe(2);
+    expect(next[1]).toEqual([3, 4]);
+    expect(next[1]).not.toBe(start[1]);
+    expect(start).toEqual([[1, 2], [3, 4]]);
+    expect(withInitial(start, omega!, -2.5)).toEqual([[1, -2.5], [3, 4]]);
+  });
+
+  it("round-trips every preset: display values set back give the same state to within a step", () => {
+    for (const preset of Object.values(pendulum.presets)) {
+      const initial = preset.initial!;
+      const values = initialValues(pendulum.initialControls, initial);
+      let back = initial.map((s) => [...s]);
+      for (const c of initialControlsFor(pendulum.initialControls, initial)) back = withInitial(back, pendulum.initialControls!.find((x) => x.key === c.key)!, values[c.key]!);
+      back.forEach((s, i) => s.forEach((v, j) => expect(Math.abs(v - initial[i]![j]!)).toBeLessThan(1e-12)));
+    }
+  });
 });

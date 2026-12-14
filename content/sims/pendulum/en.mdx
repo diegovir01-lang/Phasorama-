@@ -1,0 +1,75 @@
+{/* Pendulum lab article (English). Every number comes from a Value component; the values are computed in apps/web/src/content/sim-pages.ts. */}
+
+## What you are looking at
+
+Two pendulums start from the same place. The solid one follows the full equation of motion. The dashed one, with the hollow bob, follows the small-angle approximation that most textbooks use. The bars under them show the kinetic energy K, the potential energy U and their sum E, each as a fraction of the starting energy.
+
+The middle panel plots the angle θ against time. The bottom panel is the phase plane: angle across, angular velocity ω up. Each faint curve is a path of constant energy. The closed ovals are swings, the wavy lines at the top and bottom are turns over the top, and the curve between them, which runs through the upright position, is the separatrix.
+
+Try this: choose <Preset name="swing-or-spin" />. Both pendulums start at the bottom, one pushed at <Value of="push1" /> and the other at <Value of="push2" />. The speed that reaches the top exactly is $2\sqrt{g/L} =$ <Value of="separatrixSpeed" />, and the two pushes fall on either side of it.
+
+## The equations
+
+For a point mass on a rigid, massless rod of length $L$, under gravity $g$ and with a damping rate $\gamma$, Newton's second law for rotation gives
+
+$$
+\ddot\theta = -\frac{g}{L}\sin\theta - \gamma\,\dot\theta .
+$$
+
+When $\theta$ stays small, $\sin\theta \approx \theta$ and the equation becomes linear. Without damping, its solution repeats every $T_0$:
+
+$$
+\ddot\theta = -\frac{g}{L}\,\theta - \gamma\,\dot\theta ,
+\qquad
+T_0 = 2\pi\sqrt{\frac{L}{g}} .
+$$
+
+Without damping, the energy per unit mass stays constant:
+
+$$
+E = \tfrac12 L^2\dot\theta^{\,2} + gL\,(1-\cos\theta) .
+$$
+
+With $E < 2gL$ the pendulum swings back and forth; with $E > 2gL$ it goes over the top. A swing released from rest at an angle $\theta_0$ takes
+
+$$
+T = 4\sqrt{\frac{L}{g}}\;K(m), \qquad m = \sin^2\frac{\theta_0}{2},
+$$
+
+where $K$ is the complete elliptic integral of the first kind, $K(m) = \int_0^{\pi/2} \frac{d\varphi}{\sqrt{1-m\sin^2\varphi}}$. For small angles $K(m)$ is close to $\pi/2$, and $T$ is close to $T_0$.
+
+## Assumptions and limits
+
+- The rod is rigid and massless and the bob is a point. A real pendulum's rod and bob have their own moment of inertia, which makes the period a little longer.
+- Damping is proportional to the angular velocity. Air drag on a fast bob grows more like the square of the speed, and friction at the pivot behaves differently again.
+- Gravity is uniform and the pivot stays still. A pivot that is shaken can make the motion chaotic; that is a different simulation.
+- The computer solves the equation in small fixed steps (the fourth-order Runge–Kutta method, <Value of="presetStep" /> per step in the presets). The error this adds is far too small to see; the checks at the end of this page measure it.
+
+## Worked example: how wrong is the small-angle formula?
+
+Take a pendulum 1 m long on Earth, $g = 9.81\ \mathrm{m/s^2}$, released from rest at 170°.
+
+1. The small-angle formula gives $T_0 = 2\pi\sqrt{L/g} =$ <Value of="T0" />.
+2. The exact formula needs $m = \sin^2 85^\circ =$ <Value of="m170" />, and then $K(m) =$ <Value of="K170" />.
+3. So $T = 4\sqrt{L/g}\,K(m) =$ <Value of="T170" />: <Value of="ratio170" /> times $T_0$.
+
+That is what the <Preset name="large" /> preset shows: the dashed pendulum completes more than two swings while the real one completes one. Repeat the calculation at 10° and the ratio is <Value of="ratio10" />, an error of <Value of="error10" />. That is why the small-angle formula serves a pendulum clock so well and fails for a pendulum near the top.
+
+## Where this leads
+
+Replacing $\sin\theta$ with $\theta$ keeps only the first term of a Taylor series; the Taylor lab, coming soon, shows how far one term reaches. The separatrix, the saddle at the top and the center at the bottom are the vocabulary of the Dynamical Systems lab, which begins with the Van der Pol oscillator on the home page.
+
+<Checks>
+
+## How we tested this
+
+These checks run automatically on every change to this simulation, and we publish a change only when it passes all of them.
+
+- With $\sin\theta$ replaced by $\theta$, the simulation matches the exact solution of the linear equation to within $10^{-9}$ of the largest angle, with light, critical and heavy damping.
+- The full equation matches an independent, high-accuracy solver (SciPy's DOP853 at a tolerance of $10^{-12}$) to within $10^{-9}$ of the largest value, for a damped swing and for a spin over the top.
+- The period measured in the simulation matches $4\sqrt{L/g}\,K(m)$ to within one part in $10^{8}$, for amplitudes from 1° to 179.9°.
+- Without damping, the energy changes by less than one part in $10^{9}$ over 100 seconds.
+- Halving the time step divides the error by about 16, as a fourth-order method should.
+- The same settings always draw the same frames: a fingerprint of every preset is stored and compared.
+
+</Checks>

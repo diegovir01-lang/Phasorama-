@@ -1,12 +1,24 @@
 "use client";
 
-import { formatFixed, frameTime, parseRunConfig, type AnySimModule, type Theme } from "@phasorama/sim-core";
+import { formatFixed, frameTime, parseRunConfig, type AnySimModule, type RunConfig, type Theme } from "@phasorama/sim-core";
 import { registry, type SimId } from "@phasorama/sims";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { CanvasHost, type Paint } from "./CanvasHost";
 import { ParamPanel } from "./ParamPanel";
-import { advanceFrame, controlsFromSchema, keyToAction, playerReducer, themeFromCss, type PlayerAction, type PlayerState } from "@/lib/player";
+import {
+  advanceFrame,
+  controlsFromSchema,
+  initialControlsFor,
+  initialValues,
+  keyToAction,
+  playerReducer,
+  themeFromCss,
+  withInitial,
+  type Control,
+  type PlayerAction,
+  type PlayerState,
+} from "@/lib/player";
 
 // The canvas theme comes from the CSS tokens. It is read once and again only when the color scheme changes,
 // not on every frame.
@@ -48,12 +60,31 @@ function useFontsReady(): boolean {
 
 export interface PlayerProps {
   simId: SimId;
+  /** The preset shown first. */
   preset: string;
+  /** Presets offered as buttons (labels: sims.<id>.presets.<name>). */
+  presets?: readonly string[];
+  /** The simulation page's player: starting-state controls and layer switches too. The hero shows parameters only. */
+  full?: boolean;
   autoplay?: boolean;
   /** Simulated seconds per wall-clock second. */
   speed?: number;
+  /** Classes giving the canvas box its aspect ratio; the simulation's draw adapts its layout to it. */
+  aspect?: string;
   /** Server-rendered stand-in, shown until the first frame is painted. */
   children?: ReactNode;
+}
+
+interface Setup {
+  preset: string;
+  params: Record<string, unknown>;
+  initial: number[][];
+}
+
+function setupFor(mod: AnySimModule, preset: string): Setup {
+  const base = mod.presets[preset];
+  if (!base) throw new Error(`${mod.id} has no preset ${preset}`);
+  return { preset, params: { ...mod.defaults, ...base.params }, initial: (base.initial ?? []).map((s: number[]) => [...s]) };
 }
 
 /**
@@ -61,7 +92,7 @@ export interface PlayerProps {
  * module's pure draw. Keyboard: Space/K play-pause, ← → step (Shift ×10), Home/End. With reduced motion it
  * never autoplays and opens on the last frame, the complete picture.
  */
-export function Player({ simId, preset, autoplay = false, speed = 1, children }: PlayerProps) {
+export function Player({ simId, preset, presets, full = false, autoplay = false, speed = 1, aspect = "aspect-[3/4]", children }: PlayerProps) {
   const mod: AnySimModule = registry[simId];
   const t = useTranslations();
   const locale = useLocale();
@@ -69,13 +100,13 @@ export function Player({ simId, preset, autoplay = false, speed = 1, children }:
   const theme = useCanvasTheme();
   const fonts = useFontsReady();
 
-  const base = mod.presets[preset];
-  if (!base) throw new Error(`${simId} has no preset ${preset}`);
-  const [params, setParams] = useState<Record<string, unknown>>(() => ({ ...mod.defaults, ...base.params }));
-  const config = useMemo(
-    () => parseRunConfig(mod, { simId: mod.id, simVersion: mod.version, seed: 0, ...base, params }),
-    [mod, base, params],
+  const [setup, setSetup] = useState<Setup>(() => setupFor(mod, preset));
+  const { params, initial } = setup;
+  const config = useMemo<RunConfig<unknown>>(
+    () => parseRunConfig(mod, { simId: mod.id, simVersion: mod.version, seed: 0, ...mod.presets[setup.preset], params, initial }),
+    [mod, setup.preset, params, initial],
   );
+  const [layers, setLayers] = useState<Record<string, boolean>>(() => Object.fromEntries((mod.layers ?? []).map((k: string) => [k, true])));
   const run = useMemo(() => mod.simulate(config), [mod, config]);
   // Labels drawn inside the canvas (legends), translated; a simulation without them gets an empty record.
   const canvasKey = `sims.${simId}.canvas`;
@@ -85,6 +116,8 @@ export function Player({ simId, preset, autoplay = false, speed = 1, children }:
   );
   const last = config.frames;
   const controls = useMemo(() => controlsFromSchema(mod.schema), [mod]);
+  const startControls = useMemo(() => (full ? initialControlsFor(mod.initialControls, initial) : []), [full, mod, initial]);
+  const layerControls = useMemo<Control[]>(() => (full ? (mod.layers ?? []).map((key: string) => ({ key, kind: "toggle" as const })) : []), [full, mod]);
 
   const [state, rawDispatch] = useReducer(
     (s: PlayerState, a: PlayerAction) => playerReducer(s, a, last),
@@ -95,12 +128,30 @@ export function Player({ simId, preset, autoplay = false, speed = 1, children }:
   // Autoplay once on mount unless the reader prefers reduced motion; then show the complete picture.
   // matchMedia is read here, not through `reduced`: during hydration that still holds the server's value.
   const started = useRef(false);
+  const reduced = useRef(false);
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    dispatch(prefersReduced || !autoplay ? { type: "last" } : { type: "restart" });
+    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    dispatch(reduced.current || !autoplay ? { type: "last" } : { type: "restart" });
   }, [autoplay, dispatch]);
+
+  // A new preset plays from the start (or shows the complete picture under reduced motion); a changed control
+  // shows the complete new picture at once.
+  const choosePreset = (name: string) => {
+    setSetup(setupFor(mod, name));
+    dispatch(reduced.current ? { type: "last" } : { type: "restart" });
+  };
+  const onParam = (key: string, value: unknown) => {
+    setSetup((s) => ({ ...s, params: { ...s.params, [key]: value } }));
+    dispatch({ type: "last" });
+  };
+  const onStart = (key: string, value: unknown) => {
+    const control = mod.initialControls?.find((c) => c.key === key);
+    if (!control) return;
+    setSetup((s) => ({ ...s, initial: withInitial(s.initial, control, value as number) }));
+    dispatch({ type: "last" });
+  };
 
   // Pause the clock (not the state) while the player is off screen.
   const box = useRef<HTMLDivElement>(null);
@@ -135,11 +186,11 @@ export function Player({ simId, preset, autoplay = false, speed = 1, children }:
   const paint = useCallback<Paint>(
     (ctx, width, height) => {
       if (!theme) return;
-      mod.draw(ctx, run, Math.min(state.k, last), { width, height, text: canvasText, number: { decimal, digits: 2 } }, theme);
+      mod.draw(ctx, run, Math.min(state.k, last), { width, height, layers, text: canvasText, number: { decimal, digits: 2 } }, theme);
     },
     // `fonts` is a dependency on purpose: repaint once the web fonts arrive.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [mod, run, state.k, last, decimal, theme, fonts, canvasText],
+    [mod, run, state.k, last, decimal, theme, fonts, canvasText, layers],
   );
 
   // The module formats the values its description needs; without `describe`, the parameters are offered.
@@ -162,7 +213,7 @@ export function Player({ simId, preset, autoplay = false, speed = 1, children }:
   const title = t(`sims.${simId}.title`);
   return (
     <div ref={box} role="group" aria-label={title} tabIndex={0} onKeyDown={onKeyDown} className="rounded-2xl">
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-border bg-surface">
+      <div className={`relative ${aspect} w-full overflow-hidden rounded-2xl border border-border bg-surface`}>
         {!painted && <div className="absolute inset-0">{children}</div>}
         <CanvasHost paint={paint} label={description} onPainted={onPainted} className="absolute inset-0 h-full w-full" />
       </div>
@@ -201,16 +252,49 @@ export function Player({ simId, preset, autoplay = false, speed = 1, children }:
           />
           <span className="min-w-[4.5rem] text-right font-mono text-sm text-muted tabular-nums">t = {time}</span>
         </div>
-        <ParamPanel
-          controls={controls}
-          values={params}
-          decimal={decimal}
-          label={(key) => t(`sims.${simId}.params.${key}`)}
-          onChange={(key, value) => {
-            setParams((p) => ({ ...p, [key]: value }));
-            dispatch({ type: "last" }); // the complete new portrait, at once
-          }}
-        />
+        {presets && presets.length > 1 && (
+          <div role="group" aria-label={t("player.presets")} className="flex flex-wrap gap-2">
+            {presets.map((name) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={setup.preset === name}
+                onClick={() => choosePreset(name)}
+                className="rounded-full border border-border px-3 py-1.5 text-sm text-ink hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary"
+              >
+                {t(`sims.${simId}.presets.${name}`)}
+              </button>
+            ))}
+          </div>
+        )}
+        {full ? (
+          <div className="grid gap-6 pt-1 md:grid-cols-3">
+            {startControls.length > 0 && (
+              <fieldset className="min-w-0">
+                <legend className="mb-2 font-mono text-xs tracking-wider text-muted uppercase">{t("player.start")}</legend>
+                <ParamPanel controls={startControls} values={initialValues(mod.initialControls, initial)} decimal={decimal} label={(key) => t(`sims.${simId}.initial.${key}`)} onChange={onStart} />
+              </fieldset>
+            )}
+            <fieldset className="min-w-0">
+              <legend className="mb-2 font-mono text-xs tracking-wider text-muted uppercase">{t("player.parameters")}</legend>
+              <ParamPanel controls={controls} values={params} decimal={decimal} label={(key) => t(`sims.${simId}.params.${key}`)} onChange={onParam} />
+            </fieldset>
+            {layerControls.length > 0 && (
+              <fieldset className="min-w-0">
+                <legend className="mb-2 font-mono text-xs tracking-wider text-muted uppercase">{t("player.show")}</legend>
+                <ParamPanel
+                  controls={layerControls}
+                  values={layers}
+                  decimal={decimal}
+                  label={(key) => t(`sims.${simId}.layers.${key}`)}
+                  onChange={(key, value) => setLayers((l) => ({ ...l, [key]: Boolean(value) }))}
+                />
+              </fieldset>
+            )}
+          </div>
+        ) : (
+          <ParamPanel controls={controls} values={params} decimal={decimal} label={(key) => t(`sims.${simId}.params.${key}`)} onChange={onParam} />
+        )}
         <p className="hidden text-xs text-muted pointer-fine:block">{t("player.keys")}</p>
       </div>
     </div>

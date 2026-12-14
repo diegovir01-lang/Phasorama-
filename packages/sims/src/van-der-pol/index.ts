@@ -22,6 +22,7 @@ export const vanDerPol: SimModule<VdpParams, VdpScene> = {
   schema,
   limits: { dim: 2, dt: { min: 1e-4, max: 0.01 }, maxSubsteps: 200, maxFrames: 5000, maxTrajectories: 3, maxSteps: 3e6 },
   defaults: { mu: 1.5 },
+  layers: ["field"],
   presets: {
     // The brand portrait: one start inside the cycle, two outside; all three end on the same cycle.
     portrait: {

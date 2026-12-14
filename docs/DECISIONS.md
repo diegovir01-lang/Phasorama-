@@ -113,6 +113,20 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Known cost:** the Player imports the whole registry, so the home page now also ships the pendulum module. It is small, but it grows with the catalogue: before the third simulation goes live, the Player loads modules by id with a dynamic import.
 - **Numbers that came out of it:** at 170° the true period is 2.44 times 2π√(L/g) (4.89 s against 2.01 s for a 1 m pendulum on Earth), the hook of the planned video. These are computed, never typed into copy.
 
+## ADR-018 · Analytics: Umami Cloud · accepted (your decision, P-4) · 2026-12-14
+- **Decision:** Umami Cloud for page views and a few custom events (simulation played, preset chosen, waitlist joined). It works without cookies, so analytics needs no cookie banner; the privacy notice of week 3 still names it.
+- **How it goes in (week 3, with the landing page):** the script loads only in production and only when `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` is set, so previews and local runs send nothing. No personal data goes into event properties.
+- **What you do (Claude cannot create accounts):** create the Umami Cloud account, add `www.phasorama.site` as a website, and put its website ID in Vercel as `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` (Production). Check the free plan's current monthly limit when you sign up; sources disagreed on it during the research.
+
+## ADR-019 · Simulation pages · accepted · 2026-12-14
+- **URLs:** `/en/simulations/<slug>` and `/es/simulaciones/<slug>`, through next-intl's localized pathnames; the slug is the module's `meta.slug`. Pages are generated at build time for the simulations in `apps/web/src/content/sim-pages.ts`, and any other slug is a 404 (`dynamicParams = false`). `/es/simulations/pendulo` redirects to the Spanish path. The language switch goes to the other language's slug. Canonical and `hreflang` links are set per page; the pages stay `noindex` until the landing page launches (week 3), like the home page.
+- **Content:** each page's article is MDX in `content/sims/<id>/<locale>.mdx` at the repository root, compiled by `@next/mdx`. TeX is rendered at build time by `remark-math` and `rehype-katex` (strict, failing the build on invalid TeX), as HTML for the eye and MathML for screen readers. KaTeX's CSS loads on simulation pages only. Long equations scroll sideways instead of widening the page.
+- **No hand-typed numbers:** an article writes `<Value of="T170" />` and `sim-pages.ts` computes and formats each value for the locale (decimal comma and a space before % in Spanish). `<Preset name="large" />` prints the preset button's own label. Tests require every named value and preset to exist, no value to be NaN, both languages to have the same sections, equations, list items, values and presets, and the pendulum's worked example to equal the SciPy period fixture.
+- **The page Player** (`full`): preset buttons (`aria-pressed`), starting-state sliders from `initialControls`, parameter sliders and layer switches, in three labelled groups. Units now come from the model (`.meta({ unit })` in the schema, `unit` in `InitialControl`) and are shown next to each value, so labels no longer repeat them. The canvas's text description is also rendered on the server, as the stand-in shown before the first frame and without JavaScript.
+- **Contract addition:** `SimModule.layers`, the optional layers `draw` honours through `view.layers` (pendulum: small-angle twin, energy curves; Van der Pol: vector field), each with a translated label that a test requires.
+- **Fix found by the new tests:** the starting-state slider values were not rounded to their step's decimals (61 × 0.1 gave 6.1000000000000005).
+- **Cost:** the pendulum page loads the same 244 KiB of gzipped JavaScript as the home page, plus 4 KiB of KaTeX CSS; KaTeX's fonts download only for the glyphs the page uses.
+
 ---
 
 ## Pending decisions (yours)
@@ -122,7 +136,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 | P-1 | Vercel plan at public launch: Vercel's docs restrict Hobby to non-commercial use. The placeholder page is non-commercial; the question becomes real when the waitlist or payments go live | Week 3 | Pro from public launch, or ask Vercel support whether a pre-revenue waitlist counts as commercial |
 | P-2 | Payment provider | Week 20 | A merchant of record (Paddle or Polar); Wompi later for local COP methods if the data asks for it |
 | P-3 | Prices | Week 24 | US$7.99/month or US$59/year globally; US$29/year in Latin America (see ROADMAP) |
-| P-4 | Analytics provider | Week 3 | Umami Cloud (cookieless, free tier; verify its current limit) |
+| P-4 | ~~Analytics provider~~ | — | **Resolved 2026-12-14**: Umami Cloud (ADR-018). You create the account and set `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` in Vercel |
 | P-5 | Email provider for the beta invite and receipts beyond the payment provider's own | Week 22 | Decide then; several have free tiers |
 | P-6 | Free plan sharing | Phase 2 | Free sharing of unlisted links (growth loop), public gallery for Pro |
 | P-7 | ~~Approve the architecture to start Phase 1~~ | — | **Resolved 2026-12-14**: architecture approved (ADR-002 to ADR-008 accepted). The database schema stays a draft until the `waitlist` migration in week 3; the simulation list and roadmap can be adjusted at any phase gate |

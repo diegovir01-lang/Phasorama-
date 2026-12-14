@@ -31,6 +31,7 @@ export const pendulum: SimModule<PendulumParams, PendulumScene> = {
   schema,
   limits: { dim: 2, dt: { min: 1e-4, max: 0.005 }, maxSubsteps: 200, maxFrames: 6000, maxTrajectories: 3, maxSteps: 3e6 },
   defaults: EARTH,
+  layers: ["smallAngle", "contours"],
   initialControls: [
     { key: "theta0", traj: 0, index: 0, min: -179, max: 179, step: 1, scale: Math.PI / 180, unit: "°" },
     { key: "omega0", traj: 0, index: 1, min: -30, max: 30, step: 0.1, unit: "rad/s" },

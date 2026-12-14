@@ -5,7 +5,8 @@
   },
   "nav": {
     "switchLocale": "English",
-    "switchLocaleLabel": "View this page in English"
+    "switchLocaleLabel": "View this page in English",
+    "home": "Inicio de Phasorama"
   },
   "hero": {
     "status": "En desarrollo",
@@ -40,20 +41,24 @@
     "pause": "Pausar",
     "replay": "Reproducir de nuevo",
     "time": "Tiempo",
-    "keys": "Teclado: Espacio reproduce o pausa, ← y → avanzan un fotograma (Mayús: diez), Inicio y Fin saltan al principio y al final."
+    "keys": "Teclado: Espacio reproduce o pausa, ← y → avanzan un fotograma (Mayús: diez), Inicio y Fin saltan al principio y al final.",
+    "presets": "Ejemplos",
+    "start": "Estado inicial",
+    "parameters": "Parámetros",
+    "show": "Mostrar"
   },
   "sims": {
     "pendulum": {
       "title": "Laboratorio del péndulo",
       "describe": "Un péndulo de {L} m con g = {g} m/s², que parte de {theta0}°{moving, select, yes { con una velocidad de {omega0} rad/s} other {}}. {motion, select, swing {Oscila con un período de {period} s, {ratio} veces la predicción de ángulo pequeño, {smallAnglePeriod} s.} spin {Pasa por encima del punto más alto y da una vuelta completa cada {period} s.} separatrix {Sube lentamente hacia el punto más alto sin llegar nunca.} damped {Un amortiguamiento de {gamma} por segundo le quita energía, y se detiene abajo.} other {Cuelga en reposo.}} El péndulo discontinuo sigue la aproximación de ángulo pequeño.",
       "params": {
-        "g": "g, aceleración de la gravedad (m/s²)",
-        "L": "L, longitud (m)",
-        "gamma": "γ, amortiguamiento (1/s)"
+        "g": "g, aceleración de la gravedad",
+        "L": "L, longitud",
+        "gamma": "γ, amortiguamiento"
       },
       "initial": {
         "theta0": "θ₀, ángulo inicial",
-        "omega0": "ω₀, velocidad angular inicial (rad/s)"
+        "omega0": "ω₀, velocidad angular inicial"
       },
       "canvas": {
         "exact": "exacto",
@@ -61,6 +66,20 @@
         "kinetic": "K",
         "potential": "U",
         "total": "E"
+      },
+      "presets": {
+        "large": "Oscilación amplia",
+        "small": "Oscilación pequeña",
+        "damped": "Amortiguado",
+        "swing-or-spin": "Oscila o da la vuelta"
+      },
+      "layers": {
+        "smallAngle": "Gemelo de ángulo pequeño (discontinuo)",
+        "contours": "Curvas de energía"
+      },
+      "page": {
+        "lead": "Suelta un péndulo desde cualquier ángulo y ponlo a competir con la fórmula de ángulo pequeño de los libros. Cerca de la parte de arriba, la fórmula se equivoca en más del doble.",
+        "description": "Simulación interactiva del péndulo: compara el movimiento exacto con la aproximación de ángulo pequeño, sigue la energía y el plano de fase, y resuelve un ejemplo. Comprobada con referencias independientes."
       }
     },
     "van-der-pol": {
@@ -68,7 +87,15 @@
       "describe": "Retrato de fase del oscilador de Van der Pol con μ = {mu}. {kind, select, center {Cada órbita es un lazo cerrado alrededor del origen, un centro: nada atrae ni repele.} unstable_focus {Las trayectorias se alejan en espiral del origen, un foco inestable, y se asientan en una sola órbita cerrada, el ciclo límite.} unstable_node {Las trayectorias salen del origen, un nodo inestable, sin girar en espiral, y se asientan en una sola órbita cerrada, el ciclo límite.} other {Las trayectorias se asientan en una sola órbita cerrada, el ciclo límite.}}",
       "params": {
         "mu": "μ, amortiguamiento no lineal"
+      },
+      "layers": {
+        "field": "Campo de vectores"
       }
     }
+  },
+  "simPage": {
+    "breadcrumb": "Ruta de navegación",
+    "home": "Inicio",
+    "simulation": "Simulación"
   }
 }

@@ -1,13 +1,19 @@
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
 import { Mark } from "@/components/Mark";
 import { Portrait } from "@/components/Portrait";
 import { Player } from "@/components/sim/Player";
+import { registry } from "@phasorama/sims";
+import { SIM_PAGES } from "@/content/sim-pages";
 import { Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 
 const LABS = ["dynamics", "physics", "math"] as const;
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations();
   const other = locale === "es" ? "en" : "es";
@@ -57,9 +63,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
             {LABS.map((lab) => (
-              <li key={lab} className="rounded-2xl border border-border bg-surface p-6">
+              <li key={lab} className="flex flex-col rounded-2xl border border-border bg-surface p-6">
                 <h3 className="text-lg font-bold">{t(`labs.${lab}.title`)}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{t(`labs.${lab}.body`)}</p>
+                {SIM_PAGES.filter((p) => p.lab === lab).map((p) => (
+                  <Link
+                    key={p.simId}
+                    href={{ pathname: "/simulations/[slug]", params: { slug: registry[p.simId].meta.slug[locale] } }}
+                    className="mt-4 inline-flex items-center gap-2 self-start font-bold text-primary underline-offset-4 hover:underline"
+                  >
+                    {t(`sims.${p.simId}.title`)}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                ))}
               </li>
             ))}
           </ul>

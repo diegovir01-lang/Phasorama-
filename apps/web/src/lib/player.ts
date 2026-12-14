@@ -1,4 +1,4 @@
-import type { Theme } from "@phasorama/sim-core";
+import type { InitialControl, Theme } from "@phasorama/sim-core";
 import { z } from "zod";
 
 /** Font stacks shared with globals.css (a test keeps the two in sync). */
@@ -80,7 +80,7 @@ export function keyToAction(key: string, shift: boolean): PlayerAction | null {
 // ---------------------------------------------------------------- parameter controls
 
 export type Control =
-  | { key: string; kind: "range"; min: number; max: number; step: number }
+  | { key: string; kind: "range"; min: number; max: number; step: number; unit?: string }
   | { key: string; kind: "toggle" }
   | { key: string; kind: "select"; options: string[] };
 
@@ -89,6 +89,7 @@ interface JsonProp {
   minimum?: number;
   maximum?: number;
   step?: number;
+  unit?: string;
   enum?: unknown[];
 }
 
@@ -103,7 +104,9 @@ export function controlsFromSchema(schema: z.ZodType): Control[] {
   for (const [key, p] of Object.entries(json.properties ?? {})) {
     if ((p.type === "number" || p.type === "integer") && p.minimum !== undefined && p.maximum !== undefined) {
       const step = p.step ?? (p.type === "integer" ? 1 : (p.maximum - p.minimum) / 100);
-      out.push({ key, kind: "range", min: p.minimum, max: p.maximum, step });
+      const control: Control = { key, kind: "range", min: p.minimum, max: p.maximum, step };
+      if (typeof p.unit === "string") control.unit = p.unit;
+      out.push(control);
     } else if (p.type === "boolean") {
       out.push({ key, kind: "toggle" });
     } else if (Array.isArray(p.enum) && p.enum.every((v) => typeof v === "string")) {
@@ -111,6 +114,43 @@ export function controlsFromSchema(schema: z.ZodType): Control[] {
     }
   }
   return out;
+}
+
+// ---------------------------------------------------------------- initial-state controls
+
+/** The slider for one initial-state component; only components of trajectories the run has are offered. */
+export function initialControlsFor(controls: readonly InitialControl[] | undefined, initial: readonly number[][]): (Control & { kind: "range" })[] {
+  return (controls ?? [])
+    .filter((c) => c.traj < initial.length)
+    .map((c) => {
+      const control: Control & { kind: "range" } = { key: c.key, kind: "range", min: c.min, max: c.max, step: c.step };
+      if (c.unit !== undefined) control.unit = c.unit;
+      return control;
+    });
+}
+
+/** The number of decimals a step has (0.1 → 1, 0.05 → 2, 1 → 0, 1e-7 → 7). */
+export function stepDecimals(step: number): number {
+  const [mantissa = "", exponent = "0"] = String(step).split("e");
+  return Math.max(0, (mantissa.split(".")[1] ?? "").length - Number(exponent));
+}
+
+/** Display values of the initial-state controls (state / scale), rounded to the control's step. */
+export function initialValues(controls: readonly InitialControl[] | undefined, initial: readonly number[][]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const c of controls ?? []) {
+    const v = initial[c.traj]?.[c.index];
+    if (v === undefined) continue;
+    const display = v / (c.scale ?? 1);
+    // toFixed removes binary noise such as 61 × 0.1 = 6.1000000000000005; + 0 turns −0 into 0.
+    out[c.key] = Number((Math.round(display / c.step) * c.step).toFixed(stepDecimals(c.step))) + 0;
+  }
+  return out;
+}
+
+/** A copy of `initial` with one component set from its control's display value. */
+export function withInitial(initial: readonly number[][], control: InitialControl, display: number): number[][] {
+  return initial.map((state, i) => (i === control.traj ? state.map((v, j) => (j === control.index ? display * (control.scale ?? 1) : v)) : [...state]));
 }
 
 // ---------------------------------------------------------------- theme

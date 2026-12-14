@@ -145,6 +145,8 @@ export interface SimModule<P, S = unknown> {
   presets: Record<string, Partial<RunConfig<P>>>;
   /** Initial-state components a host may expose next to the parameters. */
   initialControls?: readonly InitialControl[];
+  /** Keys of the optional layers `draw` honours through `view.layers`; every layer is on unless set to false. */
+  layers?: readonly string[];
   simulate(config: RunConfig<P>): Run<P, S>;
   createRunner?(config: RunConfig<P>): Runner<P, S>;
   draw(ctx: Ctx2D, run: Run<P, S>, k: number, view: View, theme: Theme): void;

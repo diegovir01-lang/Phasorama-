@@ -6,33 +6,44 @@ import type { Control } from "@/lib/player";
 
 const decimalsOf = (step: number) => (String(step).split(".")[1] ?? "").length;
 
-/** Controls generated from a simulation's schema (see controlsFromSchema). Labels come from the host's messages. */
+/** "170°" sticks to its number; other units are separated by a space. */
+const withUnit = (text: string, unit?: string) => (unit === undefined ? text : unit === "°" ? `${text}°` : `${text} ${unit}`);
+
+/**
+ * Controls generated from a simulation's schema (see controlsFromSchema) or its initial-state controls. Labels
+ * come from the host's messages; units come from the simulation.
+ */
 export function ParamPanel({
   controls,
   values,
   onChange,
   label,
   decimal,
+  className = "grid gap-3",
 }: {
   controls: Control[];
   values: Record<string, unknown>;
   onChange: (key: string, value: unknown) => void;
   label: (key: string) => string;
   decimal: "." | ",";
+  className?: string;
 }) {
   const base = useId();
   return (
-    <div className="grid gap-3">
+    <div className={className}>
       {controls.map((c) => {
         const id = `${base}-${c.key}`;
         if (c.kind === "range") {
           const v = values[c.key] as number;
-          const text = formatFixed(v, decimalsOf(c.step), decimal);
+          const text = withUnit(formatFixed(v, decimalsOf(c.step), decimal), c.unit);
           return (
-            <div key={c.key} className="grid grid-cols-[auto_1fr_auto] items-center gap-3">
+            <div key={c.key} className="grid grid-cols-[1fr_auto] items-baseline gap-x-3">
               <label htmlFor={id} className="text-sm text-ink">
                 {label(c.key)}
               </label>
+              <output htmlFor={id} className="text-right font-mono text-sm text-ink tabular-nums">
+                {text}
+              </output>
               <input
                 id={id}
                 type="range"
@@ -42,11 +53,8 @@ export function ParamPanel({
                 value={v}
                 aria-valuetext={text}
                 onChange={(e) => onChange(c.key, Number(e.currentTarget.value))}
-                className="h-6 w-full accent-primary"
+                className="col-span-2 h-6 w-full accent-primary"
               />
-              <output htmlFor={id} className="min-w-[3.5rem] text-right font-mono text-sm text-ink tabular-nums">
-                {text}
-              </output>
             </div>
           );
         }

@@ -5,7 +5,8 @@
   },
   "nav": {
     "switchLocale": "Español",
-    "switchLocaleLabel": "Ver esta página en español"
+    "switchLocaleLabel": "Ver esta página en español",
+    "home": "Phasorama home"
   },
   "hero": {
     "status": "In development",
@@ -40,20 +41,24 @@
     "pause": "Pause",
     "replay": "Play again",
     "time": "Time",
-    "keys": "Keyboard: Space plays or pauses, ← and → step one frame (Shift: ten), Home and End jump to the start and the end."
+    "keys": "Keyboard: Space plays or pauses, ← and → step one frame (Shift: ten), Home and End jump to the start and the end.",
+    "presets": "Examples",
+    "start": "Starting state",
+    "parameters": "Parameters",
+    "show": "Show"
   },
   "sims": {
     "pendulum": {
       "title": "Pendulum lab",
       "describe": "A pendulum {L} m long with g = {g} m/s², starting at {theta0}°{moving, select, yes { and moving at {omega0} rad/s} other {}}. {motion, select, swing {It swings with a period of {period} s, {ratio} times the small-angle prediction of {smallAnglePeriod} s.} spin {It goes over the top, one full turn every {period} s.} separatrix {It creeps up toward the top and never quite gets there.} damped {Damping of {gamma} per second drains its energy, and it settles at the bottom.} other {It hangs at rest.}} The dashed pendulum follows the small-angle approximation.",
       "params": {
-        "g": "g, gravitational acceleration (m/s²)",
-        "L": "L, length (m)",
-        "gamma": "γ, damping (1/s)"
+        "g": "g, gravitational acceleration",
+        "L": "L, length",
+        "gamma": "γ, damping"
       },
       "initial": {
         "theta0": "θ₀, starting angle",
-        "omega0": "ω₀, starting angular velocity (rad/s)"
+        "omega0": "ω₀, starting angular velocity"
       },
       "canvas": {
         "exact": "exact",
@@ -61,6 +66,20 @@
         "kinetic": "K",
         "potential": "U",
         "total": "E"
+      },
+      "presets": {
+        "large": "Large swing",
+        "small": "Small swing",
+        "damped": "Damped",
+        "swing-or-spin": "Swing or spin"
+      },
+      "layers": {
+        "smallAngle": "Small-angle twin (dashed)",
+        "contours": "Energy curves"
+      },
+      "page": {
+        "lead": "Release a pendulum from any angle and race it against the small-angle formula from the textbook. Near the top, the formula is off by more than a factor of two.",
+        "description": "Interactive pendulum simulation: compare the exact motion with the small-angle approximation, follow the energy and the phase plane, and work through an example. Checked against independent references."
       }
     },
     "van-der-pol": {
@@ -68,7 +87,15 @@
       "describe": "Phase portrait of the Van der Pol oscillator with μ = {mu}. {kind, select, center {Every orbit is a closed loop around the origin, a center: nothing attracts or repels.} unstable_focus {Trajectories spiral away from the origin, an unstable focus, and settle on a single closed orbit, the limit cycle.} unstable_node {Trajectories leave the origin, an unstable node, without spiraling and settle on a single closed orbit, the limit cycle.} other {Trajectories settle on a single closed orbit, the limit cycle.}}",
       "params": {
         "mu": "μ, nonlinear damping"
+      },
+      "layers": {
+        "field": "Vector field"
       }
     }
+  },
+  "simPage": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "simulation": "Simulation"
   }
 }

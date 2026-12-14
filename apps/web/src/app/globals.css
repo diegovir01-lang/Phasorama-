@@ -65,3 +65,13 @@ body {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* KaTeX: long display equations scroll sideways on narrow screens instead of overflowing the page. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+.katex {
+  font-size: 1.08em;
+}
