@@ -6,7 +6,7 @@ import "../globals.css";
 
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import type { ReactNode } from "react";
@@ -48,11 +48,15 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  // The browser gets only the texts its interactive parts use; everything else is rendered on the server.
+  // Pages with their own client texts (pricing, account) add them with a provider of their own.
+  const messages = await getMessages();
+  const client = { player: messages.player, sims: messages.sims, waitlist: messages.waitlist };
 
   return (
     <html lang={locale}>
       <body className="min-h-dvh">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={client}>{children}</NextIntlClientProvider>
         {ANALYTICS_ID && <Script src={ANALYTICS_SCRIPT} data-website-id={ANALYTICS_ID} data-domains={ANALYTICS_DOMAIN} strategy="afterInteractive" />}
       </body>
     </html>

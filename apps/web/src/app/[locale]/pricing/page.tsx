@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PricingTable } from "@/components/billing/PricingTable";
 import { SandboxNote } from "@/components/billing/SandboxNote";
@@ -31,7 +31,7 @@ export default async function PricingPage({ params }: { params: Params }) {
   if (!visible) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("pricing");
-  const [account, prices] = await Promise.all([readAccount(), readPrices()]);
+  const [account, prices, messages] = await Promise.all([readAccount(), readPrices(), getMessages()]);
 
   const token = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN;
   const checkout =
@@ -51,7 +51,9 @@ export default async function PricingPage({ params }: { params: Params }) {
       <h1 className="text-center font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
       <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed">{t("lead")}</p>
       <div className="mt-10">
-        <PricingTable prices={prices} savings={yearlySavingsPercent()} decimal={locale === "es" ? "," : "."} viewer={account ? account.plan : "signed-out"} checkout={checkout} />
+        <NextIntlClientProvider messages={{ pricing: messages.pricing }}>
+          <PricingTable prices={prices} savings={yearlySavingsPercent()} decimal={locale === "es" ? "," : "."} viewer={account ? account.plan : "signed-out"} checkout={checkout} />
+        </NextIntlClientProvider>
       </div>
       <div className="mx-auto mt-10 max-w-2xl space-y-2 text-center text-sm text-muted">
         <p>{t("fineprint")}</p>

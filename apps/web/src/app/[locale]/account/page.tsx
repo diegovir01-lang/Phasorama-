@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { SandboxNote } from "@/components/billing/SandboxNote";
 import { SignInForm } from "@/components/billing/SignInForm";
@@ -36,12 +36,15 @@ export default async function AccountPage({ params, searchParams }: { params: Pa
   const date = (iso: string) => new Intl.DateTimeFormat(locale === "es" ? "es-CO" : "en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
 
   if (!account) {
+    const messages = await getMessages();
     return (
       <Shell locale={locale} switchHref="/account">
         <SandboxNote />
         <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight">{t("title")}</h1>
         <div className="mt-8">
-          <SignInForm failed={search.signin === "failed"} />
+          <NextIntlClientProvider messages={{ account: { signIn: messages.account.signIn } }}>
+            <SignInForm failed={search.signin === "failed"} />
+          </NextIntlClientProvider>
         </div>
       </Shell>
     );
