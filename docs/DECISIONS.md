@@ -138,6 +138,10 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Fix found by the browser checks:** the Spanish description wrote the starting point as "(1,0, 1,0, 20,0)". Spanish lists of numbers now use semicolons, "(1,0; 1,0; 20,0)", and a test rejects a comma between two values in any Spanish message.
 - **Fix found on the live site:** on a phone the log₁₀|δ| panel is about 60 units tall and labeled a single value. Tick spacing in the time plots is now at most a third of the panel's height, and a test requires at least two labeled values on each time plot's vertical axis at 360 × 480.
 
+## ADR-021 · Supabase's publishable and secret keys · accepted · 2026-12-14
+- **Decision:** the app uses Supabase's new API keys, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_…`) and `SUPABASE_SECRET_KEY` (`sb_secret_…`), instead of the legacy `anon` and `service_role` JWT keys, which Supabase is retiring (its documentation gives end of 2026 or early 2027). They map to the same Postgres roles, so `DATABASE.md` and its RLS policies do not change: the secret key still acts as `service_role`.
+- **Where they live:** Vercel's environment variables (Production and Preview; the secret key marked Sensitive) and, for local work, an untracked `.env.local`. They never go into the repository or the chat.
+
 ---
 
 ## Pending decisions (yours)
