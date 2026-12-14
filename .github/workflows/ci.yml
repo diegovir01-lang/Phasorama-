@@ -31,6 +31,20 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: 1
 
+  cross-engine:
+    name: Same digests in Chromium, Firefox and WebKit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @phasorama/sims exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm --filter @phasorama/sims cross-engine
+
   science:
     name: Reference checks (Python)
     runs-on: ubuntu-latest

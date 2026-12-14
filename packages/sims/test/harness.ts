@@ -1,4 +1,4 @@
-import { parseRunConfig, type RunConfig, type SimModule, type Theme, type View } from "@phasorama/sim-core";
+import { parseRunConfig, RecordingCtx, timelineDigest, type AnySimModule, type RunConfig, type SimModule, type Theme, type View } from "@phasorama/sim-core";
 
 /** The view and theme every golden draw digest is taken with (brand light theme, 360 × 480, English number format). */
 export const STANDARD_VIEW: View = { width: 360, height: 480, text: {}, number: { decimal: ".", digits: 2 } };
@@ -24,4 +24,32 @@ export function configFor<P, S>(mod: SimModule<P, S>, preset: string): RunConfig
     ...p,
     params: { ...mod.defaults, ...p.params },
   });
+}
+
+/** What a golden file pins for one simulation: per preset, the timeline digest and three draw digests. */
+export interface Golden {
+  id: string;
+  version: string;
+  presets: Record<string, { timeline: string; draw: Record<string, string> }>;
+}
+
+/**
+ * Runs every preset of a module and digests its numbers and its first, middle and last frames. The same
+ * function runs in Node (golden.test.ts) and in each browser engine (cross-engine/run.mjs), so they can only
+ * agree if the engines compute the same bits.
+ */
+export function goldenOf(mod: AnySimModule): Golden {
+  const golden: Golden = { id: mod.id, version: mod.version, presets: {} };
+  for (const name of Object.keys(mod.presets).sort()) {
+    const config = configFor(mod, name);
+    const run = mod.simulate(config);
+    const draw: Record<string, string> = {};
+    for (const k of [0, Math.floor(config.frames / 2), config.frames]) {
+      const ctx = new RecordingCtx();
+      mod.draw(ctx, run, k, STANDARD_VIEW, STANDARD_THEME);
+      draw[String(k)] = ctx.digest();
+    }
+    golden.presets[name] = { timeline: timelineDigest(run), draw };
+  }
+  return golden;
 }

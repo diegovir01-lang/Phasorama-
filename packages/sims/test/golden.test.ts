@@ -5,34 +5,17 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { RecordingCtx, timelineDigest, type AnySimModule } from "@phasorama/sim-core";
+import type { AnySimModule } from "@phasorama/sim-core";
 import { describe, expect, it } from "vitest";
 import { catalogue, registry } from "../src/index";
-import { configFor, STANDARD_THEME, STANDARD_VIEW } from "./harness";
-
-interface Golden {
-  id: string;
-  version: string;
-  presets: Record<string, { timeline: string; draw: Record<string, string> }>;
-}
+import { configFor, goldenOf, type Golden } from "./harness";
 
 const update = process.env["UPDATE_GOLDEN"] === "1";
 
 describe.each(catalogue.map((m) => [m.id, m] as const))("golden: %s", (id, mod) => {
   const path = fileURLToPath(new URL(`../src/${id}/__golden__.json`, import.meta.url));
 
-  const actual: Golden = { id, version: mod.version, presets: {} };
-  for (const name of Object.keys(mod.presets).sort()) {
-    const config = configFor(mod, name);
-    const run = mod.simulate(config);
-    const draw: Record<string, string> = {};
-    for (const k of [0, Math.floor(config.frames / 2), config.frames]) {
-      const ctx = new RecordingCtx();
-      mod.draw(ctx, run, k, STANDARD_VIEW, STANDARD_THEME);
-      draw[String(k)] = ctx.digest();
-    }
-    actual.presets[name] = { timeline: timelineDigest(run), draw };
-  }
+  const actual = goldenOf(mod);
 
   if (update) writeFileSync(path, JSON.stringify(actual, null, 2) + "\n");
 

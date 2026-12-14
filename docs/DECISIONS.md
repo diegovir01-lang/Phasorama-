@@ -171,6 +171,12 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Sitemap:** `/sitemap.xml` lists each public page in both languages (home, every simulation page, and the privacy notice while it is published), each with its translations and the English page as `x-default`. It has no `lastModified`: there is no honest per-page date to give. Paths come from the router's own localized-pathname table.
 - **Search Console:** a domain property for `phasorama.site`, verified by a `google-site-verification` TXT record at the apex, added through Vercel's DNS on 2026-12-14. Keep the record: removing it un-verifies the property. You submit `sitemap.xml` there; it shows which searches find the site.
 
+## ADR-025 · The cross-engine determinism check · accepted · 2026-12-14
+- **What it proves:** the golden digests (ADR-001) are taken in Node, which is V8. A CI job, `cross-engine`, bundles the same harness (`goldenOf` in `packages/sims/test/harness.ts`) for the browser with Vite and runs it in Chromium (V8), Firefox (SpiderMonkey) and WebKit (JavaScriptCore) through Playwright. It fails unless every engine reproduces every golden file bit for bit: the timeline numbers and the draw commands of the first, middle and last frames of every preset. So a share link or a video script gives the same frames on any reader's browser, not only on ours.
+- **Why it can pass:** simulations use `dmath` for everything IEEE 754 does not pin down (trigonometry, exponentials, logarithms), text layout is estimated by character count instead of `measureText`, and numbers are formatted by our own code instead of `Intl`. This job is what catches a slip.
+- **Run it locally:** `pnpm --filter @phasorama/sims exec playwright install chromium firefox webkit`, then `pnpm --filter @phasorama/sims cross-engine` (or name one engine). Changing a digest by hand makes it fail, so it is not vacuous.
+- **Not in `pnpm check`:** it needs the three browsers (about 400 MB), so it runs as its own CI job in parallel with the others.
+
 ---
 
 ## Pending decisions (yours)
