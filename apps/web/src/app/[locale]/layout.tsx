@@ -8,10 +8,16 @@ import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
+import { ANALYTICS_DOMAIN, ANALYTICS_SCRIPT, analyticsWebsiteId } from "@/lib/analytics";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://phasorama.site";
+const ANALYTICS_ID = analyticsWebsiteId({
+  NEXT_PUBLIC_ANALYTICS_WEBSITE_ID: process.env.NEXT_PUBLIC_ANALYTICS_WEBSITE_ID,
+  VERCEL_ENV: process.env.VERCEL_ENV,
+});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -48,6 +54,7 @@ export default async function LocaleLayout({
     <html lang={locale}>
       <body className="min-h-dvh">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        {ANALYTICS_ID && <Script src={ANALYTICS_SCRIPT} data-website-id={ANALYTICS_ID} data-domains={ANALYTICS_DOMAIN} strategy="afterInteractive" />}
       </body>
     </html>
   );

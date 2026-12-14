@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { CanvasHost, type Paint } from "./CanvasHost";
 import { ParamPanel } from "./ParamPanel";
+import { track } from "@/lib/analytics";
 import {
   advanceFrame,
   controlsFromSchema,
@@ -139,6 +140,7 @@ export function Player({ mod, preset, presets, full = false, autoplay = false, s
   // A new preset plays from the start (or shows the complete picture under reduced motion); a changed control
   // shows the complete new picture at once.
   const choosePreset = (name: string) => {
+    track("preset", { sim: simId, preset: name });
     setSetup(setupFor(mod, name));
     dispatch(reduced.current ? { type: "last" } : { type: "restart" });
   };
@@ -224,7 +226,10 @@ export function Player({ mod, preset, presets, full = false, autoplay = false, s
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => dispatch({ type: "toggle" })}
+            onClick={() => {
+              if (!state.playing) track("play", { sim: simId });
+              dispatch({ type: "toggle" });
+            }}
             aria-label={state.playing ? t("player.pause") : state.k >= last ? t("player.replay") : t("player.play")}
             className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-on-primary hover:opacity-90"
           >
