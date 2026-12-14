@@ -79,7 +79,7 @@ Changes from the approved sketch, made while implementing it:
 - **`createRunner`** returns a `Runner` that fills the run in place, instead of an iterator of frame indices. The host can then draw frames that are already final while the rest compute. Both `simulate` and the runner use the same `TrajectoryIntegrator`, so equality holds by construction and is tested.
 - **`Ctx2D`** leaves out `rotate`, which would use the engine's own trigonometry; draw code builds the matrix with `dmath` and `setTransform`. `fillStyle`/`strokeStyle` are typed `string | object` so real canvas contexts type-check as `Ctx2D` (checked against `CanvasRenderingContext2D` and `OffscreenCanvasRenderingContext2D`), but the recording context throws on anything other than a color string.
 
-Building blocks in sim-core today: `dmath` (deterministic transcendental functions), `createRng` (PCG32), `createRk4`, `createTrajectoryIntegrator` / `integrateTrajectory`, `frameTime`, `stateAt`, `parseRunConfig`, `timelineDigest` and `RecordingCtx` (draw-call digests). Week 2 adds Newton, Jacobians, eigenvalues and the drawing helpers.
+Building blocks in sim-core today: `dmath` (deterministic transcendental functions), `createRng` (PCG32), `createRk4`, `createTrajectoryIntegrator` / `integrateTrajectory`, `frameTime`, `stateAt`, `parseRunConfig`, `timelineDigest` and `RecordingCtx` (draw-call digests), plus the analysis tools `numericJacobian`, `newton`, `findEquilibria`, `eigen2`, `eigen3`, `eigenvector2` and `classifyEquilibrium`. Week 2 continues with the drawing helpers and the web Player.
 
 ### 3.4 Video script
 

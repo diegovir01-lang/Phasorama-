@@ -6,16 +6,16 @@ explanations, worked examples and quizzes that explain every wrong answer. The f
 
 ## Status
 
-**Phase 1, week 1 in progress.** The architecture was approved on 2026-12-14 (ADR-002 to ADR-008), and Phases 2 and 3
+**Phase 1, week 2 in progress.** The architecture was approved on 2026-12-14 (ADR-002 to ADR-008), and Phases 2 and 3
 follow Phase 1 without a gate review (ADR-009).
 
 | Done | Next |
 |---|---|
-| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; 84 tests | Week 2: Newton, Jacobians, eigenvalues, drawing helpers, web Player |
-| `science/`: SciPy reference fixtures (damped oscillator, Van der Pol) with 7 checks | Week 3: landing page with waitlist and consent notice |
-| `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, placeholder home page | Vercel: Root Directory `apps/web`, domain `phasorama.site` (ADR-012) |
+| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; 98 tests | Week 2: drawing helpers, web Player |
+| `science/`: SciPy reference fixtures (damped oscillator, Van der Pol) and NumPy eigenvalue fixtures, with 10 checks | Week 3: landing page with waitlist and consent notice |
+| `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, placeholder home page, live at www.phasorama.site (ADR-012) | Weeks 4–7: pendulum, Lorenz, Taylor; video mode |
 
-**Deploys:** Vercel builds `main` for production. Merging into `main` needs the founder's approval; feature branches get preview deployments.
+**Deploys:** Vercel builds `main` for production. Claude merges into `main` on its own once CI and the Vercel preview pass, except for the cases in ADR-013 that still need the founder's approval.
 
 ## Read this first (resuming work)
 

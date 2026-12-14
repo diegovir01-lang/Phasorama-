@@ -65,10 +65,27 @@ def path_for(system_id: str) -> Path:
     return FIXTURES / f"{system_id}.json"
 
 
+def write_eigen(check: bool) -> int:
+    from .eigen import build as build_eigen
+
+    data = build_eigen()
+    path = path_for("eigen")
+    if check:
+        stored = json.loads(path.read_text())
+        a = np.array([z for c in data["cases"] for z in c["eig"]])
+        b = np.array([z for c in stored["cases"] for z in c["eig"]])
+        ok = a.shape == b.shape and float(np.max(np.abs(a - b))) <= 1e-12 * float(np.max(np.abs(b)))
+        print(f"eigen: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"wrote {path.relative_to(FIXTURES.parent)} ({len(data['cases'])} matrices)")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     FIXTURES.mkdir(exist_ok=True)
-    status = 0
+    status = write_eigen(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

@@ -58,7 +58,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 
 ## ADR-011 · Repository, branches and cloud environment · accepted · 2026-12-14
 - **Repository:** GitHub `diegovir01-lang/Phasorama-`. One branch per feature, pushed when its checks pass. Pull requests only if you ask for them.
-- **Amended the same day (ADR-012):** Vercel deploys `main` to production, so merging into `main` is a production deploy and needs your explicit approval. Feature branches get preview deployments only.
+- **Amended the same day (ADR-012):** Vercel deploys `main` to production, so merging into `main` is a production deploy and needs your explicit approval. Feature branches get preview deployments only. *Superseded by ADR-013: Claude now publishes on its own, with listed exceptions.*
 - **Cloud environment "phasorama"** (personal): allows `vercel.com`; its setup script installs the pnpm workspace and the Python venv. Credentials live only as network secrets on that environment (currently a Vercel access token for `api.vercel.com`), never in the repository or in `.env` files.
 
 ## ADR-012 · Placeholder home page and Vercel configuration · accepted · 2026-12-14
@@ -70,6 +70,17 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
   - Previews need a Vercel login (Standard Protection); production domains are public.
   - `phasorama.site` was bought through Vercel and uses Vercel DNS. It redirects to `www.phasorama.site`, the primary domain, and Vercel reports no misconfiguration. Auto-renew is **off**, and the domain expires 2027-12-14.
 - **Notes:** Next.js 16 renamed `middleware.ts` to `proxy.ts`. shadcn/ui is deferred until the first interactive components: its registry host is not reachable from these cloud sessions, and components can be added as source files. The web typecheck runs `next typegen` first, so it works on a clean checkout.
+
+## ADR-013 · Claude publishes to production on its own · accepted (your instruction) · 2026-12-14
+- **Context:** you asked whether the site updates by itself, and then answered the proposed policy with "Puedes publicar autónomamente".
+- **Decision:** Claude merges finished work into `main`, which deploys to `www.phasorama.site`, without asking, when all of these hold:
+  1. GitHub CI passes on the branch (lint, typecheck, tests, Next.js build, Python reference checks).
+  2. The Vercel preview of the branch builds and is READY.
+  3. After the deploy, Claude checks the production pages and reports what changed and how to try it.
+
+  If production breaks, Claude reverts the merge commit, which redeploys the previous version.
+- **Still needs your explicit approval:** spending money or changing a plan; payment-provider settings; destructive database migrations (the hard rules of the brief); putting live any feature that collects personal data (waitlist, accounts); and the legal texts (privacy notice, terms). For the last two you are the data controller under Law 1581 and the GDPR, so the text and the consent flow must be yours. Claude prepares them on a branch with a preview for you to review.
+- **Supersedes** the amendment in ADR-011 that every merge into `main` needs approval.
 
 ---
 
