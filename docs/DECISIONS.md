@@ -142,6 +142,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 ## ADR-021 · Supabase's publishable and secret keys · accepted · 2026-12-14
 - **Decision:** the app uses Supabase's new API keys, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_…`) and `SUPABASE_SECRET_KEY` (`sb_secret_…`), instead of the legacy `anon` and `service_role` JWT keys, which Supabase is retiring (its documentation gives end of 2026 or early 2027). They map to the same Postgres roles, so `DATABASE.md` and its RLS policies do not change: the secret key still acts as `service_role`.
 - **Where they live:** Vercel's environment variables (Production and Preview; the secret key marked Sensitive) and, for local work, an untracked `.env.local`. They never go into the repository or the chat.
+- **As connected (2026-12-14):** you linked Supabase through Vercel's Supabase integration, which set the three variables the app uses, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` (Sensitive), for **Production only**. It also set legacy keys (`SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`) and direct Postgres URLs (`POSTGRES_*`), which the app does not read; they stay because the integration manages them. Previews have no database on purpose: a preview must never write to the production waitlist, so the waitlist form shows itself as unavailable there and is tested against a local or mocked client.
 
 ## ADR-022 · The Taylor lab: a timeline of orders, exact references, and option labels · accepted · 2026-12-14
 - **Model:** seven functions (sin x, cos x, eˣ, ln(1 + x), 1/(1 − x), arctan x, √(1 + x)), a center a ∈ [−0.9, 0.9] in steps of 0.1, where every one of them is analytic, and an order n ≤ 20. The coefficients come from closed forms written with arithmetic and `dmath` only (arctan's through powers of 1/(a + i)), so they are the same bits in every engine. Each function has a fixed plotting window wide enough to show where its series stops converging.
@@ -159,7 +160,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 
 | Id | Decision | Needed by | My recommendation |
 |---|---|---|---|
-| P-1 | Vercel plan at public launch: Vercel's docs restrict Hobby to non-commercial use. The placeholder page is non-commercial; the question becomes real when the waitlist or payments go live | Week 3 | Pro from public launch, or ask Vercel support whether a pre-revenue waitlist counts as commercial |
+| P-1 | ~~Vercel plan~~ | — | **Resolved 2026-12-14**: stay on Hobby until it causes a problem (a usage pause or a notice from Vercel) or the first payment comes in; then Pro (US$20/month for one developer seat, with US$20 of usage included). Hobby's terms allow only personal or non-commercial use, so switching before payments go live is not optional |
 | P-2 | Payment provider | Week 20 | A merchant of record (Paddle or Polar); Wompi later for local COP methods if the data asks for it |
 | P-3 | Prices | Week 24 | US$7.99/month or US$59/year globally; US$29/year in Latin America (see ROADMAP) |
 | P-4 | ~~Analytics provider~~ | — | **Resolved 2026-12-14**: Umami Cloud (ADR-018). You create the account and set `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` in Vercel |
