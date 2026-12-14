@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Phasorama: simulaciones interactivas y verificadas de matemáticas y física",
-    "description": "Aprende matemáticas y física experimentando con simulaciones verificadas científicamente, explicaciones breves y quizzes que explican cada respuesta incorrecta. Muy pronto, en español e inglés."
+    "description": "Aprende matemáticas y física experimentando con simulaciones verificadas científicamente, explicaciones breves y quizzes que explican cada respuesta incorrecta. En español e inglés."
   },
   "nav": {
     "switchLocale": "English",
@@ -12,7 +12,7 @@
     "status": "En desarrollo",
     "title": "Mira moverse las matemáticas.",
     "lead": "Phasorama es un laboratorio para aprender matemáticas y física experimentando: simulaciones interactivas comprobadas contra soluciones de referencia, explicaciones breves y quizzes que explican cada respuesta incorrecta.",
-    "soon": "Lo estamos construyendo. Las primeras simulaciones abren pronto, en español e inglés."
+    "soon": "Ya puedes probar los tres laboratorios: mueve un péndulo, sigue el efecto mariposa de Lorenz y mira converger una serie de Taylor. En español e inglés."
   },
   "labs": {
     "heading": "Tres laboratorios",
