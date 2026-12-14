@@ -14,7 +14,17 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   transpilePackages: ["@phasorama/sim-core", "@phasorama/sims"],
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // The owner's panel (ADR-026; :path* also matches /admin itself): never cached, never indexed.
+      {
+        source: "/admin/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+    ];
   },
 };
 

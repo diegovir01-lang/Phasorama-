@@ -10,6 +10,7 @@ import { citext } from "@electric-sql/pglite/contrib/citext";
 import { beforeAll, describe, expect, it } from "vitest";
 
 const migration = readFileSync(fileURLToPath(new URL("../../../supabase/migrations/20261214120000_waitlist.sql", import.meta.url)), "utf8");
+const readGrant = readFileSync(fileURLToPath(new URL("../../../supabase/migrations/20261215120000_waitlist_read.sql", import.meta.url)), "utf8");
 
 // Supabase gives every role usage on public and, by default, all privileges on new tables; the migration must
 // take them away from anon and authenticated itself.
@@ -69,6 +70,24 @@ describe("waitlist migration", () => {
     await bare.exec(migration);
     await bare.exec("grant usage on schema extensions to service_role; set role service_role");
     await bare.exec(insert("c@example.com"));
+    await bare.close();
+  });
+
+  it("lets the server read once the panel's grant is applied, and still nobody else", async () => {
+    const bare = new PGlite({ extensions: { citext } });
+    await bare.exec("create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls; grant usage on schema public to anon, authenticated, service_role;");
+    await bare.exec(migration);
+    await bare.exec("grant usage on schema extensions to service_role");
+    await bare.exec("set role service_role");
+    await expect(bare.query("select email from public.waitlist")).rejects.toThrow(/permission denied/);
+    await bare.exec("reset role");
+    await bare.exec(readGrant);
+    await bare.exec(readGrant); // safe to repeat
+    await bare.exec("set role service_role");
+    await bare.exec(insert("d@example.com"));
+    expect((await bare.query("select email from public.waitlist")).rows).toEqual([{ email: "d@example.com" }]);
+    await bare.exec("reset role; set role anon");
+    await expect(bare.query("select email from public.waitlist")).rejects.toThrow(/permission denied/);
     await bare.close();
   });
 
