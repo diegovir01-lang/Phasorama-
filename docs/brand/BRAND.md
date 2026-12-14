@@ -35,7 +35,7 @@ Font files are bundled in `packages/brand/fonts`, so the browser and the Node vi
 | primary | `#1F4FC4` | `#7FA6FF` |
 | on-primary | `#FFFFFF` | `#0D1630` |
 | accent | `#B4500A` | `#FF9A4D` |
-| vector field (neutral) | `#DED4C6` | `#40382D` |
+| vector field (neutral) | `#9C9287` | `#6F6659` |
 | series 1 | `#2457C9` | `#4A7FE8` |
 | series 2 | `#E0730E` | `#E07A18` |
 | series 3 | `#BE3D8C` | `#D6559F` |
@@ -45,6 +45,7 @@ Font files are bundled in `packages/brand/fonts`, so the browser and the Node vi
 - **Interface text (WCAG):**
   - Light: ink on ground 16.6:1, muted 5.9:1, white on primary 7.1:1, accent 5.0:1.
   - Dark: ink on ground 16.7:1, muted 8.3:1, on-primary 7.5:1, accent 9.0:1.
+- **Vector field:** 3.05:1 (light) and 3.07:1 (dark) against the surface, the WCAG 1.4.11 minimum for graphics needed to understand content. The first values (`#DED4C6`, `#40382D`, about 1.5:1) left direction fields almost invisible in the first rendered test (2026-12-14).
 - **Usage rules:**
   - At most three colored series per plot; add dashes and direct labels beyond that.
   - Status colors (good, warning, error) are never reused as series colors.

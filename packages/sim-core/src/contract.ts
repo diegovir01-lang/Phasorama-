@@ -138,8 +138,9 @@ export type CanvasTextBaseline = "alphabetic" | "bottom" | "hanging" | "ideograp
  * The subset of the Canvas 2D API that `draw` may use. Browser canvases, OffscreenCanvas, @napi-rs/canvas and
  * the recording context in ./render/recording-ctx all satisfy it.
  *
- * Left out on purpose: shadows, filters, gradients, patterns, images, `measureText` (renderer-dependent layout)
- * and `rotate` (it would use the engine's own trigonometry; build the matrix with dmath and `setTransform`).
+ * Left out on purpose: shadows, filters, gradients, patterns, images, `measureText` (renderer-dependent layout,
+ * so no layout decision may depend on text width) and `rotate` (it would use the engine's own trigonometry;
+ * build the matrix with dmath and `setTransform`).
  */
 export interface Ctx2D {
   save(): void;
@@ -164,6 +165,8 @@ export interface Ctx2D {
   strokeRect(x: number, y: number, w: number, h: number): void;
   clearRect(x: number, y: number, w: number, h: number): void;
   fillText(text: string, x: number, y: number): void;
+  /** Used for label halos: stroke the text in the surface color, then fill it. */
+  strokeText(text: string, x: number, y: number): void;
   setLineDash(segments: number[]): void;
 
   /** Only CSS color strings are used; `object` is here so real canvas types (which allow gradients) are assignable. */

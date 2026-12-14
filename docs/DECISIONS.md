@@ -82,6 +82,12 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Still needs your explicit approval:** spending money or changing a plan; payment-provider settings; destructive database migrations (the hard rules of the brief); putting live any feature that collects personal data (waitlist, accounts); and the legal texts (privacy notice, terms). For the last two you are the data controller under Law 1581 and the GDPR, so the text and the consent flow must be yours. Claude prepares them on a branch with a preview for you to review.
 - **Supersedes** the amendment in ADR-011 that every merge into `main` needs approval.
 
+## ADR-014 · Drawing helpers and two contract adjustments · accepted · 2026-12-14
+- **Decision:** sim-core ships the drawing helpers every simulation shares (see `packages/sim-core/README.md`). They use only IEEE arithmetic, dmath and `toFixed`/`toExponential` (exactly specified by ECMAScript), so draw-call digests are identical across engines.
+- **`Ctx2D` gains `strokeText`**, for label halos that keep text legible over trajectories. `measureText` stays out: no layout may depend on text width, which differs between renderers.
+- **The `field` color token is darker** (`#9C9287` light, `#6F6659` dark; 3:1 against the surface). The first values were about 1.5:1, and direction fields were nearly invisible when rendered. The home-page portrait's decorative axes now use `border`, so the page looks the same.
+- **Equilibria:** filled = stable, hollow = unstable, half-filled = saddle (`markerFor`), so stability never depends on color.
+
 ---
 
 ## Pending decisions (yours)

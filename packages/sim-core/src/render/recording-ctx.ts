@@ -111,6 +111,9 @@ export class RecordingCtx implements Ctx2D {
   fillText(text: string, x: number, y: number): void {
     this.rec("fillText", text, x, y);
   }
+  strokeText(text: string, x: number, y: number): void {
+    this.rec("strokeText", text, x, y);
+  }
   setLineDash(segments: number[]): void {
     this.rec("setLineDash", [...segments]);
   }

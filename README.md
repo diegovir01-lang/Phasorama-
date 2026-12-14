@@ -11,7 +11,7 @@ follow Phase 1 without a gate review (ADR-009).
 
 | Done | Next |
 |---|---|
-| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; 98 tests | Week 2: drawing helpers, web Player |
+| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; drawing helpers (axes, ticks, number format, vector fields, trails, markers, 3D projection); 124 tests | Week 2: web Player |
 | `science/`: SciPy reference fixtures (damped oscillator, Van der Pol) and NumPy eigenvalue fixtures, with 10 checks | Week 3: landing page with waitlist and consent notice |
 | `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, placeholder home page, live at www.phasorama.site (ADR-012) | Weeks 4–7: pendulum, Lorenz, Taylor; video mode |
 

@@ -13,8 +13,8 @@ export function Portrait({ label, caption }: { label: string; caption: string })
         aria-label={label}
         className="h-auto w-full rounded-2xl border border-border bg-surface"
       >
-        <line x1="0" y1={p.origin[1]} x2={p.width} y2={p.origin[1]} stroke="var(--field)" strokeWidth="1" />
-        <line x1={p.origin[0]} y1="0" x2={p.origin[0]} y2={p.height} stroke="var(--field)" strokeWidth="1" />
+        <line x1="0" y1={p.origin[1]} x2={p.width} y2={p.origin[1]} stroke="var(--border)" strokeWidth="1" />
+        <line x1={p.origin[0]} y1="0" x2={p.origin[0]} y2={p.height} stroke="var(--border)" strokeWidth="1" />
         {p.paths.map((d, i) => (
           <path key={i} d={d} fill="none" stroke={SERIES[i]} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
         ))}
