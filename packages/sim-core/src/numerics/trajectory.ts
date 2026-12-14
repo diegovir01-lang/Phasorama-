@@ -1,4 +1,4 @@
-import { createRk4, type Derivative, type Stepper } from "./rk4.js";
+import { createRk4, type Derivative, type Stepper } from "./rk4";
 
 export interface TrajectoryOptions {
   f: Derivative;

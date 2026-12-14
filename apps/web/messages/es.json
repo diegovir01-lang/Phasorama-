@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Phasorama: simulaciones interactivas y verificadas de matemáticas y física",
+    "description": "Aprende matemáticas y física experimentando con simulaciones verificadas científicamente, explicaciones breves y quizzes que explican cada respuesta incorrecta. Muy pronto, en español e inglés."
+  },
+  "nav": {
+    "switchLocale": "English",
+    "switchLocaleLabel": "View this page in English"
+  },
+  "hero": {
+    "status": "En desarrollo",
+    "title": "Mira moverse las matemáticas.",
+    "lead": "Phasorama es un laboratorio para aprender matemáticas y física experimentando: simulaciones interactivas comprobadas contra soluciones de referencia, explicaciones breves y quizzes que explican cada respuesta incorrecta.",
+    "soon": "Lo estamos construyendo. Las primeras simulaciones abren pronto, en español e inglés."
+  },
+  "labs": {
+    "heading": "Tres laboratorios",
+    "dynamics": {
+      "title": "Laboratorio de Sistemas Dinámicos",
+      "body": "Retratos de fase, equilibrios, ciclos límite y caos que puedes dirigir."
+    },
+    "physics": {
+      "title": "Laboratorio de Física",
+      "body": "Péndulos, osciladores y órbitas, con sus supuestos y límites explícitos."
+    },
+    "math": {
+      "title": "Laboratorio de Matemáticas",
+      "body": "Series de Taylor, derivadas e integrales que puedes ver converger."
+    }
+  },
+  "portrait": {
+    "label": "Retrato de fase del oscilador de Van der Pol con mu = 1,5: tres trayectorias que parten de puntos distintos se acercan a la misma órbita cerrada, un ciclo límite, alrededor de un equilibrio inestable en el origen.",
+    "caption": "Oscilador de Van der Pol, μ = 1,5. Tres puntos de partida, un ciclo límite."
+  },
+  "footer": {
+    "rights": "© 2026 Phasorama"
+  }
+}

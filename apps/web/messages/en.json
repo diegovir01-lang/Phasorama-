@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Phasorama: interactive, verified math and physics simulations",
+    "description": "Learn mathematics and physics by experimenting with scientifically verified simulations, short explanations and quizzes that explain every wrong answer. Coming soon, in English and Spanish."
+  },
+  "nav": {
+    "switchLocale": "Español",
+    "switchLocaleLabel": "Ver esta página en español"
+  },
+  "hero": {
+    "status": "In development",
+    "title": "See the mathematics move.",
+    "lead": "Phasorama is a lab for learning mathematics and physics by experimenting: interactive simulations checked against reference solutions, short explanations, and quizzes that explain every wrong answer.",
+    "soon": "We are building it now. The first simulations open soon, in English and Spanish."
+  },
+  "labs": {
+    "heading": "Three labs",
+    "dynamics": {
+      "title": "Dynamical Systems Lab",
+      "body": "Phase portraits, equilibria, limit cycles and chaos you can steer."
+    },
+    "physics": {
+      "title": "Physics Lab",
+      "body": "Pendulums, oscillators and orbits, with the assumptions and limits stated."
+    },
+    "math": {
+      "title": "Mathematics Lab",
+      "body": "Taylor series, derivatives and integrals you can see converge."
+    }
+  },
+  "portrait": {
+    "label": "Phase portrait of the Van der Pol oscillator with mu = 1.5: three trajectories starting at different points all approach the same closed orbit, a limit cycle, around an unstable equilibrium at the origin.",
+    "caption": "Van der Pol oscillator, μ = 1.5. Three starting points, one limit cycle."
+  },
+  "footer": {
+    "rights": "© 2026 Phasorama"
+  }
+}

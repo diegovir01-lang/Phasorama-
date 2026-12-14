@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   typescript:
-    name: Lint, typecheck, test (TypeScript)
+    name: Lint, typecheck, test, build (TypeScript)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -27,6 +27,9 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - run: pnpm --filter @phasorama/web build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
 
   science:
     name: Reference checks (Python)

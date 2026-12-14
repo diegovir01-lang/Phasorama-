@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Phasorama tokens (docs/brand/BRAND.md). Light is the default; dark follows the system preference. */
+:root {
+  --ground: #fffcf6;
+  --surface: #ffffff;
+  --ink: #211b15;
+  --muted: #6b6157;
+  --border: #eae2d6;
+  --primary: #1f4fc4;
+  --on-primary: #ffffff;
+  --accent: #b4500a;
+  --field: #ded4c6;
+  --series-1: #2457c9;
+  --series-2: #e0730e;
+  --series-3: #be3d8c;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #13100c;
+    --surface: #1e1a15;
+    --ink: #f6f0e7;
+    --muted: #b5aa9b;
+    --border: #352e25;
+    --primary: #7fa6ff;
+    --on-primary: #0d1630;
+    --accent: #ff9a4d;
+    --field: #40382d;
+    --series-1: #4a7fe8;
+    --series-2: #e07a18;
+    --series-3: #d6559f;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-field: var(--field);
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}

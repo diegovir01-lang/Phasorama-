@@ -1,6 +1,7 @@
 // @ts-check
 import js from "@eslint/js";
 import { defineConfig } from "eslint/config";
+import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
@@ -23,9 +24,14 @@ const IMPURE_GLOBALS = [
 ];
 
 export default defineConfig(
-  { ignores: ["**/node_modules/**", "**/dist/**", "**/.next/**", "**/coverage/**", "docs/**", "science/**"] },
+  { ignores: ["**/node_modules/**", "**/dist/**", "**/.next/**", "**/coverage/**", "**/next-env.d.ts", "docs/**", "science/**"] },
   js.configs.recommended,
   tseslint.configs.recommended,
+  {
+    files: ["apps/web/**/*.{ts,tsx,js,mjs}"],
+    extends: [nextCoreWebVitals],
+    settings: { next: { rootDir: "apps/web" } },
+  },
   {
     files: ["**/*.{js,mjs,cjs}"],
     languageOptions: { globals: globals.node },

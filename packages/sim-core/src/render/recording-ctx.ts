@@ -1,5 +1,5 @@
-import type { CanvasLineCap, CanvasLineJoin, CanvasTextAlign, CanvasTextBaseline, Ctx2D } from "../contract.js";
-import { DigestWriter } from "../digest.js";
+import type { CanvasLineCap, CanvasLineJoin, CanvasTextAlign, CanvasTextBaseline, Ctx2D } from "../contract";
+import { DigestWriter } from "../digest";
 
 export type CallArg = number | string | boolean | readonly number[];
 export type Call = readonly [op: string, ...args: CallArg[]];

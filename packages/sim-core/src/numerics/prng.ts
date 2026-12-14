@@ -4,7 +4,7 @@
  * checked against its published test vectors. The 64-bit state is kept as two uint32 halves, so only exact
  * integer arithmetic is used and every engine produces the same sequence.
  */
-import { dmath } from "./dmath.js";
+import { dmath } from "./dmath";
 
 const MUL_HI = 0x5851f42d;
 const MUL_LO = 0x4c957f2d;

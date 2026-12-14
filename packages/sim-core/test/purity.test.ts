@@ -44,7 +44,7 @@ describe("ESLint purity rules", () => {
 
   it("allows exact Math functions and dmath", async () => {
     const ok = [
-      'import { dmath } from "./numerics/dmath.js";',
+      'import { dmath } from "./numerics/dmath";',
       "export const a = dmath.sin(1) + Math.sqrt(2) + Math.abs(-1) + Math.floor(1.5) + Math.imul(3, 4);",
       "export const b = Math.min(1, 2) + Math.max(1, 2) + Math.PI;",
     ].join("\n");

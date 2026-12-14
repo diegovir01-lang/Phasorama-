@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { parseRunConfig, RecordingCtx, RunConfigError, timelineDigest, type View } from "../src/index.js";
-import { defaultConfig, oscillator, theme } from "./fixtures/oscillator.js";
+import { parseRunConfig, RecordingCtx, RunConfigError, timelineDigest, type View } from "../src/index";
+import { defaultConfig, oscillator, theme } from "./fixtures/oscillator";
 
 const view: View = {
   width: 1080,

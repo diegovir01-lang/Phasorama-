@@ -1,0 +1,68 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Mark } from "@/components/Mark";
+import { Portrait } from "@/components/Portrait";
+import { Link } from "@/i18n/navigation";
+
+const LABS = ["dynamics", "physics", "math"] as const;
+
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations();
+  const other = locale === "es" ? "en" : "es";
+
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8">
+      <header className="flex items-center justify-between py-6">
+        <span className="flex items-center gap-3 text-primary">
+          <Mark className="h-9 w-9" />
+          <span className="font-display text-xl font-semibold tracking-tight text-ink">Phasorama</span>
+        </span>
+        <Link
+          href="/"
+          locale={other}
+          hrefLang={other}
+          aria-label={t("nav.switchLocaleLabel")}
+          className="rounded-full border border-border px-4 py-2 text-sm text-ink hover:border-primary hover:text-primary"
+        >
+          {t("nav.switchLocale")}
+        </Link>
+      </header>
+
+      <main className="flex-1">
+        <section className="grid items-center gap-10 py-10 md:grid-cols-[1.1fr_1fr] md:py-16">
+          <div>
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs uppercase tracking-wider text-muted">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
+              {t("hero.status")}
+            </p>
+            <h1 className="font-display text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
+              {t("hero.title")}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink">{t("hero.lead")}</p>
+            <p className="mt-4 max-w-xl leading-relaxed text-muted">{t("hero.soon")}</p>
+          </div>
+          <div className="mx-auto w-full max-w-sm md:max-w-md">
+            <Portrait label={t("portrait.label")} caption={t("portrait.caption")} />
+          </div>
+        </section>
+
+        <section aria-labelledby="labs" className="border-t border-border py-12">
+          <h2 id="labs" className="font-display text-2xl font-semibold tracking-tight">
+            {t("labs.heading")}
+          </h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {LABS.map((lab) => (
+              <li key={lab} className="rounded-2xl border border-border bg-surface p-6">
+                <h3 className="text-lg font-bold">{t(`labs.${lab}.title`)}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{t(`labs.${lab}.body`)}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+
+      <footer className="border-t border-border py-6 text-sm text-muted">{t("footer.rights")}</footer>
+    </div>
+  );
+}

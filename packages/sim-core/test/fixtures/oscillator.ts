@@ -14,7 +14,7 @@ import {
   type RunConfig,
   type Runner,
   type SimModule,
-} from "../../src/index.js";
+} from "../../src/index";
 
 export interface OscParams {
   omega: number;

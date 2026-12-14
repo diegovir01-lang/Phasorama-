@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRng } from "../src/index.js";
+import { createRng } from "../src/index";
 
 /**
  * Expected output of the reference C library's check program (pcg32_srandom_r(&rng, 42u, 54u)),

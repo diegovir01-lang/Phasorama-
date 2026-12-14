@@ -11,8 +11,11 @@ follow Phase 1 without a gate review (ADR-009).
 
 | Done | Next |
 |---|---|
-| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; 84 tests | `apps/web`: Next.js scaffold with `/en` `/es`, brand tokens, fonts |
-| `science/`: SciPy reference fixtures (damped oscillator, Van der Pol) with 7 checks | Week 2: Newton, Jacobians, eigenvalues, drawing helpers, web Player |
+| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; 84 tests | Week 2: Newton, Jacobians, eigenvalues, drawing helpers, web Player |
+| `science/`: SciPy reference fixtures (damped oscillator, Van der Pol) with 7 checks | Week 3: landing page with waitlist and consent notice |
+| `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, placeholder home page | Vercel: Root Directory `apps/web`, domain `phasorama.site` (ADR-012) |
+
+**Deploys:** Vercel builds `main` for production. Merging into `main` needs the founder's approval; feature branches get preview deployments.
 
 ## Read this first (resuming work)
 
@@ -37,10 +40,11 @@ follow Phase 1 without a gate review (ADR-009).
 ## Repository layout
 
 ```
+apps/web/            Next.js app (next-intl /en /es, Tailwind CSS 4); deployed by Vercel from main
 packages/sim-core/   pure TypeScript simulation core (no DOM, no clock, no engine math)
 science/             the only Python: SciPy reference solutions and their checks
 docs/                decisions, architecture, schema draft, simulations, roadmap, research, brand
-.github/workflows/   CI: lint, typecheck, Vitest, pytest
+.github/workflows/   CI: lint, typecheck, Vitest, web build, pytest
 ```
 
 ## Running the checks
@@ -49,7 +53,9 @@ Requirements: Node 22.12 or later, pnpm 10, Python 3.11 or later.
 
 ```bash
 pnpm install
-pnpm check                      # lint + typecheck + tests (sim-core: 84 tests)
+pnpm check                      # lint + typecheck + tests (sim-core 84, web 4)
+pnpm --filter @phasorama/web dev    # http://localhost:3000 → /en or /es
+pnpm --filter @phasorama/web build
 
 cd science
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt

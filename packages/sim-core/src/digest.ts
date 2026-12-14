@@ -4,7 +4,7 @@
  */
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils.js";
-import type { Run } from "./contract.js";
+import type { Run } from "./contract";
 
 type Hasher = ReturnType<typeof sha256.create>;
 

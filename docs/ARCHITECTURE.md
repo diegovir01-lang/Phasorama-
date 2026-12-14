@@ -132,7 +132,7 @@ phasorama/
 │     ├─ components/ ui/ sim/ (Player, ParamPanel generated from zod, CanvasHost) math/
 │     ├─ i18n/ (routing with pathnames, request config)   messages/en.json, es.json
 │     ├─ lib/ supabase/ entitlements.ts analytics.ts billing/ (provider interface + adapter)
-│     └─ middleware.ts
+│     └─ proxy.ts                 (Next.js 16 name for middleware: locale detection)
 ├─ packages/
 │  ├─ sim-core/                    pure TS, no DOM
 │  │  └─ src/ contract.ts  numerics/ (rk4, verlet, newton, jacobian, eigen2, eigen3, dmath, prng)

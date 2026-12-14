@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Run, RunConfig, RunLimits, SimModule } from "./contract.js";
+import type { Run, RunConfig, RunLimits, SimModule } from "./contract";
 
 /** Time at frame k: t0 + (k * substeps) * dt. Never accumulated, so it is exact however a run is sliced. */
 export function frameTime(config: Pick<RunConfig<unknown>, "t0" | "substeps" | "dt">, k: number): number {

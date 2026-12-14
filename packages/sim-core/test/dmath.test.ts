@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DigestWriter, dmath } from "../src/index.js";
+import { DigestWriter, dmath } from "../src/index";
 
 /** Distance in units in the last place between two doubles of the same sign. */
 function ulpDistance(a: number, b: number): number {

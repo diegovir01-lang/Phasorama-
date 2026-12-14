@@ -57,8 +57,17 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Python 3.13** with numpy 2.5.5, SciPy 1.18.1 and pytest 9.2.0, pinned in `science/requirements.txt`.
 
 ## ADR-011 · Repository, branches and cloud environment · accepted · 2026-12-14
-- **Repository:** GitHub `diegovir01-lang/Phasorama-`. One branch per feature; it is pushed, and merged into `main` once lint, typecheck and tests pass. Pull requests only if you ask for them.
+- **Repository:** GitHub `diegovir01-lang/Phasorama-`. One branch per feature, pushed when its checks pass. Pull requests only if you ask for them.
+- **Amended the same day (ADR-012):** Vercel deploys `main` to production, so merging into `main` is a production deploy and needs your explicit approval. Feature branches get preview deployments only.
 - **Cloud environment "phasorama"** (personal): allows `vercel.com`; its setup script installs the pnpm workspace and the Python venv. Credentials live only as network secrets on that environment (currently a Vercel access token for `api.vercel.com`), never in the repository or in `.env` files.
+
+## ADR-012 · Placeholder home page and Vercel configuration · accepted · 2026-12-14
+- **Context:** you connected the repository to Vercel, which deploys `main` to production, and bought `phasorama.site`. `main` had no web app yet, so Vercel published the repository files as a static site, and internal documents were reachable at `phasorama.vercel.app/docs/…`. The repository is also public on GitHub.
+- **Decision:** `apps/web` (Next.js 16, next-intl, Tailwind CSS 4) with a bilingual placeholder home page. It has the brand, the value proposition, an "in development" note, and the Van der Pol portrait computed with sim-core at build time (no client JavaScript for it). The page is `noindex` until the real landing page (week 3). There is no waitlist until Supabase and the consent notice exist (ADR-006).
+- **Vercel settings (yours, or mine once the API token works):**
+  - Root Directory = `apps/web`, framework Next.js. Vercel then serves only the app's build output and no repository files.
+  - Add `phasorama.site` and `www.phasorama.site` under Domains, with the DNS records Vercel shows.
+- **Notes:** Next.js 16 renamed `middleware.ts` to `proxy.ts`. shadcn/ui is deferred until the first interactive components: its registry host is not reachable from these cloud sessions, and components can be added as source files. The web typecheck runs `next typegen` first, so it works on a clean checkout.
 
 ---
 
@@ -66,7 +75,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 
 | Id | Decision | Needed by | My recommendation |
 |---|---|---|---|
-| P-1 | Vercel plan at public launch: Vercel's docs restrict Hobby to non-commercial use | Week 3 | Pro from public launch, or ask Vercel support whether a pre-revenue waitlist counts as commercial |
+| P-1 | Vercel plan at public launch: Vercel's docs restrict Hobby to non-commercial use. The placeholder page is non-commercial; the question becomes real when the waitlist or payments go live | Week 3 | Pro from public launch, or ask Vercel support whether a pre-revenue waitlist counts as commercial |
 | P-2 | Payment provider | Week 20 | A merchant of record (Paddle or Polar); Wompi later for local COP methods if the data asks for it |
 | P-3 | Prices | Week 24 | US$7.99/month or US$59/year globally; US$29/year in Latin America (see ROADMAP) |
 | P-4 | Analytics provider | Week 3 | Umami Cloud (cookieless, free tier; verify its current limit) |

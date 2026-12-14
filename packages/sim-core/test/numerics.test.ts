@@ -8,7 +8,7 @@ import {
   frameTime,
   integrateTrajectory,
   type Derivative,
-} from "../src/index.js";
+} from "../src/index";
 
 const damped =
   (omega: number, zeta: number): Derivative =>
