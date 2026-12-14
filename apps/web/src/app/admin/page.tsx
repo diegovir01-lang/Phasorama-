@@ -76,9 +76,15 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
       <Section title={`Visitas (últimos ${days} días)`}>
         {umami.state === "missing" && (
-          <Note>
-            Falta la clave de la API de Umami. Créala en Umami Cloud (Settings → API keys) y guárdala en Vercel como <code>UMAMI_API_KEY</code> (Production, Sensitive). Mientras tanto, las visitas se ven en cloud.umami.is.
-          </Note>
+          <div className="rounded-xl border border-border bg-surface p-4 text-sm">
+            <p>Las visitas, las páginas más vistas, los países y las acciones (play, ejemplos) están en Umami.</p>
+            <a href="https://cloud.umami.is" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block rounded-full bg-primary px-4 py-1.5 font-bold text-on-primary">
+              Abrir Umami ↗
+            </a>
+            <p className="mt-3 text-muted">
+              Para verlas aquí mismo hace falta una clave de la API de Umami guardada en Vercel como <code>UMAMI_API_KEY</code>; no todos los planes de Umami Cloud la ofrecen.
+            </p>
+          </div>
         )}
         {umami.state === "error" && <Note>Umami no respondió: {umami.detail}. Las visitas siguen visibles en cloud.umami.is.</Note>}
         {umami.state === "ok" && (
