@@ -1,4 +1,5 @@
 import type { AnySimModule } from "@phasorama/sim-core";
+import { pendulum } from "./pendulum";
 import { vanDerPol } from "./van-der-pol";
 
 /**
@@ -6,10 +7,17 @@ import { vanDerPol } from "./van-der-pol";
  * the repository changes. Keys are the modules' ids.
  */
 export const registry = {
+  pendulum,
   "van-der-pol": vanDerPol,
 } as const satisfies Record<string, AnySimModule>;
 
 export type SimId = keyof typeof registry;
+
+/**
+ * The catalogue as a list, for code that treats every simulation alike (the golden harness, sitemaps).
+ * Typed as `AnySimModule` because a union of modules cannot be passed to a generic `SimModule<P, S>`.
+ */
+export const catalogue: readonly AnySimModule[] = Object.values(registry);
 
 export function isSimId(id: string): id is SimId {
   return Object.prototype.hasOwnProperty.call(registry, id);

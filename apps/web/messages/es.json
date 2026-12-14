@@ -43,6 +43,26 @@
     "keys": "Teclado: Espacio reproduce o pausa, ← y → avanzan un fotograma (Mayús: diez), Inicio y Fin saltan al principio y al final."
   },
   "sims": {
+    "pendulum": {
+      "title": "Laboratorio del péndulo",
+      "describe": "Un péndulo de {L} m con g = {g} m/s², que parte de {theta0}°{moving, select, yes { con una velocidad de {omega0} rad/s} other {}}. {motion, select, swing {Oscila con un período de {period} s, {ratio} veces la predicción de ángulo pequeño, {smallAnglePeriod} s.} spin {Pasa por encima del punto más alto y da una vuelta completa cada {period} s.} separatrix {Sube lentamente hacia el punto más alto sin llegar nunca.} damped {Un amortiguamiento de {gamma} por segundo le quita energía, y se detiene abajo.} other {Cuelga en reposo.}} El péndulo discontinuo sigue la aproximación de ángulo pequeño.",
+      "params": {
+        "g": "g, aceleración de la gravedad (m/s²)",
+        "L": "L, longitud (m)",
+        "gamma": "γ, amortiguamiento (1/s)"
+      },
+      "initial": {
+        "theta0": "θ₀, ángulo inicial",
+        "omega0": "ω₀, velocidad angular inicial (rad/s)"
+      },
+      "canvas": {
+        "exact": "exacto",
+        "smallAngle": "ángulo pequeño",
+        "kinetic": "K",
+        "potential": "U",
+        "total": "E"
+      }
+    },
     "van-der-pol": {
       "title": "Oscilador de Van der Pol",
       "describe": "Retrato de fase del oscilador de Van der Pol con μ = {mu}. {kind, select, center {Cada órbita es un lazo cerrado alrededor del origen, un centro: nada atrae ni repele.} unstable_focus {Las trayectorias se alejan en espiral del origen, un foco inestable, y se asientan en una sola órbita cerrada, el ciclo límite.} unstable_node {Las trayectorias salen del origen, un nodo inestable, sin girar en espiral, y se asientan en una sola órbita cerrada, el ciclo límite.} other {Las trayectorias se asientan en una sola órbita cerrada, el ciclo límite.}}",

@@ -1,0 +1,38 @@
+{
+  "id": "pendulum",
+  "version": "1.0.0",
+  "presets": {
+    "damped": {
+      "timeline": "bd72bfe6275150cddde2dd2e1d975d8f1a62208bb37de5e4ca4a9e8525b1fc0a",
+      "draw": {
+        "0": "aa94140b9a46b258595e24bb54493370052e6000f9be9ca55c65b141371b4987",
+        "750": "e88446259cf7154e1df75d411f28b655f760c221b643377981277fca83bbd078",
+        "1500": "993005a4dee3cb91e5b581d7475dfa7bf6cfd49ae63a3afd82fdd1faaa17766b"
+      }
+    },
+    "large": {
+      "timeline": "519ffd2d630ed5595d41d3d1fc908bd7877f000f2d7de6ea7ba1a65e6edfda46",
+      "draw": {
+        "0": "c6f22aa1edd7023370d2498f0043704c51ff40662f2a0a37605bc3a6348d5f7c",
+        "500": "cc4f50a33e134e2481ef63d0f2069b3ccec5e60a75496bdc0e9db78fcf53c7ed",
+        "1000": "f22d813de660c21f4e2061787f7d9fa8917f53986016ce3ac008da9bda011f54"
+      }
+    },
+    "small": {
+      "timeline": "af2e5ca62d0d5ca9237f94587e3cc0b38ca259d4ba7a1c6a1633bf5ed9aaefa9",
+      "draw": {
+        "0": "11787721253cc9cfce30f7bd3fea7c84a07500c373b6a51c9f8a192d897ad045",
+        "250": "2cb44569efef32a59a2e5d490ca4bfe3d72bceda5c43c4ae4d1aa2e7459682b1",
+        "500": "c9bc5d677dc3fb874ade5c467b207e03ae6e94cffc4b4f6a742077056c7c3782"
+      }
+    },
+    "swing-or-spin": {
+      "timeline": "bb3d0c5f42a7b3becb8f63d180214e098f8411f2357e4a3530c3efa008a0910e",
+      "draw": {
+        "0": "9542334972c140288d9e9e2b6dddd8cab9425daa5c98807d3f8517dfd720d952",
+        "250": "cc87018f9ff5f5470de1b9c0877ed06fbee8f0c34f610dca4a0c7e94e718e0a9",
+        "500": "48e743f8f535fbe07403b74bcf405d784ebbb7b7398422c0e18314ee32149396"
+      }
+    }
+  }
+}

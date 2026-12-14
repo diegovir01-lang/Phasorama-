@@ -55,3 +55,40 @@ def test_closed_form_satisfies_the_equation() -> None:
     d1 = (x(t + h) - x(t - h)) / (2 * h)
     d2 = (x(t + h) - 2 * x(t) + x(t - h)) / (h * h)
     assert np.max(np.abs(d2 + 2 * zeta * omega * d1 + omega**2 * x(t))) < 1e-5
+
+
+@pytest.mark.parametrize("system_id", ["pendulum", "pendulum-spin"])
+def test_pendulum_reference_agrees_with_an_independent_method(system_id: str) -> None:
+    radau = solve(SYSTEMS[system_id], method="Radau", rtol=1e-12, atol=1e-12)
+    assert scaled_error(np.array(load(system_id)["states"]), radau) <= 1e-10
+
+
+def test_pendulum_spin_reference_goes_over_the_top_then_swings() -> None:
+    # The fixture must exercise both motions the simulation draws: theta passes pi, then damping traps it.
+    theta = np.array(load("pendulum-spin")["states"])[:, 0]
+    assert theta.max() > 3 * np.pi
+    late = theta[-200:]
+    assert late.max() - late.min() < 2 * np.pi
+
+
+def test_period_fixture_is_reproducible_and_matches_quadrature() -> None:
+    from phasorama_science.period import build as build_period, period_by_quadrature
+
+    stored = load("pendulum-period")
+    fresh = build_period()
+    for a, b in zip(fresh["cases"], stored["cases"], strict=True):
+        assert a["deg"] == b["deg"]
+        for key in ("m", "K", "ratio"):
+            assert abs(a[key] - b[key]) <= 1e-14 * abs(b[key])
+    for case in stored["cases"]:
+        # The physics integral, not the elliptic identity: with g = L = 1, T0 = 2 pi.
+        exact = period_by_quadrature(case["theta0"])
+        assert abs(exact / (2 * np.pi) - case["ratio"]) <= 1e-11 * case["ratio"]
+
+
+def test_period_ratio_small_angle_series() -> None:
+    # T / T0 = 1 + theta0^2 / 16 + 11 theta0^4 / 3072 + O(theta0^6).
+    for case in load("pendulum-period")["cases"]:
+        th = case["theta0"]
+        if th < 0.2:
+            assert abs(case["ratio"] - (1 + th**2 / 16 + 11 * th**4 / 3072)) < th**6 / 100

@@ -53,6 +53,15 @@ def van_der_pol(mu: float) -> RHS:
     return f
 
 
+def pendulum(g: float, length: float, gamma: float) -> RHS:
+    """theta'' = -(g/L) sin(theta) - gamma theta'. Same equation as packages/sims/src/pendulum/model.ts."""
+
+    def f(_t: float, y: np.ndarray) -> np.ndarray:
+        return np.array([y[1], -(g / length) * np.sin(y[0]) - gamma * y[1]])
+
+    return f
+
+
 SYSTEMS: dict[str, System] = {
     "damped-oscillator": System(
         id="damped-oscillator",
@@ -75,5 +84,29 @@ SYSTEMS: dict[str, System] = {
         substeps=10,
         frames=1000,
         rhs=van_der_pol(1.5),
+    ),
+    # A damped swing from 2.8 rad (about 160 degrees): both the sin(theta) and the damping terms matter.
+    "pendulum": System(
+        id="pendulum",
+        description="theta'' = -(g/L) sin(theta) - gamma theta', state [theta, omega], damped swing",
+        params={"g": 9.81, "L": 1.0, "gamma": 0.3},
+        initial=(2.8, 0.0),
+        t0=0.0,
+        dt=0.001,
+        substeps=20,
+        frames=1000,
+        rhs=pendulum(9.81, 1.0, 0.3),
+    ),
+    # Spinning over the top: theta grows without bound, so the comparison is on the unwrapped angle.
+    "pendulum-spin": System(
+        id="pendulum-spin",
+        description="theta'' = -(g/L) sin(theta) - gamma theta', state [theta, omega], over the top",
+        params={"g": 9.81, "L": 1.0, "gamma": 0.1},
+        initial=(0.0, 7.0),
+        t0=0.0,
+        dt=0.001,
+        substeps=20,
+        frames=1000,
+        rhs=pendulum(9.81, 1.0, 0.1),
     ),
 }

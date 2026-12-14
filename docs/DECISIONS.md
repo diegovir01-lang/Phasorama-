@@ -101,6 +101,18 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Home page:** the hero is the live Van der Pol player (preset `portrait`, 2× speed). The build-time SVG portrait is its server-rendered stand-in, shown until the first frame is painted and to readers without JavaScript.
 - **Cost:** the simulation chunk (sim-core, the module and zod) is 55 KiB gzipped; the home page loads 239 KiB of JavaScript in total. The SHA-256 and recording code is tree-shaken. Candidate optimization when the landing is measured: generate the controls on the server so the client does not ship zod's JSON Schema converter.
 
+## ADR-017 · The pendulum lab, and three contract additions · accepted · 2026-12-14
+- **Order:** week 3 (landing page with waitlist) needs your Supabase project and decisions P-1 and P-4, so week 4 (the pendulum) went first. Week 3 starts as soon as those arrive.
+- **Model:** θ'' = −(g/L) sin θ − γθ' with g ∈ [1, 25] m/s², L ∈ [0.1, 5] m, γ ∈ [0, 8] s⁻¹; RK4 with dt ≤ 0.005 s (presets: 1 ms, frames every 20 ms). Its small-angle twin θ'' = −(g/L)θ − γθ' is integrated in the same run from the same start, so the two can be compared on screen. Exact periods come from the complete elliptic integral K, computed by the arithmetic-geometric mean (bit-identical on every engine) and checked against SciPy.
+- **One canvas, four panels:** pendulum (twin dashed), energy bars (K, U, E as fractions of the starting energy), θ(t), and the phase plane with undamped energy contours and the dashed separatrix. Portrait and landscape layouts, so the same draw serves the page player and 9:16 or 16:9 videos. Angles are wrapped into [−π, π] and lines continue through the edges when the pendulum goes over the top.
+- **Contract additions:**
+  1. `lift` in `simulateOde` / `createOdeRunner`: the config's initial state ([θ₀, ω₀], what a user or share link sets) maps to the integrated state ([θ, ω, θ_lin, ω_lin]). `limits.dim` validates the former, `run.dim` describes the latter; the twin can never be set out of step.
+  2. `SimModule.initialControls`: parts of the initial state a host may offer as controls (the pendulum's θ₀ in degrees and ω₀), with bounds, step, unit and the display-to-state scale.
+  3. `SimModule.describe(run, number)`: the values of the canvas's translated text alternative, formatted for the locale. The Player no longer guesses them from Van der Pol's shape; the web tests require a description for every preset of every simulation in both languages.
+- **Also:** `catalogue`, the registry as an `AnySimModule[]`, because a union of two modules no longer fits the generic helpers; translated in-canvas labels come from `messages.sims.<id>.canvas` through `view.text`.
+- **Known cost:** the Player imports the whole registry, so the home page now also ships the pendulum module. It is small, but it grows with the catalogue: before the third simulation goes live, the Player loads modules by id with a dynamic import.
+- **Numbers that came out of it:** at 170° the true period is 2.44 times 2π√(L/g) (4.89 s against 2.01 s for a 1 m pendulum on Earth), the hook of the planned video. These are computed, never typed into copy.
+
 ---
 
 ## Pending decisions (yours)

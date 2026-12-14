@@ -5,6 +5,7 @@ export type {
   CanvasTextAlign,
   CanvasTextBaseline,
   Ctx2D,
+  InitialControl,
   Level,
   Locale,
   Plan,
@@ -54,4 +55,5 @@ export {
 export { formatTick, niceTicks, type Ticks } from "./render/ticks";
 export { drawTrail, headOf, planar, projected, type StateMap, type TrailStyle } from "./render/trail";
 export { createViewport, insetRect, type Rect, type Viewport, type Window2D } from "./render/viewport";
-export { createOdeRunner, simulateOde } from "./ode";
+export { createOdeRunner, simulateOde, type Lift } from "./ode";
+export { ellipticK } from "./numerics/special";

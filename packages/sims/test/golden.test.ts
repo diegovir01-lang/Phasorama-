@@ -5,9 +5,9 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { RecordingCtx, timelineDigest } from "@phasorama/sim-core";
+import { RecordingCtx, timelineDigest, type AnySimModule } from "@phasorama/sim-core";
 import { describe, expect, it } from "vitest";
-import { registry } from "../src/index";
+import { catalogue, registry } from "../src/index";
 import { configFor, STANDARD_THEME, STANDARD_VIEW } from "./harness";
 
 interface Golden {
@@ -18,7 +18,7 @@ interface Golden {
 
 const update = process.env["UPDATE_GOLDEN"] === "1";
 
-describe.each(Object.values(registry).map((m) => [m.id, m] as const))("golden: %s", (id, mod) => {
+describe.each(catalogue.map((m) => [m.id, m] as const))("golden: %s", (id, mod) => {
   const path = fileURLToPath(new URL(`../src/${id}/__golden__.json`, import.meta.url));
 
   const actual: Golden = { id, version: mod.version, presets: {} };
@@ -48,7 +48,11 @@ describe.each(Object.values(registry).map((m) => [m.id, m] as const))("golden: %
 });
 
 describe("registry", () => {
-  const mods = Object.entries(registry);
+  const mods = Object.entries(registry as Record<string, AnySimModule>);
+
+  it("lists every registered module once in the catalogue", () => {
+    expect(catalogue).toEqual(Object.values(registry));
+  });
 
   it("keys are ids, versions are semver, slugs are unique", () => {
     const slugs = new Set<string>();

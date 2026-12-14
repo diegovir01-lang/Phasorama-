@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { registry } from "@phasorama/sims";
+import { parseRunConfig } from "@phasorama/sim-core";
+import { catalogue, pendulum, registry } from "@phasorama/sims";
 import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
@@ -121,22 +122,52 @@ describe("theme", () => {
   });
 });
 
+interface SimMessages {
+  title: string;
+  describe: string;
+  params: Record<string, string>;
+  initial?: Record<string, string>;
+  canvas?: Record<string, string>;
+}
+
 describe("simulation messages", () => {
   const all = { en, es } as const;
   for (const [locale, messages] of Object.entries(all)) {
-    for (const mod of Object.values(registry)) {
-      it(`${locale}: ${mod.id} has a title, a description for every equilibrium kind and a label per parameter`, () => {
-        const m = (messages.sims as Record<string, { title: string; describe: string; params: Record<string, string> }>)[mod.id];
+    const t = createTranslator({ locale, messages }) as unknown as (key: string, values: Record<string, string>) => string;
+    const number = { decimal: locale === "es" ? "," : ".", digits: 2 } as const;
+
+    for (const mod of catalogue) {
+      it(`${locale}: ${mod.id} has a title, labels for every control and a description of every preset`, () => {
+        const m = (messages.sims as Record<string, SimMessages>)[mod.id];
         expect(m, `messages.sims.${mod.id}`).toBeDefined();
         expect(m!.title).toBe(mod.meta.title[locale as "en" | "es"]);
         for (const c of controlsFromSchema(mod.schema)) expect(m!.params[c.key], c.key).toBeTruthy();
-        const t = createTranslator({ locale, messages }) as unknown as (key: string, values: Record<string, string>) => string;
-        for (const kind of ["center", "unstable_focus", "unstable_node", "none"]) {
-          const text = t(`sims.${mod.id}.describe`, { mu: "1.50", kind });
-          expect(text).toContain("1.50");
-          expect(text).not.toMatch(/[{}]/);
+        for (const c of mod.initialControls ?? []) expect(m!.initial?.[c.key], `initial.${c.key}`).toBeTruthy();
+        expect(mod.describe, `${mod.id}.describe`).toBeDefined();
+        for (const [name, preset] of Object.entries(mod.presets)) {
+          const run = mod.simulate(
+            parseRunConfig(mod, { simId: mod.id, simVersion: mod.version, seed: 0, ...preset, params: { ...mod.defaults, ...preset.params } }),
+          );
+          const values = mod.describe!(run, number);
+          const text = t(`sims.${mod.id}.describe`, values);
+          expect(text, name).not.toMatch(/[{}]|undefined|NaN/);
+          // Every formatted number the module offers that the message uses shows up as given.
+          expect(text, name).toContain(Object.values(values)[0]!);
         }
       });
     }
+
+    it(`${locale}: the pendulum describes every motion, with the locale's decimal separator`, () => {
+      const run = pendulum.simulate(
+        parseRunConfig(pendulum, { simId: "pendulum", simVersion: pendulum.version, seed: 0, ...pendulum.presets["large"], params: pendulum.defaults }),
+      );
+      const values = pendulum.describe!(run, number);
+      expect(values["period"]).toBe(locale === "es" ? "4,89" : "4.89");
+      const texts = ["swing", "spin", "separatrix", "damped", "rest"].map((motion) => t("sims.pendulum.describe", { ...values, motion }));
+      expect(new Set(texts).size).toBe(5);
+      for (const text of texts) expect(text).not.toMatch(/[{}]|undefined/);
+      expect(texts[0]).toContain(values["ratio"]!);
+      expect(t("sims.pendulum.describe", { ...values, moving: "yes", omega0: "6.10" })).toContain("6.10");
+    });
   }
 });

@@ -116,6 +116,25 @@ export interface Runner<P, S = unknown> {
   advance(maxFrames: number): number;
 }
 
+/**
+ * One component of an initial state that a host may offer as a control, such as the pendulum's starting angle.
+ * Bounds are in display units; the state holds `value * scale` (π/180 turns degrees into radians).
+ */
+export interface InitialControl {
+  /** Stable id, also the message key of its label, e.g. "theta0". */
+  key: string;
+  /** Trajectory and component it sets: `initial[traj][index]`. */
+  traj: number;
+  index: number;
+  min: number;
+  max: number;
+  step: number;
+  /** Display unit to state unit. Defaults to 1. */
+  scale?: number;
+  /** Unit symbol shown next to the value, e.g. "°". */
+  unit?: string;
+}
+
 export interface SimModule<P, S = unknown> {
   id: string;
   version: string;
@@ -124,9 +143,16 @@ export interface SimModule<P, S = unknown> {
   limits: RunLimits;
   defaults: P;
   presets: Record<string, Partial<RunConfig<P>>>;
+  /** Initial-state components a host may expose next to the parameters. */
+  initialControls?: readonly InitialControl[];
   simulate(config: RunConfig<P>): Run<P, S>;
   createRunner?(config: RunConfig<P>): Runner<P, S>;
   draw(ctx: Ctx2D, run: Run<P, S>, k: number, view: View, theme: Theme): void;
+  /**
+   * Values for the host's translated description of the run, the canvas's text alternative: numbers already
+   * formatted with `number`, and select keys made of letters, digits and underscores (ICU forbids hyphens).
+   */
+  describe?(run: Run<P, S>, number: View["number"]): Record<string, string>;
 }
 
 /**

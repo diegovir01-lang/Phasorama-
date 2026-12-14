@@ -77,6 +77,12 @@ export function Player({ simId, preset, autoplay = false, speed = 1, children }:
     [mod, base, params],
   );
   const run = useMemo(() => mod.simulate(config), [mod, config]);
+  // Labels drawn inside the canvas (legends), translated; a simulation without them gets an empty record.
+  const canvasKey = `sims.${simId}.canvas`;
+  const canvasText = useMemo<Record<string, string>>(
+    () => (t.has(canvasKey) ? (t.raw(canvasKey) as Record<string, string>) : {}),
+    [t, canvasKey],
+  );
   const last = config.frames;
   const controls = useMemo(() => controlsFromSchema(mod.schema), [mod]);
 
@@ -129,19 +135,18 @@ export function Player({ simId, preset, autoplay = false, speed = 1, children }:
   const paint = useCallback<Paint>(
     (ctx, width, height) => {
       if (!theme) return;
-      mod.draw(ctx, run, Math.min(state.k, last), { width, height, text: {}, number: { decimal, digits: 2 } }, theme);
+      mod.draw(ctx, run, Math.min(state.k, last), { width, height, text: canvasText, number: { decimal, digits: 2 } }, theme);
     },
     // `fonts` is a dependency on purpose: repaint once the web fonts arrive.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [mod, run, state.k, last, decimal, theme, fonts],
+    [mod, run, state.k, last, decimal, theme, fonts, canvasText],
   );
 
-  const fmtParams = Object.fromEntries(
-    controls.filter((c) => c.kind === "range").map((c) => [c.key, formatFixed(params[c.key] as number, 2, decimal)]),
-  );
-  const kind = (run.scene as { equilibrium?: { classification?: { kind?: string } } }).equilibrium?.classification?.kind;
-  // ICU select keys cannot contain hyphens.
-  const description = t(`sims.${simId}.describe`, { ...fmtParams, kind: (kind ?? "none").replace(/-/g, "_") });
+  // The module formats the values its description needs; without `describe`, the parameters are offered.
+  const values =
+    mod.describe?.(run, { decimal, digits: 2 }) ??
+    Object.fromEntries(controls.filter((c) => c.kind === "range").map((c) => [c.key, formatFixed(params[c.key] as number, 2, decimal)]));
+  const description = t(`sims.${simId}.describe`, values);
   const time = formatFixed(frameTime(config, Math.min(state.k, last)), 1, decimal);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {

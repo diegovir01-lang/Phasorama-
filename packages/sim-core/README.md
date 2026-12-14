@@ -6,10 +6,12 @@ impure globals and the `Math` functions whose last bits differ between browsers.
 
 | Module | What it gives a simulation |
 |---|---|
-| `contract.ts` | `RunConfig`, `Run`, `View`, `Theme`, `RunLimits`, `Runner`, `SimModule`, `Ctx2D` |
+| `contract.ts` | `RunConfig`, `Run`, `View`, `Theme`, `RunLimits`, `Runner`, `SimModule` (with optional `initialControls` and `describe`), `InitialControl`, `Ctx2D` |
 | `numerics/dmath.ts` | `dmath.sin`, `exp`, `pow`, `atan2`, … (stdlib-js ports of fdlibm/msun) |
 | `numerics/prng.ts` | `createRng(seed, stream)`: PCG32, bit-compatible with the reference C library |
 | `numerics/rk4.ts`, `numerics/trajectory.ts` | fixed-step RK4 and a frame-by-frame integrator shared by `simulate` and streaming runners |
+| `ode.ts` | `simulateOde`, `createOdeRunner` (identical bytes), with an optional `lift` from the config's initial state to the integrated state |
+| `numerics/special.ts` | `ellipticK(m)`, the complete elliptic integral of the first kind by the arithmetic-geometric mean (only +, ×, ÷, √) |
 | `numerics/jacobian.ts` | `numericJacobian` (central differences, error ~1e-10 relative) and `evalJacobian` for closed-form Jacobians |
 | `numerics/newton.ts`, `numerics/linalg.ts` | `newton` (damped, reports non-convergence), `findEquilibria` (deduplicated, sorted, seed-order independent), `solve` |
 | `numerics/eigen.ts` | `eigen2`, `eigen3` (closed form, no cancellation, polished), `eigenvector2`, `compareEigen` |
@@ -44,7 +46,7 @@ mod.draw(ctx, run, k, view, theme);                    // frame k, on any Ctx2D 
 
 ## Tests
 
-`pnpm test` runs 124 tests:
+`pnpm test` runs 129 tests:
 
 - PCG32 against the reference library's published output.
 - `dmath` within 2 ulp of V8's `Math`, plus pinned bits.
@@ -52,6 +54,7 @@ mod.draw(ctx, run, k, view, theme);                    // frame k, on any Ctx2D 
 - Eigenvalues against `numpy.linalg.eigvals` on 403 matrices (random 2×2 and 3×3 plus the Lorenz Jacobians) within 1e-9; small eigenvalues next to large ones exact to 1e-12 of themselves; eigenvectors satisfy A v = λ v.
 - Jacobians against closed forms (Lorenz, and a transcendental field that exposes a badly chosen step); Newton finds the Lorenz equilibria to 1e-12 and the pendulum's kπ, whatever the seed order; equilibria of Van der Pol, Lorenz and the pendulum classified correctly.
 - Drawing helpers: ticks are exact decimals on 2000 random ranges; ECMAScript-exact rounding; viewport corners and equal scale; the projection is a right-handed rotation; arrows are equal length on stretched axes; trails cover exactly the requested frames and break at NaN; a full phase-plane frame has a pinned draw digest.
+- `ellipticK` against SciPy's `ellipk` from m = 7.6e-5 to 1 − 7.6e-7 within 1e-15 (measured 2.1e-16), K(1/2), K(−1), the poles and the logarithmic limit; ODE helpers with a lift.
 - Determinism and streaming equality, and draw-call digests.
 - Config rejection cases.
 - Proof that the purity rules fire.

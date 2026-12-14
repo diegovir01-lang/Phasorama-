@@ -82,10 +82,28 @@ def write_eigen(check: bool) -> int:
     return 0
 
 
+def write_period(check: bool) -> int:
+    from .period import build as build_period
+
+    data = build_period()
+    path = path_for("pendulum-period")
+    if check:
+        stored = json.loads(path.read_text())
+        a = np.array([[c["m"], c["K"], c["ratio"]] for c in data["cases"]])
+        b = np.array([[c["m"], c["K"], c["ratio"]] for c in stored["cases"]])
+        ok = a.shape == b.shape and float(np.max(np.abs(a - b) / np.abs(b))) <= 1e-14
+        print(f"pendulum-period: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"wrote {path.relative_to(FIXTURES.parent)} ({len(data['cases'])} amplitudes)")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     FIXTURES.mkdir(exist_ok=True)
     status = write_eigen(check)
+    status |= write_period(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)
