@@ -1,6 +1,7 @@
 import type { AnySimModule } from "@phasorama/sim-core";
 import { lorenz } from "./lorenz";
 import { pendulum } from "./pendulum";
+import { taylor } from "./taylor";
 import { vanDerPol } from "./van-der-pol";
 
 /**
@@ -10,6 +11,7 @@ import { vanDerPol } from "./van-der-pol";
 export const registry = {
   lorenz,
   pendulum,
+  taylor,
   "van-der-pol": vanDerPol,
 } as const satisfies Record<string, AnySimModule>;
 

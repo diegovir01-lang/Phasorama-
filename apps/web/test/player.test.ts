@@ -131,6 +131,7 @@ interface SimMessages {
   describe: string;
   params: Record<string, string>;
   initial?: Record<string, string>;
+  options?: Record<string, Record<string, string>>;
   canvas?: Record<string, string>;
 }
 
@@ -145,7 +146,11 @@ describe("simulation messages", () => {
         const m = (messages.sims as Record<string, SimMessages>)[mod.id];
         expect(m, `messages.sims.${mod.id}`).toBeDefined();
         expect(m!.title).toBe(mod.meta.title[locale as "en" | "es"]);
-        for (const c of controlsFromSchema(mod.schema)) expect(m!.params[c.key], c.key).toBeTruthy();
+        for (const c of controlsFromSchema(mod.schema)) {
+          expect(m!.params[c.key], c.key).toBeTruthy();
+          // A menu's options have their own labels, apart from the menu's name.
+          if (c.kind === "select") for (const o of c.options) expect(m!.options?.[c.key]?.[o], `options.${c.key}.${o}`).toBeTruthy();
+        }
         for (const c of mod.initialControls ?? []) expect(m!.initial?.[c.key], `initial.${c.key}`).toBeTruthy();
         expect(mod.describe, `${mod.id}.describe`).toBeDefined();
         for (const [name, preset] of Object.entries(mod.presets)) {

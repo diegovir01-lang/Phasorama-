@@ -1,0 +1,30 @@
+{
+  "id": "taylor",
+  "version": "1.0.0",
+  "presets": {
+    "arctan": {
+      "timeline": "81e3fe0e5df3169075fbda1a3c73575bad1540a495f5d8fdf50b0f72ea523851",
+      "draw": {
+        "0": "7ecc56a9280f31b37bcfa34f48c4ef4a74dc95341d9c52841dd7a556263ce428",
+        "525": "8db5e162db522a12a3873dcd7bce90637609bb05ac6c75a4c81b1716eb1439ba",
+        "1050": "5eb564c07551470bebf55915855cc1a5472e9d20481069c434768db7f9f3cf15"
+      }
+    },
+    "log": {
+      "timeline": "81e3fe0e5df3169075fbda1a3c73575bad1540a495f5d8fdf50b0f72ea523851",
+      "draw": {
+        "0": "26e4bfcb9636913d10f65e9b7c5c8f509088274a48a7cd15641de6f83d0370fc",
+        "525": "2bf7d5bbd287a2995ab32c7a59557fb70e8aaa499e0721003be37ecf4a00fa38",
+        "1050": "d30f2836ac4bcf3fc649f2e81dfa8fbd41823bb21f51a0e6910e4ca35be4de82"
+      }
+    },
+    "sine": {
+      "timeline": "8df3e22c87715d4835390729cb12352aa571b66e284691c01da82ec551604ee0",
+      "draw": {
+        "0": "ae15e1727ce4cffeeee1366b37ef888a5ff8f48cb616e8c47c996904d7e7a414",
+        "400": "09e50e16f0ffdec3e22c574a1f77b631d1f1ed967c58906969ec82ee42df52dd",
+        "800": "7c1792d3af981eebb377cba9a6eb6d3f118b81758becbd8244934d6ba08e817c"
+      }
+    }
+  }
+}

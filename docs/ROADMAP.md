@@ -18,7 +18,7 @@ Legend: 🔒 = needs your explicit approval (deploy to production, spending mone
 | 3 | **Landing page** en/es (live hero simulation, value proposition, waitlist with consent checkbox), data-treatment notice (Law 1581), `waitlist` migration + server action, cookieless analytics + events, SEO basics (metadata, hreflang, sitemap). | 🔒 First production deploy, Vercel plan decision (P-1), analytics account. **Validation clock starts.** |
 | 4 | ✅ **Pendulum** complete: model, analytic + SciPy + energy tests, draw, presets, public page en/es with assumptions and limits | Post the first videos (screen-recorded from the 9:16 view if the CLI isn't ready) |
 | 5 | ✅ **Lorenz** complete: 3D projection, butterfly mode, equilibria and eigenvalues, tests, page en/es | Talk to 3–5 students or professors |
-| 6 | **Taylor** complete + page en/es. Cross-engine determinism test (Chromium, Firefox, WebKit) in CI. | |
+| 6 | ✅ **Taylor** complete + page en/es. Cross-engine determinism test (Chromium, Firefox, WebKit) in CI. | |
 | 7 | **Video mode**: 9:16 route, presets, captions en/es. **Node render CLI** (script.json → MP4) for frame-exact videos, also used for OG images and golden frames. Accessibility pass (keyboard, reduced motion), mobile QA. | Start a regular posting rhythm: 2–3 videos per week per language |
 | 8–11 | Validation window, light dev (~3–4 h/week): copy and landing iterations, bug fixes, one or two more video presets, a "would you pay?" question in the waitlist confirmation | Interviews (aim for 10), weekly metrics review. **Gate review at end of week 11** 🔒 |
 

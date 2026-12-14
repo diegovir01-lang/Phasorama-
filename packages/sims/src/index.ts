@@ -26,4 +26,22 @@ export {
   type PendulumScene,
 } from "./pendulum";
 export { catalogue, isSimId, registry, type SimId } from "./registry";
+export {
+  coefficients as taylorCoefficients,
+  evaluate as taylorEvaluate,
+  FUNCTIONS as TAYLOR_FUNCTIONS,
+  lagrangeBounds,
+  nearestSingularity,
+  orderAt,
+  probePoint,
+  radius as taylorRadius,
+  taylor,
+  taylorLayout,
+  taylorValue,
+  truncationError as taylorTruncationError,
+  type Singularity,
+  type TaylorFunction,
+  type TaylorParams,
+  type TaylorScene,
+} from "./taylor";
 export { vanDerPol, type VdpParams, type VdpScene } from "./van-der-pol";

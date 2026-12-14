@@ -14,4 +14,8 @@ export const ARTICLES: Partial<Record<SimId, Record<AppLocale, Article>>> = {
     en: () => import("../../../../content/sims/pendulum/en.mdx"),
     es: () => import("../../../../content/sims/pendulum/es.mdx"),
   },
+  taylor: {
+    en: () => import("../../../../content/sims/taylor/en.mdx"),
+    es: () => import("../../../../content/sims/taylor/es.mdx"),
+  },
 };

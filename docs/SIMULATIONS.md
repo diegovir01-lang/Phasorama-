@@ -19,9 +19,10 @@ sin θ, and the pendulum's phase plane leads into chaos and the Lorenz attractor
 | Model | f ∈ {sin x, cos x, eˣ, ln(1+x), 1/(1−x), arctan x, √(1+x)}; center a; order n ≤ 20; Tₙ(x) = Σ f⁽ᵏ⁾(a)(x−a)ᵏ/k! |
 | Views | f and Tₙ together; error \|f − Tₙ\| on a log scale; radius of convergence shaded; Lagrange bound where available |
 | Teaching point | Why ln(1+x) and arctan x fail past a distance from the center: R is the distance to the nearest complex singularity (arctan at center a has R = √(1+a²)) |
-| Timeline | order grows 0 → N with a smooth morph between orders, or the center sweeps |
+| Timeline | order grows 0 → N, each order held, then the next term grows in. The center sweep is deferred (ADR-022) |
 | Physics link | sin θ ≈ θ, the pendulum's small-angle approximation |
-| Tests | Coefficients equal SymPy `series` exactly (rationals). Values within 1e-12 relative of mpmath inside the radius. Radii analytic. Remainder bound holds at 10⁴ sampled points. Golden hashes. |
+| Tests | Coefficients within 1e-14 of exact SymPy derivatives (50 digits; rationals at a = 0). Partial sums within 1e-14 of mpmath, relative to the size of their terms. Radii analytic, and checked by the root test. Remainder bound holds at more than 10⁴ points and every order. Golden hashes. |
+| Status | Done (week 6): module, references and tests, public page `/en/simulations/taylor-polynomials`, `/es/simulaciones/polinomios-de-taylor` (ADR-022) |
 | Video presets | "Building sin x term by term" / "Construyendo sen x término a término"; "Why ln(1+x) breaks at x = 1" |
 
 ### 2. Pendulum lab (Physics), `pendulum`

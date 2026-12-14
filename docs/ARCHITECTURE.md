@@ -139,7 +139,7 @@ phasorama/
 │  │          render/ (axes, ticks, arrows, field, trails, markers, labels, project3d, format)
 │  ├─ sims/                        one self-contained folder per simulation
 │  │  ├─ src/ registry.ts  (with the package's exports and the web's PLAYERS map, what a new sim touches)
-│  │  │       lorenz/ { model.ts draw.ts index.ts __golden__.json }   pendulum/ …   van-der-pol/ …
+│  │  │       lorenz/ { model.ts draw.ts index.ts __golden__.json }   pendulum/ …   taylor/ …   van-der-pol/ …
 │  │  └─ test/ <id>.test.ts  golden.test.ts
 │  ├─ brand/                       tokens (light/dark, data trios), mark SVG, OFL font files
 │  └─ render-node/                 CLI: script.json → PNG frames → MP4; also OG images and golden frames

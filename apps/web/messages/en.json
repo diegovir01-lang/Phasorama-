@@ -115,6 +115,51 @@
         "description": "Interactive pendulum simulation: compare the exact motion with the small-angle approximation, follow the energy and the phase plane, and work through an example. Checked against independent references."
       }
     },
+    "taylor": {
+      "title": "Taylor polynomials",
+      "describe": "The Taylor polynomial of order {order} of {fn, select, sin {sin x} cos {cos x} exp {eˣ} ln1p {ln(1 + x)} geometric {1/(1 − x)} atan {arctan x} other {√(1 + x)}} about a = {center}, drawn over the function as its terms are added one at a time. {finite, select, yes {Its series converges only for {from} < x < {to}, at distance less than R = {radius} from the center: beyond, the polynomials of higher order move away from the function.} other {Its series converges for every x.}} At x = {point} the polynomial differs from the function by {error}.",
+      "params": {
+        "fn": "Function",
+        "center": "a, center",
+        "order": "n, order"
+      },
+      "options": {
+        "fn": {
+          "sin": "sin x",
+          "cos": "cos x",
+          "exp": "eˣ",
+          "ln1p": "ln(1 + x)",
+          "geometric": "1/(1 − x)",
+          "atan": "arctan x",
+          "sqrt1p": "√(1 + x)"
+        }
+      },
+      "canvas": {
+        "fn_sin": "sin x",
+        "fn_cos": "cos x",
+        "fn_exp": "eˣ",
+        "fn_ln1p": "ln(1 + x)",
+        "fn_geometric": "1/(1 − x)",
+        "fn_atan": "arctan x",
+        "fn_sqrt1p": "√(1 + x)",
+        "bound": "Lagrange bound",
+        "nearest": "nearest singularity",
+        "entire": "no singularity: converges everywhere"
+      },
+      "presets": {
+        "log": "Logarithm",
+        "arctan": "Arctangent",
+        "sine": "Sine"
+      },
+      "layers": {
+        "radius": "Interval of convergence",
+        "bound": "Lagrange bound"
+      },
+      "page": {
+        "lead": "Add one term at a time and watch the polynomial hug the curve, then see where it stops: an invisible point in the complex plane decides how far the series can reach.",
+        "description": "Interactive Taylor polynomials for seven functions: the error on a log scale, the Lagrange bound, and the radius of convergence explained by complex singularities. Checked against exact SymPy derivatives."
+      }
+    },
     "van-der-pol": {
       "title": "Van der Pol oscillator",
       "describe": "Phase portrait of the Van der Pol oscillator with μ = {mu}. {kind, select, center {Every orbit is a closed loop around the origin, a center: nothing attracts or repels.} unstable_focus {Trajectories spiral away from the origin, an unstable focus, and settle on a single closed orbit, the limit cycle.} unstable_node {Trajectories leave the origin, an unstable node, without spiraling and settle on a single closed orbit, the limit cycle.} other {Trajectories settle on a single closed orbit, the limit cycle.}}",

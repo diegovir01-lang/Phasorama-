@@ -11,13 +11,15 @@ const withUnit = (text: string, unit?: string) => (unit === undefined ? text : u
 
 /**
  * Controls generated from a simulation's schema (see controlsFromSchema) or its initial-state controls. Labels
- * come from the host's messages; units come from the simulation.
+ * come from the host's messages; units come from the simulation. A menu's options are labeled by
+ * `optionLabel(key, option)`, kept apart from `label(key)` so the menu's name and its options never share a key.
  */
 export function ParamPanel({
   controls,
   values,
   onChange,
   label,
+  optionLabel = (key, option) => label(`${key}.${option}`),
   decimal,
   className = "grid gap-3",
 }: {
@@ -25,6 +27,7 @@ export function ParamPanel({
   values: Record<string, unknown>;
   onChange: (key: string, value: unknown) => void;
   label: (key: string) => string;
+  optionLabel?: (key: string, option: string) => string;
   decimal: "." | ",";
   className?: string;
 }) {
@@ -79,7 +82,7 @@ export function ParamPanel({
             >
               {c.options.map((o) => (
                 <option key={o} value={o}>
-                  {label(`${c.key}.${o}`)}
+                  {optionLabel(c.key, o)}
                 </option>
               ))}
             </select>

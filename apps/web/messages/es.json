@@ -115,6 +115,51 @@
         "description": "Simulación interactiva del péndulo: compara el movimiento exacto con la aproximación de ángulo pequeño, sigue la energía y el plano de fase, y resuelve un ejemplo. Comprobada con referencias independientes."
       }
     },
+    "taylor": {
+      "title": "Polinomios de Taylor",
+      "describe": "El polinomio de Taylor de orden {order} de {fn, select, sin {sen x} cos {cos x} exp {eˣ} ln1p {ln(1 + x)} geometric {1/(1 − x)} atan {arctan x} other {√(1 + x)}} alrededor de a = {center}, dibujado sobre la función mientras se agregan sus términos uno a uno. {finite, select, yes {Su serie converge solo para {from} < x < {to}, a distancia menor que R = {radius} del centro: más allá, los polinomios de orden mayor se alejan de la función.} other {Su serie converge para todo x.}} En x = {point} el polinomio difiere de la función en {error}.",
+      "params": {
+        "fn": "Función",
+        "center": "a, centro",
+        "order": "n, orden"
+      },
+      "options": {
+        "fn": {
+          "sin": "sen x",
+          "cos": "cos x",
+          "exp": "eˣ",
+          "ln1p": "ln(1 + x)",
+          "geometric": "1/(1 − x)",
+          "atan": "arctan x",
+          "sqrt1p": "√(1 + x)"
+        }
+      },
+      "canvas": {
+        "fn_sin": "sen x",
+        "fn_cos": "cos x",
+        "fn_exp": "eˣ",
+        "fn_ln1p": "ln(1 + x)",
+        "fn_geometric": "1/(1 − x)",
+        "fn_atan": "arctan x",
+        "fn_sqrt1p": "√(1 + x)",
+        "bound": "cota de Lagrange",
+        "nearest": "singularidad más cercana",
+        "entire": "sin singularidades: converge en todo x"
+      },
+      "presets": {
+        "log": "Logaritmo",
+        "arctan": "Arcotangente",
+        "sine": "Seno"
+      },
+      "layers": {
+        "radius": "Intervalo de convergencia",
+        "bound": "Cota de Lagrange"
+      },
+      "page": {
+        "lead": "Agrega un término a la vez y mira cómo el polinomio se pega a la curva, y luego dónde se detiene: un punto invisible en el plano complejo decide hasta dónde llega la serie.",
+        "description": "Polinomios de Taylor interactivos para siete funciones: el error en escala logarítmica, la cota de Lagrange y el radio de convergencia explicado por las singularidades complejas. Verificado con derivadas exactas de SymPy."
+      }
+    },
     "van-der-pol": {
       "title": "Oscilador de Van der Pol",
       "describe": "Retrato de fase del oscilador de Van der Pol con μ = {mu}. {kind, select, center {Cada órbita es un lazo cerrado alrededor del origen, un centro: nada atrae ni repele.} unstable_focus {Las trayectorias se alejan en espiral del origen, un foco inestable, y se asientan en una sola órbita cerrada, el ciclo límite.} unstable_node {Las trayectorias salen del origen, un nodo inestable, sin girar en espiral, y se asientan en una sola órbita cerrada, el ciclo límite.} other {Las trayectorias se asientan en una sola órbita cerrada, el ciclo límite.}}",

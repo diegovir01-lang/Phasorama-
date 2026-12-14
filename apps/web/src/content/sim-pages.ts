@@ -1,6 +1,7 @@
-import { dmath, ellipticK, formatFixed, frameTime, parseRunConfig, type Complex } from "@phasorama/sim-core";
+import { dmath, ellipticK, formatFixed, formatScientific, frameTime, parseRunConfig, type Complex } from "@phasorama/sim-core";
 import {
   hopfRho,
+  lagrangeBounds,
   lorenz,
   lorenzEquilibria,
   pendulum,
@@ -8,6 +9,12 @@ import {
   separationAt,
   separationRate,
   swingPeriod,
+  taylor,
+  taylorCoefficients,
+  taylorEvaluate,
+  taylorRadius,
+  taylorTruncationError,
+  taylorValue,
   type LorenzParams,
   type SimId,
 } from "@phasorama/sims";
@@ -112,6 +119,44 @@ function lorenzValues(decimal: "." | ","): Record<string, string> {
   };
 }
 
+/** The tolerance of the first worked example: ln 1.5 to six decimals. */
+export const LN_TARGET = 5e-7;
+
+/**
+ * The worked examples: how many terms give ln 1.5 to six decimals (Lagrange's bound, then the true error);
+ * the interval of convergence of arctan about a = 1/2; and where Lagrange's bound gives up for ln(1 + x).
+ */
+function taylorValues(decimal: "." | ","): Record<string, string> {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const sci = (x: number) => formatScientific(x, 1, decimal);
+  const bounds = new Float64Array(21);
+  lagrangeBounds("ln1p", 0, 0.5, 20, bounds, 1, 0);
+  const n = bounds.findIndex((b) => b <= LN_TARGET);
+  const tn = taylorValue(taylorCoefficients("ln1p", 0, n), 0, 0.5, n);
+  const r = taylorRadius("atan", 0.5);
+  // Left of −1/2 the bound for ln(1 + x) grows with n although the series converges: at x = −0.6, order 20.
+  const far = new Float64Array(21);
+  lagrangeBounds("ln1p", 0, -0.6, 20, far, 1, 0);
+  const farError = Math.abs(taylorEvaluate("ln1p", -0.6) - taylorValue(taylorCoefficients("ln1p", 0, 20), 0, -0.6, 20));
+  const log = taylor.presets["log"]!;
+  return {
+    logOrder: String(log.params?.order),
+    nBefore: String(n - 1),
+    nNeeded: String(n),
+    boundBefore: sci(bounds[n - 1]!),
+    boundAt: sci(bounds[n]!),
+    errorAt: sci(taylorTruncationError("ln1p", 0, 0.5, n)),
+    ln15: f(taylorEvaluate("ln1p", 0.5), 6),
+    tn: f(tn, 6),
+    atanR: f(r, 3),
+    atanFrom: f(0.5 - r, 3),
+    atanTo: f(0.5 + r, 3),
+    farBound: f(far[20]!, 0),
+    farError: sci(farError),
+    sineError: sci(taylorTruncationError("sin", 0, 1, 15)),
+  };
+}
+
 export const SIM_PAGES: readonly SimPage[] = [
   {
     simId: "pendulum",
@@ -126,6 +171,13 @@ export const SIM_PAGES: readonly SimPage[] = [
     preset: "butterfly",
     presets: ["butterfly", "spiral", "rest"],
     values: lorenzValues,
+  },
+  {
+    simId: "taylor",
+    lab: "math",
+    preset: "log",
+    presets: ["log", "arctan", "sine"],
+    values: taylorValues,
   },
 ];
 

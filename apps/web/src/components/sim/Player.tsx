@@ -210,6 +210,8 @@ export function Player({ mod, preset, presets, full = false, autoplay = false, s
     dispatch(action);
   };
 
+  // Menu options (a function to expand, say) have their own key: sims.<id>.options.<param>.<option>.
+  const optionLabel = (key: string, option: string) => t(`sims.${simId}.options.${key}.${option}`);
   const title = t(`sims.${simId}.title`);
   return (
     <div ref={box} role="group" aria-label={title} tabIndex={0} onKeyDown={onKeyDown} className="rounded-2xl">
@@ -277,7 +279,7 @@ export function Player({ mod, preset, presets, full = false, autoplay = false, s
             )}
             <fieldset className="min-w-0">
               <legend className="mb-2 font-mono text-xs tracking-wider text-muted uppercase">{t("player.parameters")}</legend>
-              <ParamPanel controls={controls} values={params} decimal={decimal} label={(key) => t(`sims.${simId}.params.${key}`)} onChange={onParam} />
+              <ParamPanel controls={controls} values={params} decimal={decimal} label={(key) => t(`sims.${simId}.params.${key}`)} optionLabel={optionLabel} onChange={onParam} />
             </fieldset>
             {layerControls.length > 0 && (
               <fieldset className="min-w-0">
@@ -293,7 +295,7 @@ export function Player({ mod, preset, presets, full = false, autoplay = false, s
             )}
           </div>
         ) : (
-          <ParamPanel controls={controls} values={params} decimal={decimal} label={(key) => t(`sims.${simId}.params.${key}`)} onChange={onParam} />
+          <ParamPanel controls={controls} values={params} decimal={decimal} label={(key) => t(`sims.${simId}.params.${key}`)} optionLabel={optionLabel} onChange={onParam} />
         )}
         <p className="hidden text-xs text-muted pointer-fine:block">{t("player.keys")}</p>
       </div>

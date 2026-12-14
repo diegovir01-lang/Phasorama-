@@ -1,11 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { catalogue, lorenz, registry } from "@phasorama/sims";
+import { catalogue, lorenz, registry, taylor } from "@phasorama/sims";
+import { formatScientific, parseRunConfig } from "@phasorama/sim-core";
 import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import es from "../messages/es.json";
-import { SIM_PAGES } from "../src/content/sim-pages";
+import { LN_TARGET, SIM_PAGES } from "../src/content/sim-pages";
 
 const LOCALES = { en, es } as const;
 const DECIMAL = { en: ".", es: "," } as const;
@@ -114,5 +115,39 @@ describe("simulation articles", () => {
     expect(v.error10).toBe(`${((at(10).ratio - 1) * 100).toFixed(2)}%`);
     expect(v.T0).toBe(`${(2 * Math.PI * Math.sqrt(1 / 9.81)).toFixed(3)}\u00a0s`);
     expect(v.T170).toBe(`${((2 * Math.PI * Math.sqrt(1 / 9.81)) * at(170).ratio).toFixed(3)}\u00a0s`);
+  });
+
+  it("taylor: the article's fixed inputs are the module's, and its worked example checks out by hand", () => {
+    // The article writes the center's range, the maximum order and 5 × 10⁻⁷ in TeX, where no Value can go.
+    expect(taylor.presets["log"]!.params).toEqual({ fn: "ln1p", center: 0, order: 20 });
+    expect(taylor.presets["arctan"]!.params).toMatchObject({ fn: "atan", center: 0 });
+    expect(taylor.presets["sine"]!.params).toMatchObject({ fn: "sin", center: 0, order: 15 });
+    const shape = (taylor.schema as unknown as { shape: Record<string, { minValue: number; maxValue: number }> }).shape;
+    expect([shape["center"]!.minValue, shape["center"]!.maxValue, shape["order"]!.maxValue]).toEqual([-0.9, 0.9, 20]);
+    expect(LN_TARGET).toBe(5e-7);
+    const v = SIM_PAGES.find((p) => p.simId === "taylor")!.values(".");
+    // The smallest n with (1/2)^(n+1)/(n+1) ≤ 5 × 10⁻⁷, found by plain arithmetic.
+    let n = 0;
+    while (0.5 ** (n + 1) / (n + 1) > LN_TARGET) n++;
+    expect(v.nNeeded).toBe(String(n));
+    expect(v.nBefore).toBe(String(n - 1));
+    // The alternating tail: (1/2)^17/17 − (1/2)^18/18 + … , summed directly.
+    let tail = 0;
+    for (let k = 60; k > n; k--) tail += ((k % 2 === 1 ? 1 : -1) * 0.5 ** k) / k;
+    expect(v.errorAt).toBe(formatScientific(tail, 1, "."));
+    expect(v.tn).toBe(v.ln15);
+    expect(v.atanR).toBe(Math.sqrt(1.25).toFixed(3));
+  });
+
+  it("taylor: the description reads for every preset, with the interval only when the radius is finite", () => {
+    for (const [locale, messages] of Object.entries(LOCALES)) {
+      const t = createTranslator({ locale, messages }) as unknown as (key: string, values: Record<string, string>) => string;
+      for (const name of Object.keys(taylor.presets)) {
+        const run = taylor.simulate(parseRunConfig(taylor, { simId: "taylor", simVersion: taylor.version, seed: 0, ...taylor.presets[name]!, params: { ...taylor.defaults, ...taylor.presets[name]!.params } }));
+        const text = t("sims.taylor.describe", taylor.describe!(run, { decimal: DECIMAL[locale as "en" | "es"], digits: 2 }));
+        expect(text, `${locale} ${name}`).not.toMatch(/\{|\}|NaN/);
+        expect(text.includes(" < x < "), `${locale} ${name}`).toBe(name !== "sine");
+      }
+    }
   });
 });

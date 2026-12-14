@@ -128,12 +128,27 @@ def write_lorenz(check: bool) -> int:
     return status
 
 
+def write_taylor(check: bool) -> int:
+    from .taylor import build as build_taylor
+
+    data = build_taylor()
+    path = path_for("taylor")
+    if check:
+        ok = json.loads(path.read_text()) == data
+        print(f"taylor: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"taylor: wrote {path.name}")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     FIXTURES.mkdir(exist_ok=True)
     status = write_eigen(check)
     status |= write_period(check)
     status |= write_lorenz(check)
+    status |= write_taylor(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)
