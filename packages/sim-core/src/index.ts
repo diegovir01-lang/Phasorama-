@@ -17,6 +17,7 @@ export type {
   Subject,
   Theme,
   View,
+  AnySimModule,
 } from "./contract";
 export { frameTime, parseRunConfig, RunConfigError, stateAt } from "./config";
 export { DigestWriter, timelineDigest } from "./digest";
@@ -53,3 +54,4 @@ export {
 export { formatTick, niceTicks, type Ticks } from "./render/ticks";
 export { drawTrail, headOf, planar, projected, type StateMap, type TrailStyle } from "./render/trail";
 export { createViewport, insetRect, type Rect, type Viewport, type Window2D } from "./render/viewport";
+export { createOdeRunner, simulateOde } from "./ode";

@@ -11,7 +11,8 @@ follow Phase 1 without a gate review (ADR-009).
 
 | Done | Next |
 |---|---|
-| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; drawing helpers (axes, ticks, number format, vector fields, trails, markers, 3D projection); 124 tests | Week 2: web Player |
+| `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; drawing helpers (axes, ticks, number format, vector fields, trails, markers, 3D projection); 125 tests | Week 2: web Player, live Van der Pol hero |
+| `packages/sims`: registry, Van der Pol (the contract's toy simulation), golden-hash harness; 12 tests | |
 | `science/`: SciPy reference fixtures (damped oscillator, Van der Pol) and NumPy eigenvalue fixtures, with 10 checks | Week 3: landing page with waitlist and consent notice |
 | `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, placeholder home page, live at www.phasorama.site (ADR-012) | Weeks 4–7: pendulum, Lorenz, Taylor; video mode |
 
@@ -33,7 +34,7 @@ follow Phase 1 without a gate review (ADR-009).
 
 - Small increments: one feature per branch, with tests and a "what changed / how to try it" note.
 - No secrets in code or chat; environment variables and `.env.example` only.
-- No production deploys, destructive migrations, payment changes or spending without explicit approval.
+- Claude publishes to production on its own once CI and the Vercel preview pass (ADR-013). Spending, payment settings, destructive migrations, features that collect personal data and legal texts still need explicit approval.
 - No fake testimonials, user counts, reviews or statistics.
 - Every simulation is tested against analytic solutions, SciPy references and invariants, and is deterministic (ADR-001).
 
@@ -42,6 +43,7 @@ follow Phase 1 without a gate review (ADR-009).
 ```
 apps/web/            Next.js app (next-intl /en /es, Tailwind CSS 4); deployed by Vercel from main
 packages/sim-core/   pure TypeScript simulation core (no DOM, no clock, no engine math)
+packages/sims/       the simulation catalogue, one folder per simulation, with golden digests
 science/             the only Python: SciPy reference solutions and their checks
 docs/                decisions, architecture, schema draft, simulations, roadmap, research, brand
 .github/workflows/   CI: lint, typecheck, Vitest, web build, pytest
@@ -53,7 +55,7 @@ Requirements: Node 22.12 or later, pnpm 10, Python 3.11 or later.
 
 ```bash
 pnpm install
-pnpm check                      # lint + typecheck + tests (sim-core 84, web 4)
+pnpm check                      # lint + typecheck + tests (sim-core 125, sims 12, web 4)
 pnpm --filter @phasorama/web dev    # http://localhost:3000 → /en or /es
 pnpm --filter @phasorama/web build
 

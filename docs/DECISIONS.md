@@ -88,6 +88,12 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **The `field` color token is darker** (`#9C9287` light, `#6F6659` dark; 3:1 against the surface). The first values were about 1.5:1, and direction fields were nearly invisible when rendered. The home-page portrait's decorative axes now use `border`, so the page looks the same.
 - **Equilibria:** filled = stable, hollow = unstable, half-filled = saddle (`markerFor`), so stability never depends on color.
 
+## ADR-015 · The simulation catalogue package and its first module · accepted · 2026-12-14
+- **Decision:** `packages/sims` holds one folder per simulation and a registry. The first module is the Van der Pol oscillator: the roadmap's "toy simulation" for reviewing the contract, and the live hero planned for the landing page. It is not one of the three Phase 1 catalogue simulations (Taylor, pendulum, Lorenz) and adds no catalogue page.
+- **Golden harness:** every preset of every registered simulation has pinned timeline and draw digests in `src/<id>/__golden__.json`. Any change to a simulation's numbers or drawing must come with a version bump and regenerated goldens, so a silent change cannot reach published share links or videos.
+- **Contract additions in sim-core:** `simulateOde` / `createOdeRunner` (shared ODE boilerplate; streaming and one-shot runs give identical bytes) and `AnySimModule`, the one sanctioned `any`, for code that handles the whole catalogue.
+- **Lessons from rendering it:** axes skip tick labels within 12 units of the plot edge, and simulations whose two axes share units use equal scales so circles stay round.
+
 ---
 
 ## Pending decisions (yours)

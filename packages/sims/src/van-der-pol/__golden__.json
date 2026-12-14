@@ -1,0 +1,30 @@
+{
+  "id": "van-der-pol",
+  "version": "1.0.0",
+  "presets": {
+    "harmonic": {
+      "timeline": "005fd83541ea5569055bc5705a0ec8aa88d445513a9a87b667e80d2b68342423",
+      "draw": {
+        "0": "a31c3d925f28161280a6a504c6425f289ff377e59fc897e40dfbe3f2f1db959c",
+        "350": "78aebf90bd9902030ece3f169188294c7fe077ef3c7ccb75dcee2251d0dea602",
+        "700": "2193ae9ae75ea311e3cf666bc146c58cbf3d93cf5fbccb78ee41c82aaed0ffa0"
+      }
+    },
+    "portrait": {
+      "timeline": "c7ff9efa4336e8dfb104150f89f381605232e2b4f7af6f8392415b76ece217f0",
+      "draw": {
+        "0": "76df8f589fa8196dbb00c100dd7303612a82338f787ff5c86da6fa82f0981236",
+        "500": "3a39ae590e2f624c1757b25237737ef8e1d25762222fde2eb56ee0042dc4eb18",
+        "1000": "d9f8510be92331e429e71a770d645a55bb50ae18f0e21d936041c3bf9e311148"
+      }
+    },
+    "relaxation": {
+      "timeline": "6f2acce53f3f44b9bd64222f7e7a8f98ea02880b5b7544a2099c04afd14045ad",
+      "draw": {
+        "0": "acb6bae146314c47a13d228e4ceba9ac8e740a937a1e7e28c9fa76009aa3575f",
+        "750": "c0dd885c97ac4c88abc43571fb7d050441acfa85dd9f01600031ee0db20443b0",
+        "1500": "6ebbda5cf5a7096f0bfd720638e93897349a3acbf09dc3e83e9584743016a11d"
+      }
+    }
+  }
+}

@@ -297,6 +297,18 @@ describe("axes", () => {
     expect(labels.slice(-2)).toEqual(["x", "y"]);
   });
 
+  it("skip tick labels that would be cut off at the plot edges", () => {
+    // x ticks −4…4 (step 2) and y ticks −3…3 (step 1): the extreme ones sit on the plot edges.
+    const vp = createViewport({ x0: -4, x1: 4, y0: -3, y1: 3 }, { x: 0, y: 0, width: 320, height: 400 });
+    const ctx = new RecordingCtx();
+    const t = drawAxes(ctx, vp, THEME, { number: { decimal: ".", digits: 2 } });
+    const labels = ops(ctx.calls, "fillText").map((c) => c[1]);
+    expect(t.x.values).toEqual([-4, -2, 0, 2, 4]);
+    expect(t.y.values).toEqual([-3, -2, -1, 0, 1, 2, 3]);
+    for (const gone of ["4", "\u22124", "3", "\u22123"]) expect(labels).not.toContain(gone);
+    for (const kept of ["2", "\u22122", "1", "\u22121"]) expect(labels).toContain(kept);
+  });
+
   it("move to the edges when the origin is outside the window", () => {
     const vp = createViewport({ x0: 1, x1: 5, y0: 2, y1: 6 }, { x: 10, y: 10, width: 200, height: 200 });
     const ctx = new RecordingCtx();

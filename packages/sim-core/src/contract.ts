@@ -129,6 +129,14 @@ export interface SimModule<P, S = unknown> {
   draw(ctx: Ctx2D, run: Run<P, S>, k: number, view: View, theme: Theme): void;
 }
 
+/**
+ * Any simulation, for code that handles the whole catalogue (registry, player, golden tests). P and S vary per
+ * simulation and SimModule is invariant in P, so this is the one place `any` is allowed; values still enter
+ * a module only through `parseRunConfig`, which validates them against its own schema.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type AnySimModule = SimModule<any, any>;
+
 export type CanvasLineCap = "butt" | "round" | "square";
 export type CanvasLineJoin = "bevel" | "miter" | "round";
 export type CanvasTextAlign = "center" | "end" | "left" | "right" | "start";

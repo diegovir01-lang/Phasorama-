@@ -65,12 +65,16 @@ export function drawAxes(ctx: Ctx2D, vp: Viewport, theme: Theme, opts: AxesOptio
   const font = `${size}px ${theme.fontMono}`;
   const tick = { color: theme.muted, font, halo: theme.surface, haloWidth: 3 };
   const crossing = originX && originY;
+  // Labels this close to the plot edge would be cut off or collide with corner text, so they are skipped.
+  const EDGE = 12;
   for (const v of xt.values) {
     if (v === 0 && crossing) continue;
+    if (vp.x(v) - left < EDGE || right - vp.x(v) < EDGE) continue;
     drawLabel(ctx, formatTick(v, xt, opts.number.decimal), vp.x(v), axisY + 4, { ...tick, align: "center", baseline: "top" });
   }
   for (const v of yt.values) {
     if (v === 0 && crossing) continue;
+    if (vp.y(v) - top < EDGE || bottom - vp.y(v) < EDGE) continue;
     drawLabel(ctx, formatTick(v, yt, opts.number.decimal), axisX - 5, vp.y(v), { ...tick, align: "right", baseline: "middle" });
   }
   if (crossing) drawLabel(ctx, "0", axisX - 5, axisY + 4, { ...tick, align: "right", baseline: "top" });
