@@ -169,7 +169,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Canonical host:** `https://www.phasorama.site` (`SITE_URL` in `src/lib/site.ts`). The apex `phasorama.site` redirects to it, and canonical links used to point at the apex, that is at a redirect; they now point at the page that answers. The unused `NEXT_PUBLIC_SITE_URL` variable is gone.
 - **Only production is indexable:** `robotsFor(VERCEL_ENV)` gives `index, follow` in production and `noindex, nofollow` elsewhere, and `/robots.txt` disallows everything outside production, so a preview never competes with the real page.
 - **Sitemap:** `/sitemap.xml` lists each public page in both languages (home, every simulation page, and the privacy notice while it is published), each with its translations and the English page as `x-default`. It has no `lastModified`: there is no honest per-page date to give. Paths come from the router's own localized-pathname table.
-- **Search Console:** you verify the domain with a DNS TXT record and submit the sitemap; it shows which searches find the site.
+- **Search Console:** a domain property for `phasorama.site`, verified by a `google-site-verification` TXT record at the apex, added through Vercel's DNS on 2026-12-14. Keep the record: removing it un-verifies the property. You submit `sitemap.xml` there; it shows which searches find the site.
 
 ---
 
