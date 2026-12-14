@@ -59,6 +59,7 @@ export function WaitlistForm() {
           autoComplete="email"
           inputMode="email"
           maxLength={254}
+          defaultValue={state.email ?? ""}
           aria-invalid={state.status === "invalid-email" || undefined}
           aria-describedby={message ? `${id}-message` : undefined}
           className="rounded-lg border border-muted bg-ground px-3 py-2 text-base aria-invalid:border-accent aria-invalid:border-2"
@@ -68,7 +69,7 @@ export function WaitlistForm() {
         <label htmlFor={`${id}-role`} className="text-sm font-bold">
           {t("role")}
         </label>
-        <select id={`${id}-role`} name="role" defaultValue="" className="rounded-lg border border-muted bg-ground px-3 py-2 text-base">
+        <select id={`${id}-role`} name="role" defaultValue={state.role ?? ""} className="rounded-lg border border-muted bg-ground px-3 py-2 text-base">
           <option value="">{t("roleNone")}</option>
           {ROLES.map((r) => (
             <option key={r} value={r}>
@@ -83,6 +84,7 @@ export function WaitlistForm() {
           name="consent"
           value="yes"
           required
+          defaultChecked={state.consent ?? false}
           aria-invalid={state.status === "consent" || undefined}
           className="mt-1 h-4 w-4 shrink-0 accent-primary"
         />

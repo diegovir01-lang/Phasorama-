@@ -52,15 +52,21 @@ describe("waitlist form", () => {
     expect(await submitWaitlist(form({ company: "x" }), { live: true, insert: r.insert, now: NOW })).toEqual({ status: "ok" });
     expect(r.rows).toEqual([]);
     expect(await submitWaitlist(form({}), { live: true, insert: recorder("duplicate").insert, now: NOW })).toEqual({ status: "ok" });
-    expect(await submitWaitlist(form({}), { live: true, insert: recorder("failed").insert, now: NOW })).toEqual({ status: "error" });
-    expect(await submitWaitlist(form({ email: "x" }), { live: true, insert: r.insert, now: NOW })).toEqual({ status: "invalid-email" });
+    expect(await submitWaitlist(form({}), { live: true, insert: recorder("failed").insert, now: NOW })).toMatchObject({ status: "error" });
+    expect(await submitWaitlist(form({ email: "x" }), { live: true, insert: r.insert, now: NOW })).toMatchObject({ status: "invalid-email" });
+    // After an error the entries come back, so the form can show them again instead of clearing them.
+    const typed = new FormData();
+    typed.set("email", "ana@ejemplo");
+    typed.set("role", "teacher");
+    typed.set("started", "0");
+    expect(await submitWaitlist(typed, { live: true, insert: r.insert, now: NOW })).toEqual({ status: "invalid-email", email: "ana@ejemplo", role: "teacher", consent: false });
     expect(r.rows).toEqual([]);
   });
 
   it("stays closed when not live or without a database", async () => {
     const r = recorder();
-    expect(await submitWaitlist(form({}), { live: false, insert: r.insert, now: NOW })).toEqual({ status: "unavailable" });
-    expect(await submitWaitlist(form({}), { live: true, insert: null, now: NOW })).toEqual({ status: "unavailable" });
+    expect(await submitWaitlist(form({}), { live: false, insert: r.insert, now: NOW })).toMatchObject({ status: "unavailable" });
+    expect(await submitWaitlist(form({}), { live: true, insert: null, now: NOW })).toMatchObject({ status: "unavailable" });
     expect(r.rows).toEqual([]);
   });
 

@@ -9,7 +9,9 @@ import { SIM_PAGES } from "@/content/sim-pages";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { legalLive } from "@/lib/legal";
+import { BillingNav, ProTag } from "@/components/billing/BillingNav";
+import { isProSim } from "@/lib/billing/plans";
+import { billingLegalLive, legalLive } from "@/lib/legal";
 
 const LABS = ["dynamics", "physics", "math"] as const;
 
@@ -27,15 +29,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Mark className="h-9 w-9" />
           <span className="font-display text-xl font-semibold tracking-tight text-ink">Phasorama</span>
         </span>
-        <Link
-          href="/"
-          locale={other}
-          hrefLang={other}
-          aria-label={t("nav.switchLocaleLabel")}
-          className="rounded-full border border-border px-4 py-2 text-sm text-ink hover:border-primary hover:text-primary"
-        >
-          {t("nav.switchLocale")}
-        </Link>
+        <div className="flex items-center gap-5">
+          <BillingNav />
+          <Link
+            href="/"
+            locale={other}
+            hrefLang={other}
+            aria-label={t("nav.switchLocaleLabel")}
+            className="rounded-full border border-border px-4 py-2 text-sm text-ink hover:border-primary hover:text-primary"
+          >
+            {t("nav.switchLocale")}
+          </Link>
+        </div>
       </header>
 
       <main className="flex-1">
@@ -87,6 +92,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     className="mt-4 inline-flex items-center gap-2 self-start font-bold text-primary underline-offset-4 hover:underline"
                   >
                     {t(`sims.${p.simId}.title`)}
+                    <ProTag pro={isProSim(p.simId)} />
                     <span aria-hidden="true">→</span>
                   </Link>
                 ))}
@@ -98,11 +104,23 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       <footer className="flex flex-wrap justify-between gap-4 border-t border-border py-6 text-sm text-muted">
         <span>{t("footer.rights")}</span>
-        {legalLive(process.env.VERCEL_ENV) && (
-          <Link href="/privacy" className="hover:text-primary">
-            {t("privacy.link")}
-          </Link>
-        )}
+        <span className="flex flex-wrap gap-4">
+          {billingLegalLive(process.env.VERCEL_ENV) && (
+            <>
+              <Link href="/terms" className="hover:text-primary">
+                {t("footer.terms")}
+              </Link>
+              <Link href="/refunds" className="hover:text-primary">
+                {t("footer.refunds")}
+              </Link>
+            </>
+          )}
+          {legalLive(process.env.VERCEL_ENV) && (
+            <Link href="/privacy" className="hover:text-primary">
+              {t("privacy.link")}
+            </Link>
+          )}
+        </span>
       </footer>
     </div>
   );

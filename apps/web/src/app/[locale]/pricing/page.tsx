@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { PricingTable } from "@/components/billing/PricingTable";
+import { SandboxNote } from "@/components/billing/SandboxNote";
+import { Shell } from "@/components/Shell";
+import { getPathname, Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
+import { isLiveKey } from "@/lib/billing/mode";
+import { yearlySavingsPercent } from "@/lib/billing/plans";
+import { billingHere, readAccount, readPrices } from "@/lib/billing/server";
+import { robotsFor, SITE_URL } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
+type Params = Promise<{ locale: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "pricing" });
+  const { mode } = await billingHere();
+  return { title: `${t("title")} · Phasorama`, description: t("description"), robots: mode === "public" ? robotsFor(process.env.VERCEL_ENV) : { index: false, follow: false } };
+}
+
+/** Plans and prices (ADR-027). Exists only while billing is visible to this visitor; a 404 otherwise. */
+export default async function PricingPage({ params }: { params: Params }) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const { visible } = await billingHere();
+  if (!visible) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations("pricing");
+  const [account, prices] = await Promise.all([readAccount(), readPrices()]);
+
+  const token = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN;
+  const checkout =
+    account?.email && token && !isLiveKey(token)
+      ? {
+          token,
+          email: account.email,
+          userId: account.userId,
+          locale,
+          successUrl: `${SITE_URL}${getPathname({ locale, href: "/account" })}?checkout=success`,
+        }
+      : null;
+
+  return (
+    <Shell locale={locale} switchHref="/pricing" width="max-w-5xl">
+      <SandboxNote />
+      <h1 className="text-center font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
+      <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed">{t("lead")}</p>
+      <div className="mt-10">
+        <PricingTable prices={prices} savings={yearlySavingsPercent()} decimal={locale === "es" ? "," : "."} viewer={account ? account.plan : "signed-out"} checkout={checkout} />
+      </div>
+      <div className="mx-auto mt-10 max-w-2xl space-y-2 text-center text-sm text-muted">
+        <p>{t("fineprint")}</p>
+        <p>{t("merchant")}</p>
+        <p className="flex justify-center gap-4">
+          <Link href="/terms" className="underline underline-offset-2 hover:text-primary">
+            {t("termsLink")}
+          </Link>
+          <Link href="/refunds" className="underline underline-offset-2 hover:text-primary">
+            {t("refundsLink")}
+          </Link>
+        </p>
+      </div>
+    </Shell>
+  );
+}

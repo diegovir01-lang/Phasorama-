@@ -10,6 +10,10 @@ export const MIN_FILL_MS = 2000;
 export type WaitlistStatus = "idle" | "ok" | "invalid-email" | "consent" | "unavailable" | "error";
 export interface WaitlistState {
   status: WaitlistStatus;
+  /** What was entered, given back after an error: React clears a form once its action returns. */
+  email?: string;
+  role?: string;
+  consent?: boolean;
 }
 
 export interface WaitlistRow {
@@ -56,9 +60,14 @@ export type InsertRow = (row: WaitlistRow) => Promise<"inserted" | "duplicate" |
  * (so the form never reveals who is on the list), and nothing personal logged.
  */
 export async function submitWaitlist(form: FormData, deps: { live: boolean; insert: InsertRow | null; now: number }): Promise<WaitlistState> {
-  if (!deps.live || !deps.insert) return { status: "unavailable" };
+  const field = (k: string) => {
+    const v = form.get(k);
+    return typeof v === "string" ? v.slice(0, 254) : "";
+  };
+  const fail = (status: WaitlistStatus): WaitlistState => ({ status, email: field("email"), role: field("role"), consent: field("consent") === "yes" });
+  if (!deps.live || !deps.insert) return fail("unavailable");
   const parsed = parseWaitlistForm(form, deps.now);
-  if (!parsed.ok) return { status: parsed.reason === "spam" ? "ok" : parsed.reason };
+  if (!parsed.ok) return parsed.reason === "spam" ? { status: "ok" } : fail(parsed.reason);
   const result = await deps.insert(parsed.row);
-  return { status: result === "failed" ? "error" : "ok" };
+  return result === "failed" ? fail("error") : { status: "ok" };
 }

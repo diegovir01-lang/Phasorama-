@@ -41,3 +41,18 @@ export const LEGAL_APPROVED = true;
 export function legalLive(vercelEnv: string | undefined, approved = LEGAL_APPROVED, controller: Controller | null = CONTROLLER): boolean {
   return vercelEnv !== "production" || (approved && controllerComplete(controller));
 }
+
+/**
+ * The terms of service, the refund policy and the privacy notice's section on accounts and payments
+ * (ADR-027). Set to true only when the owner approves all three; until then they show only in previews and
+ * local runs, and billing cannot go public.
+ */
+export const BILLING_LEGAL_APPROVED = false;
+
+/** The version of the terms a person accepts when creating an account; kept in the account's metadata. */
+export const TERMS_VERSION = "2026-12-15";
+
+/** Whether the terms, the refund policy and the accounts section may be shown in this build. */
+export function billingLegalLive(vercelEnv: string | undefined, approved = BILLING_LEGAL_APPROVED): boolean {
+  return vercelEnv !== "production" || approved;
+}

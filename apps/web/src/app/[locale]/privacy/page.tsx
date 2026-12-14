@@ -1,5 +1,6 @@
 import type { MDXComponents, MDXContent } from "mdx/types";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -7,7 +8,8 @@ import { Mark } from "@/components/Mark";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { robotsFor } from "@/lib/site";
-import { CONSENT_VERSION, CONTROLLER, LEGAL_APPROVED, legalLive, type Controller } from "@/lib/legal";
+import { legalComponents } from "@/components/LegalPage";
+import { billingLegalLive, LEGAL_APPROVED, legalLive } from "@/lib/legal";
 
 const NOTICE: Record<AppLocale, () => Promise<{ default: MDXContent }>> = {
   en: () => import("../../../../../../content/legal/privacy/en.mdx"),
@@ -36,11 +38,10 @@ export default async function PrivacyPage({ params }: { params: Params }) {
   setRequestLocale(locale);
   const t = await getTranslations();
   const { default: Notice } = await NOTICE[locale]();
-  const pending = locale === "es" ? "[pendiente]" : "[pending]";
+  // The section on accounts and payments (ADR-027) appears with the terms, once the owner approves them.
   const components: MDXComponents = {
-    Controller: ({ field }: { field: keyof Controller }) =>
-      CONTROLLER?.[field] ? <span>{CONTROLLER[field]}</span> : <mark className="bg-accent/20 px-1 text-ink">{pending}</mark>,
-    ConsentVersion: () => <span className="font-mono">{CONSENT_VERSION}</span>,
+    ...legalComponents(locale),
+    Accounts: ({ children }: { children?: ReactNode }) => (billingLegalLive(process.env.VERCEL_ENV) ? <>{children}</> : null),
   };
   const other: AppLocale = locale === "es" ? "en" : "es";
   return (

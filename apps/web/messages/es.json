@@ -34,7 +34,9 @@
     "caption": "Oscilador de Van der Pol: tres puntos de partida, un solo ciclo límite. Cambia μ para deformarlo."
   },
   "footer": {
-    "rights": "© 2026 Phasorama"
+    "rights": "© 2026 Phasorama",
+    "terms": "Términos",
+    "refunds": "Reembolsos"
   },
   "player": {
     "play": "Reproducir",
@@ -203,5 +205,119 @@
     "description": "Cómo trata Phasorama los datos personales de quienes se unen a su lista de espera, y cómo ejercer tus derechos.",
     "draft": "Borrador pendiente de aprobación: no publicado.",
     "link": "Privacidad"
+  },
+  "billing": {
+    "pricing": "Precios",
+    "account": "Cuenta",
+    "pro": "Pro",
+    "sandbox": "Modo de prueba: el pago corre en el sandbox de Paddle y no se cobra a ninguna tarjeta real. Usa la tarjeta de prueba de Paddle."
+  },
+  "pricing": {
+    "title": "Planes y precios",
+    "description": "Qué incluyen Phasorama Gratis y Pro, y cuánto cuesta Pro.",
+    "lead": "Empieza gratis. Pásate a Pro para tener todas las simulaciones y todo lo que agreguemos.",
+    "interval": "Periodo de cobro",
+    "month": "Mensual",
+    "year": "Anual",
+    "save": "ahorra {percent} %",
+    "perMonth": "/ mes",
+    "perYear": "/ año",
+    "yearAsMonth": "{price} al mes, con un solo cobro al año",
+    "soon": "muy pronto",
+    "free": {
+      "name": "Gratis",
+      "price": "US$0",
+      "tagline": "Lo esencial, sin crear cuenta."
+    },
+    "pro": {
+      "name": "Pro",
+      "tagline": "Todo Phasorama."
+    },
+    "features": {
+      "freeSims": "El péndulo y el atractor de Lorenz, con sus artículos completos",
+      "articles": "Ejemplos resueltos cuyos números se calculan, nunca se escriben a mano",
+      "bilingual": "Todo en español y en inglés",
+      "allSims": "Todas las simulaciones, incluidos los polinomios de Taylor",
+      "newSims": "Cada simulación nueva en cuanto se publique",
+      "quizzes": "Quizzes que explican cada respuesta incorrecta",
+      "paths": "Rutas de curso que ordenan los laboratorios como un programa"
+    },
+    "cta": {
+      "free": "Explorar los laboratorios gratis",
+      "signIn": "Inicia sesión para suscribirte",
+      "subscribe": "Pasarme a Pro",
+      "opening": "Abriendo el pago…",
+      "current": "Ya tienes Pro",
+      "manage": "Gestionar tu suscripción"
+    },
+    "notReady": "El pago aún no está configurado. Vuelve pronto.",
+    "checkoutError": "No se pudo abrir el pago. Inténtalo de nuevo en unos minutos.",
+    "fineprint": "Precios en dólares estadounidenses; los impuestos que apliquen se suman al pagar. Cancela cuando quieras desde tu cuenta, y pide el reembolso completo dentro de los 14 días siguientes a cualquier cobro.",
+    "merchant": "Los pagos los gestiona Paddle.com, nuestro revendedor y comerciante registrado (Merchant of Record).",
+    "termsLink": "Términos",
+    "refundsLink": "Política de reembolsos"
+  },
+  "account": {
+    "title": "Tu cuenta",
+    "description": "Inicia sesión en Phasorama y gestiona tu plan.",
+    "signIn": {
+      "heading": "Inicia sesión o crea tu cuenta",
+      "lead": "Te enviaremos un enlace al correo para entrar: no hay contraseña que recordar.",
+      "email": "Correo electrónico",
+      "consent": "Acepto los <terms>términos del servicio</terms> y autorizo a Phasorama a tratar mi correo para gestionar mi cuenta, según la <privacy>política de tratamiento de datos</privacy>. Soy mayor de 18 años, o mi representante legal autoriza esta cuenta.",
+      "submit": "Enviarme el enlace",
+      "sending": "Enviando…",
+      "sent": "Revisa tu correo: te enviamos un enlace para entrar. Ábrelo en este mismo navegador; sirve una sola vez y vence en una hora.",
+      "invalidEmail": "Ese correo no parece válido. Revísalo, por favor.",
+      "consentRequired": "Para continuar, marca la casilla aceptando los términos.",
+      "unavailable": "Las cuentas aún no están abiertas.",
+      "rate": "Se pidieron demasiados enlaces. Espera unos minutos y vuelve a intentarlo.",
+      "error": "Algo falló de nuestro lado. Inténtalo de nuevo en unos minutos.",
+      "failed": "Ese enlace venció o ya se usó. Pide uno nuevo aquí abajo."
+    },
+    "signedInAs": "Sesión iniciada como {email}",
+    "planHeading": "Tu plan",
+    "plan": {
+      "free": "Gratis",
+      "pro": "Pro"
+    },
+    "status": {
+      "trialing": "Prueba",
+      "active": "Activa",
+      "past_due": "El último pago falló. Paddle volverá a intentar el cobro; actualiza tu tarjeta para conservar Pro.",
+      "paused": "En pausa",
+      "canceled": "Cancelada",
+      "expired": "Terminada"
+    },
+    "interval": {
+      "month": "Mensual",
+      "year": "Anual"
+    },
+    "renews": "Se renueva el {date}.",
+    "ends": "No se renovará: Pro termina el {date}.",
+    "manage": "Gestionar suscripción",
+    "manageHelp": "Cancela, cambia entre mensual y anual, o cambia tu tarjeta, en la página segura de Paddle.",
+    "upgrade": "Ver Pro",
+    "signOut": "Cerrar sesión",
+    "welcome": "¡Gracias! Tu pago se realizó. Pro se abre en cuanto Paddle lo confirma, normalmente en segundos: recarga esta página si todavía dice Gratis.",
+    "portalUnavailable": "Todavía no hay una suscripción que gestionar.",
+    "portalFailed": "No se pudo abrir la página de Paddle. Inténtalo de nuevo en unos minutos."
+  },
+  "locked": {
+    "title": "{sim} es parte de Pro",
+    "lead": "Pro abre todas las simulaciones de Phasorama, incluida esta, con su artículo completo y sus ejemplos resueltos.",
+    "pricing": "Ver planes",
+    "signIn": "Iniciar sesión",
+    "free": "Gratis para explorar ya"
+  },
+  "terms": {
+    "title": "Términos del servicio",
+    "description": "Las condiciones para usar Phasorama, sus cuentas y su suscripción Pro.",
+    "draft": "Borrador pendiente de aprobación: no publicado."
+  },
+  "refunds": {
+    "title": "Política de reembolsos",
+    "description": "Cómo recuperar tu dinero de una suscripción a Phasorama Pro.",
+    "draft": "Borrador pendiente de aprobación: no publicado."
   }
 }

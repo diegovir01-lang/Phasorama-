@@ -44,7 +44,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 
 ## ADR-009 · Phases 2 and 3 start without a gate review · accepted (your instruction) · 2026-12-14
 - **Decision:** once Phase 1 is built, work continues into Phase 2 and then Phase 3 without waiting for approval at each gate ("Puedes iniciar la fase 2 y 3 cuando acabes la fase 1, no necesitas mi autorización").
-- **Still needs your explicit approval:** any production deploy, destructive migration, spending or plan upgrade, and payment-provider configuration. The provider (P-2) and prices (P-3) stay your decisions; billing is built behind a provider interface and tested with a fake provider until then. Legal texts are drafted for review by a lawyer before publication.
+- **Still needs your explicit approval:** any production deploy, destructive migration, spending or plan upgrade, and payment-provider configuration. The provider (P-2) and prices (P-3) were your decisions, made on 2026-12-15 (ADR-027): Paddle, sandbox only. Legal texts are drafted for review by a lawyer before publication.
 - **Risk and mitigation:** skipping the validation window means building Phases 2–3 before knowing whether students want the product. Recommendation: publish the landing page and waitlist as soon as they exist (week 3, needs your deploy approval) so validation data accumulates while the MVP is built, and review the numbers before Phase 3 work on pricing.
 
 ## ADR-010 · Toolchain for the deterministic core · accepted · 2026-12-14
@@ -185,6 +185,88 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Your own visits:** the first time the panel opens in a browser it sets Umami's `umami.disabled` key in that browser's localStorage, which makes Umami's tracker send nothing from it, on the whole site; a switch in the panel turns counting back on. Do it once on each phone or computer you use.
 - **Not yet:** deleting a person from the panel (done in Supabase for now), Search Console numbers (would need Google sign-in), and alerts.
 
+## ADR-027 · Subscriptions with Paddle Billing, sandbox only · accepted (your instruction) · 2026-12-15
+- **Your decision:** "Monta la estructura de suscripciones de Phasorama con Paddle Billing, en modo sandbox y sin activar cobros reales". Paddle is the merchant of record (P-2), and Pro costs US$6 a month or US$48 a year (P-3). Both prices are configurable.
+- **Plans** (`apps/web/src/lib/billing/plans.ts`, the one place to change them):
+  - **Free:** the pendulum and the Lorenz attractor with their articles.
+  - **Pro:** every simulation (today, that adds Taylor), plus the quizzes and course paths once they exist.
+  - The pricing page marks the quizzes and course paths "coming soon", so no plan advertises something that is not built.
+  - Prices are in US cents, and a yearly plan is 33% cheaper than twelve months (rounded down, never overstated).
+  - The Latin-American regional price in the old P-3 proposal is not built; `plan_prices.region` keeps room for it.
+- **Database** (`supabase/migrations/20261215130000_accounts_billing.sql`; it adds tables, functions and one trigger, changes nothing that exists, and is safe to run again):
+  - `profiles`, created on sign-up by a trigger, with existing accounts back-filled.
+  - `plans`: `free` and `pro`.
+  - `subscriptions`, written only by the webhook.
+  - `plan_prices`, mirrored from Paddle.
+  - `billing_events`: the idempotency key plus the audit log.
+  - `current_plan()`, the single answer to "is this person paying?". It returns Pro while a subscription is active or trialing (with 2 days of tolerance for a late renewal webhook), or `past_due` within a 7-day grace period.
+  - `apply_subscription_event()`, which runs in one transaction. A repeated event is a no-op, and an older event never rolls state back. An event with no matching account is logged with an error, not retried.
+  - Privileges are stated outright. Browsers read only the plans, the active prices, and their own profile and subscription.
+  - Covered by 8 PGlite tests (`apps/web/test/billing-db.test.ts`).
+  - The draft's `plan_entitlements` is not built yet. Today the only thing Pro opens is simulations, which `plans.ts` decides. Quotas arrive with saved experiments (Phase 2).
+- **Who sees it** (variable `BILLING`):
+  - **`off`** (the default): the site as it was. No prices, no accounts, every simulation open.
+  - **`owner`**: everything works, but only in a browser signed in to the owner's panel.
+    - The panel login now also sets a second cookie, `phasorama_owner`, on the whole site.
+    - That cookie is signed with its own key, HttpOnly, Secure and SameSite=Lax, so it survives arriving from the sign-in email or from Paddle.
+    - It cannot open the panel. The panel's own cookie keeps `/admin` and SameSite=Strict.
+  - **`public`**: everyone. This needs `BILLING_LEGAL_APPROVED` in `src/lib/legal.ts`; until then `public` acts as `owner`.
+  - Billing is also off whenever the database variables are missing, as in previews (ADR-021).
+- **Never live by accident:**
+  - `PADDLE_ENVIRONMENT` is the constant `"sandbox"`; Paddle.js is set to the sandbox before it initializes.
+  - Keys Paddle marks as live (client tokens `live_…`, API keys `…_live_…`) are refused before any call.
+  - The panel says so if one is pasted.
+  - Going live is a separate code change that needs your approval.
+- **Accounts:**
+  - Sign-in is an emailed one-time link from Supabase Auth, using `@supabase/ssr` and the PKCE flow. There is no password to store.
+  - The link opens `/auth/callback`, which only redirects to a page of this site.
+  - The form has an unticked box accepting the terms and the privacy notice. The versions accepted (`terms_version`, `privacy_version`) are kept in the account's metadata.
+  - The link must be opened in the browser that asked for it.
+- **The Pro gate:**
+  - `proxy.ts` checks every page request before any cache.
+  - When billing is visible and the address is a Pro simulation (both languages' paths and slugs, in any combination), it asks `current_plan()` with the visitor's session.
+  - Without Pro, it serves `/[locale]/locked/[simId]` in place of the simulation, with `Cache-Control: private, no-store`. The browser keeps the simulation's address, and Next's prefetches go through the same check.
+  - For signed-in visitors the proxy also refreshes the Supabase session cookies.
+- **Checkout and portal:**
+  - Paddle.js loads from Paddle's CDN only when "Go Pro" is clicked.
+  - The overlay checkout carries the account's id as custom data, which Paddle copies onto the subscription; the email is fixed to the account's.
+  - "Manage subscription" opens a one-time session in Paddle's customer portal, where the subscriber cancels, switches between monthly and yearly, or changes card.
+- **Webhook** (`/api/paddle/webhook`):
+  - Only deliveries signed with `PADDLE_WEBHOOK_SECRET` are read. The signature is HMAC-SHA-256 over `ts:body`, with 5 minutes of tolerance, and both signatures are accepted while a secret rotates.
+  - Subscription events go to `apply_subscription_event`: `created`, `activated`, `updated`, `trialing`, `past_due`, `paused`, `resumed` and `canceled`.
+  - `transaction.completed` and `transaction.payment_failed` are logged for the panel; access follows the subscription events alone.
+  - The plan comes from the price's `custom_data`, set by the sync, or else from `plan_prices`. A price linked to no plan is logged with an error rather than guessed.
+  - Only ids and states are stored, never names, emails or addresses.
+  - A database error answers 500, so Paddle retries.
+- **The owner's panel** gains a subscriptions section:
+  - The billing state, whether each Paddle variable is set (never its value), and whether the legal texts are approved.
+  - A **"Sincronizar precios con Paddle"** button. It creates the Pro product and the two prices in the sandbox, archives a price whose amount changed (only after its replacement exists), and mirrors the active prices into `plan_prices`. Running it again changes nothing.
+  - Accounts, Pro accounts, conversion to Pro, monthly recurring revenue (yearly plans counted as a twelfth), monthly against yearly subscriptions, new and canceled subscriptions in the period, and failed payments.
+  - The 20 latest Paddle events.
+  - Pro is counted by the same rule as `current_plan()`.
+- **Legal texts** (drafts, yours to approve; a lawyer's review is advised before real charges):
+  - Terms of service, at `/en/terms` and `/es/terminos`.
+  - A refund policy, at `/en/refunds` and `/es/reembolsos`: a full refund within 14 days of any charge, no questions asked.
+  - A section of the privacy notice on accounts and payments.
+  - Paddle needs public terms, refund and privacy pages before it approves the domain for live payments.
+  - Until `BILLING_LEGAL_APPROVED` is true, all three show only in previews and local runs. Production answers 404 for the first two and leaves the new section out of the privacy notice.
+- **Checked:**
+  - 31 browser checks against the production build with a local stand-in for Supabase:
+    - nothing changes without the owner's cookie;
+    - the owner's cookie, the lock and the URL kept;
+    - pricing in both languages, the sign-in request and its metadata;
+    - Paddle.js set to the sandbox, and the checkout's arguments;
+    - Pro opening the simulation, the account page, the legal pages, and logout.
+  - The webhook over HTTP: a valid signature applies the event; a wrong secret or an old timestamp gets 401; unknown events are ignored; a payment is logged.
+  - Unit tests with a stand-in for Paddle's API cover the sync and the portal.
+  - The browser checks caught one bug, now fixed: React clears a form after its server action returns, so a sign-up with an error lost the email typed. Both the sign-in form and the waitlist form now give back what was typed.
+  - Paddle and Supabase themselves are not reachable from the build session, so the real sandbox run is yours (README, "Testing subscriptions").
+- **Known limits:**
+  - Supabase's built-in email sender only delivers to members of your Supabase organization, so other people cannot sign in until a custom SMTP is set up (P-5). That is fine for the owner test, and needed before `public`.
+  - `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` is read when the site is built, so set it before a redeploy.
+  - Static pages show the pricing and account links only when billing is public.
+- **Commercial note:** charging before validating that students want the product is early. While billing stays in the sandbox and off for the public, it costs nothing. The data to watch first is still the waitlist and the beta.
+
 ---
 
 ## Pending decisions (yours)
@@ -192,8 +274,10 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 | Id | Decision | Needed by | My recommendation |
 |---|---|---|---|
 | P-1 | ~~Vercel plan~~ | — | **Resolved 2026-12-14**: stay on Hobby until it causes a problem (a usage pause or a notice from Vercel) or the first payment comes in; then Pro (US$20/month for one developer seat, with US$20 of usage included). Hobby's terms allow only personal or non-commercial use, so switching before payments go live is not optional |
-| P-2 | Payment provider | Week 20 | A merchant of record (Paddle or Polar); Wompi later for local COP methods if the data asks for it |
-| P-3 | Prices | Week 24 | US$7.99/month or US$59/year globally; US$29/year in Latin America (see ROADMAP) |
+| P-2 | ~~Payment provider~~ | — | **Resolved 2026-12-15**: Paddle Billing, sandbox only for now (ADR-027). Wompi later for local COP methods if the data asks for it |
+| P-3 | ~~Prices~~ | — | **Resolved 2026-12-15**: Pro at US$6/month or US$48/year, configurable in `plans.ts` (ADR-027). A Latin-American price is not built |
+| P-8 | Approve the terms, the refund policy (14 days) and the privacy notice's accounts section | Before `BILLING=public` | Review the drafts in a preview (or have a lawyer review them); then set `BILLING_LEGAL_APPROVED` |
+| P-9 | Go live with Paddle (real charges) | After validation | Needs Paddle's account and domain review, live keys, a custom SMTP for sign-in emails (P-5), and Vercel Pro (P-1) |
 | P-4 | ~~Analytics provider~~ | — | **Resolved 2026-12-14**: Umami Cloud (ADR-018). You create the account and set `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` in Vercel |
 | P-5 | Email provider for the beta invite and receipts beyond the payment provider's own | Week 22 | Decide then; several have free tiers |
 | P-6 | Free plan sharing | Phase 2 | Free sharing of unlisted links (growth loop), public gallery for Pro |

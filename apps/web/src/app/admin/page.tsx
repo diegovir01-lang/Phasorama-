@@ -4,8 +4,12 @@ import { BarChart } from "@/components/admin/BarChart";
 import { OwnVisits } from "@/components/admin/OwnVisits";
 import { MIN_PASSWORD } from "@/lib/admin-auth";
 import { change, summarizeWaitlist, type Count } from "@/lib/admin-data";
-import { adminState, readUmami, readWaitlist } from "@/lib/admin-sources";
-import { login, logout } from "./actions";
+import { adminState, readBilling, readUmami, readWaitlist, type BillingData } from "@/lib/admin-sources";
+import { summarizeBilling } from "@/lib/billing/metrics";
+import { billingMode, PADDLE_ENVIRONMENT, paddleConfig } from "@/lib/billing/mode";
+import { formatPrice, PRO_PRICES } from "@/lib/billing/plans";
+import { BILLING_LEGAL_APPROVED } from "@/lib/legal";
+import { login, logout, syncPrices } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -26,8 +30,8 @@ const duration = (s: number) => (s < 60 ? `${Math.round(s)} s` : `${Math.floor(s
 
 /** Everything the panel shows, read once per request, with the moment it was read. */
 async function load(days: number) {
-  const [list, umami] = await Promise.all([readWaitlist(), readUmami(days)]);
-  return { list, umami, now: Date.now() };
+  const [list, umami, billing] = await Promise.all([readWaitlist(), readUmami(days), readBilling()]);
+  return { list, umami, billing, now: Date.now() };
 }
 
 /** The owner's panel (ADR-026): who signed up, who visits, and what is deployed. */
@@ -38,7 +42,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   if (state === "out") return <Login failed={params.error === "1"} />;
 
   const days = PERIODS.find((p) => String(p) === params.dias) ?? 30;
-  const { list, umami, now } = await load(days);
+  const { list, umami, billing, now } = await load(days);
+  const sync = typeof params.sync === "string" ? params.sync : undefined;
   const sha = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7);
 
   return (
@@ -73,6 +78,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </Note>
         )}
         {list.state === "ok" && <Waitlist rows={list.data} now={now} days={days} />}
+      </Section>
+
+      <Section title="Suscripciones (Paddle, modo de prueba)" id="suscripciones">
+        <Billing source={billing} now={now} days={days} sync={sync} />
       </Section>
 
       <Section title={`Visitas (últimos ${days} días)`}>
@@ -117,6 +126,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <LinkItem href="https://search.google.com/search-console" text="Google Search Console: búsquedas e indexación" />
           <LinkItem href="https://vercel.com/dashboard" text="Vercel: despliegues y registros" />
           <LinkItem href="https://github.com/diegovir01-lang/Phasorama-" text="GitHub: el código y las pruebas" />
+          <LinkItem href="https://sandbox-vendors.paddle.com" text="Paddle (sandbox): productos, clientes y webhooks" />
           <LinkItem href="/es" text="El sitio público" />
         </ul>
       </Section>
@@ -173,9 +183,103 @@ function Waitlist({ rows, now, days }: { rows: Parameters<typeof summarizeWaitli
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+const MODE: Record<string, string> = {
+  off: "Apagadas: nadie ve precios ni cuentas, y todas las simulaciones están abiertas.",
+  owner: "Solo tú: los precios, la cuenta y el bloqueo Pro funcionan únicamente en este navegador (mientras tengas la sesión del panel).",
+  public: "Públicas: todo el mundo ve precios y cuentas, y Pro está bloqueado para quien no paga.",
+};
+const SETTING: Record<string, string> = { ok: "✓ configurada", missing: "✗ falta", live: "✗ es una clave real (live): rechazada" };
+const usd = (minor: number) => formatPrice(Math.round(minor), ",");
+
+/** Subscriptions (ADR-027): how billing is set up, the price sync, the numbers and the latest Paddle events. */
+function Billing({ source, now, days, sync }: { source: Awaited<ReturnType<typeof readBilling>>; now: number; days: number; sync: string | undefined }) {
+  const mode = billingMode(process.env);
+  const config = paddleConfig(process.env);
   return (
-    <section className="mt-10">
+    <>
+      <dl className="grid gap-x-6 gap-y-2 rounded-xl border border-border bg-surface p-4 text-sm sm:grid-cols-[auto_1fr]">
+        <dt className="font-bold">Estado (variable BILLING)</dt>
+        <dd>{MODE[mode]}</dd>
+        <dt className="font-bold">Paddle</dt>
+        <dd>{PADDLE_ENVIRONMENT === "sandbox" ? "Sandbox: pagos de prueba, ningún cobro real." : "En vivo"}</dd>
+        <dt className="font-bold">PADDLE_API_KEY</dt>
+        <dd>{SETTING[config.apiKey]}</dd>
+        <dt className="font-bold">PADDLE_WEBHOOK_SECRET</dt>
+        <dd>{SETTING[config.webhookSecret]}</dd>
+        <dt className="font-bold">NEXT_PUBLIC_PADDLE_CLIENT_TOKEN</dt>
+        <dd>{SETTING[config.clientToken]}</dd>
+        <dt className="font-bold">Textos legales</dt>
+        <dd>{BILLING_LEGAL_APPROVED ? "Aprobados: términos y reembolsos publicados." : "Borradores sin aprobar: no se publican y las suscripciones no pueden abrirse al público."}</dd>
+      </dl>
+
+      {sync?.startsWith("ok-") && (
+        <Note>
+          Precios sincronizados con Paddle. Nuevos: {sync.split("-")[1]}; archivados: {sync.split("-")[2]}.
+        </Note>
+      )}
+      {sync === "missing" && <Note>Para sincronizar hacen falta PADDLE_API_KEY y la base de datos.</Note>}
+      {sync?.startsWith("error-") && <Note>La sincronización falló: {decodeURIComponent(sync.slice(6))}.</Note>}
+
+      {source.state === "missing" && <Note>Este despliegue no tiene base de datos (solo producción la tiene).</Note>}
+      {source.state === "error" && (
+        <Note>
+          No se pudieron leer las suscripciones (código <code>{source.detail}</code>). Si es <code>42P01</code> o <code>PGRST205</code>, falta ejecutar la migración <code>20261215130000_accounts_billing.sql</code> en Supabase.
+        </Note>
+      )}
+      {source.state === "ok" && <BillingNumbers data={source.data} now={now} days={days} />}
+
+      <form action={syncPrices} className="mt-4 flex flex-wrap items-center gap-3">
+        <button className="rounded-full bg-primary px-4 py-1.5 text-sm font-bold text-on-primary">Sincronizar precios con Paddle</button>
+        <span className="text-sm text-muted">
+          Crea en Paddle el producto Pro con {usd(PRO_PRICES.month)}/mes y {usd(PRO_PRICES.year)}/año (los valores de <code>plans.ts</code>). Repetirlo no cambia nada.
+        </span>
+      </form>
+    </>
+  );
+}
+
+function BillingNumbers({ data, now, days }: { data: BillingData; now: number; days: number }) {
+  const s = summarizeBilling(data.subscriptions, data.prices, data.accounts, now, days);
+  const active = data.prices.filter((p) => p.active);
+  return (
+    <>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Tile label="Cuentas creadas" value={n(s.accounts)} />
+        <Tile label="Con Pro" value={n(s.pro)} />
+        <Tile label="Conversión a Pro" value={s.conversion === null ? "—" : `${s.conversion.toFixed(1).replace(".", ",")} %`} />
+        <Tile label="Ingreso mensual (prueba)" value={usd(s.mrrMinor)} />
+        <Tile label="Mensuales / anuales" value={`${n(s.monthly)} / ${n(s.yearly)}`} />
+        <Tile label={`Nuevas (${days} días)`} value={n(s.started)} />
+        <Tile label={`Canceladas (${days} días)`} value={n(s.canceled)} />
+        <Tile label="Pago fallido" value={n(s.pastDue)} />
+      </div>
+      <p className="mt-3 text-sm text-muted">
+        {s.ending > 0 ? `${n(s.ending)} con cancelación programada (conservan Pro hasta el fin del periodo). ` : ""}
+        El ingreso mensual cuenta las suscripciones activas, con las anuales divididas entre 12. Precios activos:{" "}
+        {active.length ? active.map((p) => `${p.billing_interval === "year" ? "anual" : "mensual"} ${usd(p.amount_minor)} (${p.provider_price_id})`).join(" · ") : "ninguno todavía; usa el botón de sincronizar."}
+      </p>
+      <h3 className="mt-6 font-bold">Últimos avisos de Paddle</h3>
+      {data.events.length === 0 ? (
+        <Note>Todavía no llega ninguno. Llegan cuando alguien paga, renueva o cancela.</Note>
+      ) : (
+        <ul className="mt-3 divide-y divide-border border-y border-border text-sm">
+          {data.events.map((e) => (
+            <li key={e.event_id} className="py-2.5 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
+              <span className="font-mono">{e.event_type}</span>
+              <span className="mt-0.5 block text-muted sm:mt-0 sm:text-right">
+                {when(e.occurred_at)} · {e.subscription_id ?? "—"} · {e.error ? `✗ ${e.error}` : e.processed_at ? "✓ aplicado" : "pendiente"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+function Section({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
+  return (
+    <section className="mt-10 scroll-mt-6" id={id}>
       <h2 className="font-display text-xl font-semibold">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>

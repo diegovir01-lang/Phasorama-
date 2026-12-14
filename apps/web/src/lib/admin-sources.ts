@@ -2,6 +2,8 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { ADMIN_COOKIE, passwordConfigured, verifySession } from "./admin-auth";
+import type { PriceRow, SubscriptionRow } from "./billing/metrics";
+import { serviceClient } from "./supabase-server";
 import { activeVisitors, bogotaMidnight, dailySeries, DAY_MS, lastDays, parsePoints, parseStats, type Count, type UmamiStats, type WaitlistEntry } from "./admin-data";
 
 /** "unconfigured" (no ADMIN_PASSWORD), "out" (no valid session) or "in". */
@@ -79,4 +81,45 @@ export async function readUmami(days: number): Promise<Source<UmamiReport>> {
     console.error(`admin umami read failed: ${detail}`);
     return { state: "error", detail };
   }
+}
+
+export interface BillingEventRow {
+  event_id: string;
+  event_type: string;
+  occurred_at: string;
+  processed_at: string | null;
+  error: string | null;
+  subscription_id: string | null;
+}
+export interface BillingData {
+  accounts: number;
+  subscriptions: SubscriptionRow[];
+  prices: PriceRow[];
+  events: BillingEventRow[];
+}
+
+/** Accounts, subscriptions, prices and the latest Paddle events (ADR-027), with the secret key. */
+export async function readBilling(): Promise<Source<BillingData>> {
+  const client = serviceClient();
+  if (!client) return { state: "missing" };
+  const [accounts, subscriptions, prices, events] = await Promise.all([
+    client.from("profiles").select("id", { count: "exact", head: true }),
+    client.from("subscriptions").select("user_id, status, billing_interval, provider_price_id, current_period_end, cancel_at_period_end, created_at, canceled_at").limit(10_000),
+    client.from("plan_prices").select("provider_price_id, billing_interval, amount_minor, currency, active").eq("provider", "paddle"),
+    client.from("billing_events").select("event_id, event_type, occurred_at, processed_at, error, subscription_id").order("received_at", { ascending: false }).limit(20),
+  ]);
+  const failed = [accounts, subscriptions, prices, events].find((r) => r.error);
+  if (failed?.error) {
+    console.error(`admin billing read failed: ${failed.error.code}`);
+    return { state: "error", detail: failed.error.code || "unknown" };
+  }
+  return {
+    state: "ok",
+    data: {
+      accounts: accounts.count ?? 0,
+      subscriptions: (subscriptions.data ?? []) as SubscriptionRow[],
+      prices: (prices.data ?? []) as PriceRow[],
+      events: (events.data ?? []) as BillingEventRow[],
+    },
+  };
 }

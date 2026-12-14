@@ -50,6 +50,8 @@ These are my suggested starting points to edit, not industry benchmarks:
 
 ## Phase 3: payments (6 weeks)
 
+> **2026-12-15:** the subscription structure was built early, at your request, in Paddle's sandbox and off for the public (ADR-027). What remains of this phase is going live: validation first, then the approved legal texts, Paddle's account and domain review, live keys, a custom SMTP sender, and Vercel Pro.
+
 | Week | Build | You |
 |---|---|---|
 | 24 | `BillingProvider` interface + adapter for the chosen provider (sandbox). Migration 0003 (`plan_prices`, `billing_events`, `apply_subscription_event`). Pricing page en/es with regional prices. | Final prices (P-3); provider account verified |

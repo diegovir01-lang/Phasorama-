@@ -8,6 +8,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { BillingNav } from "@/components/billing/BillingNav";
 import { Mark } from "@/components/Mark";
 import { SimPlayer } from "@/components/sim/SimPlayer";
 import { robotsFor } from "@/lib/site";
@@ -101,6 +102,8 @@ export default async function SimulationPage({ params }: { params: Params }) {
           <Mark className="h-9 w-9" />
           <span className="font-display text-xl font-semibold tracking-tight text-ink">Phasorama</span>
         </Link>
+        <div className="flex items-center gap-5">
+        <BillingNav />
         <Link
           href={{ pathname: "/simulations/[slug]", params: { slug: mod.meta.slug[other] } }}
           locale={other}
@@ -110,6 +113,7 @@ export default async function SimulationPage({ params }: { params: Params }) {
         >
           {t("nav.switchLocale")}
         </Link>
+        </div>
       </header>
 
       <main className="flex-1 pb-16">

@@ -14,7 +14,7 @@ follow Phase 1 without a gate review (ADR-009).
 | `packages/sim-core`: the deterministic contract, `dmath`, PCG32, RK4, trajectory integrator, config validation, golden digests, recording canvas, purity rules; Jacobians, Newton, equilibria, eigenvalues, classification; drawing helpers (axes, ticks, number format, vector fields, trails, markers, 3D projection); `ellipticK`; 130 tests | Week 3 done: waitlist open (ADR-023), Umami reporting (ADR-018), Supabase connected (ADR-021), Vercel on Hobby until the first payment (P-1) |
 | `packages/sims`: registry, Van der Pol (the contract's toy simulation), **pendulum lab** (week 4: model, references, four-panel drawing, presets, layers), **Lorenz lab** (week 5: two starts 10ⁿ apart, equilibria and the Hopf value, 3D view, x(t) and log₁₀\|δ\|), **Taylor lab** (week 6: seven functions, error on a log scale, Lagrange bound, complex singularities), golden-hash harness, checked bit for bit in Chromium, Firefox and WebKit by a CI job (ADR-025); 80 tests | Week 7: video mode, render CLI, accessibility pass |
 | `science/`: SciPy reference fixtures (damped oscillator, Van der Pol, two pendulum runs, Lorenz), exact pendulum periods (`ellipk`, checked by quadrature), NumPy eigenvalue fixtures, Lorenz equilibria and divergence, exact Taylor coefficients and values (SymPy, mpmath), with 67 checks | |
-| `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, home page with the live Van der Pol hero (Player, μ slider, keyboard, reduced motion); **pendulum page** `/en/simulations/pendulum`, `/es/simulaciones/pendulo` (presets, starting state, layers, MDX article with KaTeX, ADR-019); **Lorenz page** `/en/simulations/lorenz-attractor`, `/es/simulaciones/atractor-de-lorenz`; **Taylor page** `/en/simulations/taylor-polynomials`, `/es/simulaciones/polinomios-de-taylor`; each simulation's code loads only where it is used (ADR-020); **waitlist** form, server action and privacy notice `/en/privacy`, `/es/privacidad` (ADR-023); indexable, with `robots.txt` and `sitemap.xml` (ADR-024); **owner's panel** at `/admin` with the waitlist and Umami's numbers (ADR-026); live at www.phasorama.site; 82 tests | Weeks 8–11: validation window (interviews, metrics, landing iterations) |
+| `apps/web`: Next.js 16 app, `/en` and `/es`, brand tokens and fonts, home page with the live Van der Pol hero (Player, μ slider, keyboard, reduced motion); **pendulum page** `/en/simulations/pendulum`, `/es/simulaciones/pendulo` (presets, starting state, layers, MDX article with KaTeX, ADR-019); **Lorenz page** `/en/simulations/lorenz-attractor`, `/es/simulaciones/atractor-de-lorenz`; **Taylor page** `/en/simulations/taylor-polynomials`, `/es/simulaciones/polinomios-de-taylor`; each simulation's code loads only where it is used (ADR-020); **waitlist** form, server action and privacy notice `/en/privacy`, `/es/privacidad` (ADR-023); indexable, with `robots.txt` and `sitemap.xml` (ADR-024); **owner's panel** at `/admin` with the waitlist and Umami's numbers (ADR-026); **subscriptions** with Paddle Billing in its sandbox, off for the public until you approve the legal texts: accounts by emailed link, pricing `/en/pricing` `/es/precios`, account `/en/account` `/es/cuenta`, the Pro gate, webhook, customer portal, terms and refund policy drafts, and the panel's subscription numbers (ADR-027); live at www.phasorama.site; 114 tests | Weeks 8–11: validation window (interviews, metrics, landing iterations) |
 
 **Deploys:** Vercel builds `main` for production. Claude merges into `main` on its own once CI and the Vercel preview pass, except for the cases in ADR-013 that still need the founder's approval.
 
@@ -55,7 +55,7 @@ Requirements: Node 22.12 or later, pnpm 10, Python 3.11 or later.
 
 ```bash
 pnpm install
-pnpm check                      # lint + typecheck + tests (sim-core 130, sims 80, web 82)
+pnpm check                      # lint + typecheck + tests (sim-core 130, sims 80, web 114)
 pnpm --filter @phasorama/web dev    # http://localhost:3000 → /en or /es
 pnpm --filter @phasorama/web build
 
@@ -65,6 +65,26 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m phasorama_science.references          # regenerate fixtures
 .venv/bin/python -m phasorama_science.references --check  # compare with the committed ones
 ```
+
+## Testing subscriptions (Paddle sandbox, ADR-027)
+
+Nothing here charges a real card. The steps that need your accounts:
+
+1. **Supabase:** run `supabase/migrations/20261215130000_accounts_billing.sql` in the SQL editor. In Authentication → URL Configuration, set the Site URL to `https://www.phasorama.site` and add `https://www.phasorama.site/auth/callback` to the Redirect URLs.
+2. **Paddle sandbox** (sandbox-vendors.paddle.com, a separate sign-up from a live account):
+   - Developer tools → Authentication: create an API key with write access to products and prices, and read and write access to customers and customer portal sessions. Save it in Vercel as `PADDLE_API_KEY` (Production, Sensitive).
+   - Create a client-side token. Save it as `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` (Production; it is public by design).
+   - Developer tools → Notifications: add a destination at `https://www.phasorama.site/api/paddle/webhook` with the `subscription.*` events plus `transaction.completed` and `transaction.payment_failed`. Save its secret key as `PADDLE_WEBHOOK_SECRET` (Production, Sensitive).
+   - Checkout → Checkout settings: set the default payment link to `https://www.phasorama.site/en/pricing`.
+3. **Vercel:** set `BILLING=owner` (Production) and redeploy.
+4. **Try it:**
+   - Sign in to `/admin` and press "Sincronizar precios con Paddle".
+   - In the same browser, open `/es/precios`, then go to "Inicia sesión" and use the emailed link.
+   - Pay with Paddle's test card: 4242 4242 4242 4242, any future expiry date, CVC 100.
+   - The account page then says Pro, the Taylor page opens, and the panel shows the subscription.
+   - Cancel from "Gestionar suscripción".
+
+`BILLING=public` also needs `BILLING_LEGAL_APPROVED` (after your approval of the drafts) and a custom SMTP sender in Supabase, because its built-in sender only emails members of your organization.
 
 ## Re-running the schema tests
 

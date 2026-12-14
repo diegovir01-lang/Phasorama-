@@ -7,8 +7,10 @@ On approval it is split into three Supabase migrations, one per phase.
 |---|---|---|
 | [`supabase/migrations/20261214120000_waitlist.sql`](../supabase/migrations/20261214120000_waitlist.sql): the `waitlist` table | 1 | written and tested (ADR-023); run in the Supabase SQL editor on 2026-12-14 |
 | [`supabase/migrations/20261215120000_waitlist_read.sql`](../supabase/migrations/20261215120000_waitlist_read.sql): lets the server read the waitlist for the owner's panel | 1 | written and tested (ADR-026); you run it in the Supabase SQL editor |
-| profiles, plans, experiments, quizzes, progress | 2 | draft |
-| billing | 3 | draft |
+| [`supabase/migrations/20261215130000_accounts_billing.sql`](../supabase/migrations/20261215130000_accounts_billing.sql): `profiles`, `plans`, `subscriptions`, `plan_prices`, `billing_events`, `current_plan()`, `apply_subscription_event()` | 2–3 | written and tested (ADR-027); you run it in the Supabase SQL editor |
+| `plan_entitlements`, experiments, quizzes, progress | 2 | draft |
+
+The accounts and billing migration is tested by `apps/web/test/billing-db.test.ts` (PGlite, 8 checks): sign-up creates a profile and earlier accounts are back-filled; each user sees only their own profile and subscription; nobody but the webhook writes subscriptions or reads the billing log; an event makes only its own account Pro; a repeated event is ignored and an older one never rolls state back; Pro survives a failed payment for 7 days and ends with cancellation; an event with no account is logged, not applied; visitors see only active prices. What each plan opens lives in `apps/web/src/lib/billing/plans.ts` for now (only simulations are gated); `plan_entitlements` arrives with quotas.
 
 The waitlist migration is tested on its own by `apps/web/test/waitlist-db.test.ts` (PGlite, part of `pnpm check`): the server inserts and the database stamps the consent time; duplicates in another letter case, malformed emails and unknown roles are refused; the anonymous and signed-in roles are refused reading, inserting and deleting.
 
@@ -72,10 +74,10 @@ Proposed features (all values are configuration, yours to change):
 
 I recommend **free sharing**. Every shared link is an ad for the product, and it costs nothing to serve.
 
-## Webhook flow (Phase 3)
+## Webhook flow (built, ADR-027)
 
-1. `POST /api/webhooks/billing` reads the **raw body** and verifies the provider signature. If verification fails, it returns 400 and nothing is stored.
-2. The provider adapter normalizes the event to `{event_id, occurred_at, user_id, plan_id, status, period, …}`. The `user_id` travels in the checkout's custom data.
+1. `POST /api/paddle/webhook` reads the **raw body** and verifies Paddle's signature (`Paddle-Signature`, HMAC-SHA-256 over `ts:body` with `PADDLE_WEBHOOK_SECRET`, 5 minutes of tolerance). If verification fails, it returns 401 and nothing is stored.
+2. `parsePaddleEvent` normalizes the event to `{event_id, occurred_at, user_id, plan_id, status, period, …}`. The `user_id` travels in the checkout's custom data; the plan comes from the price's custom data or `plan_prices`. Only ids and states are kept.
 3. The route calls `apply_subscription_event(...)` with the service role. In one transaction, this function:
    - inserts into `billing_events`; if the row already exists it returns `duplicate`,
    - upserts the subscription only if this event is newer than `last_event_at`,

@@ -9,6 +9,10 @@ export const routing = defineRouting({
     "/": "/",
     "/simulations/[slug]": { en: "/simulations/[slug]", es: "/simulaciones/[slug]" },
     "/privacy": { en: "/privacy", es: "/privacidad" },
+    "/pricing": { en: "/pricing", es: "/precios" },
+    "/account": { en: "/account", es: "/cuenta" },
+    "/terms": { en: "/terms", es: "/terminos" },
+    "/refunds": { en: "/refunds", es: "/reembolsos" },
   },
 });
 
