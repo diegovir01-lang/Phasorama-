@@ -57,6 +57,21 @@ describe("waitlist migration", () => {
     }
   });
 
+  it("can be run again without harm", async () => {
+    await db.exec(migration);
+    const { rows } = await as("service_role", "select count(*)::int as n from public.waitlist");
+    expect(rows).toEqual([{ n: 1 }]);
+  });
+
+  it("lets the server insert even in a project that gives new tables no privileges", async () => {
+    const bare = new PGlite({ extensions: { citext } });
+    await bare.exec("create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls; grant usage on schema public to anon, authenticated, service_role;");
+    await bare.exec(migration);
+    await bare.exec("grant usage on schema extensions to service_role; set role service_role");
+    await bare.exec(insert("c@example.com"));
+    await bare.close();
+  });
+
   it("keeps row level security on, as the second lock", async () => {
     const { rows } = await db.query<{ relrowsecurity: boolean }>("select relrowsecurity from pg_class where relname = 'waitlist'");
     expect(rows[0]?.relrowsecurity).toBe(true);
