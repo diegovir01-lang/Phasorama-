@@ -100,10 +100,10 @@ What this laboratory leaves out:
 
 These checks run automatically on every change to this simulation, and we publish a change only when it passes all of them.
 
-- With $\sin\theta$ replaced by $\theta$, the simulation matches the exact solution of the linear equation to within $10^{-9}$ of the largest angle, with light, critical and heavy damping.
-- The full equation matches an independent, high-accuracy solver (SciPy's DOP853 at a tolerance of $10^{-12}$) to within $10^{-9}$ of the largest value, for a damped swing and for a spin over the top.
-- The period measured in the simulation matches $4\sqrt{L/g}\,K(m)$ to within one part in $10^{8}$, for amplitudes from 1° to 179.9°.
-- Without damping, the energy changes by less than one part in $10^{9}$ over 100 seconds.
+- With $\sin\theta$ replaced by $\theta$, the simulation matches the exact solution of the linear equation, with light, critical or heavy damping: to within $10^{-9}$ of the largest angle at $L = 1$ m on Earth, and within $10^{-6}$ for any setting of the controls.
+- The full equation matches an independent, high-accuracy solver (SciPy's DOP853 at a tolerance of $10^{-12}$) to within $10^{-9}$ of the largest value, for a damped swing and for a spin over the top, with the laboratory's time step at $L = 1$ m on Earth.
+- The period the laboratory measures, for undamped swings from 1° to 179°, matches $4\sqrt{L/g}\,K(m)$ to within one part in $10^{9}$ when $L$ is 1 m or more, and within one part in $10^{6}$ for any setting of the controls: for the shortest pendulums under the strongest gravity, close to 180°, the 1 ms time step starts to show. The twin's measured period matches $2\pi/\sqrt{g/L - \gamma^2/4}$ to within one part in $10^{8}$.
+- Without damping, the energy changes by less than one part in $10^{10}$ over a run at $L = 1$ m on Earth, and by less than one part in $10^{7}$ for any setting of the controls.
 - Halving the time step divides the error by about 16, as a fourth-order method should.
 - The same settings always draw the same frames: a fingerprint of every preset is stored and compared.
 

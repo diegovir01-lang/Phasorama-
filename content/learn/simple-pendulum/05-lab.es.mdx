@@ -100,10 +100,10 @@ Lo que este laboratorio deja fuera:
 
 Estas comprobaciones se ejecutan solas con cada cambio de esta simulación, y solo publicamos un cambio cuando las pasa todas.
 
-- Con $\operatorname{sen}\theta$ cambiado por $\theta$, la simulación coincide con la solución exacta de la ecuación lineal con un error menor que $10^{-9}$ del ángulo más grande, con amortiguamiento débil, crítico y fuerte.
-- La ecuación completa coincide con un método independiente de alta precisión (DOP853 de SciPy con tolerancia $10^{-12}$) con un error menor que $10^{-9}$ del valor más grande, para una oscilación amortiguada y para una vuelta completa.
-- El período medido en la simulación coincide con $4\sqrt{L/g}\,K(m)$ con un error menor que una parte en $10^{8}$, para amplitudes de 1° a 179,9°.
-- Sin amortiguamiento, la energía cambia menos de una parte en $10^{9}$ en 100 segundos.
+- Con $\operatorname{sen}\theta$ cambiado por $\theta$, la simulación coincide con la solución exacta de la ecuación lineal, con amortiguamiento débil, crítico o fuerte: con un error menor que $10^{-9}$ del ángulo más grande con $L = 1$ m en la Tierra, y menor que $10^{-6}$ con cualquier ajuste de los controles.
+- La ecuación completa coincide con un método independiente de alta precisión (DOP853 de SciPy con tolerancia $10^{-12}$) con un error menor que $10^{-9}$ del valor más grande, para una oscilación amortiguada y para una vuelta completa, con el paso de tiempo del laboratorio y $L = 1$ m en la Tierra.
+- El período que mide el laboratorio, en oscilaciones sin amortiguamiento de 1° a 179°, coincide con $4\sqrt{L/g}\,K(m)$ con un error menor que una parte en $10^{9}$ cuando $L$ es de 1 m o más, y menor que una parte en $10^{6}$ con cualquier ajuste de los controles: en los péndulos más cortos con la gravedad más fuerte, cerca de 180°, el paso de tiempo de 1 ms empieza a notarse. El período medido del gemelo coincide con $2\pi/\sqrt{g/L - \gamma^2/4}$ con un error menor que una parte en $10^{8}$.
+- Sin amortiguamiento, la energía cambia menos de una parte en $10^{10}$ durante una simulación con $L = 1$ m en la Tierra, y menos de una parte en $10^{7}$ con cualquier ajuste de los controles.
 - Reducir el paso de tiempo a la mitad divide el error por unos 16, como corresponde a un método de cuarto orden.
 - Los mismos ajustes siempre dibujan los mismos fotogramas: se guarda y se compara una huella de cada ejemplo.
 

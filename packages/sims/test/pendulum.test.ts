@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { parseRunConfig, RecordingCtx, RunConfigError, timelineDigest, type Run, type RunConfig, type View } from "@phasorama/sim-core";
+import { createRk4, frameTime, parseRunConfig, RecordingCtx, RunConfigError, timelineDigest, type Run, type RunConfig, type View } from "@phasorama/sim-core";
 import { describe, expect, it } from "vitest";
-import { measuredPeriod, motionFor, pendulum, pendulumLayout, swingPeriod, wrapAngle, type PendulumParams, type PendulumScene } from "../src/index";
+import { energy, measuredPeriod, motionFor, pendulum, pendulumLayout, swingPeriod, wrapAngle, type PendulumParams, type PendulumScene } from "../src/index";
+import { derivative } from "../src/pendulum/model";
 import { configFor, STANDARD_THEME, STANDARD_VIEW } from "./harness";
 
 const fixture = <T>(id: string): T =>
@@ -347,23 +348,133 @@ describe("pendulum: contract", () => {
   });
 });
 
-describe("pendulum: measured period (the laboratory's stopwatch)", () => {
-  const run = (deg: number, params: PendulumParams = { g: 9.81, L: 1, gamma: 0 }) =>
-    pendulum.simulate(parseRunConfig(pendulum, { simId: "pendulum", simVersion: pendulum.version, seed: 0, params, initial: [[(deg * Math.PI) / 180, 0]], dt: 0.001, substeps: 10, frames: 1500 }));
-  it("matches the exact period 4√(L/g)K(m) from small to large amplitudes", () => {
-    for (const deg of [5, 30, 90, 150, 170]) {
-      const r = run(deg);
-      const exact = swingPeriod(r.config.params, (deg * Math.PI) / 180);
-      expect(Math.abs(measuredPeriod(r) - exact) / exact, `${deg}°`).toBeLessThan(1e-6);
+describe("pendulum: the laboratory, as the reader sets it up", () => {
+  // Built exactly as the web Player builds a run: a preset, then the parameter sliders and the start sliders.
+  const play = (preset: string, params: PendulumParams, theta0Deg: number, omega0 = 0): PRun => {
+    const p = pendulum.presets[preset]!;
+    const initial = p.initial.map((s, i) => (i === 0 ? [deg(theta0Deg), omega0] : [...s]));
+    return pendulum.simulate(parseRunConfig(pendulum, { simId: "pendulum", simVersion: pendulum.version, seed: 0, ...p, params, initial }));
+  };
+  // Every preset steps the same way, and the damped one runs longest, so its runs bound every other preset's.
+  const LONGEST = "damped";
+  const presets = Object.values(pendulum.presets);
+  // The corners of the controls: the schema refuses anything outside them.
+  const G = [1, 9.81, 25];
+  const LS = [0.1, 1, 5];
+  const corners = G.flatMap((g) => LS.map((L) => ({ g, L })));
+  const RELEASES = [1, 10, 45, 90, 135, 170, 175, 178, 179, -179];
+
+  it("covers the controls: every preset steps alike, and the sliders stop at the corners tested here", () => {
+    for (const p of presets) {
+      expect([p.dt, p.substeps]).toEqual([pendulum.presets[LONGEST]!.dt, pendulum.presets[LONGEST]!.substeps]);
+      expect(p.frames).toBeLessThanOrEqual(pendulum.presets[LONGEST]!.frames!);
+    }
+    for (const bad of [{ g: 0.99 }, { g: 25.01 }, { L: 0.09 }, { L: 5.01 }, { gamma: 8.01 }])
+      expect(() => pendulum.schema.parse({ ...EARTH, ...bad })).toThrow();
+    const theta = pendulum.initialControls!.find((c) => c.key === "theta0")!;
+    const omega = pendulum.initialControls!.find((c) => c.key === "omega0")!;
+    expect([theta.min, theta.max, omega.min, omega.max]).toEqual([-179, 179, -30, 30]);
+  });
+
+  it("locates each crossing on the integrator's own steps: integrating a frame again reproduces the next bit for bit", () => {
+    const run = play("large", EARTH, 170);
+    const f = derivative(EARTH);
+    const rk4 = createRk4(4);
+    for (const k of [0, 137, 998]) {
+      const y = Float64Array.from(run.timeline[0]!.subarray(k * run.dim, k * run.dim + 4));
+      for (let j = 0; j < run.config.substeps; j++) rk4.step(f, frameTime(run.config, k) + j * run.config.dt, y, run.config.dt);
+      expect([...y]).toEqual([...run.timeline[0]!.subarray((k + 1) * run.dim, (k + 2) * run.dim)]);
     }
   });
-  it("measures the small-angle twin at 2π√(L/g) whatever the amplitude", () => {
-    const r = run(120, { g: 1.62, L: 2, gamma: 0 });
-    const T0 = 2 * Math.PI * Math.sqrt(2 / 1.62);
-    expect(Math.abs(measuredPeriod(r, 0, true) - T0) / T0).toBeLessThan(1e-6);
+
+  it("measures the exact period 4√(L/g)K(m) within 1 part in 10⁹ for L ≥ 1 m and within 1 in 10⁶ for any setting, from 1° to 179°", () => {
+    let worst = 0;
+    let measuredCount = 0;
+    for (const { g, L } of corners)
+      for (const d of RELEASES) {
+        const params = { g, L, gamma: 0 };
+        const run = play(LONGEST, params, d);
+        const exact = swingPeriod(params, deg(Math.abs(d)));
+        const measured = measuredPeriod(run);
+        if (Number.isNaN(measured)) {
+          // Only when the run ends before the second downward crossing (a quarter or three quarters in, then one period).
+          const duration = run.config.frames * run.config.substeps * run.config.dt;
+          expect((d > 0 ? 1.25 : 1.75) * exact, `${d}°, g = ${g}, L = ${L} is long enough to measure`).toBeGreaterThan(duration);
+          continue;
+        }
+        const err = Math.abs(measured - exact) / exact;
+        expect(err, `${d}°, g = ${g}, L = ${L}`).toBeLessThan(L >= 1 ? 1e-9 : 1e-6);
+        worst = Math.max(worst, err);
+        measuredCount++;
+      }
+    // A start with speed swings too: its amplitude comes from the energy, as the results table's does.
+    const run = play(LONGEST, EARTH, 30, -4);
+    const m = run.scene.motions[0]!;
+    expect(m.kind).toBe("swing");
+    expect(Math.abs(measuredPeriod(run) - m.period) / m.period).toBeLessThan(1e-9);
+    // Not a vacuous bound: most setups are measured, and the fastest corner near the top is where the 1 ms step shows.
+    expect(measuredCount).toBeGreaterThan(0.8 * corners.length * RELEASES.length);
+    expect(worst).toBeGreaterThan(1e-9);
   });
+
+  it("measures the examples and the experiments of the laboratory lesson within 1 part in 10⁹", () => {
+    const setups: [string, PendulumParams, number][] = [
+      ["small", EARTH, 10],
+      ["small", { ...EARTH, L: 4 }, 10],
+      ["small", { ...EARTH, g: 1.62 }, 10],
+      ["large", EARTH, 90],
+      ["large", EARTH, 170],
+    ];
+    for (const [preset, params, d] of setups) {
+      const exact = swingPeriod(params, deg(d));
+      expect(Math.abs(measuredPeriod(play(preset, params, d)) - exact) / exact, `${preset} ${d}°`).toBeLessThan(1e-9);
+    }
+  });
+
+  it("measures the small-angle twin at 2π/√(g/L − γ²/4) within 1 part in 10⁸, damped or not", () => {
+    for (const { g, L } of corners)
+      for (const gamma of [0, 0.3, 2, 8]) {
+        const w2 = g / L - (gamma * gamma) / 4;
+        if (w2 <= 0) continue;
+        const T = (2 * Math.PI) / Math.sqrt(w2);
+        const measured = measuredPeriod(play(LONGEST, { g, L, gamma }, 120), 0, true);
+        if (Number.isNaN(measured)) continue; // decays or runs too slowly for two crossings
+        expect(Math.abs(measured - T) / T, `g = ${g}, L = ${L}, γ = ${gamma}`).toBeLessThan(1e-8);
+      }
+  });
+
+  it("keeps the energy within 1 part in 10¹⁰ over a run at L = 1 m on Earth, and within 1 in 10⁷ for any setting", () => {
+    const starts: [number, number][] = [[1, 0], [90, 0], [179, 0], [-179, 0], [0, 30], [0, -30], [179, 30]];
+    for (const { g, L } of corners)
+      for (const [d, w0] of starts) {
+        const params = { g, L, gamma: 0 };
+        const run = play(LONGEST, params, d, w0);
+        const tl = run.timeline[0]!;
+        const E0 = energy(params, tl[0]!, tl[1]!);
+        let drift = 0;
+        for (let k = 1; k < run.frameCount; k++) drift = Math.max(drift, Math.abs(energy(params, tl[k * run.dim]!, tl[k * run.dim + 1]!) - E0) / E0);
+        expect(drift, `${d}°, ${w0} rad/s, g = ${g}, L = ${L}`).toBeLessThan(g === 9.81 && L === 1 ? 1e-10 : 1e-7);
+      }
+  });
+
+  it("keeps the small-angle twin on the linear equation's exact solution: within 10⁻⁹ of its largest angle at L = 1 m on Earth, 10⁻⁶ for any setting", () => {
+    const starts: [number, number][] = [[1, 0], [179, 0], [0, 30], [-90, -30]];
+    for (const { g, L } of corners)
+      for (const gamma of [0, 0.3, 2, 8])
+        for (const [d, w0] of starts) {
+          const run = play(LONGEST, { g, L, gamma }, d, w0);
+          let err = 0;
+          let ref = 0;
+          for (let k = 0; k < run.frameCount; k++) {
+            const exact = linearExact(g / L, gamma, deg(d), w0, frameTime(run.config, k));
+            err = Math.max(err, Math.abs(comp(run, 0, 2, k) - exact));
+            ref = Math.max(ref, Math.abs(exact));
+          }
+          expect(err / ref, `${d}°, ${w0} rad/s, g = ${g}, L = ${L}, γ = ${gamma}`).toBeLessThan(g === 9.81 && L === 1 ? 1e-9 : 1e-6);
+        }
+  });
+
   it("is NaN for a spin, which never crosses θ = 0 downward twice", () => {
-    const r = pendulum.simulate(parseRunConfig(pendulum, { simId: "pendulum", simVersion: pendulum.version, seed: 0, params: { g: 9.81, L: 1, gamma: 0 }, initial: [[0, 6.4]], dt: 0.001, substeps: 10, frames: 600 }));
-    expect(measuredPeriod(r)).toBeNaN();
+    expect(measuredPeriod(play("swing-or-spin", EARTH, 0, 6.4))).toBeNaN();
   });
 });

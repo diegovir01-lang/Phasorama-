@@ -38,15 +38,20 @@ comes back through the other instead of jumping across the plot. Layers: `smallA
 
 ## Tests
 
-`pnpm test` runs 33 tests:
+`pnpm test` runs 89 tests:
 
-- Pendulum (`test/pendulum.test.ts`, 18 tests), the plan in `docs/SIMULATIONS.md`:
+- Pendulum (`test/pendulum.test.ts`, 26 tests), the plan in `docs/SIMULATIONS.md`:
   - the small-angle twin against the closed form, underdamped, critically damped and overdamped (1e-9), with a
     finite-difference check of the closed form itself;
   - SciPy DOP853 within 1e-9 for a damped swing from 2.8 rad and a spin over the top (measured 5.9e-12, 1.7e-11);
   - the undamped period from interpolated zero crossings against 4√(L/g)·K(sin²(θ₀/2)) within 1e-8, for 15
     amplitudes from 1° to 179.9°; a spin's revolution time against 2√(L/g)·K(1/m)/√m within 1e-8;
   - energy drift over 100 s with γ = 0 below 1e-9 (measured 9.5e-13 swinging at 170°, 3.2e-12 spinning);
+  - the laboratory as the reader sets it up (a preset, then the sliders, built as the web Player builds it), over
+    the corners of every control: the stopwatch (`measuredPeriod`, which finds each crossing on the
+    integrator's own steps) against 4√(L/g)·K(m) within 1e-9 for L ≥ 1 m and 1e-6 for any setting, from 1° to
+    179°; the twin's period within 1e-8; energy within 1e-10 per run at L = 1 m on Earth and 1e-7 for any
+    setting; the twin against the closed form within 1e-9 at L = 1 m on Earth and 1e-6 for any setting;
   - RK4 order 4 against the SciPy reference (error ratios 15.9 and 16.3 when dt halves);
   - motion kinds, equilibrium classes (center, focus or node at the bottom; always a saddle at the top),
     windows that hold every state (presets plus a fast spin, a wide twin and a short rod), contours that lie on

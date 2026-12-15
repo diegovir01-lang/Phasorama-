@@ -1,5 +1,6 @@
 import {
   classifyEquilibrium,
+  createRk4,
   dmath,
   eigen2,
   ellipticK,
@@ -191,23 +192,60 @@ export function sceneFor(config: RunConfig<PendulumParams>): PendulumScene {
 
 /**
  * The swing period measured in a run, as a laboratory would: the time between two successive downward
- * crossings of θ = 0 by trajectory `traj`, each located by linear interpolation between frames (exact to
- * far better than a microsecond here, since θ̈ = 0 where θ = 0). `twin` measures the small-angle twin
- * instead. NaN when the run holds fewer than two crossings (a spin, a separatrix, a run too short).
+ * crossings of θ = 0 by trajectory `traj`. `twin` measures the small-angle twin instead. NaN when the run holds
+ * fewer than two crossings (a spin, a separatrix, a run too short).
+ *
+ * Frames are far apart (20 ms in the laboratory), too far to draw a straight line between them: that was off
+ * by 5 parts in 10⁷ at 170° and by 10⁻⁴ for the fastest pendulums. So each crossing is found on the steps the
+ * integrator actually took: the frame interval is integrated again from its first frame with the same RK4
+ * steps, which reproduces the run bit for bit, and the crossing is placed inside its step by the cubic
+ * Hermite interpolant of θ and ω, accurate to O(dt⁴). What remains is the integrator's own error.
  */
 export function measuredPeriod(run: Run<PendulumParams, PendulumScene>, traj = 0, twin = false): number {
   const tl = run.timeline[traj];
   if (!tl) return Number.NaN;
-  const offset = twin ? 2 : 0;
+  const { dt, substeps } = run.config;
+  const at = twin ? 2 : 0;
+  const f = derivative(run.config.params);
+  const rk4 = createRk4(STATE);
+  const y = new Float64Array(STATE);
   const crossings: number[] = [];
   for (let k = 0; k + 1 < run.frameCount && crossings.length < 2; k++) {
-    const a = tl[k * run.dim + offset]!;
-    const b = tl[(k + 1) * run.dim + offset]!;
-    if (a > 0 && b <= 0) {
-      const t0 = frameTime(run.config, k);
-      const t1 = frameTime(run.config, k + 1);
-      crossings.push(t0 + (a / (a - b)) * (t1 - t0));
+    if (!(tl[k * run.dim + at]! > 0 && tl[(k + 1) * run.dim + at]! <= 0)) continue;
+    for (let i = 0; i < STATE; i++) y[i] = tl[k * run.dim + i]!;
+    const t0 = frameTime(run.config, k);
+    for (let j = 0; j < substeps; j++) {
+      const a = y[at]!;
+      const ma = dt * y[at + 1]!;
+      rk4.step(f, t0 + j * dt, y, dt);
+      const b = y[at]!;
+      if (a > 0 && b <= 0) {
+        crossings.push(t0 + (j + hermiteRoot(a, ma, b, dt * y[at + 1]!)) * dt);
+        break;
+      }
     }
   }
   return crossings.length === 2 ? crossings[1]! - crossings[0]! : Number.NaN;
+}
+
+/** The pendulum's state and its twin's: [θ, ω, θ_lin, ω_lin]. */
+const STATE = 4;
+
+/**
+ * Where in [0, 1] the cubic Hermite interpolant through (0, a) and (1, b), with slopes ma and mb (already
+ * scaled by the step), crosses zero; a > 0 ≥ b. Newton from the straight line's root, which it refines; the
+ * straight line's answer is kept if Newton ever leaves the interval.
+ */
+function hermiteRoot(a: number, ma: number, b: number, mb: number): number {
+  const linear = a / (a - b);
+  let s = linear;
+  for (let i = 0; i < 8; i++) {
+    const s2 = s * s;
+    const s3 = s2 * s;
+    const p = (2 * s3 - 3 * s2 + 1) * a + (s3 - 2 * s2 + s) * ma + (-2 * s3 + 3 * s2) * b + (s3 - s2) * mb;
+    const dp = (6 * s2 - 6 * s) * a + (3 * s2 - 4 * s + 1) * ma + (-6 * s2 + 6 * s) * b + (3 * s2 - 2 * s) * mb;
+    if (dp === 0) break;
+    s -= p / dp;
+  }
+  return s >= 0 && s <= 1 ? s : linear;
 }
