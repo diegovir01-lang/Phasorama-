@@ -50,7 +50,7 @@ These are my suggested starting points to edit, not industry benchmarks:
 
 ## Phase 3: payments (6 weeks)
 
-> **2026-12-15:** the subscription structure was built early, at your request, in Paddle's sandbox and off for the public (ADR-027). What remains of this phase is going live: validation first, then the approved legal texts, Paddle's account and domain review, live keys, a custom SMTP sender, and Vercel Pro.
+> **2026-12-15:** the subscription structure was built early, at your request, in Paddle's sandbox and off for the public (ADR-027). The full sandbox run-through passed in production on the same day (sign-in, test payment, Pro, cancel). What remains of this phase is going live: validation first, then the approved legal texts, Paddle's account and domain review, live keys, a custom SMTP sender, and Vercel Pro.
 
 | Week | Build | You |
 |---|---|---|

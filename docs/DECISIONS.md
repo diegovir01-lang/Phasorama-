@@ -266,6 +266,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
   - `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` is read when the site is built, so set it before a redeploy.
   - Static pages show the pricing and account links only when billing is public.
 - **Lighter pages:** the browser used to receive every translated text. It now gets only those its interactive parts use: the player, the simulations and the waitlist from the layout, plus pricing and sign-in from their own pages. A test keeps that list in step with the components. As a result the home page fell from 18.7 to 16.5 KB and the pendulum page from 29.8 to 25.8 KB (gzip), less than before this change.
+- **Sandbox run-through, 2026-12-15:** with `BILLING=owner` in production you signed in by email link, paid with Paddle's test card, saw the account turn to Pro (monthly, active) through the signed webhook, and canceled in Paddle's portal. The price sync created the product and both prices in the sandbox. No real money moved. The thank-you notice now says Pro is ready when it already is.
 - **Commercial note:** charging before validating that students want the product is early. While billing stays in the sandbox and off for the public, it costs nothing. The data to watch first is still the waitlist and the beta.
 
 ---
