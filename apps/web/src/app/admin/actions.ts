@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { ADMIN_COOKIE, OWNER_COOKIE, passwordConfigured, passwordMatches, SESSION_MS, signSession } from "@/lib/admin-auth";
 import { adminState } from "@/lib/admin-sources";
 import { OWNER_HINT_COOKIE } from "@/lib/billing/menu";
+import { paddleEnvironment, providerFor } from "@/lib/billing/mode";
 import { PaddleError, paddleRequest, syncProPrices } from "@/lib/billing/paddle-api";
 import { serviceClient } from "@/lib/supabase-server";
 
@@ -45,10 +46,12 @@ export async function syncPrices(): Promise<void> {
   if (!key || !db) redirect("/admin?sync=missing#suscripciones");
   let outcome: string;
   try {
-    const result = await syncProPrices(paddleRequest(key));
+    const environment = paddleEnvironment(process.env);
+    const provider = providerFor(environment);
+    const result = await syncProPrices(paddleRequest(key, environment));
     const rows = result.prices.map((p) => ({
       plan_id: "pro",
-      provider: "paddle",
+      provider,
       provider_price_id: p.id,
       billing_interval: p.interval,
       currency: p.currency,
@@ -60,7 +63,7 @@ export async function syncPrices(): Promise<void> {
     const retire = await db
       .from("plan_prices")
       .update({ active: false })
-      .eq("provider", "paddle")
+      .eq("provider", provider)
       .not("provider_price_id", "in", `(${result.prices.map((p) => p.id).join(",")})`);
     if (retire.error) throw new Error(`db ${retire.error.code}`);
     outcome = `ok-${result.created.length}-${result.archived.length}`;

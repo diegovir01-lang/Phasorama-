@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { billingMode, billingVisible, isLiveKey, paddleConfig } from "../src/lib/billing/mode";
+import { billingMode, billingVisible, keyEnvironment, keyFits, paddleConfig, paddleEnvironment, pricingVisible, providerFor } from "../src/lib/billing/mode";
 import { parsePaddleEvent, planPriceSync, verifyPaddleSignature, type PaddlePrice } from "../src/lib/billing/paddle";
 import { PaddleError, paddleRequest, portalUrl, syncProPrices } from "../src/lib/billing/paddle-api";
 import { formatPrice, isProSim, monthlyEquivalent, PRO_PRICES, yearlySavingsPercent } from "../src/lib/billing/plans";
@@ -42,15 +42,42 @@ describe("billing mode", () => {
     expect(billingVisible("off", true)).toBe(false);
   });
 
-  it("refuses live keys and reports only whether each setting is there", () => {
-    expect(isLiveKey("live_7d279f61a3499fed520f7cd8c08")).toBe(true);
-    expect(isLiveKey("pdl_live_apikey_01abc")).toBe(true);
-    expect(isLiveKey("test_7d279f61a3499fed520f7cd8c08")).toBe(false);
-    expect(isLiveKey("pdl_sdbx_apikey_01abc")).toBe(false);
+  it("shows the pricing page to everyone in preview, but accounts and payment only to the owner", () => {
+    expect(billingMode({ ...db, BILLING: "preview" }, true)).toBe("preview");
+    expect(billingMode({ ...db, BILLING: "preview" }, false)).toBe("owner");
+    expect(pricingVisible("preview", false)).toBe(true);
+    expect(billingVisible("preview", false)).toBe(false);
+    expect(billingVisible("preview", true)).toBe(true);
+    expect(pricingVisible("owner", false)).toBe(false);
+    expect(pricingVisible("public", false)).toBe(true);
+    expect(pricingVisible("off", true)).toBe(false);
+  });
+
+  it("runs the sandbox unless live is asked for in so many words", () => {
+    expect(paddleEnvironment({})).toBe("sandbox");
+    expect(paddleEnvironment({ PADDLE_ENVIRONMENT: "production" })).toBe("sandbox");
+    expect(paddleEnvironment({ PADDLE_ENVIRONMENT: " live " })).toBe("live");
+    expect(providerFor("live")).toBe("paddle");
+    expect(providerFor("sandbox")).toBe("paddle_sandbox");
+  });
+
+  it("tells sandbox keys from live ones, and refuses a key from the other environment", () => {
+    expect(keyEnvironment("live_7d279f61a3499fed520f7cd8c08")).toBe("live");
+    expect(keyEnvironment("pdl_live_apikey_01abc")).toBe("live");
+    expect(keyEnvironment("test_7d279f61a3499fed520f7cd8c08")).toBe("sandbox");
+    expect(keyEnvironment("pdl_sdbx_apikey_01abc")).toBe("sandbox");
+    expect(keyFits(undefined, "sandbox")).toBe(false);
     expect(paddleConfig({ PADDLE_API_KEY: "pdl_sdbx_apikey_1", NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: "live_1" })).toEqual({
+      environment: "sandbox",
       apiKey: "ok",
       webhookSecret: "missing",
-      clientToken: "live",
+      clientToken: "wrong",
+    });
+    expect(paddleConfig({ PADDLE_ENVIRONMENT: "live", PADDLE_API_KEY: "pdl_sdbx_apikey_1", PADDLE_WEBHOOK_SECRET: "x", NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: "live_1" })).toEqual({
+      environment: "live",
+      apiKey: "wrong",
+      webhookSecret: "ok",
+      clientToken: "ok",
     });
   });
 });
@@ -207,7 +234,7 @@ describe("price sync", () => {
 
   it("creates the product and both prices once; a second run changes nothing", async () => {
     const paddle = fakePaddle();
-    const request = paddleRequest("pdl_sdbx_apikey_test", paddle.fetchImpl);
+    const request = paddleRequest("pdl_sdbx_apikey_test", "sandbox", paddle.fetchImpl);
     const first = await syncProPrices(request);
     expect(first).toEqual({
       productId: "pro_1",
@@ -228,7 +255,7 @@ describe("price sync", () => {
 
   it("replaces a changed price, archiving the old one only after the new one exists", async () => {
     const paddle = fakePaddle();
-    const request = paddleRequest("pdl_sdbx_apikey_test", paddle.fetchImpl);
+    const request = paddleRequest("pdl_sdbx_apikey_test", "sandbox", paddle.fetchImpl);
     await syncProPrices(request);
     paddle.calls.length = 0;
     const result = await syncProPrices(request, { month: 700, year: 4800 });
@@ -241,14 +268,25 @@ describe("price sync", () => {
   });
 
   it("opens the customer portal for one subscription", async () => {
-    const request = paddleRequest("pdl_sdbx_apikey_test", fakePaddle().fetchImpl);
+    const request = paddleRequest("pdl_sdbx_apikey_test", "sandbox", fakePaddle().fetchImpl);
     await expect(portalUrl(request, "ctm_1", "sub_9")).resolves.toBe("https://sandbox-customer-portal.paddle.com/cpl_1?sub=sub_9");
   });
 
-  it("reports Paddle's error code, and refuses a live key before any call", async () => {
-    const request = paddleRequest("pdl_sdbx_apikey_wrong", fakePaddle().fetchImpl);
+  it("reports Paddle's error code, and refuses a key from the other environment before any call", async () => {
+    const request = paddleRequest("pdl_sdbx_apikey_wrong", "sandbox", fakePaddle().fetchImpl);
     await expect(syncProPrices(request)).rejects.toEqual(new PaddleError(403, "authentication_malformed"));
-    expect(() => paddleRequest("pdl_live_apikey_x")).toThrow(/live_key_refused/);
+    expect(() => paddleRequest("pdl_live_apikey_x", "sandbox")).toThrow(/key_not_sandbox/);
+    expect(() => paddleRequest("pdl_sdbx_apikey_x", "live")).toThrow(/key_not_live/);
+  });
+
+  it("talks to Paddle's live API only with a live key", async () => {
+    const urls: string[] = [];
+    const fetchImpl = (async (url: string) => {
+      urls.push(url);
+      return new Response(JSON.stringify({ data: { urls: { general: { overview: "https://customer-portal.paddle.com/x" } } } }), { status: 200 });
+    }) as unknown as typeof fetch;
+    await portalUrl(paddleRequest("pdl_live_apikey_x", "live", fetchImpl), "ctm_1", null);
+    expect(urls).toEqual(["https://api.paddle.com/customers/ctm_1/portal-sessions"]);
   });
 });
 

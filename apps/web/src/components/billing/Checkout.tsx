@@ -25,8 +25,8 @@ declare global {
 const PADDLE_JS = "https://cdn.paddle.com/paddle/v2/paddle.js";
 let loading: Promise<PaddleJs> | null = null;
 
-/** Loads Paddle.js once, on the first click, set to the sandbox (ADR-027: no real charges). */
-function loadPaddle(token: string): Promise<PaddleJs> {
+/** Loads Paddle.js once, on the first click, in the deployment's environment (ADR-029); production is its default. */
+function loadPaddle(token: string, environment: "sandbox" | "live"): Promise<PaddleJs> {
   loading ??= new Promise<PaddleJs>((resolve, reject) => {
     const script = document.createElement("script");
     script.src = PADDLE_JS;
@@ -34,7 +34,7 @@ function loadPaddle(token: string): Promise<PaddleJs> {
     script.onload = () => {
       const paddle = window.Paddle;
       if (!paddle) return reject(new Error("Paddle.js did not load"));
-      paddle.Environment.set("sandbox");
+      if (environment === "sandbox") paddle.Environment.set("sandbox");
       paddle.Initialize({ token });
       resolve(paddle);
     };
@@ -49,6 +49,7 @@ function loadPaddle(token: string): Promise<PaddleJs> {
 
 export interface CheckoutProps {
   token: string;
+  environment: "sandbox" | "live";
   priceId: string;
   email: string;
   userId: string;
@@ -60,13 +61,13 @@ export interface CheckoutProps {
  * Opens Paddle's checkout over the page. The account's id travels as custom data, so the webhook knows whose
  * subscription it is; the email is fixed to the account's.
  */
-export function CheckoutButton({ token, priceId, email, userId, locale, successUrl }: CheckoutProps) {
+export function CheckoutButton({ token, environment, priceId, email, userId, locale, successUrl }: CheckoutProps) {
   const t = useTranslations("pricing");
   const [state, setState] = useState<"idle" | "opening" | "error">("idle");
   const open = async () => {
     setState("opening");
     try {
-      const paddle = await loadPaddle(token);
+      const paddle = await loadPaddle(token, environment);
       paddle.Checkout.open({
         items: [{ priceId, quantity: 1 }],
         customer: { email },

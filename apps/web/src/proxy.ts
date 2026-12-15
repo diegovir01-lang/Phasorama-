@@ -5,6 +5,7 @@ import { routing } from "./i18n/routing";
 import { isOwnerPreview, OWNER_COOKIE } from "./lib/admin-auth";
 import { lockedPath, proSimAt } from "./lib/billing/gate";
 import { billingMode, billingVisible } from "./lib/billing/mode";
+import { currentPlan } from "./lib/billing/plan-query";
 
 // Sends "/" to /en or /es (Accept-Language on the first visit, then the NEXT_LOCALE cookie).
 const intl = createMiddleware(routing);
@@ -39,9 +40,7 @@ export default async function proxy(request: NextRequest) {
     // Verifies the session, refreshing it when the access token has expired.
     const { data } = await supabase.auth.getClaims();
     if (pro && data?.claims) {
-      const { data: current, error } = await supabase.rpc("current_plan");
-      if (error) console.error(`proxy current_plan failed: ${error.code}`);
-      else if (current === "pro") plan = "pro";
+      plan = await currentPlan(supabase);
     }
   }
 

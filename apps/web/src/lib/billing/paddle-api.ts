@@ -1,8 +1,8 @@
 /**
- * Paddle's API, sandbox only (ADR-027): the price sync the owner runs from the panel, and the customer
- * portal link on the account page. `fetch` is passed in so the tests can stand in for Paddle.
+ * Paddle's API (ADR-027, ADR-029): the price sync the owner runs from the panel, and the customer portal link
+ * on the account page. `fetch` is passed in so the tests can stand in for Paddle.
  */
-import { isLiveKey, PADDLE_API } from "./mode";
+import { keyFits, PADDLE_API, type PaddleEnvironment } from "./mode";
 import { planPriceSync, type PaddlePrice } from "./paddle";
 import { CURRENCY, INTERVALS, PRO_PRICES, type BillingInterval } from "./plans";
 
@@ -18,8 +18,10 @@ export class PaddleError extends Error {
 type Fetch = typeof fetch;
 export type PaddleRequest = <T>(method: "GET" | "POST" | "PATCH", path: string, body?: unknown) => Promise<T>;
 
-export function paddleRequest(apiKey: string, fetchImpl: Fetch = fetch, base = PADDLE_API): PaddleRequest {
-  if (isLiveKey(apiKey)) throw new PaddleError(0, "live_key_refused");
+/** A client for one environment. A key from the other one is refused before any request is made. */
+export function paddleRequest(apiKey: string, environment: PaddleEnvironment, fetchImpl: Fetch = fetch): PaddleRequest {
+  if (!keyFits(apiKey, environment)) throw new PaddleError(0, `key_not_${environment}`);
+  const base = PADDLE_API[environment];
   return async <T>(method: string, path: string, body?: unknown) => {
     const res = await fetchImpl(base + path, {
       method,

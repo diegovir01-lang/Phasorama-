@@ -6,6 +6,7 @@ import { getPathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { linkOrigin } from "@/lib/auth-links";
 import { submitSignIn, type SignInState } from "@/lib/billing/account";
+import { paddleEnvironment } from "@/lib/billing/mode";
 import { PaddleError, paddleRequest, portalUrl } from "@/lib/billing/paddle-api";
 import { billingHere, readAccount } from "@/lib/billing/server";
 import { SITE_URL } from "@/lib/site";
@@ -50,7 +51,7 @@ export async function openPortal(form: FormData): Promise<void> {
   if (!subscription?.customerId || !key) redirect(`${back}?portal=unavailable`);
   let url: string;
   try {
-    url = await portalUrl(paddleRequest(key), subscription.customerId, subscription.subscriptionId);
+    url = await portalUrl(paddleRequest(key, paddleEnvironment(process.env)), subscription.customerId, subscription.subscriptionId);
   } catch (e) {
     console.error(`portal session failed: ${e instanceof PaddleError ? e.message : "unknown"}`);
     redirect(`${back}?portal=failed`);

@@ -6,7 +6,7 @@ import { MIN_PASSWORD } from "@/lib/admin-auth";
 import { change, summarizeWaitlist, type Count } from "@/lib/admin-data";
 import { adminState, readBilling, readUmami, readWaitlist, type BillingData } from "@/lib/admin-sources";
 import { summarizeBilling } from "@/lib/billing/metrics";
-import { billingMode, PADDLE_ENVIRONMENT, paddleConfig } from "@/lib/billing/mode";
+import { billingMode, paddleConfig, paddleEnvironment } from "@/lib/billing/mode";
 import { formatPrice, PRO_PRICES } from "@/lib/billing/plans";
 import { BILLING_LEGAL_APPROVED } from "@/lib/legal";
 import { login, logout, syncPrices } from "./actions";
@@ -80,7 +80,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         {list.state === "ok" && <Waitlist rows={list.data} now={now} days={days} />}
       </Section>
 
-      <Section title="Suscripciones (Paddle, modo de prueba)" id="suscripciones">
+      <Section title={paddleEnvironment(process.env) === "live" ? "Suscripciones (Paddle, en vivo)" : "Suscripciones (Paddle, modo de prueba)"} id="suscripciones">
         <Billing source={billing} now={now} days={days} sync={sync} />
       </Section>
 
@@ -186,9 +186,10 @@ function Waitlist({ rows, now, days }: { rows: Parameters<typeof summarizeWaitli
 const MODE: Record<string, string> = {
   off: "Apagadas: nadie ve precios ni cuentas, y todas las simulaciones están abiertas.",
   owner: "Solo tú: los precios, la cuenta y el bloqueo Pro funcionan únicamente en este navegador (mientras tengas la sesión del panel).",
+  preview: "Vitrina: todo el mundo ve la página de precios (lo que pide la revisión de Paddle), pero solo tú puedes crear cuenta y pagar; para los demás, todo sigue abierto.",
   public: "Públicas: todo el mundo ve precios y cuentas, y Pro está bloqueado para quien no paga.",
 };
-const SETTING: Record<string, string> = { ok: "✓ configurada", missing: "✗ falta", live: "✗ es una clave real (live): rechazada" };
+const SETTING: Record<string, string> = { ok: "✓ configurada", missing: "✗ falta", wrong: "✗ es del otro entorno de Paddle: rechazada" };
 const usd = (minor: number) => formatPrice(Math.round(minor), ",");
 
 /** Subscriptions (ADR-027): how billing is set up, the price sync, the numbers and the latest Paddle events. */
@@ -201,7 +202,7 @@ function Billing({ source, now, days, sync }: { source: Awaited<ReturnType<typeo
         <dt className="font-bold">Estado (variable BILLING)</dt>
         <dd>{MODE[mode]}</dd>
         <dt className="font-bold">Paddle</dt>
-        <dd>{PADDLE_ENVIRONMENT === "sandbox" ? "Sandbox: pagos de prueba, ningún cobro real." : "En vivo"}</dd>
+        <dd>{config.environment === "sandbox" ? "Sandbox: pagos de prueba, ningún cobro real." : "EN VIVO: cobros reales a tarjetas reales."}</dd>
         <dt className="font-bold">PADDLE_API_KEY</dt>
         <dd>{SETTING[config.apiKey]}</dd>
         <dt className="font-bold">PADDLE_WEBHOOK_SECRET</dt>
@@ -247,7 +248,7 @@ function BillingNumbers({ data, now, days }: { data: BillingData; now: number; d
         <Tile label="Cuentas creadas" value={n(s.accounts)} />
         <Tile label="Con Pro" value={n(s.pro)} />
         <Tile label="Conversión a Pro" value={s.conversion === null ? "—" : `${s.conversion.toFixed(1).replace(".", ",")} %`} />
-        <Tile label="Ingreso mensual (prueba)" value={usd(s.mrrMinor)} />
+        <Tile label={paddleEnvironment(process.env) === "live" ? "Ingreso mensual" : "Ingreso mensual (prueba)"} value={usd(s.mrrMinor)} />
         <Tile label="Mensuales / anuales" value={`${n(s.monthly)} / ${n(s.yearly)}`} />
         <Tile label={`Nuevas (${days} días)`} value={n(s.started)} />
         <Tile label={`Canceladas (${days} días)`} value={n(s.canceled)} />

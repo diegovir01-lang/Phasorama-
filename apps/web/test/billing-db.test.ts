@@ -143,3 +143,55 @@ describe("accounts and billing migration", () => {
     await expect(as("authenticated", A, "update public.plan_prices set amount_minor = 1")).rejects.toThrow(/permission denied/);
   });
 });
+
+describe("sandbox and live kept apart (ADR-029)", () => {
+  const split = sql("20261216120000_paddle_environments.sql");
+  const applyAs = async (provider: string, id: string, sub: string) =>
+    (
+      await as(
+        "service_role",
+        null,
+        `select public.apply_subscription_event($1, $2, 'subscription.created', now(), '{}'::jsonb, $3::uuid, 'pro',
+           'ctm_1', $4, 'pri_1', 'month', 'active', now() - interval '1 day', now() + interval '30 days', false, null) as r`,
+        [provider, id, A, sub],
+      )
+    ).rows[0]!.r;
+  const planIn = async (provider: string) => (await as("authenticated", A, "select public.current_plan_in($1) as p", [provider])).rows[0]!.p;
+
+  beforeAll(async () => {
+    db = new PGlite();
+    await db.exec(SUPABASE);
+    await db.exec(migration);
+    await db.query(`insert into auth.users (id, email) values ($1, 'a@example.com')`, [A]);
+    // A sandbox test subscription, filed under the old name, before the split.
+    expect(await applyAs("paddle", "evt_test", "sub_test")).toBe("applied");
+    await db.exec("insert into public.plan_prices (plan_id, provider, provider_price_id, billing_interval, currency, amount_minor) values ('pro', 'paddle', 'pri_test', 'month', 'USD', 600)");
+    await db.exec(split);
+  });
+
+  it("relabels the rows made before as sandbox", async () => {
+    const rows = await db.query("select (select provider from public.subscriptions) s, (select provider from public.plan_prices) p, (select provider from public.billing_events) e");
+    expect(rows.rows[0]).toEqual({ s: "paddle_sandbox", p: "paddle_sandbox", e: "paddle_sandbox" });
+  });
+
+  it("counts a subscription only in its own environment", async () => {
+    expect(await planIn("paddle_sandbox")).toBe("pro");
+    expect(await planIn("paddle")).toBe("free");
+    expect(await applyAs("paddle", "evt_live", "sub_live")).toBe("applied");
+    expect(await planIn("paddle")).toBe("pro");
+  });
+
+  it("never relabels a live row when run again", async () => {
+    await db.exec(split);
+    const { rows } = await db.query("select provider, provider_subscription_id from public.subscriptions order by provider_subscription_id");
+    expect(rows).toEqual([
+      { provider: "paddle", provider_subscription_id: "sub_live" },
+      { provider: "paddle_sandbox", provider_subscription_id: "sub_test" },
+    ]);
+  });
+
+  it("keeps the one-time marks out of visitors' reach", async () => {
+    await expect(as("authenticated", A, "select * from public.schema_marks")).rejects.toThrow(/permission denied/);
+    expect((await as("anon", null, "select public.current_plan_in('paddle') as p")).rows[0]!.p).toBe("free");
+  });
+});

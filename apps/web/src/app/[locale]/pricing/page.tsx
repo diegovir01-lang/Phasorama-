@@ -7,7 +7,7 @@ import { SandboxNote } from "@/components/billing/SandboxNote";
 import { Shell } from "@/components/Shell";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { isLiveKey } from "@/lib/billing/mode";
+import { keyFits, paddleEnvironment } from "@/lib/billing/mode";
 import { yearlySavingsPercent } from "@/lib/billing/plans";
 import { billingHere, readAccount, readPrices } from "@/lib/billing/server";
 import { robotsFor, SITE_URL } from "@/lib/site";
@@ -20,24 +20,29 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "pricing" });
   const { mode } = await billingHere();
-  return { title: `${t("title")} · Phasorama`, description: t("description"), robots: mode === "public" ? robotsFor(process.env.VERCEL_ENV) : { index: false, follow: false } };
+  return { title: `${t("title")} · Phasorama`, description: t("description"), robots: mode === "public" || mode === "preview" ? robotsFor(process.env.VERCEL_ENV) : { index: false, follow: false } };
 }
 
-/** Plans and prices (ADR-027). Exists only while billing is visible to this visitor; a 404 otherwise. */
+/**
+ * Plans and prices (ADR-027). Exists only while pricing is visible to this visitor; a 404 otherwise. In
+ * "preview" (ADR-029) everyone sees it, but only the owner can sign in and pay.
+ */
 export default async function PricingPage({ params }: { params: Params }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const { visible } = await billingHere();
-  if (!visible) notFound();
+  const { visible, pricing } = await billingHere();
+  if (!pricing) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("pricing");
-  const [account, prices, messages] = await Promise.all([readAccount(), readPrices(), getMessages()]);
+  const [account, prices, messages] = await Promise.all([visible ? readAccount() : null, readPrices(), getMessages()]);
 
   const token = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN;
+  const environment = paddleEnvironment(process.env);
   const checkout =
-    account?.email && token && !isLiveKey(token)
+    account?.email && keyFits(token, environment)
       ? {
           token,
+          environment,
           email: account.email,
           userId: account.userId,
           locale,
@@ -52,7 +57,7 @@ export default async function PricingPage({ params }: { params: Params }) {
       <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed">{t("lead")}</p>
       <div className="mt-10">
         <NextIntlClientProvider messages={{ pricing: messages.pricing }}>
-          <PricingTable prices={prices} savings={yearlySavingsPercent()} decimal={locale === "es" ? "," : "."} viewer={account ? account.plan : "signed-out"} checkout={checkout} />
+          <PricingTable prices={prices} savings={yearlySavingsPercent()} decimal={locale === "es" ? "," : "."} viewer={!visible ? "preview" : account ? account.plan : "signed-out"} checkout={checkout} />
         </NextIntlClientProvider>
       </div>
       <div className="mx-auto mt-10 max-w-2xl space-y-2 text-center text-sm text-muted">

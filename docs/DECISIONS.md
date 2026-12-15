@@ -285,6 +285,33 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 
 **Status, 2026-12-15.** Connected through Resend's Supabase integration, which created its own API key and filled in Supabase's SMTP settings; the sender is `"Phasorama" <team@phasorama.site>`. You kept Supabase's default wording (English only); the bilingual template in `supabase/templates/` stays ready if you want it. The first two emails (a sign-in link and a sign-up confirmation) were delivered. Receiving is off, so a reply to that address goes nowhere. **Consequences.** The owner's sign-in keeps working the same, now from Phasorama's own address, and anyone can receive a link. If Resend's limits are ever reached, Supabase's rate limit (Authentication, Rate Limits) caps the emails an hour so the account is not blocked.
 
+## ADR-029 · Sandbox and live Paddle kept apart, and a preview mode for Paddle's review · accepted (your instruction) · 2026-12-15
+
+**Context.** You asked to leave real billing working before the content work. Paddle's live account is a separate sign-up with its own keys, prices and customer ids. Before it charges anything it reviews the business and the website, which must show its prices to anyone. Until now the code refused live keys outright and stored every row as provider `paddle`.
+
+**Decision.**
+- **One variable picks the Paddle environment:** `PADDLE_ENVIRONMENT=live` sends API calls to `api.paddle.com` and loads Paddle.js in production mode. Anything else, or nothing, means the sandbox, as today. A key or token from the other environment is refused, never used: live keys contain `_live_` and live client tokens start with `live_`; sandbox ones contain `_sdbx_` or start with `test_`. The panel names the environment in use, and while it is live it says "EN VIVO: cobros reales a tarjetas reales".
+- **Sandbox and live data never mix:** rows carry the provider `paddle_sandbox` or `paddle`. The webhook, the price sync, the pricing and account pages, the Pro gate and the panel read only the rows of the environment in use. A test subscription can never open Pro once the site is live, and sandbox prices are never shown as real ones.
+- **Migration** `supabase/migrations/20261216120000_paddle_environments.sql` (adds, deletes nothing):
+  - relabels the existing rows, all from the sandbox, from `paddle` to `paddle_sandbox`, once; a mark in a new private table, `schema_marks`, makes a second run change nothing;
+  - adds `current_plan_in(provider)`: the rules of `current_plan()`, limited to one environment;
+  - until it runs, the code falls back to `current_plan()`, so the sandbox keeps working as now;
+  - covered by 4 more PGlite tests.
+- **`BILLING=preview` ("vitrina"):** everyone sees the pricing page and the pricing link, with "Subscriptions open very soon" in place of the buy button. No one is asked to sign in and nothing is locked; the owner keeps the full flow. This is what Paddle's domain review needs, without opening sales. Like `public`, it needs the approved legal texts.
+- A change to `BILLING` or to the Paddle variables takes effect at the next deploy, because the home and simulation pages are built once.
+
+**Go-live checklist.** Steps marked ✋ spend money, change payment settings or start real charges, so they wait for your explicit approval.
+1. Run the migration above in the Supabase SQL editor.
+2. Sign up at vendors.paddle.com (live), complete the business and identity checks, add payout details.
+3. ✋ Set `BILLING=preview` and redeploy, so the reviewers see the prices; ask Paddle to approve phasorama.site.
+4. Once approved, in live Paddle: create the Pro product at US$6/month and US$48/year; set the default payment link to `https://www.phasorama.site/en/pricing`; create an API key (write on products, prices and customer portal sessions), a client-side token (`live_…`) and a notification destination for `https://www.phasorama.site/api/paddle/webhook` with the sandbox one's events.
+5. ✋ Upgrade Vercel to Pro (P-1: Hobby does not allow commercial use).
+6. ✋ In Vercel: replace `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET` and `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` with the live ones, add `PADDLE_ENVIRONMENT=live`, redeploy, and sync prices from the panel.
+7. ✋ Set `BILLING=public` and redeploy. Buy Pro once with a real card, check the account page and the panel, then refund it from Paddle.
+8. Delete the sandbox notification destination.
+
+**Consequences.** This deploy changes nothing for visitors (`BILLING=owner`, sandbox). Going back to the sandbox means putting back the sandbox keys and removing `PADDLE_ENVIRONMENT`; live rows stay stored and unused. **Commercial note:** today Pro opens one simulation (Taylor) plus features marked "coming soon". Paddle's reviewers and buyers may find that thin; more Pro content before `BILLING=public` would make the offer easier to approve and to sell.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |
@@ -293,7 +320,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 | P-2 | ~~Payment provider~~ | — | **Resolved 2026-12-15**: Paddle Billing, sandbox only for now (ADR-027). Wompi later for local COP methods if the data asks for it |
 | P-3 | ~~Prices~~ | — | **Resolved 2026-12-15**: Pro at US$6/month or US$48/year, configurable in `plans.ts` (ADR-027). A Latin-American price is not built |
 | P-8 | ~~Approve the legal texts~~ | — | **Resolved 2026-12-15**: you approved the terms, the refund policy (14 days) and the privacy notice's accounts section. `BILLING_LEGAL_APPROVED` is true and the privacy version is `2026-12-15`. A lawyer's review is still recommended before real charges (P-9) |
-| P-9 | Go live with Paddle (real charges) | After validation | Needs Paddle's account and domain review, live keys, a custom SMTP for sign-in emails (P-5), and Vercel Pro (P-1) |
+| P-9 | Go live with Paddle (real charges) | When you choose | Code ready (ADR-029). You: the live Paddle sign-up, its checks and the domain review. Needs your approval for `BILLING=preview` during the review, Vercel Pro (P-1), the live keys and `BILLING=public`. A review by a lawyer and an accountant is still recommended before the first real charge |
 | P-4 | ~~Analytics provider~~ | — | **Resolved 2026-12-14**: Umami Cloud (ADR-018). You create the account and set `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` in Vercel |
 | P-5 | ~~Email provider~~ | — | **Resolved 2026-12-15**: Supabase sends its auth emails through Resend (ADR-028), from `team@phasorama.site`, with Supabase's own wording. Anyone can now receive a sign-in link |
 | P-6 | Free plan sharing | Phase 2 | Free sharing of unlisted links (growth loop), public gallery for Pro |

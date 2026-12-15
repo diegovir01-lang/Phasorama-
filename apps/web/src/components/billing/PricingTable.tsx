@@ -10,8 +10,8 @@ export interface PricingTableProps {
   prices: { interval: BillingInterval; amountMinor: number; priceId: string | null }[];
   savings: number;
   decimal: "." | ",";
-  /** Who is looking: signed out, or signed in with this plan. */
-  viewer: "signed-out" | PlanId;
+  /** Who is looking: signed out, signed in with this plan, or anyone while subscriptions open soon (preview). */
+  viewer: "signed-out" | "preview" | PlanId;
   /** Everything the checkout needs but the price; null when checkout is not configured. */
   checkout: Omit<CheckoutProps, "priceId"> | null;
 }
@@ -46,6 +46,8 @@ export function PricingTable({ prices, savings, decimal, viewer, checkout }: Pri
         {t("cta.manage")}
       </Link>
     );
+  } else if (viewer === "preview") {
+    action = <p className="font-bold">{t("cta.preview")}</p>;
   } else if (viewer === "signed-out") {
     action = (
       <Link href="/account" className="inline-block rounded-full bg-primary px-5 py-2.5 text-center font-bold text-on-primary hover:opacity-90">

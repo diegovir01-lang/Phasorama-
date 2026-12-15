@@ -1,3 +1,4 @@
+import { paddleEnvironment, providerFor } from "@/lib/billing/mode";
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
@@ -102,11 +103,13 @@ export interface BillingData {
 export async function readBilling(): Promise<Source<BillingData>> {
   const client = serviceClient();
   if (!client) return { state: "missing" };
+  // Only this deployment's Paddle environment: test money never mixes with real (ADR-029).
+  const provider = providerFor(paddleEnvironment(process.env));
   const [accounts, subscriptions, prices, events] = await Promise.all([
     client.from("profiles").select("id", { count: "exact", head: true }),
-    client.from("subscriptions").select("user_id, status, billing_interval, provider_price_id, current_period_end, cancel_at_period_end, created_at, canceled_at").limit(10_000),
-    client.from("plan_prices").select("provider_price_id, billing_interval, amount_minor, currency, active").eq("provider", "paddle"),
-    client.from("billing_events").select("event_id, event_type, occurred_at, processed_at, error, subscription_id").order("received_at", { ascending: false }).limit(20),
+    client.from("subscriptions").select("user_id, status, billing_interval, provider_price_id, current_period_end, cancel_at_period_end, created_at, canceled_at").eq("provider", provider).limit(10_000),
+    client.from("plan_prices").select("provider_price_id, billing_interval, amount_minor, currency, active").eq("provider", provider),
+    client.from("billing_events").select("event_id, event_type, occurred_at, processed_at, error, subscription_id").eq("provider", provider).order("received_at", { ascending: false }).limit(20),
   ]);
   const failed = [accounts, subscriptions, prices, events].find((r) => r.error);
   if (failed?.error) {

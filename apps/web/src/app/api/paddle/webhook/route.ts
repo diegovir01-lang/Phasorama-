@@ -1,3 +1,4 @@
+import { paddleEnvironment, providerFor } from "@/lib/billing/mode";
 import { parsePaddleEvent, verifyPaddleSignature } from "@/lib/billing/paddle";
 import type { PlanId } from "@/lib/billing/plans";
 import { serviceClient } from "@/lib/supabase-server";
@@ -16,6 +17,8 @@ export async function POST(request: Request): Promise<Response> {
   const secret = process.env.PADDLE_WEBHOOK_SECRET;
   const db = serviceClient();
   if (!secret || !db) return text("Not configured", 503);
+  // Events are filed under this deployment's Paddle environment (ADR-029); the secret is that environment's.
+  const provider = providerFor(paddleEnvironment(process.env));
 
   const raw = await request.text();
   if (raw.length > 512 * 1024) return text("Too large", 413);
@@ -27,7 +30,7 @@ export async function POST(request: Request): Promise<Response> {
     return text("Bad JSON", 400);
   }
 
-  const { data: prices, error: pricesError } = await db.from("plan_prices").select("provider_price_id, plan_id").eq("provider", "paddle");
+  const { data: prices, error: pricesError } = await db.from("plan_prices").select("provider_price_id, plan_id").eq("provider", provider);
   if (pricesError) {
     console.error(`paddle webhook: plan_prices read failed: ${pricesError.code}`);
     return text("Database error", 500);
@@ -44,7 +47,7 @@ export async function POST(request: Request): Promise<Response> {
   if (event.kind === "payment" || event.planId === null) {
     const { error } = await db.from("billing_events").upsert(
       {
-        provider: "paddle",
+        provider,
         event_id: event.eventId,
         event_type: event.eventType,
         occurred_at: event.occurredAt,
@@ -63,7 +66,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const { data, error } = await db.rpc("apply_subscription_event", {
-    p_provider: "paddle",
+    p_provider: provider,
     p_event_id: event.eventId,
     p_event_type: event.eventType,
     p_occurred_at: event.occurredAt,
