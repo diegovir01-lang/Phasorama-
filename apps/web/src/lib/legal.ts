@@ -7,7 +7,7 @@
  */
 
 /** The version of the notice a person accepts; stored with every account (and, until 2026-12-15, every waitlist row). Change it when the text changes. */
-export const CONSENT_VERSION = "2026-12-15.3";
+export const CONSENT_VERSION = "2026-12-15.4";
 
 /**
  * Who is responsible for the data: what Decree 1377, art. 13 asks the notice to name (name, domicile, address,
@@ -50,7 +50,7 @@ export function legalLive(vercelEnv: string | undefined, approved = LEGAL_APPROV
 export const BILLING_LEGAL_APPROVED = true;
 
 /** The version of the terms a person accepts when creating an account; kept in the account's metadata. */
-export const TERMS_VERSION = "2026-12-15";
+export const TERMS_VERSION = "2026-12-15.2";
 
 /** Whether the terms, the refund policy and the accounts section may be shown in this build. */
 export function billingLegalLive(vercelEnv: string | undefined, approved = BILLING_LEGAL_APPROVED): boolean {

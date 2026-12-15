@@ -1,6 +1,7 @@
-# Proposal: legal texts for "free units without an account" (not applied)
+# Proposal: legal texts for "free units without an account" (applied)
 
-Status: **proposed, awaiting the owner's approval.** Nothing here is live. Phase 1.3 of the 2026-12-15 review asked
+Status: **approved by the owner on 2026-12-15 and applied** (terms version `2026-12-15.2`, privacy notice version
+`2026-12-15.4`). Phase 1.3 of the 2026-12-15 review asked
 to compare what the terms say about quizzes and Pro with what the code does, and to show the differences before
 changing any legal text.
 

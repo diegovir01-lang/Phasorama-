@@ -32,6 +32,6 @@ describe("legal gate", () => {
     const read = (l: string) => readFileSync(fileURLToPath(new URL(`../../../content/legal/privacy/${l}.mdx`, import.meta.url)), "utf8");
     expect(read("es")).toContain("cerrada el 15 de diciembre de 2026");
     expect(read("en")).toContain("closed on 15 December 2026");
-    expect(CONSENT_VERSION).toBe("2026-12-15.3");
+    expect(CONSENT_VERSION).toBe("2026-12-15.4");
   });
 });
