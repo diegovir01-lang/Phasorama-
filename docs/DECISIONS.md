@@ -272,6 +272,19 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 
 ---
 
+## ADR-028 · Sign-in emails through Resend, from phasorama.site · accepted (your instruction) · 2026-12-15
+
+**Context.** Supabase's built-in sender only delivers to members of the project's team, a few emails an hour. With it, a visitor who asks for a sign-in link never gets it, so accounts cannot open to the public on it (P-5).
+
+**Decision.** Supabase sends its auth emails through Resend's SMTP server, from `no-reply@phasorama.site`, under the name Phasorama.
+- **Why Resend:** a free tier that covers the beta (about 3,000 emails a month and 100 a day, per third-party listings; check resend.com/pricing), a ready guide for Supabase, and DNS records that Vercel's DNS, where the domain lives, accepts as they are.
+- **Domain records** (SPF and bounce MX on `send.phasorama.site`, DKIM on `resend._domainkey`) prove to inboxes that the mail is ours, so it lands outside spam. A DMARC record (`_dmarc`, `p=none`) adds the policy Gmail and Yahoo expect, reporting only, rejecting nothing. These values are public by nature; the owner reads them off Resend and Claude adds them through Vercel's API.
+- **Credentials:** the Resend API key is Supabase's SMTP password. It is pasted by the owner into Supabase (or filled in by Resend's Supabase integration) and never enters the repository, Vercel or the chat.
+- **One template in both languages:** `supabase/templates/sign-in-link.html`, pasted as both "Magic link" (returning accounts) and "Confirm signup" (new ones). It reads the `locale` the site stores in the account's metadata and writes Spanish for `es`, English otherwise. Tested by rendering it with Go's `html/template` and `text/template`, the engine Supabase uses, for `es`, `en`, a missing locale and empty metadata. The subject is bilingual and fixed, since the language is only known inside the body.
+- **Privacy:** the draft accounts section of the privacy policy now names Resend (Plus Five Five, Inc., United States) as the sender of the sign-in emails. It stays hidden until you approve the legal texts (P-8).
+
+**Consequences.** The owner's sign-in keeps working the same, now from Phasorama's own address. Opening accounts to the public still waits for P-8. If Resend's limits are ever reached, Supabase's rate limit (Authentication, Rate Limits) caps the emails an hour so the account is not blocked.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |
@@ -282,6 +295,6 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 | P-8 | Approve the terms, the refund policy (14 days) and the privacy notice's accounts section | Before `BILLING=public` | Review the drafts in a preview (or have a lawyer review them); then set `BILLING_LEGAL_APPROVED` |
 | P-9 | Go live with Paddle (real charges) | After validation | Needs Paddle's account and domain review, live keys, a custom SMTP for sign-in emails (P-5), and Vercel Pro (P-1) |
 | P-4 | ~~Analytics provider~~ | — | **Resolved 2026-12-14**: Umami Cloud (ADR-018). You create the account and set `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` in Vercel |
-| P-5 | Email provider for the beta invite and receipts beyond the payment provider's own | Week 22 | Decide then; several have free tiers |
+| P-5 | ~~Email provider~~ | — | **Resolved 2026-12-15**: Resend, for the sign-in emails through Supabase's custom SMTP (ADR-028). The same account can send the beta invite later |
 | P-6 | Free plan sharing | Phase 2 | Free sharing of unlisted links (growth loop), public gallery for Pro |
 | P-7 | ~~Approve the architecture to start Phase 1~~ | — | **Resolved 2026-12-14**: architecture approved (ADR-002 to ADR-008 accepted). The database schema stays a draft until the `waitlist` migration in week 3; the simulation list and roadmap can be adjusted at any phase gate |
