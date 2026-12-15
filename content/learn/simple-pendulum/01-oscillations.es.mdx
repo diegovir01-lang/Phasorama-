@@ -1,0 +1,83 @@
+{/* El péndulo simple, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Algo que vuelve">
+
+Un columpio, una cuerda de guitarra, el aire de una flauta, el cristal de cuarzo de un reloj: cada uno se aparta de una posición de reposo, vuelve, la sobrepasa y empieza otra vez. Ese ir y venir alrededor de un equilibrio es una **oscilación**, y solo necesita dos ingredientes.
+
+1. Una **fuerza restauradora**. Cada vez que el objeto se aparta, algo tira de él hacia el equilibrio: la gravedad en un péndulo, la rigidez en un resorte.
+2. **Inercia**. Al volver, el objeto gana velocidad y no puede detenerse en seco en el equilibrio. Lo sobrepasa, y la fuerza restauradora tira ahora hacia el otro lado.
+
+Sin fuerza restauradora nada lo trae de vuelta; sin inercia volvería despacio y se quedaría quieto. Con las dos, el movimiento se repite.
+
+</ConceptSection>
+
+<ConceptSection title="Cuatro números describen una oscilación">
+
+En un péndulo, el desplazamiento es el ángulo $\theta$ entre el hilo y la vertical. Dibujada en función del tiempo, una oscilación regular es una onda, y cuatro números la describen.
+
+- La **amplitud** $A$: el mayor desplazamiento, medido desde el equilibrio. En un péndulo soltado desde el reposo, es el ángulo inicial $\theta_0$.
+- El **período** $T$: el tiempo que dura un ciclo completo, ida y vuelta, desde cualquier punto del movimiento hasta la siguiente vez que pasa por el mismo punto en el mismo sentido.
+- La **frecuencia** $f = 1/T$: cuántos ciclos caben en un segundo. Su unidad es el hercio, $1\ \mathrm{Hz} = 1$ ciclo por segundo.
+- La **frecuencia angular** $\omega = 2\pi f = 2\pi/T$: el mismo ritmo contado en radianes por segundo, porque un ciclo completo son $2\pi$ radianes de fase.
+
+Un quinto número, la **fase** $\varphi$, dice en qué punto de su ciclo está la oscilación en $t = 0$. No cambia el movimiento, solo el momento en que pones en marcha el reloj.
+
+<KnowledgeCheck id="frequency-angular" />
+
+La oscilación más simple es un coseno:
+
+$$
+\theta(t) = A\cos(\omega t + \varphi) .
+$$
+
+Mueve los controles y observa cómo cada número hace un solo trabajo: la amplitud estira la curva en vertical, el período la estira en horizontal y la fase la desliza a lo largo del eje del tiempo.
+
+<InteractiveGraph id="oscillation" caption="θ(t) = A cos(2πt/T + φ). Los resultados dan la frecuencia y la frecuencia angular que corresponden al período que elijas." />
+
+<Definition term="Movimiento armónico simple">
+
+Una oscilación que sigue exactamente $\theta(t) = A\cos(\omega t + \varphi)$. Es lo que se obtiene siempre que la fuerza restauradora es proporcional al desplazamiento, y es el modelo detrás de casi toda vibración pequeña en física.
+
+</Definition>
+
+</ConceptSection>
+
+<ConceptSection title="Leer una oscilación en una gráfica">
+
+Dos costumbres evitan la mayoría de los errores.
+
+- **Mide el período entre puntos equivalentes**: de un máximo al siguiente máximo, o entre dos cruces de la línea central en el mismo sentido. De un máximo al mínimo siguiente es solo medio ciclo.
+- **Mide la amplitud desde la línea central**, no de un mínimo a un máximo: esa distancia es $2A$.
+
+Para leer un período con precisión, mide el tiempo de varios ciclos y divide entre su número: así el error de lectura de la gráfica se reparte entre todos.
+
+<KnowledgeCheck id="read-frequency" />
+
+</ConceptSection>
+
+<ConceptSection title="El isocronismo, la propiedad de la que están hechos los relojes">
+
+<KeyIdea>
+
+En el movimiento armónico simple el período no depende de la amplitud: una oscilación amplia y una estrecha tardan lo mismo. Esto se llama **isocronismo**, del griego «tiempo igual».
+
+</KeyIdea>
+
+La razón es un equilibrio. Si apartas el doble a un oscilador armónico, la fuerza restauradora se duplica, así que se mueve el doble de rápido sobre el doble de distancia, y tarda lo mismo.
+
+<KnowledgeCheck id="isochronism" />
+
+Hacia 1602 Galileo describió en una carta que las oscilaciones de un péndulo tardan lo mismo sean amplias o estrechas; una historia que cuenta su primer biógrafo sitúa el descubrimiento en la catedral de Pisa, mirando oscilar una lámpara. En 1656 Christiaan Huygens construyó el primer reloj de péndulo, y los péndulos marcaron la hora más exacta del mundo hasta que el cuarzo los reemplazó en el siglo XX.
+
+Galileo casi tenía razón. Un péndulo es armónico solo para oscilaciones pequeñas, y la lección 4 mide qué tan pequeñas tienen que ser. Antes, la lección 2 encuentra las fuerzas que lo hacen oscilar.
+
+</ConceptSection>
+
+<Summary>
+
+- Una oscilación necesita una fuerza restauradora, que tira hacia el equilibrio, e inercia, que lleva al objeto más allá de él.
+- La amplitud $A$ es el mayor desplazamiento; el período $T$ es el tiempo de un ciclo; la frecuencia $f = 1/T$ se mide en hercios; la frecuencia angular $\omega = 2\pi/T$, en radianes por segundo.
+- El movimiento armónico simple, $\theta(t) = A\cos(\omega t + \varphi)$, viene de una fuerza restauradora proporcional al desplazamiento, y su período no depende de su amplitud.
+- En una gráfica, lee el período entre dos puntos equivalentes, y la amplitud desde la línea central.
+
+</Summary>

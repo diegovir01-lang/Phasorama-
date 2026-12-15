@@ -120,6 +120,8 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - **Done 2026-12-14, ahead of week 3:** you created the site; its website ID (public by design, it is in every page's source) is set in Vercel for Production only. `apps/web/src/lib/analytics.ts` loads the script from the locale layout only when `VERCEL_ENV` is `production` and the ID is a well-formed UUID, with `data-domains` set to `www.phasorama.site`, so previews never report. Two events so far: `play` and `preset`, carrying only the simulation's id and the preset's name. The privacy notice of week 3 will name Umami.
 
 ## ADR-019 · Simulation pages · accepted · 2026-12-14
+> **Superseded in part by ADR-030 (2026-12-15):** the simulation pages, their addresses and the article files below were replaced by units and lessons; the old addresses redirect to each unit's laboratory. The rules on KaTeX, hand-typed numbers and the Player still apply.
+
 - **URLs:** `/en/simulations/<slug>` and `/es/simulaciones/<slug>`, through next-intl's localized pathnames; the slug is the module's `meta.slug`. Pages are generated at build time for the simulations in `apps/web/src/content/sim-pages.ts`, and any other slug is a 404 (`dynamicParams = false`). `/es/simulations/pendulo` redirects to the Spanish path. The language switch goes to the other language's slug. Canonical and `hreflang` links are set per page; the pages stay `noindex` until the landing page launches (week 3), like the home page.
 - **Content:** each page's article is MDX in `content/sims/<id>/<locale>.mdx` at the repository root, compiled by `@next/mdx`. TeX is rendered at build time by `remark-math` and `rehype-katex` (strict, failing the build on invalid TeX), as HTML for the eye and MathML for screen readers. KaTeX's CSS loads on simulation pages only. Long equations scroll sideways instead of widening the page.
 - **No hand-typed numbers:** an article writes `<Value of="T170" />` and `sim-pages.ts` computes and formats each value for the locale (decimal comma and a space before % in Spanish). `<Preset name="large" />` prints the preset button's own label. Tests require every named value and preset to exist, no value to be NaN, both languages to have the same sections, equations, list items, values and presets, and the pendulum's worked example to equal the SciPy period fixture.
@@ -314,6 +316,91 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 
 **Consequences.** This deploy changes nothing for visitors (`BILLING=owner`, sandbox). Going back to the sandbox means putting back the sandbox keys and removing `PADDLE_ENVIRONMENT`; live rows stay stored and unused. **Commercial note:** today Pro opens one simulation (Taylor) plus features marked "coming soon". Paddle's reviewers and buyers may find that thin; more Pro content before `BILLING=public` would make the offer easier to approve and to sell.
 
+## ADR-030 · Learning paths: disciplines, courses, units and lessons · accepted (your instruction) · 2026-12-15
+
+**Context.** You asked (2026-12-15) to restructure Phasorama as Discipline → Course → Module → Unit → Lessons. Every unit has six parts: introduction and objectives, foundations, mathematical development, verification, laboratory and synthesis. You also asked for reusable data-driven components, all existing simulations migrated with nothing valuable lost, progress tracking and a complete validation, with the pendulum as the reference unit. Until now each simulation had one page with one article (ADR-019).
+
+**Decision.**
+- **The map** (`apps/web/src/content/learn/catalog.ts`):
+  - 4 disciplines (Physics, Mathematics, Complex systems, Biophysics and mathematical biology), 34 courses, their modules and their units.
+  - A unit with pages is written `{ unit: id }` and defined in `units.ts`. Every other unit stays on the map with a status: "soon" (2 units, shown as "Próximamente") or "planned" (31, "Planificado").
+  - A course or discipline counts as available only as far as its best unit, so nothing can pass for finished before it is.
+  - Pages exist for the 4 disciplines, and for the courses and units that have something available: 3 courses, 3 units and 16 lessons per language. With `/learn` and `/progress`, that is 56 pages. Planned courses have no pages.
+- **Addresses:**
+  - `/en/learn/<discipline>/<course>/<unit>/<lesson>` and `/es/aprender/<disciplina>/<curso>/<unidad>/<lección>`, with slugs translated per language.
+  - Modules group units on the course page but are not part of the address.
+  - Progress lives at `/en/progress` and `/es/progreso`. Every header now has a "Courses" link.
+- **The three units today:**
+  - Simple pendulum (Physics › Classical mechanics): 6 lessons, free. It is the reference unit.
+  - Lorenz attractor (Complex systems › Chaos theory): 5 lessons, free.
+  - Taylor polynomials (Mathematics › Differential calculus): 5 lessons, Pro, with its first lesson as a free preview.
+- **The six parts:**
+  - The unit page is part A: introduction, applications, objectives, prerequisites and the list of lessons.
+  - Each lesson has a kind: concepts (B), derivation (C), analysis (D: interpretation and prediction), lab (E), and assessment (F: summary, key equations, common mistakes, final assessment and next units).
+  - Verification is not left for the end: every lesson asks its own questions at the point where each idea appears.
+- **Content kept apart from presentation:**
+  - Prose: `content/learn/<unit>/<nn>-<lesson>.<locale>.mdx`.
+  - Questions: `content/learn/<unit>/questions.yaml`, with both languages side by side.
+  - Numbers: `values.ts`, computed from the same models the simulations run, so lessons never contain hand-typed numbers.
+  - Structure: `units.ts`.
+  - Lesson blocks (`components/learn/mdx.tsx`): concept sections, derivations, worked examples, definitions, assumptions, key ideas, summaries, key equations, common mistakes, checks, figures, interactive graphs, knowledge checks, the final assessment, compact simulations, the laboratory and its experiments.
+  - Pages are built from catalog data and shared components: breadcrumbs, introduction, objectives, prerequisites, module list, status badges, table of contents, lesson navigation and progress meters.
+  - The authoring guide is `docs/LEARNING.md`.
+- **Questions:**
+  - Three types: choice, true/false and numeric. Five kinds: concept, interpretation, prediction, problem and graph analysis.
+  - Every answer, right or wrong, has its own feedback. A wrong one says what it confuses and how to reason instead.
+  - A numeric question names a computed number as its answer and is never typed by hand. The tolerance is relative, 1% by default. Both decimal marks and a trailing unit are accepted.
+  - Wrong results that come from a known mistake (for example, a forgotten factorial) get their own explanation. Any other wrong result gets a hint and, on request, the worked solution.
+  - 70 questions in all: pendulum 27, Lorenz 23 and Taylor 20. Of these, 9, 8 and 7 form the final assessments.
+  - Question text and TeX are rendered to HTML on the server, with KaTeX in strict mode.
+- **Laboratories:**
+  - The lab lesson runs the full player with a readout of the numbers that matter:
+    - Pendulum: the period against the small-angle period.
+    - Lorenz: the equilibria and their stability.
+    - Taylor: f(x), Tₙ(x), the true error, Lagrange's bound and the radius.
+  - Numbered experiments each have a "Load it in the laboratory" button. Their parameters are checked against the simulation's schema at build time.
+- **Progress:**
+  - Kept in the browser (localStorage): lessons visited and completed, answers with attempts and first-try results, and each final assessment's score.
+  - `/progress` shows every unit's progress and can reset one unit.
+  - The model is a pure list of events (`lib/learn/progress.ts`). Syncing it to the account later means storing the same events, which needs a new table and a migration. That waits for your approval (P-10).
+- **Access:**
+  - Pendulum and Lorenz are free. Taylor is Pro, except its first lesson.
+  - The proxy shows the locked page at the lesson's own address to anyone without Pro. It follows ADR-029's rules: with `BILLING=public` it applies to everyone; until then, only to the owner.
+  - **No lesson is locked by order.** "Locked" means Pro-only. The suggested order is shown and completed lessons are marked, but anyone can jump ahead or go back, which is what university students do.
+  - Pro marks ("needs Pro", "· Pro") appear only once billing is public, because these pages are built once. In preview mode no one sees them, not even the owner, although the owner does meet the gate itself.
+- **Old addresses:** `/en/simulations/<slug>` and `/es/simulaciones/<slug>` answer 308, a permanent redirect, to the same unit's laboratory in the same language. The sitemap lists the learning pages anyone can read; the locked page is `noindex`.
+- **Migration:**
+  - The three simulation articles were moved into the lessons and expanded. Nothing was deleted without first being moved.
+  - Removed: `content/sims/`, `sim-pages.ts`, `articles.ts` and the old simulation page.
+  - ADR-019's addresses and its article files are superseded. Its rules still apply: strict KaTeX, no hand-typed numbers, and its Player.
+- **Tests:**
+  - For every unit and both languages, content tests check that:
+    - every inline question is asked exactly once, in the same lesson in both languages;
+    - both languages have the same blocks, equations and values, in the same order;
+    - each final assessment has at least 5 questions of at least 2 types;
+    - the known wrong answers of each numeric question can be told apart within its tolerance;
+    - every experiment's parameters are valid;
+    - values differ between the languages only in the decimal mark;
+    - the worked examples and answers agree with the SciPy references or are recomputed by hand.
+  - Logic tests cover grading, progress and rendering.
+  - A local browser check:
+    - crawled all 56 pages and 62 internal links;
+    - answered questions in both languages, and loaded an experiment in each laboratory to check its readout;
+    - checked the gate as the owner, the redirects, a phone screen and the console.
+
+**Fixes found on the way.**
+- **Taylor's true error, far from the center:** the readout added up the omitted terms even past half the radius, where that sum is no longer exact. There it now uses |f − Tₙ| directly, with a test.
+- **A KaTeX mismatch that was live in production:**
+  - rehype-katex brought its own KaTeX 0.16 while the pages loaded 0.19's stylesheet, which does not style the older markup.
+  - The result: subscripts sat on the baseline, and inline math broke at odd places on phones.
+  - The fix: a pnpm override pins a single KaTeX (0.19.1), and a test checks it. The KaTeX version is now part of the MDX loader's options, so Vercel's build cache compiles the lessons again whenever it changes.
+- English spelling is American throughout.
+
+**Consequences.**
+- A new unit is now mostly content: its entry in `units.ts` and `catalog.ts`, its values, its MDX files and its questions. The tests catch most mismatches between the languages.
+- Progress does not follow a student across devices until P-10.
+- **Commercial note:** Pro now opens one unit of 5 lessons (Taylor). That is thin for US$6 a month. More Pro units before `BILLING=public` would make the offer easier to approve and to sell.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |
@@ -323,6 +410,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 | P-3 | ~~Prices~~ | — | **Resolved 2026-12-15**: Pro at US$6/month or US$48/year, configurable in `plans.ts` (ADR-027). A Latin-American price is not built |
 | P-8 | ~~Approve the legal texts~~ | — | **Resolved 2026-12-15**: you approved the terms, the refund policy (14 days) and the privacy notice's accounts section. `BILLING_LEGAL_APPROVED` is true and the privacy version is `2026-12-15`. A lawyer's review is still recommended before real charges (P-9) |
 | P-9 | Go live with Paddle (real charges) | When you choose | Code ready (ADR-029). You: the live Paddle sign-up, its checks and the domain review. Needs your approval for `BILLING=preview` during the review, Vercel Pro (P-1), the live keys and `BILLING=public`. A review by a lawyer and an accountant is still recommended before the first real charge |
+| P-10 | Save learning progress to the account | When students ask for it, or before Pro sells | Today progress stays in the browser (ADR-030): it is lost on another device or after clearing the browser. Syncing it needs a new table with RLS and a migration, which waits for your approval. My recommendation: build it once there are real students, storing the same events the browser already records |
 | P-4 | ~~Analytics provider~~ | — | **Resolved 2026-12-14**: Umami Cloud (ADR-018). You create the account and set `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` in Vercel |
 | P-5 | ~~Email provider~~ | — | **Resolved 2026-12-15**: Supabase sends its auth emails through Resend (ADR-028), from `team@phasorama.site`, with Supabase's own wording. Anyone can now receive a sign-in link |
 | P-6 | Free plan sharing | Phase 2 | Free sharing of unlisted links (growth loop), public gallery for Pro |

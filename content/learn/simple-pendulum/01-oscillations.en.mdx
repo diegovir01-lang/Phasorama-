@@ -1,0 +1,83 @@
+{/* The simple pendulum, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Something that comes back">
+
+A swing, a guitar string, the air in a flute, the quartz crystal in a watch: each one moves away from a resting position, comes back, overshoots it, and starts again. That back-and-forth around an equilibrium is an **oscillation**, and it needs only two ingredients.
+
+1. A **restoring force**. Whenever the object is displaced, something pulls it back toward equilibrium: gravity for a pendulum, stiffness for a spring.
+2. **Inertia**. On its way back the object picks up speed, and it cannot stop dead at the equilibrium. It overshoots, and the restoring force now pulls the other way.
+
+Without a restoring force nothing brings it back; without inertia it would creep back and stop. With both, the motion repeats.
+
+</ConceptSection>
+
+<ConceptSection title="Four numbers describe an oscillation">
+
+For a pendulum, the displacement is the angle $\theta$ between the string and the vertical. Plotted against time, a steady oscillation is a wave, and four numbers describe it.
+
+- The **amplitude** $A$: the largest displacement, measured from the equilibrium. For a pendulum released from rest, it is the starting angle $\theta_0$.
+- The **period** $T$: the time one full cycle takes, there and back, from any point of the motion to the next time it passes the same point in the same direction.
+- The **frequency** $f = 1/T$: how many cycles fit in one second. Its unit is the hertz, $1\ \mathrm{Hz} = 1$ cycle per second.
+- The **angular frequency** $\omega = 2\pi f = 2\pi/T$: the same rhythm counted in radians per second, because a full cycle is $2\pi$ radians of phase.
+
+A fifth number, the **phase** $\varphi$, says where in its cycle the oscillation is at $t = 0$. It does not change the motion, only when you start the clock.
+
+<KnowledgeCheck id="frequency-angular" />
+
+The simplest oscillation is a cosine:
+
+$$
+\theta(t) = A\cos(\omega t + \varphi) .
+$$
+
+Move the sliders and watch each number do one job: the amplitude stretches the curve vertically, the period stretches it horizontally, and the phase slides it along the time axis.
+
+<InteractiveGraph id="oscillation" caption="θ(t) = A cos(2πt/T + φ). The readout gives the frequency and the angular frequency that go with the period you choose." />
+
+<Definition term="Simple harmonic motion">
+
+An oscillation that follows $\theta(t) = A\cos(\omega t + \varphi)$ exactly. It is what you get whenever the restoring force is proportional to the displacement, and it is the model behind almost every small vibration in physics.
+
+</Definition>
+
+</ConceptSection>
+
+<ConceptSection title="Reading an oscillation off a graph">
+
+Two habits avoid most mistakes.
+
+- **Measure the period between equivalent points**: from one peak to the next peak, or between two crossings of the center line in the same direction. From a peak to the next trough is only half a cycle.
+- **Measure the amplitude from the center line**, not from a trough to a peak: that distance is $2A$.
+
+To read a period precisely, time several cycles and divide by their number: the error of reading the graph is then shared among them.
+
+<KnowledgeCheck id="read-frequency" />
+
+</ConceptSection>
+
+<ConceptSection title="Isochronism, the property clocks are made of">
+
+<KeyIdea>
+
+In simple harmonic motion the period does not depend on the amplitude: a wide swing and a narrow one take the same time. This is called **isochronism**, from the Greek for "equal time".
+
+</KeyIdea>
+
+The reason is a balance. Pull a harmonic oscillator twice as far and the restoring force doubles, so it moves twice as fast over twice the distance, and takes the same time.
+
+<KnowledgeCheck id="isochronism" />
+
+Around 1602 Galileo described in a letter that a pendulum's swings take the same time whether they are wide or narrow; a story told by his first biographer places the discovery in the cathedral of Pisa, watching a lamp swing. In 1656 Christiaan Huygens built the first pendulum clock, and pendulums kept the world's most accurate time until quartz replaced them in the twentieth century.
+
+Galileo was nearly right. A pendulum is harmonic only for small swings, and lesson 4 measures how small they have to be. First, lesson 2 finds the forces that make it swing.
+
+</ConceptSection>
+
+<Summary>
+
+- An oscillation needs a restoring force, which pulls back toward equilibrium, and inertia, which carries the object past it.
+- The amplitude $A$ is the largest displacement; the period $T$ is the time of one cycle; the frequency $f = 1/T$ is in hertz; the angular frequency $\omega = 2\pi/T$ is in radians per second.
+- Simple harmonic motion, $\theta(t) = A\cos(\omega t + \varphi)$, comes from a restoring force proportional to the displacement, and its period does not depend on its amplitude.
+- On a graph, read the period between two equivalent points, and the amplitude from the center line.
+
+</Summary>

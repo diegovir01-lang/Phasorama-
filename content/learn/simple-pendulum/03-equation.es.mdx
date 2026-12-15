@@ -1,0 +1,121 @@
+{/* El péndulo simple, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<MathematicalDerivation title="La ecuación de movimiento">
+
+La lección 2 terminó con la segunda ley de Newton a lo largo de la trayectoria, $mL\ddot\theta = -mg\operatorname{sen}\theta$. Al dividir los dos lados entre $mL$:
+
+$$
+\ddot\theta = -\frac{g}{L}\,\operatorname{sen}\theta .
+$$
+
+La misma ecuación sale de la ley de Newton para la rotación alrededor del punto de suspensión. El momento del peso es $\tau = -mgL\operatorname{sen}\theta$, el momento de inercia de una masa puntual a distancia $L$ es $I = mL^2$, y $\tau = I\ddot\theta$ da $mL^2\ddot\theta = -mgL\operatorname{sen}\theta$, que es la misma ecuación una vez dividida entre $mL^2$.
+
+Dos cosas llaman la atención.
+
+- **La masa ha desaparecido.** Aparecía en los dos lados, como lo que recibe el tirón y como lo que se resiste a ser acelerado, y se canceló.
+- **La ecuación es no lineal.** El ángulo aparece dentro de un seno, y eso la vuelve difícil: su solución no se puede escribir con las funciones elementales de un curso de cálculo. Aun así, la lección 4 da su período exacto.
+
+Las unidades cuadran: $g/L$ va en $(\mathrm{m/s^2})/\mathrm{m} = 1/\mathrm{s^2}$, y $\ddot\theta$ en radianes por segundo al cuadrado.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="mass-cancels" />
+
+<ConceptSection title="Primero, el análisis dimensional">
+
+Antes de resolver nada, las unidades ya dicen mucho. El período solo puede depender de lo que describe al péndulo: su masa $m$ en kilogramos, su longitud $L$ en metros, la gravedad $g$ en metros por segundo al cuadrado y su amplitud $\theta_0$, que no tiene unidades. La única manera de construir un tiempo con esto es $\sqrt{L/g}$, así que
+
+$$
+T = \sqrt{\frac{L}{g}}\;F(\theta_0)
+$$
+
+para alguna función $F$ que depende solo de la amplitud. La masa no puede aparecer: nada más podría cancelar sus kilogramos. El análisis dimensional no puede encontrar $F$; el resto de esta lección la encuentra para amplitudes pequeñas, y la lección 4 para cualquier amplitud.
+
+<KnowledgeCheck id="dimensions" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="La aproximación de ángulo pequeño">
+
+Para un ángulo pequeño medido en radianes, $\operatorname{sen}\theta$ y $\theta$ son casi el mismo número. La serie de Taylor del seno muestra cuánto se parecen:
+
+$$
+\operatorname{sen}\theta = \theta - \frac{\theta^3}{6} + \frac{\theta^5}{120} - \cdots
+$$
+
+así que el error relativo de cambiar $\operatorname{sen}\theta$ por $\theta$ es de unos $\theta^2/6$. A 10° es del <Value of="sinError10" />, a 20° del <Value of="sinError20" /> y a 30° del <Value of="sinError30" />.
+
+<InteractiveGraph id="small-angle" caption="sen θ y θ (en radianes) en función del ángulo. Arrastra el marcador: los resultados dan el error relativo, y la línea vertical marca dónde pasa del 1 %." />
+
+Con $\operatorname{sen}\theta \approx \theta$ la ecuación se vuelve **lineal**:
+
+$$
+\ddot\theta = -\omega_0^2\,\theta , \qquad \omega_0 = \sqrt{\frac{g}{L}} .
+$$
+
+Es la ecuación del movimiento armónico simple de la lección 1: ahora la fuerza restauradora es proporcional al desplazamiento.
+
+</MathematicalDerivation>
+
+<MathematicalDerivation title="La solución y el período">
+
+Prueba con $\theta(t) = A\cos(\omega_0 t + \varphi)$. Al derivar dos veces queda $\ddot\theta = -\omega_0^2 A\cos(\omega_0 t + \varphi) = -\omega_0^2\,\theta$, así que resuelve la ecuación para cualquier amplitud $A$ y cualquier fase $\varphi$. Esos dos números los fija la forma en que empieza el movimiento: soltado desde el reposo a $\theta_0$, $A = \theta_0$ y $\varphi = 0$.
+
+El coseno se repite cuando $\omega_0 t$ avanza $2\pi$, así que el período es
+
+$$
+T_0 = \frac{2\pi}{\omega_0} = 2\pi\sqrt{\frac{L}{g}} .
+$$
+
+El análisis dimensional había adivinado $\sqrt{L/g}$; la aproximación aporta el $2\pi$. Y la amplitud no aparece en absoluto: para oscilaciones pequeñas, el péndulo es isócrono.
+
+<KeyIdea>
+
+$T_0 = 2\pi\sqrt{L/g}$ solo depende de la longitud y de la gravedad, y vale mientras $\operatorname{sen}\theta \approx \theta$, es decir, mientras las oscilaciones sean pequeñas. La frecuencia es $f_0 = 1/T_0$ y la frecuencia angular, $\omega_0 = \sqrt{g/L}$.
+
+</KeyIdea>
+
+<WorkedExample title="Un péndulo de un cuarto de metro">
+
+¿Cuáles son la frecuencia angular, el período y la frecuencia de un péndulo de <Value of="quarterL" /> en la Tierra, donde $g =$ <Value of="g" />, con oscilaciones pequeñas?
+
+1. **Frecuencia angular.** $\omega_0 = \sqrt{g/L} =$ <Value of="omega0Quarter" />.
+2. **Período.** $T_0 = 2\pi/\omega_0 =$ <Value of="T0Quarter" />.
+3. **Frecuencia.** $f_0 = 1/T_0 =$ <Value of="f0Quarter" />.
+4. **Comprobaciones.** $\sqrt{L/g}$ va en $\sqrt{\mathrm{m}/(\mathrm{m/s^2})} = \mathrm{s}$, un tiempo. La amplitud no hizo falta, siempre que sea pequeña.
+
+</WorkedExample>
+
+Ahora el caso clásico, antes de seguir leyendo.
+
+<KnowledgeCheck id="period-earth" />
+
+</MathematicalDerivation>
+
+<ConceptSection title="El péndulo de segundos">
+
+Durante dos siglos el péndulo fue el reloj más preciso que existía, y un péndulo que tarda exactamente un segundo en cada oscilación, de un lado al otro, era un patrón natural. Su período completo es de dos segundos. ¿Qué longitud tiene?
+
+<KnowledgeCheck id="seconds-pendulum" />
+
+<Assumptions>
+
+Lo que supone $T_0 = 2\pi\sqrt{L/g}$:
+
+- Todo lo que supone el modelo de la lección 2: una masa puntual, un hilo sin masa que no se estira, un punto de suspensión fijo, sin rozamiento y con gravedad uniforme.
+- Oscilaciones pequeñas, para que $\operatorname{sen}\theta \approx \theta$. La lección 4 mide qué tan pequeñas bastan.
+
+Lo que no necesita: la masa del péndulo, ni el material del que está hecho.
+
+</Assumptions>
+
+</ConceptSection>
+
+<Summary>
+
+- La ecuación de movimiento del péndulo simple es $\ddot\theta = -(g/L)\operatorname{sen}\theta$. La masa se cancela, y la ecuación es no lineal.
+- El análisis dimensional, por sí solo, muestra que el período es $\sqrt{L/g}$ por una función de la amplitud, y que no puede depender de la masa.
+- Para ángulos pequeños en radianes, $\operatorname{sen}\theta \approx \theta$ con un error relativo de unos $\theta^2/6$, y la ecuación se vuelve $\ddot\theta = -\omega_0^2\theta$ con $\omega_0 = \sqrt{g/L}$.
+- Su solución es $\theta(t) = \theta_0\cos(\omega_0 t)$ para una suelta desde el reposo, con período $T_0 = 2\pi\sqrt{L/g}$, que no depende de la amplitud.
+
+</Summary>

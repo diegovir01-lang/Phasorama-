@@ -1,0 +1,102 @@
+{/* Taylor polynomials, lesson 1: approximating with polynomials (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Why polynomials">
+
+A polynomial needs nothing but additions and multiplications. Written in nested form, which is Horner's rule,
+
+$$
+c_0 + c_1 x + c_2 x^2 + c_3 x^3 = c_0 + x\,\bigl(c_1 + x\,(c_2 + x\,c_3)\bigr),
+$$
+
+a polynomial of degree $n$ costs $n$ multiplications and $n$ additions. Functions such as $\sin x$, $e^x$ or $\ln x$ have no such recipe. Mathematical libraries evaluate them by first reducing the argument to a small interval (for the sine, with its periodicity and symmetries) and then evaluating a carefully chosen polynomial, or a ratio of two, on that interval. Physics does the same by hand: near $\theta = 0$ it replaces $\sin\theta$ by $\theta$, and the pendulum's equation becomes one that can be solved.
+
+This unit asks three questions: how to choose the polynomial, how large an error it makes, and how far from the chosen point it can be trusted.
+
+</ConceptSection>
+
+<ConceptSection title="The first step: the tangent line">
+
+The simplest approximation of a function $f$ near a point $a$ is a constant, its value there: $T_0(x) = f(a)$. The next one also has the right slope. It is the tangent line,
+
+$$
+T_1(x) = f(a) + f'(a)\,(x - a) .
+$$
+
+For $\sin x$ about $a = 0$: $\sin 0 = 0$ and the slope is $\cos 0 = 1$, so $T_1(x) = x$, the small-angle approximation of the pendulum. At $x = 0.5$ it gives $0.5$, while $\sin 0.5 =$ <Value of="sinHalf" />: an error of <Value of="sinT1Error" />.
+
+</ConceptSection>
+
+<KnowledgeCheck id="taylor-tangent" />
+
+<MathematicalDerivation title="Matching more derivatives">
+
+The tangent line has the right value and the right slope at $a$, but not the right bending. So ask for more: a polynomial of degree $n$ that agrees with $f$ at $a$ in its value and in its first $n$ derivatives. Write it in powers of $x - a$,
+
+$$
+p(x) = c_0 + c_1 (x - a) + c_2 (x - a)^2 + \cdots + c_n (x - a)^n .
+$$
+
+At $x = a$ every power vanishes except the constant, so $p(a) = c_0$. Differentiate once, $p'(x) = c_1 + 2c_2(x - a) + 3c_3(x - a)^2 + \cdots$, and at $a$ only $c_1$ is left. Differentiate again and $p''(a) = 2c_2$. In general, differentiating $(x - a)^k$ exactly $k$ times leaves the constant $k!$, while the lower powers have already vanished and the higher ones still carry a factor $x - a$:
+
+$$
+p^{(k)}(a) = k!\,c_k .
+$$
+
+Asking for $p^{(k)}(a) = f^{(k)}(a)$ for $k = 0, 1, \ldots, n$ fixes every coefficient, $c_k = f^{(k)}(a)/k!$. The result is the **Taylor polynomial of order $n$** of $f$ about $a$:
+
+$$
+\begin{aligned}
+T_n(x) &= \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x - a)^k \\[4pt]
+&= f(a) + f'(a)\,(x - a) + \frac{f''(a)}{2!}\,(x - a)^2 + \cdots + \frac{f^{(n)}(a)}{n!}\,(x - a)^n .
+\end{aligned}
+$$
+
+The factorials are not a convention: they undo the factors that differentiation brings down from each power.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="taylor-match" />
+
+<WorkedExample title="sin x, one term at a time">
+
+The derivatives of $\sin x$ repeat every four: $\sin x$, $\cos x$, $-\sin x$, $-\cos x$. At $a = 0$ their values cycle through $0, 1, 0, -1$, so only the odd powers survive, with alternating signs:
+
+$$
+T_n(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots \quad \text{(up to the power } n\text{)} .
+$$
+
+1. Order 1, the tangent line: $T_1(x) = x$. At $x = 0.5$ the error is <Value of="sinT1Error" />.
+2. Order 3: $T_3(x) = x - x^3/6$. At $x = 0.5$ it gives <Value of="sinT3Half" />, against $\sin 0.5 =$ <Value of="sinHalf" />: the error falls to <Value of="sinT3Error" />.
+3. Consecutive terms differ by a factor $x^2/\bigl((k+1)(k+2)\bigr)$, which shrinks as $k$ grows: near 0, each new term gains more correct digits than the one before.
+
+</WorkedExample>
+
+<ConceptSection title="Watching the polynomials grow">
+
+The simulation adds one term at a time to the Taylor polynomial of $\sin x$ about 0. The function is the thin dark line, and the polynomial the wide blue band underneath: where they agree, the line runs along the middle of the band. Each order is held for a moment before the next term grows in. Below, the error panel plots log₁₀|f(x) − Tₙ(x)|, so each step down is one more correct digit.
+
+<Simulation preset="sine" />
+
+Watch where the band leaves the curve. Each new term pushes that point outward: the approximation is excellent near the center and gets worse with the distance from it.
+
+</ConceptSection>
+
+<KnowledgeCheck id="taylor-sin-halving" />
+
+<KeyIdea>
+
+Near the center, the error of $T_n$ behaves like a constant times $|x - a|^{n+1}$, or a higher power when the next coefficient is zero. Halving the distance to $a$ divides the error by about $2^{n+1}$, or more. Lesson 2 proves it and turns it into a guaranteed bound.
+
+</KeyIdea>
+
+<KnowledgeCheck id="taylor-exp-estimate" />
+
+<Summary>
+
+- A polynomial needs only additions and multiplications, which is why functions are evaluated, and approximated, with polynomials.
+- The tangent line $T_1(x) = f(a) + f'(a)(x - a)$ has the value and the slope of $f$ at $a$.
+- The Taylor polynomial of order $n$ matches the value and the first $n$ derivatives of $f$ at $a$. Its coefficients are $f^{(k)}(a)/k!$: the factorial undoes the factors that differentiation brings down.
+- About 0, $\sin x$ gives $x - x^3/3! + x^5/5! - \cdots$: only odd powers, with alternating signs.
+- Near the center the error behaves like $|x - a|^{n+1}$ or a higher power, so it shrinks fast as $x$ approaches $a$.
+
+</Summary>

@@ -1,0 +1,103 @@
+{/* The Lorenz attractor, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A layer of fluid heated from below">
+
+Heat a thin layer of fluid gently from below. At first the heat climbs by conduction alone, passed on from molecule to molecule, and the fluid stays still. Heat it harder and the warm fluid at the bottom, lighter than the cool fluid above it, starts to rise while the cool fluid sinks: the layer organizes itself into rotating **rolls**. This is **convection**; between two flat plates it is called Rayleigh–Bénard convection.
+
+Whether the layer rolls is decided by a balance. Buoyancy drives the motion, and viscosity and the diffusion of heat damp it. Their ratio is a single number, the Rayleigh number, and the rolls appear when it passes a critical value. Heat the layer harder still and the steady rolls give way to motion that never settles.
+
+In 1963 the meteorologist Edward Lorenz took the equations of such a layer and kept only three of their infinitely many modes of motion. What was left was small enough for the computers of the time, and it still behaved in a way nobody expected.
+
+</ConceptSection>
+
+<ConceptSection title="Three variables and three parameters">
+
+$$
+\dot x = \sigma\,(y - x), \qquad \dot y = x\,(\rho - z) - y, \qquad \dot z = x y - \beta z .
+$$
+
+A dot means a derivative with respect to time. The three variables describe the layer at one instant:
+
+- $x$ measures how fast the fluid rolls, and its sign gives the direction of rotation.
+- $y$ measures the temperature difference between the rising and the sinking currents.
+- $z$ measures how far the temperature, from the bottom of the layer to the top, departs from a straight-line profile.
+
+The three parameters describe the fluid and how it is heated:
+
+- $\sigma$, the **Prandtl number**, compares how fast the fluid spreads momentum (its viscosity) with how fast it spreads heat.
+- $\rho$ is the Rayleigh number divided by its critical value: it says how hard the layer is heated compared with the point where the rolls start.
+- $\beta$ depends on the width of the rolls compared with the depth of the layer.
+
+Lorenz used $\sigma = 10$ and $\beta = 8/3$, and so does this unit; $\rho$ is the parameter to vary.
+
+<KnowledgeCheck id="lorenz-meaning-rho" />
+
+<Definition term="State, trajectory and state space">
+
+The **state** of the system is the point $(x, y, z)$. Given it, the equations fix its velocity $(\dot x, \dot y, \dot z)$, and so the state an instant later, and the next. As time passes the state traces a curve, a **trajectory**, through the three-dimensional **state space** (also called phase space).
+
+</Definition>
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The large panel shows two trajectories of the Lorenz system in three dimensions: start A, and start B, which begins a tiny distance δ further along the $x$ axis and carries a hollow ring. The view swings slowly from side to side while the run plays, so you can see its depth; the small axes in the corner turn with it. The marked points are the three equilibria: the origin O, and C+ and C− at the centers of the two wings. Lesson 2 finds them.
+
+Below it, the first plot shows $x$ against time for both starts. The second shows log₁₀|δ|, the distance between them on a logarithmic scale, where a straight rising line means that the distance grows exponentially. Lesson 3 measures that growth.
+
+<Simulation preset="butterfly" />
+
+In <Preset name="butterfly" /> the two starts are <Value of="delta9" /> apart. For a long time B hides exactly under A; then, at about <Value of="measured9" />, they separate and never meet again. Both keep tracing the same two-winged shape, the **Lorenz attractor**, but at any given moment they are on different parts of it.
+
+<KnowledgeCheck id="lorenz-determinism" />
+
+<KeyIdea>
+
+**Deterministic does not mean predictable.** Nothing in the equations is random: the same start always gives the same trajectory, and the simulation draws the same frames every time. But two starts closer than any instrument could tell apart end up on completely different paths. To predict the far future you would need the start exactly.
+
+</KeyIdea>
+
+</ConceptSection>
+
+<ConceptSection title="Two properties you can read off the equations">
+
+**A mirror symmetry.** Change the sign of $x$ and $y$ and leave $z$ alone. The first equation becomes $-\dot x = \sigma(-y + x)$, which is the same equation with both sides multiplied by $-1$; the second does the same; and the third contains only $xy$, which does not change. So if $(x(t), y(t), z(t))$ is a trajectory, its mirror image $(-x(t), -y(t), z(t))$ is one too. That is why the attractor has two wings that are reflections of each other through the $z$ axis.
+
+<KnowledgeCheck id="lorenz-symmetry" />
+
+**Volumes shrink.** Follow a small cloud of starting states. How fast its volume changes is set by the divergence of the velocity field, the sum of the derivative of each right-hand side with respect to its own variable:
+
+$$
+\frac{\partial \dot x}{\partial x} + \frac{\partial \dot y}{\partial y} + \frac{\partial \dot z}{\partial z} = -\sigma - 1 - \beta .
+$$
+
+It is negative, and the same at every point, so every volume shrinks exponentially:
+
+$$
+V(t) = V(0)\,e^{-(\sigma + 1 + \beta)\,t} .
+$$
+
+With Lorenz's values the rate is <Value of="contraction" />: every second, a volume is multiplied by <Value of="volumeSecond" />. A system that loses volume like this is called **dissipative**, like a pendulum with friction. All its trajectories crowd onto a set of zero volume, the attractor. And yet, as the simulation shows, nearby trajectories on it separate. Both happen at once: the cloud is stretched in one direction and squeezed much harder in the others, like dough that is rolled thin and folded over.
+
+<KnowledgeCheck id="lorenz-volume" />
+
+</ConceptSection>
+
+<ConceptSection title="What chaos needs">
+
+The Lorenz equations are almost linear: the only nonlinear terms are the products $xz$ and $xy$. Those two terms are essential. A linear system can stretch a cloud of states, but it cannot fold it back: its solutions are sums of exponentials and oscillations, which grow without bound, die out or repeat. Without $xz$ and $xy$ there is no chaos.
+
+The third variable is essential too. In a plane two trajectories can never cross, because each point has a single velocity, and that leaves a trajectory that stays in a bounded region only two fates: to approach an equilibrium or a closed loop (the Poincaré–Bendixson theorem). To stretch and fold without crossing itself, a trajectory needs at least three dimensions.
+
+</ConceptSection>
+
+<Summary>
+
+- Lorenz's equations are a drastic simplification of a fluid layer heated from below: $x$ measures the rolling, $y$ and $z$ the temperature, $\sigma$ the fluid, $\beta$ the shape of the rolls and $\rho$ the heating.
+- The state $(x, y, z)$ determines the whole future, yet two starts <Value of="delta9" /> apart separate completely within <Value of="measured9" />: deterministic does not mean predictable.
+- The equations are unchanged by $(x, y, z) \to (-x, -y, z)$, which is why the attractor has two mirror-image wings.
+- Volumes in state space shrink as $e^{-(\sigma + 1 + \beta)t}$, so trajectories crowd onto an attractor of zero volume, on which nearby trajectories still separate.
+- Chaos needs nonlinear terms and at least three variables.
+
+</Summary>

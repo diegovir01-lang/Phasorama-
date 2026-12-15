@@ -1,0 +1,91 @@
+{/* El atractor de Lorenz, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Dependencia sensible de las condiciones iniciales">
+
+En 1961, antes de escribir las tres ecuaciones de esta unidad, Lorenz trabajaba con un modelo más grande del tiempo atmosférico. Para volver a ver una simulación, la reinició a mitad de camino, escribiendo números de una impresión que conservaba tres decimales donde el computador había guardado seis. La nueva simulación siguió a la anterior durante un rato, luego se fue apartando y al poco tiempo ya no se le parecía en nada. Había bastado un redondeo en el cuarto decimal. En una charla de 1972 preguntó si el aleteo de una mariposa en Brasil podía desatar un tornado en Texas, y el nombre se quedó.
+
+<Definition term="Dependencia sensible de las condiciones iniciales">
+
+Dos trayectorias que empiezan a una distancia pequeña $\delta_0$ se separan, en promedio, exponencialmente:
+
+$$
+|\delta(t)| \approx |\delta_0|\,e^{\lambda t} ,
+$$
+
+con una tasa de crecimiento $\lambda > 0$. Medida durante un tiempo muy largo y promediada a lo largo del atractor, $\lambda$ se vuelve una propiedad del atractor mismo, su mayor **exponente de Lyapunov**. Un sistema acotado con esta propiedad se llama **caótico**.
+
+</Definition>
+
+<Simulation preset="butterfly" />
+
+La gráfica de abajo muestra log₁₀|δ| para los dos inicios. El crecimiento exponencial se convierte en una recta en escala logarítmica, y eso es más o menos lo que hace la gráfica hasta cerca de los <Value of="measured9" />: una recta con baches, porque el estiramiento es más fuerte en unas partes del atractor que en otras.
+
+<KnowledgeCheck id="lorenz-saturation" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="De una tasa de crecimiento a un horizonte">
+
+Toma logaritmos de la ley exponencial:
+
+$$
+\ln|\delta(t)| \approx \ln|\delta_0| + \lambda t .
+$$
+
+La tasa de crecimiento es la pendiente de $\ln|\delta|$ en función del tiempo, y de ella salen dos tiempos. La separación se duplica cada $t_2 = \ln 2/\lambda$ y se multiplica por diez cada $t_{10} = \ln 10/\lambda$.
+
+Un pronóstico es útil mientras su error se mantiene por debajo de cierta tolerancia $\Delta$. Igualar $|\delta(t^*)| = \Delta$ y despejar el tiempo da el **horizonte de predicción**:
+
+$$
+t^* \approx \frac{1}{\lambda}\,\ln\frac{\Delta}{|\delta_0|} .
+$$
+
+El horizonte crece solo con el logaritmo de la precisión. Cada factor 10 en la precisión del inicio suma el mismo tiempo, $\ln 10/\lambda$, por bueno que ya sea el inicio.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="lorenz-horizon-6" />
+
+<WorkedExample title="¿Cuánto tiempo podemos predecir?">
+
+1. En <Preset name="butterfly" />, una recta ajustada a ln|δ| desde los 2 s hasta que la separación llega a $10^{-3}$ da una tasa de crecimiento λ = <Value of="rate" />: la separación se duplica cada <Value of="doubling" /> y se multiplica por diez cada <Value of="perDecade" />.
+2. A esa tasa, ir de <Value of="delta9" /> a 1 toma $9 \ln 10 / \lambda \approx$ <Value of="predicted9" />. La simulación llega a los <Value of="measured9" />, antes, porque en los primeros segundos la separación crece más rápido que su promedio (mira el comienzo de la gráfica).
+3. Ahora mide el inicio mil veces mejor: pon n en −12. A la tasa promedio eso compra $3 \ln 10 / \lambda \approx$ <Value of="gain" /> más. En la simulación |δ| llega a 1 a los <Value of="measured12" />, solo <Value of="later" /> después.
+
+Cada cifra más de precisión en el punto de partida compra solo unos segundos de predicción. Ese es el efecto mariposa: medir mejor aleja el horizonte de predicción, pero solo un poco.
+
+</WorkedExample>
+
+<KnowledgeCheck id="lorenz-precision" />
+
+<ConceptSection title="Doce inicios, una ley">
+
+Una simulación da una tasa de crecimiento, medida en un tramo de una trayectoria. Para poner a prueba la ley misma, la figura repite el experimento con doce separaciones, de $10^{-1}$ a $10^{-12}$, y registra cuándo $|\delta|$ llega por primera vez a 1.
+
+<Figure id="prediction-horizon" caption="Cuándo dos inicios a 10⁻ᵈ de distancia se separan por primera vez en 1, para d = 1 a 12, cada simulación como el ejemplo del efecto mariposa; la recta discontinua se ajusta a los puntos por mínimos cuadrados." />
+
+Los puntos se dispersan, pero suben a lo largo de una recta: cada cifra de precisión compra unos <Value of="perDigit" />, lo que corresponde a una tasa de crecimiento promedio de $\ln 10/$<Value of="perDigit" /> = <Value of="perDigitRate" />. No es exactamente la <Value of="rate" /> del ajuste de arriba, y ninguno de los dos números está mal: el estiramiento cambia de una parte del atractor a otra, así que cada medición lo promedia sobre un tramo distinto. Solo en tiempos muy largos esas estimaciones se asientan en un único valor, el exponente de Lyapunov.
+
+</ConceptSection>
+
+<ConceptSection title="Caos, azar y error numérico">
+
+Aquí es fácil confundir tres cosas.
+
+- **El caos no es azar.** Las ecuaciones no contienen nada aleatorio, y la simulación dibuja los mismos fotogramas cada vez que se ejecuta con los mismos ajustes. La separación crece porque la dinámica la estira.
+- **El caos no es error numérico, pero lo amplifica.** Las soluciones exactas se separan igual que las simuladas. Por otro lado, todo error diminuto del computador también es una separación, y crece como δ, así que tras unas decenas de segundos una trayectoria calculada ya no es la exacta con el mismo inicio. Lo que sigue siendo fiable es la solución durante un tiempo corto, que el laboratorio comprueba durante los primeros 5 segundos, y la forma del atractor, que todas las trayectorias cercanas recorren.
+- **El caos no significa que nada se pueda predecir.** Dentro del horizonte el pronóstico es bueno; más allá siguen valiendo afirmaciones estadísticas, como cuánto tiempo pasan las trayectorias en cada ala.
+
+</ConceptSection>
+
+<KnowledgeCheck id="lorenz-chaos-random" />
+
+<Summary>
+
+- Las trayectorias cercanas sobre el atractor se separan en promedio como $e^{\lambda t}$; el promedio de $\lambda$ en tiempos largos es el mayor exponente de Lyapunov.
+- En escala logarítmica la separación sube a lo largo de una recta de pendiente $\lambda$, hasta que llega al tamaño del atractor.
+- El horizonte de predicción es $t^* \approx \ln(\Delta/|\delta_0|)/\lambda$: cada cifra más de precisión compra un tiempo fijo, unos <Value of="perDigit" /> aquí.
+- Las mediciones individuales de la tasa de crecimiento difieren, porque el estiramiento cambia a lo largo del atractor.
+- El caos es determinista, amplifica los errores numéricos como amplifica cualquier otro, y aun así permite predicciones a corto plazo y estadísticas.
+
+</Summary>

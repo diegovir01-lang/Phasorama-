@@ -1,28 +1,21 @@
 /**
- * What each plan includes and what Pro costs (ADR-027). The one place to change either: the pricing page,
- * the Pro gate and the owner's "sync prices with Paddle" button all read from here. The database stores who
- * pays (public.subscriptions); it does not decide what paying opens.
+ * What each plan includes and what Pro costs (ADR-027, ADR-030). The pricing page and the owner's "sync prices
+ * with Paddle" button read from here. What Pro opens is set per unit, by its `access` in
+ * src/content/learn/units.ts (a Pro unit's preview lessons stay open); the Pro gate reads it there. The
+ * database stores who pays (public.subscriptions); it does not decide what paying opens.
  */
-import type { SimId } from "@phasorama/sims";
 
 export type PlanId = "free" | "pro";
 export type BillingInterval = "month" | "year";
 export const INTERVALS: readonly BillingInterval[] = ["month", "year"];
-
-/** Simulations open to everyone. Every other simulation with a page is Pro. */
-export const FREE_SIMS: readonly SimId[] = ["pendulum", "lorenz"];
-
-export function isProSim(simId: SimId): boolean {
-  return !FREE_SIMS.includes(simId);
-}
 
 /**
  * The features listed on the pricing page, in order (labels: pricing.features.<id>). `soon` marks what is
  * still being built, and the page says so: a plan never advertises something that does not exist yet.
  */
 export const FEATURES: Readonly<Record<PlanId, readonly { id: string; soon?: boolean }[]>> = {
-  free: [{ id: "freeSims" }, { id: "articles" }, { id: "bilingual" }],
-  pro: [{ id: "allSims" }, { id: "newSims" }, { id: "quizzes", soon: true }, { id: "paths", soon: true }],
+  free: [{ id: "freeUnits" }, { id: "quizzes" }, { id: "computed" }, { id: "bilingual" }],
+  pro: [{ id: "allUnits" }, { id: "newUnits" }],
 };
 
 /** Pro's prices in US cents. Changing one here and pressing "sync" in the panel creates a new Paddle price. */

@@ -1,0 +1,108 @@
+{/* Taylor polynomials, lesson 2: the formula and its error (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="One polynomial, and only one">
+
+Lesson 1 built the Taylor polynomial of order $n$ of $f$ about $a$:
+
+$$
+T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x-a)^k .
+$$
+
+The derivation did more than find it. It showed that any polynomial of degree at most $n$ that agrees with $f$ at $a$, together with its first $n$ derivatives, must have exactly these coefficients: $T_n$ is the only one. However a Taylor polynomial is found, by differentiating or by reusing a series already known, the answer is the same.
+
+The units agree, too. If $x$ is a length and $f$ an energy, then $f^{(k)}(a)$ is an energy per length to the power $k$, and $(x - a)^k$ brings that power back: every term has the units of $f$, as it must, and the factorials are pure numbers.
+
+</ConceptSection>
+
+<WorkedExample title="Three series to know">
+
+All three about $a = 0$.
+
+1. $e^x$ is its own derivative, so every derivative equals 1 at 0, and the coefficients are $1/k!$.
+2. $\sin x$: lesson 1 found only the odd powers, with alternating signs.
+3. $\ln(1+x)$: its derivatives are $(1+x)^{-1}$, $-(1+x)^{-2}$, $2(1+x)^{-3}$, $-6(1+x)^{-4}$, and in general $f^{(k)}(x) = (-1)^{k-1}(k-1)!\,(1+x)^{-k}$. At 0 that is $(-1)^{k-1}(k-1)!$, and dividing by $k!$ leaves $(-1)^{k-1}/k$.
+
+$$
+\begin{aligned}
+e^x &:\quad 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots \\[6pt]
+\sin x &:\quad x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots \\[6pt]
+\ln(1+x) &:\quad x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots
+\end{aligned}
+$$
+
+Each Taylor polynomial is the beginning of one of these sums. For which $x$ the whole sum equals the function is the subject of lesson 3.
+
+</WorkedExample>
+
+Before the next question, try the cosine on your own: its derivatives repeat every four, like those of the sine.
+
+<KnowledgeCheck id="taylor-cos-coefficient" />
+
+<MathematicalDerivation title="The error: Lagrange's remainder">
+
+Call the error $R_n(x) = f(x) - T_n(x)$. To find a formula for it, start from the fundamental theorem of calculus, $f(x) = f(a) + \int_a^x f'(t)\,dt$, and integrate by parts, taking $-(x - t)$ as the antiderivative of 1 in $t$:
+
+$$
+\int_a^x f'(t)\,dt = \Bigl[-(x - t)\,f'(t)\Bigr]_{t=a}^{t=x} + \int_a^x (x - t)\,f''(t)\,dt = f'(a)\,(x - a) + \int_a^x (x - t)\,f''(t)\,dt .
+$$
+
+The first two terms of $T_n$ have appeared. Integrate by parts again, now with $-(x - t)^2/2$ as the antiderivative of $x - t$, and the next term, $f''(a)(x - a)^2/2$, appears. After $n$ steps, if $f$ has $n + 1$ continuous derivatives,
+
+$$
+f(x) = T_n(x) + R_n(x), \qquad R_n(x) = \int_a^x f^{(n+1)}(t)\,\frac{(x - t)^n}{n!}\,dt .
+$$
+
+The weight $(x - t)^n/n!$ keeps one sign between $a$ and $x$, so the mean value theorem for integrals lets $f^{(n+1)}$ come out of the integral, evaluated at some point $\xi$ between $a$ and $x$. The integral that is left equals $(x - a)^{n+1}/(n+1)!$, and the result is **Lagrange's form** of the remainder:
+
+$$
+R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - a)^{n+1} .
+$$
+
+It looks like the next term of the polynomial, except that the derivative is taken at an unknown $\xi$ instead of at $a$. Nothing says which $\xi$, so a guaranteed bound replaces $|f^{(n+1)}(\xi)|$ by an upper bound $M$ for it on the whole interval between $a$ and $x$:
+
+$$
+|R_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n+1)!} .
+$$
+
+For $\sin x$ and $\cos x$, $M = 1$ works at every order, since none of their derivatives is ever larger than 1 in size.
+
+</MathematicalDerivation>
+
+<WorkedExample title="How good is x − x³/6?">
+
+At $x = 0.5$, lesson 1 measured the error of $x - x^3/6$ as <Value of="sinT3Error" />. What does Lagrange's bound promise?
+
+1. As $T_3$, with $M = 1$: $|R_3(0.5)| \le 0.5^4/4! =$ <Value of="sinBound3" />. True, but much larger than the real error.
+2. The sine has no $x^4$ term, so the same polynomial is also $T_4$. As $T_4$: $|R_4(0.5)| \le 0.5^5/5! =$ <Value of="sinBound4" />, almost exactly the real error.
+
+The bound depends on how the polynomial is described, and it pays to use the highest order that describes it: the first term left out then sets the size of the error.
+
+</WorkedExample>
+
+<KnowledgeCheck id="taylor-xi" />
+
+<WorkedExample title="ln 1.5 to six decimals">
+
+How large must $n$ be for $T_n(1/2)$, the polynomial of $\ln(1+x)$ about $a = 0$, to give $\ln 1.5$ with an error below $5 \times 10^{-7}$?
+
+$$
+|R_n(1/2)| \le \frac{(1/2)^{n+1}}{n+1}
+$$
+
+1. The derivatives are $f^{(n+1)}(\xi) = (-1)^n\, n!/(1+\xi)^{n+1}$, largest in size at $\xi = 0$ on the interval from $0$ to $1/2$. Put that into Lagrange's form to get the bound above.
+2. At order <Value of="nBefore" /> the bound is <Value of="boundBefore" />, not yet enough; at order <Value of="nNeeded" /> it is <Value of="boundAt" />. So order <Value of="nNeeded" /> is guaranteed to do.
+3. The true error at that order is <Value of="errorAt" />, a little below the bound: the polynomial gives <Value of="tn" /> and $\ln 1.5 =$ <Value of="ln15" />, the same to six decimals.
+
+</WorkedExample>
+
+<KnowledgeCheck id="taylor-bound-not-error" />
+
+<Summary>
+
+- $T_n$ is the only polynomial of degree at most $n$ with the value and the first $n$ derivatives of $f$ at $a$, so any way of finding it gives the same answer.
+- About 0: $e^x$ has coefficients $1/k!$, $\sin x$ and $\cos x$ only odd or only even powers with alternating signs, and $\ln(1+x)$ has $(-1)^{k-1}/k$.
+- The error can be written as an integral, and in Lagrange's form $R_n(x) = f^{(n+1)}(\xi)\,(x-a)^{n+1}/(n+1)!$, for some unknown $\xi$ between $a$ and $x$.
+- With an upper bound $M$ for $|f^{(n+1)}|$ between $a$ and $x$, $|R_n(x)| \le M|x-a|^{n+1}/(n+1)!$ is guaranteed.
+- A bound is a ceiling: it can guarantee that an order is enough, but a bound above the target proves nothing.
+
+</Summary>

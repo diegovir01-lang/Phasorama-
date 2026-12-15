@@ -1,0 +1,796 @@
+# Taylor polynomials: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. Inputs the question itself chooses (x = 0.1, a = 1, 10⁻³) are not results.
+# - Spanish writes sine as \operatorname{sen}.
+
+# --- Lesson 1: approximating with polynomials (free preview) ---------------------------------------------
+
+- id: taylor-tangent
+  kind: concept
+  type: choice
+  prompt:
+    en: What is the Taylor polynomial of order 1 of $\cos x$ about $a = 0$?
+    es: ¿Cuál es el polinomio de Taylor de orden 1 de $\cos x$ alrededor de $a = 0$?
+  options:
+    - text:
+        en: $T_1(x) = 1$
+        es: $T_1(x) = 1$
+      correct: true
+      feedback:
+        en: >-
+          Right. $\cos 0 = 1$, and the slope there is $-\sin 0 = 0$: the tangent line at the top of the cosine is
+          horizontal. The first term in $x$ that the cosine has is $-x^2/2$, which appears at order 2.
+        es: >-
+          Correcto. $\cos 0 = 1$, y la pendiente ahí es $-\operatorname{sen} 0 = 0$: la recta tangente en la cima
+          del coseno es horizontal. El primer término en $x$ que tiene el coseno es $-x^2/2$, que aparece en el
+          orden 2.
+    - text:
+        en: $T_1(x) = x$
+        es: $T_1(x) = x$
+      feedback:
+        en: >-
+          That is the tangent line of $\sin x$ at 0. For $\cos x$ the value at 0 is 1 and the slope is
+          $-\sin 0 = 0$, so $T_1(x) = 1$.
+        es: >-
+          Esa es la recta tangente de $\operatorname{sen} x$ en 0. Para $\cos x$ el valor en 0 es 1 y la pendiente
+          es $-\operatorname{sen} 0 = 0$, así que $T_1(x) = 1$.
+    - text:
+        en: $T_1(x) = 1 - x$
+        es: $T_1(x) = 1 - x$
+      feedback:
+        en: >-
+          The slope of $\cos x$ at 0 is $-\sin 0 = 0$, not $-1$: the cosine has a maximum there, with a horizontal
+          tangent. $T_1(x) = 1$.
+        es: >-
+          La pendiente de $\cos x$ en 0 es $-\operatorname{sen} 0 = 0$, no $-1$: el coseno tiene ahí un máximo, con
+          tangente horizontal. $T_1(x) = 1$.
+    - text:
+        en: $T_1(x) = 1 - x^2/2$
+        es: $T_1(x) = 1 - x^2/2$
+      feedback:
+        en: >-
+          That is $T_2$, which also matches the second derivative. Order 1 keeps only the value and the slope:
+          $1 + 0 \cdot x = 1$.
+        es: >-
+          Ese es $T_2$, que también iguala la segunda derivada. El orden 1 conserva solo el valor y la pendiente:
+          $1 + 0 \cdot x = 1$.
+
+- id: taylor-match
+  kind: concept
+  type: choice
+  prompt:
+    en: At the center $a$, the Taylor polynomial $T_2$ of a function $f$ agrees with $f$ in…
+    es: En el centro $a$, el polinomio de Taylor $T_2$ de una función $f$ coincide con $f$ en…
+  options:
+    - text:
+        en: its value, its first derivative and its second derivative.
+        es: su valor, su primera derivada y su segunda derivada.
+      correct: true
+      feedback:
+        en: >-
+          Right. That is the whole construction: $T_n$ matches $f$ and its first $n$ derivatives at $a$. Away from
+          $a$ the two differ, and lesson 2 measures by how much.
+        es: >-
+          Correcto. Esa es toda la construcción: $T_n$ iguala a $f$ y a sus primeras $n$ derivadas en $a$. Lejos
+          de $a$ los dos difieren, y la lección 2 mide cuánto.
+    - text:
+        en: its values at three different points.
+        es: sus valores en tres puntos distintos.
+      feedback:
+        en: >-
+          A polynomial through three chosen points is an interpolating polynomial, a different construction. $T_2$
+          uses a single point, $a$, and matches the value, the slope and the second derivative there.
+        es: >-
+          Un polinomio que pasa por tres puntos elegidos es un polinomio de interpolación, otra construcción. $T_2$
+          usa un solo punto, $a$, e iguala ahí el valor, la pendiente y la segunda derivada.
+    - text:
+        en: its value only, but more precisely than $T_1$.
+        es: solo su valor, pero con más precisión que $T_1$.
+      feedback:
+        en: >-
+          $T_0$, $T_1$ and $T_2$ all have exactly the value of $f$ at $a$. What $T_2$ adds is agreement in the
+          second derivative, the bending, on top of the value and the slope.
+        es: >-
+          $T_0$, $T_1$ y $T_2$ tienen todos exactamente el valor de $f$ en $a$. Lo que agrega $T_2$ es coincidir en
+          la segunda derivada, la curvatura, además del valor y la pendiente.
+    - text:
+        en: its value and its slope at every point near $a$.
+        es: su valor y su pendiente en todos los puntos cerca de $a$.
+      feedback:
+        en: >-
+          Only at $a$ itself. Near $a$ the agreement is approximate, and it gets worse with the distance; at $a$
+          the value and the first two derivatives agree exactly.
+        es: >-
+          Solo en $a$ mismo. Cerca de $a$ la coincidencia es aproximada, y empeora con la distancia; en $a$ el
+          valor y las dos primeras derivadas coinciden exactamente.
+
+- id: taylor-sin-halving
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Near 0, $\sin x \approx x - x^3/6$, and at $x = 0.5$ the error is {{sinT3Error}}. Predict the error at
+      $x = 0.25$, half as far from the center.
+    es: >-
+      Cerca de 0, $\operatorname{sen} x \approx x - x^3/6$, y en $x = 0{,}5$ el error es {{sinT3Error}}. Predice el
+      error en $x = 0{,}25$, a la mitad de distancia del centro.
+  options:
+    - text:
+        en: About $2^5 = 32$ times smaller.
+        es: Unas $2^5 = 32$ veces menor.
+      correct: true
+      feedback:
+        en: >-
+          Right. The first term the polynomial leaves out is $x^5/5!$ (the sine has no $x^4$ term), so the error
+          behaves like $x^5$, and halving $x$ divides it by $2^5$. The computed error at 0.25 is
+          {{sinT3QuarterError}}, {{sinErrorRatio}} times smaller.
+        es: >-
+          Correcto. El primer término que el polinomio deja fuera es $x^5/5!$ (el seno no tiene término en $x^4$),
+          así que el error se comporta como $x^5$, y reducir $x$ a la mitad lo divide por $2^5$. El error calculado
+          en 0,25 es {{sinT3QuarterError}}, {{sinErrorRatio}} veces menor.
+    - text:
+        en: About half as large.
+        es: Más o menos la mitad.
+      feedback:
+        en: >-
+          That would be true if the error grew in proportion to $x$. It grows like the first term left out,
+          $x^5/5!$, so halving $x$ divides it by $2^5$.
+        es: >-
+          Eso sería cierto si el error creciera en proporción a $x$. Crece como el primer término que queda fuera,
+          $x^5/5!$, así que reducir $x$ a la mitad lo divide por $2^5$.
+    - text:
+        en: About $2^4 = 16$ times smaller.
+        es: Unas $2^4 = 16$ veces menor.
+      feedback:
+        en: >-
+          That would be the case if the error went like $x^4$. But the sine has no $x^4$ term, so $x - x^3/6$ is
+          also $T_4$, and the error goes like $x^5$: halving $x$ divides it by $2^5$.
+        es: >-
+          Así sería si el error fuera como $x^4$. Pero el seno no tiene término en $x^4$, así que $x - x^3/6$ es
+          también $T_4$, y el error va como $x^5$: reducir $x$ a la mitad lo divide por $2^5$.
+    - text:
+        en: The same, because the polynomial is the same.
+        es: El mismo, porque el polinomio es el mismo.
+      feedback:
+        en: >-
+          The polynomial is the same, but its error depends strongly on the distance from the center: here it goes
+          like $x^5$, so halving $x$ divides it by $2^5$.
+        es: >-
+          El polinomio es el mismo, pero su error depende mucho de la distancia al centro: aquí va como $x^5$, así
+          que reducir $x$ a la mitad lo divide por $2^5$.
+
+- id: taylor-exp-estimate
+  kind: problem
+  type: numeric
+  prompt:
+    en: All the derivatives of $e^x$ equal 1 at $x = 0$. Use $T_2$ about 0 to estimate $e^{0.1}$.
+    es: Todas las derivadas de $e^x$ valen 1 en $x = 0$. Usa $T_2$ alrededor de 0 para estimar $e^{0{,}1}$.
+  answer: expT2
+  tolerance: 0.001
+  correct:
+    en: >-
+      Right. $T_2(x) = 1 + x + x^2/2$, so $T_2(0.1) = 1 + 0.1 + 0.005 =$ {{expT2}}, while $e^{0.1} =$ {{exp01}}.
+      Two terms after the constant already give three correct decimals.
+    es: >-
+      Correcto. $T_2(x) = 1 + x + x^2/2$, así que $T_2(0{,}1) = 1 + 0{,}1 + 0{,}005 =$ {{expT2}}, mientras que
+      $e^{0{,}1} =$ {{exp01}}. Dos términos después de la constante ya dan tres decimales correctos.
+  mistakes:
+    - answer: expT1Mistake
+      feedback:
+        en: That is $T_1(0.1) = 1 + 0.1$, the tangent line. $T_2$ adds the term $x^2/2$.
+        es: Eso es $T_1(0{,}1) = 1 + 0{,}1$, la recta tangente. $T_2$ agrega el término $x^2/2$.
+    - answer: expNoFactorialMistake
+      feedback:
+        en: You used $x^2$ instead of $x^2/2$. The coefficient of order 2 is $f''(0)/2! = 1/2$.
+        es: Usaste $x^2$ en vez de $x^2/2$. El coeficiente de orden 2 es $f''(0)/2! = 1/2$.
+  hint:
+    en: Write $T_2(x) = f(0) + f'(0)\,x + \tfrac12 f''(0)\,x^2$ with $f(0) = f'(0) = f''(0) = 1$.
+    es: Escribe $T_2(x) = f(0) + f'(0)\,x + \tfrac12 f''(0)\,x^2$ con $f(0) = f'(0) = f''(0) = 1$.
+  solution:
+    en: $T_2(0.1) = 1 + 0.1 + \tfrac12 (0.1)^2 = 1 + 0.1 + 0.005 =$ {{expT2}}.
+    es: $T_2(0{,}1) = 1 + 0{,}1 + \tfrac12 (0{,}1)^2 = 1 + 0{,}1 + 0{,}005 =$ {{expT2}}.
+
+# --- Lesson 2: the formula and its error ----------------------------------------------------------------
+
+- id: taylor-cos-coefficient
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the coefficient of $x^4$ in the Taylor series of $\cos x$ about 0? Give it as a decimal number.
+    es: ¿Cuál es el coeficiente de $x^4$ en la serie de Taylor de $\cos x$ alrededor de 0? Dalo como número decimal.
+  answer: cosC4
+  correct:
+    en: >-
+      Right. The derivatives of $\cos x$ at 0 cycle through $1, 0, -1, 0, 1$, so $f^{(4)}(0) = 1$ and the
+      coefficient is $1/4! = 1/24$, about {{cosC4}}.
+    es: >-
+      Correcto. Las derivadas de $\cos x$ en 0 recorren el ciclo $1, 0, -1, 0, 1$, así que $f^{(4)}(0) = 1$ y el
+      coeficiente es $1/4! = 1/24$, unos {{cosC4}}.
+  mistakes:
+    - answer: cosC4SignMistake
+      feedback:
+        en: >-
+          Check the sign: the fourth derivative of $\cos x$ is $\cos x$ itself, which is $+1$ at 0. The signs of the
+          cosine series alternate: $1 - x^2/2! + x^4/4! - \cdots$
+        es: >-
+          Revisa el signo: la cuarta derivada de $\cos x$ es el propio $\cos x$, que vale $+1$ en 0. Los signos de
+          la serie del coseno se alternan: $1 - x^2/2! + x^4/4! - \cdots$
+    - answer: cosC4NoFactorialMistake
+      feedback:
+        en: That is $f^{(4)}(0)$ itself. The coefficient divides it by $4! = 24$.
+        es: Eso es el propio $f^{(4)}(0)$. El coeficiente lo divide por $4! = 24$.
+  hint:
+    en: Differentiate $\cos x$ four times, evaluate at 0, and divide by $4!$.
+    es: Deriva $\cos x$ cuatro veces, evalúa en 0 y divide por $4!$.
+  solution:
+    en: >-
+      $\cos' = -\sin$, $\cos'' = -\cos$, $\cos''' = \sin$ and $\cos'''' = \cos$, which is 1 at 0. The coefficient
+      is $1/4! = 1/24$, about {{cosC4}}.
+    es: >-
+      $\cos' = -\operatorname{sen}$, $\cos'' = -\cos$, $\cos''' = \operatorname{sen}$ y $\cos'''' = \cos$, que vale
+      1 en 0. El coeficiente es $1/4! = 1/24$, unos {{cosC4}}.
+
+- id: taylor-xi
+  kind: concept
+  type: truefalse
+  prompt:
+    en: In Lagrange's remainder, $R_n(x) = f^{(n+1)}(\xi)\,(x - a)^{n+1}/(n+1)!$, the point $\xi$ is the midpoint between $a$ and $x$.
+    es: En el resto de Lagrange, $R_n(x) = f^{(n+1)}(\xi)\,(x - a)^{n+1}/(n+1)!$, el punto $\xi$ es el punto medio entre $a$ y $x$.
+  answer: false
+  correct:
+    en: >-
+      Right. The derivation only proves that some $\xi$ between $a$ and $x$ works; it does not say which, and it
+      changes with $x$ and with $n$. That is why a guaranteed bound replaces $|f^{(n+1)}(\xi)|$ by an upper bound
+      for it on the whole interval.
+    es: >-
+      Correcto. La deducción solo prueba que algún $\xi$ entre $a$ y $x$ sirve; no dice cuál, y cambia con $x$ y
+      con $n$. Por eso una cota garantizada reemplaza $|f^{(n+1)}(\xi)|$ por una cota superior suya en todo el
+      intervalo.
+  incorrect:
+    en: >-
+      Nothing says where $\xi$ is: the mean value theorem only guarantees that some point between $a$ and $x$
+      works, and it changes with $x$ and with $n$. A guaranteed bound replaces $|f^{(n+1)}(\xi)|$ by an upper bound
+      for it on the whole interval.
+    es: >-
+      Nada dice dónde está $\xi$: el teorema del valor medio solo garantiza que algún punto entre $a$ y $x$ sirve,
+      y cambia con $x$ y con $n$. Una cota garantizada reemplaza $|f^{(n+1)}(\xi)|$ por una cota superior suya en
+      todo el intervalo.
+
+- id: taylor-bound-not-error
+  kind: interpretation
+  type: truefalse
+  prompt:
+    en: >-
+      For $\ln 1.5$, Lagrange's bound at order {{nBefore}} is {{boundBefore}}, above the target of
+      $5 \times 10^{-7}$. That proves the polynomial of order {{nBefore}} misses the target.
+    es: >-
+      Para $\ln 1{,}5$, la cota de Lagrange de orden {{nBefore}} es {{boundBefore}}, por encima del objetivo de
+      $5 \times 10^{-7}$. Eso prueba que el polinomio de orden {{nBefore}} no alcanza el objetivo.
+  answer: false
+  correct:
+    en: >-
+      Right. A bound is a ceiling for the error, not the error itself: a bound above the target proves nothing
+      either way. Here the true error at that order, {{errorBefore}}, does miss the target, but only computing it
+      could tell.
+    es: >-
+      Correcto. Una cota es un techo para el error, no el error mismo: una cota por encima del objetivo no prueba
+      nada, ni en un sentido ni en el otro. Aquí el error real en ese orden, {{errorBefore}}, sí queda por encima
+      del objetivo, pero solo calcularlo podía decirlo.
+  incorrect:
+    en: >-
+      A bound is a ceiling for the error, not the error itself. If the bound is above the target, the true error
+      may still be below it: the bound just cannot guarantee it. Here the true error at that order, {{errorBefore}},
+      happens to miss the target too, but only computing it could tell.
+    es: >-
+      Una cota es un techo para el error, no el error mismo. Si la cota está por encima del objetivo, el error real
+      aún puede estar por debajo: la cota simplemente no puede garantizarlo. Aquí el error real en ese orden,
+      {{errorBefore}}, también queda por encima del objetivo, pero solo calcularlo podía decirlo.
+
+# --- Lesson 3: how far a series reaches -------------------------------------------------------------------
+
+- id: taylor-ln-diverges
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The Taylor series of $\ln(1+x)$ about 0 has radius of convergence 1. What do its polynomials do at
+      $x = 1.5$ as the order grows?
+    es: >-
+      La serie de Taylor de $\ln(1+x)$ alrededor de 0 tiene radio de convergencia 1. ¿Qué hacen sus polinomios en
+      $x = 1{,}5$ a medida que crece el orden?
+  options:
+    - text:
+        en: They move away from $\ln 2.5$, and the error grows without limit.
+        es: Se alejan de $\ln 2{,}5$, y el error crece sin límite.
+      correct: true
+      feedback:
+        en: >-
+          Right. 1.5 is farther than $R = 1$ from the center, so the terms $1.5^k/k$ grow instead of shrinking. At
+          order 1 the error is {{logError1At15}}; at order 20 it is {{logError20At15}}.
+        es: >-
+          Correcto. 1,5 está más lejos que $R = 1$ del centro, así que los términos $1{,}5^k/k$ crecen en lugar de
+          achicarse. En orden 1 el error es {{logError1At15}}; en orden 20 es {{logError20At15}}.
+    - text:
+        en: They approach $\ln 2.5$, only more slowly than inside the interval.
+        es: Se acercan a $\ln 2{,}5$, solo que más despacio que dentro del intervalo.
+      feedback:
+        en: >-
+          Outside the interval of convergence the series does not converge at all: its terms, $\pm 1.5^k/k$, grow.
+          At order 1 the error is {{logError1At15}}; at order 20 it is {{logError20At15}}.
+        es: >-
+          Fuera del intervalo de convergencia la serie no converge en absoluto: sus términos, $\pm 1{,}5^k/k$,
+          crecen. En orden 1 el error es {{logError1At15}}; en orden 20 es {{logError20At15}}.
+    - text:
+        en: They approach some other number.
+        es: Se acercan a algún otro número.
+      feedback:
+        en: >-
+          A series whose terms grow cannot approach any number. Here the terms are $\pm 1.5^k/k$, and they grow: the
+          polynomials swing ever farther away.
+        es: >-
+          Una serie cuyos términos crecen no puede acercarse a ningún número. Aquí los términos son $\pm 1{,}5^k/k$,
+          y crecen: los polinomios oscilan cada vez más lejos.
+
+- id: taylor-radius-atan-1
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the radius of convergence of the Taylor series of $\arctan x$ about $a = 1$?
+    es: ¿Cuál es el radio de convergencia de la serie de Taylor de $\arctan x$ alrededor de $a = 1$?
+  answer: atanR1
+  tolerance: 0.02
+  correct:
+    en: >-
+      Right. The singularities of arctan are at $\pm i$, and the distance from 1 to either of them is
+      $\sqrt{1^2 + 1^2} = \sqrt2 \approx$ {{atanR1}}. The series about 1 converges for $x$ between $1 - \sqrt2$ and
+      $1 + \sqrt2$.
+    es: >-
+      Correcto. Las singularidades de arctan están en $\pm i$, y la distancia de 1 a cualquiera de ellas es
+      $\sqrt{1^2 + 1^2} = \sqrt2 \approx$ {{atanR1}}. La serie alrededor de 1 converge para $x$ entre $1 - \sqrt2$
+      y $1 + \sqrt2$.
+  mistakes:
+    - answer: atanR1ZeroMistake
+      feedback:
+        en: >-
+          That is the radius about 0, where the distance to $\pm i$ is 1. Moving the center to 1 changes the
+          distance: it is now $|1 - i| = \sqrt{1 + 1}$.
+        es: >-
+          Ese es el radio alrededor de 0, donde la distancia a $\pm i$ es 1. Mover el centro a 1 cambia la
+          distancia: ahora es $|1 - i| = \sqrt{1 + 1}$.
+  hint:
+    en: The radius is the distance, in the complex plane, from the center to the nearest point where arctan stops being analytic, $\pm i$.
+    es: El radio es la distancia, en el plano complejo, del centro al punto más cercano donde arctan deja de ser analítica, $\pm i$.
+  solution:
+    en: $R = |1 - i| = \sqrt{1^2 + 1^2} = \sqrt2 \approx$ {{atanR1}}.
+    es: $R = |1 - i| = \sqrt{1^2 + 1^2} = \sqrt2 \approx$ {{atanR1}}.
+
+- id: taylor-smooth-enough
+  kind: concept
+  type: truefalse
+  prompt:
+    en: >-
+      If a function has derivatives of every order at every point of the real line, its Taylor series about 0
+      converges to it for every real $x$.
+    es: >-
+      Si una función tiene derivadas de todos los órdenes en todos los puntos de la recta real, su serie de Taylor
+      alrededor de 0 converge a ella para todo $x$ real.
+  answer: false
+  correct:
+    en: >-
+      Right. $\arctan x$ has derivatives of every order everywhere on the real line, yet its series about 0
+      diverges for $|x| > 1$, because of the singularities at $\pm i$. And $e^{-1/x^2}$ is stranger still: its
+      series converges everywhere, but to 0, which is not the function.
+    es: >-
+      Correcto. $\arctan x$ tiene derivadas de todos los órdenes en toda la recta real, y aun así su serie
+      alrededor de 0 diverge para $|x| > 1$, por las singularidades en $\pm i$. Y $e^{-1/x^2}$ es todavía más
+      extraña: su serie converge en todas partes, pero a 0, que no es la función.
+  incorrect:
+    en: >-
+      Smoothness on the real line is not enough. $\arctan x$ has derivatives of every order everywhere, yet its
+      series about 0 diverges for $|x| > 1$, stopped by singularities at $\pm i$ in the complex plane. What decides
+      the radius is the nearest singularity, real or complex.
+    es: >-
+      Ser suave en la recta real no basta. $\arctan x$ tiene derivadas de todos los órdenes en todas partes, y aun
+      así su serie alrededor de 0 diverge para $|x| > 1$, frenada por singularidades en $\pm i$ en el plano
+      complejo. Lo que decide el radio es la singularidad más cercana, real o compleja.
+
+# --- Lesson 4: laboratory ---------------------------------------------------------------------------------
+
+- id: lab-log-outside
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run it: at $x = 1.5$, outside the interval of convergence, which polynomial is closer to
+      $\ln 2.5$, $T_1$ or $T_{20}$?
+    es: >-
+      Antes de ejecutarlo: en $x = 1{,}5$, fuera del intervalo de convergencia, ¿qué polinomio está más cerca de
+      $\ln 2{,}5$, $T_1$ o $T_{20}$?
+  options:
+    - text:
+        en: $T_1$, because outside the interval every new term makes things worse.
+        es: $T_1$, porque fuera del intervalo cada término nuevo empeora las cosas.
+      correct: true
+      feedback:
+        en: >-
+          Right. At $x = 1.5$ the error is {{logError1At15}} for $T_1$ and {{logError20At15}} for $T_{20}$. Inside
+          the interval more terms help; outside they hurt.
+        es: >-
+          Correcto. En $x = 1{,}5$ el error es {{logError1At15}} para $T_1$ y {{logError20At15}} para $T_{20}$.
+          Dentro del intervalo más términos ayudan; fuera, perjudican.
+    - text:
+        en: $T_{20}$, because more terms always mean a better approximation.
+        es: $T_{20}$, porque más términos siempre dan una mejor aproximación.
+      feedback:
+        en: >-
+          Only inside the interval of convergence. At $x = 1.5$ the terms grow, and the error goes from
+          {{logError1At15}} at order 1 to {{logError20At15}} at order 20.
+        es: >-
+          Solo dentro del intervalo de convergencia. En $x = 1{,}5$ los términos crecen, y el error pasa de
+          {{logError1At15}} en orden 1 a {{logError20At15}} en orden 20.
+    - text:
+        en: They are about equally close.
+        es: Están más o menos igual de cerca.
+      feedback:
+        en: >-
+          They are not: at $x = 1.5$ the error is {{logError1At15}} for $T_1$ and {{logError20At15}} for $T_{20}$.
+          Outside the interval each new term makes things worse.
+        es: >-
+          No lo están: en $x = 1{,}5$ el error es {{logError1At15}} para $T_1$ y {{logError20At15}} para $T_{20}$.
+          Fuera del intervalo cada término nuevo empeora las cosas.
+
+- id: lab-bound-gives-up
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      At $x = -0.6$ and order 20, Lagrange's bound for $\ln(1+x)$ is {{farBound}}, while the true error is
+      {{farError}}. What does that say?
+    es: >-
+      En $x = -0{,}6$ y orden 20, la cota de Lagrange para $\ln(1+x)$ es {{farBound}}, mientras que el error real
+      es {{farError}}. ¿Qué dice eso?
+  options:
+    - text:
+        en: The bound is valid but far too pessimistic, because it uses the largest derivative on the interval, which is huge near $-0.6$.
+        es: La cota es válida pero demasiado pesimista, porque usa la mayor derivada en el intervalo, que es enorme cerca de $-0{,}6$.
+      correct: true
+      feedback:
+        en: >-
+          Right. The bound replaces $f^{(21)}(\xi)$ by its largest size between $-0.6$ and 0, reached at
+          $\xi = -0.6$, where $1/(1 + \xi)^{21}$ is enormous. The true $\xi$ lies elsewhere, and the error is tiny:
+          the series converges here, as Cauchy's form of the remainder can prove.
+        es: >-
+          Correcto. La cota reemplaza $f^{(21)}(\xi)$ por su mayor tamaño entre $-0{,}6$ y 0, que se alcanza en
+          $\xi = -0{,}6$, donde $1/(1 + \xi)^{21}$ es enorme. El verdadero $\xi$ está en otra parte, y el error es
+          diminuto: la serie converge ahí, como puede probar la forma de Cauchy del resto.
+    - text:
+        en: The series diverges at $x = -0.6$.
+        es: La serie diverge en $x = -0{,}6$.
+      feedback:
+        en: >-
+          It converges: $-0.6$ is inside the interval, $|x| < 1$, and the true error is {{farError}}. It is the
+          bound that fails to show it, because it uses the largest derivative on the interval.
+        es: >-
+          Converge: $-0{,}6$ está dentro del intervalo, $|x| < 1$, y el error real es {{farError}}. Es la cota la que
+          no logra mostrarlo, porque usa la mayor derivada en el intervalo.
+    - text:
+        en: One of the two numbers must be computed wrongly.
+        es: Uno de los dos números tiene que estar mal calculado.
+      feedback:
+        en: >-
+          Both are right. The bound is a guaranteed ceiling, and here a very loose one: it uses the largest
+          derivative between $-0.6$ and 0, at $-0.6$. The true error, {{farError}}, is far below it.
+        es: >-
+          Los dos están bien. La cota es un techo garantizado, y aquí uno muy holgado: usa la mayor derivada entre
+          $-0{,}6$ y 0, en $-0{,}6$. El error real, {{farError}}, está muy por debajo.
+
+- id: lab-arctan-center
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      With the center at $a = 0.5$, where will the interval of convergence of the arctan series end on the right?
+      Predict it before you load the setup.
+    es: >-
+      Con el centro en $a = 0{,}5$, ¿dónde terminará por la derecha el intervalo de convergencia de la serie de
+      arctan? Predícelo antes de cargar la configuración.
+  answer: atanTo
+  tolerance: 0.02
+  correct:
+    en: >-
+      Right. The distance from 0.5 to $\pm i$ is $\sqrt{1 + 0.5^2} =$ {{atanR}}, so the interval runs from
+      {{atanFrom}} to {{atanTo}}.
+    es: >-
+      Correcto. La distancia de 0,5 a $\pm i$ es $\sqrt{1 + 0{,}5^2} =$ {{atanR}}, así que el intervalo va de
+      {{atanFrom}} a {{atanTo}}.
+  mistakes:
+    - answer: atanToOldRadiusMistake
+      feedback:
+        en: >-
+          You kept the radius of the series about 0, which is 1. Moving the center changes the distance to
+          $\pm i$: it is now $\sqrt{1 + 0.5^2}$.
+        es: >-
+          Mantuviste el radio de la serie alrededor de 0, que es 1. Mover el centro cambia la distancia a $\pm i$:
+          ahora es $\sqrt{1 + 0{,}5^2}$.
+    - answer: atanToRadiusOnlyMistake
+      feedback:
+        en: That is the radius, $\sqrt{1 + 0.5^2}$. The interval is centered on $a = 0.5$, so its right end is $a + R$.
+        es: Ese es el radio, $\sqrt{1 + 0{,}5^2}$. El intervalo está centrado en $a = 0{,}5$, así que su extremo derecho es $a + R$.
+  hint:
+    en: Find the distance from 0.5 to $i$ in the complex plane. The interval runs from $a - R$ to $a + R$.
+    es: Calcula la distancia de 0,5 a $i$ en el plano complejo. El intervalo va de $a - R$ a $a + R$.
+  solution:
+    en: $R = |0.5 - i| = \sqrt{0.5^2 + 1} =$ {{atanR}}, and the right end is $a + R =$ {{atanTo}}.
+    es: $R = |0{,}5 - i| = \sqrt{0{,}5^2 + 1} =$ {{atanR}}, y el extremo derecho es $a + R =$ {{atanTo}}.
+
+# --- Final assessment ----------------------------------------------------------------------------------------
+
+- id: final-sqrt-t2
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: Use the Taylor polynomial of order 2 of $\sqrt{1 + x}$ about 0 to estimate $\sqrt{1.2}$.
+    es: Usa el polinomio de Taylor de orden 2 de $\sqrt{1 + x}$ alrededor de 0 para estimar $\sqrt{1{,}2}$.
+  answer: sqrtT2
+  tolerance: 0.001
+  correct:
+    en: >-
+      Right. $f(0) = 1$, $f'(0) = 1/2$ and $f''(0) = -1/4$, so $T_2(x) = 1 + x/2 - x^2/8$ and
+      $T_2(0.2) =$ {{sqrtT2}}. The true value is {{sqrt12}}.
+    es: >-
+      Correcto. $f(0) = 1$, $f'(0) = 1/2$ y $f''(0) = -1/4$, así que $T_2(x) = 1 + x/2 - x^2/8$ y
+      $T_2(0{,}2) =$ {{sqrtT2}}. El valor real es {{sqrt12}}.
+  mistakes:
+    - answer: sqrtT1Mistake
+      feedback:
+        en: That is $T_1(0.2) = 1 + 0.2/2$. Order 2 adds the term $-x^2/8$.
+        es: Eso es $T_1(0{,}2) = 1 + 0{,}2/2$. El orden 2 agrega el término $-x^2/8$.
+    - answer: sqrtSignMistake
+      feedback:
+        en: >-
+          Check the sign of the $x^2$ term: $f''(x) = -\tfrac14(1+x)^{-3/2}$ is negative, because the square root
+          bends downward. $T_2(x) = 1 + x/2 - x^2/8$.
+        es: >-
+          Revisa el signo del término en $x^2$: $f''(x) = -\tfrac14(1+x)^{-3/2}$ es negativa, porque la raíz
+          cuadrada se curva hacia abajo. $T_2(x) = 1 + x/2 - x^2/8$.
+  hint:
+    en: Compute $f(0)$, $f'(0)$ and $f''(0)$ for $f(x) = (1+x)^{1/2}$, then $T_2(x) = f(0) + f'(0)\,x + \tfrac12 f''(0)\,x^2$.
+    es: Calcula $f(0)$, $f'(0)$ y $f''(0)$ para $f(x) = (1+x)^{1/2}$; luego $T_2(x) = f(0) + f'(0)\,x + \tfrac12 f''(0)\,x^2$.
+  solution:
+    en: >-
+      $f' = \tfrac12(1+x)^{-1/2}$ and $f'' = -\tfrac14(1+x)^{-3/2}$, so $T_2(x) = 1 + \tfrac{x}{2} - \tfrac{x^2}{8}$
+      and $T_2(0.2) = 1 + 0.1 - 0.005 =$ {{sqrtT2}}.
+    es: >-
+      $f' = \tfrac12(1+x)^{-1/2}$ y $f'' = -\tfrac14(1+x)^{-3/2}$, así que $T_2(x) = 1 + \tfrac{x}{2} - \tfrac{x^2}{8}$
+      y $T_2(0{,}2) = 1 + 0{,}1 - 0{,}005 =$ {{sqrtT2}}.
+
+- id: final-ln-order
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      Lagrange's bound for $\ln(1+x)$ about 0 at $x = 1/2$ is $(1/2)^{n+1}/(n+1)$. What is the smallest order $n$
+      that guarantees an error below $10^{-3}$?
+    es: >-
+      La cota de Lagrange para $\ln(1+x)$ alrededor de 0 en $x = 1/2$ es $(1/2)^{n+1}/(n+1)$. ¿Cuál es el menor
+      orden $n$ que garantiza un error menor que $10^{-3}$?
+  answer: lnOrder3
+  correct:
+    en: >-
+      Right. At order {{lnOrder3}} the bound is {{lnBoundOrder3}}, below $10^{-3}$; one order earlier it is
+      {{lnBoundBeforeOrder3}}, still above.
+    es: >-
+      Correcto. En orden {{lnOrder3}} la cota es {{lnBoundOrder3}}, menor que $10^{-3}$; un orden antes es
+      {{lnBoundBeforeOrder3}}, todavía mayor.
+  mistakes:
+    - answer: lnOrder3OffByOneMistake
+      feedback:
+        en: >-
+          You used $(1/2)^n/n$. The remainder after the term of order $n$ starts at power $n + 1$, so the bound is
+          $(1/2)^{n+1}/(n+1)$.
+        es: >-
+          Usaste $(1/2)^n/n$. El resto después del término de orden $n$ empieza en la potencia $n + 1$, así que la
+          cota es $(1/2)^{n+1}/(n+1)$.
+  hint:
+    en: Try $n = 5, 6, 7, \ldots$ in $(1/2)^{n+1}/(n+1)$ and stop at the first value below $10^{-3}$.
+    es: Prueba $n = 5, 6, 7, \ldots$ en $(1/2)^{n+1}/(n+1)$ y detente en el primer valor menor que $10^{-3}$.
+  solution:
+    en: >-
+      Order {{lnOrder3}} gives {{lnBoundOrder3}}, and the order before it {{lnBoundBeforeOrder3}}, so the smallest
+      order is {{lnOrder3}}.
+    es: >-
+      El orden {{lnOrder3}} da {{lnBoundOrder3}}, y el orden anterior {{lnBoundBeforeOrder3}}, así que el menor
+      orden es {{lnOrder3}}.
+
+- id: final-radius-rule
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: What decides the radius of convergence of the Taylor series of $\ln(1+x)$, $\arctan x$ or $1/(1-x)$ about a point $a$?
+    es: ¿Qué decide el radio de convergencia de la serie de Taylor de $\ln(1+x)$, $\arctan x$ o $1/(1-x)$ alrededor de un punto $a$?
+  options:
+    - text:
+        en: The distance from $a$ to the nearest point of the complex plane where the function stops being analytic.
+        es: La distancia de $a$ al punto más cercano del plano complejo donde la función deja de ser analítica.
+      correct: true
+      feedback:
+        en: >-
+          Right. For $\ln(1+x)$ that point is $-1$, for $1/(1-x)$ it is 1, and for $\arctan x$ it is $\pm i$, off
+          the real line. The series converges in the largest disc around $a$ that avoids them.
+        es: >-
+          Correcto. Para $\ln(1+x)$ ese punto es $-1$, para $1/(1-x)$ es 1, y para $\arctan x$ es $\pm i$, fuera de
+          la recta real. La serie converge en el disco más grande alrededor de $a$ que los evita.
+    - text:
+        en: The distance from $a$ to the nearest point of the real line where the function is not defined.
+        es: La distancia de $a$ al punto más cercano de la recta real donde la función no está definida.
+      feedback:
+        en: >-
+          That works for $\ln(1+x)$ and $1/(1-x)$, but not for $\arctan x$, which is defined and smooth on the whole
+          real line and still has $R = 1$ about 0. The singularities that count may be complex: $\pm i$ for arctan.
+        es: >-
+          Eso funciona para $\ln(1+x)$ y $1/(1-x)$, pero no para $\arctan x$, que está definida y es suave en toda
+          la recta real y aun así tiene $R = 1$ alrededor de 0. Las singularidades que cuentan pueden ser
+          complejas: $\pm i$ para arctan.
+    - text:
+        en: How many derivatives the function has at $a$.
+        es: Cuántas derivadas tiene la función en $a$.
+      feedback:
+        en: >-
+          All three have derivatives of every order at every point where they are smooth, and their radii still
+          differ. What decides is the distance to the nearest singularity in the complex plane.
+        es: >-
+          Las tres tienen derivadas de todos los órdenes en cada punto donde son suaves, y aun así sus radios
+          difieren. Lo que decide es la distancia a la singularidad más cercana en el plano complejo.
+    - text:
+        en: The order of the polynomial.
+        es: El orden del polinomio.
+      feedback:
+        en: >-
+          The radius belongs to the series, not to one polynomial: it says for which $x$ the polynomials converge as
+          the order grows. It is the distance from $a$ to the nearest singularity in the complex plane.
+        es: >-
+          El radio es de la serie, no de un polinomio: dice para qué $x$ convergen los polinomios a medida que crece
+          el orden. Es la distancia de $a$ a la singularidad más cercana en el plano complejo.
+
+- id: final-geometric-radius
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the radius of convergence of the Taylor series of $1/(1-x)$ about $a = 0.5$?
+    es: ¿Cuál es el radio de convergencia de la serie de Taylor de $1/(1-x)$ alrededor de $a = 0{,}5$?
+  answer: geomR05
+  correct:
+    en: >-
+      Right. $1/(1-x)$ blows up at $x = 1$, and it has no other singularity, so $R = |1 - 0.5| =$ {{geomR05}}: the
+      series about 0.5 converges only between 0 and 1.
+    es: >-
+      Correcto. $1/(1-x)$ explota en $x = 1$, y no tiene otra singularidad, así que $R = |1 - 0{,}5| =$
+      {{geomR05}}: la serie alrededor de 0,5 converge solo entre 0 y 1.
+  mistakes:
+    - answer: geomR05ZeroMistake
+      feedback:
+        en: That is the radius about 0. About $a = 0.5$ the singularity at $x = 1$ is only half as far.
+        es: Ese es el radio alrededor de 0. Alrededor de $a = 0{,}5$ la singularidad en $x = 1$ está a la mitad de distancia.
+  hint:
+    en: Where does $1/(1-x)$ stop being analytic? Measure the distance from $a$ to that point.
+    es: ¿Dónde deja de ser analítica $1/(1-x)$? Mide la distancia de $a$ a ese punto.
+  solution:
+    en: The only singularity is the pole at $x = 1$, so $R = |1 - 0.5| =$ {{geomR05}}.
+    es: La única singularidad es el polo en $x = 1$, así que $R = |1 - 0{,}5| =$ {{geomR05}}.
+
+- id: final-lagrange-meaning
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: At a point $x$, Lagrange's bound for $T_n$ is $10^{-4}$. What does that guarantee?
+    es: En un punto $x$, la cota de Lagrange para $T_n$ es $10^{-4}$. ¿Qué garantiza eso?
+  options:
+    - text:
+        en: That $|f(x) - T_n(x)| \le 10^{-4}$, although the true error may be much smaller.
+        es: Que $|f(x) - T_n(x)| \le 10^{-4}$, aunque el error real puede ser mucho menor.
+      correct: true
+      feedback:
+        en: >-
+          Right. The bound is a ceiling that holds for sure, because it uses the worst possible size of
+          $f^{(n+1)}$ between $a$ and $x$. The true error can be far below it, as the laboratory showed at $x = -0.6$.
+        es: >-
+          Correcto. La cota es un techo que se cumple con seguridad, porque usa el peor tamaño posible de
+          $f^{(n+1)}$ entre $a$ y $x$. El error real puede estar muy por debajo, como mostró el laboratorio en
+          $x = -0{,}6$.
+    - text:
+        en: That $|f(x) - T_n(x)| = 10^{-4}$ exactly.
+        es: Que $|f(x) - T_n(x)| = 10^{-4}$ exactamente.
+      feedback:
+        en: >-
+          The bound uses the worst possible size of $f^{(n+1)}$ on the interval, not its value at the unknown
+          $\xi$. It is a ceiling: the true error is at most $10^{-4}$, and it may be much smaller.
+        es: >-
+          La cota usa el peor tamaño posible de $f^{(n+1)}$ en el intervalo, no su valor en el $\xi$ desconocido.
+          Es un techo: el error real es como mucho $10^{-4}$, y puede ser mucho menor.
+    - text:
+        en: That the series converges at $x$.
+        es: Que la serie converge en $x$.
+      feedback:
+        en: >-
+          A small bound at one order says nothing about the limit as $n$ grows. Convergence is decided by the
+          radius of convergence, and the bound can even grow with $n$ where the series converges, as it does at
+          $x = -0.6$ for $\ln(1+x)$.
+        es: >-
+          Una cota pequeña en un orden no dice nada del límite cuando $n$ crece. La convergencia la decide el radio
+          de convergencia, y la cota puede incluso crecer con $n$ donde la serie converge, como pasa en
+          $x = -0{,}6$ para $\ln(1+x)$.
+    - text:
+        en: Nothing, unless $\xi$ is known.
+        es: Nada, a menos que se conozca $\xi$.
+      feedback:
+        en: >-
+          Not knowing $\xi$ is exactly what the bound works around: it replaces $|f^{(n+1)}(\xi)|$ by an upper bound
+          for it on the whole interval. The guarantee $|f(x) - T_n(x)| \le 10^{-4}$ holds wherever $\xi$ is.
+        es: >-
+          No conocer $\xi$ es justo lo que la cota resuelve: reemplaza $|f^{(n+1)}(\xi)|$ por una cota superior suya
+          en todo el intervalo. La garantía $|f(x) - T_n(x)| \le 10^{-4}$ se cumple esté donde esté $\xi$.
+
+- id: final-entire
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: The Taylor series of $e^x$ about 0 converges to $e^x$ for every real $x$, however far from 0.
+    es: La serie de Taylor de $e^x$ alrededor de 0 converge a $e^x$ para todo $x$ real, por lejos que esté de 0.
+  answer: true
+  correct:
+    en: >-
+      Right. $e^x$ has no singularity anywhere in the complex plane, so its radius of convergence is infinite. Far
+      from 0 the series needs many terms, because $x^k/k!$ first grows and only then shrinks, but it always gets
+      there.
+    es: >-
+      Correcto. $e^x$ no tiene ninguna singularidad en el plano complejo, así que su radio de convergencia es
+      infinito. Lejos de 0 la serie necesita muchos términos, porque $x^k/k!$ primero crece y solo después se
+      achica, pero siempre llega.
+  incorrect:
+    en: >-
+      It does converge everywhere: $e^x$ has no singularity anywhere in the complex plane, so $R$ is infinite. Far
+      from 0 the series only needs many terms, because $x^k/k!$ grows for a while before the factorial wins.
+    es: >-
+      Sí converge en todas partes: $e^x$ no tiene ninguna singularidad en el plano complejo, así que $R$ es
+      infinito. Lejos de 0 la serie solo necesita muchos términos, porque $x^k/k!$ crece un rato antes de que gane
+      el factorial.
+
+- id: final-ln-coefficient
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the coefficient of $x^5$ in the Taylor series of $\ln(1+x)$ about 0? Give it as a decimal number.
+    es: ¿Cuál es el coeficiente de $x^5$ en la serie de Taylor de $\ln(1+x)$ alrededor de 0? Dalo como número decimal.
+  answer: lnC5
+  correct:
+    en: >-
+      Right. $f^{(5)}(x) = 4!/(1+x)^5$, so $f^{(5)}(0)/5! = 4!/5! = 1/5$. The series is
+      $x - x^2/2 + x^3/3 - x^4/4 + x^5/5 - \cdots$
+    es: >-
+      Correcto. $f^{(5)}(x) = 4!/(1+x)^5$, así que $f^{(5)}(0)/5! = 4!/5! = 1/5$. La serie es
+      $x - x^2/2 + x^3/3 - x^4/4 + x^5/5 - \cdots$
+  mistakes:
+    - answer: lnC5SignMistake
+      feedback:
+        en: Check the sign. The series alternates starting with $+x$, so the odd powers have $+$ signs, $+x^5/5$.
+        es: Revisa el signo. La serie alterna empezando con $+x$, así que las potencias impares llevan signo $+$, $+x^5/5$.
+    - answer: lnC5NoFactorialMistake
+      feedback:
+        en: That is $f^{(5)}(0) = 4! = 24$ itself. The coefficient divides it by $5! = 120$.
+        es: Eso es el propio $f^{(5)}(0) = 4! = 24$. El coeficiente lo divide por $5! = 120$.
+  hint:
+    en: The $k$-th derivative of $\ln(1+x)$ is $(-1)^{k-1}(k-1)!/(1+x)^k$. Divide its value at 0 by $k!$.
+    es: La derivada $k$-ésima de $\ln(1+x)$ es $(-1)^{k-1}(k-1)!/(1+x)^k$. Divide su valor en 0 por $k!$.
+  solution:
+    en: $\dfrac{f^{(5)}(0)}{5!} = \dfrac{4!}{5!} = \dfrac15$, that is, 0.2.
+    es: $\dfrac{f^{(5)}(0)}{5!} = \dfrac{4!}{5!} = \dfrac15$, es decir, 0,2.

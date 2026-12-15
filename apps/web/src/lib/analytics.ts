@@ -15,7 +15,7 @@ export function analyticsWebsiteId(env: { NEXT_PUBLIC_ANALYTICS_WEBSITE_ID?: str
 type EventData = Record<string, string | number>;
 
 /** Sends an event if the script is loaded; does nothing otherwise (previews, local runs, blocked script). */
-export function track(event: "play" | "preset", data: EventData): void {
+export function track(event: "play" | "preset" | "experiment", data: EventData): void {
   if (typeof window === "undefined") return;
   (window as unknown as { umami?: { track: (event: string, data?: EventData) => void } }).umami?.track(event, data);
 }

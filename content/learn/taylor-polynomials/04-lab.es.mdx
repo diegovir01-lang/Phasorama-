@@ -1,0 +1,110 @@
+{/* Polinomios de Taylor, lección 4: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El panel grande muestra una función $f$ en tinta oscura y su polinomio de Taylor $T_n$ en azul. La animación empieza con $T_0$, una constante, y agrega un término a la vez hasta el orden elegido, <Value of="logOrder" /> en el primer ejemplo: cada orden se mantiene un momento y luego crece el término siguiente. El punto marca el centro $a$, desde donde se construye el polinomio, y la franja sombreada es el intervalo de convergencia.
+
+Debajo, el panel del error grafica log₁₀|f(x) − Tₙ(x)|: cada paso de uno hacia abajo es un dígito correcto más. La curva punteada es la cota de Lagrange, un techo garantizado para ese error, que se dibuja mientras se mantiene un orden entero. El cuadro pequeño es el plano complejo: las cruces son los puntos donde $f$ deja de ser analítica (sus singularidades), y el círculo va del centro a la más cercana.
+
+Bajo los controles, la tabla de **resultados** mide el polinomio del orden elegido en un punto $x$, que se mueve con su propio deslizador: $f(x)$, $T_n(x)$, el error real $|f(x) - T_n(x)|$, la cota de Lagrange, el radio de convergencia $R$ y si $x$ está dentro del intervalo de convergencia. El punto empieza a medio camino del borde del intervalo, o a distancia 1 del centro cuando la serie converge en todas partes.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento carga una configuración en el laboratorio. Haz primero la predicción; luego ejecútalo y compara.
+
+<Experiment n={1} title="Dentro y fuera" preset="log">
+
+$\ln(1+x)$ alrededor de 0, hasta el orden <Value of="logOrder" />. Su radio de convergencia es 1, fijado por la singularidad en $x = -1$.
+
+<KnowledgeCheck id="lab-log-outside" />
+
+- **Observa.** Dentro de la franja los polinomios se acercan a la curva, y el error baja hacia el piso del panel del error. Pasado $x = 1$ se alejan, y el error crece con el orden. Mueve el punto $x$ de los resultados a 1,5: con orden <Value of="logOrder" /> el error es de unos <Value of="logError20At15" />; pon $n$ en 1 y baja a <Value of="logError1At15" />.
+- **Explica.** Fuera del intervalo los términos $x^k/k$ crecen, así que cada uno que se agrega aleja más el polinomio de la función.
+
+</Experiment>
+
+<Experiment n={2} title="Un número garantizado de dígitos" preset="log" params={{ order: 16 }}>
+
+El ejemplo resuelto de la lección 2, ejecutado: $\ln 1{,}5$ a partir del polinomio de orden <Value of="nNeeded" />, con los resultados en $x = 0{,}5$, donde empieza el punto.
+
+- **Predice.** Lección 2: con este orden la cota es menor que $5 \times 10^{-7}$, así que el polinomio tiene garantizados seis decimales correctos.
+- **Observa.** Los resultados dan una cota de <Value of="boundAt" /> y un error real de <Value of="errorAt" />. Ahora pon $n$ en <Value of="nBefore" />: la cota sube a <Value of="boundBefore" />, y el error real a <Value of="errorBefore" />, esta vez por encima del objetivo.
+- **Explica.** Cerca del centro la cota es ajustada: sobrestima el error, pero no por mucho. Si un orden menos también serviría, solo el error real puede decirlo.
+
+</Experiment>
+
+<Experiment n={3} title="Cuando la cota se rinde" preset="log">
+
+La misma serie, ahora al otro lado del centro.
+
+- **Predice.** Lección 3: a la izquierda de $x = -1/2$, la cota de Lagrange crece con el orden aunque la serie converge.
+- **Observa.** Mueve el punto $x$ a −0,6. Con orden <Value of="logOrder" /> los resultados dan una cota de <Value of="farBound" />, mientras que el error real es <Value of="farError" />. Baja el orden y mira cómo la cota se achica mientras el error real crece.
+
+<KnowledgeCheck id="lab-bound-gives-up" />
+
+- **Explica.** La cota le cobra a cada punto la mayor derivada entre −0,6 y 0, que se alcanza en el propio −0,6. El error real lo fijan los términos de la serie, que se achican como $0{,}6^k$.
+
+</Experiment>
+
+<Experiment n={4} title="Singularidades que no se ven" preset="arctan">
+
+$\arctan x$ alrededor de 0, una función suave en toda la recta real.
+
+- **Predice.** Lección 3: las singularidades en $\pm i$ fijan $R = 1$, así que los polinomios deberían fallar pasado $|x| = 1$, igual que los del logaritmo pasado $x = 1$.
+- **Observa.** La franja termina en $\pm 1$, y en el plano complejo el círculo llega a las dos cruces en $\pm i$. Mueve el punto $x$ a 1,5: los resultados dicen que está fuera del intervalo, y subir el orden hace el error más grande, no más chico, aunque la curva de $\arctan x$ no muestra nada especial ahí.
+- **Explica.** La serie se detiene donde un disco alrededor del centro encuentra la singularidad más cercana, y aquí esa singularidad está fuera de la recta real.
+
+</Experiment>
+
+<Experiment n={5} title="Mover el centro" preset="arctan" params={{ center: 0.5 }}>
+
+La misma función, con el centro movido a $a = 0{,}5$. Predice primero.
+
+<KnowledgeCheck id="lab-arctan-center" />
+
+- **Observa.** La distancia a $\pm i$ pasa a ser $\sqrt{1 + a^2} =$ <Value of="atanR" />, y la franja ahora va de <Value of="atanFrom" /> a <Value of="atanTo" />: se movió con el centro y se ensanchó. Los resultados muestran el mismo radio.
+- **Explica.** Las singularidades se quedaron donde estaban, pero el centro se movió: el radio es la distancia entre ellos.
+
+</Experiment>
+
+<Experiment n={6} title="Ninguna singularidad" preset="sine">
+
+$\operatorname{sen} x$ alrededor de 0, hasta el orden 15.
+
+- **Predice.** El seno no tiene singularidades, así que su serie debería converger para todo $x$, por lejos que esté de 0.
+- **Observa.** La franja cubre todo el gráfico, y el plano complejo no indica ninguna singularidad. Lejos de 0 los polinomios necesitan muchos términos, pero terminan alcanzando a la función en todas partes: en $x = 1$, donde empieza el punto, el orden 15 ya está a menos de <Value of="sineError" />.
+- **Explica.** Los términos $x^k/k!$ pueden crecer un rato, pero el factorial siempre gana.
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+Lo que este laboratorio deja fuera:
+
+- El centro $a$ va de $-0{,}9$ a $0{,}9$, para que todas las funciones estén definidas y sean suaves allí, y el orden llega hasta $20$.
+- El computador guarda unas 16 cifras significativas. Donde el error verdadero es más pequeño que eso, cerca del centro y con orden alto, f − Tₙ es solo redondeo, y el panel del error lo muestra apoyado en su piso. La tabla de resultados lo hace mejor: cerca del centro suma los términos omitidos en lugar de restar, así que su error real sigue siendo correcto muy por debajo de ese piso.
+- Mientras crece un término nuevo, la curva no es un polinomio de Taylor: es $T_n$ más una fracción del término siguiente. Por eso la cota de Lagrange solo se dibuja para órdenes enteros.
+- La cota de Lagrange usa una cota superior de $|f^{(n+1)}|$ entre $a$ y $x$ (para el seno y el coseno, simplemente 1). Es una garantía, no una estimación, y puede ser demasiado pesimista, como muestra el experimento 3.
+
+</Assumptions>
+
+<Checks>
+
+## Cómo lo verificamos
+
+Estas pruebas se ejecutan automáticamente con cada cambio de esta simulación, y solo publicamos un cambio cuando las pasa todas.
+
+- Los coeficientes de las siete funciones, en cinco centros y hasta el orden 20, coinciden con derivadas exactas calculadas por SymPy (con 50 dígitos) dentro de $10^{-14}$.
+- El radio de convergencia coincide, con un error menor que el 4 %, con el criterio de la raíz aplicado a los coeficientes de órdenes 300 a 400.
+- En 21 puntos para cada función y tres centros, $T_1$, $T_5$ y $T_{20}$ coinciden con los valores de 50 dígitos de mpmath dentro de $10^{-14}$ del tamaño de sus términos.
+- Dentro de la mitad del radio de convergencia, donde el reproductor suma los términos omitidos, el error real que informa coincide con mpmath dentro de $10^{-14}$ de sí mismo, incluso donde es tan pequeño como $10^{-21}$.
+- La cota de Lagrange se cumple en más de 10 000 puntos, en cada orden de 0 a 20, y de nuevo con aritmética de 50 dígitos.
+- Los mismos ajustes siempre dibujan los mismos fotogramas: se guarda y se compara una huella de cada ejemplo.
+
+</Checks>

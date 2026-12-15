@@ -1,0 +1,110 @@
+{/* The simple pendulum, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+Two pendulums start from the same place. The solid one follows the full equation of motion, $\ddot\theta = -(g/L)\sin\theta - \gamma\dot\theta$. The dashed one, with the hollow bob, is its **small-angle twin**: it follows the same equation with $\sin\theta$ replaced by $\theta$. The bars under them show the kinetic energy K, the potential energy U and their sum E, each as a fraction of the starting energy.
+
+The middle panel plots the angle $\theta$ against time. The bottom panel is the **phase plane**: the angle across and the angular velocity up. Each faint curve is a path of constant energy. The closed ovals are swings, the wavy lines at the top and bottom are turns over the top, and the curve between them, which runs through the upright position, is the separatrix of lesson 4.
+
+The vertical axis of the phase plane, $\omega$, is the angular velocity $\dot\theta$: how fast the angle is changing at each instant. The starting control $\omega(0)$ sets its value at the start. It is not the angular frequency $\omega_0 = \sqrt{g/L}$ of lesson 3, which is a fixed property of the pendulum.
+
+Under the controls, the **results** table puts each prediction of the theory beside what the simulation measures: the small-angle period $T_0$, the exact period $4\sqrt{L/g}\,K(m)$, the period measured on the run (the time between two downward crossings of $\theta = 0$), the same two for the twin, and how much of the energy is left.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment loads a setup into the laboratory. Make the prediction first, then run it and compare.
+
+<Experiment n={1} title="A small swing" preset="small">
+
+A pendulum 1 m long released from rest at 10°.
+
+- **Predict.** Lesson 3 gives $T_0 =$ <Value of="T0" />. Lesson 4 says the exact period is longer by <Value of="error10" />: <Value of="T10" />.
+- **Observe.** Compare the measured period with the exact one in the results table, and watch the two pendulums: over the <Value of="smallRun" /> of the run, the twin barely drifts from the real one.
+- **Explain.** At 10° the approximation $\sin\theta \approx \theta$ is so good that the two models are hard to tell apart. This is the regime of a pendulum clock.
+
+</Experiment>
+
+<Experiment n={2} title="Four times as long" preset="small" params={{ L: 4 }}>
+
+The same swing on a string 4 m long. Predict first.
+
+<KnowledgeCheck id="lab-four-meters" />
+
+- **Observe.** The measured period in the results table, against your prediction.
+- **Explain.** $T_0 \propto \sqrt{L}$: four times the length, twice the period. The mass never entered, and the laboratory does not even ask for it.
+
+</Experiment>
+
+<Experiment n={3} title="On the Moon" preset="small" params={{ g: 1.62 }}>
+
+The 1 m pendulum where $g =$ <Value of="gMoon" />.
+
+- **Predict.** In lesson 4 you found $T_0 =$ <Value of="T0Moon" />, <Value of="moonRatio" /> times the Earth's.
+- **Observe.** Compare the measured period with that prediction. Then raise $g$ with its slider and watch the period shrink.
+- **Explain.** A weaker pull brings the bob back more gently: $T_0 \propto 1/\sqrt{g}$.
+
+</Experiment>
+
+<Experiment n={4} title="Large swings" preset="large" start={{ theta0: 90 }}>
+
+Released from rest with the string horizontal, at 90°.
+
+- **Predict.** Lesson 4 gives the exact period, <Value of="T90" />, <Value of="ratio90" /> times $T_0$.
+- **Observe.** The results table shows the exact and the measured period side by side. Then choose the <Preset name="large" /> preset, which starts at 170°: the twin now completes more than two swings while the real pendulum completes one, and the exact period is <Value of="T170" />.
+- **Explain.** Near the top, $\sin\theta$ is far below $\theta$: the real pendulum is pulled back much more weakly than its twin, and it lingers up there. The closer the start is to 180°, the longer it lingers.
+
+</Experiment>
+
+<Experiment n={5} title="Swing or spin" preset="swing-or-spin">
+
+Two pendulums start at the bottom, one pushed at <Value of="push1" /> and the other at <Value of="push2" />. Predict what each does.
+
+<KnowledgeCheck id="lab-swing-or-spin" />
+
+- **Observe.** In the phase plane, one path closes into an oval and the other runs off as a wavy line; the separatrix passes between them.
+- **Explain.** The energy needed to reach the top sets a threshold, $\omega = 2\sqrt{g/L} =$ <Value of="separatrixSpeed" />. Below it the pendulum swings, above it it turns over, and a tiny change in the push near the threshold changes the motion completely.
+
+</Experiment>
+
+<Experiment n={6} title="Damping" preset="damped">
+
+A pendulum released at 120° with damping $\gamma =$ <Value of="dampedGamma" />: a friction force proportional to the angular velocity.
+
+<KnowledgeCheck id="lab-damped-twin" />
+
+- **Observe.** The energy bars shrink, and in the phase plane the path crosses the energy curves inward and spirals toward the bottom. The results table gives the energy left at the end of the run, and the twin's measured period beside its theory, $2\pi/\sqrt{g/L - \gamma^2/4}$.
+- **Explain.** Damping takes energy out on every swing, so the amplitude decays. For the real pendulum the period changes as the amplitude shrinks, so it has no single exact formula; for the twin it does.
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+What this laboratory leaves out:
+
+- The rod is rigid and massless and the bob is a point. A real pendulum's rod and bob have their own moment of inertia, which makes the period a little longer.
+- Damping is proportional to the angular velocity. Air drag on a fast bob grows more like the square of the speed, and friction at the pivot behaves differently again.
+- Gravity is uniform and the pivot stays still. A pivot that is shaken can make the motion chaotic; that is a different simulation.
+- The computer solves the equation in small fixed steps (the fourth-order Runge–Kutta method, <Value of="presetStep" /> per step in the presets). The error this adds is far too small to see; the checks below measure it.
+
+</Assumptions>
+
+<Checks>
+
+## How we tested this
+
+These checks run automatically on every change to this simulation, and we publish a change only when it passes all of them.
+
+- With $\sin\theta$ replaced by $\theta$, the simulation matches the exact solution of the linear equation to within $10^{-9}$ of the largest angle, with light, critical and heavy damping.
+- The full equation matches an independent, high-accuracy solver (SciPy's DOP853 at a tolerance of $10^{-12}$) to within $10^{-9}$ of the largest value, for a damped swing and for a spin over the top.
+- The period measured in the simulation matches $4\sqrt{L/g}\,K(m)$ to within one part in $10^{8}$, for amplitudes from 1° to 179.9°.
+- Without damping, the energy changes by less than one part in $10^{9}$ over 100 seconds.
+- Halving the time step divides the error by about 16, as a fourth-order method should.
+- The same settings always draw the same frames: a fingerprint of every preset is stored and compared.
+
+</Checks>

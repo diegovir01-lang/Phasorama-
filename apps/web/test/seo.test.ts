@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SIM_PAGES } from "../src/content/sim-pages";
+import { learnPages } from "../src/lib/learn/catalog";
 import { robotsFor, robotsTxt, SITE_URL } from "../src/lib/site";
 import { sitemapEntries } from "../src/lib/sitemap";
 
@@ -14,19 +14,26 @@ describe("search engines", () => {
   it("list every public page in both languages, on the canonical host, with its translations", () => {
     const entries = sitemapEntries(true);
     const urls = entries.map((e) => e.url);
-    expect(urls).toHaveLength(2 * (2 + SIM_PAGES.length));
+    expect(urls).toHaveLength(2 * (2 + learnPages().filter((p) => p.free).length));
     expect(new Set(urls).size).toBe(urls.length);
     for (const u of urls) expect(u.startsWith("https://www.phasorama.site/")).toBe(true);
     expect(urls).toEqual(expect.arrayContaining([
       "https://www.phasorama.site/en",
       "https://www.phasorama.site/es",
-      "https://www.phasorama.site/en/simulations/pendulum",
-      "https://www.phasorama.site/es/simulaciones/pendulo",
-      "https://www.phasorama.site/en/simulations/taylor-polynomials",
-      "https://www.phasorama.site/es/simulaciones/polinomios-de-taylor",
+      "https://www.phasorama.site/en/learn",
+      "https://www.phasorama.site/es/aprender",
+      "https://www.phasorama.site/en/learn/physics/classical-mechanics/simple-pendulum/laboratory",
+      "https://www.phasorama.site/es/aprender/fisica/mecanica-clasica/pendulo-simple/laboratorio",
+      // A Pro unit's page and its preview lesson are public; its other lessons answer with the locked page.
+      "https://www.phasorama.site/en/learn/mathematics/differential-calculus/taylor-polynomials",
+      "https://www.phasorama.site/es/aprender/matematicas/calculo-diferencial/polinomios-de-taylor/aproximar-con-polinomios",
       "https://www.phasorama.site/en/privacy",
       "https://www.phasorama.site/es/privacidad",
     ]));
+    expect(urls).not.toContain("https://www.phasorama.site/en/learn/mathematics/differential-calculus/taylor-polynomials/laboratory");
+    // A discipline with only planned courses has its own page, but its courses have none.
+    expect(urls).toContain("https://www.phasorama.site/en/learn/biophysics-and-mathematical-biology");
+    expect(urls.some((u) => u.includes("/learn/biophysics-and-mathematical-biology/"))).toBe(false);
     for (const e of entries) {
       const langs = e.alternates!.languages!;
       expect(Object.values(langs)).toContain(e.url);

@@ -1,13 +1,14 @@
 import { defineRouting } from "next-intl/routing";
+import { LEARN_PATHNAMES } from "../lib/learn/paths";
 
 export const routing = defineRouting({
   locales: ["en", "es"],
   defaultLocale: "en",
-  // Localized paths: /en/simulations/pendulum and /es/simulaciones/pendulo. The [slug] itself is localized
-  // by each simulation's meta.slug.
+  // Localized paths: /en/learn/physics/... and /es/aprender/fisica/... Every [segment] is localized too, by
+  // the catalog's slugs (src/content/learn).
   pathnames: {
     "/": "/",
-    "/simulations/[slug]": { en: "/simulations/[slug]", es: "/simulaciones/[slug]" },
+    ...LEARN_PATHNAMES,
     "/privacy": { en: "/privacy", es: "/privacidad" },
     "/pricing": { en: "/pricing", es: "/precios" },
     "/account": { en: "/account", es: "/cuenta" },

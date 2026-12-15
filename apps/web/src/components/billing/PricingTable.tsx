@@ -82,7 +82,7 @@ export function PricingTable({ prices, savings, decimal, viewer, checkout }: Pri
           <p className="mt-6 font-display text-4xl font-semibold">{t("free.price")}</p>
           {features("free")}
           <div className="mt-auto pt-8">
-            <Link href="/" className="inline-block rounded-full border border-border px-5 py-2.5 font-bold hover:border-primary hover:text-primary">
+            <Link href="/learn" className="inline-block rounded-full border border-border px-5 py-2.5 font-bold hover:border-primary hover:text-primary">
               {t("cta.free")}
             </Link>
           </div>

@@ -38,11 +38,12 @@ describe("texts sent to the browser", () => {
     const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [join(dir, f)]));
     const src = new URL("../src", import.meta.url).pathname;
     // Sent everywhere by the layout, or by the page that renders the component.
-    const sent = ["player", "sims", "pricing", "account.signIn"];
+    const sent = ["player", "sims", "learnUi", "pricing", "account.signIn"];
+    const covered = (ns: string) => sent.some((s) => ns === s || ns.startsWith(`${s}.`));
     for (const file of files(src).filter((f) => f.endsWith(".tsx"))) {
       const code = readFileSync(file, "utf8");
       if (!code.startsWith('"use client"')) continue;
-      for (const [, ns] of code.matchAll(/useTranslations\("([^"]+)"\)/g)) expect(sent, `${file}: ${ns}`).toContain(ns);
+      for (const [, ns] of code.matchAll(/useTranslations\("([^"]+)"\)/g)) expect(covered(ns ?? ""), `${file}: ${ns}`).toBe(true);
       for (const [, key] of code.matchAll(/\bt\(["`]([a-zA-Z]+)\./g)) if (code.includes("useTranslations()")) expect(sent, `${file}: ${key}`).toContain(key);
     }
   });

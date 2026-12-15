@@ -1,0 +1,365 @@
+import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { formatScientific, parseRunConfig } from "@phasorama/sim-core";
+import { catalogue, isSimId, lorenz, registry, taylor } from "@phasorama/sims";
+import { createTranslator } from "next-intl";
+import { describe, expect, it } from "vitest";
+import en from "../messages/en.json";
+import es from "../messages/es.json";
+import { FIGURE_IDS } from "../src/components/learn/figure-ids";
+import { GRAPH_IDS } from "../src/components/learn/graphs/ids";
+import { CATALOG } from "../src/content/learn/catalog";
+import { UNITS } from "../src/content/learn/units";
+import { LN_TARGET, UNIT_VALUES } from "../src/content/learn/values";
+import { close, DEFAULT_TOLERANCE } from "../src/lib/learn/grading";
+import { allListings, findListing, labLesson } from "../src/lib/learn/catalog";
+import { LOCALES, type Locale, type UnitDef } from "../src/lib/learn/model";
+import { finalQuestions, loadQuestions, renderQuestion } from "../src/lib/learn/questions";
+
+/**
+ * The learning content (ADR-030): the catalog's shape, every lesson file and what it refers to, every question,
+ * and the numbers they print. A typo in content fails here, before it can fail a reader.
+ */
+
+const MESSAGES = { en, es } as const;
+const DECIMAL = { en: ".", es: "," } as const;
+const repo = (path: string) => fileURLToPath(new URL(`../../../${path}`, import.meta.url));
+const lessonFile = (unit: UnitDef, index: number, locale: Locale) =>
+  `content/learn/${unit.id}/${String(index + 1).padStart(2, "0")}-${unit.lessons[index]!.id}.${locale}.mdx`;
+const source = (unit: UnitDef, index: number, locale: Locale) => readFileSync(repo(lessonFile(unit, index, locale)), "utf8");
+/** Every value of one attribute of one component in an MDX source, in order. */
+const attrs = (src: string, tag: string, attr: string) =>
+  [...src.matchAll(new RegExp(`<${tag}\\b[^>]*?\\s${attr}="([^"]+)"`, "g"))].map((m) => m[1]!);
+/** The sequence of block components a lesson uses, with their ids: both languages must have the same. */
+const skeleton = (src: string) => [...src.matchAll(/<([A-Z][A-Za-z]*)\b([^>]*?)\/?>/g)].map((m) => `${m[1]}${/\s(?:id|of|preset|name|n)=("[^"]*"|\{[^}]*\})/.exec(m[2]!)?.[0] ?? ""}`);
+
+describe("the catalog", () => {
+  const listings = allListings();
+
+  it("places every unit with pages exactly once, and nothing it does not know", () => {
+    const placed = listings.filter((l) => l.listing.status === "available").map((l) => l.listing.id);
+    expect([...placed].sort()).toEqual(UNITS.map((u) => u.id).sort());
+    const ids = listings.map((l) => l.listing.id);
+    expect(new Set(ids).size, "a unit id appears twice").toBe(ids.length);
+  });
+
+  it("has unique ids and URL-safe, unique slugs at every level", () => {
+    const unique = (xs: string[], what: string) => expect(new Set(xs).size, what).toBe(xs.length);
+    unique(CATALOG.map((d) => d.id), "discipline ids");
+    unique(CATALOG.flatMap((d) => d.courses.map((c) => c.id)), "course ids");
+    unique(CATALOG.flatMap((d) => d.courses.flatMap((c) => c.modules.map((m) => `${c.id}/${m.id}`))), "module ids");
+    for (const locale of LOCALES) {
+      unique(CATALOG.map((d) => d.slug[locale]), `${locale} discipline slugs`);
+      for (const d of CATALOG) unique(d.courses.map((c) => c.slug[locale]), `${locale} course slugs in ${d.id}`);
+      unique(UNITS.map((u) => u.slug[locale]), `${locale} unit slugs`);
+      for (const u of UNITS) unique(u.lessons.map((l) => l.slug[locale]), `${locale} lesson slugs in ${u.id}`);
+    }
+  });
+
+  it("only points at units it lists, as prerequisites or as what comes next", () => {
+    for (const unit of UNITS) {
+      for (const id of [...unit.prerequisites.units, ...unit.next]) expect(findListing(id), `${unit.id} → ${id}`).toBeDefined();
+      expect(unit.next, `${unit.id} recommends itself`).not.toContain(unit.id);
+    }
+  });
+
+  it("gives every unit lessons with unique ids, a laboratory for its simulation, and real presets", () => {
+    for (const unit of UNITS) {
+      expect(new Set(unit.lessons.map((l) => l.id)).size, unit.id).toBe(unit.lessons.length);
+      expect(unit.objectives.length, unit.id).toBeGreaterThan(0);
+      if (unit.sim) {
+        expect(isSimId(unit.sim.id), unit.id).toBe(true);
+        const presets = registry[unit.sim.id as keyof typeof registry].presets;
+        expect(unit.sim.presets, unit.id).toContain(unit.sim.preset);
+        for (const p of unit.sim.presets) expect(presets, `${unit.id}: ${p}`).toHaveProperty([p]);
+        expect(labLesson(unit), `${unit.id} has no laboratory lesson`).toBeDefined();
+      }
+      // A Pro unit shows what it is: its first lesson is open to everyone.
+      if (unit.access === "pro") expect(unit.lessons[0]!.preview, unit.id).toBe(true);
+      else expect(unit.lessons.some((l) => l.preview), `${unit.id} is free; "preview" means nothing there`).toBe(false);
+    }
+  });
+});
+
+describe("lesson files", () => {
+  it("are typeset by the KaTeX whose stylesheet the pages load", () => {
+    // rehype-katex renders the lessons' math at build time, lib/learn/render.ts the questions', and the lesson
+    // page imports katex/dist/katex.min.css. KaTeX renamed its classes between versions, so all three must
+    // be one version (pnpm-workspace.yaml pins it), or subscripts and line breaks come out wrong.
+    const web = createRequire(import.meta.url);
+    const rehype = createRequire(join(realpathSync(fileURLToPath(new URL("../node_modules/rehype-katex", import.meta.url))), "package.json"));
+    expect((rehype("katex/package.json") as { version: string }).version).toBe((web("katex/package.json") as { version: string }).version);
+  });
+
+  const table = readFileSync(fileURLToPath(new URL("../src/content/learn/lessons.ts", import.meta.url)), "utf8");
+  const imported = [...table.matchAll(/import\("\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/(content\/learn\/[^"]+)"\)/g)].map((m) => m[1]!);
+
+  it("exist for every lesson in both languages, and lessons.ts imports exactly those", () => {
+    const expected = UNITS.flatMap((u) => u.lessons.flatMap((_, i) => LOCALES.map((l) => lessonFile(u, i, l))));
+    for (const file of expected) expect(existsSync(repo(file)), file).toBe(true);
+    expect([...imported].sort()).toEqual([...expected].sort());
+    // No stray lesson files that no unit lists.
+    for (const unit of UNITS) {
+      const onDisk = readdirSync(repo(`content/learn/${unit.id}`)).filter((f) => f.endsWith(".mdx")).map((f) => `content/learn/${unit.id}/${f}`);
+      expect(onDisk.sort(), unit.id).toEqual(expected.filter((f) => f.startsWith(`content/learn/${unit.id}/`)).sort());
+    }
+  });
+
+  for (const unit of UNITS) {
+    const questions = new Map(loadQuestions(unit.id).map((q) => [q.id, q]));
+    const finals = new Set(finalQuestions(unit.id));
+    const presets = unit.sim ? Object.keys(registry[unit.sim.id as keyof typeof registry].presets) : [];
+
+    it(`${unit.id}: every value, question, graph, figure and preset a lesson names exists`, () => {
+      for (const locale of LOCALES) {
+        const values = UNIT_VALUES[unit.id]!(DECIMAL[locale]);
+        unit.lessons.forEach((lesson, i) => {
+          const src = source(unit, i, locale);
+          const where = `${locale} ${lesson.id}`;
+          for (const name of attrs(src, "Value", "of")) expect(values.text, `${where}: <Value of="${name}" />`).toHaveProperty([name]);
+          for (const id of attrs(src, "KnowledgeCheck", "id")) {
+            expect(questions.has(id), `${where}: no question "${id}"`).toBe(true);
+            expect(finals.has(id), `${where}: "${id}" belongs to the final assessment`).toBe(false);
+          }
+          for (const id of attrs(src, "InteractiveGraph", "id")) expect(GRAPH_IDS, `${where}: graph ${id}`).toContain(id);
+          for (const id of attrs(src, "Figure", "id")) expect(FIGURE_IDS, `${where}: figure ${id}`).toContain(id);
+          for (const name of [...attrs(src, "Preset", "name"), ...attrs(src, "Simulation", "preset"), ...attrs(src, "Experiment", "preset")])
+            expect(presets, `${where}: preset ${name}`).toContain(name);
+          expect(src, `${where}: no raw "NaN"`).not.toMatch(/NaN|undefined/);
+        });
+      }
+    });
+
+    it(`${unit.id}: asks every lesson question exactly once, in the same lesson in both languages`, () => {
+      for (const locale of LOCALES) {
+        const asked = unit.lessons.flatMap((_, i) => attrs(source(unit, i, locale), "KnowledgeCheck", "id"));
+        const inline = [...questions.keys()].filter((id) => !finals.has(id));
+        expect([...asked].sort(), locale).toEqual([...inline].sort());
+      }
+      unit.lessons.forEach((_, i) =>
+        expect(attrs(source(unit, i, "es"), "KnowledgeCheck", "id"), unit.lessons[i]!.id).toEqual(attrs(source(unit, i, "en"), "KnowledgeCheck", "id")),
+      );
+    });
+
+    it(`${unit.id}: has its laboratory and its final assessment where they belong`, () => {
+      unit.lessons.forEach((lesson, i) => {
+        for (const locale of LOCALES) {
+          const src = source(unit, i, locale);
+          expect((src.match(/<Laboratory \/>/g) ?? []).length, `${locale} ${lesson.id}`).toBe(lesson.kind === "lab" ? 1 : 0);
+          expect((src.match(/<FinalAssessment \/>/g) ?? []).length, `${locale} ${lesson.id}`).toBe(lesson.kind === "assessment" && finals.size > 0 ? 1 : 0);
+          // Experiments drive the laboratory, so they only make sense on its page.
+          if (lesson.kind !== "lab") expect(src, `${locale} ${lesson.id}`).not.toMatch(/<Experiment\b/);
+        }
+      });
+    });
+
+    it(`${unit.id}: the two languages have the same structure (blocks, ids, equations)`, () => {
+      unit.lessons.forEach((lesson, i) => {
+        const en = source(unit, i, "en");
+        const es = source(unit, i, "es");
+        expect(skeleton(es), lesson.id).toEqual(skeleton(en));
+        expect(es.match(/^\$\$$/gm)?.length ?? 0, `${lesson.id}: display equations`).toBe(en.match(/^\$\$$/gm)?.length ?? 0);
+        expect(attrs(es, "Value", "of"), `${lesson.id}: values`).toEqual(attrs(en, "Value", "of"));
+      });
+    });
+  }
+});
+
+describe("questions", () => {
+  for (const unit of UNITS) {
+    const questions = loadQuestions(unit.id);
+
+    it(`${unit.id}: render in both languages, with every value, figure and number they name`, () => {
+      for (const locale of LOCALES) {
+        const values = UNIT_VALUES[unit.id]!(DECIMAL[locale]);
+        for (const q of questions) {
+          const r = renderQuestion(unit.id, q, locale, values);
+          if (r.figure) expect(FIGURE_IDS, `${q.id}: figure`).toContain(r.figure);
+          // A placeholder left unreplaced, or a number that did not compute (TeX itself may hold "}}").
+          expect(JSON.stringify(r), `${locale} ${q.id}`).not.toMatch(/\{\{[a-zA-Z0-9]+\}\}|NaN|undefined/);
+        }
+      }
+    });
+
+    it(`${unit.id}: every known mistake can be told apart from the right answer and from the others`, () => {
+      const { numbers } = UNIT_VALUES[unit.id]!(".");
+      for (const q of questions) {
+        if (q.type !== "numeric") continue;
+        const tol = q.tolerance ?? DEFAULT_TOLERANCE;
+        const answer = numbers[q.answer]!;
+        const mistakes = (q.mistakes ?? []).map((m) => numbers[m.answer]!);
+        for (const [i, m] of mistakes.entries()) {
+          expect(close(m, answer, tol), `${q.id}: mistake ${q.mistakes![i]!.answer} would be graded right`).toBe(false);
+          expect(close(answer, m, tol), `${q.id}: the answer would match mistake ${q.mistakes![i]!.answer}`).toBe(false);
+          for (const [j, other] of mistakes.entries()) if (j > i) expect(close(m, other, tol), `${q.id}: mistakes ${i} and ${j} overlap`).toBe(false);
+        }
+      }
+    });
+
+    it(`${unit.id}: each question explains every answer, and the final assessment has questions of several kinds`, () => {
+      for (const q of questions) {
+        if (q.type === "choice") for (const o of q.options) expect(o.feedback.en.length > 20 && o.feedback.es.length > 20, `${q.id}: thin feedback`).toBe(true);
+        if (q.type === "numeric") expect(q.hint.en.length > 20 && q.solution.en.length > 20, q.id).toBe(true);
+      }
+      const finals = questions.filter((q) => q.final);
+      if (finals.length > 0) {
+        expect(finals.length, `${unit.id}: final assessment`).toBeGreaterThanOrEqual(5);
+        expect(new Set(finals.map((q) => q.type)).size, `${unit.id}: final question types`).toBeGreaterThanOrEqual(2);
+      }
+    });
+  }
+});
+
+describe("unit values", () => {
+  for (const unit of UNITS) {
+    it(`${unit.id}: are finite, and the same in both languages but for the decimal mark`, () => {
+      const enV = UNIT_VALUES[unit.id]!(".");
+      const esV = UNIT_VALUES[unit.id]!(",");
+      expect(esV.numbers).toEqual(enV.numbers);
+      for (const [k, v] of Object.entries(enV.numbers)) expect(Number.isFinite(v), k).toBe(true);
+      for (const [k, v] of Object.entries(enV.text)) {
+        expect(v, k).not.toMatch(/NaN|undefined|Infinity|^$/);
+        // Spanish lists use "; " because the comma is the decimal mark, and put a space before %.
+        expect(esV.text[k]!.replace(/; /g, "|").replace(/,/g, ".").replace(/\|/g, ", ").replace(" %", "%"), k).toBe(v);
+        expect(esV.text[k], k).not.toMatch(/\d\.\d/);
+      }
+    });
+  }
+
+  it("lorenz: the lessons' fixed values are the module's defaults, and its numbers match the SciPy divergence reference", () => {
+    // The lessons write σ = 10, β = 8/3 and ρ = 28 in TeX, where no Value can go.
+    expect(lorenz.defaults).toMatchObject({ sigma: 10, rho: 28, beta: 8 / 3, separation: -9 });
+    expect(lorenz.presets["butterfly"]!.params).toMatchObject({ rho: 28 });
+    const fx = JSON.parse(readFileSync(repo("science/fixtures/lorenz-divergence.json"), "utf8")) as { rate: number; firstAboveOne: number };
+    const v = UNIT_VALUES["lorenz-attractor"]!(".").text;
+    expect(v.rate).toBe(`${fx.rate.toFixed(2)}\u00a0s⁻¹`);
+    expect(v.measured9).toBe(`${fx.firstAboveOne.toFixed(1)}\u00a0s`);
+    expect(v.rhoH).toBe("24.74");
+  });
+
+  it("pendulum: the worked examples agree with the SciPy period reference", () => {
+    const fx = JSON.parse(readFileSync(repo("science/fixtures/pendulum-period.json"), "utf8")) as {
+      cases: { deg: number; m: number; K: number; ratio: number }[];
+    };
+    const at = (deg: number) => fx.cases.find((c) => c.deg === deg)!;
+    const v = UNIT_VALUES["simple-pendulum"]!(".").text;
+    expect(v.m170).toBe(at(170).m.toFixed(4));
+    expect(v.K170).toBe(at(170).K.toFixed(4));
+    expect(v.ratio170).toBe(at(170).ratio.toFixed(2));
+    expect(v.ratio10).toBe(at(10).ratio.toFixed(4));
+    expect(v.error10).toBe(`${((at(10).ratio - 1) * 100).toFixed(2)}%`);
+    expect(v.T0).toBe(`${(2 * Math.PI * Math.sqrt(1 / 9.81)).toFixed(3)}\u00a0s`);
+    expect(v.T170).toBe(`${(2 * Math.PI * Math.sqrt(1 / 9.81) * at(170).ratio).toFixed(3)}\u00a0s`);
+  });
+
+  it("pendulum: the questions' answers check out by hand", () => {
+    const n = UNIT_VALUES["simple-pendulum"]!(".").numbers;
+    const T0 = 2 * Math.PI * Math.sqrt(1 / 9.81);
+    expect(n.T0).toBeCloseTo(T0, 12);
+    expect(n.secondsL).toBeCloseTo(9.81 / Math.PI ** 2, 12);
+    expect(n.T0Moon).toBeCloseTo(2 * Math.PI * Math.sqrt(1 / 1.62), 12);
+    expect(n.T0FourMetres).toBeCloseTo(2 * T0, 12);
+    expect(n.L3s).toBeCloseTo((9.81 * 9) / (4 * Math.PI ** 2), 12);
+    expect(n.bottomSpeed60).toBeCloseTo(Math.sqrt(9.81), 12);
+    expect(n.tension60).toBeCloseTo(2, 12);
+    expect(n.tension90).toBeCloseTo(3, 12);
+    expect(n.separatrixSpeed).toBeCloseTo(2 * Math.sqrt(9.81), 12);
+    expect(n.spinPush).toBeGreaterThan(n.separatrixSpeed!);
+    expect(n.push1).toBeLessThan(n.separatrixSpeed!);
+    expect(n.push2).toBeGreaterThan(n.separatrixSpeed!);
+    // T/T0 = 2K(m)/π, and the series 1 + θ²/16 sits below it at 60°.
+    expect(n.ratio60).toBeCloseTo((2 * n.K60!) / Math.PI, 12);
+    expect(n.T90).toBeCloseTo(4 * Math.sqrt(1 / 9.81) * n.K90!, 12);
+    expect(n.series60).toBeLessThan(n.ratio60!);
+    // The validity limits: the exact period is 1 % (0.1 %) longer than T0 there.
+    expect(n.amplitudeFor1pct).toBeGreaterThan(20);
+    expect(n.amplitudeFor1pct).toBeLessThan(25);
+    expect(n.amplitudeFor01pct).toBeLessThan(n.amplitudeFor1pct!);
+    // The damped twin is slower than T0, but by little.
+    expect(n.dampedTwinPeriod).toBeGreaterThan(T0);
+    expect(n.dampedTwinExcess).toBeLessThan(0.01);
+  });
+
+  it("taylor: the lessons' fixed inputs are the module's, and the worked example checks out by hand", () => {
+    // The lessons write the center's range, the maximum order and 5 × 10⁻⁷ in TeX, where no Value can go.
+    expect(taylor.presets["log"]!.params).toEqual({ fn: "ln1p", center: 0, order: 20 });
+    expect(taylor.presets["arctan"]!.params).toMatchObject({ fn: "atan", center: 0 });
+    expect(taylor.presets["sine"]!.params).toMatchObject({ fn: "sin", center: 0, order: 15 });
+    const shape = (taylor.schema as unknown as { shape: Record<string, { minValue: number; maxValue: number }> }).shape;
+    expect([shape["center"]!.minValue, shape["center"]!.maxValue, shape["order"]!.maxValue]).toEqual([-0.9, 0.9, 20]);
+    expect(LN_TARGET).toBe(5e-7);
+    const v = UNIT_VALUES["taylor-polynomials"]!(".").text;
+    // The smallest n with (1/2)^(n+1)/(n+1) ≤ 5 × 10⁻⁷, found by plain arithmetic.
+    let n = 0;
+    while (0.5 ** (n + 1) / (n + 1) > LN_TARGET) n++;
+    expect(v.nNeeded).toBe(String(n));
+    expect(v.nBefore).toBe(String(n - 1));
+    // The alternating tail: (1/2)^17/17 − (1/2)^18/18 + … , summed directly.
+    let tail = 0;
+    for (let k = 60; k > n; k--) tail += ((k % 2 === 1 ? 1 : -1) * 0.5 ** k) / k;
+    expect(v.errorAt).toBe(formatScientific(tail, 1, "."));
+    expect(v.tn).toBe(v.ln15);
+    expect(v.atanR).toBe(Math.sqrt(1.25).toFixed(3));
+    // The laboratory's second experiment runs that worked example, so its order is the one found here.
+    const unit = UNITS.find((u) => u.id === "taylor-polynomials")!;
+    const lab = unit.lessons.findIndex((l) => l.kind === "lab");
+    for (const locale of LOCALES) expect(/<Experiment n=\{2\}[^>]*params=\{\{ order: (\d+) \}\}/.exec(source(unit, lab, locale))?.[1]).toBe(String(n));
+  });
+
+  it("taylor: the questions' answers and the lessons' bounds check out by hand", () => {
+    const { numbers: n, text: v } = UNIT_VALUES["taylor-polynomials"]!(".");
+    expect(n.expT2).toBeCloseTo(1 + 0.1 + 0.1 ** 2 / 2, 14);
+    expect(n.sqrtT2).toBeCloseTo(1 + 0.2 / 2 - 0.2 ** 2 / 8, 14);
+    expect(n.sqrtSignMistake).toBeCloseTo(1 + 0.2 / 2 + 0.2 ** 2 / 8, 14);
+    expect(n.cosC4).toBeCloseTo(1 / 24, 14);
+    expect(n.lnC5).toBeCloseTo(1 / 5, 14);
+    expect(n.atanR1).toBeCloseTo(Math.SQRT2, 14);
+    expect(n.geomR05).toBe(0.5);
+    expect(n.atanTo).toBeCloseTo(0.5 + Math.sqrt(1.25), 14);
+    // The smallest n with (1/2)^(n+1)/(n+1) ≤ 10⁻³, and with the exponent off by one.
+    let order = 0;
+    while (0.5 ** (order + 1) / (order + 1) > 1e-3) order++;
+    let off = 1;
+    while (0.5 ** off / off > 1e-3) off++;
+    expect([n.lnOrder3, n.lnOrder3OffByOneMistake]).toEqual([order, off]);
+    // Lagrange's bound with M = 1 for sin x ≈ x − x³/6 at x = 1/2, as T₃ and as T₄.
+    expect(v.sinBound3).toBe(formatScientific(0.5 ** 4 / 24, 2, "."));
+    expect(v.sinBound4).toBe(formatScientific(0.5 ** 5 / 120, 2, "."));
+    expect(v.sinT3Error).toBe(formatScientific(Math.sin(0.5) - (0.5 - 0.5 ** 3 / 6), 2, "."));
+    // ln(1 + x) at x = −0.6, order 20: the bound (|x|/(1 + x))^(n+1)/(n+1) of lesson 3, and the series' own tail.
+    expect(v.farBound).toBe(((0.6 / 0.4) ** 21 / 21).toFixed(0));
+    let tail = 0;
+    for (let k = 400; k > 20; k--) tail += 0.6 ** k / k;
+    expect(v.farError).toBe(formatScientific(tail, 1, "."));
+    expect(v.logError1At15).toBe(Math.abs(Math.log(2.5) - 1.5).toFixed(2));
+  });
+});
+
+describe("simulation texts", () => {
+  for (const [locale, messages] of Object.entries(MESSAGES)) {
+    // Keys are built from simulation ids at run time, so the translator is used untyped here.
+    const t = createTranslator({ locale, messages }) as unknown as { has: (key: string) => boolean };
+    it(`${locale}: every unit's simulation has its title and preset names, and every layer a label`, () => {
+      for (const unit of UNITS) {
+        if (!unit.sim) continue;
+        expect(t.has(`sims.${unit.sim.id}.title`), unit.id).toBe(true);
+        for (const name of unit.sim.presets) expect(t.has(`sims.${unit.sim.id}.presets.${name}`), `${unit.id} preset ${name}`).toBe(true);
+      }
+      for (const mod of catalogue) for (const layer of mod.layers ?? []) expect(t.has(`sims.${mod.id}.layers.${layer}`), `${mod.id} layer ${layer}`).toBe(true);
+    });
+  }
+
+  it("taylor: the description reads for every preset, with the interval only when the radius is finite", () => {
+    for (const [locale, messages] of Object.entries(MESSAGES)) {
+      const t = createTranslator({ locale, messages }) as unknown as (key: string, values: Record<string, string>) => string;
+      for (const name of Object.keys(taylor.presets)) {
+        const run = taylor.simulate(parseRunConfig(taylor, { simId: "taylor", simVersion: taylor.version, seed: 0, ...taylor.presets[name]!, params: { ...taylor.defaults, ...taylor.presets[name]!.params } }));
+        const text = t("sims.taylor.describe", taylor.describe!(run, { decimal: DECIMAL[locale as "en" | "es"], digits: 2 }));
+        expect(text, `${locale} ${name}`).not.toMatch(/\{|\}|NaN/);
+        expect(text.includes(" < x < "), `${locale} ${name}`).toBe(name !== "sine");
+      }
+    }
+  });
+});

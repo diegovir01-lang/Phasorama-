@@ -1,0 +1,70 @@
+{/* Polinomios de Taylor, lección 5: síntesis y evaluación final (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Un polinomio necesita solo sumas y multiplicaciones. El polinomio de Taylor de orden $n$ alrededor de $a$ es el que iguala el valor y las primeras $n$ derivadas de $f$ en $a$, y hay uno solo.
+- Sus coeficientes son $f^{(k)}(a)/k!$: los factoriales deshacen los factores que la derivación hace bajar.
+- Su error es el resto de Lagrange, $f^{(n+1)}(\xi)\,(x - a)^{n+1}/(n+1)!$ para algún $\xi$ desconocido entre $a$ y $x$. Con una cota superior $M$ de la derivada se convierte en una cota garantizada.
+- Cerca del centro el error se comporta como $|x - a|^{n+1}$ o una potencia mayor. Una cota es un techo, no el error: puede probar que un orden basta, nunca que no basta.
+- La serie converge si $|x - a| < R$ y diverge si $|x - a| > R$, donde $R$ es la distancia de $a$ a la singularidad más cercana en el plano complejo, esté en la recta real o fuera de ella.
+- Fuera del intervalo de convergencia, más términos empeoran las cosas. $\operatorname{sen} x$, $\cos x$ y $e^x$ no tienen singularidades, y sus series convergen en todas partes.
+
+</Summary>
+
+<KeyEquations>
+
+El polinomio de Taylor de orden $n$ alrededor de $a$, y la forma de Lagrange de su error:
+
+$$
+T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x-a)^k , \qquad R_n(x) = f(x) - T_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - a)^{n+1} .
+$$
+
+La cota garantizada, cuando $|f^{(n+1)}| \le M$ entre $a$ y $x$, y el radio de convergencia:
+
+$$
+|R_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n+1)!} , \qquad R = \text{distancia de } a \text{ a la singularidad más cercana} .
+$$
+
+Cinco series alrededor de 0, con sus radios:
+
+$$
+\begin{aligned}
+e^x &= 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots & R &= \infty \\[6pt]
+\operatorname{sen} x &= x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots & R &= \infty \\[6pt]
+\cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots & R &= \infty \\[6pt]
+\frac{1}{1 - x} &= 1 + x + x^2 + x^3 + \cdots & R &= 1 \\[6pt]
+\arctan x &= x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots & R &= 1
+\end{aligned}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Olvidar los factoriales.** El coeficiente de $(x - a)^k$ es $f^{(k)}(a)/k!$, no $f^{(k)}(a)$.
+- **Más términos siempre es mejor.** Solo dentro del intervalo de convergencia. Fuera de él, cada término nuevo empeora el polinomio.
+- **La cota es el error.** La cota de Lagrange es un techo: el error real puede ser mucho menor, y una cota por encima del objetivo no prueba nada.
+- **$\xi$ es el punto medio, o el centro.** El teorema del resto solo dice que algún $\xi$ entre $a$ y $x$ sirve, así que una cota tiene que cubrir todo el intervalo.
+- **Una función suave en la recta real tiene una serie que converge en todas partes.** $\arctan x$ es suave en todas partes, y su serie alrededor de 0 se detiene en $|x| = 1$ por las singularidades en $\pm i$.
+- **El radio no cambia cuando se mueve el centro.** Es la distancia del centro a la singularidad más cercana, así que cambia con el centro: $\sqrt{1 + a^2}$ para el arcotangente.
+- **Una serie que converge, converge a la función.** La serie de $e^{-1/x^2}$ alrededor de 0 converge en todas partes, a 0.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación todas las veces que quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva esto">
+
+El plano complejo es donde las series de Taylor cobran pleno sentido: allí, una función que tiene una derivada las tiene todas, y es igual a su serie de Taylor en el disco más grande alrededor del centro que evita sus singularidades. Las series de potencias en general parten de esa idea. Los polinomios de Taylor de orden bajo recorren también las otras unidades: la unidad del péndulo simple reemplaza sen θ por θ, su polinomio de orden 1, para encontrar el período de las oscilaciones pequeñas, y en la unidad del atractor de Lorenz los valores propios en cada equilibrio salen del polinomio de orden 1 de las ecuaciones allí. Incluso el método de Runge–Kutta de cuarto orden, que calcula esas dos simulaciones, se diseña igualando polinomios de Taylor término a término.
+
+<NextUnits />
+
+</ConceptSection>

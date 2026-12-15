@@ -1,0 +1,102 @@
+{/* Polinomios de Taylor, lección 1: aproximar con polinomios (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Por qué polinomios">
+
+Un polinomio no necesita más que sumas y multiplicaciones. Escrito en forma anidada, que es la regla de Horner,
+
+$$
+c_0 + c_1 x + c_2 x^2 + c_3 x^3 = c_0 + x\,\bigl(c_1 + x\,(c_2 + x\,c_3)\bigr),
+$$
+
+un polinomio de grado $n$ cuesta $n$ multiplicaciones y $n$ sumas. Funciones como $\operatorname{sen} x$, $e^x$ o $\ln x$ no tienen una receta así. Las bibliotecas matemáticas las evalúan reduciendo primero el argumento a un intervalo pequeño (para el seno, con su periodicidad y sus simetrías) y evaluando luego en ese intervalo un polinomio elegido con cuidado, o un cociente de dos. La física hace lo mismo a mano: cerca de $\theta = 0$ reemplaza $\operatorname{sen}\theta$ por $\theta$, y la ecuación del péndulo pasa a ser una que se puede resolver.
+
+Esta unidad se hace tres preguntas: cómo elegir el polinomio, qué tan grande es el error que comete y hasta qué distancia del punto elegido se puede confiar en él.
+
+</ConceptSection>
+
+<ConceptSection title="El primer paso: la recta tangente">
+
+La aproximación más simple de una función $f$ cerca de un punto $a$ es una constante, su valor ahí: $T_0(x) = f(a)$. La siguiente tiene además la pendiente correcta. Es la recta tangente,
+
+$$
+T_1(x) = f(a) + f'(a)\,(x - a) .
+$$
+
+Para $\operatorname{sen} x$ alrededor de $a = 0$: $\operatorname{sen} 0 = 0$ y la pendiente es $\cos 0 = 1$, así que $T_1(x) = x$, la aproximación de ángulos pequeños del péndulo. En $x = 0{,}5$ da $0{,}5$, mientras que $\operatorname{sen} 0{,}5 =$ <Value of="sinHalf" />: un error de <Value of="sinT1Error" />.
+
+</ConceptSection>
+
+<KnowledgeCheck id="taylor-tangent" />
+
+<MathematicalDerivation title="Igualar más derivadas">
+
+La recta tangente tiene el valor correcto y la pendiente correcta en $a$, pero no la curvatura correcta. Así que pidamos más: un polinomio de grado $n$ que coincida con $f$ en $a$ en su valor y en sus primeras $n$ derivadas. Escrito en potencias de $x - a$,
+
+$$
+p(x) = c_0 + c_1 (x - a) + c_2 (x - a)^2 + \cdots + c_n (x - a)^n .
+$$
+
+En $x = a$ todas las potencias se anulan salvo la constante, así que $p(a) = c_0$. Derivando una vez, $p'(x) = c_1 + 2c_2(x - a) + 3c_3(x - a)^2 + \cdots$, y en $a$ solo queda $c_1$. Derivando otra vez, $p''(a) = 2c_2$. En general, derivar $(x - a)^k$ exactamente $k$ veces deja la constante $k!$, mientras que las potencias menores ya se anularon y las mayores todavía llevan un factor $x - a$:
+
+$$
+p^{(k)}(a) = k!\,c_k .
+$$
+
+Pedir $p^{(k)}(a) = f^{(k)}(a)$ para $k = 0, 1, \ldots, n$ fija todos los coeficientes, $c_k = f^{(k)}(a)/k!$. El resultado es el **polinomio de Taylor de orden $n$** de $f$ alrededor de $a$:
+
+$$
+\begin{aligned}
+T_n(x) &= \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x - a)^k \\[4pt]
+&= f(a) + f'(a)\,(x - a) + \frac{f''(a)}{2!}\,(x - a)^2 + \cdots + \frac{f^{(n)}(a)}{n!}\,(x - a)^n .
+\end{aligned}
+$$
+
+Los factoriales no son una convención: deshacen los factores que la derivación hace bajar de cada potencia.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="taylor-match" />
+
+<WorkedExample title="sen x, término a término">
+
+Las derivadas de $\operatorname{sen} x$ se repiten cada cuatro: $\operatorname{sen} x$, $\cos x$, $-\operatorname{sen} x$, $-\cos x$. En $a = 0$ sus valores recorren el ciclo $0, 1, 0, -1$, así que solo sobreviven las potencias impares, con signos alternados:
+
+$$
+T_n(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots \quad \text{(hasta la potencia } n\text{)} .
+$$
+
+1. Orden 1, la recta tangente: $T_1(x) = x$. En $x = 0{,}5$ el error es <Value of="sinT1Error" />.
+2. Orden 3: $T_3(x) = x - x^3/6$. En $x = 0{,}5$ da <Value of="sinT3Half" />, frente a $\operatorname{sen} 0{,}5 =$ <Value of="sinHalf" />: el error baja a <Value of="sinT3Error" />.
+3. Dos términos consecutivos difieren en un factor $x^2/\bigl((k+1)(k+2)\bigr)$, que se achica al crecer $k$: cerca de 0, cada término nuevo gana más dígitos correctos que el anterior.
+
+</WorkedExample>
+
+<ConceptSection title="Ver crecer los polinomios">
+
+La simulación agrega un término a la vez al polinomio de Taylor de $\operatorname{sen} x$ alrededor de 0. La función es la línea oscura delgada, y el polinomio la banda azul ancha que va debajo: donde coinciden, la línea corre por el medio de la banda. Cada orden se mantiene un momento antes de que crezca el término siguiente. Debajo, el panel del error grafica log₁₀|f(x) − Tₙ(x)|, así que cada paso hacia abajo es un dígito correcto más.
+
+<Simulation preset="sine" />
+
+Fíjate dónde se separa la banda de la curva. Cada término nuevo empuja ese punto hacia afuera: la aproximación es excelente cerca del centro y empeora con la distancia a él.
+
+</ConceptSection>
+
+<KnowledgeCheck id="taylor-sin-halving" />
+
+<KeyIdea>
+
+Cerca del centro, el error de $T_n$ se comporta como una constante por $|x - a|^{n+1}$, o por una potencia mayor cuando el coeficiente siguiente es cero. Reducir a la mitad la distancia a $a$ divide el error por unas $2^{n+1}$ veces, o más. La lección 2 lo demuestra y lo convierte en una cota garantizada.
+
+</KeyIdea>
+
+<KnowledgeCheck id="taylor-exp-estimate" />
+
+<Summary>
+
+- Un polinomio necesita solo sumas y multiplicaciones; por eso las funciones se evalúan, y se aproximan, con polinomios.
+- La recta tangente $T_1(x) = f(a) + f'(a)(x - a)$ tiene el valor y la pendiente de $f$ en $a$.
+- El polinomio de Taylor de orden $n$ iguala el valor y las primeras $n$ derivadas de $f$ en $a$. Sus coeficientes son $f^{(k)}(a)/k!$: el factorial deshace los factores que la derivación hace bajar.
+- Alrededor de 0, $\operatorname{sen} x$ da $x - x^3/3! + x^5/5! - \cdots$: solo potencias impares, con signos alternados.
+- Cerca del centro el error se comporta como $|x - a|^{n+1}$ o una potencia mayor, así que se achica rápido cuando $x$ se acerca a $a$.
+
+</Summary>

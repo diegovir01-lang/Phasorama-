@@ -1,0 +1,65 @@
+{/* El atractor de Lorenz, lección 5: síntesis y evaluación final (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Las tres ecuaciones de Lorenz son una simplificación drástica de una capa de fluido calentada desde abajo. $\rho$ mide el calentamiento, $\sigma$ el fluido y $\beta$ la forma de los rollos.
+- El sistema es determinista y disipativo: el estado fija el futuro, y los volúmenes en el espacio de estados se encogen como $e^{-(\sigma + 1 + \beta)t}$.
+- Sus equilibrios son el origen y, para $\rho > 1$, los centros de las alas $C_\pm$. Un equilibrio es estable cuando todos los valores propios de la jacobiana en ese punto tienen parte real negativa.
+- El origen es estable por debajo de $\rho = 1$. $C_\pm$ son estables desde $\rho = 1$ hasta el valor de Hopf $\rho_H$, <Value of="rhoH" /> con $\sigma = 10$ y $\beta = 8/3$.
+- Con $\rho = 28$ ningún equilibrio es estable, y las trayectorias vagan por el atractor, donde los estados cercanos se separan como $e^{\lambda t}$: λ es de unos <Value of="rate" /> en la simulación del efecto mariposa.
+- El horizonte de predicción crece solo con el logaritmo de la precisión: cada cifra más compra unos segundos, unos <Value of="perDigit" /> en promedio.
+- El caos necesita términos no lineales y al menos tres variables. No es azar, y no es error numérico, aunque lo amplifica.
+
+</Summary>
+
+<KeyEquations>
+
+El sistema de Lorenz, y sus equilibrios para $\rho > 1$:
+
+$$
+\dot x = \sigma\,(y - x), \quad \dot y = x\,(\rho - z) - y, \quad \dot z = x y - \beta z ; \qquad C_\pm = \left(\pm\sqrt{\beta(\rho-1)},\ \pm\sqrt{\beta(\rho-1)},\ \rho - 1\right) .
+$$
+
+La matriz jacobiana, y el valor de Hopf donde $C_\pm$ pierden su estabilidad:
+
+$$
+J = \begin{pmatrix} -\sigma & \sigma & 0 \\ \rho - z & -1 & -x \\ y & x & -\beta \end{pmatrix} , \qquad \rho_H = \frac{\sigma\,(\sigma + \beta + 3)}{\sigma - \beta - 1} .
+$$
+
+El crecimiento de una separación pequeña, y el horizonte de predicción para una tolerancia $\Delta$:
+
+$$
+|\delta(t)| \approx |\delta_0|\,e^{\lambda t} , \qquad t^* \approx \frac{1}{\lambda}\ln\frac{\Delta}{|\delta_0|} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Determinista significa predecible.** El mismo inicio da el mismo futuro, pero inicios que difieren menos de lo que cualquier medición puede distinguir terminan en caminos distintos.
+- **El caos es azar.** Nada en las ecuaciones es aleatorio; la simulación dibuja los mismos fotogramas cada vez.
+- **Si la separación crece, el computador está mal.** Las soluciones exactas se separan de la misma manera. Las comprobaciones numéricas del caos comparan tiempos cortos y la forma del atractor.
+- **Un valor propio negativo hace estable un equilibrio.** Todos los valores propios deben tener parte real negativa: el origen con $\rho = 28$ tiene dos valores propios negativos y es inestable.
+- **Un equilibrio estable atrapa a toda trayectoria.** La estabilidad es local: con $\rho = 20$ la trayectoria pasa de un ala a la otra <Value of="switches20" /> veces antes de asentarse.
+- **$C_\pm$ aparecen en $\rho_H$.** Aparecen en $\rho = 1$; en $\rho_H$ pierden su estabilidad.
+- **Diez veces más precisión da diez veces más predicción.** Suma un tiempo fijo, $\ln 10/\lambda$.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva">
+
+En un plano las trayectorias no pueden cruzarse, y eso descarta el caos: un oscilador con dos variables, como el oscilador de Van der Pol (una unidad que llegará pronto), solo puede asentarse en un equilibrio o en un ciclo. El sistema de Lorenz necesita su tercera dimensión para estirar y plegar. El plano de fase de la unidad del péndulo simple es el primo bidimensional de estas imágenes; si empujas un péndulo periódicamente, gana la dimensión extra que necesita para volverse caótico también. El caos ni siquiera necesita un tiempo continuo: el mapa logístico, una sola ecuación repetida paso a paso, muestra la misma dependencia sensible. Y los valores propios que decidieron cada pregunta de estabilidad en esta unidad salieron del polinomio de Taylor de orden 1 de las ecuaciones, que la unidad de polinomios de Taylor desarrolla por completo.
+
+<NextUnits />
+
+</ConceptSection>

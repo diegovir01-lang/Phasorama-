@@ -1,0 +1,100 @@
+{/* The simple pendulum, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The model">
+
+A real pendulum has a bob of some size, a string that stretches a little, air around it and friction at the pivot. To find out what makes it swing, physics first strips it down to a **simple pendulum**: a point mass $m$ at the end of a string of length $L$, hanging from a fixed pivot and swinging in a vertical plane.
+
+Its position is a single number, the angle $\theta$ between the string and the vertical, positive to one side and negative to the other. The bob moves along a circle of radius $L$, so the distance it has travelled along the arc from the bottom is
+
+$$
+s = L\,\theta ,
+$$
+
+with $\theta$ in radians. That is what a radian is: the arc divided by the radius.
+
+<Assumptions>
+
+- The bob is a point, and the string has no mass and does not stretch.
+- The pivot does not move, and there is no friction and no air resistance (the laboratory adds damping later).
+- Gravity is uniform: the same $g$ all along the path.
+- The motion stays in one vertical plane.
+
+</Assumptions>
+
+</ConceptSection>
+
+<ConceptSection title="Two forces">
+
+Only two forces act on the bob: its **weight** $mg$, straight down, and the **tension** $T$ of the string, along the string toward the pivot. The free-body diagram draws them where the bob is, displaced by an angle $\theta$.
+
+<Figure id="pendulum-forces" caption="The weight split along the path and along the string. The tension has no component along the path." />
+
+The bob moves along the circle, so it helps to split each force into a part along the path and a part along the string.
+
+- The **tension** lies entirely along the string. It has no part along the path.
+- The **weight** has a part along the path, $mg\sin\theta$, pointing toward the bottom, and a part along the string, $mg\cos\theta$, pointing away from the pivot.
+
+<KnowledgeCheck id="restoring-force" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="Newton's second law along the path">
+
+Along the path the bob's position is $s = L\theta$, so its speed along the path is $v = L\dot\theta$ and its acceleration along the path is $L\ddot\theta$ (a dot means a time derivative). The only force with a part along the path is the weight's, $mg\sin\theta$, and it points toward smaller $\theta$, hence the minus sign:
+
+$$
+m L\,\ddot\theta = -\,m g \sin\theta .
+$$
+
+Each side is a force: kilograms times meters per second squared. This is the **equation of motion** of the pendulum, and lesson 3 is about solving it. Notice already that the restoring force grows with the angle, as an oscillation needs, but as $\sin\theta$, not in proportion to $\theta$.
+
+</MathematicalDerivation>
+
+<MathematicalDerivation title="Along the string: what the tension does">
+
+Along the string the bob does not move away from or toward the pivot, but it does move on a circle, and moving on a circle at speed $v$ takes an acceleration $v^2/L$ toward the center. The net force toward the pivot must supply it:
+
+$$
+T - m g\cos\theta = \frac{m v^2}{L} .
+$$
+
+The tension is not fixed in advance: the string pulls as hard as it must to keep the bob on its circle. It is largest at the bottom, where the bob moves fastest and $\cos\theta = 1$.
+
+</MathematicalDerivation>
+
+<ConceptSection title="Energy">
+
+The tension pulls along the string, and the bob always moves across the string, along the circle. A force perpendicular to the motion does no work: it can bend the path, but it cannot speed the bob up or slow it down. Only gravity does work, so without friction the mechanical energy is conserved. With the height measured from the bottom, $h = L(1 - \cos\theta)$:
+
+$$
+\tfrac12 m v^2 + m g L\,(1 - \cos\theta) = \text{constant} .
+$$
+
+As the bob falls it trades height for speed, and as it rises it trades speed back for height. Released from rest at $\theta_0$, it reaches the bottom with $v^2 = 2gL(1-\cos\theta_0)$ and climbs exactly back to $\theta_0$ on the other side.
+
+<WorkedExample title="The tension at the bottom of a swing">
+
+A bob of mass $m$ is released from rest at an angle $\theta_0$. How hard does the string pull as the bob passes through the bottom?
+
+1. **Speed, from energy.** The bob falls $h = L(1-\cos\theta_0)$, so $\tfrac12 mv^2 = mgL(1-\cos\theta_0)$ and $v^2 = 2gL(1-\cos\theta_0)$.
+2. **Tension, from Newton along the string.** At the bottom $\theta = 0$, so $T - mg = mv^2/L = 2mg(1-\cos\theta_0)$.
+3. **Result.** $T = mg\,(3 - 2\cos\theta_0)$.
+4. **Checks.** The units are those of a force. For $\theta_0 = 0$ the formula gives $T = mg$: a bob hanging at rest. The larger the release angle, the larger the tension, and neither $L$ nor $g$ changes the ratio $T/mg$.
+
+</WorkedExample>
+
+<KnowledgeCheck id="bottom-speed" />
+
+<KnowledgeCheck id="bottom-tension" />
+
+</ConceptSection>
+
+<Summary>
+
+- The simple pendulum is a point mass on a massless string of length $L$; its position is the angle $\theta$, and the arc it has travelled is $s = L\theta$.
+- Two forces act on it: the weight $mg$ and the tension $T$. Only the weight has a part along the path, $mg\sin\theta$, and it is the restoring force.
+- Newton's second law along the path gives the equation of motion, $mL\ddot\theta = -mg\sin\theta$.
+- Along the string, $T - mg\cos\theta = mv^2/L$: the tension supplies the centripetal force and is largest at the bottom.
+- The tension does no work, so energy is conserved: $\tfrac12 mv^2 + mgL(1-\cos\theta)$ stays constant.
+
+</Summary>

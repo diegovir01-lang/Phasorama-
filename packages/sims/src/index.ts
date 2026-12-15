@@ -14,6 +14,7 @@ export {
 } from "./lorenz";
 export {
   energy,
+  measuredPeriod,
   motionFor,
   pendulum,
   pendulumLayout,

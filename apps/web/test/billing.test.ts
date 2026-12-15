@@ -3,13 +3,16 @@ import { describe, expect, it } from "vitest";
 import { accountsVisible, billingMode, billingVisible, keyEnvironment, keyFits, paddleConfig, paddleEnvironment, pricingVisible, providerFor } from "../src/lib/billing/mode";
 import { parsePaddleEvent, planPriceSync, verifyPaddleSignature, type PaddlePrice } from "../src/lib/billing/paddle";
 import { PaddleError, paddleRequest, portalUrl, syncProPrices } from "../src/lib/billing/paddle-api";
-import { formatPrice, isProSim, monthlyEquivalent, PRO_PRICES, yearlySavingsPercent } from "../src/lib/billing/plans";
+import { formatPrice, monthlyEquivalent, PRO_PRICES, yearlySavingsPercent } from "../src/lib/billing/plans";
+import { unitById } from "../src/content/learn/units";
 
 describe("plans", () => {
-  it("opens the pendulum and Lorenz to everyone and keeps Taylor for Pro", () => {
-    expect(isProSim("pendulum")).toBe(false);
-    expect(isProSim("lorenz")).toBe(false);
-    expect(isProSim("taylor")).toBe(true);
+  it("opens the pendulum and Lorenz units to everyone and keeps Taylor for Pro, with its first lesson as a preview", () => {
+    expect(unitById("simple-pendulum")?.access).toBe("free");
+    expect(unitById("lorenz-attractor")?.access).toBe("free");
+    const taylor = unitById("taylor-polynomials")!;
+    expect(taylor.access).toBe("pro");
+    expect(taylor.lessons.map((l) => l.preview === true)).toEqual([true, false, false, false, false]);
   });
 
   it("prices Pro at US$6 a month or US$48 a year, a third off, never overstated", () => {

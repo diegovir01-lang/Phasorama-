@@ -1,0 +1,115 @@
+{/* Taylor polynomials, lesson 3: how far a series reaches (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="From polynomials to a series">
+
+Adding terms without end gives the **Taylor series** of $f$ about $a$, $\sum_{k=0}^{\infty} c_k\,(x - a)^k$. Its value at $x$ is the limit of $T_n(x)$ as $n$ grows, when that limit exists. Two questions follow: for which $x$ does the series converge, and does it converge to $f(x)$?
+
+For the first, compare consecutive terms. For $\ln(1+x)$ about 0 the terms are $(-1)^{k-1}x^k/k$, and
+
+$$
+\left|\frac{c_{k+1}\,x^{k+1}}{c_k\,x^k}\right| = \frac{k}{k+1}\,|x| \;\longrightarrow\; |x| \qquad (k \to \infty) .
+$$
+
+When $|x| < 1$ the terms end up shrinking at least as fast as those of a geometric series with ratio below 1, and the series converges. When $|x| > 1$ they grow, and it diverges. This is the ratio test.
+
+<Definition term="Radius of convergence">
+
+Every power series $\sum c_k\,(x - a)^k$ has a **radius of convergence** $R$, which may be 0 or infinite: the series converges for $|x - a| < R$ and diverges for $|x - a| > R$. The values of $x$ from $a - R$ to $a + R$ form the **interval of convergence**. At its two ends anything can happen, and each end has to be checked on its own.
+
+</Definition>
+
+For $\ln(1+x)$ about 0, $R = 1$. At $x = 1$ the series is $1 - 1/2 + 1/3 - \cdots$, which converges to $\ln 2 =$ <Value of="ln2" />, but slowly: twenty terms give <Value of="lnAtOne20" />. At $x = -1$ it is minus the harmonic series, which diverges, as $\ln 0$ suggests.
+
+</ConceptSection>
+
+Predict what happens past the edge, then watch it.
+
+<KnowledgeCheck id="taylor-ln-diverges" />
+
+<Simulation preset="log" />
+
+The tinted band is the interval of convergence. Inside it the polynomials close in on $\ln(1+x)$, and the error sinks toward the floor of the error panel. Past $x = 1$ every new term makes things worse: the polynomials swing away and the error climbs.
+
+<ConceptSection title="A puzzle: the arctangent">
+
+The series of the logarithm stops at $x = 1$, as far from the center as the point $x = -1$ where $\ln(1+x)$ itself breaks down. The arctangent has no such point. It is defined and smooth on the whole real line, and its derivative $1/(1 + x^2)$ is never larger than 1. Yet its series about 0, $x - x^3/3 + x^5/5 - \cdots$, has terms whose ratio tends to $x^2$: it converges for $|x| < 1$ and diverges for $|x| > 1$, just like the logarithm's.
+
+<Simulation preset="arctan" />
+
+Nothing happens to $\arctan x$ at $x = \pm 1$. The reason the series stops there is not on the real line at all.
+
+</ConceptSection>
+
+<Definition term="Complex numbers and their modulus">
+
+A complex number is $z = u + iv$, with $u$ and $v$ real and $i^2 = -1$. It is drawn as the point $(u, v)$ of the **complex plane**, with the real numbers along the horizontal axis. Its **modulus** $|z| = \sqrt{u^2 + v^2}$ is its distance from 0, and $|z - w|$ is the distance between $z$ and $w$.
+
+</Definition>
+
+<MathematicalDerivation title="The radius is a distance in the complex plane">
+
+A power series uses nothing but additions and multiplications, so it makes sense for a complex $z$ as well: $\sum c_k\,(z - a)^k$. The ratio test above only used the size $|z - a|$, so the series converges at every point of the disc $|z - a| < R$ and diverges outside it. The interval of convergence is the slice of that disc along the real line.
+
+Now write the derivative of the arctangent as a geometric series in $-x^2$,
+
+$$
+\frac{1}{1 + x^2} = 1 - x^2 + x^4 - x^6 + \cdots ,
+$$
+
+and integrate term by term: that gives the series of $\arctan x$. Over the complex numbers, $1/(1 + z^2)$ becomes infinite at $z = \pm i$, where $z^2 = -1$. The sum of a power series is finite and smooth everywhere inside its disc, so it cannot follow $1/(1 + z^2)$ up to those points: the radius is at most their distance from 0, which is 1. And for $|z| < 1$ the geometric series does converge, so $R = 1$ exactly.
+
+The same holds for every function in this unit: **the radius of convergence is the distance from the center to the nearest singularity**, the nearest point of the complex plane where the function stops being analytic, typically because it, or one of its derivatives, becomes infinite there.
+
+- $\ln(1+x)$ and $\sqrt{1+x}$: the singularity is at $-1$, so $R = |a + 1|$.
+- $1/(1 - x)$: it is at $1$, so $R = |1 - a|$.
+- $\arctan x$: they are at $\pm i$, so $R = |a - i| = \sqrt{1 + a^2}$.
+- $\sin x$, $\cos x$ and $e^x$ have no singularity at all: their series converge for every $x$.
+
+</MathematicalDerivation>
+
+<WorkedExample title="Why arctan stops at |x| = 1">
+
+1. The derivative of $\arctan x$ is $1/(1+x^2)$. It is finite for every real $x$ but infinite at $x = \pm i$: those are the singularities of arctan.
+2. About $a = 0$ both are at distance $1$, so $R = 1$. The series $x - x^3/3 + x^5/5 - \cdots$ converges for $|x| < 1$ and diverges for $|x| > 1$, although nothing happens to arctan itself at $x = \pm 1$.
+3. Move the center to $a$. The distance to $\pm i$ becomes $\sqrt{1 + a^2}$, so the interval of convergence runs from $a - \sqrt{1 + a^2}$ to $a + \sqrt{1 + a^2}$: it moves with the center and widens. Experiment 5 of the laboratory sets $a = 0.5$.
+
+</WorkedExample>
+
+<KnowledgeCheck id="taylor-radius-atan-1" />
+
+<ConceptSection title="When the bound is too pessimistic">
+
+Inside the interval of convergence the polynomials do approach the function, but Lagrange's bound does not always manage to show it. Take $\ln(1+x)$ about 0 at a point $x$ between $-1$ and 0. The size of the derivative, $|f^{(n+1)}(\xi)| = n!/(1+\xi)^{n+1}$, is largest at $\xi = x$, where $1 + \xi$ is smallest, and the bound becomes
+
+$$
+|R_n(x)| \le \frac{1}{n+1}\left(\frac{|x|}{1 + x}\right)^{n+1} .
+$$
+
+Left of $x = -1/2$ the fraction $|x|/(1+x)$ is larger than 1, and the bound grows with the order, although the series converges all the way to $-1$. The bound is still true; it is just useless there, because it charges every point with the worst derivative on the interval. Proving convergence there takes another form of the remainder, Cauchy's. Experiment 3 of the laboratory puts numbers on it.
+
+</ConceptSection>
+
+<ConceptSection title="Smooth is not enough">
+
+Having derivatives of every order is what it takes to write a Taylor series down. It is not enough to make the series useful. The arctangent showed one way to fail: a singularity off the real line limits the radius. There is a stranger way. The function
+
+$$
+g(x) = e^{-1/x^2} \quad (x \neq 0), \qquad g(0) = 0,
+$$
+
+is smooth on the whole real line, and every one of its derivatives at 0 is 0, because it approaches 0 faster than any power of $x$. Its Taylor series about 0 is $0 + 0x + 0x^2 + \cdots$, which converges for every $x$: to 0, not to $g$. In the complex plane the culprit shows itself. Along the imaginary axis, $z = iy$, the function becomes $e^{1/y^2}$, which explodes as $y \to 0$. A function that equals its Taylor series near every point is called **analytic**; $g$ is smooth but not analytic at 0.
+
+</ConceptSection>
+
+<KnowledgeCheck id="taylor-smooth-enough" />
+
+<Summary>
+
+- The Taylor series is the limit of $T_n$ as the order grows. It converges for $|x - a| < R$ and diverges for $|x - a| > R$; each end of the interval needs a check of its own.
+- The ratio of consecutive terms gives $R$: for $\ln(1+x)$ about 0 it tends to $|x|$, so $R = 1$.
+- $R$ is the distance from the center to the nearest singularity in the complex plane, even when that singularity is off the real line: $\pm i$ for $\arctan x$, so $R = \sqrt{1 + a^2}$.
+- $\sin x$, $\cos x$ and $e^x$ have no singularity, and their series converge for every $x$.
+- Outside the interval, more terms make the approximation worse. Inside it, Lagrange's bound can still be too pessimistic to show convergence.
+- Being smooth on the real line is not enough: the series of $e^{-1/x^2}$ about 0 converges, but not to the function.
+
+</Summary>

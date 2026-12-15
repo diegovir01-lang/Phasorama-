@@ -1,0 +1,1276 @@
+# The simple pendulum: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. Inputs the question itself chooses (1 m, 60°, 3 s) are not results.
+# - Spanish writes sine as \operatorname{sen}.
+
+# --- Lesson 1: oscillatory motion ------------------------------------------------------------------------
+
+- id: isochronism
+  kind: concept
+  type: choice
+  prompt:
+    en: An oscillator whose restoring force is exactly proportional to the displacement (a *harmonic* oscillator) is pulled twice as far from equilibrium and released. What happens to its period?
+    es: Un oscilador cuya fuerza restauradora es exactamente proporcional al desplazamiento (un oscilador *armónico*) se aparta el doble de su equilibrio y se suelta. ¿Qué le pasa a su período?
+  options:
+    - text:
+        en: It stays the same.
+        es: No cambia.
+      correct: true
+      feedback:
+        en: >-
+          Right. Twice the displacement means twice the restoring force, and so twice the acceleration at every
+          point: the oscillator covers twice the distance at twice the speed, in the same time. That independence
+          from the amplitude is called isochronism, and it is what made the pendulum a good clock. A real
+          pendulum is only nearly harmonic; lesson 4 measures how far from it.
+        es: >-
+          Correcto. El doble de desplazamiento significa el doble de fuerza restauradora y, por tanto, el doble de
+          aceleración en cada punto: el oscilador recorre el doble de distancia al doble de velocidad, en el mismo
+          tiempo. Esa independencia de la amplitud se llama isocronismo, y es lo que hizo del péndulo un buen
+          reloj. Un péndulo real es solo casi armónico; la lección 4 mide cuánto se aparta.
+    - text:
+        en: It doubles, because the path is twice as long.
+        es: Se duplica, porque el recorrido es el doble de largo.
+      feedback:
+        en: >-
+          The path is twice as long, but the object also moves faster: the restoring force, and with it the
+          acceleration, doubles too. The two effects cancel exactly, and the period stays the same.
+        es: >-
+          El recorrido es el doble, pero el objeto también va más rápido: la fuerza restauradora, y con ella la
+          aceleración, también se duplica. Los dos efectos se cancelan exactamente y el período no cambia.
+    - text:
+        en: It halves, because the force is twice as large.
+        es: Se reduce a la mitad, porque la fuerza es el doble.
+      feedback:
+        en: >-
+          The force does double, but so does the distance to cover. Twice the acceleration over twice the
+          distance takes the same time, so the period does not change.
+        es: >-
+          La fuerza sí se duplica, pero también la distancia que hay que recorrer. El doble de aceleración sobre
+          el doble de distancia toma el mismo tiempo, así que el período no cambia.
+    - text:
+        en: It grows by a factor $\sqrt2$.
+        es: Aumenta en un factor $\sqrt2$.
+      feedback:
+        en: >-
+          A $\sqrt2$ would appear if the acceleration stayed the same while the distance doubled, since the time
+          to cover a distance $d$ at a steady acceleration $a$ goes as $\sqrt{d/a}$. In a harmonic oscillator the
+          acceleration doubles with the distance, and the period does not change at all.
+        es: >-
+          Un $\sqrt2$ aparecería si la aceleración se mantuviera igual mientras la distancia se duplica, porque el
+          tiempo para recorrer una distancia $d$ con una aceleración constante $a$ va como $\sqrt{d/a}$. En un
+          oscilador armónico la aceleración se duplica con la distancia, y el período no cambia en absoluto.
+
+- id: frequency-angular
+  kind: concept
+  type: truefalse
+  prompt:
+    en: An oscillation that repeats twice every second, $f = 2\ \mathrm{Hz}$, has an angular frequency $\omega = 2\ \mathrm{rad/s}$.
+    es: Una oscilación que se repite dos veces por segundo, $f = 2\ \mathrm{Hz}$, tiene una frecuencia angular $\omega = 2\ \mathrm{rad/s}$.
+  answer: false
+  correct:
+    en: >-
+      Right: $\omega = 2\pi f = 4\pi\ \mathrm{rad/s}$. The frequency counts whole cycles per second; the angular
+      frequency counts radians per second, and each cycle is $2\pi$ radians.
+    es: >-
+      Correcto: $\omega = 2\pi f = 4\pi\ \mathrm{rad/s}$. La frecuencia cuenta ciclos completos por segundo; la
+      frecuencia angular cuenta radianes por segundo, y cada ciclo son $2\pi$ radianes.
+  incorrect:
+    en: >-
+      They are not the same number. $f$ counts cycles per second and $\omega$ counts radians per second. A cycle is
+      a full turn of the phase, $2\pi$ radians, so here $\omega = 2\pi f = 4\pi\ \mathrm{rad/s}$.
+    es: >-
+      No son el mismo número. $f$ cuenta ciclos por segundo y $\omega$ cuenta radianes por segundo. Un ciclo es una
+      vuelta completa de la fase, $2\pi$ radianes, así que aquí $\omega = 2\pi f = 4\pi\ \mathrm{rad/s}$.
+
+- id: read-frequency
+  kind: graph
+  type: numeric
+  figure: oscillation-reading
+  prompt:
+    en: The graph shows the angle of a swinging pendulum against time. Read its period off the graph and give its **frequency**, in hertz.
+    es: La gráfica muestra el ángulo de un péndulo que oscila, en función del tiempo. Lee el período en la gráfica y da su **frecuencia**, en hercios.
+  answer: readFrequency
+  unit: Hz
+  correct:
+    en: >-
+      Right. One full cycle, from a peak to the next peak, takes $T =$ {{readPeriod}}, so $f = 1/T =$
+      {{readFrequency}}. The amplitude, {{readAmplitude}}, plays no part in it.
+    es: >-
+      Correcto. Un ciclo completo, de un máximo al siguiente, dura $T =$ {{readPeriod}}, así que $f = 1/T =$
+      {{readFrequency}}. La amplitud, {{readAmplitude}}, no interviene.
+  mistakes:
+    - answer: readFrequencyHalfMistake
+      feedback:
+        en: >-
+          You took the time from a peak to the next trough as the period. That is only half a cycle: the period
+          runs from one peak to the next, and is twice as long.
+        es: >-
+          Tomaste como período el tiempo de un máximo al mínimo siguiente. Eso es solo medio ciclo: el período va
+          de un máximo al siguiente máximo, y dura el doble.
+    - answer: readFrequencyPeriodMistake
+      feedback:
+        en: >-
+          That is the period, in seconds. The frequency is its inverse, $f = 1/T$: how many cycles fit in one
+          second.
+        es: >-
+          Ese es el período, en segundos. La frecuencia es su inverso, $f = 1/T$: cuántos ciclos caben en un
+          segundo.
+    - answer: readFrequencyOmegaMistake
+      feedback:
+        en: >-
+          That is the angular frequency $\omega = 2\pi/T$, in radians per second. The frequency counts cycles, not
+          radians: $f = 1/T$.
+        es: >-
+          Esa es la frecuencia angular $\omega = 2\pi/T$, en radianes por segundo. La frecuencia cuenta ciclos, no
+          radianes: $f = 1/T$.
+  hint:
+    en: Find two consecutive peaks and read the time between them on the grid. That is the period $T$; then $f = 1/T$.
+    es: Busca dos máximos consecutivos y lee en la cuadrícula el tiempo entre ellos. Ese es el período $T$; luego $f = 1/T$.
+  solution:
+    en: >-
+      The curve starts at a peak at $t = 0$ and reaches the next peak at $t =$ {{readPeriod}}, so $T =$
+      {{readPeriod}}. The frequency is $f = 1/T =$ {{readFrequency}}.
+    es: >-
+      La curva empieza en un máximo en $t = 0$ y llega al siguiente máximo en $t =$ {{readPeriod}}, así que $T =$
+      {{readPeriod}}. La frecuencia es $f = 1/T =$ {{readFrequency}}.
+
+# --- Lesson 2: the physics of a pendulum ------------------------------------------------------------------
+
+- id: restoring-force
+  kind: concept
+  type: choice
+  prompt:
+    en: A pendulum is pulled to one side and released. Which force makes it accelerate back toward the lowest point?
+    es: Un péndulo se aparta hacia un lado y se suelta. ¿Qué fuerza lo acelera de vuelta hacia el punto más bajo?
+  options:
+    - text:
+        en: The component of the weight along the path, $mg\sin\theta$.
+        es: La componente del peso a lo largo de la trayectoria, $mg\operatorname{sen}\theta$.
+      correct: true
+      feedback:
+        en: >-
+          Right. Split the weight into a part along the string and a part along the path. The part along the path,
+          $mg\sin\theta$, always points toward the lowest point and grows with the angle: it is the restoring
+          force.
+        es: >-
+          Correcto. Descompón el peso en una parte a lo largo del hilo y otra a lo largo de la trayectoria. La parte
+          a lo largo de la trayectoria, $mg\operatorname{sen}\theta$, apunta siempre hacia el punto más bajo y crece
+          con el ángulo: es la fuerza restauradora.
+    - text:
+        en: The tension in the string.
+        es: La tensión del hilo.
+      feedback:
+        en: >-
+          The tension pulls along the string, toward the pivot, and the string is perpendicular to the path at every
+          instant. A force perpendicular to the motion cannot speed the bob up or slow it down; it only bends its
+          path into a circle. The pull back toward the bottom comes from the weight, from its component
+          $mg\sin\theta$ along the path.
+        es: >-
+          La tensión tira a lo largo del hilo, hacia el punto de suspensión, y el hilo es perpendicular a la
+          trayectoria en cada instante. Una fuerza perpendicular al movimiento no puede acelerar ni frenar a la
+          masa; solo curva su trayectoria en un círculo. El tirón de vuelta hacia abajo viene del peso, de su
+          componente $mg\operatorname{sen}\theta$ a lo largo de la trayectoria.
+    - text:
+        en: The centrifugal force.
+        es: La fuerza centrífuga.
+      feedback:
+        en: >-
+          Seen from the ground there is no centrifugal force: it is a fictitious force that appears only in a frame
+          that turns with the pendulum. Along the string, the tension and $mg\cos\theta$ do not balance, and their
+          difference is the centripetal force $mv^2/L$ that keeps the bob on its circle. Along the path the only
+          force is $mg\sin\theta$, and that is the restoring force.
+        es: >-
+          Vista desde el suelo no hay fuerza centrífuga: es una fuerza ficticia que solo aparece en un sistema de
+          referencia que gira con el péndulo. A lo largo del hilo, la tensión y $mg\cos\theta$ no se equilibran, y
+          su diferencia es la fuerza centrípeta $mv^2/L$ que mantiene a la masa en su círculo. A lo largo de la
+          trayectoria la única fuerza es $mg\operatorname{sen}\theta$, y esa es la fuerza restauradora.
+    - text:
+        en: The component of the weight along the string, $mg\cos\theta$.
+        es: La componente del peso a lo largo del hilo, $mg\cos\theta$.
+      feedback:
+        en: >-
+          That component points along the string, away from the pivot, perpendicular to the path: it cannot move the
+          bob along the arc. Together with the tension it sets the centripetal force. The component along the path
+          is the other one, $mg\sin\theta$.
+        es: >-
+          Esa componente apunta a lo largo del hilo, alejándose del punto de suspensión, perpendicular a la
+          trayectoria: no puede mover la masa a lo largo del arco. Junto con la tensión, fija la fuerza centrípeta.
+          La componente a lo largo de la trayectoria es la otra, $mg\operatorname{sen}\theta$.
+
+- id: bottom-speed
+  kind: problem
+  type: numeric
+  prompt:
+    en: A pendulum 1 m long is released from rest at $60^\circ$ ($g =$ {{g}}). How fast is the bob moving when it passes through the lowest point? Give the speed in m/s.
+    es: Un péndulo de 1 m se suelta desde el reposo a $60^\circ$ ($g =$ {{g}}). ¿Con qué rapidez pasa la masa por el punto más bajo? Da la rapidez en m/s.
+  answer: bottomSpeed60
+  unit: m/s
+  correct:
+    en: >-
+      Right. The bob drops a height $h = L(1-\cos 60^\circ) = L/2$, and energy conservation gives
+      $v = \sqrt{2gh} = \sqrt{gL} =$ {{bottomSpeed60}}. The mass cancels: any bob released from $60^\circ$ on a
+      1 m string passes the bottom at this speed.
+    es: >-
+      Correcto. La masa baja una altura $h = L(1-\cos 60^\circ) = L/2$, y la conservación de la energía da
+      $v = \sqrt{2gh} = \sqrt{gL} =$ {{bottomSpeed60}}. La masa se cancela: cualquier masa soltada a $60^\circ$ en
+      un hilo de 1 m pasa por abajo con esta rapidez.
+  mistakes:
+    - answer: bottomSpeed60NoCosMistake
+      feedback:
+        en: >-
+          That is $\sqrt{2gL}$: you took the drop to be the whole length $L$. Released at $60^\circ$, the bob starts
+          only $L(1-\cos 60^\circ) = L/2$ above the bottom.
+        es: >-
+          Eso es $\sqrt{2gL}$: tomaste como caída la longitud entera $L$. Soltada a $60^\circ$, la masa empieza solo
+          $L(1-\cos 60^\circ) = L/2$ por encima del punto más bajo.
+  hint:
+    en: >-
+      Use energy. The tension does no work, so the potential energy lost, $mgh$, becomes kinetic energy,
+      $\tfrac12 mv^2$. The height the bob falls is $h = L(1-\cos\theta_0)$.
+    es: >-
+      Usa la energía. La tensión no hace trabajo, así que la energía potencial perdida, $mgh$, se convierte en
+      energía cinética, $\tfrac12 mv^2$. La altura que baja la masa es $h = L(1-\cos\theta_0)$.
+  solution:
+    en: >-
+      Energy is conserved: $mgh = \tfrac12 mv^2$, so $v = \sqrt{2gh}$. The bob falls $h = L(1-\cos 60^\circ) = L/2$,
+      so $v = \sqrt{gL} =$ {{bottomSpeed60}}.
+    es: >-
+      La energía se conserva: $mgh = \tfrac12 mv^2$, así que $v = \sqrt{2gh}$. La masa baja
+      $h = L(1-\cos 60^\circ) = L/2$, así que $v = \sqrt{gL} =$ {{bottomSpeed60}}.
+
+- id: bottom-tension
+  kind: problem
+  type: numeric
+  prompt:
+    en: Same pendulum, released from rest at $60^\circ$. As the bob passes through the lowest point, how large is the tension in the string? Give it as a multiple of the weight $mg$.
+    es: El mismo péndulo, soltado desde el reposo a $60^\circ$. Cuando la masa pasa por el punto más bajo, ¿cuánto vale la tensión del hilo? Dala como múltiplo del peso $mg$.
+  answer: tension60
+  unit: × mg
+  correct:
+    en: >-
+      Right. At the bottom the bob moves on a circle, so the net force toward the pivot must be the centripetal
+      force: $T - mg = mv^2/L$. With $v^2 = 2gL(1-\cos\theta_0)$ from the energy, $T = mg\,(3 - 2\cos\theta_0)$,
+      which at $60^\circ$ is {{tension60}} $mg$.
+    es: >-
+      Correcto. Abajo la masa se mueve en un círculo, así que la fuerza neta hacia el punto de suspensión debe ser
+      la fuerza centrípeta: $T - mg = mv^2/L$. Con $v^2 = 2gL(1-\cos\theta_0)$ de la energía,
+      $T = mg\,(3 - 2\cos\theta_0)$, que a $60^\circ$ vale {{tension60}} $mg$.
+  mistakes:
+    - answer: tension60WeightMistake
+      feedback:
+        en: >-
+          That is the tension of a pendulum hanging at rest. A bob moving through the bottom is going around a
+          circle, and that needs a net force toward the pivot, $mv^2/L$: the tension must exceed the weight by
+          exactly that much.
+        es: >-
+          Esa es la tensión de un péndulo que cuelga en reposo. Una masa que pasa por abajo en movimiento está
+          recorriendo un círculo, y eso exige una fuerza neta hacia el punto de suspensión, $mv^2/L$: la tensión
+          debe superar al peso exactamente en esa cantidad.
+  hint:
+    en: >-
+      Apply Newton's second law along the string at the bottom: the net force toward the pivot, $T - mg$, equals
+      $mv^2/L$. Get $v^2$ from energy conservation.
+    es: >-
+      Aplica la segunda ley de Newton a lo largo del hilo en el punto más bajo: la fuerza neta hacia el punto de
+      suspensión, $T - mg$, es igual a $mv^2/L$. Obtén $v^2$ de la conservación de la energía.
+  solution:
+    en: >-
+      Along the string at the bottom, $T - mg = mv^2/L$. Energy gives $v^2 = 2gL(1-\cos\theta_0)$, so
+      $T = mg\,[1 + 2(1-\cos\theta_0)] = mg\,(3 - 2\cos\theta_0)$. At $60^\circ$, $\cos\theta_0 = 1/2$ and
+      $T =$ {{tension60}} $mg$. Neither the length nor the value of $g$ matters.
+    es: >-
+      A lo largo del hilo en el punto más bajo, $T - mg = mv^2/L$. La energía da $v^2 = 2gL(1-\cos\theta_0)$, así
+      que $T = mg\,[1 + 2(1-\cos\theta_0)] = mg\,(3 - 2\cos\theta_0)$. A $60^\circ$, $\cos\theta_0 = 1/2$ y
+      $T =$ {{tension60}} $mg$. Ni la longitud ni el valor de $g$ importan.
+
+# --- Lesson 3: the equation of motion and the period ------------------------------------------------------
+
+- id: dimensions
+  kind: concept
+  type: choice
+  prompt:
+    en: Before deriving anything, dimensional analysis can rule formulas out. Which of these is the only one that could be the period of a pendulum of length $L$ and mass $m$, under gravity $g$?
+    es: Antes de deducir nada, el análisis dimensional puede descartar fórmulas. ¿Cuál de estas es la única que podría ser el período de un péndulo de longitud $L$ y masa $m$, con gravedad $g$?
+  options:
+    - text:
+        en: $2\pi\sqrt{L/g}$
+        es: $2\pi\sqrt{L/g}$
+      correct: true
+      feedback:
+        en: >-
+          Right. $L/g$ has units of $\mathrm{m}/(\mathrm{m/s^2}) = \mathrm{s^2}$, so its square root is a time.
+          Dimensional analysis cannot find the $2\pi$, but it shows that the period must be proportional to
+          $\sqrt{L/g}$, and that the mass cannot enter: nothing else could cancel its kilograms.
+        es: >-
+          Correcto. $L/g$ tiene unidades de $\mathrm{m}/(\mathrm{m/s^2}) = \mathrm{s^2}$, así que su raíz cuadrada es
+          un tiempo. El análisis dimensional no puede encontrar el $2\pi$, pero muestra que el período debe ser
+          proporcional a $\sqrt{L/g}$, y que la masa no puede entrar: nada más podría cancelar sus kilogramos.
+    - text:
+        en: $2\pi\sqrt{g/L}$
+        es: $2\pi\sqrt{g/L}$
+      feedback:
+        en: >-
+          Its units are $\sqrt{(\mathrm{m/s^2})/\mathrm{m}} = 1/\mathrm{s}$: something per second, like a frequency,
+          not a time. The period is a time, so the ratio inside the root must be $L/g$.
+        es: >-
+          Sus unidades son $\sqrt{(\mathrm{m/s^2})/\mathrm{m}} = 1/\mathrm{s}$: algo por segundo, como una
+          frecuencia, no un tiempo. El período es un tiempo, así que el cociente dentro de la raíz debe ser $L/g$.
+    - text:
+        en: $2\pi L/g$
+        es: $2\pi L/g$
+      feedback:
+        en: >-
+          $L/g$ has units of $\mathrm{s^2}$, so $2\pi L/g$ is a time squared, not a time. The square root is missing.
+        es: >-
+          $L/g$ tiene unidades de $\mathrm{s^2}$, así que $2\pi L/g$ es un tiempo al cuadrado, no un tiempo. Falta la
+          raíz cuadrada.
+    - text:
+        en: $2\pi\sqrt{mL/g}$
+        es: $2\pi\sqrt{mL/g}$
+      feedback:
+        en: >-
+          The kilograms of $m$ would be left over: neither $L$ nor $g$ has a mass to cancel them. So in this model the
+          period cannot depend on the mass at all.
+        es: >-
+          Sobrarían los kilogramos de $m$: ni $L$ ni $g$ tienen una masa que los cancele. Así que en este modelo el
+          período no puede depender de la masa en absoluto.
+
+- id: mass-cancels
+  kind: concept
+  type: truefalse
+  prompt:
+    en: On the same string, a bob ten times heavier swings with a shorter period.
+    es: En el mismo hilo, una masa diez veces más pesada oscila con un período más corto.
+  answer: false
+  correct:
+    en: >-
+      Right. The mass appears on both sides of Newton's law, $mL\ddot\theta = -mg\sin\theta$, and cancels: a heavier
+      bob is pulled harder, but it is also harder to accelerate, in exactly the same proportion. (In air a very light
+      bob is slowed more by drag, but that is the air, not the pendulum.)
+    es: >-
+      Correcto. La masa aparece en los dos lados de la ley de Newton, $mL\ddot\theta = -mg\operatorname{sen}\theta$,
+      y se cancela: una masa más pesada recibe un tirón mayor, pero también cuesta más acelerarla, exactamente en la
+      misma proporción. (En el aire, una masa muy ligera se frena más por el rozamiento, pero eso es cosa del aire,
+      no del péndulo.)
+  incorrect:
+    en: >-
+      A heavier bob is pulled harder, but it is also harder to accelerate, in exactly the same proportion: in
+      $mL\ddot\theta = -mg\sin\theta$ the mass cancels. That is why the equation of motion, and the laboratory,
+      have no mass in them at all. It is the same reason why, without air, heavy and light bodies fall together.
+    es: >-
+      Una masa más pesada recibe un tirón mayor, pero también cuesta más acelerarla, exactamente en la misma
+      proporción: en $mL\ddot\theta = -mg\operatorname{sen}\theta$ la masa se cancela. Por eso la ecuación de
+      movimiento, y el laboratorio, no tienen masa. Es la misma razón por la que, sin aire, los cuerpos pesados y los
+      ligeros caen juntos.
+
+- id: period-earth
+  kind: problem
+  type: numeric
+  prompt:
+    en: Compute the small-angle period $T_0$ of a pendulum 1 m long on Earth, where $g =$ {{g}}. Give it in seconds.
+    es: Calcula el período de ángulo pequeño $T_0$ de un péndulo de 1 m en la Tierra, donde $g =$ {{g}}. Dalo en segundos.
+  answer: T0
+  unit: s
+  correct:
+    en: >-
+      Right: $T_0 = 2\pi\sqrt{L/g} =$ {{T0}}. Its angular frequency is $\omega_0 = \sqrt{g/L} =$ {{omega0}}, and its
+      frequency $f_0 = 1/T_0 =$ {{f0}}.
+    es: >-
+      Correcto: $T_0 = 2\pi\sqrt{L/g} =$ {{T0}}. Su frecuencia angular es $\omega_0 = \sqrt{g/L} =$ {{omega0}}, y su
+      frecuencia, $f_0 = 1/T_0 =$ {{f0}}.
+  mistakes:
+    - answer: T0NoTwoPiMistake
+      feedback:
+        en: >-
+          That is $\sqrt{L/g}$ alone: the $2\pi$ is missing. It comes from the solution $\cos(\omega_0 t)$, which
+          repeats when $\omega_0 t$ advances by $2\pi$.
+        es: >-
+          Eso es solo $\sqrt{L/g}$: falta el $2\pi$. Viene de la solución $\cos(\omega_0 t)$, que se repite cuando
+          $\omega_0 t$ avanza $2\pi$.
+    - answer: T0InvertedMistake
+      feedback:
+        en: >-
+          You used $\sqrt{g/L}$ instead of $\sqrt{L/g}$. Check the units: $g/L$ is per second squared, so
+          $2\pi\sqrt{g/L}$ is not a time. A longer pendulum must be slower, so $L$ goes on top.
+        es: >-
+          Usaste $\sqrt{g/L}$ en vez de $\sqrt{L/g}$. Revisa las unidades: $g/L$ va por segundo al cuadrado, así que
+          $2\pi\sqrt{g/L}$ no es un tiempo. Un péndulo más largo debe ser más lento, así que $L$ va arriba.
+    - answer: T0NoRootMistake
+      feedback:
+        en: >-
+          You computed $2\pi L/g$: the square root is missing. $L/g$ is a time squared; the period is $2\pi$ times
+          its square root.
+        es: >-
+          Calculaste $2\pi L/g$: falta la raíz cuadrada. $L/g$ es un tiempo al cuadrado; el período es $2\pi$ veces
+          su raíz.
+  hint:
+    en: Use $T_0 = 2\pi\sqrt{L/g}$ with $L$ in meters and $g$ in m/s².
+    es: Usa $T_0 = 2\pi\sqrt{L/g}$ con $L$ en metros y $g$ en m/s².
+  solution:
+    en: >-
+      $T_0 = 2\pi\sqrt{L/g}$ with $L = 1\ \mathrm{m}$ and $g =$ {{g}}: $\sqrt{L/g}$ is the pendulum's time scale,
+      and $T_0 =$ {{T0}}.
+    es: >-
+      $T_0 = 2\pi\sqrt{L/g}$ con $L = 1\ \mathrm{m}$ y $g =$ {{g}}: $\sqrt{L/g}$ es la escala de tiempo del péndulo,
+      y $T_0 =$ {{T0}}.
+
+- id: seconds-pendulum
+  kind: problem
+  type: numeric
+  prompt:
+    en: A *seconds pendulum* takes exactly one second to swing from one side to the other, so its period is 2 s. How long must it be on Earth ($g =$ {{g}})? Give the length in meters.
+    es: Un *péndulo de segundos* tarda exactamente un segundo en ir de un lado al otro, así que su período es de 2 s. ¿Qué longitud debe tener en la Tierra ($g =$ {{g}})? Da la longitud en metros.
+  answer: secondsL
+  unit: m
+  correct:
+    en: >-
+      Right: $L = gT_0^2/(4\pi^2) =$ {{secondsL}}, or {{secondsLcm}}. It is so close to a meter that in 1790 the
+      seconds pendulum was proposed as the definition of the meter. It lost, partly because $g$, and with it this
+      length, changes from place to place on the Earth.
+    es: >-
+      Correcto: $L = gT_0^2/(4\pi^2) =$ {{secondsL}}, es decir, {{secondsLcm}}. Está tan cerca de un metro que en
+      1790 se propuso el péndulo de segundos como definición del metro. Perdió, en parte porque $g$, y con ella esta
+      longitud, cambia de un lugar a otro de la Tierra.
+  mistakes:
+    - answer: secondsLNoSquareMistake
+      feedback:
+        en: >-
+          You solved for $L$ without squaring: $L = gT_0/(2\pi)$. From $T_0 = 2\pi\sqrt{L/g}$, square both sides
+          first: $T_0^2 = 4\pi^2 L/g$.
+        es: >-
+          Despejaste $L$ sin elevar al cuadrado: $L = gT_0/(2\pi)$. De $T_0 = 2\pi\sqrt{L/g}$, eleva primero los dos
+          lados al cuadrado: $T_0^2 = 4\pi^2 L/g$.
+    - answer: secondsLNoPiSquaredMistake
+      feedback:
+        en: >-
+          You squared $T_0$ but not the $2\pi$: $L = gT_0^2/(2\pi)$. Squaring $T_0 = 2\pi\sqrt{L/g}$ squares every
+          factor, so it is $4\pi^2$ that divides.
+        es: >-
+          Elevaste $T_0$ al cuadrado pero no el $2\pi$: $L = gT_0^2/(2\pi)$. Al elevar al cuadrado
+          $T_0 = 2\pi\sqrt{L/g}$ se eleva cada factor, así que lo que divide es $4\pi^2$.
+  hint:
+    en: Solve $T_0 = 2\pi\sqrt{L/g}$ for $L$ by squaring both sides, then put in $T_0 = 2\ \mathrm{s}$.
+    es: Despeja $L$ de $T_0 = 2\pi\sqrt{L/g}$ elevando los dos lados al cuadrado, y luego sustituye $T_0 = 2\ \mathrm{s}$.
+  solution:
+    en: >-
+      Squaring $T_0 = 2\pi\sqrt{L/g}$ gives $T_0^2 = 4\pi^2 L/g$, so $L = gT_0^2/(4\pi^2)$. With
+      $T_0 = 2\ \mathrm{s}$, $L = g/\pi^2 =$ {{secondsL}}.
+    es: >-
+      Al elevar al cuadrado $T_0 = 2\pi\sqrt{L/g}$ queda $T_0^2 = 4\pi^2 L/g$, así que $L = gT_0^2/(4\pi^2)$. Con
+      $T_0 = 2\ \mathrm{s}$, $L = g/\pi^2 =$ {{secondsL}}.
+
+# --- Lesson 4: how the period behaves ---------------------------------------------------------------------
+
+- id: four-times-longer
+  kind: prediction
+  type: choice
+  prompt:
+    en: You replace a pendulum's string with one four times as long, and keep the swings small. What happens to the period?
+    es: Cambias el hilo de un péndulo por otro cuatro veces más largo y mantienes las oscilaciones pequeñas. ¿Qué le pasa al período?
+  options:
+    - text:
+        en: It doubles.
+        es: Se duplica.
+      correct: true
+      feedback:
+        en: >-
+          Right. $T_0 \propto \sqrt{L}$, and $\sqrt4 = 2$: on Earth, 1 m gives {{T0}} and 4 m gives
+          {{T0FourMetres}}. To double a period you need four times the length.
+        es: >-
+          Correcto. $T_0 \propto \sqrt{L}$, y $\sqrt4 = 2$: en la Tierra, 1 m da {{T0}} y 4 m dan {{T0FourMetres}}.
+          Para duplicar un período hace falta cuatro veces la longitud.
+    - text:
+        en: It becomes four times as long.
+        es: Se vuelve cuatro veces más largo.
+      feedback:
+        en: >-
+          The period grows with the length, but not in proportion: $T_0 = 2\pi\sqrt{L/g}$ grows as the square root.
+          Four times the length gives $\sqrt4 = 2$ times the period.
+        es: >-
+          El período crece con la longitud, pero no en proporción: $T_0 = 2\pi\sqrt{L/g}$ crece como la raíz
+          cuadrada. Cuatro veces la longitud da $\sqrt4 = 2$ veces el período.
+    - text:
+        en: It halves.
+        es: Se reduce a la mitad.
+      feedback:
+        en: >-
+          A longer pendulum is slower, not faster: the bob has a longer arc to travel, and the pull back per meter of
+          arc, $g/L$, is weaker. The period grows as $\sqrt{L}$: four times as long, twice the period.
+        es: >-
+          Un péndulo más largo es más lento, no más rápido: la masa tiene un arco más largo que recorrer, y el tirón
+          de vuelta por metro de arco, $g/L$, es más débil. El período crece como $\sqrt{L}$: cuatro veces más
+          largo, el doble de período.
+    - text:
+        en: It does not change, because the period depends only on the amplitude.
+        es: No cambia, porque el período solo depende de la amplitud.
+      feedback:
+        en: >-
+          With small swings it is the other way round: the period does not depend on the amplitude, and it does
+          depend on the length, $T_0 = 2\pi\sqrt{L/g}$.
+        es: >-
+          Con oscilaciones pequeñas es al revés: el período no depende de la amplitud, y sí depende de la longitud,
+          $T_0 = 2\pi\sqrt{L/g}$.
+
+- id: moon-period
+  kind: problem
+  type: numeric
+  prompt:
+    en: The same 1 m pendulum is taken to the Moon, where $g =$ {{gMoon}}. What is its small-angle period there, in seconds?
+    es: El mismo péndulo de 1 m se lleva a la Luna, donde $g =$ {{gMoon}}. ¿Cuál es allí su período de ángulo pequeño, en segundos?
+  answer: T0Moon
+  unit: s
+  correct:
+    en: >-
+      Right: $T_0 = 2\pi\sqrt{L/g} =$ {{T0Moon}}, {{moonRatio}} times its period on Earth. Weaker gravity pulls the
+      bob back more gently, so it swings more slowly, and because $T_0 \propto 1/\sqrt{g}$ the period grows by the
+      square root of the ratio of the two gravities.
+    es: >-
+      Correcto: $T_0 = 2\pi\sqrt{L/g} =$ {{T0Moon}}, {{moonRatio}} veces su período en la Tierra. Una gravedad más
+      débil devuelve la masa con más suavidad, así que oscila más despacio, y como $T_0 \propto 1/\sqrt{g}$, el
+      período crece según la raíz cuadrada del cociente de las dos gravedades.
+  mistakes:
+    - answer: T0MoonLinearMistake
+      feedback:
+        en: >-
+          You scaled the period by the full ratio of the gravities, as if $T \propto 1/g$. The period goes as
+          $1/\sqrt{g}$: the factor is the square root of that ratio.
+        es: >-
+          Escalaste el período por el cociente completo de las gravedades, como si $T \propto 1/g$. El período va
+          como $1/\sqrt{g}$: el factor es la raíz cuadrada de ese cociente.
+    - answer: T0MoonInvertedMistake
+      feedback:
+        en: >-
+          You made the period shorter on the Moon, as if $T \propto \sqrt{g}$. Weaker gravity pulls the bob back
+          more gently, so it swings more slowly: $T_0 = 2\pi\sqrt{L/g}$ grows when $g$ shrinks.
+        es: >-
+          Hiciste el período más corto en la Luna, como si $T \propto \sqrt{g}$. Una gravedad más débil devuelve la
+          masa con más suavidad, así que oscila más despacio: $T_0 = 2\pi\sqrt{L/g}$ crece cuando $g$ disminuye.
+  hint:
+    en: Use $T_0 = 2\pi\sqrt{L/g}$ with the Moon's $g$, or scale the Earth's period by $\sqrt{g_\text{Earth}/g_\text{Moon}}$.
+    es: Usa $T_0 = 2\pi\sqrt{L/g}$ con la $g$ de la Luna, o escala el período de la Tierra por $\sqrt{g_\text{Tierra}/g_\text{Luna}}$.
+  solution:
+    en: >-
+      $T_0 = 2\pi\sqrt{L/g}$ with $L = 1\ \mathrm{m}$ and $g =$ {{gMoon}} gives {{T0Moon}}. Equivalently, the
+      Earth's {{T0}} times $\sqrt{g_\text{Earth}/g_\text{Moon}} =$ {{moonRatio}}.
+    es: >-
+      $T_0 = 2\pi\sqrt{L/g}$ con $L = 1\ \mathrm{m}$ y $g =$ {{gMoon}} da {{T0Moon}}. Es lo mismo que los {{T0}} de
+      la Tierra por $\sqrt{g_\text{Tierra}/g_\text{Luna}} =$ {{moonRatio}}.
+
+- id: period-90
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      The 1 m pendulum is released from rest with its string horizontal, $\theta_0 = 90^\circ$ ($g =$ {{g}}). Its
+      exact period is $T = 4\sqrt{L/g}\,K(m)$ with $m = \sin^2(\theta_0/2) = 1/2$, and $K(1/2) =$ {{K90}}. Compute
+      $T$, in seconds.
+    es: >-
+      El péndulo de 1 m se suelta desde el reposo con el hilo horizontal, $\theta_0 = 90^\circ$ ($g =$ {{g}}). Su
+      período exacto es $T = 4\sqrt{L/g}\,K(m)$ con $m = \operatorname{sen}^2(\theta_0/2) = 1/2$, y
+      $K(1/2) =$ {{K90}}. Calcula $T$, en segundos.
+  answer: T90
+  unit: s
+  correct:
+    en: >-
+      Right: $T = 4\sqrt{L/g}\,K(1/2) =$ {{T90}}, {{error90}} longer than the small-angle {{T0}}. At this amplitude
+      the textbook formula is already well off.
+    es: >-
+      Correcto: $T = 4\sqrt{L/g}\,K(1/2) =$ {{T90}}, un {{error90}} más que los {{T0}} de ángulo pequeño. A esta
+      amplitud, la fórmula de los libros ya se equivoca bastante.
+  mistakes:
+    - answer: T90SmallAngleMistake
+      feedback:
+        en: >-
+          That is the small-angle period $T_0$. At $90^\circ$ the approximation $\sin\theta\approx\theta$ is far from
+          valid, and the true period is longer: use the formula with $K(m)$.
+        es: >-
+          Ese es el período de ángulo pequeño $T_0$. A $90^\circ$ la aproximación $\operatorname{sen}\theta\approx\theta$
+          está lejos de valer, y el período real es más largo: usa la fórmula con $K(m)$.
+    - answer: T90NoFourMistake
+      feedback:
+        en: >-
+          You computed $\sqrt{L/g}\,K(m)$ without the factor 4. The integral $K(m)$ covers a quarter of a swing, from
+          the bottom up to the turning point; a full period is four quarters.
+        es: >-
+          Calculaste $\sqrt{L/g}\,K(m)$ sin el factor 4. La integral $K(m)$ cubre un cuarto de oscilación, desde abajo
+          hasta el punto de retorno; un período completo son cuatro cuartos.
+  hint:
+    en: First compute $\sqrt{L/g}$, then multiply by $4K(m)$ with the value of $K$ given.
+    es: Calcula primero $\sqrt{L/g}$ y multiplica luego por $4K(m)$ con el valor de $K$ dado.
+  solution:
+    en: >-
+      $\sqrt{L/g}$ with $L = 1\ \mathrm{m}$ and $g =$ {{g}}, times $4K(1/2) = 4 \times$ {{K90}}, gives
+      $T =$ {{T90}}. Compared with $T_0 =$ {{T0}}, the ratio is {{ratio90}}.
+    es: >-
+      $\sqrt{L/g}$ con $L = 1\ \mathrm{m}$ y $g =$ {{g}}, por $4K(1/2) = 4 \times$ {{K90}}, da $T =$ {{T90}}.
+      Frente a $T_0 =$ {{T0}}, el cociente es {{ratio90}}.
+
+- id: validity-limit
+  kind: interpretation
+  type: choice
+  prompt:
+    en: Up to roughly what amplitude does the small-angle formula $T_0 = 2\pi\sqrt{L/g}$ give the period with an error under 1%?
+    es: ¿Hasta qué amplitud, aproximadamente, da la fórmula de ángulo pequeño $T_0 = 2\pi\sqrt{L/g}$ el período con un error menor del 1 %?
+  options:
+    - text:
+        en: About {{amplitudeFor01pct}}.
+        es: Unos {{amplitudeFor01pct}}.
+      feedback:
+        en: >-
+          Up to {{amplitudeFor01pct}} the error stays under 0.1%, a ten times stricter limit. The 1% limit is
+          reached later, at about {{amplitudeFor1pct}}.
+        es: >-
+          Hasta {{amplitudeFor01pct}} el error se mantiene por debajo del 0,1 %, un límite diez veces más
+          exigente. El límite del 1 % se alcanza más tarde, hacia {{amplitudeFor1pct}}.
+    - text:
+        en: About {{amplitudeFor1pct}}.
+        es: Unos {{amplitudeFor1pct}}.
+      correct: true
+      feedback:
+        en: >-
+          Right. The true period grows with the amplitude, roughly as $T/T_0 \approx 1 + \theta_0^2/16$, and is 1%
+          longer than $T_0$ at about {{amplitudeFor1pct}}. A clock needs far better than 1%, which is why clock
+          pendulums swing through only a few degrees.
+        es: >-
+          Correcto. El período real crece con la amplitud, aproximadamente como $T/T_0 \approx 1 + \theta_0^2/16$, y
+          supera a $T_0$ en un 1 % hacia {{amplitudeFor1pct}}. Un reloj necesita mucho más que un 1 %, y por eso los
+          péndulos de reloj oscilan solo unos pocos grados.
+    - text:
+        en: About $45^\circ$.
+        es: Unos $45^\circ$.
+      feedback:
+        en: >-
+          Already at $30^\circ$ the true period is {{error30}} longer than $T_0$, past 1%. The error grows roughly
+          as the square of the amplitude, so at $45^\circ$ it is larger still.
+        es: >-
+          Ya a $30^\circ$ el período real es un {{error30}} más largo que $T_0$, más del 1 %. El error crece más o
+          menos como el cuadrado de la amplitud, así que a $45^\circ$ es mayor todavía.
+    - text:
+        en: Up to $90^\circ$, since $\sin\theta$ and $\theta$ stay close until then.
+        es: Hasta $90^\circ$, porque $\operatorname{sen}\theta$ y $\theta$ se mantienen cerca hasta ahí.
+      feedback:
+        en: >-
+          At $90^\circ$ the true period is {{error90}} longer than $T_0$. The approximation fails gradually, not
+          suddenly, and the error in the period passes 1% near {{amplitudeFor1pct}}.
+        es: >-
+          A $90^\circ$ el período real es un {{error90}} más largo que $T_0$. La aproximación falla poco a poco, no de
+          golpe, y el error del período pasa del 1 % hacia {{amplitudeFor1pct}}.
+
+- id: linear-never-spins
+  kind: prediction
+  type: truefalse
+  prompt:
+    en: In the small-angle model, $\ddot\theta = -(g/L)\,\theta$, a pendulum pushed hard enough at the bottom goes over the top and keeps turning.
+    es: En el modelo de ángulo pequeño, $\ddot\theta = -(g/L)\,\theta$, un péndulo empujado con suficiente fuerza desde abajo pasa por arriba y sigue dando vueltas.
+  answer: false
+  correct:
+    en: >-
+      Right. In the linear model the restoring force grows without limit with the angle, so every motion is an
+      oscillation, $\theta = A\cos(\omega_0 t + \varphi)$, whatever the push: the model swings out to a large angle
+      and back, but never turns. The real pull, $mg\sin\theta$, weakens past $90^\circ$ and vanishes at the top; that
+      is what lets a real pendulum go over.
+    es: >-
+      Correcto. En el modelo lineal la fuerza restauradora crece sin límite con el ángulo, así que todo movimiento es
+      una oscilación, $\theta = A\cos(\omega_0 t + \varphi)$, sea cual sea el empujón: el modelo se aleja hasta un
+      ángulo grande y vuelve, pero nunca da la vuelta. El tirón real, $mg\operatorname{sen}\theta$, se debilita
+      pasados los $90^\circ$ y se anula arriba; eso es lo que permite que un péndulo real pase por encima.
+  incorrect:
+    en: >-
+      Not in the linear model. There the restoring force, proportional to $\theta$, keeps growing with the angle, even
+      past $180^\circ$, so it always turns the bob back: every solution is $A\cos(\omega_0 t + \varphi)$, an
+      oscillation. Going over the top is a nonlinear effect: it needs $\sin\theta$, whose pull vanishes at the top.
+    es: >-
+      No en el modelo lineal. Allí la fuerza restauradora, proporcional a $\theta$, sigue creciendo con el ángulo,
+      incluso pasados los $180^\circ$, así que siempre hace volver a la masa: toda solución es
+      $A\cos(\omega_0 t + \varphi)$, una oscilación. Pasar por encima es un efecto no lineal: necesita
+      $\operatorname{sen}\theta$, cuyo tirón se anula arriba.
+
+# --- Lesson 5: laboratory ---------------------------------------------------------------------------------
+
+- id: lab-four-meters
+  kind: prediction
+  type: numeric
+  prompt:
+    en: Before you run experiment 2, predict it. What small-angle period $T_0$ should the laboratory show for a pendulum 4 m long on Earth? Give it in seconds.
+    es: Antes de hacer el experimento 2, predícelo. ¿Qué período de ángulo pequeño $T_0$ debería mostrar el laboratorio para un péndulo de 4 m en la Tierra? Dalo en segundos.
+  answer: T0FourMetres
+  unit: s
+  correct:
+    en: >-
+      Right: $T_0 = 2\pi\sqrt{L/g} =$ {{T0FourMetres}}, twice the 1 m period. Now run the experiment and compare
+      your prediction with the period the simulation measures.
+    es: >-
+      Correcto: $T_0 = 2\pi\sqrt{L/g} =$ {{T0FourMetres}}, el doble del período de 1 m. Ahora haz el experimento y
+      compara tu predicción con el período que mide la simulación.
+  mistakes:
+    - answer: T0FourMetresLinearMistake
+      feedback:
+        en: >-
+          That is four times the 1 m period, as if $T \propto L$. The period grows as $\sqrt{L}$: four times the
+          length gives twice the period.
+        es: >-
+          Eso es cuatro veces el período de 1 m, como si $T \propto L$. El período crece como $\sqrt{L}$: cuatro
+          veces la longitud da el doble de período.
+  hint:
+    en: Use $T_0 = 2\pi\sqrt{L/g}$ with $L = 4\ \mathrm{m}$, or multiply the 1 m period by $\sqrt4$.
+    es: Usa $T_0 = 2\pi\sqrt{L/g}$ con $L = 4\ \mathrm{m}$, o multiplica el período de 1 m por $\sqrt4$.
+  solution:
+    en: >-
+      $T_0 = 2\pi\sqrt{L/g}$ with $L = 4\ \mathrm{m}$ gives {{T0FourMetres}}: the 1 m period, {{T0}}, times
+      $\sqrt4 = 2$.
+    es: >-
+      $T_0 = 2\pi\sqrt{L/g}$ con $L = 4\ \mathrm{m}$ da {{T0FourMetres}}: el período de 1 m, {{T0}}, por
+      $\sqrt4 = 2$.
+
+- id: lab-swing-or-spin
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      In experiment 5, two pendulums start at the bottom, one pushed at {{push1}} and the other at {{push2}}.
+      Reaching the top needs at least $2\sqrt{g/L} =$ {{separatrixSpeed}}. What do you expect to see?
+    es: >-
+      En el experimento 5, dos péndulos parten de abajo, uno impulsado a {{push1}} y el otro a {{push2}}. Llegar
+      arriba exige al menos $2\sqrt{g/L} =$ {{separatrixSpeed}}. ¿Qué esperas ver?
+  options:
+    - text:
+        en: The first swings back and forth; the second goes over the top and keeps turning.
+        es: El primero oscila de un lado a otro; el segundo pasa por arriba y sigue dando vueltas.
+      correct: true
+      feedback:
+        en: >-
+          Right. The first push is just under {{separatrixSpeed}}, so that bob runs out of energy before the top and
+          falls back; the second is just over, so it reaches the top still moving and keeps turning. Two pushes a
+          few percent apart, two completely different motions.
+        es: >-
+          Correcto. El primer impulso queda justo por debajo de {{separatrixSpeed}}, así que esa masa se queda sin
+          energía antes de llegar arriba y vuelve a caer; el segundo queda justo por encima, así que llega arriba
+          todavía en movimiento y sigue dando vueltas. Dos impulsos que difieren en pocas unidades por ciento, dos
+          movimientos completamente distintos.
+    - text:
+        en: Both swing back and forth; the pushes are too close to make a difference.
+        es: Los dos oscilan; los impulsos son demasiado parecidos para que haya diferencia.
+      feedback:
+        en: >-
+          Small differences matter here because the two pushes fall on either side of a threshold. Reaching the top
+          takes at least {{separatrixSpeed}} at the bottom, and {{push2}} is above it: that bob goes over.
+        es: >-
+          Aquí las diferencias pequeñas importan, porque los dos impulsos caen a cada lado de un umbral. Llegar
+          arriba exige al menos {{separatrixSpeed}} abajo, y {{push2}} lo supera: esa masa pasa por encima.
+    - text:
+        en: Both go over the top, since both pushes are strong.
+        es: Los dos pasan por arriba, porque los dos impulsos son fuertes.
+      feedback:
+        en: >-
+          {{push1}} is below {{separatrixSpeed}}: that bob climbs high, slows down close to the top and falls back,
+          so it keeps swinging.
+        es: >-
+          {{push1}} está por debajo de {{separatrixSpeed}}: esa masa sube mucho, se frena cerca de arriba y vuelve a
+          caer, así que sigue oscilando.
+    - text:
+        en: The second one stops exactly at the top.
+        es: El segundo se detiene justo arriba.
+      feedback:
+        en: >-
+          Only a push of exactly {{separatrixSpeed}} creeps up toward the top, and it would take forever to get
+          there. {{push2}} is more than that: the bob passes the top still moving.
+        es: >-
+          Solo un impulso de exactamente {{separatrixSpeed}} se acerca arrastrándose hacia arriba, y tardaría un
+          tiempo infinito en llegar. {{push2}} es más que eso: la masa pasa por arriba todavía en movimiento.
+
+- id: lab-damped-twin
+  kind: interpretation
+  type: choice
+  prompt:
+    en: In experiment 6 the damping is $\gamma =$ {{dampedGamma}}. How does damping change the period of the small-angle twin?
+    es: En el experimento 6 el amortiguamiento es $\gamma =$ {{dampedGamma}}. ¿Cómo cambia el amortiguamiento el período del gemelo de ángulo pequeño?
+  options:
+    - text:
+        en: It lengthens it slightly, to $2\pi/\sqrt{g/L - \gamma^2/4}$.
+        es: Lo alarga un poco, hasta $2\pi/\sqrt{g/L - \gamma^2/4}$.
+      correct: true
+      feedback:
+        en: >-
+          Right. Damping slows the oscillation a little: the twin's period is {{dampedTwinPeriod}}, only
+          {{dampedTwinExcess}} longer than $T_0 =$ {{T0}}. What damping changes visibly is the amplitude, which
+          shrinks swing after swing; the period barely moves.
+        es: >-
+          Correcto. El amortiguamiento hace la oscilación un poco más lenta: el período del gemelo es
+          {{dampedTwinPeriod}}, solo un {{dampedTwinExcess}} más que $T_0 =$ {{T0}}. Lo que el amortiguamiento cambia a
+          la vista es la amplitud, que se reduce oscilación tras oscilación; el período apenas se mueve.
+    - text:
+        en: It shortens it, because the swings get smaller.
+        es: Lo acorta, porque las oscilaciones se hacen más pequeñas.
+      feedback:
+        en: >-
+          In the linear model the period does not depend on the amplitude, so smaller swings take the same time.
+          The damping itself lengthens the period, very slightly: {{dampedTwinPeriod}} instead of {{T0}}.
+        es: >-
+          En el modelo lineal el período no depende de la amplitud, así que las oscilaciones más pequeñas tardan lo
+          mismo. El propio amortiguamiento alarga el período, muy poco: {{dampedTwinPeriod}} en vez de {{T0}}.
+    - text:
+        en: It does not change it at all.
+        es: No lo cambia en absoluto.
+      feedback:
+        en: >-
+          It changes it, but very little: with damping the twin oscillates at $\sqrt{g/L - \gamma^2/4}$ instead of
+          $\sqrt{g/L}$, so its period is {{dampedTwinPeriod}}, {{dampedTwinExcess}} longer than $T_0$. The readout
+          measures the difference.
+        es: >-
+          Lo cambia, pero muy poco: con amortiguamiento el gemelo oscila a $\sqrt{g/L - \gamma^2/4}$ en vez de
+          $\sqrt{g/L}$, así que su período es {{dampedTwinPeriod}}, un {{dampedTwinExcess}} más que $T_0$. Los
+          resultados del laboratorio miden la diferencia.
+    - text:
+        en: It stops the oscillation after the first swing.
+        es: Detiene la oscilación después de la primera ida y vuelta.
+      feedback:
+        en: >-
+          That takes far stronger damping: only from $\gamma = 2\sqrt{g/L}$ on, critical damping, does the pendulum
+          return without oscillating. With {{dampedGamma}} it swings many times while its amplitude shrinks.
+        es: >-
+          Eso exige un amortiguamiento mucho más fuerte: solo a partir de $\gamma = 2\sqrt{g/L}$, el amortiguamiento
+          crítico, vuelve el péndulo sin oscilar. Con {{dampedGamma}} oscila muchas veces mientras su amplitud se
+          reduce.
+
+# --- Final assessment (lesson 6), in this order -----------------------------------------------------------
+
+- id: final-depends
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: In the small-angle approximation, the period of a simple pendulum depends on…
+    es: En la aproximación de ángulo pequeño, el período de un péndulo simple depende de…
+  options:
+    - text:
+        en: Only the length $L$ and the gravity $g$.
+        es: Solo de la longitud $L$ y de la gravedad $g$.
+      correct: true
+      feedback:
+        en: >-
+          Right: $T_0 = 2\pi\sqrt{L/g}$. The mass cancels out of Newton's law, and the small-angle approximation
+          removes the amplitude.
+        es: >-
+          Correcto: $T_0 = 2\pi\sqrt{L/g}$. La masa se cancela en la ley de Newton, y la aproximación de ángulo
+          pequeño elimina la amplitud.
+    - text:
+        en: $L$, $g$ and the mass $m$.
+        es: De $L$, de $g$ y de la masa $m$.
+      feedback:
+        en: >-
+          The mass cancels: a heavier bob is pulled harder but is harder to accelerate in the same proportion,
+          $mL\ddot\theta = -mg\sin\theta$.
+        es: >-
+          La masa se cancela: una masa más pesada recibe un tirón mayor, pero cuesta más acelerarla en la misma
+          proporción, $mL\ddot\theta = -mg\operatorname{sen}\theta$.
+    - text:
+        en: $L$, $g$ and the amplitude $\theta_0$.
+        es: De $L$, de $g$ y de la amplitud $\theta_0$.
+      feedback:
+        en: >-
+          The exact period does depend on the amplitude, but the small-angle approximation, $\sin\theta\approx\theta$,
+          removes that dependence: $T_0 = 2\pi\sqrt{L/g}$ holds for any small amplitude.
+        es: >-
+          El período exacto sí depende de la amplitud, pero la aproximación de ángulo pequeño,
+          $\operatorname{sen}\theta\approx\theta$, elimina esa dependencia: $T_0 = 2\pi\sqrt{L/g}$ vale para cualquier
+          amplitud pequeña.
+    - text:
+        en: Only the length $L$.
+        es: Solo de la longitud $L$.
+      feedback:
+        en: >-
+          Gravity matters too: the same pendulum swings more slowly on the Moon, with a period {{moonRatio}} times as
+          long, because a weaker pull brings it back more gently.
+        es: >-
+          La gravedad también importa: el mismo péndulo oscila más despacio en la Luna, con un período {{moonRatio}}
+          veces más largo, porque un tirón más débil lo devuelve con más suavidad.
+
+- id: final-length-3s
+  kind: problem
+  type: numeric
+  final: true
+  prompt:
+    en: What length gives a pendulum a small-angle period of 3 s on Earth ($g =$ {{g}})? Give it in meters.
+    es: ¿Qué longitud le da a un péndulo un período de ángulo pequeño de 3 s en la Tierra ($g =$ {{g}})? Dala en metros.
+  answer: L3s
+  unit: m
+  correct:
+    en: Right. $L = gT_0^2/(4\pi^2) =$ {{L3s}}.
+    es: Correcto. $L = gT_0^2/(4\pi^2) =$ {{L3s}}.
+  mistakes:
+    - answer: L3sNoSquareMistake
+      feedback:
+        en: >-
+          You computed $gT_0/(2\pi)$, without squaring. From $T_0 = 2\pi\sqrt{L/g}$: $T_0^2 = 4\pi^2 L/g$, so
+          $L = gT_0^2/(4\pi^2)$.
+        es: >-
+          Calculaste $gT_0/(2\pi)$, sin elevar al cuadrado. De $T_0 = 2\pi\sqrt{L/g}$: $T_0^2 = 4\pi^2 L/g$, así que
+          $L = gT_0^2/(4\pi^2)$.
+    - answer: L3sTwoPiNotSquaredMistake
+      feedback:
+        en: >-
+          You squared $T_0$ but divided by $2\pi$ instead of $4\pi^2$. When you square $T_0 = 2\pi\sqrt{L/g}$, the
+          $2\pi$ is squared too.
+        es: >-
+          Elevaste $T_0$ al cuadrado, pero dividiste por $2\pi$ en vez de por $4\pi^2$. Al elevar al cuadrado
+          $T_0 = 2\pi\sqrt{L/g}$, el $2\pi$ también se eleva.
+  hint:
+    en: Solve $T_0 = 2\pi\sqrt{L/g}$ for $L$, then put in $T_0 = 3\ \mathrm{s}$.
+    es: Despeja $L$ de $T_0 = 2\pi\sqrt{L/g}$ y sustituye $T_0 = 3\ \mathrm{s}$.
+  solution:
+    en: >-
+      Squaring gives $T_0^2 = 4\pi^2 L/g$, so $L = gT_0^2/(4\pi^2)$, and with $T_0 = 3\ \mathrm{s}$,
+      $L =$ {{L3s}}.
+    es: >-
+      Al elevar al cuadrado queda $T_0^2 = 4\pi^2 L/g$, así que $L = gT_0^2/(4\pi^2)$, y con $T_0 = 3\ \mathrm{s}$,
+      $L =$ {{L3s}}.
+
+- id: final-moon-clock
+  kind: prediction
+  type: choice
+  final: true
+  prompt:
+    en: A pendulum clock that keeps perfect time on Earth is taken to the Moon, where gravity is weaker. What happens?
+    es: Un reloj de péndulo que marca la hora perfectamente en la Tierra se lleva a la Luna, donde la gravedad es más débil. ¿Qué pasa?
+  options:
+    - text:
+        en: It runs fast, because the pendulum swings faster.
+        es: Se adelanta, porque el péndulo oscila más rápido.
+      feedback:
+        en: >-
+          Weaker gravity pulls the bob back more gently, so the pendulum swings more slowly, not faster:
+          $T_0 = 2\pi\sqrt{L/g}$ grows when $g$ shrinks.
+        es: >-
+          Una gravedad más débil devuelve la masa con más suavidad, así que el péndulo oscila más despacio, no más
+          rápido: $T_0 = 2\pi\sqrt{L/g}$ crece cuando $g$ disminuye.
+    - text:
+        en: It runs slow, because each swing takes {{moonRatio}} times as long.
+        es: Se atrasa, porque cada oscilación tarda {{moonRatio}} veces más.
+      correct: true
+      feedback:
+        en: >-
+          Right. $T_0 \propto 1/\sqrt{g}$, so the period grows by $\sqrt{g_\text{Earth}/g_\text{Moon}} =$
+          {{moonRatio}}. The clock counts swings, so it falls behind the true time.
+        es: >-
+          Correcto. $T_0 \propto 1/\sqrt{g}$, así que el período crece en un factor
+          $\sqrt{g_\text{Tierra}/g_\text{Luna}} =$ {{moonRatio}}. El reloj cuenta oscilaciones, así que se queda
+          atrás respecto al tiempo real.
+    - text:
+        en: It keeps perfect time, because a pendulum's period does not depend on gravity.
+        es: Sigue marcando la hora exacta, porque el período de un péndulo no depende de la gravedad.
+      feedback:
+        en: >-
+          It does depend on it: $T_0 = 2\pi\sqrt{L/g}$. What the period does not depend on is the mass. That is why
+          pendulum clocks had to be adjusted to the local $g$, and why pendulums were used to measure it.
+        es: >-
+          Sí depende de ella: $T_0 = 2\pi\sqrt{L/g}$. De lo que no depende el período es de la masa. Por eso los
+          relojes de péndulo había que ajustarlos a la $g$ del lugar, y por eso se usaron péndulos para medirla.
+    - text:
+        en: It stops, because there is no gravity on the Moon.
+        es: Se detiene, porque en la Luna no hay gravedad.
+      feedback:
+        en: >-
+          The Moon does have gravity, weaker than the Earth's: $g =$ {{gMoon}}. The pendulum still swings, only more
+          slowly.
+        es: >-
+          La Luna sí tiene gravedad, más débil que la de la Tierra: $g =$ {{gMoon}}. El péndulo sigue oscilando, solo
+          que más despacio.
+
+- id: final-which-curve
+  kind: graph
+  type: choice
+  final: true
+  figure: amplitude-comparison
+  prompt:
+    en: >-
+      Two pendulums 1 m long are released from rest at {{comparisonAmplitude}}. One follows the exact equation, the
+      other the small-angle approximation. The graph shows the angle of each against time. Which curve is the exact
+      pendulum?
+    es: >-
+      Dos péndulos de 1 m se sueltan desde el reposo a {{comparisonAmplitude}}. Uno sigue la ecuación exacta y el
+      otro la aproximación de ángulo pequeño. La gráfica muestra el ángulo de cada uno en función del tiempo. ¿Cuál
+      curva es la del péndulo exacto?
+  options:
+    - text:
+        en: Curve A, because it completes its swings sooner.
+        es: La curva A, porque completa sus oscilaciones antes.
+      feedback:
+        en: >-
+          Curve A is the small-angle twin. At large angles the true restoring force, $mg\sin\theta$, is weaker than
+          the $mg\,\theta$ the approximation assumes, so the real pendulum is slower, not faster.
+        es: >-
+          La curva A es el gemelo de ángulo pequeño. A ángulos grandes, la fuerza restauradora real,
+          $mg\operatorname{sen}\theta$, es más débil que la $mg\,\theta$ que supone la aproximación, así que el
+          péndulo real es más lento, no más rápido.
+    - text:
+        en: Curve B, because at large angles the real restoring force is weaker, so its period is longer.
+        es: La curva B, porque a ángulos grandes la fuerza restauradora real es más débil, y su período es más largo.
+      correct: true
+      feedback:
+        en: >-
+          Right. Since $\sin\theta < \theta$, the real pendulum is pulled back less than its twin and takes longer:
+          at {{comparisonAmplitude}} its period is {{ratio120}} times $T_0$. Curve A returns to its start every
+          $T_0 =$ {{T0}}, as the linear model predicts at any amplitude.
+        es: >-
+          Correcto. Como $\operatorname{sen}\theta < \theta$, el péndulo real recibe un tirón menor que su gemelo y
+          tarda más: a {{comparisonAmplitude}} su período es {{ratio120}} veces $T_0$. La curva A vuelve a su punto de
+          partida cada $T_0 =$ {{T0}}, como predice el modelo lineal a cualquier amplitud.
+    - text:
+        en: There is no telling, because both start at the same angle.
+        es: No se puede saber, porque los dos parten del mismo ángulo.
+      feedback:
+        en: >-
+          They start together, but they separate because their periods differ: one returns to
+          {{comparisonAmplitude}} sooner than the other. Which one is slower follows from comparing $\sin\theta$ with
+          $\theta$.
+        es: >-
+          Parten juntos, pero se separan porque sus períodos son distintos: uno vuelve a {{comparisonAmplitude}} antes
+          que el otro. Cuál es más lento se deduce de comparar $\operatorname{sen}\theta$ con $\theta$.
+    - text:
+        en: Curve B, because its amplitude is larger.
+        es: La curva B, porque su amplitud es mayor.
+      feedback:
+        en: >-
+          Both have the same amplitude: they start at rest at the same angle, and without damping each returns to it
+          on every swing. What differs is the time they take; B is the slower one, and that is what identifies it.
+        es: >-
+          Los dos tienen la misma amplitud: parten del reposo al mismo ángulo, y sin amortiguamiento cada uno vuelve a
+          él en cada oscilación. Lo que difiere es el tiempo que tardan; B es la más lenta, y eso es lo que la
+          identifica.
+
+- id: final-ratio-60
+  kind: problem
+  type: numeric
+  final: true
+  prompt:
+    en: >-
+      A pendulum is released from rest at $60^\circ$. For that amplitude $m = \sin^2 30^\circ =$ {{m60}} and
+      $K(m) =$ {{K60}}. By what factor is its period longer than the small-angle $T_0$? Give the factor to three
+      decimals.
+    es: >-
+      Un péndulo se suelta desde el reposo a $60^\circ$. Para esa amplitud, $m = \operatorname{sen}^2 30^\circ =$
+      {{m60}} y $K(m) =$ {{K60}}. ¿En qué factor supera su período al período de ángulo pequeño $T_0$? Da el factor
+      con tres decimales.
+  answer: ratio60
+  tolerance: 0.003
+  correct:
+    en: >-
+      Right: $T/T_0 = 4\sqrt{L/g}\,K(m)\,/\,2\pi\sqrt{L/g} = 2K(m)/\pi =$ {{ratio60long}}. Neither $L$ nor $g$
+      appears: the factor depends only on the amplitude.
+    es: >-
+      Correcto: $T/T_0 = 4\sqrt{L/g}\,K(m)\,/\,2\pi\sqrt{L/g} = 2K(m)/\pi =$ {{ratio60long}}. No aparecen ni $L$ ni
+      $g$: el factor solo depende de la amplitud.
+  mistakes:
+    - answer: series60
+      feedback:
+        en: >-
+          That is the series $1 + \theta_0^2/16$ with $\theta_0$ in radians, {{series60}}: a good approximation, but
+          at $60^\circ$ it misses the next terms. The exact factor is $2K(m)/\pi$.
+        es: >-
+          Esa es la serie $1 + \theta_0^2/16$ con $\theta_0$ en radianes, {{series60}}: una buena aproximación, pero a
+          $60^\circ$ le faltan los términos siguientes. El factor exacto es $2K(m)/\pi$.
+    - answer: ratioSmallAngleMistake
+      feedback:
+        en: >-
+          A factor of 1 is the small-angle answer: it assumes the period does not depend on the amplitude. At
+          $60^\circ$ the true period is longer, by the factor $2K(m)/\pi$.
+        es: >-
+          Un factor de 1 es la respuesta de ángulo pequeño: supone que el período no depende de la amplitud. A
+          $60^\circ$ el período real es más largo, en el factor $2K(m)/\pi$.
+    - answer: K60
+      feedback:
+        en: >-
+          That is $K(m)$ itself. The factor is the exact period divided by $T_0$:
+          $4\sqrt{L/g}\,K(m)\,/\,2\pi\sqrt{L/g} = 2K(m)/\pi$.
+        es: >-
+          Ese es el propio $K(m)$. El factor es el período exacto dividido entre $T_0$:
+          $4\sqrt{L/g}\,K(m)\,/\,2\pi\sqrt{L/g} = 2K(m)/\pi$.
+  hint:
+    en: Divide the exact period, $4\sqrt{L/g}\,K(m)$, by $T_0 = 2\pi\sqrt{L/g}$; $\sqrt{L/g}$ cancels.
+    es: Divide el período exacto, $4\sqrt{L/g}\,K(m)$, entre $T_0 = 2\pi\sqrt{L/g}$; $\sqrt{L/g}$ se cancela.
+  solution:
+    en: $T/T_0 = 2K(m)/\pi$, with $K(m) =$ {{K60}}, gives {{ratio60long}}.
+    es: $T/T_0 = 2K(m)/\pi$, con $K(m) =$ {{K60}}, da {{ratio60long}}.
+
+- id: final-tension-work
+  kind: concept
+  type: truefalse
+  final: true
+  prompt:
+    en: As the pendulum swings, the tension in the string does work on the bob.
+    es: Mientras el péndulo oscila, la tensión del hilo hace trabajo sobre la masa.
+  answer: false
+  correct:
+    en: >-
+      Right. The tension points along the string, and the bob moves on a circle centered on the pivot, so the tension
+      is always perpendicular to the velocity: its work is zero. Only gravity does work, which is why, without
+      damping, $\tfrac12 mv^2 + mgh$ is conserved.
+    es: >-
+      Correcto. La tensión apunta a lo largo del hilo, y la masa se mueve en un círculo centrado en el punto de
+      suspensión, así que la tensión es siempre perpendicular a la velocidad: su trabajo es cero. Solo la gravedad
+      hace trabajo, y por eso, sin amortiguamiento, $\tfrac12 mv^2 + mgh$ se conserva.
+  incorrect:
+    en: >-
+      The tension is a force on the bob, but a force does work only through its component along the motion. The bob
+      moves on a circle around the pivot, so its velocity is always perpendicular to the string, and the tension's
+      work is zero at every instant. It changes the direction of the velocity, never its size.
+    es: >-
+      La tensión es una fuerza sobre la masa, pero una fuerza solo hace trabajo mediante su componente a lo largo
+      del movimiento. La masa se mueve en un círculo alrededor del punto de suspensión, así que su velocidad es
+      siempre perpendicular al hilo, y el trabajo de la tensión es cero en cada instante. Cambia la dirección de la
+      velocidad, nunca su tamaño.
+
+- id: final-radians
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: The approximation $\sin\theta \approx \theta$ only works with $\theta$ in radians. Why?
+    es: La aproximación $\operatorname{sen}\theta \approx \theta$ solo funciona con $\theta$ en radianes. ¿Por qué?
+  options:
+    - text:
+        en: Because only in radians does the graph of $\sin$ leave zero with slope 1.
+        es: Porque solo en radianes la gráfica del seno sale de cero con pendiente 1.
+      correct: true
+      feedback:
+        en: >-
+          Right. With $\theta$ in radians, $\sin\theta = \theta - \theta^3/6 + \dots$, and for small angles the first
+          term is all that matters. In degrees the slope at zero is $\pi/180$, and the approximation would read
+          $\sin\theta \approx \pi\theta/180$.
+        es: >-
+          Correcto. Con $\theta$ en radianes, $\operatorname{sen}\theta = \theta - \theta^3/6 + \dots$, y para ángulos
+          pequeños solo importa el primer término. En grados, la pendiente en cero es $\pi/180$, y la aproximación
+          diría $\operatorname{sen}\theta \approx \pi\theta/180$.
+    - text:
+        en: Because physics formulas only accept SI units.
+        es: Porque las fórmulas de la física solo aceptan unidades del SI.
+      feedback:
+        en: >-
+          This is about values, not conventions. With $\theta$ in degrees, $\theta$ is a number like 5 or 10, while
+          $\sin\theta$ is less than 1, so the two cannot be close. The approximation is the first term of the Taylor
+          series of $\sin$, which is written for radians.
+        es: >-
+          Se trata de valores, no de convenciones. Con $\theta$ en grados, $\theta$ es un número como 5 o 10, mientras
+          que $\operatorname{sen}\theta$ es menor que 1, así que no pueden estar cerca. La aproximación es el primer
+          término de la serie de Taylor del seno, que está escrita para radianes.
+    - text:
+        en: It also works in degrees, as long as the angle is small.
+        es: También funciona en grados, siempre que el ángulo sea pequeño.
+      feedback:
+        en: >-
+          In degrees the two numbers are far apart even for small angles: $\theta$ may be 5 while $\sin\theta$ is
+          less than 1. They agree only with $\theta$ in radians, where the slope of $\sin$ at zero is 1.
+        es: >-
+          En grados, los dos números están lejos incluso para ángulos pequeños: $\theta$ puede ser 5 mientras
+          $\operatorname{sen}\theta$ es menor que 1. Solo coinciden con $\theta$ en radianes, donde la pendiente del
+          seno en cero es 1.
+    - text:
+        en: Because radians make $\theta$ dimensionless.
+        es: Porque los radianes hacen que $\theta$ sea adimensional.
+      feedback:
+        en: >-
+          Radians and degrees are both dimensionless: an angle is a ratio of lengths either way. What matters is the
+          scale: only in radians does $\sin$ leave zero with slope 1, so that $\sin\theta \approx \theta$.
+        es: >-
+          Los radianes y los grados son adimensionales: un ángulo es un cociente de longitudes en ambos casos. Lo que
+          importa es la escala: solo en radianes el seno sale de cero con pendiente 1, de modo que
+          $\operatorname{sen}\theta \approx \theta$.
+
+- id: final-spin
+  kind: prediction
+  type: choice
+  final: true
+  prompt:
+    en: A pendulum 1 m long hangs at rest and gets a push at the bottom of {{spinPush}}, with no damping ($g =$ {{g}}). What does it do?
+    es: Un péndulo de 1 m cuelga en reposo y recibe abajo un impulso de {{spinPush}}, sin amortiguamiento ($g =$ {{g}}). ¿Qué hace?
+  options:
+    - text:
+        en: It swings back and forth with a large amplitude.
+        es: Oscila de un lado a otro con una amplitud grande.
+      feedback:
+        en: >-
+          Check the energy. To reach the top the bob needs at least $\omega = 2\sqrt{g/L} =$ {{separatrixSpeed}} at
+          the bottom, and {{spinPush}} is more than that: it gets over the top with speed to spare.
+        es: >-
+          Revisa la energía. Para llegar arriba, la masa necesita al menos $\omega = 2\sqrt{g/L} =$
+          {{separatrixSpeed}} abajo, y {{spinPush}} es más que eso: pasa por arriba con velocidad de sobra.
+    - text:
+        en: It goes over the top and keeps turning in the same direction.
+        es: Pasa por arriba y sigue dando vueltas en el mismo sentido.
+      correct: true
+      feedback:
+        en: >-
+          Right. Reaching the top takes $\tfrac12 L^2\omega^2 \ge 2gL$ per unit mass, that is,
+          $\omega \ge 2\sqrt{g/L} =$ {{separatrixSpeed}}. With {{spinPush}} the bob passes the top still moving, and
+          without damping it keeps turning forever.
+        es: >-
+          Correcto. Llegar arriba exige $\tfrac12 L^2\omega^2 \ge 2gL$ por unidad de masa, es decir,
+          $\omega \ge 2\sqrt{g/L} =$ {{separatrixSpeed}}. Con {{spinPush}} la masa pasa por arriba todavía en
+          movimiento y, sin amortiguamiento, sigue girando para siempre.
+    - text:
+        en: It climbs to the top and stops there.
+        es: Sube hasta arriba y se detiene allí.
+      feedback:
+        en: >-
+          Only a push of exactly {{separatrixSpeed}} creeps up toward the top, and even that would take forever to get
+          there. {{spinPush}} is more: the bob passes the top without stopping.
+        es: >-
+          Solo un impulso de exactamente {{separatrixSpeed}} se acerca arrastrándose hacia arriba, e incluso así
+          tardaría un tiempo infinito en llegar. {{spinPush}} es más: la masa pasa por arriba sin detenerse.
+    - text:
+        en: It depends on the mass of the bob.
+        es: Depende de la masa.
+      feedback:
+        en: >-
+          The mass cancels: the kinetic energy at the bottom and the potential energy at the top are both proportional
+          to it. Whether the pendulum turns over depends only on $\omega$, $g$ and $L$.
+        es: >-
+          La masa se cancela: la energía cinética abajo y la energía potencial arriba son ambas proporcionales a ella.
+          Que el péndulo dé la vuelta solo depende de $\omega$, $g$ y $L$.
+
+- id: final-tension-90
+  kind: problem
+  type: numeric
+  final: true
+  prompt:
+    en: A pendulum is released from rest with its string horizontal, $\theta_0 = 90^\circ$. As the bob passes through the lowest point, how large is the tension, as a multiple of the weight $mg$?
+    es: Un péndulo se suelta desde el reposo con el hilo horizontal, $\theta_0 = 90^\circ$. Cuando la masa pasa por el punto más bajo, ¿cuánto vale la tensión, como múltiplo del peso $mg$?
+  answer: tension90
+  unit: × mg
+  correct:
+    en: >-
+      Right: $T = mg\,(3 - 2\cos\theta_0)$, and with $\cos 90^\circ = 0$, $T =$ {{tension90}} $mg$. A string that
+      only just holds the bob at rest would break on the way down.
+    es: >-
+      Correcto: $T = mg\,(3 - 2\cos\theta_0)$, y con $\cos 90^\circ = 0$, $T =$ {{tension90}} $mg$. Un hilo que
+      apenas aguanta la masa en reposo se rompería en la bajada.
+  mistakes:
+    - answer: tension90WeightMistake
+      feedback:
+        en: >-
+          That is the tension at rest. At the bottom the bob moves on a circle, so the net force toward the pivot
+          must be $mv^2/L$: the tension exceeds the weight by that much.
+        es: >-
+          Esa es la tensión en reposo. Abajo la masa se mueve en un círculo, así que la fuerza neta hacia el punto de
+          suspensión debe ser $mv^2/L$: la tensión supera al peso en esa cantidad.
+    - answer: tension90HalfMistake
+      feedback:
+        en: >-
+          It looks as if you wrote $v^2 = gh$, dropping the $\tfrac12$ of the kinetic energy: $mgh = \tfrac12 mv^2$
+          gives $v^2 = 2gh$. With $h = L$, the centripetal term is $mv^2/L = 2mg$, not $mg$.
+        es: >-
+          Parece que escribiste $v^2 = gh$, olvidando el $\tfrac12$ de la energía cinética: $mgh = \tfrac12 mv^2$ da
+          $v^2 = 2gh$. Con $h = L$, el término centrípeto es $mv^2/L = 2mg$, no $mg$.
+  hint:
+    en: Energy gives the speed at the bottom; Newton's second law along the string gives the tension, $T - mg = mv^2/L$.
+    es: La energía da la rapidez abajo; la segunda ley de Newton a lo largo del hilo da la tensión, $T - mg = mv^2/L$.
+  solution:
+    en: >-
+      The bob falls $h = L(1 - \cos 90^\circ) = L$, so $v^2 = 2gL$. At the bottom, $T - mg = mv^2/L = 2mg$, so
+      $T =$ {{tension90}} $mg$.
+    es: >-
+      La masa baja $h = L(1 - \cos 90^\circ) = L$, así que $v^2 = 2gL$. Abajo, $T - mg = mv^2/L = 2mg$, así que
+      $T =$ {{tension90}} $mg$.

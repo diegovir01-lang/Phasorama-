@@ -1,0 +1,459 @@
+import { dmath, ellipticK, formatFixed, formatScientific, frameTime, parseRunConfig, type Complex } from "@phasorama/sim-core";
+import {
+  hopfRho,
+  lagrangeBounds,
+  lorenz,
+  lorenzEquilibria,
+  pendulum,
+  powerLabel,
+  separationAt,
+  separationRate,
+  swingPeriod,
+  taylor,
+  taylorCoefficients,
+  taylorEvaluate,
+  taylorRadius,
+  taylorTruncationError,
+  taylorValue,
+  type LorenzParams,
+} from "@phasorama/sims";
+
+/**
+ * The numbers of each unit (ADR-030), computed from the same models the simulations run: lessons print them
+ * with <Value of="name" />, questions with {{name}}, and numeric questions are graded against `numbers`.
+ * Nothing in a lesson or a question is typed by hand, so a changed model cannot leave a stale number.
+ */
+export interface UnitValues {
+  /** Formatted for a language's decimal mark, units included. */
+  text: Record<string, string>;
+  /** Raw values in SI units, for grading. */
+  numbers: Record<string, number>;
+}
+
+const NBSP = "\u00a0";
+const rad = (deg: number) => (deg * Math.PI) / 180;
+
+/**
+ * The pendulum unit's numbers: a 1 m pendulum on Earth (g = 9.81 m/s²) unless a name says otherwise, the Moon
+ * at g = 1.62 m/s², and the wrong answers the questions expect from common mistakes (named *Mistake*).
+ */
+function pendulumValues(decimal: "." | ","): UnitValues {
+  const earth = { g: 9.81, L: 1 };
+  const moon = { g: 1.62, L: 1 };
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  // A space before % in Spanish, none in English.
+  const pct = (x: number, digits: number) => `${f(x * 100, digits)}${decimal === "," ? `${NBSP}%` : "%"}`;
+  const unit = (x: number, digits: number, u: string) => `${f(x, digits)}${NBSP}${u}`;
+  const T0 = 2 * Math.PI * Math.sqrt(earth.L / earth.g);
+  const ratio = (deg: number) => swingPeriod(earth, rad(deg)) / T0;
+  const m170 = Math.sin(rad(170) / 2) ** 2;
+  const T170 = swingPeriod(earth, rad(170));
+  const T90 = swingPeriod(earth, rad(90));
+  const T0Moon = 2 * Math.PI * Math.sqrt(moon.L / moon.g);
+  const sinError = (deg: number) => (rad(deg) - Math.sin(rad(deg))) / Math.sin(rad(deg));
+  const pushes = pendulum.presets["swing-or-spin"]?.initial ?? [];
+  const step = pendulum.presets.large?.dt ?? Number.NaN;
+  const secondsL = earth.g / Math.PI ** 2; // T0 = 2 s
+  // The amplitude (degrees) where the exact period first exceeds T0 by a fraction `excess`.
+  const amplitudeFor = (excess: number) => {
+    let lo = 0.1;
+    let hi = 179;
+    for (let i = 0; i < 80; i++) {
+      const mid = (lo + hi) / 2;
+      if (ratio(mid) - 1 < excess) lo = mid;
+      else hi = mid;
+    }
+    return lo;
+  };
+  // The graph read in lesson 1 (figure "oscillation-reading"): its amplitude and period are inputs, chosen to be
+  // read off its grid; the answers follow from them.
+  const readAmplitude = 15;
+  const readPeriod = 1.6;
+  const L3s = earth.g * (3 / (2 * Math.PI)) ** 2;
+  const spinPush = 7;
+  const m60 = Math.sin(rad(60) / 2) ** 2;
+  // Lesson 3's worked example: a pendulum a quarter of a meter long.
+  const quarter = { g: earth.g, L: 0.25 };
+  // The laboratory's presets: how long the small swing runs, and the damped preset's small-angle twin.
+  const small = pendulum.presets.small!;
+  const damped = pendulum.presets.damped!;
+  const dampedGamma = damped.params?.gamma ?? Number.NaN;
+  const dampedTwinPeriod = (2 * Math.PI) / Math.sqrt(earth.g / earth.L - dampedGamma ** 2 / 4);
+  const numbers = {
+    g: earth.g,
+    gMoon: moon.g,
+    L: earth.L,
+    T0,
+    omega0: Math.sqrt(earth.g / earth.L),
+    f0: 1 / T0,
+    T0NoTwoPiMistake: Math.sqrt(earth.L / earth.g),
+    T0InvertedMistake: 2 * Math.PI * Math.sqrt(earth.g / earth.L),
+    T0NoRootMistake: (2 * Math.PI * earth.L) / earth.g,
+    secondsL,
+    secondsLNoSquareMistake: (earth.g * 2) / (2 * Math.PI),
+    secondsLNoPiSquaredMistake: (earth.g * 4) / (2 * Math.PI),
+    T0Moon,
+    moonRatio: T0Moon / T0,
+    T0MoonLinearMistake: (T0 * earth.g) / moon.g,
+    T0MoonInvertedMistake: T0 * Math.sqrt(moon.g / earth.g),
+    T0FourMetres: 2 * Math.PI * Math.sqrt(4 / earth.g),
+    T0FourMetresLinearMistake: 4 * T0,
+    ratio10: ratio(10),
+    ratio30: ratio(30),
+    ratio60: ratio(60),
+    ratio90: ratio(90),
+    ratio120: ratio(120),
+    ratio150: ratio(150),
+    ratio170: T170 / T0,
+    series30: 1 + rad(30) ** 2 / 16,
+    T90,
+    K90: ellipticK(0.5),
+    T90SmallAngleMistake: T0,
+    T90NoFourMistake: Math.sqrt(earth.L / earth.g) * ellipticK(0.5),
+    m170,
+    K170: ellipticK(m170),
+    T170,
+    sinError10: sinError(10),
+    sinError30: sinError(30),
+    tension60: 3 - 2 * Math.cos(rad(60)),
+    tension60WeightMistake: 1,
+    bottomSpeed60: Math.sqrt(2 * earth.g * earth.L * (1 - Math.cos(rad(60)))),
+    separatrixSpeed: 2 * Math.sqrt(earth.g / earth.L),
+    separatrixEnergy: 2 * earth.g * earth.L,
+    push1: pushes[0]?.[1] ?? Number.NaN,
+    push2: pushes[1]?.[1] ?? Number.NaN,
+    presetStep: step,
+    readAmplitude,
+    readPeriod,
+    readFrequency: 1 / readPeriod,
+    readFrequencyHalfMistake: 1 / (readPeriod / 2),
+    readFrequencyPeriodMistake: readPeriod,
+    readFrequencyOmegaMistake: (2 * Math.PI) / readPeriod,
+    sinError20: sinError(20),
+    bottomSpeed60NoCosMistake: Math.sqrt(2 * earth.g * earth.L),
+    amplitudeFor1pct: amplitudeFor(0.01),
+    amplitudeFor01pct: amplitudeFor(0.001),
+    L3s,
+    L3sNoSquareMistake: (earth.g * 3) / (2 * Math.PI),
+    L3sTwoPiNotSquaredMistake: (earth.g * 9) / (2 * Math.PI),
+    series60: 1 + rad(60) ** 2 / 16,
+    tension90: 3 - 2 * Math.cos(rad(90)),
+    tension90WeightMistake: 1,
+    tension90HalfMistake: 2 - Math.cos(rad(90)),
+    spinPush,
+    comparisonAmplitude: 120,
+    m60,
+    K60: ellipticK(m60),
+    ratioSmallAngleMistake: 1,
+    T10: T0 * ratio(10),
+    smallRun: (small.frames ?? Number.NaN) * (small.substeps ?? Number.NaN) * (small.dt ?? Number.NaN),
+    dampedGamma,
+    dampedTwinPeriod,
+    dampedTwinExcess: dampedTwinPeriod / T0 - 1,
+    quarterL: quarter.L,
+    omega0Quarter: Math.sqrt(quarter.g / quarter.L),
+    T0Quarter: 2 * Math.PI * Math.sqrt(quarter.L / quarter.g),
+    f0Quarter: 1 / (2 * Math.PI * Math.sqrt(quarter.L / quarter.g)),
+  };
+  const n = numbers;
+  const text = {
+    g: unit(n.g, 2, "m/s²"),
+    gMoon: unit(n.gMoon, 2, "m/s²"),
+    T0: unit(n.T0, 3, "s"),
+    omega0: unit(n.omega0, 2, "rad/s"),
+    f0: unit(n.f0, 3, "Hz"),
+    secondsL: unit(n.secondsL, 3, "m"),
+    secondsLcm: unit(n.secondsL * 100, 1, "cm"),
+    T0Moon: unit(n.T0Moon, 2, "s"),
+    moonRatio: f(n.moonRatio, 2),
+    T0FourMetres: unit(n.T0FourMetres, 2, "s"),
+    ratio10: f(n.ratio10, 4),
+    ratio30: f(n.ratio30, 4),
+    ratio60: f(n.ratio60, 3),
+    ratio90: f(n.ratio90, 3),
+    ratio120: f(n.ratio120, 3),
+    ratio150: f(n.ratio150, 3),
+    ratio170: f(n.ratio170, 2),
+    error10: pct(n.ratio10 - 1, 2),
+    error30: pct(n.ratio30 - 1, 1),
+    error90: pct(n.ratio90 - 1, 0),
+    series30: f(n.series30, 4),
+    T90: unit(n.T90, 3, "s"),
+    K90: f(n.K90, 4),
+    m170: f(n.m170, 4),
+    K170: f(n.K170, 4),
+    T170: unit(n.T170, 3, "s"),
+    sinError10: pct(n.sinError10, 2),
+    sinError30: pct(n.sinError30, 1),
+    tension60: f(n.tension60, 1),
+    bottomSpeed60: unit(n.bottomSpeed60, 2, "m/s"),
+    separatrixSpeed: unit(n.separatrixSpeed, 2, "rad/s"),
+    separatrixEnergy: unit(n.separatrixEnergy, 2, "J/kg"),
+    push1: unit(n.push1, 1, "rad/s"),
+    push2: unit(n.push2, 1, "rad/s"),
+    presetStep: unit(n.presetStep * 1000, 0, "ms"),
+    readFrequency: unit(n.readFrequency, 3, "Hz"),
+    readAmplitude: `${f(n.readAmplitude, 0)}°`,
+    readPeriod: unit(n.readPeriod, 1, "s"),
+    sinError20: pct(n.sinError20, 1),
+    bottomSpeed60NoCos: unit(n.bottomSpeed60NoCosMistake, 2, "m/s"),
+    amplitudeFor1pct: `${f(n.amplitudeFor1pct, 0)}°`,
+    amplitudeFor01pct: `${f(n.amplitudeFor01pct, 0)}°`,
+    L3s: unit(n.L3s, 2, "m"),
+    series60: f(n.series60, 4),
+    ratio60long: f(n.ratio60, 4),
+    tension90: f(n.tension90, 1),
+    spinPush: unit(n.spinPush, 1, "rad/s"),
+    omegaMoon: unit(Math.sqrt(moon.g / moon.L), 2, "rad/s"),
+    comparisonAmplitude: `${f(n.comparisonAmplitude, 0)}°`,
+    ratio120long: f(n.ratio120, 3),
+    T0Moon3: unit(n.T0Moon, 3, "s"),
+    m60: f(n.m60, 2),
+    K60: f(n.K60, 4),
+    T10: unit(n.T10, 3, "s"),
+    smallRun: unit(n.smallRun, 0, "s"),
+    dampedGamma: unit(n.dampedGamma, 1, "s⁻¹"),
+    dampedTwinPeriod: unit(n.dampedTwinPeriod, 3, "s"),
+    dampedTwinExcess: pct(n.dampedTwinExcess, 2),
+    quarterL: unit(n.quarterL, 2, "m"),
+    omega0Quarter: unit(n.omega0Quarter, 2, "rad/s"),
+    T0Quarter: unit(n.T0Quarter, 3, "s"),
+    f0Quarter: unit(n.f0Quarter, 3, "Hz"),
+  };
+  return { text, numbers };
+}
+
+/** One run of the butterfly preset with another separation: when |δ| first reaches 1, and its growth rate. */
+function lorenzDivergence(separation: number): { firstAboveOne: number; rate: number } {
+  const preset = lorenz.presets["butterfly"]!;
+  const params: LorenzParams = { ...lorenz.defaults, ...preset.params, separation };
+  const run = lorenz.simulate(parseRunConfig(lorenz, { simId: lorenz.id, simVersion: lorenz.version, seed: 0, ...preset, params }));
+  const tl = run.timeline[0]!;
+  const d = Array.from({ length: run.frameCount }, (_, k) => separationAt(tl, k));
+  const t = Array.from({ length: run.frameCount }, (_, k) => frameTime(run.config, k));
+  const above = d.findIndex((v) => v >= 1);
+  return { firstAboveOne: above < 0 ? Number.NaN : t[above]!, rate: separationRate(t, d) };
+}
+
+/**
+ * The butterfly preset's start with another ρ: how many times the trajectory crosses from one wing to
+ * the other (x changes sign) before it spirals in, and when it crosses for the last time.
+ */
+function lorenzWandering(rho: number): { switches: number; last: number } {
+  const preset = lorenz.presets["butterfly"]!;
+  const run = lorenz.simulate(parseRunConfig(lorenz, { simId: lorenz.id, simVersion: lorenz.version, seed: 0, ...preset, params: { ...lorenz.defaults, rho } }));
+  const tl = run.timeline[0]!;
+  let switches = 0;
+  let last = 0;
+  for (let k = 1; k < run.frameCount; k++) {
+    if (Math.sign(tl[k * run.dim]!) !== Math.sign(tl[(k - 1) * run.dim]!)) {
+      switches++;
+      last = frameTime(run.config, k);
+    }
+  }
+  return { switches, last };
+}
+
+/** Starts 10⁻¹ to 10⁻¹² apart (HORIZON_DIGITS), each run like the butterfly preset. */
+export const HORIZON_DIGITS = Array.from({ length: 12 }, (_, i) => i + 1);
+
+/**
+ * The unit's numbers: the classic parameters, σ = 10, ρ = 28, β = 8/3 (a test pins them), unless a name says
+ * otherwise; ρ = 10 and ρ = 0.5 are the spiral and rest presets. Wrong answers the questions expect from
+ * common mistakes are named *Mistake*.
+ */
+function lorenzValues(decimal: "." | ","): UnitValues {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const list = (xs: number[], digits: number) => xs.map((x) => f(x, digits)).join(decimal === "," ? "; " : ", ");
+  const classic = lorenz.defaults;
+  const eqs = lorenzEquilibria(classic);
+  const cPlus = eqs.find((e) => e.id === "cPlus")!;
+  const origin = eqs.find((e) => e.id === "origin")!;
+  const real = (zs: Complex[]) => zs.filter((z) => z.im === 0).map((z) => z.re);
+  const upper = (zs: Complex[]) => zs.find((z) => z.im > 0)!;
+  const pair = upper(cPlus.eigenvalues);
+  const nine = lorenzDivergence(-9);
+  const twelve = lorenzDivergence(-12);
+  const s = (x: number, digits: number) => `${f(x, digits)}${NBSP}s`;
+  const spiralParams = { ...classic, ...lorenz.presets["spiral"]!.params };
+  const restParams = { ...classic, ...lorenz.presets["rest"]!.params };
+  const spiral = lorenzEquilibria(spiralParams).find((e) => e.id === "cPlus")!;
+  const spiralPair = upper(spiral.eigenvalues);
+  const rest = lorenzEquilibria(restParams).find((e) => e.id === "origin")!;
+  const contraction = classic.sigma + 1 + classic.beta;
+  const wander = lorenzWandering(20);
+  const butterfly = lorenz.presets["butterfly"]!;
+  // The prediction horizon: when |δ| first reaches 1 for each starting separation, and a least-squares line.
+  const reach = HORIZON_DIGITS.map((d) => lorenzDivergence(-d).firstAboveOne);
+  const meanD = HORIZON_DIGITS.reduce((a, d) => a + d, 0) / HORIZON_DIGITS.length;
+  const meanT = reach.reduce((a, t) => a + t, 0) / reach.length;
+  const perDigit =
+    HORIZON_DIGITS.reduce((a, d, i) => a + (d - meanD) * (reach[i]! - meanT), 0) / HORIZON_DIGITS.reduce((a, d) => a + (d - meanD) ** 2, 0);
+  const ln10 = dmath.ln(10);
+  const numbers: Record<string, number> = {
+    rhoH: hopfRho(classic),
+    hopf16: hopfRho({ sigma: 16, beta: 4 }),
+    hopf16NoThreeMistake: (16 * (16 + 4)) / (16 - 4 - 1),
+    hopf16DenominatorMistake: (16 * (16 + 4 + 3)) / (16 + 4 + 1),
+    c28: cPlus.point[0],
+    c28NoBetaMistake: Math.sqrt(classic.rho - 1),
+    c28NoRootMistake: classic.beta * (classic.rho - 1),
+    rate: nine.rate,
+    doubling: dmath.ln(2) / nine.rate,
+    doublingEfoldMistake: 1 / nine.rate,
+    doublingDecadeMistake: ln10 / nine.rate,
+    horizon6: (6 * ln10) / nine.rate,
+    horizon6NoLnMistake: 6 / nine.rate,
+    horizon6TimesMistake: 6 * ln10 * nine.rate,
+    turn10: (2 * Math.PI) / spiralPair.im,
+    turn10NoTwoPiMistake: 1 / spiralPair.im,
+    turn10InverseMistake: spiralPair.im / (2 * Math.PI),
+    perDigit,
+    perDigitIntercept: meanT - perDigit * meanD,
+    ...Object.fromEntries(reach.map((t, i) => [`reach${HORIZON_DIGITS[i]}`, t])),
+  };
+  const text: Record<string, string> = {
+    duration: s(butterfly.frames! * butterfly.substeps! * butterfly.dt!, 0),
+    delta9: powerLabel(-9),
+    delta12: powerLabel(-12),
+    c28: f(cPlus.point[0], 2),
+    z28: f(cPlus.point[2], 0),
+    rhoH: f(numbers.rhoH!, 2),
+    hopf16: f(numbers.hopf16!, 2),
+    eigCReal: f(real(cPlus.eigenvalues)[0]!, 2),
+    eigCRe: f(pair.re, 3),
+    eigCIm: f(pair.im, 2),
+    turn28: s((2 * Math.PI) / pair.im, 2),
+    eigOrigin: list(real(origin.eigenvalues), 2),
+    spiralC: `(${[spiral.point[0], spiral.point[1]].map((v) => f(v, 2)).concat(f(spiral.point[2], 0)).join(decimal === "," ? "; " : ", ")})`,
+    eig10Real: f(real(spiral.eigenvalues)[0]!, 2),
+    eig10Re: f(spiralPair.re, 3),
+    eig10Im: f(spiralPair.im, 2),
+    turn10: s(numbers.turn10!, 2),
+    eigRest: list(real(rest.eigenvalues), 2),
+    contraction: `${f(contraction, 2)}${NBSP}s⁻¹`,
+    volumeSecond: formatScientific(Math.exp(-contraction), 1, decimal),
+    switches20: String(wander.switches),
+    lastSwitch20: s(wander.last, 1),
+    rate: `${f(nine.rate, 2)}${NBSP}s⁻¹`,
+    doubling: s(numbers.doubling!, 2),
+    efold: s(1 / nine.rate, 2),
+    perDecade: s(ln10 / nine.rate, 1),
+    horizon6: s(numbers.horizon6!, 1),
+    predicted9: s((9 * ln10) / nine.rate, 1),
+    measured9: s(nine.firstAboveOne, 1),
+    gain: s((3 * ln10) / nine.rate, 1),
+    measured12: s(twelve.firstAboveOne, 1),
+    later: s(twelve.firstAboveOne - nine.firstAboveOne, 1),
+    perDigit: s(perDigit, 1),
+    perDigitRate: `${f(ln10 / perDigit, 2)}${NBSP}s⁻¹`,
+    step: `${f(butterfly.dt! * 1000, 0)}${NBSP}ms`,
+    roundingFloor: powerLabel(Math.floor(dmath.log10(Number.EPSILON * spiral.point[2]))),
+  };
+  return { text, numbers };
+}
+
+/** The tolerance of the first worked example: ln 1.5 to six decimals. */
+export const LN_TARGET = 5e-7;
+
+/**
+ * The unit's numbers. The worked examples: how many terms give ln 1.5 to six decimals (Lagrange's bound, then
+ * the true error); the interval of convergence of arctan about a = 1/2; where Lagrange's bound gives up for
+ * ln(1 + x). The questions' inputs (x = 0.1, 0.2, 0.5; a = 1) are chosen in the questions; the answers, and the
+ * wrong answers that common mistakes give (named *Mistake*), are computed here.
+ */
+function taylorValues(decimal: "." | ","): UnitValues {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const sci = (x: number, digits = 1) => formatScientific(x, digits, decimal);
+  const at = (fn: Parameters<typeof taylorCoefficients>[0], a: number, x: number, n: number) => taylorValue(taylorCoefficients(fn, a, n), a, x, n);
+  const bounds = new Float64Array(21);
+  lagrangeBounds("ln1p", 0, 0.5, 20, bounds, 1, 0);
+  const n = bounds.findIndex((b) => b <= LN_TARGET);
+  const tn = at("ln1p", 0, 0.5, n);
+  const r = taylorRadius("atan", 0.5);
+  // Left of −1/2 the bound for ln(1 + x) grows with n although the series converges: at x = −0.6, order 20.
+  const far = new Float64Array(21);
+  lagrangeBounds("ln1p", 0, -0.6, 20, far, 1, 0);
+  const farError = Math.abs(taylorEvaluate("ln1p", -0.6) - at("ln1p", 0, -0.6, 20));
+  const log = taylor.presets["log"]!;
+  // sin x ≈ x − x³/6 at x = 1/2 and 1/4: the error, and Lagrange's bound with n = 3 and with n = 4 (T₃ = T₄).
+  const sinBounds = new Float64Array(5);
+  lagrangeBounds("sin", 0, 0.5, 4, sinBounds, 1, 0);
+  const sinError = (x: number, order: number) => taylorTruncationError("sin", 0, x, order);
+  // The smallest order whose bound (1/2)^(n+1)/(n+1) for ln 1.5 is below 10⁻³, and with the exponent off by one.
+  const order3 = bounds.findIndex((b) => b <= 1e-3);
+  const offByOne = Array.from({ length: 21 }, (_, k) => 0.5 ** k / k).findIndex((b, k) => k > 0 && b <= 1e-3);
+  const cos = taylorCoefficients("cos", 0, 4);
+  const ln = taylorCoefficients("ln1p", 0, 5);
+  const numbers: Record<string, number> = {
+    expT2: at("exp", 0, 0.1, 2),
+    expT1Mistake: at("exp", 0, 0.1, 1),
+    expNoFactorialMistake: 1 + 0.1 + 0.1 ** 2,
+    sqrtT2: at("sqrt1p", 0, 0.2, 2),
+    sqrtT1Mistake: at("sqrt1p", 0, 0.2, 1),
+    sqrtSignMistake: 2 * at("sqrt1p", 0, 0.2, 1) - at("sqrt1p", 0, 0.2, 2),
+    cosC4: cos[4]!,
+    cosC4SignMistake: -cos[4]!,
+    cosC4NoFactorialMistake: cos[4]! * 24,
+    lnC5: ln[5]!,
+    lnC5SignMistake: -ln[5]!,
+    lnC5NoFactorialMistake: ln[5]! * 120,
+    atanR1: taylorRadius("atan", 1),
+    atanR1ZeroMistake: taylorRadius("atan", 0),
+    geomR05: taylorRadius("geometric", 0.5),
+    geomR05ZeroMistake: taylorRadius("geometric", 0),
+    lnOrder3: order3,
+    lnOrder3OffByOneMistake: offByOne,
+    atanTo: 0.5 + r,
+    atanToOldRadiusMistake: 0.5 + taylorRadius("atan", 0),
+    atanToRadiusOnlyMistake: r,
+  };
+  const text: Record<string, string> = {
+    logOrder: String(log.params?.order),
+    nBefore: String(n - 1),
+    nNeeded: String(n),
+    boundBefore: sci(bounds[n - 1]!),
+    boundAt: sci(bounds[n]!),
+    errorAt: sci(taylorTruncationError("ln1p", 0, 0.5, n)),
+    ln15: f(taylorEvaluate("ln1p", 0.5), 6),
+    tn: f(tn, 6),
+    atanR: f(r, 3),
+    atanFrom: f(0.5 - r, 3),
+    atanTo: f(0.5 + r, 3),
+    atanR1: f(numbers.atanR1!, 3),
+    farBound: f(far[20]!, 0),
+    farError: sci(farError),
+    sineError: sci(taylorTruncationError("sin", 0, 1, 15)),
+    sinHalf: f(Math.sin(0.5), 6),
+    sinT3Half: f(at("sin", 0, 0.5, 3), 6),
+    sinT1Error: sci(sinError(0.5, 1)),
+    sinT3Error: sci(sinError(0.5, 3), 2),
+    sinT3QuarterError: sci(sinError(0.25, 3)),
+    sinErrorRatio: f(sinError(0.5, 3) / sinError(0.25, 3), 0),
+    sinBound3: sci(sinBounds[3]!, 2),
+    sinBound4: sci(sinBounds[4]!, 2),
+    errorBefore: sci(taylorTruncationError("ln1p", 0, 0.5, n - 1)),
+    cosC4: f(numbers.cosC4!, 4),
+    geomR05: f(numbers.geomR05!, 1),
+    expT2: f(numbers.expT2!, 3),
+    exp01: f(Math.exp(0.1), 6),
+    sqrtT2: f(numbers.sqrtT2!, 3),
+    sqrt12: f(Math.sqrt(1.2), 6),
+    lnOrder3: String(order3),
+    lnBoundOrder3: sci(bounds[order3]!),
+    lnBoundBeforeOrder3: sci(bounds[order3 - 1]!),
+    ln2: f(Math.LN2, 6),
+    lnAtOne20: f(at("ln1p", 0, 1, 20), 6),
+    // Past R: ln(1 + x) at x = 1.5, where every new term makes the polynomial worse.
+    logError1At15: f(taylorTruncationError("ln1p", 0, 1.5, 1), 2),
+    logError20At15: f(taylorTruncationError("ln1p", 0, 1.5, 20), 0),
+  };
+  return { text, numbers };
+}
+
+/** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
+export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
+  "simple-pendulum": pendulumValues,
+  "lorenz-attractor": lorenzValues,
+  "taylor-polynomials": taylorValues,
+};

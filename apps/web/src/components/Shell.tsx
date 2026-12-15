@@ -1,11 +1,15 @@
 import { getTranslations } from "next-intl/server";
 import type { ComponentProps, ReactNode } from "react";
 import { AccountSlot } from "@/components/billing/AccountSlot";
+import { BillingNav } from "@/components/billing/BillingNav";
 import { Mark } from "@/components/Mark";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 
-/** The frame of the plain pages (pricing, account, legal texts): logo home, language switch, footer. */
+/**
+ * The frame of every page but the home page: logo home, the courses link, pricing, the language switch (to this
+ * same page in the other language), the account, and the footer.
+ */
 export async function Shell({
   locale,
   switchHref,
@@ -27,6 +31,10 @@ export async function Shell({
           <span className="font-display text-lg font-semibold tracking-tight text-ink max-[359px]:sr-only sm:text-xl">Phasorama</span>
         </Link>
         <div className="flex items-center gap-2 sm:gap-5">
+        <Link href="/learn" className="px-1 text-sm text-ink hover:text-primary">
+          {t("nav.courses")}
+        </Link>
+        <BillingNav />
         <Link
           href={switchHref}
           locale={other}

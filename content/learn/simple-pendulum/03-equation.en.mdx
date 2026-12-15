@@ -1,0 +1,121 @@
+{/* The simple pendulum, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<MathematicalDerivation title="The equation of motion">
+
+Lesson 2 ended with Newton's second law along the path, $mL\ddot\theta = -mg\sin\theta$. Dividing both sides by $mL$:
+
+$$
+\ddot\theta = -\frac{g}{L}\,\sin\theta .
+$$
+
+The same equation comes out of Newton's law for rotation about the pivot. The weight's torque is $\tau = -mgL\sin\theta$, the moment of inertia of a point mass at distance $L$ is $I = mL^2$, and $\tau = I\ddot\theta$ gives $mL^2\ddot\theta = -mgL\sin\theta$, which is the same equation once $mL^2$ is divided out.
+
+Two things stand out.
+
+- **The mass has gone.** It appeared on both sides, as what is pulled and as what resists being accelerated, and it cancelled.
+- **The equation is nonlinear.** The angle appears inside a sine, and that makes it hard: its solution cannot be written with the elementary functions of a calculus course. Lesson 4 gives its exact period anyway.
+
+The units check: $g/L$ is in $(\mathrm{m/s^2})/\mathrm{m} = 1/\mathrm{s^2}$, and $\ddot\theta$ is in radians per second squared.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="mass-cancels" />
+
+<ConceptSection title="Dimensional analysis first">
+
+Before solving anything, units already say a lot. The period can only depend on what describes the pendulum: its mass $m$ in kilograms, its length $L$ in meters, the gravity $g$ in meters per second squared, and its amplitude $\theta_0$, which has no units. The only way to build a time out of these is $\sqrt{L/g}$, so
+
+$$
+T = \sqrt{\frac{L}{g}}\;F(\theta_0)
+$$
+
+for some function $F$ of the amplitude alone. The mass cannot appear: nothing else could cancel its kilograms. Dimensional analysis cannot find $F$; the rest of this lesson finds it for small amplitudes, and lesson 4 for any amplitude.
+
+<KnowledgeCheck id="dimensions" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="The small-angle approximation">
+
+For a small angle measured in radians, $\sin\theta$ and $\theta$ are almost the same number. The Taylor series of the sine shows by how much:
+
+$$
+\sin\theta = \theta - \frac{\theta^3}{6} + \frac{\theta^5}{120} - \cdots
+$$
+
+so the relative error of replacing $\sin\theta$ by $\theta$ is about $\theta^2/6$. At 10° it is <Value of="sinError10" />, at 20° <Value of="sinError20" />, and at 30° <Value of="sinError30" />.
+
+<InteractiveGraph id="small-angle" caption="sin θ and θ (in radians) against the angle. Drag the marker: the readout gives the relative error, and the vertical line marks where it passes 1%." />
+
+With $\sin\theta \approx \theta$ the equation becomes **linear**:
+
+$$
+\ddot\theta = -\omega_0^2\,\theta , \qquad \omega_0 = \sqrt{\frac{g}{L}} .
+$$
+
+This is the equation of simple harmonic motion from lesson 1: the restoring force is now proportional to the displacement.
+
+</MathematicalDerivation>
+
+<MathematicalDerivation title="The solution and the period">
+
+Try $\theta(t) = A\cos(\omega_0 t + \varphi)$. Differentiating twice gives $\ddot\theta = -\omega_0^2 A\cos(\omega_0 t + \varphi) = -\omega_0^2\,\theta$, so it solves the equation for any amplitude $A$ and phase $\varphi$. Those two are fixed by how the motion starts: released from rest at $\theta_0$, $A = \theta_0$ and $\varphi = 0$.
+
+The cosine repeats when $\omega_0 t$ advances by $2\pi$, so the period is
+
+$$
+T_0 = \frac{2\pi}{\omega_0} = 2\pi\sqrt{\frac{L}{g}} .
+$$
+
+The dimensional analysis had guessed $\sqrt{L/g}$; the approximation supplies the $2\pi$. And the amplitude does not appear at all: for small swings, the pendulum is isochronous.
+
+<KeyIdea>
+
+$T_0 = 2\pi\sqrt{L/g}$ depends only on the length and the gravity, and holds as long as $\sin\theta \approx \theta$, that is, as long as the swings are small. The frequency is $f_0 = 1/T_0$ and the angular frequency $\omega_0 = \sqrt{g/L}$.
+
+</KeyIdea>
+
+<WorkedExample title="A pendulum a quarter of a meter long">
+
+What are the angular frequency, period and frequency of a pendulum <Value of="quarterL" /> long on Earth, where $g =$ <Value of="g" />, swinging through small angles?
+
+1. **Angular frequency.** $\omega_0 = \sqrt{g/L} =$ <Value of="omega0Quarter" />.
+2. **Period.** $T_0 = 2\pi/\omega_0 =$ <Value of="T0Quarter" />.
+3. **Frequency.** $f_0 = 1/T_0 =$ <Value of="f0Quarter" />.
+4. **Checks.** $\sqrt{L/g}$ is in $\sqrt{\mathrm{m}/(\mathrm{m/s^2})} = \mathrm{s}$, a time. The amplitude was not needed, as long as it is small.
+
+</WorkedExample>
+
+Now the classic case, before you read on.
+
+<KnowledgeCheck id="period-earth" />
+
+</MathematicalDerivation>
+
+<ConceptSection title="The seconds pendulum">
+
+For two centuries the pendulum was the most precise clock there was, and a pendulum that takes exactly one second for each swing, from one side to the other, was a natural standard. Its full period is two seconds. How long is it?
+
+<KnowledgeCheck id="seconds-pendulum" />
+
+<Assumptions>
+
+What $T_0 = 2\pi\sqrt{L/g}$ assumes:
+
+- Everything the model of lesson 2 assumes: a point bob, a massless string that does not stretch, a fixed pivot, no friction, uniform gravity.
+- Small swings, so that $\sin\theta \approx \theta$. Lesson 4 measures how small is small enough.
+
+What it does not need: the mass of the bob, or what it is made of.
+
+</Assumptions>
+
+</ConceptSection>
+
+<Summary>
+
+- The equation of motion of the simple pendulum is $\ddot\theta = -(g/L)\sin\theta$. The mass cancels, and the equation is nonlinear.
+- Dimensional analysis alone shows that the period is $\sqrt{L/g}$ times a function of the amplitude, and that it cannot depend on the mass.
+- For small angles in radians, $\sin\theta \approx \theta$ with a relative error of about $\theta^2/6$, and the equation becomes $\ddot\theta = -\omega_0^2\theta$ with $\omega_0 = \sqrt{g/L}$.
+- Its solution is $\theta(t) = \theta_0\cos(\omega_0 t)$ for a release from rest, with period $T_0 = 2\pi\sqrt{L/g}$, independent of the amplitude.
+
+</Summary>

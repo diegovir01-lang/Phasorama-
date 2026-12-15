@@ -1,0 +1,66 @@
+{/* El péndulo simple, lección 6: síntesis y evaluación final (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Una oscilación necesita una fuerza restauradora e inercia. La describen su amplitud, su período $T$, su frecuencia $f = 1/T$ y su frecuencia angular $\omega = 2\pi/T$.
+- Sobre un péndulo simple actúan dos fuerzas, su peso y la tensión del hilo. Solo la componente del peso a lo largo de la trayectoria, $mg\operatorname{sen}\theta$, lo devuelve; la tensión lo mantiene en su círculo y no hace trabajo, así que la energía se conserva.
+- La segunda ley de Newton a lo largo de la trayectoria da $\ddot\theta = -(g/L)\operatorname{sen}\theta$. La masa se cancela, y la ecuación es no lineal.
+- Para ángulos pequeños en radianes, $\operatorname{sen}\theta \approx \theta$, el movimiento es armónico simple y el período es $T_0 = 2\pi\sqrt{L/g}$, sea cual sea la amplitud.
+- A cualquier amplitud, el período exacto es $T = 4\sqrt{L/g}\,K(m)$, siempre más largo que $T_0$. La fórmula de ángulo pequeño acierta con un error menor del 1 % hasta unos <Value of="amplitudeFor1pct" />.
+- Con suficiente energía, más de $2gL$ por unidad de masa, un péndulo real pasa por arriba. El modelo lineal nunca lo hace.
+- El laboratorio mide cada una de estas predicciones en una simulación comprobada contra referencias independientes.
+
+</Summary>
+
+<KeyEquations>
+
+La ecuación de movimiento, y su forma de ángulo pequeño:
+
+$$
+\ddot\theta = -\frac{g}{L}\operatorname{sen}\theta , \qquad \ddot\theta \approx -\omega_0^2\,\theta , \quad \omega_0 = \sqrt{\frac{g}{L}} .
+$$
+
+El período de ángulo pequeño, y el exacto:
+
+$$
+T_0 = 2\pi\sqrt{\frac{L}{g}} , \qquad T = 4\sqrt{\frac{L}{g}}\,K(m) , \quad m = \operatorname{sen}^2\frac{\theta_0}{2} .
+$$
+
+La energía por unidad de masa, que se conserva sin amortiguamiento, y la tensión en el punto más bajo de una oscilación que parte del reposo a $\theta_0$:
+
+$$
+\tfrac12 L^2\dot\theta^{\,2} + gL\,(1-\cos\theta) = \text{constante} , \qquad T_\text{abajo} = mg\,(3 - 2\cos\theta_0) .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Grados en $\operatorname{sen}\theta \approx \theta$.** La aproximación vale con $\theta$ en radianes, donde el seno sale de cero con pendiente 1.
+- **Una masa más pesada oscila más rápido.** La masa se cancela: el período no depende de ella.
+- **El período es proporcional a la longitud.** Crece como $\sqrt{L}$: cuatro veces la longitud da el doble de período. Del mismo modo, va como $1/\sqrt{g}$, no como $1/g$.
+- **$T_0 = 2\pi\sqrt{L/g}$ a cualquier amplitud.** Es un resultado de ángulo pequeño: a 90° el período real ya es un <Value of="error90" /> más largo.
+- **La tensión es igual al peso.** Solo en reposo. En el punto más bajo de una oscilación también proporciona la fuerza centrípeta, $mv^2/L$.
+- **La tensión hace trabajo.** Siempre es perpendicular a la velocidad; solo la gravedad hace trabajo.
+- **Medio ciclo leído como período, o $f$ confundida con $\omega$.** El período va de un máximo al siguiente máximo, y $\omega = 2\pi f$.
+- **La velocidad angular confundida con la frecuencia angular.** $\dot\theta$ cambia en cada instante; $\omega_0 = \sqrt{g/L}$ es una constante del péndulo.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, sea correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva">
+
+Cambiar $\operatorname{sen}\theta$ por $\theta$ conserva solo el primer término de una serie de Taylor; la unidad de polinomios de Taylor muestra hasta dónde alcanza un término, y cómo acotar el error de detenerse ahí. Los péndulos reales pierden energía; las oscilaciones amortiguadas, una unidad que está en el mapa pero aún no escrita, tratarán por completo el amortiguamiento del laboratorio. La separatriz, el punto de silla de arriba y el centro de abajo son el vocabulario de los sistemas dinámicos, que la unidad del atractor de Lorenz lleva a tres dimensiones.
+
+<NextUnits />
+
+</ConceptSection>

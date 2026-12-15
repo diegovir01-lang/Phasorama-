@@ -1,33 +1,19 @@
 {
   "meta": {
-    "title": "Phasorama: simulaciones interactivas y verificadas de matemáticas y física",
-    "description": "Aprende matemáticas y física experimentando con simulaciones verificadas científicamente, explicaciones breves y quizzes que explican cada respuesta incorrecta. En español e inglés."
+    "title": "Phasorama: cursos de matemáticas y física con simulaciones verificadas",
+    "description": "Aprende matemáticas y física con unidades completas: explicaciones rigurosas, simulaciones comprobadas contra referencias independientes y preguntas que explican cada respuesta incorrecta. En español e inglés."
   },
   "nav": {
     "switchLocale": "English",
     "switchLocaleShort": "EN",
     "switchLocaleLabel": "View this page in English",
-    "home": "Inicio de Phasorama"
+    "home": "Inicio de Phasorama",
+    "courses": "Cursos"
   },
   "hero": {
     "title": "Mira moverse las matemáticas.",
-    "lead": "Phasorama es un laboratorio para aprender matemáticas y física experimentando: simulaciones interactivas comprobadas contra soluciones de referencia, explicaciones breves y quizzes que explican cada respuesta incorrecta.",
-    "soon": "Ya puedes probar los tres laboratorios: mueve un péndulo, sigue el efecto mariposa de Lorenz y mira converger una serie de Taylor. En español e inglés."
-  },
-  "labs": {
-    "heading": "Tres laboratorios",
-    "dynamics": {
-      "title": "Laboratorio de Sistemas Dinámicos",
-      "body": "Retratos de fase, equilibrios, ciclos límite y caos que puedes dirigir."
-    },
-    "physics": {
-      "title": "Laboratorio de Física",
-      "body": "Péndulos, osciladores y órbitas, con sus supuestos y límites explícitos."
-    },
-    "math": {
-      "title": "Laboratorio de Matemáticas",
-      "body": "Series de Taylor, derivadas e integrales que puedes ver converger."
-    }
+    "lead": "Phasorama enseña matemáticas y física con unidades completas: la idea, la deducción, preguntas que explican cada respuesta incorrecta y un laboratorio comprobado contra soluciones de referencia.",
+    "soon": "Empieza por una unidad completa: el péndulo simple, el atractor de Lorenz o los polinomios de Taylor. En español e inglés."
   },
   "portrait": {
     "label": "Retrato de fase del oscilador de Van der Pol con mu = 1,5: tres trayectorias que parten de puntos distintos se acercan a la misma órbita cerrada, un ciclo límite, alrededor de un equilibrio inestable en el origen.",
@@ -78,9 +64,25 @@
         "equilibria": "Equilibrios",
         "rotate": "Girar la vista"
       },
-      "page": {
-        "lead": "Dos puntos de partida más cercanos de lo que cualquier medición podría distinguir siguen un mismo camino durante un rato y luego se van por caminos completamente distintos. Míralo pasar, mide qué tan rápido, y encuentra el valor de ρ donde empieza.",
-        "description": "Atractor de Lorenz interactivo: el efecto mariposa medido, los equilibrios y sus valores propios, el valor de Hopf de ρ y un ejemplo resuelto sobre predictibilidad. Comprobado con referencias independientes."
+      "readout": {
+        "title": "Resultados: teoría frente a simulación",
+        "rhoH": "ρ_H con estos σ y β",
+        "noHopf": "no existe: hace falta σ > β + 1",
+        "origin": "Origen",
+        "centres": "Centros de las alas C±",
+        "noCentres": "no existen: hace falta ρ > 1",
+        "centresStability": "C±",
+        "largest": "mayor parte real de los valores propios: {re}",
+        "stable": "estable",
+        "unstable": "inestable",
+        "start": "Separación inicial |δ₀|",
+        "rate": "Tasa de crecimiento medida λ",
+        "doubling": "la separación se duplica cada {time} s",
+        "shrinking": "la separación se encoge",
+        "noRate": "no hay datos suficientes",
+        "reach": "|δ| llega a 1 en",
+        "neverReaches": "no llega en los {duration} s simulados",
+        "final": "Separación final |δ|"
       }
     },
     "pendulum": {
@@ -93,7 +95,7 @@
       },
       "initial": {
         "theta0": "θ₀, ángulo inicial",
-        "omega0": "ω₀, velocidad angular inicial"
+        "omega0": "ω(0), velocidad angular inicial"
       },
       "canvas": {
         "exact": "exacto",
@@ -112,9 +114,24 @@
         "smallAngle": "Gemelo de ángulo pequeño (discontinuo)",
         "contours": "Curvas de energía"
       },
-      "page": {
-        "lead": "Suelta un péndulo desde cualquier ángulo y ponlo a competir con la fórmula de ángulo pequeño de los libros. Cerca de la parte de arriba, la fórmula se equivoca en más del doble.",
-        "description": "Simulación interactiva del péndulo: compara el movimiento exacto con la aproximación de ángulo pequeño, sigue la energía y el plano de fase, y resuelve un ejemplo. Comprobada con referencias independientes."
+      "readout": {
+        "title": "Resultados: teoría frente a simulación",
+        "T0": "T₀ = 2π√(L/g), ángulo pequeño",
+        "exact": "Período exacto, 4√(L/g) K(m)",
+        "measured": "Período medido en la simulación",
+        "ratio": "{ratio} veces T₀",
+        "difference": "difiere de la teoría en {diff}",
+        "twinTheory": "Gemelo de ángulo pequeño, teoría 2π/√(g/L − γ²/4)",
+        "twinMeasured": "Gemelo de ángulo pequeño, medido",
+        "energy": "Cambio de la energía en toda la simulación",
+        "energyConserved": "sin amortiguamiento debe conservarse",
+        "energyLeft": "Energía que queda al final",
+        "energyDamped": "de la inicial, tras {duration} s",
+        "rest": "el péndulo está en reposo",
+        "spin": "pasa por arriba: no oscila",
+        "damped": "con amortiguamiento no hay fórmula cerrada",
+        "tooShort": "la simulación ({duration} s) no alcanza para dos oscilaciones",
+        "overdamped": "amortiguamiento crítico o mayor: no oscila"
       }
     },
     "taylor": {
@@ -157,9 +174,20 @@
         "radius": "Intervalo de convergencia",
         "bound": "Cota de Lagrange"
       },
-      "page": {
-        "lead": "Agrega un término a la vez y mira cómo el polinomio se pega a la curva, y luego dónde se detiene: un punto invisible en el plano complejo decide hasta dónde llega la serie.",
-        "description": "Polinomios de Taylor interactivos para siete funciones: el error en escala logarítmica, la cota de Lagrange y el radio de convergencia explicado por las singularidades complejas. Verificado con derivadas exactas de SymPy."
+      "readout": {
+        "title": "Resultados en el punto elegido",
+        "point": "Punto x donde se mide el error",
+        "fx": "f(x)",
+        "tn": "Tₙ(x), n = {n}",
+        "error": "Error real |f(x) − Tₙ(x)|",
+        "bound": "Cota de Lagrange",
+        "radius": "Radio de convergencia R",
+        "inside": "¿x dentro del intervalo de convergencia?",
+        "yes": "sí",
+        "no": "no",
+        "interval": "intervalo: de {from} a {to}",
+        "everywhere": "la serie converge para todo x",
+        "outside": "f no está definida en este x"
       }
     },
     "van-der-pol": {
@@ -173,14 +201,9 @@
       }
     }
   },
-  "simPage": {
-    "breadcrumb": "Ruta de navegación",
-    "home": "Inicio",
-    "simulation": "Simulación"
-  },
   "join": {
     "heading": "Empieza gratis",
-    "lead": "Crea tu cuenta solo con tu correo: te enviamos un enlace para entrar, sin contraseñas. Con Pro tienes todas las simulaciones.",
+    "lead": "Crea tu cuenta solo con tu correo: te enviamos un enlace para entrar, sin contraseñas. Con Pro tienes todas las unidades.",
     "account": "Crear cuenta gratis",
     "pricing": "Ver planes"
   },
@@ -213,7 +236,7 @@
   "pricing": {
     "title": "Planes y precios",
     "description": "Qué incluyen Phasorama Gratis y Pro, y cuánto cuesta Pro.",
-    "lead": "Empieza gratis. Pásate a Pro para tener todas las simulaciones y todo lo que agreguemos.",
+    "lead": "Empieza gratis. Pásate a Pro para tener todas las unidades y todo lo que agreguemos.",
     "interval": "Periodo de cobro",
     "month": "Mensual",
     "year": "Anual",
@@ -232,16 +255,15 @@
       "tagline": "Todo Phasorama."
     },
     "features": {
-      "freeSims": "El péndulo y el atractor de Lorenz, con sus artículos completos",
-      "articles": "Ejemplos resueltos cuyos números se calculan, nunca se escriben a mano",
+      "freeUnits": "Las unidades completas del péndulo simple y del atractor de Lorenz: lecciones, laboratorio y evaluación",
+      "quizzes": "Preguntas que explican cada respuesta incorrecta",
+      "computed": "Números calculados por el código, nunca escritos a mano",
       "bilingual": "Todo en español y en inglés",
-      "allSims": "Todas las simulaciones, incluidos los polinomios de Taylor",
-      "newSims": "Cada simulación nueva en cuanto se publique",
-      "quizzes": "Quizzes que explican cada respuesta incorrecta",
-      "paths": "Rutas de curso que ordenan los laboratorios como un programa"
+      "allUnits": "Todas las unidades, incluidos los polinomios de Taylor",
+      "newUnits": "Cada unidad nueva en cuanto se publique"
     },
     "cta": {
-      "free": "Explorar los laboratorios gratis",
+      "free": "Explorar las unidades gratuitas",
       "signIn": "Inicia sesión para suscribirte",
       "subscribe": "Pasarme a Pro",
       "opening": "Abriendo el pago…",
@@ -300,16 +322,17 @@
     "upgrade": "Ver Pro",
     "signOut": "Cerrar sesión",
     "welcome": "¡Gracias! Tu pago se realizó. Pro se abre en cuanto Paddle lo confirma, normalmente en segundos: recarga esta página si todavía dice Gratis.",
-    "welcomePro": "¡Listo, ya tienes Pro! Gracias por suscribirte: todas las simulaciones están abiertas para ti.",
+    "welcomePro": "¡Listo, ya tienes Pro! Gracias por suscribirte: todas las unidades están abiertas para ti.",
     "portalUnavailable": "Todavía no hay una suscripción que gestionar.",
     "portalFailed": "No se pudo abrir la página de Paddle. Inténtalo de nuevo en unos minutos."
   },
   "locked": {
-    "title": "{sim} es parte de Pro",
-    "lead": "Pro abre todas las simulaciones de Phasorama, incluida esta, con su artículo completo y sus ejemplos resueltos.",
+    "title": "{unit} es parte de Pro",
+    "lead": "Pro abre todas las lecciones de todas las unidades, incluida esta, con su laboratorio y su evaluación final.",
     "pricing": "Ver planes",
     "signIn": "Iniciar sesión",
-    "free": "Gratis para explorar ya"
+    "free": "Unidades gratuitas",
+    "preview": "Abierto para todos en esta unidad"
   },
   "terms": {
     "title": "Términos del servicio",
@@ -320,5 +343,223 @@
     "title": "Política de reembolsos",
     "description": "Cómo recuperar tu dinero de una suscripción a Phasorama Pro.",
     "draft": "Borrador pendiente de aprobación: no publicado."
+  },
+  "home": {
+    "learn": {
+      "heading": "Unidades que ya puedes estudiar",
+      "all": "Todos los cursos",
+      "lead": "Cada unidad va de la intuición a las matemáticas y a un laboratorio donde se pone a prueba cada predicción, con preguntas por el camino y una evaluación final."
+    }
+  },
+  "learn": {
+    "breadcrumb": "Ruta de navegación",
+    "catalog": {
+      "eyebrow": "Aprender",
+      "title": "Cursos",
+      "description": "Todos los cursos de Phasorama, por disciplina: las unidades que ya puedes estudiar, las que vienen pronto y las planificadas.",
+      "lead": "Cuatro disciplinas, cada una con sus cursos; cada curso con sus módulos, y cada módulo con sus unidades. Una unidad está completa cuando tiene sus lecciones, sus preguntas, su laboratorio y su evaluación final.",
+      "statuses": "Disponible: completa y abierta ya. Próximamente: en construcción ahora. Planificado: en el mapa, sin empezar.",
+      "progress": "Ver mi progreso"
+    },
+    "status": {
+      "available": "Disponible",
+      "soon": "Próximamente",
+      "planned": "Planificado"
+    },
+    "objectives": "Objetivos de aprendizaje",
+    "prerequisites": "Antes de empezar",
+    "modules": "Módulos",
+    "moduleNumber": "Módulo {n}",
+    "lessonCount": "{n, plural, one {# lección} other {# lecciones}}",
+    "courseCounts": "{modules, plural, one {# módulo} other {# módulos}} · {units, plural, one {# unidad} other {# unidades}} · {ready, plural, =0 {ninguna disponible aún} one {# disponible} other {# disponibles}}",
+    "next": "Después de esta unidad",
+    "applications": "Dónde aparece",
+    "lessons": "Lecciones",
+    "unitMeta": "{lessons} lecciones · unos {minutes} minutos",
+    "proUnit": "Las lecciones marcadas como Pro necesitan una suscripción; el resto de la unidad está abierto para todos.",
+    "lessonNumber": "Lección {n}",
+    "lessonHeader": "Lección {n} de {total} · {kind} · {minutes} min",
+    "unitContents": "Lecciones de {unit}",
+    "blocks": {
+      "derivation": "Desarrollo matemático",
+      "example": "Ejemplo resuelto",
+      "keyIdea": "Idea clave",
+      "definition": "Definición",
+      "assumptions": "Supuestos y validez",
+      "summary": "Resumen",
+      "keyEquations": "Ecuaciones clave",
+      "mistakes": "Errores frecuentes",
+      "experiment": "Experimento {n}",
+      "load": "Cargar en el laboratorio"
+    },
+    "progressPage": {
+      "title": "Tu progreso",
+      "lead": "Lo que has completado en cada unidad, tus resultados en las evaluaciones y los laboratorios que has abierto."
+    }
+  },
+  "learnUi": {
+    "check": {
+      "kind": {
+        "concept": "Concepto",
+        "interpretation": "Interpretación",
+        "prediction": "Predicción",
+        "problem": "Problema",
+        "graph": "Análisis de gráfica"
+      },
+      "number": "Pregunta {n}",
+      "answered": "Respondida",
+      "check": "Comprobar",
+      "options": "Opciones",
+      "true": "Verdadero",
+      "false": "Falso",
+      "yourAnswer": "Tu respuesta",
+      "placeholder": "por ejemplo {example}",
+      "right": "Correcto",
+      "wrong": "No es correcto",
+      "unreadable": "No se puede leer ese número",
+      "unreadableHelp": "Escribe solo el número, con coma decimal: por ejemplo 2,5.",
+      "showAnswer": "Ver la respuesta correcta",
+      "showSolution": "Ver la solución",
+      "solution": "Solución",
+      "whyCorrect": "La respuesta correcta",
+      "correctOption": "Respuesta correcta"
+    },
+    "assessment": {
+      "intro": "{n} preguntas sobre toda la unidad. El puntaje cuenta solo tu primer intento en cada una; después puedes volver a intentarlo y leer cada explicación.",
+      "score": "Tu resultado",
+      "tally": "{firstTry} de {total} acertadas al primer intento · {answered} de {total} respondidas",
+      "pending": "{left, plural, one {Falta # pregunta} other {Faltan # preguntas}}.",
+      "verdict": {
+        "mastered": "Dominas los objetivos de la unidad.",
+        "review": "Vas bien. Repasa las lecciones de las preguntas que fallaste al primer intento.",
+        "again": "Conviene repasar la unidad: vuelve a las lecciones de las preguntas que fallaste y luego repite la evaluación."
+      },
+      "retake": "Repetir la evaluación"
+    },
+    "nav": {
+      "lessons": "Lecciones de la unidad",
+      "unitProgress": "Lecciones completadas",
+      "completed": "completada",
+      "pro": "requiere Pro",
+      "current": "lección actual",
+      "available": "disponible",
+      "kind": {
+        "concepts": "Fundamentos",
+        "derivation": "Desarrollo matemático",
+        "analysis": "Análisis",
+        "lab": "Laboratorio",
+        "assessment": "Evaluación"
+      },
+      "minutes": "{n} min",
+      "start": "Empezar la unidad",
+      "continue": "Continuar: {title}",
+      "review": "Repasar la unidad",
+      "lessonNav": "Navegación entre lecciones",
+      "markDone": "Marcar como completada",
+      "done": "Completada",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "unit": "Unidad",
+      "finish": "Terminar la unidad",
+      "resume": "Continúa donde lo dejaste"
+    },
+    "progress": {
+      "loading": "Cargando tu progreso…",
+      "empty": "Aún no has empezado ninguna unidad. Tu progreso aparecerá aquí en cuanto abras una lección.",
+      "browse": "Ver los cursos",
+      "unitsStarted": "Unidades empezadas",
+      "lessonsDone": "Lecciones completadas",
+      "questions": "Preguntas respondidas",
+      "labs": "Laboratorios abiertos",
+      "disciplineProgress": "Progreso en {discipline}",
+      "continue": "Continuar: {title}",
+      "lessons": "Lecciones",
+      "unitLessons": "Lecciones completadas de {unit}",
+      "assessment": "Evaluación final",
+      "score": "{firstTry} de {total} al primer intento",
+      "notTaken": "Sin empezar",
+      "lab": "Laboratorio",
+      "labSeen": "Abierto",
+      "labNotSeen": "Sin abrir",
+      "resetUnit": "Reiniciar esta unidad",
+      "storage": "Tu progreso se guarda solo en este navegador: si borras sus datos o cambias de dispositivo, empiezas de cero.",
+      "resetAll": "Borrar todo mi progreso",
+      "confirm": "¿Borrar todo tu progreso en este navegador?",
+      "confirmYes": "Sí, borrarlo",
+      "confirmNo": "Cancelar"
+    },
+    "graphs": {
+      "oscillation": {
+        "series": "θ(t)",
+        "x": "t (s)",
+        "y": "θ (°)",
+        "label": "Gráfica de θ(t) = A cos(2πt/T + φ) con A = {A}° y T = {T} s.",
+        "controls": {
+          "A": "A, amplitud",
+          "T": "T, período",
+          "phi": "φ, fase"
+        },
+        "readout": {
+          "f": "Frecuencia f = 1/T",
+          "omega": "Frecuencia angular ω = 2π/T"
+        }
+      },
+      "smallAngle": {
+        "theta": "θ, en radianes",
+        "sin": "sen θ",
+        "x": "θ",
+        "y": "valor",
+        "label": "sen θ y θ en función del ángulo, de 0° a 90°.",
+        "limit": "error 1 %",
+        "control": "θ, ángulo",
+        "readout": {
+          "theta": "θ",
+          "sin": "sen θ",
+          "error": "Error relativo de sen θ ≈ θ",
+          "limit": "El error pasa del 1 % en"
+        }
+      },
+      "periodAmplitude": {
+        "exact": "Exacto, 2K(m)/π",
+        "series": "Serie, 1 + θ₀²/16",
+        "small": "Ángulo pequeño, 1",
+        "x": "θ₀, amplitud",
+        "y": "T / T₀",
+        "label": "El período dividido por T₀ en función de la amplitud: exacto, serie y ángulo pequeño.",
+        "control": "θ₀, amplitud",
+        "readout": {
+          "exact": "T / T₀ exacto",
+          "series": "T / T₀ con la serie",
+          "longer": "El período real supera a T₀ en",
+          "seriesError": "Error de la serie"
+        }
+      },
+      "periodLength": {
+        "bodies": {
+          "moon": "Luna (g = {g} m/s²)",
+          "earth": "Tierra (g = {g} m/s²)",
+          "jupiter": "Júpiter (g = {g} m/s²)"
+        },
+        "x": "L (m)",
+        "y": "T₀ (s)",
+        "label": "El período de ángulo pequeño en función de la longitud, en la Luna, la Tierra y Júpiter.",
+        "control": "L, longitud"
+      },
+      "hopf": {
+        "series": "Mayor parte real de los valores propios en C±",
+        "x": "ρ",
+        "y": "mayor Re λ (s⁻¹)",
+        "label": "La mayor parte real de los valores propios en los centros de las alas C± en función de ρ, con σ = 10 y β = 8/3: negativa por debajo de ρ_H, positiva por encima.",
+        "control": "ρ",
+        "readout": {
+          "eigenvalues": "Valores propios en C±",
+          "largest": "Mayor parte real",
+          "verdict": "C± son",
+          "rhoH": "ρ_H (σ = 10, β = 8/3)"
+        },
+        "stable": "estables: atraen",
+        "unstable": "inestables: repelen"
+      }
+    }
   }
 }

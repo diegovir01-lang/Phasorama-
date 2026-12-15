@@ -4,17 +4,13 @@ import { notFound } from "next/navigation";
 import { Mark } from "@/components/Mark";
 import { Portrait } from "@/components/Portrait";
 import { SimPlayer } from "@/components/sim/SimPlayer";
-import { registry } from "@phasorama/sims";
-import { SIM_PAGES } from "@/content/sim-pages";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { AccountSlot } from "@/components/billing/AccountSlot";
 import { BillingNav, ProTag } from "@/components/billing/BillingNav";
 import { billingMode } from "@/lib/billing/mode";
-import { isProSim } from "@/lib/billing/plans";
+import { hrefs, placeOf, UNITS } from "@/lib/learn/catalog";
 import { billingLegalLive, legalLive } from "@/lib/legal";
-
-const LABS = ["dynamics", "physics", "math"] as const;
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -34,6 +30,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <span className="font-display text-lg font-semibold tracking-tight text-ink max-[359px]:sr-only sm:text-xl">Phasorama</span>
         </span>
         <div className="flex items-center gap-2 sm:gap-5">
+          <Link href="/learn" className="px-1 text-sm text-ink hover:text-primary">
+            {t("nav.courses")}
+          </Link>
           <BillingNav />
           <Link
             href="/"
@@ -85,28 +84,37 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </section>
         )}
 
-        <section aria-labelledby="labs" className="border-t border-border py-12">
-          <h2 id="labs" className="font-display text-2xl font-semibold tracking-tight">
-            {t("labs.heading")}
-          </h2>
+        <section aria-labelledby="learn" className="border-t border-border py-12">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="learn" className="font-display text-2xl font-semibold tracking-tight">
+              {t("home.learn.heading")}
+            </h2>
+            <Link href="/learn" className="font-bold text-primary underline-offset-4 hover:underline">
+              {t("home.learn.all")} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <p className="mt-3 max-w-3xl leading-relaxed text-muted">{t("home.learn.lead")}</p>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
-            {LABS.map((lab) => (
-              <li key={lab} className="flex flex-col rounded-2xl border border-border bg-surface p-6">
-                <h3 className="text-lg font-bold">{t(`labs.${lab}.title`)}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{t(`labs.${lab}.body`)}</p>
-                {SIM_PAGES.filter((p) => p.lab === lab).map((p) => (
-                  <Link
-                    key={p.simId}
-                    href={{ pathname: "/simulations/[slug]", params: { slug: registry[p.simId].meta.slug[locale] } }}
-                    className="mt-4 inline-flex items-center gap-2 self-start font-bold text-primary underline-offset-4 hover:underline"
-                  >
-                    {t(`sims.${p.simId}.title`)}
-                    <ProTag pro={isProSim(p.simId)} />
-                    <span aria-hidden="true">→</span>
+            {UNITS.map((unit) => {
+              const place = placeOf(unit.id)!;
+              return (
+                <li key={unit.id}>
+                  <Link href={hrefs.unit(locale, place)} className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 hover:border-primary">
+                    <span className="font-mono text-xs tracking-wider text-muted uppercase">
+                      {place.discipline.title[locale]} · {place.course.title[locale]}
+                    </span>
+                    <span className="mt-2 flex flex-wrap items-center gap-2 text-lg font-bold">
+                      {unit.title[locale]}
+                      <ProTag pro={unit.access === "pro"} />
+                    </span>
+                    <span className="mt-2 leading-relaxed text-muted">{unit.summary[locale]}</span>
+                    <span className="mt-auto pt-4 font-mono text-xs text-muted uppercase">
+                      {t("learn.unitMeta", { lessons: unit.lessons.length, minutes: unit.lessons.reduce((a, l) => a + l.minutes, 0) })}
+                    </span>
                   </Link>
-                ))}
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         </section>
       </main>

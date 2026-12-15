@@ -1,0 +1,110 @@
+{/* El atractor de Lorenz, lección 4: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El panel grande muestra dos trayectorias del sistema de Lorenz en tres dimensiones: el inicio A, y el inicio B, que empieza a una distancia $10^n$ más allá en el eje $x$ y lleva un anillo hueco. La vista gira despacio de un lado a otro mientras avanza la simulación; apaga el giro para dejarla quieta. Los puntos marcados son los equilibrios: el origen O, y C+ y C− cuando $\rho > 1$.
+
+La primera gráfica de abajo muestra $x$ en función del tiempo para los dos inicios, y la segunda log₁₀|δ|, la distancia entre ellos en escala logarítmica.
+
+Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 2 y 3 junto a lo que mide la simulación: $\rho_H$ para los $\sigma$ y $\beta$ actuales; si el origen y los centros de las alas atraen, con la mayor parte real de sus valores propios; la separación inicial; la tasa de crecimiento λ ajustada a ln|δ| desde los 2 s hasta que la separación llega a $10^{-3}$; cuándo |δ| llega por primera vez a 1; y la separación al final de la simulación.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento carga una configuración en el laboratorio. Haz primero la predicción; después ejecútalo y compara.
+
+<Experiment n={1} title="Caos" preset="butterfly">
+
+Los parámetros clásicos, $\rho = 28$, con los dos inicios a <Value of="delta9" /> de distancia.
+
+- **Predice.** Lección 2: con $\rho = 28$ todos los equilibrios son inestables, así que las trayectorias no pueden asentarse. Lección 3: la separación debería crecer exponencialmente.
+- **Observa.** En la tabla de resultados los tres equilibrios son inestables, λ es de unos <Value of="rate" />, y |δ| llega a 1 a los <Value of="measured9" />. En la gráfica de log₁₀|δ|, una recta con baches que luego se estabiliza.
+- **Explica.** Sin ningún lugar donde asentarse, las trayectorias vagan por el atractor, y sobre él los estados cercanos se separan.
+
+</Experiment>
+
+<Experiment n={2} title="Asentamiento" preset="spiral">
+
+Los mismos inicios con $\rho = 10$, por debajo de $\rho_H$. Predice primero.
+
+<KnowledgeCheck id="lab-spiral-separation" />
+
+- **Observa.** Las dos trayectorias se acercan en espiral a C+, en <Value of="spiralC" />. La tabla de resultados da C± estables y una tasa de crecimiento negativa, y la curva de log₁₀|δ| baja hasta volverse ruido en el nivel de redondeo del computador.
+- **Después.** Pon $\rho$ en 20 y ejecútalo otra vez. La tabla sigue diciendo que C± son estables, y sin embargo la trayectoria pasa de un ala a la otra <Value of="switches20" /> veces, la última a los <Value of="lastSwitch20" />, antes de acercarse en espiral.
+- **Explica.** La estabilidad es local: C± atraen a los estados que se acercan lo suficiente, y un estado que empieza lejos puede vagar mucho tiempo antes de que eso pase.
+
+</Experiment>
+
+<Experiment n={3} title="Reposo" preset="rest">
+
+$\rho = 0{,}5$: un calentamiento demasiado débil para poner en marcha los rollos.
+
+- **Predice.** Lección 2: por debajo de $\rho = 1$ el origen es el único equilibrio, con valores propios <Value of="eigRest" />, todos negativos.
+- **Observa.** La tabla no muestra centros de alas y da un origen estable; las dos trayectorias decaen hacia O, y su separación también.
+- **Explica.** La capa queda en reposo: el calor la atraviesa solo por conducción.
+
+</Experiment>
+
+<Experiment n={4} title="Justo por debajo del valor de Hopf" preset="butterfly" params={{ rho: 23 }} start={{ x0: 8.2, y0: 8.2, z0: 22 }}>
+
+$\rho = 23$, un poco por debajo de $\rho_H =$ <Value of="rhoH" />, con la simulación empezando cerca de C+.
+
+- **Predice.** La parte real del par complejo en C± es negativa, pero por poco: la espiral debería cerrarse, despacio.
+- **Observa.** La tabla da C± estables, con una mayor parte real apenas por debajo de cero. En la gráfica de $x$, la oscilación alrededor de C+ se encoge un poco con cada vuelta.
+- **Explica.** Cerca de $\rho_H$ la parte real está cerca de cero, así que el decaimiento es lento. Muy por debajo, con $\rho = 10$, la misma espiral se cerraba en unas pocas vueltas.
+
+</Experiment>
+
+<Experiment n={5} title="Justo por encima del valor de Hopf" preset="butterfly" params={{ rho: 26 }} start={{ x0: 8.7, y0: 8.7, z0: 25 }}>
+
+$\rho = 26$, un poco por encima de $\rho_H$, de nuevo empezando cerca de C+. Predice primero.
+
+<KnowledgeCheck id="lab-hopf-side" />
+
+- **Observa.** La tabla da ahora C± inestables, con una mayor parte real apenas por encima de cero. En la gráfica de $x$, la oscilación alrededor de C+ crece con cada vuelta.
+- **Explica.** Cruzar $\rho_H$ cambió el signo de la parte real, y con él el sentido de la espiral: es la bifurcación de Hopf de la lección 2, vista en una simulación.
+
+</Experiment>
+
+<Experiment n={6} title="El precio de la precisión" preset="butterfly" params={{ separation: -12 }}>
+
+El primer experimento otra vez, con el inicio B a <Value of="delta12" /> de A: mil veces más cerca. Predice primero.
+
+<KnowledgeCheck id="lab-precision-wait" />
+
+- **Observa.** En la tabla, |δ| llega ahora a 1 a los <Value of="measured12" />, frente a los <Value of="measured9" /> del experimento 1.
+- **Explica.** Tres cifras más de precisión compraron <Value of="later" /> de predicción. Prueba por tu cuenta n de −1 a −12: la figura de la lección 3 reúne los doce resultados.
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+Lo que este laboratorio deja fuera:
+
+- Tres variables es todo lo que queda de las ecuaciones del fluido. El modelo muestra cómo funciona el caos, no cómo se comporta un fluido real calentado con estos valores, y nadie pronostica el tiempo con él.
+- En un sistema caótico todo error numérico crece igual que δ, así que después de un rato cualquier trayectoria calculada difiere de la exacta con el mismo inicio. Lo que sigue siendo fiable es la solución durante un tiempo corto, comprobada abajo para los primeros 5 segundos, y la forma del atractor, que todas las trayectorias cercanas recorren.
+- El computador guarda unas 16 cifras significativas. Una separación menor que unos <Value of="roundingFloor" /> del tamaño del estado no se puede guardar, así que en <Preset name="spiral" /> la curva de log₁₀|δ| se vuelve ruido ahí.
+- Las ecuaciones se resuelven en pasos fijos de <Value of="step" /> con el método de Runge–Kutta de cuarto orden.
+
+</Assumptions>
+
+<Checks>
+
+## Cómo lo comprobamos
+
+Estas comprobaciones se ejecutan solas con cada cambio de esta simulación, y solo publicamos un cambio cuando las pasa todas.
+
+- Los tres equilibrios están donde los ponen las fórmulas, y las ecuaciones se anulan ahí.
+- En cada equilibrio, para tres pares de $\sigma$ y $\beta$ y ocho valores de $\rho$, los valores propios coinciden con los de NumPy con un error menor que $10^{-12}$ del mayor.
+- La parte real del par complejo en $C_\pm$ cambia de signo entre $\rho_H(1 - 10^{-6})$ y $\rho_H(1 + 10^{-6})$.
+- Durante los primeros 5 segundos la simulación coincide con un método independiente de alta precisión (DOP853 de SciPy con tolerancia $10^{-12}$) con un error menor que $10^{-8}$ del valor más grande. Comparar más tiempo no dice nada en un sistema caótico, porque los errores de ambas soluciones crecen como δ.
+- Reducir el paso de tiempo a la mitad divide el error por unos 16, como corresponde a un método de cuarto orden.
+- En <Preset name="butterfly" />, la tasa de crecimiento de la separación coincide con la medida sobre la solución de SciPy con un error menor que el 5 %, y la separación misma con un error menor que el 1 % mientras es menor que $10^{-3}$.
+- Los mismos ajustes siempre dibujan los mismos fotogramas: se guarda y se compara una huella de cada ejemplo.
+
+</Checks>

@@ -1,0 +1,65 @@
+{/* The Lorenz attractor, lesson 5: synthesis and final assessment (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**The unit on one page.**
+
+- Lorenz's three equations are a drastic simplification of a fluid layer heated from below. $\rho$ measures the heating, $\sigma$ the fluid and $\beta$ the shape of the rolls.
+- The system is deterministic and dissipative: the state fixes the future, and volumes in state space shrink as $e^{-(\sigma + 1 + \beta)t}$.
+- Its equilibria are the origin and, for $\rho > 1$, the wing centers $C_\pm$. An equilibrium is stable when every eigenvalue of the Jacobian there has a negative real part.
+- The origin is stable below $\rho = 1$. $C_\pm$ are stable from $\rho = 1$ up to the Hopf value $\rho_H$, <Value of="rhoH" /> with $\sigma = 10$ and $\beta = 8/3$.
+- At $\rho = 28$ no equilibrium is stable, and the trajectories wander on the attractor, where nearby states separate as $e^{\lambda t}$: λ is about <Value of="rate" /> on the butterfly run.
+- The prediction horizon grows only with the logarithm of the precision: each extra digit buys a few seconds, about <Value of="perDigit" /> on average.
+- Chaos needs nonlinear terms and at least three variables. It is not randomness, and it is not numerical error, although it amplifies it.
+
+</Summary>
+
+<KeyEquations>
+
+The Lorenz system, and its equilibria for $\rho > 1$:
+
+$$
+\dot x = \sigma\,(y - x), \quad \dot y = x\,(\rho - z) - y, \quad \dot z = x y - \beta z ; \qquad C_\pm = \left(\pm\sqrt{\beta(\rho-1)},\ \pm\sqrt{\beta(\rho-1)},\ \rho - 1\right) .
+$$
+
+The Jacobian matrix, and the Hopf value where $C_\pm$ lose their stability:
+
+$$
+J = \begin{pmatrix} -\sigma & \sigma & 0 \\ \rho - z & -1 & -x \\ y & x & -\beta \end{pmatrix} , \qquad \rho_H = \frac{\sigma\,(\sigma + \beta + 3)}{\sigma - \beta - 1} .
+$$
+
+The growth of a small separation, and the prediction horizon for a tolerance $\Delta$:
+
+$$
+|\delta(t)| \approx |\delta_0|\,e^{\lambda t} , \qquad t^* \approx \frac{1}{\lambda}\ln\frac{\Delta}{|\delta_0|} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Deterministic means predictable.** The same start gives the same future, but starts that differ by less than any measurement can tell apart end up on different paths.
+- **Chaos is randomness.** Nothing in the equations is random; the simulation draws the same frames every time.
+- **A growing separation means the computer is wrong.** Exact solutions separate in the same way. Numerical checks of chaos compare short times and the shape of the attractor.
+- **One negative eigenvalue makes an equilibrium stable.** Every eigenvalue must have a negative real part: the origin at $\rho = 28$ has two negative eigenvalues and is unstable.
+- **A stable equilibrium catches every trajectory.** Stability is local: at $\rho = 20$ the trajectory crosses between the wings <Value of="switches20" /> times before it settles.
+- **$C_\pm$ appear at $\rho_H$.** They appear at $\rho = 1$; at $\rho_H$ they lose their stability.
+- **Ten times more precision gives ten times more prediction.** It adds a fixed time, $\ln 10/\lambda$.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+In a plane, trajectories cannot cross, and that rules out chaos: an oscillator with two variables, such as the Van der Pol oscillator (a unit coming soon), can only settle at an equilibrium or on a cycle. Lorenz's system needs its third dimension to stretch and fold. The phase plane of the simple pendulum unit is the two-dimensional cousin of these pictures; push a pendulum periodically and it gains the extra dimension it needs to become chaotic too. Chaos does not even need a continuous time: the logistic map, a single equation repeated step by step, shows the same sensitive dependence. And the eigenvalues that decided every stability question in this unit came from the order-1 Taylor polynomial of the equations, which the Taylor polynomials unit develops in full.
+
+<NextUnits />
+
+</ConceptSection>

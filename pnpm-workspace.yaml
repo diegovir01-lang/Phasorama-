@@ -1,3 +1,8 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+overrides:
+  # One KaTeX for everything: the lessons' math (rehype-katex), the questions' math (apps/web/src/lib/learn/render.ts)
+  # and the stylesheet the pages load. Two versions render markup that the other's CSS does not style.
+  katex: 0.19.1

@@ -1,7 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import type { ComponentPropsWithoutRef } from "react";
 
-/** Article typography for MDX content (simulation pages). Simulation-specific components are passed per page. */
+/** Typography for MDX content: lessons and legal pages. A lesson's blocks (components/learn/mdx.tsx) are passed per page. */
 const components: MDXComponents = {
   h2: (props: ComponentPropsWithoutRef<"h2">) => <h2 className="mt-12 font-display text-2xl font-semibold tracking-tight text-balance" {...props} />,
   h3: (props: ComponentPropsWithoutRef<"h3">) => <h3 className="mt-8 text-lg font-bold" {...props} />,

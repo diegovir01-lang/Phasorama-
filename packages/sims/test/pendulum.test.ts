@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseRunConfig, RecordingCtx, RunConfigError, timelineDigest, type Run, type RunConfig, type View } from "@phasorama/sim-core";
 import { describe, expect, it } from "vitest";
-import { motionFor, pendulum, pendulumLayout, swingPeriod, wrapAngle, type PendulumParams, type PendulumScene } from "../src/index";
+import { measuredPeriod, motionFor, pendulum, pendulumLayout, swingPeriod, wrapAngle, type PendulumParams, type PendulumScene } from "../src/index";
 import { configFor, STANDARD_THEME, STANDARD_VIEW } from "./harness";
 
 const fixture = <T>(id: string): T =>
@@ -344,5 +344,26 @@ describe("pendulum: contract", () => {
     expect(() => config({ frames: 6001 })).toThrow(RunConfigError);
     // The twin is derived, never set: a 4-value initial state is refused.
     expect(() => config({ initial: [[1, 0, 1, 0]] })).toThrow(RunConfigError);
+  });
+});
+
+describe("pendulum: measured period (the laboratory's stopwatch)", () => {
+  const run = (deg: number, params: PendulumParams = { g: 9.81, L: 1, gamma: 0 }) =>
+    pendulum.simulate(parseRunConfig(pendulum, { simId: "pendulum", simVersion: pendulum.version, seed: 0, params, initial: [[(deg * Math.PI) / 180, 0]], dt: 0.001, substeps: 10, frames: 1500 }));
+  it("matches the exact period 4√(L/g)K(m) from small to large amplitudes", () => {
+    for (const deg of [5, 30, 90, 150, 170]) {
+      const r = run(deg);
+      const exact = swingPeriod(r.config.params, (deg * Math.PI) / 180);
+      expect(Math.abs(measuredPeriod(r) - exact) / exact, `${deg}°`).toBeLessThan(1e-6);
+    }
+  });
+  it("measures the small-angle twin at 2π√(L/g) whatever the amplitude", () => {
+    const r = run(120, { g: 1.62, L: 2, gamma: 0 });
+    const T0 = 2 * Math.PI * Math.sqrt(2 / 1.62);
+    expect(Math.abs(measuredPeriod(r, 0, true) - T0) / T0).toBeLessThan(1e-6);
+  });
+  it("is NaN for a spin, which never crosses θ = 0 downward twice", () => {
+    const r = pendulum.simulate(parseRunConfig(pendulum, { simId: "pendulum", simVersion: pendulum.version, seed: 0, params: { g: 9.81, L: 1, gamma: 0 }, initial: [[0, 6.4]], dt: 0.001, substeps: 10, frames: 600 }));
+    expect(measuredPeriod(r)).toBeNaN();
   });
 });

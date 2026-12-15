@@ -1,0 +1,128 @@
+{/* El péndulo simple, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Longitud y gravedad">
+
+Para oscilaciones pequeñas, $T_0 = 2\pi\sqrt{L/g}$ dice exactamente cómo depende el período de las dos cosas que lo fijan. Crece como la **raíz cuadrada de la longitud** y disminuye como la **raíz cuadrada de la gravedad**: un péndulo más largo es más lento, y un tirón más fuerte lo hace más rápido.
+
+<InteractiveGraph id="period-length" caption="El período de ángulo pequeño en función de la longitud en la Luna, la Tierra y Júpiter. Cada curva es una raíz cuadrada: sube con rapidez al principio y después cada vez más despacio." />
+
+<KnowledgeCheck id="four-times-longer" />
+
+Como el período depende de $g$, un péndulo también es un gravímetro. En 1672 el astrónomo Jean Richer llevó a Cayena, cerca del ecuador, un reloj de péndulo ajustado en París, y descubrió que se atrasaba: allí la gravedad es algo más débil. Newton usó esa observación como prueba de que la Tierra no es una esfera perfecta.
+
+<KnowledgeCheck id="moon-period" />
+
+La masa, por último, no importa en absoluto: se canceló en la ecuación de movimiento en la lección 3. Por eso el laboratorio no tiene control de masa.
+
+</ConceptSection>
+
+<MathematicalDerivation title="El período exacto, a cualquier amplitud">
+
+$T_0$ se apoya en $\operatorname{sen}\theta \approx \theta$. Para ver qué pasa a amplitudes grandes, vuelve a la energía de la lección 2, por unidad de masa, para una suelta desde el reposo a $\theta_0$:
+
+$$
+\tfrac12 L^2\dot\theta^{\,2} + gL\,(1-\cos\theta) = gL\,(1-\cos\theta_0) .
+$$
+
+Da la rapidez angular en cada ángulo:
+
+$$
+\dot\theta = \sqrt{\frac{2g}{L}}\;\sqrt{\cos\theta - \cos\theta_0} .
+$$
+
+Una oscilación tiene cuatro cuartos iguales, y uno de ellos va desde abajo, $\theta = 0$, hasta el punto de retorno $\theta_0$. Al sumar $dt = d\theta/\dot\theta$ a lo largo de él:
+
+$$
+\frac{T}{4} = \sqrt{\frac{L}{2g}}\int_0^{\theta_0}\frac{d\theta}{\sqrt{\cos\theta - \cos\theta_0}} .
+$$
+
+El integrando se dispara en el punto de retorno, donde el péndulo se detiene. El cambio de variable $\operatorname{sen}(\theta/2) = \operatorname{sen}(\theta_0/2)\,\operatorname{sen}\varphi$ lo evita y deja una integral conocida:
+
+$$
+T = 4\sqrt{\frac{L}{g}}\;K(m), \qquad m = \operatorname{sen}^2\frac{\theta_0}{2}, \qquad K(m) = \int_0^{\pi/2}\frac{d\varphi}{\sqrt{1 - m\operatorname{sen}^2\varphi}} .
+$$
+
+$K$ es la **integral elíptica completa de primera especie**. No tiene fórmula con funciones elementales, pero es fácil de calcular, y todas las bibliotecas científicas la incluyen. Al dividir entre $T_0 = 2\pi\sqrt{L/g}$:
+
+$$
+\frac{T}{T_0} = \frac{2}{\pi}K(m) = 1 + \frac{\theta_0^{\,2}}{16} + \frac{11\,\theta_0^{\,4}}{3072} + \cdots
+$$
+
+con $\theta_0$ en radianes. Para amplitudes pequeñas $K(m)$ está cerca de $\pi/2$ y $T$ está cerca de $T_0$; la primera corrección crece como el cuadrado de la amplitud.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="period-90" />
+
+<ConceptSection title="Cuánto se alarga el período">
+
+El péndulo real siempre es más lento que su gemelo de ángulo pequeño, porque $\operatorname{sen}\theta < \theta$: en cada ángulo recibe un tirón de vuelta un poco menor que el que supone el modelo lineal. Arrastra el marcador para comparar el cociente exacto con la serie de dos términos.
+
+<InteractiveGraph id="period-amplitude" caption="El período dividido entre T₀ en función de la amplitud: exacto, con la serie 1 + θ₀²/16, y la línea de ángulo pequeño en 1. Cerca de 180° el período exacto crece sin límite." />
+
+<table className="mt-6 w-full max-w-xs text-sm tabular-nums">
+  <thead>
+    <tr className="border-b border-border text-left">
+      <th className="py-1.5 font-bold">θ₀</th>
+      <th className="py-1.5 font-bold">T / T₀</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr className="border-b border-border"><td className="py-1.5">10°</td><td><Value of="ratio10" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">30°</td><td><Value of="ratio30" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">60°</td><td><Value of="ratio60" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">90°</td><td><Value of="ratio90" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">120°</td><td><Value of="ratio120" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">150°</td><td><Value of="ratio150" /></td></tr>
+    <tr><td className="py-1.5">170°</td><td><Value of="ratio170" /></td></tr>
+  </tbody>
+</table>
+
+<WorkedExample title="¿Cuánto falla la fórmula de ángulo pequeño a 170°?">
+
+Toma un péndulo de 1 m en la Tierra, soltado desde el reposo a 170°.
+
+1. La fórmula de ángulo pequeño da $T_0 = 2\pi\sqrt{L/g} =$ <Value of="T0" />.
+2. La fórmula exacta necesita $m = \operatorname{sen}^2 85^\circ =$ <Value of="m170" />, y entonces $K(m) =$ <Value of="K170" />.
+3. Así que $T = 4\sqrt{L/g}\,K(m) =$ <Value of="T170" />: <Value of="ratio170" /> veces $T_0$.
+
+Eso es lo que muestra el ejemplo <Preset name="large" /> del laboratorio: el gemelo de ángulo pequeño completa más de dos oscilaciones mientras el péndulo real completa una. Repite el cálculo a 10° y el cociente es <Value of="ratio10" />, un error del <Value of="error10" />. Por eso la fórmula de ángulo pequeño le sirve tan bien a un reloj de péndulo y falla para un péndulo cerca de la parte de arriba.
+
+</WorkedExample>
+
+<KnowledgeCheck id="validity-limit" />
+
+<KeyIdea>
+
+El período de ángulo pequeño acierta con un error menor del 1 % hasta unos <Value of="amplitudeFor1pct" />, y del 0,1 % hasta unos <Value of="amplitudeFor01pct" />. «Pequeño» no es una propiedad del ángulo solo: depende de la precisión que necesites.
+
+</KeyIdea>
+
+</ConceptSection>
+
+<ConceptSection title="Lineal y no lineal: oscilar o dar la vuelta">
+
+El modelo lineal y el péndulo real también se separan en lo que *pueden* hacer. Lo decide la energía. Medida desde abajo, la parte de arriba del círculo está $2L$ más alta, así que una masa con menos energía que $2gL$ por unidad de masa oscila de un lado a otro, y una con más pasa por arriba y sigue dando vueltas. Impulsada desde abajo con una rapidez angular $\omega$, llega arriba si
+
+$$
+\tfrac12 L^2\omega^2 \ge 2gL , \qquad \text{es decir,} \qquad \omega \ge 2\sqrt{\frac{g}{L}} ,
+$$
+
+que para un péndulo de 1 m en la Tierra es <Value of="separatrixSpeed" />. El movimiento justo con esa energía, que se acerca arrastrándose hacia arriba sin llegar nunca, se llama **separatriz**: separa las oscilaciones de las vueltas. La simulación de abajo impulsa dos péndulos desde abajo a <Value of="push1" /> y <Value of="push2" />, uno a cada lado de ella.
+
+<Simulation preset="swing-or-spin" />
+
+El gemelo de ángulo pequeño no puede hacer esto. Su fuerza restauradora crece sin límite con el ángulo, así que todos sus movimientos son oscilaciones, por fuerte que sea el impulso.
+
+<KnowledgeCheck id="linear-never-spins" />
+
+</ConceptSection>
+
+<Summary>
+
+- Para oscilaciones pequeñas, $T_0 = 2\pi\sqrt{L/g}$: el período crece como $\sqrt{L}$, disminuye como $1/\sqrt{g}$ y no depende de la masa.
+- A cualquier amplitud, $T = 4\sqrt{L/g}\,K(m)$ con $m = \operatorname{sen}^2(\theta_0/2)$. El período real siempre es más largo que $T_0$, en unos $\theta_0^2/16$ para amplitudes moderadas, y sin límite cerca de 180°.
+- El período de ángulo pequeño acierta con un error menor del 1 % hasta unos <Value of="amplitudeFor1pct" />.
+- Con más energía que $2gL$ por unidad de masa, un péndulo real pasa por arriba; el modelo lineal nunca lo hace.
+
+</Summary>

@@ -1,6 +1,10 @@
+import { createRequire } from "node:module";
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+
+/** The one KaTeX of the repository (pnpm-workspace.yaml): the lessons' math, the questions' and the stylesheet. */
+const KATEX_VERSION = (createRequire(import.meta.url)("katex/package.json") as { version: string }).version;
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -28,14 +32,16 @@ const nextConfig: NextConfig = {
   },
 };
 
-// Simulation pages are MDX in /content (shared with /science). Plugins are named by string so Turbopack can
-// load them; KaTeX renders TeX at build time to HTML plus MathML for screen readers, and fails the build on
-// invalid TeX instead of printing it.
+// Lessons are MDX in /content (ADR-030). Plugins are named by string so Turbopack can load them; KaTeX renders
+// TeX at build time to HTML plus MathML for screen readers, and fails the build on invalid TeX instead of
+// printing it. Turbopack caches compiled MDX by source and loader options, not by the plugins' versions, and
+// Vercel restores that cache: `katexVersion` (ignored by KaTeX) makes a new KaTeX recompile every lesson, so
+// no page keeps markup that the new stylesheet no longer styles.
 const withMDX = createMDX({
   extension: /\.mdx$/,
   options: {
     remarkPlugins: [["remark-math"]],
-    rehypePlugins: [["rehype-katex", { strict: true, throwOnError: true, output: "htmlAndMathml" }]],
+    rehypePlugins: [["rehype-katex", { strict: true, throwOnError: true, output: "htmlAndMathml", katexVersion: KATEX_VERSION }]],
   },
 });
 

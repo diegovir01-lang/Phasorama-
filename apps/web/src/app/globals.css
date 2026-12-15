@@ -14,6 +14,9 @@
   --series-1: #2457c9;
   --series-2: #e0730e;
   --series-3: #be3d8c;
+  /* Answer feedback (knowledge checks). Never alone: every verdict also has a word and a ✓ or ✗. */
+  --good: #1e7a4a;
+  --bad: #b42318;
   color-scheme: light;
 }
 
@@ -31,6 +34,8 @@
     --series-1: #4a7fe8;
     --series-2: #e07a18;
     --series-3: #d6559f;
+    --good: #5cc28a;
+    --bad: #ff7b72;
     color-scheme: dark;
   }
 }
@@ -45,6 +50,8 @@
   --color-on-primary: var(--on-primary);
   --color-accent: var(--accent);
   --color-field: var(--field);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
   --font-display: "Unbounded", system-ui, sans-serif;
   --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
@@ -74,4 +81,9 @@ body {
 }
 .katex {
   font-size: 1.08em;
+}
+
+/* Question texts rendered to HTML on the server (lib/learn/render.ts): paragraphs need their own spacing. */
+.lesson-html p + p {
+  margin-top: 0.75rem;
 }

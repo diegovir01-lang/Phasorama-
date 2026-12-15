@@ -1,0 +1,66 @@
+{/* The simple pendulum, lesson 6: synthesis and final assessment (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**The unit on one page.**
+
+- An oscillation needs a restoring force and inertia. It is described by its amplitude, period $T$, frequency $f = 1/T$ and angular frequency $\omega = 2\pi/T$.
+- A simple pendulum feels two forces, its weight and the tension of the string. Only the weight's component along the path, $mg\sin\theta$, pulls it back; the tension keeps it on its circle and does no work, so energy is conserved.
+- Newton's second law along the path gives $\ddot\theta = -(g/L)\sin\theta$. The mass cancels, and the equation is nonlinear.
+- For small angles in radians, $\sin\theta \approx \theta$, the motion is simple harmonic, and the period is $T_0 = 2\pi\sqrt{L/g}$, whatever the amplitude.
+- At any amplitude the exact period is $T = 4\sqrt{L/g}\,K(m)$, always longer than $T_0$. The small-angle formula is good to 1% up to about <Value of="amplitudeFor1pct" />.
+- With enough energy, more than $2gL$ per unit mass, a real pendulum goes over the top. The linear model never does.
+- The laboratory measures every one of these predictions on a simulation checked against independent references.
+
+</Summary>
+
+<KeyEquations>
+
+The equation of motion, and its small-angle form:
+
+$$
+\ddot\theta = -\frac{g}{L}\sin\theta , \qquad \ddot\theta \approx -\omega_0^2\,\theta , \quad \omega_0 = \sqrt{\frac{g}{L}} .
+$$
+
+The small-angle period, and the exact one:
+
+$$
+T_0 = 2\pi\sqrt{\frac{L}{g}} , \qquad T = 4\sqrt{\frac{L}{g}}\,K(m) , \quad m = \sin^2\frac{\theta_0}{2} .
+$$
+
+Energy per unit mass, conserved without damping, and the tension at the bottom of a swing from rest at $\theta_0$:
+
+$$
+\tfrac12 L^2\dot\theta^{\,2} + gL\,(1-\cos\theta) = \text{constant} , \qquad T_\text{bottom} = mg\,(3 - 2\cos\theta_0) .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Degrees in $\sin\theta \approx \theta$.** The approximation holds with $\theta$ in radians, where the sine leaves zero with slope 1.
+- **A heavier bob swings faster.** The mass cancels: the period does not depend on it.
+- **The period is proportional to the length.** It grows as $\sqrt{L}$: four times the length gives twice the period. Likewise it goes as $1/\sqrt{g}$, not $1/g$.
+- **$T_0 = 2\pi\sqrt{L/g}$ at any amplitude.** It is a small-angle result: at 90° the true period is already <Value of="error90" /> longer.
+- **The tension equals the weight.** Only at rest. At the bottom of a swing it also supplies the centripetal force, $mv^2/L$.
+- **The tension does work.** It is always perpendicular to the velocity; only gravity does work.
+- **Half a cycle read as the period, or $f$ confused with $\omega$.** The period runs from a peak to the next peak, and $\omega = 2\pi f$.
+- **The angular velocity confused with the angular frequency.** $\dot\theta$ changes at every instant; $\omega_0 = \sqrt{g/L}$ is a constant of the pendulum.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+Replacing $\sin\theta$ by $\theta$ keeps only the first term of a Taylor series; the Taylor polynomials unit shows how far one term reaches, and how to bound the error of stopping. Real pendulums lose energy; damped oscillations, a unit on the map but not yet written, will treat the laboratory's damping in full. The separatrix, the saddle point at the top and the center at the bottom are the vocabulary of dynamical systems, which the Lorenz attractor unit takes into three dimensions.
+
+<NextUnits />
+
+</ConceptSection>

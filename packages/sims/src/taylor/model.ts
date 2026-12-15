@@ -332,14 +332,17 @@ export function taylorValue(c: Float64Array, a: number, x: number, n: number): n
 const TAIL = 60;
 
 /**
- * |f(x) − T_n(x)| as the sum of the omitted terms c_(n+1) h^(n+1) + … , not as f − T_n: the difference of two
- * nearly equal doubles keeps only its rounding once the error falls near 10⁻¹⁶ of f, while the tail keeps its
- * relative accuracy at any size. Valid for |x − a| ≤ R/2 (any x for sin, cos and exp), where the tail is
- * at most 2⁻⁶⁰ of its first term after TAIL terms.
+ * |f(x) − T_n(x)|. Up to |x − a| = R/2 (and a little past it, so the probe point at R/2 never depends on
+ * rounding; any x for sin, cos and exp) it is the sum of the omitted terms c_(n+1) h^(n+1) + … , not f − T_n:
+ * the difference of two nearly equal doubles keeps only its rounding once the error falls near 10⁻¹⁶ of f,
+ * while the tail keeps its relative accuracy at any size, and after TAIL terms it is below 10⁻¹⁷ of its first
+ * term. Farther out the tail converges too slowly, and past R not at all; there the error is far above rounding
+ * (about 10⁻⁸ or more up to order 20), and f − T_n is exact enough. Where f is not defined the result is NaN.
  */
 export function truncationError(fn: TaylorFunction, a: number, x: number, n: number): number {
-  const c = coefficients(fn, a, n + TAIL);
   const h = x - a;
+  if (Math.abs(h) > 0.51 * radius(fn, a)) return Math.abs(evaluate(fn, x) - taylorValue(coefficients(fn, a, n), a, x, n));
+  const c = coefficients(fn, a, n + TAIL);
   // Smallest terms first, by Horner's rule on the tail: h^(n+1) (c_(n+1) + h (c_(n+2) + …)).
   let sum = 0;
   for (let k = n + TAIL; k > n; k--) sum = sum * h + c[k]!;

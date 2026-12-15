@@ -3,8 +3,10 @@ import {
   dmath,
   eigen2,
   ellipticK,
+  frameTime,
   type Classification,
   type Derivative,
+  type Run,
   type RunConfig,
   type Window2D,
 } from "@phasorama/sim-core";
@@ -185,4 +187,27 @@ export function sceneFor(config: RunConfig<PendulumParams>): PendulumScene {
       { theta: Math.PI, classification: top },
     ],
   };
+}
+
+/**
+ * The swing period measured in a run, as a laboratory would: the time between two successive downward
+ * crossings of θ = 0 by trajectory `traj`, each located by linear interpolation between frames (exact to
+ * far better than a microsecond here, since θ̈ = 0 where θ = 0). `twin` measures the small-angle twin
+ * instead. NaN when the run holds fewer than two crossings (a spin, a separatrix, a run too short).
+ */
+export function measuredPeriod(run: Run<PendulumParams, PendulumScene>, traj = 0, twin = false): number {
+  const tl = run.timeline[traj];
+  if (!tl) return Number.NaN;
+  const offset = twin ? 2 : 0;
+  const crossings: number[] = [];
+  for (let k = 0; k + 1 < run.frameCount && crossings.length < 2; k++) {
+    const a = tl[k * run.dim + offset]!;
+    const b = tl[(k + 1) * run.dim + offset]!;
+    if (a > 0 && b <= 0) {
+      const t0 = frameTime(run.config, k);
+      const t1 = frameTime(run.config, k + 1);
+      crossings.push(t0 + (a / (a - b)) * (t1 - t0));
+    }
+  }
+  return crossings.length === 2 ? crossings[1]! - crossings[0]! : Number.NaN;
 }

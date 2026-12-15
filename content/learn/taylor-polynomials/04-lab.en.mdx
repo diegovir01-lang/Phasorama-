@@ -1,0 +1,110 @@
+{/* Taylor polynomials, lesson 4: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The large panel shows a function $f$ in dark ink and its Taylor polynomial $T_n$ in blue. The run starts with $T_0$, a constant, and adds one term at a time up to the chosen order, <Value of="logOrder" /> in the first preset: each order is held for a moment, then the next term grows in. The dot marks the center $a$, the point the polynomial is built from, and the tinted band is the interval of convergence.
+
+Below it, the error panel plots log₁₀|f(x) − Tₙ(x)|: each step down by one is one more correct digit. The dashed curve is the Lagrange bound, a guaranteed ceiling for that error, drawn while a whole order is held. The small square is the complex plane: the crosses are the points where $f$ stops being analytic (its singularities), and the circle reaches from the center to the nearest one.
+
+Under the controls, the **results** table measures the polynomial of the chosen order at one point $x$, which you move with its own slider: $f(x)$, $T_n(x)$, the true error $|f(x) - T_n(x)|$, Lagrange's bound, the radius of convergence $R$, and whether $x$ lies inside the interval of convergence. The point starts halfway to the edge of the interval, or at distance 1 from the center when the series converges everywhere.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment loads a setup into the laboratory. Make the prediction first, then run it and compare.
+
+<Experiment n={1} title="Inside and outside" preset="log">
+
+$\ln(1+x)$ about 0, up to order <Value of="logOrder" />. Its radius of convergence is 1, set by the singularity at $x = -1$.
+
+<KnowledgeCheck id="lab-log-outside" />
+
+- **Observe.** Inside the band the polynomials close in on the curve, and the error sinks toward the floor of the error panel. Past $x = 1$ they swing away, and the error grows with the order. Move the point $x$ of the results to 1.5: at order <Value of="logOrder" /> the error is about <Value of="logError20At15" />; set $n$ to 1 and it drops to <Value of="logError1At15" />.
+- **Explain.** Outside the interval the terms $x^k/k$ grow, so each one added moves the polynomial farther from the function.
+
+</Experiment>
+
+<Experiment n={2} title="A guaranteed number of digits" preset="log" params={{ order: 16 }}>
+
+The worked example of lesson 2, run: $\ln 1.5$ from the polynomial of order <Value of="nNeeded" />, with the results at $x = 0.5$, where the point starts.
+
+- **Predict.** Lesson 2: at this order the bound is below $5 \times 10^{-7}$, so the polynomial is guaranteed six correct decimals.
+- **Observe.** The results give a bound of <Value of="boundAt" /> and a true error of <Value of="errorAt" />. Now set $n$ to <Value of="nBefore" />: the bound rises to <Value of="boundBefore" />, and the true error to <Value of="errorBefore" />, above the target this time.
+- **Explain.** Near the center the bound is tight: it overestimates the error, but not by much. Whether one order fewer would also do, only the true error can say.
+
+</Experiment>
+
+<Experiment n={3} title="When the bound gives up" preset="log">
+
+The same series, now on the other side of the center.
+
+- **Predict.** Lesson 3: left of $x = -1/2$, Lagrange's bound grows with the order although the series converges.
+- **Observe.** Move the point $x$ to −0.6. At order <Value of="logOrder" /> the results give a bound of <Value of="farBound" />, while the true error is <Value of="farError" />. Lower the order and watch the bound shrink as the true error grows.
+
+<KnowledgeCheck id="lab-bound-gives-up" />
+
+- **Explain.** The bound charges every point with the largest derivative between −0.6 and 0, which is reached at −0.6 itself. The true error is set by the terms of the series, which shrink like $0.6^k$.
+
+</Experiment>
+
+<Experiment n={4} title="Singularities you cannot see" preset="arctan">
+
+$\arctan x$ about 0, a function that is smooth on the whole real line.
+
+- **Predict.** Lesson 3: the singularities at $\pm i$ set $R = 1$, so the polynomials should fail past $|x| = 1$, just as the logarithm's did past $x = 1$.
+- **Observe.** The band ends at $\pm 1$, and in the complex plane the circle reaches the two crosses at $\pm i$. Move the point $x$ to 1.5: the results say it is outside the interval, and raising the order makes the error larger, not smaller, although the curve of $\arctan x$ shows nothing special there.
+- **Explain.** The series stops where a disc around the center meets the nearest singularity, and here that singularity is off the real line.
+
+</Experiment>
+
+<Experiment n={5} title="Moving the center" preset="arctan" params={{ center: 0.5 }}>
+
+The same function, with the center moved to $a = 0.5$. Predict first.
+
+<KnowledgeCheck id="lab-arctan-center" />
+
+- **Observe.** The distance to $\pm i$ becomes $\sqrt{1 + a^2} =$ <Value of="atanR" />, and the band now runs from <Value of="atanFrom" /> to <Value of="atanTo" />: it moved with the center and widened. The results show the same radius.
+- **Explain.** The singularities stayed where they were, but the center moved: the radius is the distance between them.
+
+</Experiment>
+
+<Experiment n={6} title="No singularity at all" preset="sine">
+
+$\sin x$ about 0, up to order 15.
+
+- **Predict.** The sine has no singularity, so its series should converge for every $x$, however far from 0.
+- **Observe.** The band covers the whole plot, and the complex plane reports no singularity. Far from 0 the polynomials need many terms, but they catch up everywhere, eventually: at $x = 1$, where the point starts, order 15 is already within <Value of="sineError" />.
+- **Explain.** The terms $x^k/k!$ may grow for a while, but the factorial always wins.
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+What this laboratory leaves out:
+
+- The center $a$ goes from $-0.9$ to $0.9$, so that every function is defined and smooth there, and the order goes up to $20$.
+- The computer keeps about 16 significant digits. Where the true error is smaller than that, near the center at high order, f − Tₙ is only rounding, and the error panel shows it lying on its floor instead. The results table does better: near the center it adds up the omitted terms instead of subtracting, so its true error stays right far below that floor.
+- While a new term grows in, the curve is not a Taylor polynomial: it is $T_n$ plus a fraction of the next term. That is why the Lagrange bound is drawn only for whole orders.
+- Lagrange's bound uses an upper bound for $|f^{(n+1)}|$ between $a$ and $x$ (for the sine and the cosine, simply 1). It is a guarantee, not an estimate, and it can be far too pessimistic, as experiment 3 shows.
+
+</Assumptions>
+
+<Checks>
+
+## How we tested this
+
+These checks run automatically on every change to this simulation, and we publish a change only when it passes all of them.
+
+- The coefficients of all seven functions, at five centers and up to order 20, match exact derivatives computed by SymPy (to 50 digits) within $10^{-14}$.
+- The radius of convergence agrees within 4% with the root test applied to the coefficients of orders 300 to 400.
+- At 21 points for each function and three centers, $T_1$, $T_5$ and $T_{20}$ match mpmath's 50-digit values within $10^{-14}$ of the size of their terms.
+- Within half the radius of convergence, where the player adds up the omitted terms, the true error it reports matches mpmath within $10^{-14}$ of itself, even where it is as small as $10^{-21}$.
+- The Lagrange bound holds at more than 10 000 points, at every order from 0 to 20, and again in 50-digit arithmetic.
+- The same settings always draw the same frames: a fingerprint of every preset is stored and compared.
+
+</Checks>

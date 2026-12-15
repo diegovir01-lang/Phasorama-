@@ -1,0 +1,1058 @@
+# The Lorenz attractor: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. Inputs the question itself chooses (σ = 16, ρ = 0.5, 10⁻⁶) are not results.
+
+# --- Lesson 1: from a fluid to three equations -----------------------------------------------------------
+
+- id: lorenz-meaning-rho
+  kind: concept
+  type: choice
+  prompt:
+    en: In Lorenz's model of a fluid layer heated from below, what does raising $\rho$ correspond to?
+    es: En el modelo de Lorenz de una capa de fluido calentada desde abajo, ¿a qué corresponde aumentar $\rho$?
+  options:
+    - text:
+        en: Heating the layer more strongly from below.
+        es: Calentar la capa con más fuerza desde abajo.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\rho$ is the Rayleigh number divided by its critical value: it compares how hard buoyancy drives
+          the fluid with how hard viscosity and the diffusion of heat damp it. At $\rho = 1$ the rolls start; at
+          $\rho = 28$ the motion never settles.
+        es: >-
+          Correcto. $\rho$ es el número de Rayleigh dividido por su valor crítico: compara cuánto impulsa al fluido
+          la flotación con cuánto lo frenan la viscosidad y la difusión del calor. Con $\rho = 1$ empiezan los
+          rollos; con $\rho = 28$ el movimiento nunca se asienta.
+    - text:
+        en: Making the fluid more viscous.
+        es: Hacer el fluido más viscoso.
+      feedback:
+        en: >-
+          Viscosity enters through the Prandtl number $\sigma$, and more of it makes the layer harder to set
+          rolling, not easier. $\rho$ measures how hard the layer is heated, compared with the threshold where the
+          rolls begin.
+        es: >-
+          La viscosidad entra a través del número de Prandtl $\sigma$, y aumentarla hace más difícil, no más fácil,
+          que la capa empiece a girar. $\rho$ mide cuánto se calienta la capa, comparado con el umbral en que
+          empiezan los rollos.
+    - text:
+        en: Making the rolls wider.
+        es: Hacer los rollos más anchos.
+      feedback:
+        en: >-
+          The shape of the rolls is in $\beta$, which depends on their width compared with the depth of the layer.
+          $\rho$ measures how hard the layer is heated, compared with the threshold where the rolls begin.
+        es: >-
+          La forma de los rollos está en $\beta$, que depende de su ancho comparado con la profundidad de la capa.
+          $\rho$ mide cuánto se calienta la capa, comparado con el umbral en que empiezan los rollos.
+    - text:
+        en: Running the experiment for longer.
+        es: Dejar correr el experimento más tiempo.
+      feedback:
+        en: >-
+          Time is not a parameter of the equations: the state evolves in time whatever $\rho$ is. $\rho$ measures
+          how hard the layer is heated, compared with the threshold where the rolls begin.
+        es: >-
+          El tiempo no es un parámetro de las ecuaciones: el estado evoluciona en el tiempo sea cual sea $\rho$.
+          $\rho$ mide cuánto se calienta la capa, comparado con el umbral en que empiezan los rollos.
+
+- id: lorenz-determinism
+  kind: interpretation
+  type: truefalse
+  prompt:
+    en: >-
+      In the simulation above, start B begins {{delta9}} away from start A. Since the Lorenz equations contain
+      nothing random, the two trajectories must stay that close forever.
+    es: >-
+      En la simulación de arriba, el inicio B empieza a {{delta9}} del inicio A. Como las ecuaciones de Lorenz no
+      tienen nada de azar, las dos trayectorias deben seguir así de cerca para siempre.
+  answer: false
+  correct:
+    en: >-
+      Right. Determinism promises that the same start gives the same trajectory, not that close starts give close
+      trajectories. Here the gap of {{delta9}} grows until, at about {{measured9}}, the two trajectories are as
+      far apart as two unrelated points of the attractor.
+    es: >-
+      Correcto. El determinismo promete que el mismo inicio da la misma trayectoria, no que inicios cercanos den
+      trayectorias cercanas. Aquí la diferencia de {{delta9}} crece hasta que, hacia los {{measured9}}, las dos
+      trayectorias están tan lejos como dos puntos cualesquiera del atractor.
+  incorrect:
+    en: >-
+      Determinism promises only that the same start gives the same trajectory. Close starts can still part: in the
+      simulation the gap of {{delta9}} grows exponentially, and at about {{measured9}} the trajectories separate
+      completely. Nothing random is needed; the equations themselves stretch small differences.
+    es: >-
+      El determinismo solo promete que el mismo inicio da la misma trayectoria. Inicios cercanos pueden separarse:
+      en la simulación la diferencia de {{delta9}} crece exponencialmente, y hacia los {{measured9}} las
+      trayectorias se separan por completo. No hace falta ningún azar; las propias ecuaciones estiran las
+      diferencias pequeñas.
+
+- id: lorenz-symmetry
+  kind: concept
+  type: choice
+  prompt:
+    en: Which change of variables turns every solution of the Lorenz equations into another solution?
+    es: ¿Qué cambio de variables convierte cada solución de las ecuaciones de Lorenz en otra solución?
+  options:
+    - text:
+        en: $(x, y, z) \to (-x, -y, z)$
+        es: $(x, y, z) \to (-x, -y, z)$
+      correct: true
+      feedback:
+        en: >-
+          Right. Each equation keeps its form: $\sigma(y - x)$ and $x(\rho - z) - y$ change sign on both sides,
+          and $xy$ does not change. That is why the attractor has two mirror-image wings, and why $C_+$ and $C_-$
+          come as a pair.
+        es: >-
+          Correcto. Cada ecuación conserva su forma: $\sigma(y - x)$ y $x(\rho - z) - y$ cambian de signo a ambos
+          lados, y $xy$ no cambia. Por eso el atractor tiene dos alas que son imagen especular una de la otra, y
+          por eso $C_+$ y $C_-$ vienen en pareja.
+    - text:
+        en: $(x, y, z) \to (-x, -y, -z)$
+        es: $(x, y, z) \to (-x, -y, -z)$
+      feedback:
+        en: >-
+          Check the third equation: with $z \to -z$ it becomes $-\dot z = xy + \beta z$, because $xy$ does not
+          change sign. That is a different equation. Only $x$ and $y$ can flip together, with $z$ left alone.
+        es: >-
+          Revisa la tercera ecuación: con $z \to -z$ queda $-\dot z = xy + \beta z$, porque $xy$ no cambia de
+          signo. Es otra ecuación. Solo $x$ e $y$ pueden cambiar de signo juntas, dejando $z$ igual.
+    - text:
+        en: $(x, y, z) \to (x, -y, z)$
+        es: $(x, y, z) \to (x, -y, z)$
+      feedback:
+        en: >-
+          Flipping $y$ alone turns the first equation into $\dot x = \sigma(-y - x)$, a different equation. $x$
+          and $y$ must flip together, so that $y - x$, $x(\rho - z) - y$ and $xy$ all keep their form.
+        es: >-
+          Cambiar solo el signo de $y$ convierte la primera ecuación en $\dot x = \sigma(-y - x)$, otra ecuación.
+          $x$ e $y$ deben cambiar juntas, para que $y - x$, $x(\rho - z) - y$ y $xy$ conserven su forma.
+    - text:
+        en: 'None: a nonlinear system has no symmetries.'
+        es: 'Ninguno: un sistema no lineal no tiene simetrías.'
+      feedback:
+        en: >-
+          Nonlinear systems can have symmetries too. Here $(x, y, z) \to (-x, -y, z)$ maps every solution to
+          another one: the first two equations change sign on both sides, and $xy$ does not change.
+        es: >-
+          Los sistemas no lineales también pueden tener simetrías. Aquí $(x, y, z) \to (-x, -y, z)$ lleva cada
+          solución a otra: las dos primeras ecuaciones cambian de signo a ambos lados, y $xy$ no cambia.
+
+- id: lorenz-volume
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      A small ball of starting states is followed in time under the Lorenz equations, with the classic parameters.
+      What happens to it?
+    es: >-
+      Se sigue en el tiempo una pequeña bola de estados iniciales bajo las ecuaciones de Lorenz, con los
+      parámetros clásicos. ¿Qué le pasa?
+  options:
+    - text:
+        en: It is stretched in one direction and squeezed in the others, and its volume shrinks exponentially.
+        es: Se estira en una dirección y se aplasta en las otras, y su volumen se reduce exponencialmente.
+      correct: true
+      feedback:
+        en: >-
+          Right. The divergence of the velocity field is $-(\sigma + 1 + \beta)$ everywhere, so every volume is
+          multiplied by {{volumeSecond}} each second. Meanwhile nearby states separate along one direction: the
+          ball becomes a long, thin filament, and ends up spread along the attractor.
+        es: >-
+          Correcto. La divergencia del campo de velocidades es $-(\sigma + 1 + \beta)$ en todas partes, así que
+          todo volumen se multiplica por {{volumeSecond}} cada segundo. Mientras tanto, los estados cercanos se
+          separan en una dirección: la bola se vuelve un filamento largo y delgado, y termina repartida a lo largo
+          del atractor.
+    - text:
+        en: Its volume stays the same, as for a frictionless pendulum.
+        es: Su volumen se mantiene, como en un péndulo sin fricción.
+      feedback:
+        en: >-
+          Volumes are kept by systems that conserve energy, such as the frictionless pendulum, where the
+          divergence is zero. Here the divergence is $-(\sigma + 1 + \beta)$, negative everywhere: the system is
+          dissipative, and every volume shrinks.
+        es: >-
+          Los volúmenes se conservan en sistemas que conservan la energía, como el péndulo sin fricción, donde la
+          divergencia es cero. Aquí la divergencia es $-(\sigma + 1 + \beta)$, negativa en todas partes: el
+          sistema es disipativo, y todo volumen se reduce.
+    - text:
+        en: It grows, because nearby trajectories separate.
+        es: Crece, porque las trayectorias cercanas se separan.
+      feedback:
+        en: >-
+          Separation along one direction is not growth of the volume. The ball is stretched in one direction and
+          squeezed much more in the others: the divergence, $-(\sigma + 1 + \beta)$, is negative, so the volume
+          shrinks even as the ball gets longer.
+        es: >-
+          Separarse en una dirección no es que crezca el volumen. La bola se estira en una dirección y se aplasta
+          mucho más en las otras: la divergencia, $-(\sigma + 1 + \beta)$, es negativa, así que el volumen se
+          reduce aunque la bola se alargue.
+    - text:
+        en: It shrinks to a single point.
+        es: Se reduce a un solo punto.
+      feedback:
+        en: >-
+          Its volume goes to zero, but it does not become a point: it is stretched along one direction while it is
+          squeezed in the others. On the attractor two nearby states still separate; that is the butterfly effect.
+        es: >-
+          Su volumen tiende a cero, pero no se vuelve un punto: se estira en una dirección mientras se aplasta en
+          las otras. Sobre el atractor, dos estados cercanos se siguen separando; ese es el efecto mariposa.
+
+# --- Lesson 2: equilibria and their stability ---------------------------------------------------------------
+
+- id: lorenz-equilibria-count
+  kind: concept
+  type: choice
+  prompt:
+    en: How many equilibria does the Lorenz system have when $\rho = 0.5$?
+    es: ¿Cuántos equilibrios tiene el sistema de Lorenz cuando $\rho = 0{,}5$?
+  options:
+    - text:
+        en: 'One: the origin.'
+        es: 'Uno: el origen.'
+      correct: true
+      feedback:
+        en: >-
+          Right. $C_\pm$ need $x^2 = \beta(\rho - 1)$, which is negative for $\rho < 1$: no real solution. Only the
+          origin is left, the fluid at rest, and its eigenvalues, {{eigRest}}, are all negative.
+        es: >-
+          Correcto. $C_\pm$ necesitan $x^2 = \beta(\rho - 1)$, que es negativo para $\rho < 1$: no hay solución
+          real. Solo queda el origen, el fluido en reposo, y sus valores propios, {{eigRest}}, son todos negativos.
+    - text:
+        en: 'Three: the origin, $C_+$ and $C_-$.'
+        es: 'Tres: el origen, $C_+$ y $C_-$.'
+      feedback:
+        en: >-
+          $C_\pm$ need $x^2 = \beta(\rho - 1)$. For $\rho = 0.5$ the right-hand side is negative, so there is no
+          real $x$: below $\rho = 1$ the wing centers do not exist, and only the origin is left.
+        es: >-
+          $C_\pm$ necesitan $x^2 = \beta(\rho - 1)$. Con $\rho = 0{,}5$ el lado derecho es negativo, así que no hay
+          ningún $x$ real: por debajo de $\rho = 1$ los centros de las alas no existen, y solo queda el origen.
+    - text:
+        en: 'Two: $C_+$ and $C_-$.'
+        es: 'Dos: $C_+$ y $C_-$.'
+      feedback:
+        en: >-
+          The origin is an equilibrium for every $\rho$: put $x = y = z = 0$ in the equations and all three
+          derivatives vanish. It is $C_\pm$ that need $\rho > 1$, and here $\rho = 0.5$.
+        es: >-
+          El origen es un equilibrio para todo $\rho$: con $x = y = z = 0$ las tres derivadas se anulan. Son $C_\pm$
+          los que necesitan $\rho > 1$, y aquí $\rho = 0{,}5$.
+    - text:
+        en: 'None: the system never stops moving.'
+        es: 'Ninguno: el sistema nunca deja de moverse.'
+      feedback:
+        en: >-
+          The origin is always an equilibrium: at $x = y = z = 0$ all three derivatives vanish. For $\rho = 0.5$ it
+          is the only one, and every trajectory ends there.
+        es: >-
+          El origen siempre es un equilibrio: en $x = y = z = 0$ las tres derivadas se anulan. Con $\rho = 0{,}5$
+          es el único, y toda trayectoria termina ahí.
+
+- id: lorenz-origin-stability
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      With the classic parameters ($\rho = 28$) the eigenvalues of the Jacobian at the origin are {{eigOrigin}}.
+      What does that say about the origin?
+    es: >-
+      Con los parámetros clásicos ($\rho = 28$) los valores propios de la jacobiana en el origen son {{eigOrigin}}.
+      ¿Qué dice eso del origen?
+  options:
+    - text:
+        en: It is unstable. Nearby states are pushed away along one direction, although they approach along two others.
+        es: Es inestable. Los estados cercanos se alejan en una dirección, aunque se acercan en otras dos.
+      correct: true
+      feedback:
+        en: >-
+          Right. One eigenvalue is positive, so along its eigenvector a small displacement grows as $e^{\lambda t}$.
+          Two are negative: along those directions nearby states approach. An equilibrium like this is a saddle,
+          and a single positive real part is enough to make it unstable.
+        es: >-
+          Correcto. Un valor propio es positivo, así que a lo largo de su vector propio un desplazamiento pequeño
+          crece como $e^{\lambda t}$. Dos son negativos: en esas direcciones los estados cercanos se acercan. Un
+          equilibrio así es un punto de silla, y basta una parte real positiva para que sea inestable.
+    - text:
+        en: It is stable, because two of the three eigenvalues are negative.
+        es: Es estable, porque dos de los tres valores propios son negativos.
+      feedback:
+        en: >-
+          Stability needs every eigenvalue to have a negative real part. One positive eigenvalue is enough to
+          spoil it: along its direction any small displacement grows exponentially, and the state leaves.
+        es: >-
+          La estabilidad exige que todos los valores propios tengan parte real negativa. Basta uno positivo para
+          estropearla: en su dirección cualquier desplazamiento pequeño crece exponencialmente, y el estado se va.
+    - text:
+        en: It is stable, because the eigenvalues add up to a negative number.
+        es: Es estable, porque los valores propios suman un número negativo.
+      feedback:
+        en: >-
+          Their sum, the trace of the Jacobian, says that volumes shrink near the origin, not that every direction
+          attracts. One eigenvalue is positive, so along that direction small displacements grow: the origin is
+          unstable.
+        es: >-
+          Su suma, la traza de la jacobiana, dice que los volúmenes se reducen cerca del origen, no que todas las
+          direcciones atraigan. Un valor propio es positivo, así que en esa dirección los desplazamientos pequeños
+          crecen: el origen es inestable.
+    - text:
+        en: Nothing. Stability depends on the starting point, not on eigenvalues.
+        es: Nada. La estabilidad depende del punto de partida, no de los valores propios.
+      feedback:
+        en: >-
+          Near an equilibrium the linearized system decides. If every eigenvalue has a negative real part, the
+          equilibrium draws in the states close to it; if one is positive, it repels them along that direction.
+          Here one is positive.
+        es: >-
+          Cerca de un equilibrio decide el sistema linealizado. Si todos los valores propios tienen parte real
+          negativa, el equilibrio atrae a los estados cercanos; si uno es positivo, los repele en esa dirección.
+          Aquí uno es positivo.
+
+- id: lorenz-hopf-16
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      Another set of parameters often used for the Lorenz system is $\sigma = 16$ and $\beta = 4$. Up to what value
+      of $\rho$ are the wing centers $C_\pm$ stable? Give $\rho_H$.
+    es: >-
+      Otro juego de parámetros que se usa a menudo en el sistema de Lorenz es $\sigma = 16$ y $\beta = 4$. ¿Hasta
+      qué valor de $\rho$ son estables los centros de las alas $C_\pm$? Da $\rho_H$.
+  answer: hopf16
+  correct:
+    en: >-
+      Right. $\rho_H = \sigma(\sigma + \beta + 3)/(\sigma - \beta - 1) = 16 \cdot 23/11 =$ {{hopf16}}. The formula
+      applies because $\sigma > \beta + 1$; above $\rho_H$ the complex pair at $C_\pm$ has a positive real part.
+    es: >-
+      Correcto. $\rho_H = \sigma(\sigma + \beta + 3)/(\sigma - \beta - 1) = 16 \cdot 23/11 =$ {{hopf16}}. La
+      fórmula vale porque $\sigma > \beta + 1$; por encima de $\rho_H$ el par complejo en $C_\pm$ tiene parte real
+      positiva.
+  mistakes:
+    - answer: hopf16NoThreeMistake
+      feedback:
+        en: >-
+          That is $\sigma(\sigma + \beta)/(\sigma - \beta - 1)$. The numerator is $\sigma(\sigma + \beta + 3)$: the
+          $+3$ gathers the $+1$ of $a_2 = \sigma + \beta + 1$ and the $+2$ that comes from $2\sigma(\rho - 1)$.
+        es: >-
+          Eso es $\sigma(\sigma + \beta)/(\sigma - \beta - 1)$. El numerador es $\sigma(\sigma + \beta + 3)$: el
+          $+3$ reúne el $+1$ de $a_2 = \sigma + \beta + 1$ y el $+2$ que sale de $2\sigma(\rho - 1)$.
+    - answer: hopf16DenominatorMistake
+      feedback:
+        en: >-
+          You divided by $\sigma + \beta + 1$. The denominator is $\sigma - \beta - 1$: it comes from collecting
+          the terms in $\rho$, $2\sigma\rho - (\sigma + \beta + 1)\rho$.
+        es: >-
+          Dividiste por $\sigma + \beta + 1$. El denominador es $\sigma - \beta - 1$: sale de agrupar los términos
+          en $\rho$, $2\sigma\rho - (\sigma + \beta + 1)\rho$.
+  hint:
+    en: Use $\rho_H = \sigma(\sigma + \beta + 3)/(\sigma - \beta - 1)$, derived in this lesson, with the new $\sigma$ and $\beta$.
+    es: Usa $\rho_H = \sigma(\sigma + \beta + 3)/(\sigma - \beta - 1)$, deducida en esta lección, con los nuevos $\sigma$ y $\beta$.
+  solution:
+    en: >-
+      $\rho_H = \dfrac{16\,(16 + 4 + 3)}{16 - 4 - 1} = \dfrac{16 \cdot 23}{11} =$ {{hopf16}}. Below it $C_\pm$
+      attract; above it they repel.
+    es: >-
+      $\rho_H = \dfrac{16\,(16 + 4 + 3)}{16 - 4 - 1} = \dfrac{16 \cdot 23}{11} =$ {{hopf16}}. Por debajo $C_\pm$
+      atraen; por encima repelen.
+
+- id: lorenz-spiral-turn
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      At $\rho = 10$ the eigenvalues at $C_\pm$ are {{eig10Real}} and {{eig10Re}} ± {{eig10Im}}$\,i$. A trajectory
+      close to $C_+$ spirals in. How long does one turn of the spiral take, in seconds?
+    es: >-
+      Con $\rho = 10$ los valores propios en $C_\pm$ son {{eig10Real}} y {{eig10Re}} ± {{eig10Im}}$\,i$. Una
+      trayectoria cerca de $C_+$ se acerca en espiral. ¿Cuánto dura una vuelta de la espiral, en segundos?
+  answer: turn10
+  unit: s
+  correct:
+    en: >-
+      Right. The imaginary part is the angular frequency of the rotation, $\omega =$ {{eig10Im}} rad/s, so one turn
+      takes $2\pi/\omega =$ {{turn10}}. Meanwhile the negative real part makes each turn smaller than the last.
+    es: >-
+      Correcto. La parte imaginaria es la frecuencia angular de la rotación, $\omega =$ {{eig10Im}} rad/s, así que
+      una vuelta dura $2\pi/\omega =$ {{turn10}}. Mientras tanto, la parte real negativa hace cada vuelta más
+      pequeña que la anterior.
+  mistakes:
+    - answer: turn10NoTwoPiMistake
+      feedback:
+        en: >-
+          That is $1/\omega$. The imaginary part is an angular frequency, in radians per second, and one turn is
+          $2\pi$ radians: the time is $2\pi/\omega$.
+        es: >-
+          Eso es $1/\omega$. La parte imaginaria es una frecuencia angular, en radianes por segundo, y una vuelta
+          son $2\pi$ radianes: el tiempo es $2\pi/\omega$.
+    - answer: turn10InverseMistake
+      feedback:
+        en: >-
+          That is $\omega/2\pi$, the number of turns per second. The question asks for the time of one turn, its
+          inverse: $2\pi/\omega$.
+        es: >-
+          Eso es $\omega/2\pi$, el número de vueltas por segundo. La pregunta pide el tiempo de una vuelta, su
+          inverso: $2\pi/\omega$.
+  hint:
+    en: The imaginary part of a complex eigenvalue is the angular frequency $\omega$ of the rotation it produces, in radians per second.
+    es: La parte imaginaria de un valor propio complejo es la frecuencia angular $\omega$ de la rotación que produce, en radianes por segundo.
+  solution:
+    en: One turn takes $T = 2\pi/\omega$ with $\omega =$ {{eig10Im}} rad/s, so $T =$ {{turn10}}.
+    es: Una vuelta dura $T = 2\pi/\omega$ con $\omega =$ {{eig10Im}} rad/s, así que $T =$ {{turn10}}.
+
+# --- Lesson 3: the butterfly effect, measured ---------------------------------------------------------------
+
+- id: lorenz-horizon-6
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      Two states start $10^{-6}$ apart, and their separation grows at $\lambda =$ {{rate}}. About how long does it
+      take to reach 1? Give the time in seconds.
+    es: >-
+      Dos estados empiezan a $10^{-6}$ de distancia, y su separación crece a $\lambda =$ {{rate}}. ¿Cuánto tarda,
+      aproximadamente, en llegar a 1? Da el tiempo en segundos.
+  answer: horizon6
+  unit: s
+  correct:
+    en: >-
+      Right. $t^* = \ln(1/10^{-6})/\lambda = 6\ln 10/\lambda =$ {{horizon6}}. Each factor of 10 costs
+      $\ln 10/\lambda =$ {{perDecade}}, and six of them are needed.
+    es: >-
+      Correcto. $t^* = \ln(1/10^{-6})/\lambda = 6\ln 10/\lambda =$ {{horizon6}}. Cada factor 10 cuesta
+      $\ln 10/\lambda =$ {{perDecade}}, y hacen falta seis.
+  mistakes:
+    - answer: horizon6NoLnMistake
+      feedback:
+        en: >-
+          That is $6/\lambda$: you counted the six powers of ten, but the growth $e^{\lambda t}$ uses the natural
+          exponential. A factor $10^6$ takes $\ln(10^6)/\lambda = 6\ln 10/\lambda$.
+        es: >-
+          Eso es $6/\lambda$: contaste las seis potencias de diez, pero el crecimiento $e^{\lambda t}$ usa la
+          exponencial natural. Un factor $10^6$ toma $\ln(10^6)/\lambda = 6\ln 10/\lambda$.
+    - answer: horizon6TimesMistake
+      feedback:
+        en: >-
+          You multiplied by $\lambda$ instead of dividing. From $e^{\lambda t^*} = 10^6$, $t^* = 6\ln 10/\lambda$:
+          a faster growth means a shorter time.
+        es: >-
+          Multiplicaste por $\lambda$ en vez de dividir. De $e^{\lambda t^*} = 10^6$ sale $t^* = 6\ln 10/\lambda$:
+          un crecimiento más rápido significa un tiempo más corto.
+  hint:
+    en: Solve $10^{-6}\,e^{\lambda t^*} = 1$ for $t^*$.
+    es: Despeja $t^*$ de $10^{-6}\,e^{\lambda t^*} = 1$.
+  solution:
+    en: $e^{\lambda t^*} = 10^{6}$, so $t^* = 6\ln 10/\lambda =$ {{horizon6}}.
+    es: $e^{\lambda t^*} = 10^{6}$, así que $t^* = 6\ln 10/\lambda =$ {{horizon6}}.
+
+- id: lorenz-precision
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You measure the starting state of a chaotic system a thousand times more precisely. What happens to the time
+      your prediction stays useful?
+    es: >-
+      Mides el estado inicial de un sistema caótico mil veces mejor. ¿Qué le pasa al tiempo durante el cual tu
+      predicción sigue siendo útil?
+  options:
+    - text:
+        en: It grows by a fixed amount, $\ln 1000/\lambda$, whatever the original precision was.
+        es: Crece en una cantidad fija, $\ln 1000/\lambda$, sea cual sea la precisión de partida.
+      correct: true
+      feedback:
+        en: >-
+          Right. The horizon is $t^* = \ln(\Delta/\delta_0)/\lambda$: dividing $\delta_0$ by 1000 adds
+          $\ln 1000/\lambda$, about {{gain}} at the rate measured in this lesson. The cost of precision grows
+          exponentially; its reward only linearly.
+        es: >-
+          Correcto. El horizonte es $t^* = \ln(\Delta/\delta_0)/\lambda$: dividir $\delta_0$ por 1000 suma
+          $\ln 1000/\lambda$, unos {{gain}} a la tasa medida en esta lección. El costo de la precisión crece
+          exponencialmente; su recompensa, solo linealmente.
+    - text:
+        en: It becomes a thousand times longer.
+        es: Se vuelve mil veces más largo.
+      feedback:
+        en: >-
+          That would be true if errors grew in proportion to time. They grow exponentially, so the horizon depends
+          on the logarithm of the precision: a factor 1000 adds $\ln 1000/\lambda$, a few seconds here.
+        es: >-
+          Eso sería cierto si los errores crecieran en proporción al tiempo. Crecen exponencialmente, así que el
+          horizonte depende del logaritmo de la precisión: un factor 1000 suma $\ln 1000/\lambda$, unos pocos
+          segundos aquí.
+    - text:
+        en: 'It does not change: chaos makes prediction impossible.'
+        es: 'No cambia: el caos hace imposible predecir.'
+      feedback:
+        en: >-
+          Chaos limits prediction but does not forbid it: up to the horizon $t^* = \ln(\Delta/\delta_0)/\lambda$
+          the forecast is good, and better measurements push it back, by $\ln 1000/\lambda$ for a factor 1000.
+        es: >-
+          El caos limita la predicción pero no la prohíbe: hasta el horizonte $t^* = \ln(\Delta/\delta_0)/\lambda$
+          el pronóstico es bueno, y medir mejor lo aleja, en $\ln 1000/\lambda$ para un factor 1000.
+    - text:
+        en: It triples, because $1000 = 10^3$.
+        es: Se triplica, porque $1000 = 10^3$.
+      feedback:
+        en: >-
+          Three more digits add three times $\ln 10/\lambda$ to the horizon; they do not multiply the horizon by
+          three. It grows by a fixed amount, about {{gain}} at the rate measured in this lesson.
+        es: >-
+          Tres cifras más suman tres veces $\ln 10/\lambda$ al horizonte; no lo multiplican por tres. Crece en una
+          cantidad fija, unos {{gain}} a la tasa medida en esta lección.
+
+- id: lorenz-chaos-random
+  kind: concept
+  type: truefalse
+  prompt:
+    en: The separation between starts A and B grows because the simulation adds a little random noise at each step.
+    es: La separación entre los inicios A y B crece porque la simulación agrega un poco de ruido aleatorio en cada paso.
+  answer: false
+  correct:
+    en: >-
+      Right. Nothing random happens: the same settings always draw the same frames, which is checked on every
+      change. The separation grows because the equations themselves stretch small differences.
+    es: >-
+      Correcto. No ocurre nada aleatorio: los mismos ajustes siempre dibujan los mismos fotogramas, y eso se
+      comprueba con cada cambio. La separación crece porque las propias ecuaciones estiran las diferencias
+      pequeñas.
+  incorrect:
+    en: >-
+      The simulation has no noise: the same settings always draw the same frames, and that is checked on every
+      change. The growth is the dynamics: the equations stretch small differences, the same way they would stretch
+      an error in a measurement.
+    es: >-
+      La simulación no tiene ruido: los mismos ajustes siempre dibujan los mismos fotogramas, y eso se comprueba
+      con cada cambio. El crecimiento es la dinámica: las ecuaciones estiran las diferencias pequeñas, igual que
+      estirarían un error de medición.
+
+- id: lorenz-saturation
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      In the bottom plot of the simulation, $\log_{10}|\delta|$ rises along a rough straight line and then levels
+      off. Why does it stop rising?
+    es: >-
+      En la gráfica de abajo de la simulación, $\log_{10}|\delta|$ sube a lo largo de una recta aproximada y luego
+      se estabiliza. ¿Por qué deja de subir?
+  options:
+    - text:
+        en: 'The attractor is bounded: two points on it cannot be farther apart than its size.'
+        es: 'El atractor es acotado: dos puntos sobre él no pueden estar más lejos que su tamaño.'
+      correct: true
+      feedback:
+        en: >-
+          Right. Exponential growth describes small separations only. Once $|\delta|$ is comparable to the size of
+          the attractor, the two trajectories are two unrelated points on it, and their distance goes up and down
+          without growing any more.
+        es: >-
+          Correcto. El crecimiento exponencial solo describe separaciones pequeñas. Cuando $|\delta|$ es comparable
+          al tamaño del atractor, las dos trayectorias son dos puntos sin relación sobre él, y su distancia sube y
+          baja sin crecer más.
+    - text:
+        en: The rounding error of the computer stops the growth.
+        es: El error de redondeo del computador detiene el crecimiento.
+      feedback:
+        en: >-
+          Rounding matters at the other end, where a separation is too small to be stored. Here the separation is
+          large: it stops growing because the attractor is bounded.
+        es: >-
+          El redondeo importa en el otro extremo, donde una separación es demasiado pequeña para guardarse. Aquí la
+          separación es grande: deja de crecer porque el atractor es acotado.
+    - text:
+        en: The two trajectories meet again and stay together.
+        es: Las dos trayectorias se vuelven a encontrar y siguen juntas.
+      feedback:
+        en: >-
+          They do not meet: their distance keeps changing, but it stays of the size of the attractor. It stops
+          growing because two points of a bounded set cannot be farther apart than its size.
+        es: >-
+          No se encuentran: su distancia sigue cambiando, pero se queda del tamaño del atractor. Deja de crecer
+          porque dos puntos de un conjunto acotado no pueden estar más lejos que su tamaño.
+    - text:
+        en: The growth rate $\lambda$ turns negative after a while.
+        es: La tasa de crecimiento $\lambda$ se vuelve negativa al cabo de un rato.
+      feedback:
+        en: >-
+          The growth rate describes small separations, and it has not changed. The separation has reached the size
+          of the attractor, which is bounded, so it cannot keep growing.
+        es: >-
+          La tasa de crecimiento describe separaciones pequeñas, y no ha cambiado. La separación llegó al tamaño del
+          atractor, que es acotado, así que no puede seguir creciendo.
+
+# --- Lesson 4: laboratory ------------------------------------------------------------------------------------
+
+- id: lab-spiral-separation
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      At $\rho = 10$ both wing centers attract. Before you run it, predict what happens to the separation between
+      A and B.
+    es: >-
+      Con $\rho = 10$ los dos centros de las alas atraen. Antes de ejecutarlo, predice qué le pasa a la separación
+      entre A y B.
+  options:
+    - text:
+        en: 'It shrinks: both trajectories are drawn to the same wing center.'
+        es: 'Se encoge: las dos trayectorias son atraídas por el mismo centro.'
+      correct: true
+      feedback:
+        en: >-
+          Right. Both starts spiral into the same center, so their distance shrinks with their distance to it,
+          until it is too small for the computer to store. The results table reports a negative growth rate.
+        es: >-
+          Correcto. Los dos inicios se acercan en espiral al mismo centro, así que su distancia se encoge junto con
+          su distancia a él, hasta que es demasiado pequeña para que el computador la guarde. La tabla de
+          resultados da una tasa de crecimiento negativa.
+    - text:
+        en: It grows, as in the butterfly effect.
+        es: Crece, como en el efecto mariposa.
+      feedback:
+        en: >-
+          The butterfly effect needs every equilibrium to be unstable. At $\rho = 10$, below $\rho_H$, $C_\pm$
+          attract: both starts are drawn to the same one, and their separation shrinks.
+        es: >-
+          El efecto mariposa necesita que todos los equilibrios sean inestables. Con $\rho = 10$, por debajo de
+          $\rho_H$, $C_\pm$ atraen: los dos inicios van hacia el mismo, y su separación se encoge.
+    - text:
+        en: It stays at {{delta9}}.
+        es: Se queda en {{delta9}}.
+      feedback:
+        en: >-
+          Close to a stable equilibrium, small differences shrink, like any small displacement from it. Both
+          starts spiral into the same center, and their separation shrinks with them.
+        es: >-
+          Cerca de un equilibrio estable las diferencias pequeñas se encogen, como cualquier desplazamiento pequeño
+          respecto a él. Los dos inicios se acercan en espiral al mismo centro, y su separación se encoge con
+          ellos.
+
+- id: lab-hopf-side
+  kind: prediction
+  type: choice
+  prompt:
+    en: The run starts close to $C_+$, with $\rho = 26$. Predict whether it spirals in toward $C_+$ or out.
+    es: La simulación empieza cerca de $C_+$, con $\rho = 26$. Predice si se acerca a $C_+$ en espiral o se aleja.
+  options:
+    - text:
+        en: Out, because 26 is above $\rho_H =$ {{rhoH}}, so the complex pair at $C_+$ has a positive real part.
+        es: Se aleja, porque 26 está por encima de $\rho_H =$ {{rhoH}}, así que el par complejo en $C_+$ tiene parte real positiva.
+      correct: true
+      feedback:
+        en: >-
+          Right. Above $\rho_H$ the spiral opens, slowly at first because the real part is still small. The plot of
+          $x$ against time shows an oscillation around $C_+$ that keeps growing.
+        es: >-
+          Correcto. Por encima de $\rho_H$ la espiral se abre, despacio al principio porque la parte real todavía
+          es pequeña. La gráfica de $x$ en función del tiempo muestra una oscilación alrededor de $C_+$ que no deja
+          de crecer.
+    - text:
+        en: In, because $C_+$ is an equilibrium, so it attracts nearby states.
+        es: Se acerca, porque $C_+$ es un equilibrio, así que atrae a los estados cercanos.
+      feedback:
+        en: >-
+          An equilibrium attracts only if every eigenvalue there has a negative real part. Above
+          $\rho_H =$ {{rhoH}} the complex pair at $C_\pm$ has a positive real part, and the trajectory spirals out.
+        es: >-
+          Un equilibrio solo atrae si todos sus valores propios tienen parte real negativa. Por encima de
+          $\rho_H =$ {{rhoH}} el par complejo en $C_\pm$ tiene parte real positiva, y la trayectoria se aleja en
+          espiral.
+    - text:
+        en: Neither. It stays exactly where it starts.
+        es: Ninguna de las dos. Se queda exactamente donde empieza.
+      feedback:
+        en: >-
+          Only a state exactly at the equilibrium stays put. This one starts a little away from it, and above
+          $\rho_H =$ {{rhoH}} that small displacement grows as it turns: the trajectory spirals out.
+        es: >-
+          Solo un estado exactamente en el equilibrio se queda quieto. Este empieza un poco apartado, y por encima
+          de $\rho_H =$ {{rhoH}} ese desplazamiento pequeño crece mientras gira: la trayectoria se aleja en espiral.
+
+- id: lab-precision-wait
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Start B is now {{delta12}} from A instead of {{delta9}}: a thousand times closer. When do you expect
+      $|\delta|$ to reach 1?
+    es: >-
+      El inicio B está ahora a {{delta12}} de A en lugar de {{delta9}}: mil veces más cerca. ¿Cuándo esperas que
+      $|\delta|$ llegue a 1?
+  options:
+    - text:
+        en: A few seconds later than with {{delta9}}.
+        es: Unos pocos segundos después que con {{delta9}}.
+      correct: true
+      feedback:
+        en: >-
+          Right. Three more digits buy about $3\ln 10/\lambda =$ {{gain}} at the average rate, and on this run
+          $|\delta|$ reaches 1 at {{measured12}}, {{later}} after the run with {{delta9}}. The rate changes along
+          the attractor, so the gain is never exactly the average.
+        es: >-
+          Correcto. Tres cifras más compran unos $3\ln 10/\lambda =$ {{gain}} a la tasa promedio, y en esta
+          simulación $|\delta|$ llega a 1 a los {{measured12}}, {{later}} después que con {{delta9}}. La tasa
+          cambia a lo largo del atractor, así que la ganancia nunca es exactamente la del promedio.
+    - text:
+        en: A thousand times later.
+        es: Mil veces más tarde.
+      feedback:
+        en: >-
+          That would hold if the separation grew in proportion to time. It grows exponentially, so a factor 1000
+          costs only $\ln 1000/\lambda$ more: on this run, {{later}}.
+        es: >-
+          Eso valdría si la separación creciera en proporción al tiempo. Crece exponencialmente, así que un factor
+          1000 cuesta solo $\ln 1000/\lambda$ más: en esta simulación, {{later}}.
+    - text:
+        en: Never, because a separation that small cannot grow.
+        es: Nunca, porque una separación tan pequeña no puede crecer.
+      feedback:
+        en: >-
+          Any separation grows on this attractor, however small, as long as the computer can store it, and
+          {{delta12}} is still far above the rounding of the computer. It reaches 1 at {{measured12}}.
+        es: >-
+          En este atractor cualquier separación crece, por pequeña que sea, mientras el computador pueda guardarla,
+          y {{delta12}} sigue muy por encima del redondeo del computador. Llega a 1 a los {{measured12}}.
+
+# --- Final assessment ----------------------------------------------------------------------------------------
+
+- id: final-c28
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      With the classic parameters, $\sigma = 10$, $\rho = 28$ and $\beta = 8/3$, what is the $x$ coordinate of the
+      wing center $C_+$?
+    es: >-
+      Con los parámetros clásicos, $\sigma = 10$, $\rho = 28$ y $\beta = 8/3$, ¿cuál es la coordenada $x$ del
+      centro del ala $C_+$?
+  answer: c28
+  correct:
+    en: >-
+      Right. $x = \sqrt{\beta(\rho - 1)} = \sqrt{(8/3) \cdot 27} = \sqrt{72} =$ {{c28}}. At $C_+$, $y = x$ as well,
+      and $z = \rho - 1 =$ {{z28}}.
+    es: >-
+      Correcto. $x = \sqrt{\beta(\rho - 1)} = \sqrt{(8/3) \cdot 27} = \sqrt{72} =$ {{c28}}. En $C_+$ también
+      $y = x$, y $z = \rho - 1 =$ {{z28}}.
+  mistakes:
+    - answer: c28NoBetaMistake
+      feedback:
+        en: >-
+          That is $\sqrt{\rho - 1}$: the factor $\beta$ is missing. From $xy = \beta z$ with $y = x$ and
+          $z = \rho - 1$, $x^2 = \beta(\rho - 1)$.
+        es: >-
+          Eso es $\sqrt{\rho - 1}$: falta el factor $\beta$. De $xy = \beta z$ con $y = x$ y $z = \rho - 1$ sale
+          $x^2 = \beta(\rho - 1)$.
+    - answer: c28NoRootMistake
+      feedback:
+        en: That is $x^2 = \beta(\rho - 1)$, not $x$. Take the square root.
+        es: Eso es $x^2 = \beta(\rho - 1)$, no $x$. Saca la raíz cuadrada.
+  hint:
+    en: At $C_\pm$, $y = x$ and $z = \rho - 1$. The third equation, $xy = \beta z$, then gives $x$.
+    es: En $C_\pm$, $y = x$ y $z = \rho - 1$. La tercera ecuación, $xy = \beta z$, da entonces $x$.
+  solution:
+    en: $x^2 = \beta(\rho - 1) = \tfrac{8}{3} \cdot 27 = 72$, so $x =$ {{c28}}.
+    es: $x^2 = \beta(\rho - 1) = \tfrac{8}{3} \cdot 27 = 72$, así que $x =$ {{c28}}.
+
+- id: final-stability-rule
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: When is an equilibrium of a system of differential equations stable, drawing in the states that start close to it?
+    es: ¿Cuándo es estable un equilibrio de un sistema de ecuaciones diferenciales, es decir, cuándo atrae a los estados que empiezan cerca de él?
+  options:
+    - text:
+        en: When every eigenvalue of the Jacobian there has a negative real part.
+        es: Cuando todos los valores propios de la jacobiana en ese punto tienen parte real negativa.
+      correct: true
+      feedback:
+        en: >-
+          Right. Near the equilibrium a small displacement evolves as a combination of terms $e^{\lambda t}$, one
+          per eigenvalue, and all of them decay exactly when every real part is negative. The imaginary parts only
+          make the approach spiral.
+        es: >-
+          Correcto. Cerca del equilibrio un desplazamiento pequeño evoluciona como una combinación de términos
+          $e^{\lambda t}$, uno por valor propio, y todos decaen justo cuando todas las partes reales son negativas.
+          Las partes imaginarias solo hacen que el acercamiento sea en espiral.
+    - text:
+        en: When at least one eigenvalue is negative.
+        es: Cuando al menos un valor propio es negativo.
+      feedback:
+        en: >-
+          One decaying direction is not enough: if any eigenvalue has a positive real part, displacements along its
+          direction grow and the state leaves. The Lorenz origin at $\rho = 28$ has two negative eigenvalues and is
+          still unstable.
+        es: >-
+          Una dirección que decae no basta: si algún valor propio tiene parte real positiva, los desplazamientos en
+          su dirección crecen y el estado se va. El origen de Lorenz con $\rho = 28$ tiene dos valores propios
+          negativos y aun así es inestable.
+    - text:
+        en: When the eigenvalues have no imaginary part.
+        es: Cuando los valores propios no tienen parte imaginaria.
+      feedback:
+        en: >-
+          The imaginary parts only decide whether the motion near the equilibrium turns. Stability is decided by
+          the real parts, which must all be negative. At $\rho = 10$, $C_\pm$ have a complex pair and are stable.
+        es: >-
+          Las partes imaginarias solo deciden si el movimiento cerca del equilibrio gira. La estabilidad la deciden
+          las partes reales, que deben ser todas negativas. Con $\rho = 10$, $C_\pm$ tienen un par complejo y son
+          estables.
+    - text:
+        en: When the eigenvalues add up to a negative number.
+        es: Cuando los valores propios suman un número negativo.
+      feedback:
+        en: >-
+          The sum, the trace of the Jacobian, tells how volumes change, not whether every direction attracts. The
+          Lorenz origin at $\rho = 28$ has a negative sum and one positive eigenvalue: it is unstable.
+        es: >-
+          La suma, la traza de la jacobiana, dice cómo cambian los volúmenes, no si todas las direcciones atraen.
+          El origen de Lorenz con $\rho = 28$ tiene suma negativa y un valor propio positivo: es inestable.
+
+- id: final-hopf-meaning
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: What happens to the Lorenz system when $\rho$ crosses $\rho_H$ (with $\sigma = 10$ and $\beta = 8/3$)?
+    es: ¿Qué le pasa al sistema de Lorenz cuando $\rho$ cruza $\rho_H$ (con $\sigma = 10$ y $\beta = 8/3$)?
+  options:
+    - text:
+        en: The complex pair of eigenvalues at $C_\pm$ crosses into the right half-plane, and $C_\pm$ start pushing trajectories away.
+        es: El par complejo de valores propios en $C_\pm$ pasa al semiplano derecho, y $C_\pm$ empiezan a alejar a las trayectorias.
+      correct: true
+      feedback:
+        en: >-
+          Right. Below $\rho_H$ the real part of the pair is negative and $C_\pm$ attract; above, it is positive and
+          they repel in spirals. The origin has been unstable since $\rho = 1$, so no equilibrium is left to settle
+          at: at $\rho = 28$ the trajectories wander on the attractor.
+        es: >-
+          Correcto. Por debajo de $\rho_H$ la parte real del par es negativa y $C_\pm$ atraen; por encima es
+          positiva y repelen en espiral. El origen es inestable desde $\rho = 1$, así que no queda ningún
+          equilibrio donde asentarse: con $\rho = 28$ las trayectorias vagan por el atractor.
+    - text:
+        en: $C_+$ and $C_-$ appear.
+        es: Aparecen $C_+$ y $C_-$.
+      feedback:
+        en: >-
+          $C_\pm$ appear at $\rho = 1$, where $\beta(\rho - 1)$ turns positive. At $\rho_H$ they already exist;
+          what changes is their stability, as the complex pair crosses into the right half-plane.
+        es: >-
+          $C_\pm$ aparecen en $\rho = 1$, donde $\beta(\rho - 1)$ se vuelve positivo. En $\rho_H$ ya existen; lo
+          que cambia es su estabilidad, cuando el par complejo pasa al semiplano derecho.
+    - text:
+        en: The origin becomes unstable.
+        es: El origen se vuelve inestable.
+      feedback:
+        en: >-
+          The origin loses its stability at $\rho = 1$, when $C_\pm$ are born. At $\rho_H$ it is $C_\pm$ that lose
+          theirs.
+        es: >-
+          El origen pierde su estabilidad en $\rho = 1$, cuando nacen $C_\pm$. En $\rho_H$ son $C_\pm$ los que
+          pierden la suya.
+    - text:
+        en: Random terms start to matter in the equations.
+        es: Empiezan a importar términos aleatorios en las ecuaciones.
+      feedback:
+        en: >-
+          Nothing random ever enters the equations. At $\rho_H$ the stability of $C_\pm$ changes: the real part of
+          their complex eigenvalues turns positive.
+        es: >-
+          Nada aleatorio entra nunca en las ecuaciones. En $\rho_H$ cambia la estabilidad de $C_\pm$: la parte real
+          de sus valores propios complejos se vuelve positiva.
+
+- id: final-horizon-figure
+  final: true
+  kind: graph
+  type: choice
+  figure: prediction-horizon
+  prompt:
+    en: >-
+      The figure shows, for two starts $10^{-d}$ apart, when their separation first reaches 1, for $d$ from 1 to
+      12. What do the points show?
+    es: >-
+      La figura muestra, para dos inicios a $10^{-d}$ de distancia, cuándo su separación llega por primera vez a 1,
+      para $d$ de 1 a 12. ¿Qué muestran los puntos?
+  options:
+    - text:
+        en: Each extra digit of precision adds roughly the same time.
+        es: Cada cifra más de precisión suma aproximadamente el mismo tiempo.
+      correct: true
+      feedback:
+        en: >-
+          Right. The points rise along a rough straight line, about {{perDigit}} per digit on average: the horizon
+          grows with the number of digits, the logarithm of the precision, as exponential growth predicts. The
+          scatter is real: the growth rate changes from one part of the attractor to another.
+        es: >-
+          Correcto. Los puntos suben a lo largo de una recta aproximada, unos {{perDigit}} por cifra en promedio: el
+          horizonte crece con el número de cifras, el logaritmo de la precisión, como predice el crecimiento
+          exponencial. La dispersión es real: la tasa de crecimiento cambia de una parte del atractor a otra.
+    - text:
+        en: Each extra digit of precision doubles the prediction time.
+        es: Cada cifra más de precisión duplica el tiempo de predicción.
+      feedback:
+        en: >-
+          If each digit doubled the time, the points would curve upward ever more steeply, and twelve digits would
+          give thousands of times the time of one. They rise along a straight line instead: each digit adds about
+          the same time.
+        es: >-
+          Si cada cifra duplicara el tiempo, los puntos se curvarían hacia arriba cada vez más, y doce cifras darían
+          miles de veces el tiempo de una. En cambio suben a lo largo de una recta: cada cifra suma más o menos el
+          mismo tiempo.
+    - text:
+        en: The prediction time does not depend on the precision of the start.
+        es: El tiempo de predicción no depende de la precisión del inicio.
+      feedback:
+        en: >-
+          The points rise steadily with $d$: better starts do buy time, about {{perDigit}} per digit on average.
+        es: >-
+          Los puntos suben de forma sostenida con $d$: los inicios mejores sí compran tiempo, unos {{perDigit}} por
+          cifra en promedio.
+    - text:
+        en: Beyond a few digits, more precision buys nothing.
+        es: Pasadas unas pocas cifras, más precisión no compra nada.
+      feedback:
+        en: >-
+          Look at the whole set, not at one pair of neighbors: apart from the scatter, the points keep rising up to
+          $d = 12$, about {{perDigit}} per digit on average. Single steps vary because the growth rate varies along
+          the attractor.
+        es: >-
+          Mira el conjunto, no un par de vecinos: aparte de la dispersión, los puntos siguen subiendo hasta
+          $d = 12$, unos {{perDigit}} por cifra en promedio. Cada paso varía porque la tasa de crecimiento varía a
+          lo largo del atractor.
+
+- id: final-chaos-error
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: >-
+      If two simulations of the Lorenz system, with starts $10^{-9}$ apart, end far apart, at least one of them
+      must be numerically wrong.
+    es: >-
+      Si dos simulaciones del sistema de Lorenz, con inicios a $10^{-9}$ de distancia, terminan lejos una de otra,
+      al menos una debe estar numéricamente mal.
+  answer: false
+  correct:
+    en: >-
+      Right. Two exact solutions with starts $10^{-9}$ apart also end far apart: sensitive dependence is a property
+      of the equations, not of the computer. That is why the simulation is checked against an independent solver
+      over the first 5 seconds only, where a comparison means something.
+    es: >-
+      Correcto. Dos soluciones exactas con inicios a $10^{-9}$ también terminan lejos: la dependencia sensible es
+      una propiedad de las ecuaciones, no del computador. Por eso la simulación se compara con un método
+      independiente solo durante los primeros 5 segundos, donde la comparación significa algo.
+  incorrect:
+    en: >-
+      Exact solutions do the same: starts $10^{-9}$ apart separate exponentially, a property of the equations, not
+      of the computer. Numerical errors grow the same way, which is why simulations of chaos are checked over short
+      times, here the first 5 seconds, and by the shape of the attractor.
+    es: >-
+      Las soluciones exactas hacen lo mismo: inicios a $10^{-9}$ se separan exponencialmente, una propiedad de las
+      ecuaciones, no del computador. Los errores numéricos crecen igual, y por eso las simulaciones del caos se
+      comprueban en tiempos cortos, aquí los primeros 5 segundos, y por la forma del atractor.
+
+- id: final-doubling
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: On the butterfly run, the separation grows at $\lambda =$ {{rate}}. Every how many seconds does it double?
+    es: En la simulación del efecto mariposa, la separación crece a $\lambda =$ {{rate}}. ¿Cada cuántos segundos se duplica?
+  answer: doubling
+  unit: s
+  correct:
+    en: Right. $e^{\lambda t_2} = 2$ gives $t_2 = \ln 2/\lambda =$ {{doubling}}.
+    es: Correcto. $e^{\lambda t_2} = 2$ da $t_2 = \ln 2/\lambda =$ {{doubling}}.
+  mistakes:
+    - answer: doublingEfoldMistake
+      feedback:
+        en: That is $1/\lambda$, the time to grow by a factor $e$. To double, $e^{\lambda t} = 2$, so $t = \ln 2/\lambda$.
+        es: Eso es $1/\lambda$, el tiempo para crecer en un factor $e$. Para duplicarse, $e^{\lambda t} = 2$, así que $t = \ln 2/\lambda$.
+    - answer: doublingDecadeMistake
+      feedback:
+        en: That is $\ln 10/\lambda$, the time to grow tenfold. To double, $t = \ln 2/\lambda$.
+        es: Eso es $\ln 10/\lambda$, el tiempo para multiplicarse por diez. Para duplicarse, $t = \ln 2/\lambda$.
+  hint:
+    en: Solve $e^{\lambda t} = 2$ for $t$.
+    es: Despeja $t$ de $e^{\lambda t} = 2$.
+  solution:
+    en: $t_2 = \ln 2/\lambda =$ {{doubling}}.
+    es: $t_2 = \ln 2/\lambda =$ {{doubling}}.
+
+- id: final-plane
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: >-
+      A system of two first-order differential equations that do not depend explicitly on time, like the
+      pendulum's equations for $\theta$ and $\omega$, can be chaotic if it is nonlinear enough.
+    es: >-
+      Un sistema de dos ecuaciones diferenciales de primer orden que no dependen explícitamente del tiempo, como
+      las ecuaciones del péndulo para $\theta$ y $\omega$, puede ser caótico si es lo bastante no lineal.
+  answer: false
+  correct:
+    en: >-
+      Right. In a plane trajectories cannot cross, and that leaves a bounded trajectory only two fates: to approach
+      an equilibrium or a closed loop (the Poincaré–Bendixson theorem). Chaos needs at least three dimensions,
+      which is why Lorenz needed three variables.
+    es: >-
+      Correcto. En un plano las trayectorias no pueden cruzarse, y eso le deja a una trayectoria acotada solo dos
+      destinos: acercarse a un equilibrio o a un lazo cerrado (el teorema de Poincaré–Bendixson). El caos necesita
+      al menos tres dimensiones, y por eso Lorenz necesitó tres variables.
+  incorrect:
+    en: >-
+      No amount of nonlinearity is enough in two dimensions: trajectories cannot cross, so a bounded one can only
+      approach an equilibrium or a closed loop (the Poincaré–Bendixson theorem). Chaos needs at least three
+      variables, like Lorenz's, or a push that changes with time, which adds the third.
+    es: >-
+      En dos dimensiones ninguna no linealidad basta: las trayectorias no pueden cruzarse, así que una acotada solo
+      puede acercarse a un equilibrio o a un lazo cerrado (el teorema de Poincaré–Bendixson). El caos necesita al
+      menos tres variables, como las de Lorenz, o un empuje que cambie con el tiempo, que agrega la tercera.
+
+- id: final-rest
+  final: true
+  kind: prediction
+  type: choice
+  prompt:
+    en: With $\rho = 0.5$, a trajectory starts at $(1, 1, 20)$. Where does it end?
+    es: Con $\rho = 0{,}5$, una trayectoria empieza en $(1;\ 1;\ 20)$. ¿Dónde termina?
+  options:
+    - text:
+        en: At the origin.
+        es: En el origen.
+      correct: true
+      feedback:
+        en: >-
+          Right. Below $\rho = 1$ the origin is the only equilibrium, and all its eigenvalues, {{eigRest}}, are
+          negative: every trajectory decays to it. In the fluid, heating this weak cannot sustain rolls, and the
+          layer comes to rest.
+        es: >-
+          Correcto. Por debajo de $\rho = 1$ el origen es el único equilibrio, y todos sus valores propios,
+          {{eigRest}}, son negativos: toda trayectoria decae hacia él. En el fluido, un calentamiento tan débil no
+          puede mantener los rollos, y la capa queda en reposo.
+    - text:
+        en: At $C_+$, the wing center nearest the start.
+        es: En $C_+$, el centro de ala más cercano al inicio.
+      feedback:
+        en: >-
+          For $\rho < 1$ the wing centers do not exist, because $x^2 = \beta(\rho - 1)$ has no real solution. The
+          only equilibrium is the origin, and it draws in every trajectory.
+        es: >-
+          Para $\rho < 1$ los centros de las alas no existen, porque $x^2 = \beta(\rho - 1)$ no tiene solución real.
+          El único equilibrio es el origen, y atrae a toda trayectoria.
+    - text:
+        en: Nowhere. It wanders on the attractor forever.
+        es: En ninguna parte. Vaga por el atractor para siempre.
+      feedback:
+        en: >-
+          Wandering needs every equilibrium to be unstable. At $\rho = 0.5$ the origin is stable, with eigenvalues
+          {{eigRest}}, and it is the only one: every trajectory decays to it.
+        es: >-
+          Vagar necesita que todos los equilibrios sean inestables. Con $\rho = 0{,}5$ el origen es estable, con
+          valores propios {{eigRest}}, y es el único: toda trayectoria decae hacia él.

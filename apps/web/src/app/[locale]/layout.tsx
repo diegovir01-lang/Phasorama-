@@ -51,7 +51,7 @@ export default async function LocaleLayout({
   // The browser gets only the texts its interactive parts use; everything else is rendered on the server.
   // Pages with their own client texts (pricing, account) add them with a provider of their own.
   const messages = await getMessages();
-  const client = { player: messages.player, sims: messages.sims };
+  const client = { player: messages.player, sims: messages.sims, learnUi: messages.learnUi };
 
   return (
     <html lang={locale}>

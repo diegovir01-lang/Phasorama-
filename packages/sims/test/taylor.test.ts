@@ -157,6 +157,18 @@ describe("taylor: coefficients and values against SymPy and mpmath (50 digits)",
     }
     expect(count).toBe(7 * 3 * 3);
   });
+
+  it("falls back to f − T_n past R/2, where the tail converges too slowly or, past R, not at all", () => {
+    const direct = (fn: (typeof TAYLOR_FUNCTIONS)[number], a: number, x: number, n: number) =>
+      Math.abs(taylorEvaluate(fn, x) - taylorValue(taylorCoefficients(fn, a, n), a, x, n));
+    // Past R the omitted terms grow without limit: summing a fixed number of them would give nonsense.
+    expect(taylorTruncationError("ln1p", 0, 1.5, 0)).toBeCloseTo(Math.log(2.5), 14);
+    expect(taylorTruncationError("ln1p", 0, 1.5, 20)).toBe(direct("ln1p", 0, 1.5, 20));
+    expect(taylorTruncationError("atan", 0.5, 2.5, 7)).toBe(direct("atan", 0.5, 2.5, 7));
+    // Between R/2 and R both ways agree, and the error is far above rounding.
+    expect(taylorTruncationError("geometric", 0, 0.8, 20)).toBeCloseTo(0.8 ** 21 / 0.2, 12);
+    expect(Number.isNaN(taylorTruncationError("ln1p", 0, -1.2, 3))).toBe(true);
+  });
 });
 
 describe("taylor: Lagrange bound", () => {

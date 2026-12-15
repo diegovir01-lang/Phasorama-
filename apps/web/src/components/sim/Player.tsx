@@ -2,8 +2,20 @@
 
 import { formatFixed, frameTime, parseRunConfig, type AnySimModule, type RunConfig, type Theme } from "@phasorama/sim-core";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ComponentType,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { CanvasHost, type Paint } from "./CanvasHost";
+import { LAB_EVENT, type LabRequest } from "./lab-events";
 import { ParamPanel } from "./ParamPanel";
 import { track } from "@/lib/analytics";
 import {
@@ -74,6 +86,18 @@ export interface PlayerProps {
   aspect?: string;
   /** Server-rendered stand-in, shown until the first frame is painted. */
   children?: ReactNode;
+  /** A laboratory's player: the simulation's quantitative readout under the controls. */
+  readout?: boolean;
+  /** Load what the lesson's experiment buttons send (lab-events.ts). One listening player per page. */
+  listen?: boolean;
+}
+
+/** What a simulation's readout receives: the current run, and the reader's decimal mark. */
+export interface ReadoutProps {
+  // The module's own Run type; each readout narrows it to its simulation.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  run: any;
+  decimal: "." | ",";
 }
 
 interface Setup {
@@ -93,7 +117,19 @@ function setupFor(mod: AnySimModule, preset: string): Setup {
  * module's pure draw. Keyboard: Space/K play-pause, ← → step (Shift ×10), Home/End. With reduced motion it
  * never autoplays and opens on the last frame, the complete picture.
  */
-export function Player({ mod, preset, presets, full = false, autoplay = false, speed = 1, aspect = "aspect-[3/4]", children }: PlayerProps) {
+export function Player({
+  mod,
+  preset,
+  presets,
+  full = false,
+  autoplay = false,
+  speed = 1,
+  aspect = "aspect-[3/4]",
+  children,
+  readout = false,
+  listen = false,
+  Readout,
+}: PlayerProps & { Readout?: ComponentType<ReadoutProps> }) {
   const simId = mod.id;
   const t = useTranslations();
   const locale = useLocale();
@@ -165,6 +201,27 @@ export function Player({ mod, preset, presets, full = false, autoplay = false, s
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  // An experiment of the lesson asks for a setup: load it, play it, and bring the player into view.
+  useEffect(() => {
+    if (!listen) return;
+    const onRequest = (e: Event) => {
+      const request = (e as CustomEvent<LabRequest>).detail;
+      if (!request || !mod.presets[request.preset]) return;
+      const base = setupFor(mod, request.preset);
+      let initial = base.initial;
+      for (const [key, value] of Object.entries(request.start ?? {})) {
+        const control = mod.initialControls?.find((c) => c.key === key);
+        if (control) initial = withInitial(initial, control, value);
+      }
+      track("experiment", { sim: simId, preset: request.preset });
+      setSetup({ preset: request.preset, params: { ...base.params, ...request.params }, initial });
+      dispatch(reduced.current ? { type: "last" } : { type: "restart" });
+      box.current?.scrollIntoView({ behavior: reduced.current ? "auto" : "smooth", block: "start" });
+    };
+    window.addEventListener(LAB_EVENT, onRequest);
+    return () => window.removeEventListener(LAB_EVENT, onRequest);
+  }, [listen, mod, simId, dispatch]);
 
   // Clock → frame. The fractional position lives in a ref so slow speeds still advance.
   const kRef = useRef(state.k);
@@ -304,6 +361,7 @@ export function Player({ mod, preset, presets, full = false, autoplay = false, s
         )}
         <p className="hidden text-xs text-muted pointer-fine:block">{t("player.keys")}</p>
       </div>
+      {readout && Readout && <Readout run={run} decimal={decimal} />}
     </div>
   );
 }

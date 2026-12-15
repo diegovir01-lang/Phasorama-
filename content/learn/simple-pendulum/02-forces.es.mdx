@@ -1,0 +1,100 @@
+{/* El péndulo simple, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="El modelo">
+
+Un péndulo real tiene una masa de cierto tamaño, un hilo que se estira un poco, aire alrededor y rozamiento en el eje. Para averiguar qué lo hace oscilar, la física lo reduce primero a un **péndulo simple**: una masa puntual $m$ en el extremo de un hilo de longitud $L$, colgada de un punto fijo y oscilando en un plano vertical.
+
+Su posición es un solo número, el ángulo $\theta$ entre el hilo y la vertical, positivo hacia un lado y negativo hacia el otro. La masa se mueve sobre un círculo de radio $L$, así que la distancia que ha recorrido a lo largo del arco desde abajo es
+
+$$
+s = L\,\theta ,
+$$
+
+con $\theta$ en radianes. Eso es justamente un radián: el arco dividido entre el radio.
+
+<Assumptions>
+
+- La masa es un punto, y el hilo no tiene masa ni se estira.
+- El punto de suspensión no se mueve, y no hay rozamiento ni resistencia del aire (el laboratorio añade amortiguamiento más adelante).
+- La gravedad es uniforme: la misma $g$ en toda la trayectoria.
+- El movimiento se mantiene en un plano vertical.
+
+</Assumptions>
+
+</ConceptSection>
+
+<ConceptSection title="Dos fuerzas">
+
+Sobre la masa actúan solo dos fuerzas: su **peso** $mg$, hacia abajo, y la **tensión** $T$ del hilo, a lo largo del hilo hacia el punto de suspensión. El diagrama de cuerpo libre las dibuja donde está la masa, desplazada un ángulo $\theta$.
+
+<Figure id="pendulum-forces" caption="El peso descompuesto a lo largo de la trayectoria y a lo largo del hilo. La tensión no tiene componente a lo largo de la trayectoria." />
+
+La masa se mueve sobre el círculo, así que conviene descomponer cada fuerza en una parte a lo largo de la trayectoria y otra a lo largo del hilo.
+
+- La **tensión** está entera a lo largo del hilo. No tiene parte a lo largo de la trayectoria.
+- El **peso** tiene una parte a lo largo de la trayectoria, $mg\operatorname{sen}\theta$, que apunta hacia abajo, y una parte a lo largo del hilo, $mg\cos\theta$, que se aleja del punto de suspensión.
+
+<KnowledgeCheck id="restoring-force" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="La segunda ley de Newton a lo largo de la trayectoria">
+
+A lo largo de la trayectoria la posición de la masa es $s = L\theta$, así que su rapidez a lo largo de la trayectoria es $v = L\dot\theta$ y su aceleración a lo largo de la trayectoria es $L\ddot\theta$ (un punto indica una derivada respecto al tiempo). La única fuerza con parte a lo largo de la trayectoria es la del peso, $mg\operatorname{sen}\theta$, y apunta hacia $\theta$ más pequeño; de ahí el signo menos:
+
+$$
+m L\,\ddot\theta = -\,m g \operatorname{sen}\theta .
+$$
+
+Cada lado es una fuerza: kilogramos por metros por segundo al cuadrado. Esta es la **ecuación de movimiento** del péndulo, y la lección 3 trata de resolverla. Observa desde ya que la fuerza restauradora crece con el ángulo, como necesita una oscilación, pero como $\operatorname{sen}\theta$, no en proporción a $\theta$.
+
+</MathematicalDerivation>
+
+<MathematicalDerivation title="A lo largo del hilo: qué hace la tensión">
+
+A lo largo del hilo la masa no se acerca ni se aleja del punto de suspensión, pero sí se mueve en un círculo, y moverse en un círculo con rapidez $v$ exige una aceleración $v^2/L$ hacia el centro. La fuerza neta hacia el punto de suspensión debe proporcionarla:
+
+$$
+T - m g\cos\theta = \frac{m v^2}{L} .
+$$
+
+La tensión no está fijada de antemano: el hilo tira con la fuerza que haga falta para mantener a la masa en su círculo. Es máxima abajo, donde la masa va más rápido y $\cos\theta = 1$.
+
+</MathematicalDerivation>
+
+<ConceptSection title="La energía">
+
+La tensión tira a lo largo del hilo, y la masa siempre se mueve atravesando el hilo, a lo largo del círculo. Una fuerza perpendicular al movimiento no hace trabajo: puede curvar la trayectoria, pero no puede acelerar ni frenar a la masa. Solo la gravedad hace trabajo, así que, sin rozamiento, la energía mecánica se conserva. Con la altura medida desde abajo, $h = L(1 - \cos\theta)$:
+
+$$
+\tfrac12 m v^2 + m g L\,(1 - \cos\theta) = \text{constante} .
+$$
+
+Al bajar, la masa cambia altura por rapidez, y al subir devuelve rapidez a cambio de altura. Soltada desde el reposo a $\theta_0$, llega abajo con $v^2 = 2gL(1-\cos\theta_0)$ y sube exactamente hasta $\theta_0$ del otro lado.
+
+<WorkedExample title="La tensión en el punto más bajo">
+
+Una masa $m$ se suelta desde el reposo a un ángulo $\theta_0$. ¿Con qué fuerza tira el hilo cuando la masa pasa por el punto más bajo?
+
+1. **Rapidez, por la energía.** La masa baja $h = L(1-\cos\theta_0)$, así que $\tfrac12 mv^2 = mgL(1-\cos\theta_0)$ y $v^2 = 2gL(1-\cos\theta_0)$.
+2. **Tensión, por la ley de Newton a lo largo del hilo.** Abajo $\theta = 0$, así que $T - mg = mv^2/L = 2mg(1-\cos\theta_0)$.
+3. **Resultado.** $T = mg\,(3 - 2\cos\theta_0)$.
+4. **Comprobaciones.** Las unidades son las de una fuerza. Para $\theta_0 = 0$ la fórmula da $T = mg$: una masa que cuelga en reposo. Cuanto mayor es el ángulo inicial, mayor es la tensión, y ni $L$ ni $g$ cambian el cociente $T/mg$.
+
+</WorkedExample>
+
+<KnowledgeCheck id="bottom-speed" />
+
+<KnowledgeCheck id="bottom-tension" />
+
+</ConceptSection>
+
+<Summary>
+
+- El péndulo simple es una masa puntual en un hilo sin masa de longitud $L$; su posición es el ángulo $\theta$, y el arco recorrido es $s = L\theta$.
+- Sobre él actúan dos fuerzas: el peso $mg$ y la tensión $T$. Solo el peso tiene parte a lo largo de la trayectoria, $mg\operatorname{sen}\theta$, y esa es la fuerza restauradora.
+- La segunda ley de Newton a lo largo de la trayectoria da la ecuación de movimiento, $mL\ddot\theta = -mg\operatorname{sen}\theta$.
+- A lo largo del hilo, $T - mg\cos\theta = mv^2/L$: la tensión proporciona la fuerza centrípeta y es máxima abajo.
+- La tensión no hace trabajo, así que la energía se conserva: $\tfrac12 mv^2 + mgL(1-\cos\theta)$ se mantiene constante.
+
+</Summary>

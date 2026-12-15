@@ -1,0 +1,81 @@
+import type { MDXContent } from "mdx/types";
+import type { Locale } from "../../lib/learn/model";
+
+type Lesson = () => Promise<{ default: MDXContent }>;
+
+/**
+ * Each lesson's prose, per language: content/learn/<unit>/<nn>-<lesson>.<locale>.mdx. Every import is written
+ * out so the bundler can see it; a test checks this table against units.ts and the files on disk.
+ */
+export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
+  "simple-pendulum": {
+    oscillations: {
+      en: () => import("../../../../../content/learn/simple-pendulum/01-oscillations.en.mdx"),
+      es: () => import("../../../../../content/learn/simple-pendulum/01-oscillations.es.mdx"),
+    },
+    forces: {
+      en: () => import("../../../../../content/learn/simple-pendulum/02-forces.en.mdx"),
+      es: () => import("../../../../../content/learn/simple-pendulum/02-forces.es.mdx"),
+    },
+    equation: {
+      en: () => import("../../../../../content/learn/simple-pendulum/03-equation.en.mdx"),
+      es: () => import("../../../../../content/learn/simple-pendulum/03-equation.es.mdx"),
+    },
+    behavior: {
+      en: () => import("../../../../../content/learn/simple-pendulum/04-behavior.en.mdx"),
+      es: () => import("../../../../../content/learn/simple-pendulum/04-behavior.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/simple-pendulum/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/simple-pendulum/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/simple-pendulum/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/simple-pendulum/06-synthesis.es.mdx"),
+    },
+  },
+  "lorenz-attractor": {
+    model: {
+      en: () => import("../../../../../content/learn/lorenz-attractor/01-model.en.mdx"),
+      es: () => import("../../../../../content/learn/lorenz-attractor/01-model.es.mdx"),
+    },
+    equilibria: {
+      en: () => import("../../../../../content/learn/lorenz-attractor/02-equilibria.en.mdx"),
+      es: () => import("../../../../../content/learn/lorenz-attractor/02-equilibria.es.mdx"),
+    },
+    butterfly: {
+      en: () => import("../../../../../content/learn/lorenz-attractor/03-butterfly.en.mdx"),
+      es: () => import("../../../../../content/learn/lorenz-attractor/03-butterfly.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/lorenz-attractor/04-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/lorenz-attractor/04-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/lorenz-attractor/05-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/lorenz-attractor/05-synthesis.es.mdx"),
+    },
+  },
+  "taylor-polynomials": {
+    idea: {
+      en: () => import("../../../../../content/learn/taylor-polynomials/01-idea.en.mdx"),
+      es: () => import("../../../../../content/learn/taylor-polynomials/01-idea.es.mdx"),
+    },
+    formula: {
+      en: () => import("../../../../../content/learn/taylor-polynomials/02-formula.en.mdx"),
+      es: () => import("../../../../../content/learn/taylor-polynomials/02-formula.es.mdx"),
+    },
+    convergence: {
+      en: () => import("../../../../../content/learn/taylor-polynomials/03-convergence.en.mdx"),
+      es: () => import("../../../../../content/learn/taylor-polynomials/03-convergence.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/taylor-polynomials/04-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/taylor-polynomials/04-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/taylor-polynomials/05-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/taylor-polynomials/05-synthesis.es.mdx"),
+    },
+  },
+};

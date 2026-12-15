@@ -2,19 +2,57 @@ import { describe, expect, it } from "vitest";
 import { isOwnerPreview, passwordConfigured, signSession, verifySession } from "../src/lib/admin-auth";
 import { linkOrigin, safeNext } from "../src/lib/auth-links";
 import { submitSignIn, type SendLink } from "../src/lib/billing/account";
-import { lockedPath, proSimAt } from "../src/lib/billing/gate";
+import { registry } from "@phasorama/sims";
+import { LEGACY_SIM_PAGES, legacyRedirect, lockedPath, proLessonAt } from "../src/lib/billing/gate";
 import { BILLING_LEGAL_APPROVED, billingLegalLive, CONSENT_VERSION, TERMS_VERSION } from "../src/lib/legal";
 
 describe("Pro gate", () => {
-  it("catches every spelling of a Pro simulation's address and nothing else", () => {
-    for (const path of ["/en/simulations/taylor-polynomials", "/es/simulaciones/polinomios-de-taylor", "/es/simulations/taylor-polynomials", "/en/simulaciones/polinomios-de-taylor", "/en/simulations/taylor-polynomials/"]) {
-      expect(proSimAt(path), path).toMatchObject({ simId: "taylor" });
+  const taylor = "/learn/mathematics/differential-calculus/taylor-polynomials";
+  const taylorEs = "/aprender/matematicas/calculo-diferencial/polinomios-de-taylor";
+  it("catches every spelling of a Pro lesson's address and nothing else", () => {
+    for (const path of [
+      `/en${taylor}/the-formula-and-its-error`,
+      `/es${taylorEs}/la-formula-y-su-error`,
+      `/es${taylor}/the-formula-and-its-error`,
+      `/en${taylorEs}/la-formula-y-su-error`,
+      `/en${taylor}/laboratory/`,
+      `/es${taylorEs}/laboratorio`,
+      `/en/learn/x/y/polinomios-de-taylor/synthesis-and-assessment`,
+    ]) {
+      expect(proLessonAt(path), path).toMatchObject({ unitId: "taylor-polynomials" });
     }
-    expect(proSimAt("/es/simulaciones/polinomios-de-taylor")).toEqual({ locale: "es", simId: "taylor" });
-    for (const path of ["/en/simulations/pendulum", "/es/simulaciones/pendulo", "/en/simulations/lorenz-attractor", "/en", "/en/pricing", "/en/simulations/unknown", "/fr/simulations/taylor-polynomials", "/en/simulations/%E0%A4%A"]) {
-      expect(proSimAt(path), path).toBeNull();
+    expect(proLessonAt(`/es${taylorEs}/hasta-donde-llega-una-serie`)).toEqual({ locale: "es", unitId: "taylor-polynomials" });
+    for (const path of [
+      `/en${taylor}/approximating-with-polynomials`, // the preview lesson
+      `/es${taylorEs}/aproximar-con-polinomios`,
+      `/en${taylor}`, // the unit page
+      `/en${taylor}/unknown-lesson`,
+      "/en/learn/physics/classical-mechanics/simple-pendulum/laboratory",
+      "/es/aprender/sistemas-complejos/teoria-del-caos/atractor-de-lorenz/laboratorio",
+      "/en",
+      "/en/pricing",
+      `/fr${taylor}/laboratory`,
+      `/en${taylor}/%E0%A4%A`,
+    ]) {
+      expect(proLessonAt(path), path).toBeNull();
     }
-    expect(lockedPath("es", "taylor")).toBe("/es/locked/taylor");
+    expect(lockedPath("es", "taylor-polynomials")).toBe("/es/locked/taylor-polynomials");
+  });
+
+  it("sends the old simulation pages to their unit's laboratory, in the same language", () => {
+    expect(legacyRedirect("/en/simulations/pendulum")).toBe("/en/learn/physics/classical-mechanics/simple-pendulum/laboratory");
+    expect(legacyRedirect("/es/simulaciones/pendulo")).toBe("/es/aprender/fisica/mecanica-clasica/pendulo-simple/laboratorio");
+    expect(legacyRedirect("/es/simulaciones/atractor-de-lorenz/")).toBe("/es/aprender/sistemas-complejos/teoria-del-caos/atractor-de-lorenz/laboratorio");
+    expect(legacyRedirect("/en/simulations/taylor-polynomials")).toBe(`/en${taylor}/laboratory`);
+    for (const path of ["/en/simulations/unknown", "/en/simulations", "/en/learn", "/fr/simulations/pendulum"]) expect(legacyRedirect(path), path).toBeNull();
+  });
+
+  it("knows every old slug the simulations had", () => {
+    for (const { slugs } of LEGACY_SIM_PAGES) {
+      const sim = Object.values(registry).find((m) => slugs.includes(m.meta.slug.en));
+      expect(sim, slugs.join()).toBeDefined();
+      expect([...slugs].sort()).toEqual([sim!.meta.slug.en, sim!.meta.slug.es].sort());
+    }
   });
 });
 

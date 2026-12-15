@@ -1,0 +1,110 @@
+{/* El péndulo simple, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+Dos péndulos salen del mismo lugar. El de trazo continuo sigue la ecuación de movimiento completa, $\ddot\theta = -(g/L)\operatorname{sen}\theta - \gamma\dot\theta$. El de trazo discontinuo, con la masa hueca, es su **gemelo de ángulo pequeño**: sigue la misma ecuación con $\operatorname{sen}\theta$ cambiado por $\theta$. Las barras de debajo muestran la energía cinética K, la energía potencial U y su suma E, cada una como fracción de la energía inicial.
+
+El panel del medio dibuja el ángulo $\theta$ en función del tiempo. El de abajo es el **plano de fase**: el ángulo en horizontal y la velocidad angular en vertical. Cada curva tenue es un camino de energía constante. Los óvalos cerrados son oscilaciones, las líneas onduladas de arriba y abajo son vueltas completas, y la curva que las separa, que pasa por la posición vertical hacia arriba, es la separatriz de la lección 4.
+
+El eje vertical del plano de fase, $\omega$, es la velocidad angular $\dot\theta$: qué tan rápido cambia el ángulo en cada instante. El control inicial $\omega(0)$ fija su valor al empezar. No es la frecuencia angular $\omega_0 = \sqrt{g/L}$ de la lección 3, que es una propiedad fija del péndulo.
+
+Bajo los controles, la tabla de **resultados** pone cada predicción de la teoría junto a lo que mide la simulación: el período de ángulo pequeño $T_0$, el período exacto $4\sqrt{L/g}\,K(m)$, el período medido en la simulación (el tiempo entre dos cruces de $\theta = 0$ hacia abajo), los mismos dos para el gemelo, y cuánta energía queda.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento carga una configuración en el laboratorio. Haz primero la predicción; después ejecútalo y compara.
+
+<Experiment n={1} title="Una oscilación pequeña" preset="small">
+
+Un péndulo de 1 m soltado desde el reposo a 10°.
+
+- **Predice.** La lección 3 da $T_0 =$ <Value of="T0" />. La lección 4 dice que el período exacto es un <Value of="error10" /> más largo: <Value of="T10" />.
+- **Observa.** Compara el período medido con el exacto en la tabla de resultados, y mira los dos péndulos: durante los <Value of="smallRun" /> de la simulación, el gemelo apenas se aleja del real.
+- **Explica.** A 10° la aproximación $\operatorname{sen}\theta \approx \theta$ es tan buena que cuesta distinguir los dos modelos. Este es el régimen de un reloj de péndulo.
+
+</Experiment>
+
+<Experiment n={2} title="Cuatro veces más largo" preset="small" params={{ L: 4 }}>
+
+La misma oscilación con un hilo de 4 m. Predice primero.
+
+<KnowledgeCheck id="lab-four-meters" />
+
+- **Observa.** El período medido en la tabla de resultados, frente a tu predicción.
+- **Explica.** $T_0 \propto \sqrt{L}$: cuatro veces la longitud, el doble de período. La masa nunca intervino, y el laboratorio ni siquiera la pide.
+
+</Experiment>
+
+<Experiment n={3} title="En la Luna" preset="small" params={{ g: 1.62 }}>
+
+El péndulo de 1 m donde $g =$ <Value of="gMoon" />.
+
+- **Predice.** En la lección 4 encontraste $T_0 =$ <Value of="T0Moon" />, <Value of="moonRatio" /> veces el de la Tierra.
+- **Observa.** Compara el período medido con esa predicción. Después sube $g$ con su control y mira cómo se acorta el período.
+- **Explica.** Un tirón más débil devuelve la masa con más suavidad: $T_0 \propto 1/\sqrt{g}$.
+
+</Experiment>
+
+<Experiment n={4} title="Oscilaciones amplias" preset="large" start={{ theta0: 90 }}>
+
+Soltado desde el reposo con el hilo horizontal, a 90°.
+
+- **Predice.** La lección 4 da el período exacto, <Value of="T90" />, <Value of="ratio90" /> veces $T_0$.
+- **Observa.** La tabla de resultados muestra el período exacto y el medido uno junto al otro. Después elige el ejemplo <Preset name="large" />, que empieza a 170°: ahora el gemelo completa más de dos oscilaciones mientras el péndulo real completa una, y el período exacto es <Value of="T170" />.
+- **Explica.** Cerca de arriba, $\operatorname{sen}\theta$ queda muy por debajo de $\theta$: el péndulo real recibe un tirón de vuelta mucho más débil que su gemelo y se demora allí arriba. Cuanto más cerca de 180° empieza, más se demora.
+
+</Experiment>
+
+<Experiment n={5} title="Oscila o da la vuelta" preset="swing-or-spin">
+
+Dos péndulos parten de abajo, uno impulsado a <Value of="push1" /> y el otro a <Value of="push2" />. Predice qué hace cada uno.
+
+<KnowledgeCheck id="lab-swing-or-spin" />
+
+- **Observa.** En el plano de fase, un camino se cierra en un óvalo y el otro se aleja como una línea ondulada; la separatriz pasa entre los dos.
+- **Explica.** La energía necesaria para llegar arriba fija un umbral, $\omega = 2\sqrt{g/L} =$ <Value of="separatrixSpeed" />. Por debajo el péndulo oscila, por encima da la vuelta, y un cambio diminuto del impulso cerca del umbral cambia el movimiento por completo.
+
+</Experiment>
+
+<Experiment n={6} title="Amortiguamiento" preset="damped">
+
+Un péndulo soltado a 120° con un amortiguamiento $\gamma =$ <Value of="dampedGamma" />: una fuerza de rozamiento proporcional a la velocidad angular.
+
+<KnowledgeCheck id="lab-damped-twin" />
+
+- **Observa.** Las barras de energía se reducen, y en el plano de fase el camino cruza las curvas de energía hacia dentro y se enrolla en espiral hacia abajo. La tabla de resultados da la energía que queda al final, y el período medido del gemelo junto a su teoría, $2\pi/\sqrt{g/L - \gamma^2/4}$.
+- **Explica.** El amortiguamiento quita energía en cada oscilación, así que la amplitud decae. En el péndulo real el período cambia a medida que la amplitud se reduce, y no tiene una fórmula exacta única; en el gemelo, sí.
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+Lo que este laboratorio deja fuera:
+
+- La varilla es rígida y sin masa, y la masa es un punto. En un péndulo real, la varilla y la masa tienen su propio momento de inercia, que alarga un poco el período.
+- El amortiguamiento es proporcional a la velocidad angular. La resistencia del aire sobre una masa rápida crece más bien con el cuadrado de la velocidad, y el rozamiento en el eje se comporta de otra forma.
+- La gravedad es uniforme y el punto de suspensión no se mueve. Un soporte que se sacude puede volver caótico el movimiento; eso es otra simulación.
+- El computador resuelve la ecuación en pasos pequeños y fijos (el método de Runge–Kutta de cuarto orden, <Value of="presetStep" /> por paso en los ejemplos). El error que eso añade es demasiado pequeño para verse; las comprobaciones de abajo lo miden.
+
+</Assumptions>
+
+<Checks>
+
+## Cómo lo comprobamos
+
+Estas comprobaciones se ejecutan solas con cada cambio de esta simulación, y solo publicamos un cambio cuando las pasa todas.
+
+- Con $\operatorname{sen}\theta$ cambiado por $\theta$, la simulación coincide con la solución exacta de la ecuación lineal con un error menor que $10^{-9}$ del ángulo más grande, con amortiguamiento débil, crítico y fuerte.
+- La ecuación completa coincide con un método independiente de alta precisión (DOP853 de SciPy con tolerancia $10^{-12}$) con un error menor que $10^{-9}$ del valor más grande, para una oscilación amortiguada y para una vuelta completa.
+- El período medido en la simulación coincide con $4\sqrt{L/g}\,K(m)$ con un error menor que una parte en $10^{8}$, para amplitudes de 1° a 179,9°.
+- Sin amortiguamiento, la energía cambia menos de una parte en $10^{9}$ en 100 segundos.
+- Reducir el paso de tiempo a la mitad divide el error por unos 16, como corresponde a un método de cuarto orden.
+- Los mismos ajustes siempre dibujan los mismos fotogramas: se guarda y se compara una huella de cada ejemplo.
+
+</Checks>

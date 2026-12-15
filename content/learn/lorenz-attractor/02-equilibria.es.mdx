@@ -1,0 +1,145 @@
+{/* El atractor de Lorenz, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<MathematicalDerivation title="Dónde podría quedarse quieto el sistema">
+
+Un **equilibrio** es un estado donde nada cambia: $\dot x = \dot y = \dot z = 0$. Iguala a cero los tres lados derechos:
+
+$$
+\sigma\,(y - x) = 0, \qquad x\,(\rho - z) - y = 0, \qquad xy - \beta z = 0 .
+$$
+
+La primera da $y = x$. Llévalo a la segunda: $x(\rho - z) - x = x\,(\rho - 1 - z) = 0$, así que o bien $x = 0$, o bien $z = \rho - 1$.
+
+- Si $x = 0$, entonces $y = 0$, y la tercera ecuación da $z = 0$: el **origen** O, un equilibrio para todo $\rho$. Es la capa en reposo, con el calor atravesándola solo por conducción.
+- Si $z = \rho - 1$, la tercera ecuación da $x^2 = \beta z = \beta(\rho - 1)$, que tiene soluciones reales solo cuando $\rho > 1$:
+
+$$
+C_\pm = \left(\pm\sqrt{\beta(\rho-1)},\ \pm\sqrt{\beta(\rho-1)},\ \rho - 1\right).
+$$
+
+Son rollos estables, que giran en un sentido ($C_+$) o en el otro ($C_-$). Nacen en $\rho = 1$, cuando el calentamiento llega al punto en que empieza la convección, y la simetría de espejo de la lección 1 lleva cada uno al otro.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="lorenz-equilibria-count" />
+
+<ConceptSection title="Estabilidad: qué pasa cerca de un equilibrio">
+
+Un equilibrio es solo la mitad de la historia: una bola puede quedarse quieta en el fondo de un tazón o en la cima de una colina, pero solo la primera se queda si se la empuja un poco. Para saber de qué tipo es cada equilibrio, hay que mirar los estados cercanos. Escribe el estado como $p + u$, con $p$ el equilibrio y $u$ pequeño, y conserva solo los términos de primer orden en $u$ (el polinomio de Taylor de orden 1 de los lados derechos, que la unidad de polinomios de Taylor desarrolla). Lo que queda es un sistema lineal,
+
+$$
+\dot u = J\,u , \qquad J = \begin{pmatrix} -\sigma & \sigma & 0 \\ \rho - z & -1 & -x \\ y & x & -\beta \end{pmatrix},
+$$
+
+donde $J$, la **matriz jacobiana**, reúne las derivadas parciales de los tres lados derechos, evaluadas en $p$.
+
+<Definition term="Valores propios y vectores propios">
+
+Un número $\lambda$ es un **valor propio** de la matriz $J$ si $J v = \lambda v$ para algún vector $v \neq 0$, su **vector propio**. Los valores propios son las raíces de $\det(J - \lambda I) = 0$. A lo largo de $v$ el sistema lineal se reduce a $\dot u = \lambda u$, así que un desplazamiento en la dirección de $v$ evoluciona como $e^{\lambda t}$.
+
+</Definition>
+
+Un valor propio real hace que los desplazamientos a lo largo de su vector propio crezcan ($\lambda > 0$) o decaigan ($\lambda < 0$). Un par complejo $\lambda = a \pm ib$ da $e^{at}(\cos bt \pm i \operatorname{sen} bt)$: una rotación con frecuencia angular $b$, dentro de una envolvente que crece o se encoge como $e^{at}$. En ambos casos deciden las partes reales.
+
+<KeyIdea>
+
+Un equilibrio es **estable**, atrae a los estados que empiezan lo bastante cerca de él, cuando todos los valores propios de $J$ en ese punto tienen parte real negativa. Si uno tiene parte real positiva, los estados cercanos en esa dirección se alejan: el equilibrio es **inestable**.
+
+</KeyIdea>
+
+</ConceptSection>
+
+<MathematicalDerivation title="El origen">
+
+En el origen $x = y = z = 0$, y $J$ se separa en dos bloques:
+
+$$
+J(O) = \begin{pmatrix} -\sigma & \sigma & 0 \\ \rho & -1 & 0 \\ 0 & 0 & -\beta \end{pmatrix}.
+$$
+
+Un valor propio es $-\beta$, en la dirección del eje $z$. Los otros dos son las raíces de $\lambda^2 + (\sigma + 1)\lambda + \sigma(1 - \rho) = 0$:
+
+$$
+\lambda = \frac{-(\sigma + 1) \pm \sqrt{(\sigma + 1)^2 + 4\sigma(\rho - 1)}}{2} .
+$$
+
+Para $\rho < 1$ la raíz cuadrada es menor que $\sigma + 1$, y las dos raíces son negativas: el origen es estable, y la capa se queda en reposo. Con $\rho = 0{,}5$, por ejemplo, los tres valores propios son <Value of="eigRest" />. Para $\rho > 1$ la raíz cuadrada es mayor que $\sigma + 1$, y el signo $+$ da un valor propio positivo: el origen se vuelve inestable justo cuando nacen $C_\pm$.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="lorenz-origin-stability" />
+
+<MathematicalDerivation title="Los centros de las alas y el valor de Hopf">
+
+En $C_+$ y en $C_-$ (iguales para los dos, por la simetría) los valores propios son las raíces de una cúbica:
+
+$$
+\lambda^3 + a_2\lambda^2 + a_1\lambda + a_0 = 0, \qquad a_2 = \sigma + \beta + 1, \quad a_1 = \beta(\sigma + \rho), \quad a_0 = 2\sigma\beta(\rho - 1) .
+$$
+
+Para $\rho > 1$ los tres coeficientes son positivos, así que la cúbica no tiene raíces reales positivas, y al menos una raíz es real y negativa. Justo por encima de $\rho = 1$ las otras dos también son reales y negativas; un poco más arriba se vuelven un par complejo, y las trayectorias llegan a $C_\pm$ en espiral.
+
+El par solo puede pasar de estable a inestable cruzando el eje imaginario, en algún $\lambda = i\omega$. Llévalo a la cúbica y separa las partes real e imaginaria:
+
+$$
+a_0 - a_2\,\omega^2 = 0, \qquad a_1\,\omega - \omega^3 = 0 \qquad\Longrightarrow\qquad \omega^2 = a_1, \quad a_0 = a_1 a_2 .
+$$
+
+Así que el cruce ocurre cuando $2\sigma\beta(\rho - 1) = \beta(\sigma + \rho)(\sigma + \beta + 1)$. Agrupa los términos en $\rho$ y despeja:
+
+$$
+\rho_H = \frac{\sigma\,(\sigma + \beta + 3)}{\sigma - \beta - 1} ,
+$$
+
+que existe solo si $\sigma > \beta + 1$. Por debajo de $\rho_H$, $a_1 a_2 > a_0$, y el par tiene parte real negativa (el criterio de Routh–Hurwitz: una cúbica con coeficientes positivos tiene todas sus raíces en el semiplano izquierdo justo cuando $a_1 a_2 > a_0$). Por encima de $\rho_H$ la parte real es positiva. Este cambio de estabilidad, en el que un par complejo cruza el eje imaginario, es una **bifurcación de Hopf**: $C_\pm$ dejan de atraer a las trayectorias y empiezan a alejarlas en espiral.
+
+</MathematicalDerivation>
+
+Mueve el marcador a través de $\rho_H$ y observa cómo cambia de signo la mayor parte real de los valores propios en $C_\pm$.
+
+<InteractiveGraph id="hopf" caption="La mayor parte real de los valores propios en C± en función de ρ, con σ = 10 y β = 8/3. Por debajo de ρ_H es negativa y los centros de las alas atraen; por encima es positiva y repelen." />
+
+<KnowledgeCheck id="lorenz-hopf-16" />
+
+<WorkedExample title="Por debajo de ρ_H: las trayectorias se asientan">
+
+Con $\rho = 10$, el ejemplo <Preset name="spiral" />:
+
+1. $C_\pm$ están en <Value of="spiralC" /> y su imagen especular.
+2. Los valores propios ahí son <Value of="eig10Real" /> y <Value of="eig10Re" /> ± <Value of="eig10Im" />$\,i$. Las tres partes reales son negativas, así que $C_\pm$ son estables.
+3. El par complejo hace que el acercamiento sea en espiral: una vuelta cada $2\pi/$<Value of="eig10Im" /> = <Value of="turn10" />, cada vuelta más pequeña que la anterior.
+
+<Simulation preset="spiral" />
+
+Los dos inicios son atraídos hacia el centro de un ala, y la distancia entre ellos se encoge en lugar de crecer.
+
+</WorkedExample>
+
+<KnowledgeCheck id="lorenz-spiral-turn" />
+
+<WorkedExample title="¿Son estables los centros de las alas con ρ = 28?">
+
+1. Con $\sigma = 10$ y $\beta = 8/3$, $\rho_H =$ <Value of="rhoH" />. Como $28 > \rho_H$, la respuesta debería ser no.
+2. Con $\rho = 28$, $C_\pm = (\pm$<Value of="c28" />; $\pm$<Value of="c28" />; <Value of="z28" />$)$.
+3. Los valores propios de $J$ ahí son <Value of="eigCReal" /> y <Value of="eigCRe" /> ± <Value of="eigCIm" />$\,i$. El par complejo tiene parte real positiva: las trayectorias se alejan de $C_\pm$ en espiral, una vuelta cada <Value of="turn28" />, hasta que saltan a la otra ala.
+
+En el origen los valores propios son <Value of="eigOrigin" />: uno es positivo, así que el origen también repele. No queda ningún equilibrio donde asentarse, y las trayectorias vagan para siempre.
+
+</WorkedExample>
+
+<ConceptSection title="Lo que promete la estabilidad, y lo que no">
+
+La estabilidad habla de los estados *cercanos* a un equilibrio. No dice nada sobre hasta dónde llega su atracción. Por debajo de $\rho_H$, una trayectoria que empieza lejos de $C_\pm$ puede vagar mucho tiempo antes de ser atrapada. Con $\rho = 20$, por ejemplo, el inicio del ejemplo <Preset name="butterfly" /> pasa de un ala a la otra <Value of="switches20" /> veces, la última a los <Value of="lastSwitch20" />, antes de acercarse en espiral a un centro, aunque los dos centros son estables todo el tiempo. Justo por debajo de $\rho_H$ es aún más extremo: ahí el atractor caótico ya existe junto a los dos centros estables, y un inicio puede vagar por él para siempre (Kaplan y Yorke, 1979).
+
+</ConceptSection>
+
+<Summary>
+
+- Los equilibrios son el origen, para todo $\rho$, y $C_\pm = (\pm\sqrt{\beta(\rho-1)}, \pm\sqrt{\beta(\rho-1)}, \rho - 1)$, que existen para $\rho > 1$.
+- Cerca de un equilibrio el sistema es aproximadamente lineal, $\dot u = Ju$; es estable cuando todos los valores propios de $J$ tienen parte real negativa.
+- El origen es estable para $\rho < 1$ y un punto de silla para $\rho > 1$.
+- $C_\pm$ son estables desde $\rho = 1$ hasta $\rho_H = \sigma(\sigma + \beta + 3)/(\sigma - \beta - 1)$, <Value of="rhoH" /> con los valores de Lorenz, donde una bifurcación de Hopf los vuelve inestables.
+- Con $\rho = 28$ los tres equilibrios son inestables, y no queda dónde asentarse.
+- La estabilidad es local: un equilibrio estable solo promete atrapar a los estados que se acercan lo suficiente.
+
+</Summary>

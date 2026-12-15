@@ -1,0 +1,108 @@
+{/* Polinomios de Taylor, lección 2: la fórmula y su error (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Un polinomio, y solo uno">
+
+La lección 1 construyó el polinomio de Taylor de orden $n$ de $f$ alrededor de $a$:
+
+$$
+T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x-a)^k .
+$$
+
+La deducción hizo más que encontrarlo. Mostró que todo polinomio de grado a lo sumo $n$ que coincida con $f$ en $a$, junto con sus primeras $n$ derivadas, tiene que tener exactamente estos coeficientes: $T_n$ es el único. Se encuentre como se encuentre un polinomio de Taylor, derivando o reutilizando una serie ya conocida, la respuesta es la misma.
+
+Las unidades también cuadran. Si $x$ es una longitud y $f$ una energía, entonces $f^{(k)}(a)$ es una energía por longitud elevada a $k$, y $(x - a)^k$ devuelve esa potencia: cada término tiene las unidades de $f$, como debe ser, y los factoriales son números puros.
+
+</ConceptSection>
+
+<WorkedExample title="Tres series que conviene conocer">
+
+Las tres alrededor de $a = 0$.
+
+1. $e^x$ es su propia derivada, así que todas sus derivadas valen 1 en 0, y los coeficientes son $1/k!$.
+2. $\operatorname{sen} x$: la lección 1 encontró solo las potencias impares, con signos alternados.
+3. $\ln(1+x)$: sus derivadas son $(1+x)^{-1}$, $-(1+x)^{-2}$, $2(1+x)^{-3}$, $-6(1+x)^{-4}$ y, en general, $f^{(k)}(x) = (-1)^{k-1}(k-1)!\,(1+x)^{-k}$. En 0 eso vale $(-1)^{k-1}(k-1)!$, y al dividir por $k!$ queda $(-1)^{k-1}/k$.
+
+$$
+\begin{aligned}
+e^x &:\quad 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots \\[6pt]
+\operatorname{sen} x &:\quad x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots \\[6pt]
+\ln(1+x) &:\quad x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots
+\end{aligned}
+$$
+
+Cada polinomio de Taylor es el comienzo de una de estas sumas. Para qué $x$ la suma completa es igual a la función es el tema de la lección 3.
+
+</WorkedExample>
+
+Antes de la siguiente pregunta, prueba con el coseno por tu cuenta: sus derivadas se repiten cada cuatro, como las del seno.
+
+<KnowledgeCheck id="taylor-cos-coefficient" />
+
+<MathematicalDerivation title="El error: el resto de Lagrange">
+
+Llamemos $R_n(x) = f(x) - T_n(x)$ al error. Para encontrar una fórmula, se parte del teorema fundamental del cálculo, $f(x) = f(a) + \int_a^x f'(t)\,dt$, y se integra por partes, tomando $-(x - t)$ como primitiva de 1 en $t$:
+
+$$
+\int_a^x f'(t)\,dt = \Bigl[-(x - t)\,f'(t)\Bigr]_{t=a}^{t=x} + \int_a^x (x - t)\,f''(t)\,dt = f'(a)\,(x - a) + \int_a^x (x - t)\,f''(t)\,dt .
+$$
+
+Aparecieron los dos primeros términos de $T_n$. Integrando por partes otra vez, ahora con $-(x - t)^2/2$ como primitiva de $x - t$, aparece el término siguiente, $f''(a)(x - a)^2/2$. Después de $n$ pasos, si $f$ tiene $n + 1$ derivadas continuas,
+
+$$
+f(x) = T_n(x) + R_n(x), \qquad R_n(x) = \int_a^x f^{(n+1)}(t)\,\frac{(x - t)^n}{n!}\,dt .
+$$
+
+El peso $(x - t)^n/n!$ mantiene un solo signo entre $a$ y $x$, así que el teorema del valor medio para integrales permite sacar $f^{(n+1)}$ de la integral, evaluada en algún punto $\xi$ entre $a$ y $x$. La integral que queda vale $(x - a)^{n+1}/(n+1)!$, y el resultado es la **forma de Lagrange** del resto:
+
+$$
+R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - a)^{n+1} .
+$$
+
+Se parece al término siguiente del polinomio, salvo que la derivada se toma en un $\xi$ desconocido en lugar de en $a$. Nada dice cuál es $\xi$, así que una cota garantizada reemplaza $|f^{(n+1)}(\xi)|$ por una cota superior $M$ suya en todo el intervalo entre $a$ y $x$:
+
+$$
+|R_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n+1)!} .
+$$
+
+Para $\operatorname{sen} x$ y $\cos x$, $M = 1$ sirve en todos los órdenes, porque ninguna de sus derivadas supera nunca 1 en tamaño.
+
+</MathematicalDerivation>
+
+<WorkedExample title="¿Qué tan buena es x − x³/6?">
+
+En $x = 0{,}5$, la lección 1 midió el error de $x - x^3/6$: <Value of="sinT3Error" />. ¿Qué promete la cota de Lagrange?
+
+1. Como $T_3$, con $M = 1$: $|R_3(0{,}5)| \le 0{,}5^4/4! =$ <Value of="sinBound3" />. Es cierto, pero mucho mayor que el error real.
+2. El seno no tiene término en $x^4$, así que el mismo polinomio es también $T_4$. Como $T_4$: $|R_4(0{,}5)| \le 0{,}5^5/5! =$ <Value of="sinBound4" />, casi exactamente el error real.
+
+La cota depende de cómo se describa el polinomio, y conviene usar el orden más alto que lo describe: entonces el primer término que queda fuera fija el tamaño del error.
+
+</WorkedExample>
+
+<KnowledgeCheck id="taylor-xi" />
+
+<WorkedExample title="ln 1,5 con seis decimales">
+
+¿Qué tan grande debe ser $n$ para que $T_n(1/2)$, el polinomio de $\ln(1+x)$ alrededor de $a = 0$, dé $\ln 1{,}5$ con un error menor que $5 \times 10^{-7}$?
+
+$$
+|R_n(1/2)| \le \frac{(1/2)^{n+1}}{n+1}
+$$
+
+1. Las derivadas son $f^{(n+1)}(\xi) = (-1)^n\, n!/(1+\xi)^{n+1}$, de mayor tamaño en $\xi = 0$ en el intervalo de $0$ a $1/2$. Al ponerlo en la forma de Lagrange se obtiene la cota de arriba.
+2. Con orden <Value of="nBefore" /> la cota es <Value of="boundBefore" />, todavía no alcanza; con orden <Value of="nNeeded" /> es <Value of="boundAt" />. Así que el orden <Value of="nNeeded" /> basta con seguridad.
+3. El error verdadero con ese orden es <Value of="errorAt" />, un poco menor que la cota: el polinomio da <Value of="tn" /> y $\ln 1{,}5 =$ <Value of="ln15" />, iguales hasta el sexto decimal.
+
+</WorkedExample>
+
+<KnowledgeCheck id="taylor-bound-not-error" />
+
+<Summary>
+
+- $T_n$ es el único polinomio de grado a lo sumo $n$ con el valor y las primeras $n$ derivadas de $f$ en $a$, así que cualquier manera de encontrarlo da la misma respuesta.
+- Alrededor de 0: $e^x$ tiene coeficientes $1/k!$; $\operatorname{sen} x$ y $\cos x$, solo potencias impares o solo pares con signos alternados; y $\ln(1+x)$, $(-1)^{k-1}/k$.
+- El error se puede escribir como una integral, y en la forma de Lagrange $R_n(x) = f^{(n+1)}(\xi)\,(x-a)^{n+1}/(n+1)!$, para algún $\xi$ desconocido entre $a$ y $x$.
+- Con una cota superior $M$ de $|f^{(n+1)}|$ entre $a$ y $x$, queda garantizado que $|R_n(x)| \le M|x-a|^{n+1}/(n+1)!$.
+- Una cota es un techo: puede garantizar que un orden basta, pero una cota por encima del objetivo no prueba nada.
+
+</Summary>

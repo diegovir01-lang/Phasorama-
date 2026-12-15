@@ -1,0 +1,128 @@
+{/* The simple pendulum, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Length and gravity">
+
+For small swings, $T_0 = 2\pi\sqrt{L/g}$ says exactly how the period depends on the two things that set it. It grows as the **square root of the length**, and it shrinks as the **square root of the gravity**: a longer pendulum is slower, and a stronger pull makes it faster.
+
+<InteractiveGraph id="period-length" caption="The small-angle period against the length on the Moon, the Earth and Jupiter. Each curve is a square root: it rises steeply at first and then ever more slowly." />
+
+<KnowledgeCheck id="four-times-longer" />
+
+Because the period depends on $g$, a pendulum is also a gravimeter. In 1672 the astronomer Jean Richer took a pendulum clock, regulated in Paris, to Cayenne, near the equator, and found that it ran slow: gravity there is slightly weaker. Newton used the observation as evidence that the Earth is not a perfect sphere.
+
+<KnowledgeCheck id="moon-period" />
+
+The mass, finally, does not matter at all: it cancelled out of the equation of motion in lesson 3. The laboratory has no mass control for that reason.
+
+</ConceptSection>
+
+<MathematicalDerivation title="The exact period, at any amplitude">
+
+$T_0$ rests on $\sin\theta \approx \theta$. To see what happens at large amplitudes, go back to the energy of lesson 2, per unit mass, for a release from rest at $\theta_0$:
+
+$$
+\tfrac12 L^2\dot\theta^{\,2} + gL\,(1-\cos\theta) = gL\,(1-\cos\theta_0) .
+$$
+
+It gives the angular speed at every angle:
+
+$$
+\dot\theta = \sqrt{\frac{2g}{L}}\;\sqrt{\cos\theta - \cos\theta_0} .
+$$
+
+A swing has four equal quarters, and one of them goes from the bottom, $\theta = 0$, up to the turning point $\theta_0$. Adding up $dt = d\theta/\dot\theta$ along it:
+
+$$
+\frac{T}{4} = \sqrt{\frac{L}{2g}}\int_0^{\theta_0}\frac{d\theta}{\sqrt{\cos\theta - \cos\theta_0}} .
+$$
+
+The integrand blows up at the turning point, where the pendulum stops. The substitution $\sin(\theta/2) = \sin(\theta_0/2)\,\sin\varphi$ removes that, and leaves a standard integral:
+
+$$
+T = 4\sqrt{\frac{L}{g}}\;K(m), \qquad m = \sin^2\frac{\theta_0}{2}, \qquad K(m) = \int_0^{\pi/2}\frac{d\varphi}{\sqrt{1 - m\sin^2\varphi}} .
+$$
+
+$K$ is the **complete elliptic integral of the first kind**. It has no formula in elementary functions, but it is easy to compute, and every scientific library has it. Dividing by $T_0 = 2\pi\sqrt{L/g}$:
+
+$$
+\frac{T}{T_0} = \frac{2}{\pi}K(m) = 1 + \frac{\theta_0^{\,2}}{16} + \frac{11\,\theta_0^{\,4}}{3072} + \cdots
+$$
+
+with $\theta_0$ in radians. For small amplitudes $K(m)$ is close to $\pi/2$ and $T$ is close to $T_0$; the first correction grows as the square of the amplitude.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="period-90" />
+
+<ConceptSection title="How much longer the period gets">
+
+The real pendulum is always slower than its small-angle twin, because $\sin\theta < \theta$: at every angle it is pulled back a little less than the linear model assumes. Drag the marker to compare the exact ratio with the two-term series.
+
+<InteractiveGraph id="period-amplitude" caption="The period divided by T₀ against the amplitude: exact, from the series 1 + θ₀²/16, and the small-angle line at 1. Near 180° the exact period grows without limit." />
+
+<table className="mt-6 w-full max-w-xs text-sm tabular-nums">
+  <thead>
+    <tr className="border-b border-border text-left">
+      <th className="py-1.5 font-bold">θ₀</th>
+      <th className="py-1.5 font-bold">T / T₀</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr className="border-b border-border"><td className="py-1.5">10°</td><td><Value of="ratio10" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">30°</td><td><Value of="ratio30" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">60°</td><td><Value of="ratio60" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">90°</td><td><Value of="ratio90" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">120°</td><td><Value of="ratio120" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">150°</td><td><Value of="ratio150" /></td></tr>
+    <tr><td className="py-1.5">170°</td><td><Value of="ratio170" /></td></tr>
+  </tbody>
+</table>
+
+<WorkedExample title="How wrong is the small-angle formula at 170°?">
+
+Take a pendulum 1 m long on Earth, released from rest at 170°.
+
+1. The small-angle formula gives $T_0 = 2\pi\sqrt{L/g} =$ <Value of="T0" />.
+2. The exact formula needs $m = \sin^2 85^\circ =$ <Value of="m170" />, and then $K(m) =$ <Value of="K170" />.
+3. So $T = 4\sqrt{L/g}\,K(m) =$ <Value of="T170" />: <Value of="ratio170" /> times $T_0$.
+
+That is what the laboratory's <Preset name="large" /> preset shows: the small-angle twin completes more than two swings while the real pendulum completes one. Repeat the calculation at 10° and the ratio is <Value of="ratio10" />, an error of <Value of="error10" />. That is why the small-angle formula serves a pendulum clock so well and fails for a pendulum near the top.
+
+</WorkedExample>
+
+<KnowledgeCheck id="validity-limit" />
+
+<KeyIdea>
+
+The small-angle period is good to 1% up to about <Value of="amplitudeFor1pct" />, and to 0.1% up to about <Value of="amplitudeFor01pct" />. "Small" is not a property of the angle alone: it depends on the precision you need.
+
+</KeyIdea>
+
+</ConceptSection>
+
+<ConceptSection title="Linear and nonlinear: swinging or turning over">
+
+The linear model and the real pendulum also part ways in what they *can* do. Energy decides it. Measured from the bottom, the top of the circle is $2L$ higher, so a bob with less energy than $2gL$ per unit mass swings back and forth, and one with more goes over the top and keeps turning. Pushed from the bottom at an angular speed $\omega$, it reaches the top if
+
+$$
+\tfrac12 L^2\omega^2 \ge 2gL , \qquad \text{that is,} \qquad \omega \ge 2\sqrt{\frac{g}{L}} ,
+$$
+
+which for a 1 m pendulum on Earth is <Value of="separatrixSpeed" />. The motion right at that energy, which creeps up toward the top and never quite arrives, is called the **separatrix**: it separates the swings from the turns. The simulation below pushes two pendulums from the bottom at <Value of="push1" /> and <Value of="push2" />, one on either side of it.
+
+<Simulation preset="swing-or-spin" />
+
+The small-angle twin cannot do this. Its restoring force grows with the angle without limit, so every one of its motions is an oscillation, however hard the push.
+
+<KnowledgeCheck id="linear-never-spins" />
+
+</ConceptSection>
+
+<Summary>
+
+- For small swings, $T_0 = 2\pi\sqrt{L/g}$: the period grows as $\sqrt{L}$, shrinks as $1/\sqrt{g}$, and does not depend on the mass.
+- At any amplitude, $T = 4\sqrt{L/g}\,K(m)$ with $m = \sin^2(\theta_0/2)$. The real period is always longer than $T_0$, by about $\theta_0^2/16$ for moderate amplitudes, and without limit near 180°.
+- The small-angle period is good to 1% up to about <Value of="amplitudeFor1pct" />.
+- With more energy than $2gL$ per unit mass, a real pendulum goes over the top; the linear model never does.
+
+</Summary>

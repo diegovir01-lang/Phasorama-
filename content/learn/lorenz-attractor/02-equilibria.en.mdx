@@ -1,0 +1,145 @@
+{/* The Lorenz attractor, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<MathematicalDerivation title="Where the system could rest">
+
+An **equilibrium** is a state where nothing changes: $\dot x = \dot y = \dot z = 0$. Set the three right-hand sides to zero:
+
+$$
+\sigma\,(y - x) = 0, \qquad x\,(\rho - z) - y = 0, \qquad xy - \beta z = 0 .
+$$
+
+The first gives $y = x$. Put it into the second: $x(\rho - z) - x = x\,(\rho - 1 - z) = 0$, so either $x = 0$ or $z = \rho - 1$.
+
+- If $x = 0$, then $y = 0$, and the third equation gives $z = 0$: the **origin** O, an equilibrium for every $\rho$. It is the layer at rest, with heat crossing it by conduction alone.
+- If $z = \rho - 1$, the third equation gives $x^2 = \beta z = \beta(\rho - 1)$, which has real solutions only when $\rho > 1$:
+
+$$
+C_\pm = \left(\pm\sqrt{\beta(\rho-1)},\ \pm\sqrt{\beta(\rho-1)},\ \rho - 1\right).
+$$
+
+These are steady rolls, turning one way ($C_+$) or the other ($C_-$). They are born at $\rho = 1$, when the heating reaches the point where convection starts, and the mirror symmetry of lesson 1 maps each onto the other.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="lorenz-equilibria-count" />
+
+<ConceptSection title="Stability: what happens near an equilibrium">
+
+An equilibrium is only half the story: a ball can rest at the bottom of a bowl or on top of a hill, but only the first stays when nudged. To find out which kind each equilibrium is, look at states close to it. Write the state as $p + u$, with $p$ the equilibrium and $u$ small, and keep only the terms of first order in $u$ (the order-1 Taylor polynomial of the right-hand sides, which the Taylor polynomials unit develops). What is left is a linear system,
+
+$$
+\dot u = J\,u , \qquad J = \begin{pmatrix} -\sigma & \sigma & 0 \\ \rho - z & -1 & -x \\ y & x & -\beta \end{pmatrix},
+$$
+
+where $J$, the **Jacobian matrix**, holds the partial derivatives of the three right-hand sides, evaluated at $p$.
+
+<Definition term="Eigenvalues and eigenvectors">
+
+A number $\lambda$ is an **eigenvalue** of the matrix $J$ if $J v = \lambda v$ for some vector $v \neq 0$, its **eigenvector**. The eigenvalues are the roots of $\det(J - \lambda I) = 0$. Along $v$ the linear system reduces to $\dot u = \lambda u$, so a displacement along $v$ evolves as $e^{\lambda t}$.
+
+</Definition>
+
+A real eigenvalue makes displacements along its eigenvector grow ($\lambda > 0$) or decay ($\lambda < 0$). A complex pair $\lambda = a \pm ib$ gives $e^{at}(\cos bt \pm i \sin bt)$: a rotation with angular frequency $b$, inside an envelope that grows or shrinks as $e^{at}$. Either way, the real parts decide.
+
+<KeyIdea>
+
+An equilibrium is **stable**, it draws in the states that start close enough to it, when every eigenvalue of $J$ there has a negative real part. If one has a positive real part, the states near it along that direction move away: the equilibrium is **unstable**.
+
+</KeyIdea>
+
+</ConceptSection>
+
+<MathematicalDerivation title="The origin">
+
+At the origin $x = y = z = 0$, and $J$ splits into two blocks:
+
+$$
+J(O) = \begin{pmatrix} -\sigma & \sigma & 0 \\ \rho & -1 & 0 \\ 0 & 0 & -\beta \end{pmatrix}.
+$$
+
+One eigenvalue is $-\beta$, along the $z$ axis. The other two are the roots of $\lambda^2 + (\sigma + 1)\lambda + \sigma(1 - \rho) = 0$:
+
+$$
+\lambda = \frac{-(\sigma + 1) \pm \sqrt{(\sigma + 1)^2 + 4\sigma(\rho - 1)}}{2} .
+$$
+
+For $\rho < 1$ the square root is smaller than $\sigma + 1$, and both roots are negative: the origin is stable, and the layer stays at rest. At $\rho = 0.5$, for instance, the three eigenvalues are <Value of="eigRest" />. For $\rho > 1$ the square root is larger than $\sigma + 1$, and the $+$ sign gives a positive eigenvalue: the origin turns unstable at the moment $C_\pm$ are born.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="lorenz-origin-stability" />
+
+<MathematicalDerivation title="The wing centers and the Hopf value">
+
+At $C_+$ and $C_-$ (the same for both, by the symmetry) the eigenvalues are the roots of a cubic:
+
+$$
+\lambda^3 + a_2\lambda^2 + a_1\lambda + a_0 = 0, \qquad a_2 = \sigma + \beta + 1, \quad a_1 = \beta(\sigma + \rho), \quad a_0 = 2\sigma\beta(\rho - 1) .
+$$
+
+For $\rho > 1$ all three coefficients are positive, so the cubic has no positive real root, and at least one root is real and negative. Just above $\rho = 1$ the other two are real and negative too; a little higher they become a complex pair, and trajectories reach $C_\pm$ in spirals.
+
+The pair can only change from stable to unstable by crossing the imaginary axis, at some $\lambda = i\omega$. Put that into the cubic and separate the real and imaginary parts:
+
+$$
+a_0 - a_2\,\omega^2 = 0, \qquad a_1\,\omega - \omega^3 = 0 \qquad\Longrightarrow\qquad \omega^2 = a_1, \quad a_0 = a_1 a_2 .
+$$
+
+So the crossing happens when $2\sigma\beta(\rho - 1) = \beta(\sigma + \rho)(\sigma + \beta + 1)$. Collect the terms in $\rho$ and solve:
+
+$$
+\rho_H = \frac{\sigma\,(\sigma + \beta + 3)}{\sigma - \beta - 1} ,
+$$
+
+which exists only if $\sigma > \beta + 1$. Below $\rho_H$, $a_1 a_2 > a_0$, and the pair has a negative real part (the Routh–Hurwitz criterion: a cubic with positive coefficients has all its roots in the left half-plane exactly when $a_1 a_2 > a_0$). Above $\rho_H$ the real part is positive. This change of stability, where a complex pair crosses the imaginary axis, is a **Hopf bifurcation**: $C_\pm$ stop drawing trajectories in and start pushing them away in spirals.
+
+</MathematicalDerivation>
+
+Move the marker across $\rho_H$ and watch the largest real part of the eigenvalues at $C_\pm$ change sign.
+
+<InteractiveGraph id="hopf" caption="The largest real part of the eigenvalues at C± against ρ, with σ = 10 and β = 8/3. Below ρ_H it is negative and the wing centers attract; above, it is positive and they repel." />
+
+<KnowledgeCheck id="lorenz-hopf-16" />
+
+<WorkedExample title="Below ρ_H: the trajectories settle">
+
+At $\rho = 10$, the <Preset name="spiral" /> preset:
+
+1. $C_\pm$ sit at <Value of="spiralC" /> and its mirror image.
+2. The eigenvalues there are <Value of="eig10Real" /> and <Value of="eig10Re" /> ± <Value of="eig10Im" />$\,i$. All three real parts are negative, so $C_\pm$ are stable.
+3. The complex pair makes the approach a spiral: one turn every $2\pi/$<Value of="eig10Im" /> = <Value of="turn10" />, each turn smaller than the last.
+
+<Simulation preset="spiral" />
+
+Both starts are drawn into the center of one wing, and the distance between them shrinks instead of growing.
+
+</WorkedExample>
+
+<KnowledgeCheck id="lorenz-spiral-turn" />
+
+<WorkedExample title="Are the wing centers stable at ρ = 28?">
+
+1. With $\sigma = 10$ and $\beta = 8/3$, $\rho_H =$ <Value of="rhoH" />. Since $28 > \rho_H$, the answer should be no.
+2. At $\rho = 28$, $C_\pm = (\pm$<Value of="c28" />, $\pm$<Value of="c28" />, <Value of="z28" />$)$.
+3. The eigenvalues of $J$ there are <Value of="eigCReal" /> and <Value of="eigCRe" /> ± <Value of="eigCIm" />$\,i$. The complex pair has a positive real part: trajectories spiral away from $C_\pm$, one turn every <Value of="turn28" />, until they are thrown to the other wing.
+
+At the origin the eigenvalues are <Value of="eigOrigin" />: one positive, so the origin repels too. No equilibrium is left to settle at, and the trajectories wander forever.
+
+</WorkedExample>
+
+<ConceptSection title="What stability promises, and what it does not">
+
+Stability is a statement about states *close* to an equilibrium. It says nothing about how far its pull reaches. Below $\rho_H$, a trajectory that starts far from $C_\pm$ can wander for a long time before it is caught. At $\rho = 20$, for example, the start of the <Preset name="butterfly" /> preset crosses from one wing to the other <Value of="switches20" /> times, the last at <Value of="lastSwitch20" />, before it spirals in toward one center, although both centers are stable all along. Just below $\rho_H$ it gets more extreme: there the chaotic attractor already exists beside the two stable centers, and a start can wander on it forever (Kaplan and Yorke, 1979).
+
+</ConceptSection>
+
+<Summary>
+
+- The equilibria are the origin, for every $\rho$, and $C_\pm = (\pm\sqrt{\beta(\rho-1)}, \pm\sqrt{\beta(\rho-1)}, \rho - 1)$, which exist for $\rho > 1$.
+- Near an equilibrium the system is approximately linear, $\dot u = Ju$; it is stable when every eigenvalue of $J$ has a negative real part.
+- The origin is stable for $\rho < 1$ and a saddle for $\rho > 1$.
+- $C_\pm$ are stable from $\rho = 1$ up to $\rho_H = \sigma(\sigma + \beta + 3)/(\sigma - \beta - 1)$, <Value of="rhoH" /> with Lorenz's values, where a Hopf bifurcation makes them unstable.
+- At $\rho = 28$ all three equilibria are unstable, and nothing is left to settle at.
+- Stability is local: a stable equilibrium only promises to catch the states that come close enough.
+
+</Summary>
