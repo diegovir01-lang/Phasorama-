@@ -71,11 +71,14 @@ describe("sign-in links", () => {
 });
 
 describe("billing legal texts", () => {
-  it("stay drafts, shown only outside production, until the owner approves them", () => {
-    expect(BILLING_LEGAL_APPROVED).toBe(false);
-    expect(billingLegalLive("production")).toBe(false);
-    expect(billingLegalLive("preview")).toBe(true);
-    expect(billingLegalLive(undefined)).toBe(true);
-    expect(billingLegalLive("production", true)).toBe(true);
+  it("are approved (P-8, 2026-12-15), so production shows them", () => {
+    expect(BILLING_LEGAL_APPROVED).toBe(true);
+    expect(billingLegalLive("production")).toBe(true);
+  });
+
+  it("would stay drafts, shown only outside production, without approval", () => {
+    expect(billingLegalLive("production", false)).toBe(false);
+    expect(billingLegalLive("preview", false)).toBe(true);
+    expect(billingLegalLive(undefined, false)).toBe(true);
   });
 });

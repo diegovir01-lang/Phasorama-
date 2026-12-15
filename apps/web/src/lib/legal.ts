@@ -7,7 +7,7 @@
  */
 
 /** The version of the notice a person accepts; stored with every waitlist row. Change it when the text changes. */
-export const CONSENT_VERSION = "2026-12-14";
+export const CONSENT_VERSION = "2026-12-15";
 
 /**
  * Who is responsible for the data: what Decree 1377, art. 13 asks the notice to name (name, domicile, address,
@@ -44,10 +44,10 @@ export function legalLive(vercelEnv: string | undefined, approved = LEGAL_APPROV
 
 /**
  * The terms of service, the refund policy and the privacy notice's section on accounts and payments
- * (ADR-027). Set to true only when the owner approves all three; until then they show only in previews and
+ * (ADR-027). Approved by the owner on 2026-12-15 (P-8). Set to true only when the owner approves all three; until then they show only in previews and
  * local runs, and billing cannot go public.
  */
-export const BILLING_LEGAL_APPROVED = false;
+export const BILLING_LEGAL_APPROVED = true;
 
 /** The version of the terms a person accepts when creating an account; kept in the account's metadata. */
 export const TERMS_VERSION = "2026-12-15";
