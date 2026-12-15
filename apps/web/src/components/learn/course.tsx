@@ -4,7 +4,6 @@ import { Link } from "@/i18n/navigation";
 import { findListing, hrefs, placeOf, type UnitListing } from "@/lib/learn/catalog";
 import type { CourseDef, Locale, Localized, Status } from "@/lib/learn/model";
 import { moduleStatus } from "@/lib/learn/catalog";
-import { proMarks } from "@/lib/learn/pages";
 import { UnitMeter } from "./nav";
 
 type T = Awaited<ReturnType<typeof getTranslations>>;
@@ -41,6 +40,22 @@ export function Breadcrumbs({ items, label }: { items: readonly { label: string;
 export function StatusBadge({ status, t }: { status: Status; t: T }) {
   const style = status === "available" ? "border-primary text-primary" : status === "soon" ? "border-accent text-accent" : "border-border text-muted";
   return <span className={`inline-block rounded-full border px-2 py-0.5 font-mono text-xs whitespace-nowrap uppercase ${style}`}>{t(`learn.status.${status}`)}</span>;
+}
+
+/**
+ * Free or Pro, on every unit (ADR-032): written out, and Pro filled, so it never rests on color alone. A Pro
+ * unit also says that its first lesson is open to everyone. It describes the plan the unit belongs to, as the
+ * pricing page does; whether the gate is enforced yet is the billing mode's business (ADR-029).
+ */
+export function AccessTag({ access, t }: { access: "free" | "pro"; t: T }) {
+  const tag = "inline-block rounded-full border px-2 py-0.5 font-mono text-xs whitespace-nowrap uppercase";
+  if (access === "free") return <span className={`${tag} border-ink text-ink`}>{t("learn.access.free")}</span>;
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+      <span className={`${tag} border-primary bg-primary text-on-primary`}>{t("learn.access.pro")}</span>
+      <span className="font-mono text-xs whitespace-nowrap text-muted uppercase">{t("learn.access.preview")}</span>
+    </span>
+  );
 }
 
 export function CourseIntroduction({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro: string; children?: ReactNode }) {
@@ -161,11 +176,11 @@ function UnitRow({ listing, locale, t }: { listing: UnitListing; locale: Locale;
     <li>
       <Link href={hrefs.unit(locale, place)} className="block rounded-xl border border-border bg-surface px-4 py-3 hover:border-primary">
         <span className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="font-bold text-ink">{unit.title[locale]}</span>
-          <span className="font-mono text-xs text-muted uppercase">
-            {t("learn.lessonCount", { n: unit.lessons.length })}
-            {unit.access === "pro" && proMarks() && " · Pro"}
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="font-bold text-ink">{unit.title[locale]}</span>
+            <AccessTag access={unit.access} t={t} />
           </span>
+          <span className="font-mono text-xs text-muted uppercase">{t("learn.lessonCount", { n: unit.lessons.length })}</span>
         </span>
         <span className="mt-1 block text-sm leading-relaxed text-muted">{unit.summary[locale]}</span>
         <UnitMeter unit={unit.id} lessons={unit.lessons.map((l) => l.id)} />

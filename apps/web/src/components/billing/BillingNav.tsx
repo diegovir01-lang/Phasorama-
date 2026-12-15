@@ -19,10 +19,3 @@ export async function BillingNav() {
     </nav>
   );
 }
-
-/** A "Pro" tag beside a Pro simulation's link, while billing is public. */
-export async function ProTag({ pro }: { pro: boolean }) {
-  if (!pro || billingMode(process.env) !== "public") return null;
-  const t = await getTranslations("billing");
-  return <span className="rounded-full border border-primary px-2 py-0.5 font-mono text-xs text-primary uppercase">{t("pro")}</span>;
-}

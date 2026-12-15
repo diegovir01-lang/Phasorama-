@@ -11,9 +11,33 @@
     "courses": "Cursos"
   },
   "hero": {
+    "audience": "Para estudiantes universitarios de sistemas dinámicos y biología matemática.",
     "title": "Mira moverse las matemáticas.",
-    "lead": "Phasorama enseña matemáticas y física con unidades completas: la idea, la deducción, preguntas que explican cada respuesta incorrecta y un laboratorio comprobado contra soluciones de referencia.",
-    "soon": "Empieza por una unidad completa: el péndulo simple, el atractor de Lorenz o los polinomios de Taylor. En español e inglés."
+    "lead": "Unidades completas que van de la intuición a la deducción y a un laboratorio, con preguntas que explican cada respuesta incorrecta y simulaciones comprobadas contra la teoría. En español y en inglés.",
+    "start": "Empezar una unidad gratis",
+    "account": "Crear cuenta",
+    "noAccount": "Sin cuenta: tu progreso se guarda en este navegador.",
+    "pricing": "Ver planes"
+  },
+  "proof": {
+    "heading": "Comprobado, no supuesto",
+    "lead": "Cada simulación se compara con la teoría y con soluciones de referencia independientes, automáticamente, con cada cambio del código. Un ejemplo, calculado por ese mismo código al construir esta página: un péndulo de {L} soltado desde el reposo a {amplitude}.",
+    "rows": {
+      "smallAngle": "Fórmula de ángulo pequeño, 2π√(L/g)",
+      "exact": "Teoría exacta, 4√(L/g)·K(m)",
+      "measured": "Simulación: período medido",
+      "relative": "Diferencia entre la simulación y la teoría exacta"
+    },
+    "verdict": "La simulación coincide con la teoría exacta en {digits} cifras significativas. A esta amplitud, la fórmula de ángulo pequeño se queda un {short} corta.",
+    "more": "Cómo comprobamos el péndulo",
+    "figure": {
+      "title": "El ángulo del péndulo soltado a {amplitude}, calculado por la simulación",
+      "desc": "El péndulo parte de {amplitude}, pasa por abajo y vuelve a su punto de partida a los {measured}, donde la teoría exacta predice {exact}. La fórmula de ángulo pequeño predice {smallAngle}.",
+      "sim": "simulación",
+      "axisTime": "t (s)",
+      "axisAngle": "θ (°)"
+    },
+    "caption": "La curva azul es el ángulo que calcula la simulación; el círculo marca dónde vuelve a su punto de partida. La línea continua es el período de la teoría exacta, T, y la discontinua naranja el de la fórmula de ángulo pequeño, T₀."
   },
   "portrait": {
     "label": "Retrato de fase del oscilador de Van der Pol con mu = 1,5: tres trayectorias que parten de puntos distintos se acercan a la misma órbita cerrada, un ciclo límite, alrededor de un equilibrio inestable en el origen.",
@@ -201,13 +225,6 @@
       }
     }
   },
-  "join": {
-    "heading": "Empieza gratis, sin cuenta",
-    "lead": "Las unidades gratuitas no piden cuenta: abre una lección y empieza; tu progreso se guarda en este navegador. La cuenta es opcional y solo hace falta para suscribirte a Pro, que abre todas las unidades.",
-    "explore": "Explorar las unidades gratuitas",
-    "account": "Crear una cuenta",
-    "pricing": "Ver planes"
-  },
   "privacy": {
     "title": "Política de tratamiento de datos",
     "description": "Cómo trata Phasorama los datos personales de quienes se unen a su lista de espera, y cómo ejercer tus derechos.",
@@ -361,7 +378,14 @@
       "description": "Todos los cursos de Phasorama, por disciplina: las unidades que ya puedes estudiar, las que vienen pronto y las planificadas.",
       "lead": "Cuatro disciplinas, cada una con sus cursos; cada curso con sus módulos, y cada módulo con sus unidades. Una unidad está completa cuando tiene sus lecciones, sus preguntas, su laboratorio y su evaluación final.",
       "statuses": "Disponible: completa y abierta ya. Próximamente: en construcción ahora. Planificado: en el mapa, sin empezar.",
-      "progress": "Ver mi progreso"
+      "progress": "Ver mi progreso",
+      "available": "Disponible ahora",
+      "availableLead": "Unidades completas: lecciones, preguntas, laboratorio y evaluación final. Las gratuitas no piden cuenta.",
+      "soon": "Próximamente",
+      "soonLead": "Unidades en construcción ahora.",
+      "map": "Mapa completo de cursos",
+      "mapSummary": "Ver el mapa completo: {disciplines} disciplinas y {courses} cursos, con lo planificado",
+      "mapLead": "Todo lo que Phasorama planea cubrir. Lo planificado está en el mapa, pero todavía sin empezar."
     },
     "status": {
       "available": "Disponible",
@@ -403,6 +427,11 @@
     "progressPage": {
       "title": "Tu progreso",
       "lead": "Lo que has completado en cada unidad, tus resultados en las evaluaciones y los laboratorios que has abierto."
+    },
+    "access": {
+      "free": "Gratis",
+      "pro": "Pro",
+      "preview": "1.ª lección gratis"
     }
   },
   "learnUi": {

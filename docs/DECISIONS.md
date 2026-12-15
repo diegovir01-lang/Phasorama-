@@ -432,6 +432,28 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - The block starts closed on the server and opens after hydration for a learner who already answered: below the fold, a returning learner may see it open a moment after the page loads.
 - Questions are asked in the experiment, before its button, so the button sits between the question and the answer.
 
+## ADR-032 · Phase 2: a home page that says who it is for and proves its claim, and a catalog that starts with what exists · accepted (your instruction) · 2026-12-15
+
+**Context.** Your phase 2 brief (2026-12-15): say who Phasorama is for, put the proof of verification on the home page with a real example computed by the code, lead with a free unit rather than an account, mark every unit Free or Pro, and show the catalog's available and upcoming units before the planned ones. No invented testimonials, user counts or credentials.
+
+**Decision.**
+- **Who it is for.** The hero opens with one line: "For university students of dynamical systems and mathematical biology." Nothing else about the audience is claimed: no numbers of students, no institutions.
+- **The way in.** The main button, "Start a free unit", opens the first lesson of the first free unit (the simple pendulum), with no account. "Create an account" is a second, outlined button, shown only while accounts are open (ADR-029). A short line under them says that progress stays in the browser, with the link to the plans. The old "join" section is gone.
+- **The proof** ("Checked, not assumed", `components/home/Proof.tsx`, `content/home-proof.ts`):
+  - When the site is built, the home page runs the laboratory's own 170° pendulum (the `large` preset: 1 m, Earth) through the same model the laboratory uses, and prints what it gets: the small-angle period 2π√(L/g), the exact period 4√(L/g)K(m), the period the simulation measures, and their relative difference (today 3.7×10⁻¹³, 12 significant figures). No number on that section is typed by hand.
+  - Beside them, an SVG of θ(t) drawn from the run's own frames, with the exact period as a solid line, the small-angle period as a dashed orange line and a circle where the swing returns to its start. It is static SVG drawn on the server: no script, nothing that moves, and a fixed aspect ratio, so it cannot shift the page. It carries a title and a description with the same numbers, for screen readers.
+  - A test (`test/home-proof.test.ts`) checks that the proof agrees with the values the lessons use, that the simulation and the theory agree to better than 10⁻⁹ while the small-angle formula is off by more than 30 %, and that the plotted curve peaks again at the exact period.
+  - A link leads to the pendulum's laboratory, where the same comparison can be run with any setting.
+- **Free or Pro on every unit** (`AccessTag`, `components/learn/course.tsx`): on the home page's unit cards, the catalog, the course pages and each unit page. "Free" is outlined; "Pro" is filled and followed by "First lesson free". Both are written out, so the difference never rests on color. The tag describes the plan, as the pricing page does, so it shows in every billing mode; the lesson-level "needs Pro" marks still wait for `BILLING=public` (ADR-029). The `ProTag`, which only showed with public billing, is removed.
+- **The catalog** (`/en/learn`, `/es/aprender`), in this order:
+  1. "Available now": a card for each complete unit, with its discipline and course, its Free or Pro tag, its lessons and minutes, and the learner's progress.
+  2. "Coming soon": the units being built (today: linear systems in the plane, and the Van der Pol oscillator).
+  3. "Full map of courses": the four disciplines and their 34 courses, with everything planned, folded inside a disclosure (`<details>`) that starts closed and opens with the keyboard.
+
+**Consequences.**
+- The proof is computed again on every build: a change to the pendulum's model or its stopwatch shows up on the home page, and the test above fails if it stops agreeing with the theory.
+- The home page's proof uses only the pendulum. Lorenz and Taylor keep their checks in their own laboratories.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

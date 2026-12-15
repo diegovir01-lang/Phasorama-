@@ -7,9 +7,12 @@ import { SimPlayer } from "@/components/sim/SimPlayer";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { AccountSlot } from "@/components/billing/AccountSlot";
-import { BillingNav, ProTag } from "@/components/billing/BillingNav";
+import { BillingNav } from "@/components/billing/BillingNav";
+import { Proof } from "@/components/home/Proof";
+import { AccessTag } from "@/components/learn/course";
+import { homeProof } from "@/content/home-proof";
 import { billingMode } from "@/lib/billing/mode";
-import { hrefs, placeOf, UNITS } from "@/lib/learn/catalog";
+import { hrefs, labLesson, placeOf, UNITS } from "@/lib/learn/catalog";
 import { billingLegalLive, legalLive } from "@/lib/legal";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -18,9 +21,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations();
   const other = locale === "es" ? "en" : "es";
-  // Accounts open to everyone (ADR-029): the invitation to create one replaces the old waitlist.
+  // Accounts open to everyone (ADR-029); the main way in is a free unit, with no account at all (ADR-032).
   const mode = billingMode(process.env);
   const open = mode === "preview" || mode === "public";
+  const first = UNITS.find((u) => u.access === "free")!;
+  const firstPlace = placeOf(first.id)!;
+  const pendulumPlace = placeOf("simple-pendulum")!;
+  const pendulumLab = labLesson(pendulumPlace.unit)!;
+  const decimal = locale === "es" ? "," : ".";
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8">
@@ -51,11 +59,32 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <main className="flex-1">
         <section className="grid items-center gap-10 py-10 md:grid-cols-[1.1fr_1fr] md:py-16">
           <div>
-            <h1 className="font-display text-4xl max-[359px]:text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
+            <p className="max-w-xl font-semibold text-accent">{t("hero.audience")}</p>
+            <h1 className="mt-4 font-display text-4xl max-[359px]:text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
               {t("hero.title")}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink">{t("hero.lead")}</p>
-            <p className="mt-4 max-w-xl leading-relaxed text-muted">{t("hero.soon")}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href={hrefs.lesson(locale, firstPlace, first.lessons[0]!)} className="rounded-full bg-primary px-6 py-3 font-bold text-on-primary hover:opacity-90">
+                {t("hero.start")} <span aria-hidden="true">→</span>
+              </Link>
+              {open && (
+                <Link href="/account" className="rounded-full border border-border px-6 py-3 font-bold text-ink hover:border-primary hover:text-primary">
+                  {t("hero.account")}
+                </Link>
+              )}
+            </div>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+              {t("hero.noAccount")}
+              {open && (
+                <>
+                  {" "}
+                  <Link href="/pricing" className="font-bold text-primary underline-offset-4 hover:underline">
+                    {t("hero.pricing")}
+                  </Link>
+                </>
+              )}
+            </p>
           </div>
           <figure className="m-0 mx-auto w-full max-w-sm md:max-w-md">
             <SimPlayer simId="van-der-pol" preset="portrait" autoplay speed={2}>
@@ -65,27 +94,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </figure>
         </section>
 
-        {open && (
-          <section aria-labelledby="join" className="grid items-center gap-6 border-t border-border py-12 md:grid-cols-[1.1fr_1fr]">
-            <div>
-              <h2 id="join" className="font-display text-2xl font-semibold tracking-tight">
-                {t("join.heading")}
-              </h2>
-              <p className="mt-4 max-w-md leading-relaxed text-muted">{t("join.lead")}</p>
-            </div>
-            <div className="flex flex-wrap gap-3 md:justify-end">
-              <Link href="/learn" className="rounded-full bg-primary px-6 py-3 font-bold text-on-primary hover:opacity-90">
-                {t("join.explore")}
-              </Link>
-              <Link href="/account" className="rounded-full border border-border px-6 py-3 font-bold text-ink hover:border-primary hover:text-primary">
-                {t("join.account")}
-              </Link>
-              <Link href="/pricing" className="rounded-full border border-border px-6 py-3 font-bold text-ink hover:border-primary hover:text-primary">
-                {t("join.pricing")}
-              </Link>
-            </div>
-          </section>
-        )}
+        <Proof proof={homeProof()} decimal={decimal} labHref={hrefs.lesson(locale, pendulumPlace, pendulumLab)} t={t} />
 
         <section aria-labelledby="learn" className="border-t border-border py-12">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -106,9 +115,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     <span className="font-mono text-xs tracking-wider text-muted uppercase">
                       {place.discipline.title[locale]} · {place.course.title[locale]}
                     </span>
-                    <span className="mt-2 flex flex-wrap items-center gap-2 text-lg font-bold">
-                      {unit.title[locale]}
-                      <ProTag pro={unit.access === "pro"} />
+                    <span className="mt-2 text-lg font-bold">{unit.title[locale]}</span>
+                    <span className="mt-2">
+                      <AccessTag access={unit.access} t={t} />
                     </span>
                     <span className="mt-2 leading-relaxed text-muted">{unit.summary[locale]}</span>
                     <span className="mt-auto pt-4 font-mono text-xs text-muted uppercase">

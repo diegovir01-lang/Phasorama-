@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Breadcrumbs, CourseIntroduction, LearningObjectives, NextUnits, Prerequisites } from "@/components/learn/course";
+import { AccessTag, Breadcrumbs, CourseIntroduction, LearningObjectives, NextUnits, Prerequisites } from "@/components/learn/course";
 import { UnitLessons, UnitStart } from "@/components/learn/nav";
 import { Shell } from "@/components/Shell";
 import { hrefs, staticParams, unitBySlug, unitPath } from "@/lib/learn/catalog";
@@ -50,8 +50,9 @@ export default async function UnitPage({ params }: { params: Params }) {
         ]}
       />
       <CourseIntroduction eyebrow={`${course.title[locale]} · ${module.title[locale]}`} title={unit.title[locale]} intro={unit.intro[locale]}>
-        <p className="mt-4 font-mono text-xs tracking-wider text-muted uppercase">
-          {t("learn.unitMeta", { lessons: unit.lessons.length, minutes: unit.lessons.reduce((a, l) => a + l.minutes, 0) })}
+        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs tracking-wider text-muted uppercase">
+          <AccessTag access={unit.access} t={t} />
+          <span>{t("learn.unitMeta", { lessons: unit.lessons.length, minutes: unit.lessons.reduce((a, l) => a + l.minutes, 0) })}</span>
         </p>
         {unit.access === "pro" && proMarks() && <p className="mt-3 max-w-3xl leading-relaxed text-muted">{t("learn.proUnit")}</p>}
         <div className="mt-6">

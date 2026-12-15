@@ -11,9 +11,33 @@
     "courses": "Courses"
   },
   "hero": {
+    "audience": "For university students of dynamical systems and mathematical biology.",
     "title": "See the mathematics move.",
-    "lead": "Phasorama teaches mathematics and physics through complete units: the idea, the derivation, questions that explain every wrong answer, and a laboratory checked against reference solutions.",
-    "soon": "Start with a complete unit: the simple pendulum, the Lorenz attractor or Taylor polynomials. In English and Spanish."
+    "lead": "Complete units that go from the intuition to the derivation and to a laboratory, with questions that explain every wrong answer and simulations checked against the theory. In English and Spanish.",
+    "start": "Start a free unit",
+    "account": "Create an account",
+    "noAccount": "No account needed: your progress is saved in this browser.",
+    "pricing": "See plans"
+  },
+  "proof": {
+    "heading": "Checked, not assumed",
+    "lead": "Every simulation is compared with the theory and with independent reference solutions, automatically, on every change to the code. One example, computed by that same code when this page was built: a {L} pendulum released from rest at {amplitude}.",
+    "rows": {
+      "smallAngle": "Small-angle formula, 2π√(L/g)",
+      "exact": "Exact theory, 4√(L/g)·K(m)",
+      "measured": "Simulation: measured period",
+      "relative": "Difference between the simulation and the exact theory"
+    },
+    "verdict": "The simulation matches the exact theory to {digits} significant figures. At this amplitude, the small-angle formula falls {short} short.",
+    "more": "How we test the pendulum",
+    "figure": {
+      "title": "The angle of the pendulum released at {amplitude}, computed by the simulation",
+      "desc": "The pendulum starts at {amplitude}, swings through the bottom and returns to where it started at {measured}, where the exact theory predicts {exact}. The small-angle formula predicts {smallAngle}.",
+      "sim": "simulation",
+      "axisTime": "t (s)",
+      "axisAngle": "θ (°)"
+    },
+    "caption": "The blue curve is the angle the simulation computes; the circle marks where it returns to its start. The solid line is the period of the exact theory, T, and the dashed orange line that of the small-angle formula, T₀."
   },
   "portrait": {
     "label": "Phase portrait of the Van der Pol oscillator with mu = 1.5: three trajectories starting at different points all approach the same closed orbit, a limit cycle, around an unstable equilibrium at the origin.",
@@ -201,13 +225,6 @@
       }
     }
   },
-  "join": {
-    "heading": "Start for free, no account needed",
-    "lead": "The free units need no account: open a lesson and start; your progress is saved in this browser. An account is optional, and you need one only to subscribe to Pro, which opens every unit.",
-    "explore": "Explore the free units",
-    "account": "Create an account",
-    "pricing": "See plans"
-  },
   "privacy": {
     "title": "Privacy notice",
     "description": "How Phasorama treats the personal data of people who join its waitlist, and how to exercise your rights.",
@@ -361,7 +378,14 @@
       "description": "Every course on Phasorama, by discipline: the units you can take today, the ones coming soon and the ones planned.",
       "lead": "Four disciplines, each a set of courses, each course a set of modules, each module a set of units. A unit is complete when it has its lessons, its questions, its laboratory and its final assessment.",
       "statuses": "Available: complete and open now. Coming soon: being built now. Planned: on the map, not started.",
-      "progress": "See my progress"
+      "progress": "See my progress",
+      "available": "Available now",
+      "availableLead": "Complete units: lessons, questions, laboratory and final assessment. The free ones need no account.",
+      "soon": "Coming soon",
+      "soonLead": "Units being built now.",
+      "map": "Full map of courses",
+      "mapSummary": "See the full map: {disciplines} disciplines and {courses} courses, with what is planned",
+      "mapLead": "Everything Phasorama plans to cover. What is planned is on the map, but not started yet."
     },
     "status": {
       "available": "Available",
@@ -403,6 +427,11 @@
     "progressPage": {
       "title": "Your progress",
       "lead": "What you have completed in each unit, your assessment results and the laboratories you have opened."
+    },
+    "access": {
+      "free": "Free",
+      "pro": "Pro",
+      "preview": "First lesson free"
     }
   },
   "learnUi": {
