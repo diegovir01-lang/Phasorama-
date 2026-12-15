@@ -300,6 +300,7 @@
     "upgrade": "Ver Pro",
     "signOut": "Cerrar sesión",
     "welcome": "¡Gracias! Tu pago se realizó. Pro se abre en cuanto Paddle lo confirma, normalmente en segundos: recarga esta página si todavía dice Gratis.",
+    "welcomePro": "¡Listo, ya tienes Pro! Gracias por suscribirte: todas las simulaciones están abiertas para ti.",
     "portalUnavailable": "Todavía no hay una suscripción que gestionar.",
     "portalFailed": "No se pudo abrir la página de Paddle. Inténtalo de nuevo en unos minutos."
   },

@@ -53,7 +53,7 @@ export default async function AccountPage({ params, searchParams }: { params: Pa
   const sub = account.subscription;
   const status = sub && (STATUSES as readonly string[]).includes(sub.status) ? (sub.status as (typeof STATUSES)[number]) : null;
   const notice =
-    search.checkout === "success" ? { role: "status", text: t("welcome") } : search.portal === "unavailable" ? { role: "alert", text: t("portalUnavailable") } : search.portal === "failed" ? { role: "alert", text: t("portalFailed") } : null;
+    search.checkout === "success" ? { role: "status", text: t(account.plan === "pro" ? "welcomePro" : "welcome") } : search.portal === "unavailable" ? { role: "alert", text: t("portalUnavailable") } : search.portal === "failed" ? { role: "alert", text: t("portalFailed") } : null;
 
   return (
     <Shell locale={locale} switchHref="/account">

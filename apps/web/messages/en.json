@@ -300,6 +300,7 @@
     "upgrade": "See Pro",
     "signOut": "Sign out",
     "welcome": "Thank you! Your payment went through. Pro opens as soon as Paddle confirms it, usually within seconds: reload this page if it still says Free.",
+    "welcomePro": "All set: you have Pro. Thank you for subscribing; every simulation is open to you.",
     "portalUnavailable": "There is no subscription to manage yet.",
     "portalFailed": "Paddle's page could not open. Please try again in a few minutes."
   },
