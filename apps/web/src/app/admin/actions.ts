@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ADMIN_COOKIE, OWNER_COOKIE, passwordConfigured, passwordMatches, SESSION_MS, signSession } from "@/lib/admin-auth";
 import { adminState } from "@/lib/admin-sources";
+import { OWNER_HINT_COOKIE } from "@/lib/billing/menu";
 import { PaddleError, paddleRequest, syncProPrices } from "@/lib/billing/paddle-api";
 import { serviceClient } from "@/lib/supabase-server";
 
@@ -21,6 +22,7 @@ export async function login(form: FormData): Promise<void> {
   const now = Date.now();
   jar.set(ADMIN_COOKIE, signSession(password, now), { httpOnly: true, secure: true, sameSite: "strict", path: "/admin", maxAge: SESSION_MS / 1000 });
   jar.set(OWNER_COOKIE, signSession(password, now, "owner-preview"), { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: SESSION_MS / 1000 });
+  jar.set(OWNER_HINT_COOKIE, "1", { httpOnly: false, secure: true, sameSite: "lax", path: "/", maxAge: SESSION_MS / 1000 });
   redirect("/admin");
 }
 
@@ -28,6 +30,7 @@ export async function logout(): Promise<void> {
   const jar = await cookies();
   jar.delete({ name: ADMIN_COOKIE, path: "/admin" });
   jar.delete({ name: OWNER_COOKIE, path: "/" });
+  jar.delete({ name: OWNER_HINT_COOKIE, path: "/" });
   redirect("/admin");
 }
 

@@ -212,6 +212,18 @@
     "pro": "Pro",
     "sandbox": "Modo de prueba: el pago corre en el sandbox de Paddle y no se cobra a ninguna tarjeta real. Usa la tarjeta de prueba de Paddle."
   },
+  "accountMenu": {
+    "signIn": "Iniciar sesión o crear tu cuenta",
+    "open": "Abrir el menú de tu cuenta",
+    "signedInAs": "Sesión iniciada como",
+    "plan": {
+      "free": "Gratis",
+      "pro": "Pro"
+    },
+    "account": "Tu cuenta y suscripción",
+    "pricing": "Planes y precios",
+    "signOut": "Cerrar sesión"
+  },
   "pricing": {
     "title": "Planes y precios",
     "description": "Qué incluyen Phasorama Gratis y Pro, y cuánto cuesta Pro.",

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { ComponentProps, ReactNode } from "react";
+import { AccountSlot } from "@/components/billing/AccountSlot";
 import { Mark } from "@/components/Mark";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -25,6 +26,7 @@ export async function Shell({
           <Mark className="h-9 w-9" />
           <span className="font-display text-xl font-semibold tracking-tight text-ink">Phasorama</span>
         </Link>
+        <div className="flex items-center gap-3 sm:gap-5">
         <Link
           href={switchHref}
           locale={other}
@@ -34,6 +36,8 @@ export async function Shell({
         >
           {t("nav.switchLocale")}
         </Link>
+        <AccountSlot />
+        </div>
       </header>
       <main className="flex-1 pb-16">{children}</main>
       <footer className="border-t border-border py-6 text-sm text-muted">{t("footer.rights")}</footer>

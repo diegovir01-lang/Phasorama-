@@ -212,6 +212,18 @@
     "pro": "Pro",
     "sandbox": "Test mode: checkout runs in Paddle's sandbox and no real card is charged. Use Paddle's test card."
   },
+  "accountMenu": {
+    "signIn": "Sign in or create your account",
+    "open": "Open your account menu",
+    "signedInAs": "Signed in as",
+    "plan": {
+      "free": "Free",
+      "pro": "Pro"
+    },
+    "account": "Your account and subscription",
+    "pricing": "Plans and pricing",
+    "signOut": "Sign out"
+  },
   "pricing": {
     "title": "Plans and pricing",
     "description": "What Phasorama Free and Pro include, and what Pro costs.",

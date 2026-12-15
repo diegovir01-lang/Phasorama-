@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { AccountSlot } from "@/components/billing/AccountSlot";
 import { Mark } from "@/components/Mark";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
@@ -51,9 +52,12 @@ export default async function PrivacyPage({ params }: { params: Params }) {
           <Mark className="h-9 w-9" />
           <span className="font-display text-xl font-semibold tracking-tight text-ink">Phasorama</span>
         </Link>
-        <Link href="/privacy" locale={other} hrefLang={other} aria-label={t("nav.switchLocaleLabel")} className="rounded-full border border-border px-4 py-2 text-sm text-ink hover:border-primary hover:text-primary">
-          {t("nav.switchLocale")}
-        </Link>
+        <div className="flex items-center gap-3 sm:gap-5">
+          <Link href="/privacy" locale={other} hrefLang={other} aria-label={t("nav.switchLocaleLabel")} className="rounded-full border border-border px-4 py-2 text-sm text-ink hover:border-primary hover:text-primary">
+            {t("nav.switchLocale")}
+          </Link>
+          <AccountSlot />
+        </div>
       </header>
       <main className="flex-1 pb-16">
         {!LEGAL_APPROVED && <p className="mb-6 rounded-xl border border-accent p-3 text-sm font-bold">{t("privacy.draft")}</p>}

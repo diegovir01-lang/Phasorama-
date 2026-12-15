@@ -9,6 +9,7 @@ import { SIM_PAGES } from "@/content/sim-pages";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { AccountSlot } from "@/components/billing/AccountSlot";
 import { BillingNav, ProTag } from "@/components/billing/BillingNav";
 import { isProSim } from "@/lib/billing/plans";
 import { billingLegalLive, legalLive } from "@/lib/legal";
@@ -29,7 +30,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Mark className="h-9 w-9" />
           <span className="font-display text-xl font-semibold tracking-tight text-ink">Phasorama</span>
         </span>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-3 sm:gap-5">
           <BillingNav />
           <Link
             href="/"
@@ -40,6 +41,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           >
             {t("nav.switchLocale")}
           </Link>
+          <AccountSlot />
         </div>
       </header>
 
