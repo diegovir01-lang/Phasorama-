@@ -94,9 +94,12 @@ export function AccountMenu({
       <Link
         href="/account"
         title={labels.signIn}
-        className={`flex h-10 shrink-0 items-center gap-1.5 bg-primary px-3 text-sm font-bold whitespace-nowrap text-on-primary hover:opacity-90 sm:px-4 ${ring}`}
+        className={`flex h-10 shrink-0 items-center gap-1.5 bg-primary px-2.5 text-sm font-bold whitespace-nowrap text-on-primary hover:opacity-90 min-[400px]:px-3 sm:px-4 ${ring}`}
       >
-        <PersonIcon />
+        {/* Below 400 px the label alone, so the header fits a phone in every language. */}
+        <span className="flex max-[399px]:hidden">
+          <PersonIcon />
+        </span>
         <span className="sm:hidden">{labels.signInShort}</span>
         <span className="hidden sm:inline">{labels.signInButton}</span>
       </Link>

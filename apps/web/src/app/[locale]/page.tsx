@@ -29,8 +29,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Mark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
           <span className="font-display text-lg font-semibold tracking-tight text-ink max-[359px]:sr-only sm:text-xl">Phasorama</span>
         </span>
-        <div className="flex items-center gap-2 sm:gap-5">
-          <Link href="/learn" className="px-1 text-sm text-ink hover:text-primary">
+        <div className="flex items-center gap-1 min-[400px]:gap-2 sm:gap-5">
+          <Link href="/learn" className="px-0.5 text-sm text-ink hover:text-primary min-[400px]:px-1">
             {t("nav.courses")}
           </Link>
           <BillingNav />
@@ -74,7 +74,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <p className="mt-4 max-w-md leading-relaxed text-muted">{t("join.lead")}</p>
             </div>
             <div className="flex flex-wrap gap-3 md:justify-end">
-              <Link href="/account" className="rounded-full bg-primary px-6 py-3 font-bold text-on-primary hover:opacity-90">
+              <Link href="/learn" className="rounded-full bg-primary px-6 py-3 font-bold text-on-primary hover:opacity-90">
+                {t("join.explore")}
+              </Link>
+              <Link href="/account" className="rounded-full border border-border px-6 py-3 font-bold text-ink hover:border-primary hover:text-primary">
                 {t("join.account")}
               </Link>
               <Link href="/pricing" className="rounded-full border border-border px-6 py-3 font-bold text-ink hover:border-primary hover:text-primary">

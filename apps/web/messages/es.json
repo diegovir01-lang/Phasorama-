@@ -202,9 +202,10 @@
     }
   },
   "join": {
-    "heading": "Empieza gratis",
-    "lead": "Crea tu cuenta solo con tu correo: te enviamos un enlace para entrar, sin contraseñas. Con Pro tienes todas las unidades.",
-    "account": "Crear cuenta gratis",
+    "heading": "Empieza gratis, sin cuenta",
+    "lead": "Las unidades gratuitas no piden cuenta: abre una lección y empieza; tu progreso se guarda en este navegador. La cuenta es opcional y solo hace falta para suscribirte a Pro, que abre todas las unidades.",
+    "explore": "Explorar las unidades gratuitas",
+    "account": "Crear una cuenta",
     "pricing": "Ver planes"
   },
   "privacy": {
@@ -248,13 +249,14 @@
     "free": {
       "name": "Gratis",
       "price": "US$0",
-      "tagline": "Lo esencial, sin crear cuenta."
+      "tagline": "Unidades completas, sin pagar."
     },
     "pro": {
       "name": "Pro",
       "tagline": "Todo Phasorama."
     },
     "features": {
+      "noAccount": "Sin crear cuenta: tu progreso se guarda en este navegador",
       "freeUnits": "Las unidades completas del péndulo simple y del atractor de Lorenz: lecciones, laboratorio y evaluación",
       "quizzes": "Preguntas que explican cada respuesta incorrecta",
       "computed": "Números calculados por el código, nunca escritos a mano",

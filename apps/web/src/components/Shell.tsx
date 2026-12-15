@@ -30,8 +30,8 @@ export async function Shell({
           <Mark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
           <span className="font-display text-lg font-semibold tracking-tight text-ink max-[359px]:sr-only sm:text-xl">Phasorama</span>
         </Link>
-        <div className="flex items-center gap-2 sm:gap-5">
-        <Link href="/learn" className="px-1 text-sm text-ink hover:text-primary">
+        <div className="flex items-center gap-1 min-[400px]:gap-2 sm:gap-5">
+        <Link href="/learn" className="px-0.5 text-sm text-ink hover:text-primary min-[400px]:px-1">
           {t("nav.courses")}
         </Link>
         <BillingNav />

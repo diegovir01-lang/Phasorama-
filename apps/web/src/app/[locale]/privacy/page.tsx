@@ -52,7 +52,7 @@ export default async function PrivacyPage({ params }: { params: Params }) {
           <Mark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
           <span className="font-display text-lg font-semibold tracking-tight text-ink max-[359px]:sr-only sm:text-xl">Phasorama</span>
         </Link>
-        <div className="flex items-center gap-2 sm:gap-5">
+        <div className="flex items-center gap-1 min-[400px]:gap-2 sm:gap-5">
           <Link href="/privacy" locale={other} hrefLang={other} aria-label={t("nav.switchLocaleLabel")} className="rounded-full border border-border px-3 py-2 sm:px-4 text-sm text-ink hover:border-primary hover:text-primary">
             <span className="sm:hidden">{t("nav.switchLocaleShort")}</span>
           <span className="hidden sm:inline">{t("nav.switchLocale")}</span>

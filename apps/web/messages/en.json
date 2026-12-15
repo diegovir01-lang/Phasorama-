@@ -202,9 +202,10 @@
     }
   },
   "join": {
-    "heading": "Start for free",
-    "lead": "Create your account with just your email: we send you a link to sign in, no passwords. Pro opens every unit.",
-    "account": "Create a free account",
+    "heading": "Start for free, no account needed",
+    "lead": "The free units need no account: open a lesson and start; your progress is saved in this browser. An account is optional, and you need one only to subscribe to Pro, which opens every unit.",
+    "explore": "Explore the free units",
+    "account": "Create an account",
     "pricing": "See plans"
   },
   "privacy": {
@@ -248,13 +249,14 @@
     "free": {
       "name": "Free",
       "price": "US$0",
-      "tagline": "The essentials, no account needed."
+      "tagline": "Complete units, at no cost."
     },
     "pro": {
       "name": "Pro",
       "tagline": "All of Phasorama."
     },
     "features": {
+      "noAccount": "No account needed: your progress is saved in this browser",
       "freeUnits": "The complete units on the simple pendulum and the Lorenz attractor: lessons, laboratory and assessment",
       "quizzes": "Questions that explain every wrong answer",
       "computed": "Numbers computed by code, never typed by hand",

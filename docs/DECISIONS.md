@@ -401,7 +401,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - Progress does not follow a student across devices until P-10.
 - **Commercial note:** Pro now opens one unit of 5 lessons (Taylor). That is thin for US$6 a month. More Pro units before `BILLING=public` would make the offer easier to approve and to sell.
 
-## ADR-031 · Phase 1 corrections: an honest stopwatch, and predictions before results · accepted (your instruction) · 2026-12-15
+## ADR-031 · Phase 1 corrections: an honest stopwatch, predictions before results, free without an account · accepted (your instruction) · 2026-12-15
 
 **Context.** Your review (2026-12-15) found two problems. "How we tested this" promised the pendulum's measured period to one part in 10^8, while the laboratory showed 4.9×10⁻⁷ at 170°. And the experiments printed the result next to the prediction, so a student could read it instead of predicting it.
 
@@ -418,6 +418,15 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
   - Accessibility: it follows the WAI-ARIA disclosure pattern. The button has `aria-expanded` and controls the block right after it, so focus stays where it was and the revealed text is the next thing to read. An answer given on this visit is announced through a polite live region. An answer restored from an earlier visit opens the block silently.
   - Ten "Predict" bullets that printed the result became questions, each with feedback for every answer in both languages: pendulum 3, Lorenz 3 and Taylor 4. In Taylor's "When the bound gives up", the existing question gives the numbers away, so it moved inside the block, after the new prediction. Two existing questions that already came before an experiment changed kind to "prediction". That makes 80 questions: pendulum 30, Lorenz 26 and Taylor 24.
   - A content test checks every experiment in both languages: one `<Reveal>`, opened by a prediction asked just before it, and nothing before it but the setup and that question.
+
+- **Free without an account** (home, pricing):
+  - The code already let anyone use the free units without an account, with progress kept in the browser. The home page said otherwise: "Create your account" came first.
+  - Home: "Start for free, no account needed". The main button explores the free units; creating an account is secondary, and optional.
+  - Pricing: the Free plan lists "No account needed: your progress is saved in this browser", and its tagline says "Complete units, at no cost".
+  - Legal texts are not changed. The terms still describe Free as "some simulations with their articles" and put quizzes under Pro, and the privacy notice does not mention the progress kept in the browser. The proposed wording, in both languages, is in `docs/proposals/2026-12-15-legal-free-without-account.md`, waiting for your approval.
+- **Found on the way:**
+  - A numeric question's unit of measurement ("s", "m/s") replaced the learning unit its answers are recorded under. Those answers, 13 questions in all, never counted in the progress or the final assessment, and a numeric question without a unit printed the unit's id after its input. The field is now `measure`, with a test. Answers already saved under the wrong key stay unread; those questions are simply asked again.
+  - In English, the header was 9 px wider than a 390 px phone and cut the "Sign in" button. Below 400 px the button drops its icon and the header's gaps tighten; it fits from 360 px.
 
 **Consequences.**
 - The block starts closed on the server and opens after hydration for a learner who already answered: below the fold, a returning learner may see it open a moment after the page loads.

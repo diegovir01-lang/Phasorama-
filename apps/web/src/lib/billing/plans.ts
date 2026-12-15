@@ -14,7 +14,7 @@ export const INTERVALS: readonly BillingInterval[] = ["month", "year"];
  * still being built, and the page says so: a plan never advertises something that does not exist yet.
  */
 export const FEATURES: Readonly<Record<PlanId, readonly { id: string; soon?: boolean }[]>> = {
-  free: [{ id: "freeUnits" }, { id: "quizzes" }, { id: "computed" }, { id: "bilingual" }],
+  free: [{ id: "freeUnits" }, { id: "noAccount" }, { id: "quizzes" }, { id: "computed" }, { id: "bilingual" }],
   pro: [{ id: "allUnits" }, { id: "newUnits" }],
 };
 
