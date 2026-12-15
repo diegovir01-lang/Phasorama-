@@ -33,7 +33,7 @@ const source = (unit: UnitDef, index: number, locale: Locale) => readFileSync(re
 const attrs = (src: string, tag: string, attr: string) =>
   [...src.matchAll(new RegExp(`<${tag}\\b[^>]*?\\s${attr}="([^"]+)"`, "g"))].map((m) => m[1]!);
 /** The sequence of block components a lesson uses, with their ids: both languages must have the same. */
-const skeleton = (src: string) => [...src.matchAll(/<([A-Z][A-Za-z]*)\b([^>]*?)\/?>/g)].map((m) => `${m[1]}${/\s(?:id|of|preset|name|n)=("[^"]*"|\{[^}]*\})/.exec(m[2]!)?.[0] ?? ""}`);
+const skeleton = (src: string) => [...src.matchAll(/<([A-Z][A-Za-z]*)\b([^>]*?)\/?>/g)].map((m) => `${m[1]}${/\s(?:id|of|preset|name|n|after)=("[^"]*"|\{[^}]*\})/.exec(m[2]!)?.[0] ?? ""}`);
 
 describe("the catalog", () => {
   const listings = allListings();
@@ -155,6 +155,35 @@ describe("lesson files", () => {
       });
     });
 
+    it(`${unit.id}: every experiment asks for a prediction and keeps its result closed until it is answered`, () => {
+      // ADR-031: the observation and the explanation, and anything that gives the result away, sit in a
+      // <Reveal> that the experiment's prediction opens. Before it come only the setup and the prediction.
+      unit.lessons.forEach((lesson, i) => {
+        for (const locale of LOCALES) {
+          const src = source(unit, i, locale);
+          const experiments = [...src.matchAll(/<Experiment n=\{(\d+)\}[^\n]*>\n([\s\S]*?)<\/Experiment>/g)];
+          expect(experiments.length, `${locale} ${lesson.id}: an <Experiment> the test cannot read`).toBe((src.match(/<Experiment\b/g) ?? []).length);
+          for (const [, n, body] of experiments) {
+            const where = `${locale} ${lesson.id}, experiment ${n}`;
+            const reveals = [...body!.matchAll(/<Reveal after="([^"]+)">\n([\s\S]*?)\n<\/Reveal>/g)];
+            expect(reveals.length, `${where}: one <Reveal after="..."> holding the observation`).toBe(1);
+            expect((body!.match(/<Reveal\b/g) ?? []).length, where).toBe(1);
+            const [whole, after] = reveals[0]!;
+            const before = body!.slice(0, body!.indexOf(whole!));
+            const asked = attrs(before, "KnowledgeCheck", "id");
+            expect(asked, `${where}: the prediction the <Reveal> waits for`).toEqual([after]);
+            expect(questions.get(after!)?.kind, `${where}: "${after}" is a prediction`).toBe("prediction");
+            // Nothing before the Reveal but the setup and the question: no Predict/Observe/Explain bullets.
+            expect(before, `${where}: a bullet outside the <Reveal>`).not.toMatch(/^\s*[-*] /m);
+            expect(before, `${where}: a labeled step outside the <Reveal>`).not.toMatch(/\*\*(?:Predict|Observe|Explain|Then|Predice|Observa|Explica|Después|Luego)\b/);
+            expect(body!.slice(body!.indexOf(whole!) + whole!.length).trim(), `${where}: text after the <Reveal>`).toBe("");
+          }
+          // A Reveal belongs to an experiment.
+          expect((src.match(/<Reveal\b/g) ?? []).length, `${locale} ${lesson.id}: a <Reveal> outside an experiment`).toBe(experiments.length);
+        }
+      });
+    });
+
     it(`${unit.id}: the two languages have the same structure (blocks, ids, equations)`, () => {
       unit.lessons.forEach((lesson, i) => {
         const en = source(unit, i, "en");
@@ -176,6 +205,9 @@ describe("questions", () => {
         const values = UNIT_VALUES[unit.id]!(DECIMAL[locale]);
         for (const q of questions) {
           const r = renderQuestion(unit.id, q, locale, values);
+          // The learning unit keys the learner's progress; a numeric answer's unit of measurement must not replace it.
+          expect(r.unit, `${q.id}: the unit its answers are recorded under`).toBe(unit.id);
+          if (r.type === "numeric") expect(r.measure, `${q.id}: unit of measurement`).toBe(q.type === "numeric" ? q.unit : undefined);
           if (r.figure) expect(FIGURE_IDS, `${q.id}: figure`).toContain(r.figure);
           // A placeholder left unreplaced, or a number that did not compute (TeX itself may hold "}}").
           expect(JSON.stringify(r), `${locale} ${q.id}`).not.toMatch(/\{\{[a-zA-Z0-9]+\}\}|NaN|undefined/);

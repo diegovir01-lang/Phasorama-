@@ -50,7 +50,11 @@ export type RenderedQuestion = {
       type: "numeric";
       answer: number;
       tolerance?: number;
-      unit?: string;
+      /**
+       * The answer's unit of measurement, printed after the input ("s", "m/s"). Not `unit`: that is the
+       * learning unit the question belongs to, which keys the learner's progress.
+       */
+      measure?: string;
       correctHtml: string;
       mistakes: { answer: number; feedbackHtml: string }[];
       hintHtml: string;
@@ -84,7 +88,7 @@ export function renderQuestion(unit: string, q: Question, locale: Locale, values
         type: "numeric",
         answer: number(q.answer),
         ...(q.tolerance !== undefined ? { tolerance: q.tolerance } : {}),
-        ...(q.unit !== undefined ? { unit: q.unit } : {}),
+        ...(q.unit !== undefined ? { measure: q.unit } : {}),
         correctHtml: block(q.correct),
         mistakes: (q.mistakes ?? []).map((m) => ({ answer: number(m.answer), feedbackHtml: block(m.feedback) })),
         hintHtml: block(q.hint),

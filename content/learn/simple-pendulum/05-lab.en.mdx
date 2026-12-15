@@ -16,15 +16,20 @@ Under the controls, the **results** table puts each prediction of the theory bes
 
 <ConceptSection title="Experiments">
 
-Each experiment loads a setup into the laboratory. Make the prediction first, then run it and compare.
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
 
 <Experiment n={1} title="A small swing" preset="small">
 
-A pendulum 1 m long released from rest at 10°.
+A pendulum 1 m long released from rest at 10°. Predict first.
 
-- **Predict.** Lesson 3 gives $T_0 =$ <Value of="T0" />. Lesson 4 says the exact period is longer by <Value of="error10" />: <Value of="T10" />.
-- **Observe.** Compare the measured period with the exact one in the results table, and watch the two pendulums: over the <Value of="smallRun" /> of the run, the twin barely drifts from the real one.
+<KnowledgeCheck id="lab-small-swing" />
+
+<Reveal after="lab-small-swing">
+
+- **Observe.** The results table gives $T_0 =$ <Value of="T0" /> and the exact period, <Value of="T10" />, longer by <Value of="error10" />: compare the measured period with them. Watch the two pendulums too: over the <Value of="smallRun" /> of the run, the twin barely drifts from the real one.
 - **Explain.** At 10° the approximation $\sin\theta \approx \theta$ is so good that the two models are hard to tell apart. This is the regime of a pendulum clock.
+
+</Reveal>
 
 </Experiment>
 
@@ -34,28 +39,42 @@ The same swing on a string 4 m long. Predict first.
 
 <KnowledgeCheck id="lab-four-meters" />
 
+<Reveal after="lab-four-meters">
+
 - **Observe.** The measured period in the results table, against your prediction.
 - **Explain.** $T_0 \propto \sqrt{L}$: four times the length, twice the period. The mass never entered, and the laboratory does not even ask for it.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={3} title="On the Moon" preset="small" params={{ g: 1.62 }}>
 
-The 1 m pendulum where $g =$ <Value of="gMoon" />.
+The 1 m pendulum where $g =$ <Value of="gMoon" />. Predict first.
 
-- **Predict.** In lesson 4 you found $T_0 =$ <Value of="T0Moon" />, <Value of="moonRatio" /> times the Earth's.
-- **Observe.** Compare the measured period with that prediction. Then raise $g$ with its slider and watch the period shrink.
+<KnowledgeCheck id="lab-moon-ratio" />
+
+<Reveal after="lab-moon-ratio">
+
+- **Observe.** The results table gives $T_0 =$ <Value of="T0Moon" />, <Value of="moonRatio" /> times the Earth's: compare the measured period with it. Then raise $g$ with its slider and watch the period shrink.
 - **Explain.** A weaker pull brings the bob back more gently: $T_0 \propto 1/\sqrt{g}$.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={4} title="Large swings" preset="large" start={{ theta0: 90 }}>
 
-Released from rest with the string horizontal, at 90°.
+Released from rest with the string horizontal, at 90°. Predict first.
 
-- **Predict.** Lesson 4 gives the exact period, <Value of="T90" />, <Value of="ratio90" /> times $T_0$.
-- **Observe.** The results table shows the exact and the measured period side by side. Then choose the <Preset name="large" /> preset, which starts at 170°: the twin now completes more than two swings while the real pendulum completes one, and the exact period is <Value of="T170" />.
+<KnowledgeCheck id="lab-ninety-degrees" />
+
+<Reveal after="lab-ninety-degrees">
+
+- **Observe.** The results table shows the exact period, <Value of="T90" />, <Value of="ratio90" /> times $T_0$, beside the measured one. Then choose the <Preset name="large" /> preset, which starts at 170°: the twin now completes more than two swings while the real pendulum completes one, and the exact period is <Value of="T170" />.
 - **Explain.** Near the top, $\sin\theta$ is far below $\theta$: the real pendulum is pulled back much more weakly than its twin, and it lingers up there. The closer the start is to 180°, the longer it lingers.
+
+</Reveal>
 
 </Experiment>
 
@@ -65,19 +84,27 @@ Two pendulums start at the bottom, one pushed at <Value of="push1" /> and the ot
 
 <KnowledgeCheck id="lab-swing-or-spin" />
 
+<Reveal after="lab-swing-or-spin">
+
 - **Observe.** In the phase plane, one path closes into an oval and the other runs off as a wavy line; the separatrix passes between them.
 - **Explain.** The energy needed to reach the top sets a threshold, $\omega = 2\sqrt{g/L} =$ <Value of="separatrixSpeed" />. Below it the pendulum swings, above it it turns over, and a tiny change in the push near the threshold changes the motion completely.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={6} title="Damping" preset="damped">
 
-A pendulum released at 120° with damping $\gamma =$ <Value of="dampedGamma" />: a friction force proportional to the angular velocity.
+A pendulum released at 120° with damping $\gamma =$ <Value of="dampedGamma" />: a friction force proportional to the angular velocity. Predict first.
 
 <KnowledgeCheck id="lab-damped-twin" />
 
+<Reveal after="lab-damped-twin">
+
 - **Observe.** The energy bars shrink, and in the phase plane the path crosses the energy curves inward and spirals toward the bottom. The results table gives the energy left at the end of the run, and the twin's measured period beside its theory, $2\pi/\sqrt{g/L - \gamma^2/4}$.
 - **Explain.** Damping takes energy out on every swing, so the amplitude decays. For the real pendulum the period changes as the amplitude shrinks, so it has no single exact formula; for the twin it does.
+
+</Reveal>
 
 </Experiment>
 

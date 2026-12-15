@@ -112,7 +112,7 @@ export function KnowledgeCheck({ q, number, children }: { q: RenderedQuestion; n
               placeholder={t("placeholder", { example: formatFixed(1.5, 1, decimal) })}
               className="w-44 rounded-lg border border-border bg-ground px-3 py-2 font-mono text-ink tabular-nums"
             />
-            {q.unit && <span className="font-mono text-ink">{q.unit}</span>}
+            {q.measure && <span className="font-mono text-ink">{q.measure}</span>}
             <button type="submit" disabled={input.trim() === ""} className="rounded-full bg-primary px-5 py-2 font-bold text-on-primary hover:opacity-90 disabled:opacity-40">
               {t("check")}
             </button>

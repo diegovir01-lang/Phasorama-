@@ -352,7 +352,7 @@ describe("pendulum: the laboratory, as the reader sets it up", () => {
   // Built exactly as the web Player builds a run: a preset, then the parameter sliders and the start sliders.
   const play = (preset: string, params: PendulumParams, theta0Deg: number, omega0 = 0): PRun => {
     const p = pendulum.presets[preset]!;
-    const initial = p.initial.map((s, i) => (i === 0 ? [deg(theta0Deg), omega0] : [...s]));
+    const initial = (p.initial ?? [[0, 0]]).map((s, i) => (i === 0 ? [deg(theta0Deg), omega0] : [...s]));
     return pendulum.simulate(parseRunConfig(pendulum, { simId: "pendulum", simVersion: pendulum.version, seed: 0, ...p, params, initial }));
   };
   // Every preset steps the same way, and the damped one runs longest, so its runs bound every other preset's.

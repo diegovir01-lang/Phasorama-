@@ -2,7 +2,7 @@ import { parseRunConfig, type AnySimModule } from "@phasorama/sim-core";
 import { isSimId, registry, type SimId } from "@phasorama/sims";
 import type { MDXComponents } from "mdx/types";
 import type { getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 import { SimPlayer } from "@/components/sim/SimPlayer";
 import type { UnitValues } from "@/content/learn/values";
 import type { Locale, UnitDef } from "@/lib/learn/model";
@@ -11,6 +11,7 @@ import { Figure } from "./figures";
 import { InteractiveGraph } from "./graphs/registry";
 import { FinalAssessment, KnowledgeCheck } from "./KnowledgeCheck";
 import { LabButton } from "./LabButton";
+import { Reveal } from "./Reveal";
 
 type T = Awaited<ReturnType<typeof getTranslations>>;
 
@@ -50,6 +51,28 @@ export function lessonComponents(ctx: LessonContext): MDXComponents {
     const run = sim.simulate(parseRunConfig(sim, { simId: sim.id, simVersion: sim.version, seed: 0, ...p, params: { ...sim.defaults, ...p.params } }));
     return t(`sims.${sim.id}.describe`, sim.describe?.(run, { decimal, digits: 2 }) ?? {});
   };
+  /**
+   * An experiment's observation and explanation, closed until its prediction is answered (ADR-031). `after`
+   * names that prediction, which the experiment asks before it.
+   */
+  const RevealBlock = ({ after, children }: { after: string; children?: ReactNode }) => {
+    question(after);
+    return (
+      <Reveal
+        unit={unit.id}
+        after={after}
+        labels={{
+          show: t("learn.blocks.reveal.show"),
+          hide: t("learn.blocks.reveal.hide"),
+          waiting: t("learn.blocks.reveal.waiting"),
+          opened: t("learn.blocks.reveal.opened"),
+        }}
+      >
+        {children}
+      </Reveal>
+    );
+  };
+
   const player = (preset: string, presets: readonly string[], lab: boolean) => {
     if (!sim || !unit.sim) throw new Error(`${unit.id}: this unit has no simulation`);
     return (
@@ -164,7 +187,12 @@ export function lessonComponents(ctx: LessonContext): MDXComponents {
       if (!unit.sim) throw new Error(`${unit.id}: a laboratory needs a simulation`);
       return <div className="mt-8 scroll-mt-4">{player(unit.sim.preset, unit.sim.presets, true)}</div>;
     },
-    /** One guided experiment: what to set, a prediction to make first, what to observe. */
+    Reveal: RevealBlock,
+    /**
+     * One guided experiment: what to set and a prediction to make first, then the button that loads it, then
+     * what to observe and why, in a <Reveal> that the prediction opens. The Reveal goes last whatever its place
+     * in the source, so the button always sits between the question and its answer.
+     */
     Experiment: ({
       n,
       title,
@@ -185,12 +213,15 @@ export function lessonComponents(ctx: LessonContext): MDXComponents {
       sim.schema.parse({ ...sim.defaults, ...sim.presets[preset]!.params, ...params });
       for (const key of Object.keys(start ?? {}))
         if (!sim.initialControls?.some((c) => c.key === key)) throw new Error(`${unit.id}: experiment ${n} sets an unknown start "${key}"`);
+      const parts = Children.toArray(children);
+      const isReveal = (c: ReactNode) => isValidElement(c) && c.type === RevealBlock;
       return (
         <section className="mt-10 rounded-2xl border border-border p-5 sm:p-6">
           <Label>{t("learn.blocks.experiment", { n })}</Label>
           <h3 className="mt-1 text-lg font-bold">{title}</h3>
-          {children}
+          {parts.filter((c) => !isReveal(c))}
           <LabButton request={{ preset, ...(params ? { params } : {}), ...(start ? { start } : {}) }} label={t("learn.blocks.load")} />
+          {parts.filter(isReveal)}
         </section>
       );
     },

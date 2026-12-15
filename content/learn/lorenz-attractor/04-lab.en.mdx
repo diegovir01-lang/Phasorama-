@@ -14,15 +14,20 @@ Under the controls, the **results** table puts the theory of lessons 2 and 3 bes
 
 <ConceptSection title="Experiments">
 
-Each experiment loads a setup into the laboratory. Make the prediction first, then run it and compare.
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
 
 <Experiment n={1} title="Chaos" preset="butterfly">
 
-The classic parameters, $\rho = 28$, with the two starts <Value of="delta9" /> apart.
+The classic parameters, $\rho = 28$, with the two starts <Value of="delta9" /> apart. Predict first.
 
-- **Predict.** Lesson 2: at $\rho = 28$ every equilibrium is unstable, so the trajectories cannot settle. Lesson 3: the separation should grow exponentially.
+<KnowledgeCheck id="lab-chaos-separation" />
+
+<Reveal after="lab-chaos-separation">
+
 - **Observe.** In the results table, all three equilibria are unstable, λ is about <Value of="rate" />, and |δ| reaches 1 at <Value of="measured9" />. In the log₁₀|δ| plot, a bumpy straight line that levels off.
 - **Explain.** With nothing to settle at, the trajectories wander over the attractor, and on it nearby states separate.
+
+</Reveal>
 
 </Experiment>
 
@@ -32,29 +37,43 @@ The same starts with $\rho = 10$, below $\rho_H$. Predict first.
 
 <KnowledgeCheck id="lab-spiral-separation" />
 
+<Reveal after="lab-spiral-separation">
+
 - **Observe.** Both trajectories spiral into C+, at <Value of="spiralC" />. The results table reports C± stable and a negative growth rate, and the log₁₀|δ| curve falls until it turns into noise at the rounding level of the computer.
 - **Then.** Set $\rho$ to 20 and run it again. The table still says that C± are stable, yet the trajectory crosses between the wings <Value of="switches20" /> times, the last at <Value of="lastSwitch20" />, before it spirals in.
 - **Explain.** Stability is local: C± draw in the states that come close enough, and a state that starts far away may wander for a long time before it does.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={3} title="Rest" preset="rest">
 
-$\rho = 0.5$: heating too weak to start the rolls.
+$\rho = 0.5$: heating too weak to start the rolls. Predict first.
 
-- **Predict.** Lesson 2: below $\rho = 1$ the origin is the only equilibrium, with eigenvalues <Value of="eigRest" />, all negative.
+<KnowledgeCheck id="lab-rest-separation" />
+
+<Reveal after="lab-rest-separation">
+
 - **Observe.** The table shows no wing centers and a stable origin; both trajectories decay to O, and so does their separation.
 - **Explain.** The layer comes to rest: the heat crosses it by conduction alone.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={4} title="Just below the Hopf value" preset="butterfly" params={{ rho: 23 }} start={{ x0: 8.2, y0: 8.2, z0: 22 }}>
 
-$\rho = 23$, a little below $\rho_H =$ <Value of="rhoH" />, with the run starting close to C+.
+$\rho = 23$, a little below $\rho_H =$ <Value of="rhoH" />, with the run starting close to C+. Predict first.
 
-- **Predict.** The real part of the complex pair at C± is negative, but only just: the spiral should close, slowly.
+<KnowledgeCheck id="lab-hopf-below" />
+
+<Reveal after="lab-hopf-below">
+
 - **Observe.** The table gives C± stable with a largest real part just below zero. In the $x$ plot, the oscillation around C+ shrinks, a little with every turn.
 - **Explain.** Near $\rho_H$ the real part is close to zero, so the decay is slow. Far below, at $\rho = 10$, the same spiral closed within a few turns.
+
+</Reveal>
 
 </Experiment>
 
@@ -64,8 +83,12 @@ $\rho = 26$, a little above $\rho_H$, again starting close to C+. Predict first.
 
 <KnowledgeCheck id="lab-hopf-side" />
 
+<Reveal after="lab-hopf-side">
+
 - **Observe.** The table now gives C± unstable, with a largest real part just above zero. In the $x$ plot, the oscillation around C+ grows with every turn.
 - **Explain.** Crossing $\rho_H$ changed the sign of the real part, and with it the direction of the spiral: that is the Hopf bifurcation of lesson 2, seen in a run.
+
+</Reveal>
 
 </Experiment>
 
@@ -75,8 +98,12 @@ The first experiment again, with start B <Value of="delta12" /> from A: a thousa
 
 <KnowledgeCheck id="lab-precision-wait" />
 
+<Reveal after="lab-precision-wait">
+
 - **Observe.** In the table, |δ| now reaches 1 at <Value of="measured12" />, against <Value of="measured9" /> in experiment 1.
 - **Explain.** Three more digits of precision bought <Value of="later" /> of prediction. Try n from −1 to −12 yourself: the figure of lesson 3 collects the twelve results.
+
+</Reveal>
 
 </Experiment>
 

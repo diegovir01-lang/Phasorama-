@@ -586,6 +586,63 @@
 
 # --- Lesson 4: laboratory ------------------------------------------------------------------------------------
 
+- id: lab-chaos-separation
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 1: at $\rho = 28$ the origin and both wing centers are unstable, and B starts
+      {{delta9}} from A. What will the plot of $\log_{10}|\delta|$ show?
+    es: >-
+      Antes de hacer el experimento 1: con $\rho = 28$ el origen y los dos centros de las alas son inestables, y B
+      empieza a {{delta9}} de A. ¿Qué mostrará la gráfica de $\log_{10}|\delta|$?
+  options:
+    - text:
+        en: A rising, roughly straight line that levels off once $|\delta|$ is as large as the attractor.
+        es: Una línea que sube, más o menos recta, y se aplana cuando $|\delta|$ es tan grande como el atractor.
+      correct: true
+      feedback:
+        en: >-
+          Right. On the attractor the separation grows exponentially, so its logarithm climbs along a bumpy straight
+          line, until the two states are as far apart as the attractor allows. Run it: the growth rate fitted to
+          that line is about {{rate}}, and $|\delta|$ reaches 1 at {{measured9}}.
+        es: >-
+          Correcto. En el atractor la separación crece exponencialmente, así que su logaritmo sube por una línea
+          recta con baches, hasta que los dos estados están tan lejos como el atractor permite. Ejecútalo: la tasa
+          de crecimiento ajustada a esa línea es de unos {{rate}}, y $|\delta|$ llega a 1 a los {{measured9}}.
+    - text:
+        en: 'A flat line: {{delta9}} is too small to matter.'
+        es: 'Una línea plana: {{delta9}} es demasiado poco para importar.'
+      feedback:
+        en: >-
+          With every equilibrium unstable, nothing damps small differences: on the attractor they grow
+          exponentially, however small they start. $|\delta|$ reaches 1 at {{measured9}}.
+        es: >-
+          Con todos los equilibrios inestables, nada amortigua las diferencias pequeñas: en el atractor crecen
+          exponencialmente, por pequeñas que empiecen. $|\delta|$ llega a 1 a los {{measured9}}.
+    - text:
+        en: 'A falling line: both trajectories settle at the same wing center.'
+        es: 'Una línea que baja: las dos trayectorias se asientan en el mismo centro de un ala.'
+      feedback:
+        en: >-
+          That happens at $\rho = 10$, in experiment 2, where $C_\pm$ attract. At $\rho = 28$ they are unstable, so
+          the trajectories cannot settle anywhere, and their separation grows.
+        es: >-
+          Eso ocurre con $\rho = 10$, en el experimento 2, donde $C_\pm$ atraen. Con $\rho = 28$ son inestables, así
+          que las trayectorias no pueden asentarse en ningún sitio, y su separación crece.
+    - text:
+        en: A line that keeps rising for as long as the run lasts.
+        es: Una línea que no deja de subir mientras dura la simulación.
+      feedback:
+        en: >-
+          The separation cannot outgrow the attractor, since both trajectories stay on it. It grows exponentially
+          at first, a straight line on this logarithmic plot, and levels off once $|\delta|$ is as large as the
+          wings.
+        es: >-
+          La separación no puede superar el tamaño del atractor, porque las dos trayectorias se quedan en él. Al
+          principio crece exponencialmente, una línea recta en esta gráfica logarítmica, y se aplana cuando
+          $|\delta|$ es tan grande como las alas.
+
 - id: lab-spiral-separation
   kind: prediction
   type: choice
@@ -630,6 +687,99 @@
           Cerca de un equilibrio estable las diferencias pequeñas se encogen, como cualquier desplazamiento pequeño
           respecto a él. Los dos inicios se acercan en espiral al mismo centro, y su separación se encoge con
           ellos.
+
+- id: lab-rest-separation
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 3: at $\rho = 0.5$ the origin is the only equilibrium, with eigenvalues
+      {{eigRest}}. What will the two trajectories and their separation do?
+    es: >-
+      Antes de hacer el experimento 3: con $\rho = 0{,}5$ el origen es el único equilibrio, con valores propios
+      {{eigRest}}. ¿Qué harán las dos trayectorias y su separación?
+  options:
+    - text:
+        en: Both decay to the origin, and their separation shrinks with them.
+        es: Las dos decaen al origen, y su separación se encoge con ellas.
+      correct: true
+      feedback:
+        en: >-
+          Right. All three eigenvalues are negative, so the origin attracts; below $\rho = 1$ it attracts every
+          state, near or far. Both trajectories decay to O, and so does the distance between them: the layer
+          comes to rest.
+        es: >-
+          Correcto. Los tres valores propios son negativos, así que el origen atrae; por debajo de $\rho = 1$ atrae
+          a todos los estados, cercanos o lejanos. Las dos trayectorias decaen a O, y también la distancia entre
+          ellas: la capa queda en reposo.
+    - text:
+        en: Their separation grows, as at $\rho = 28$.
+        es: Su separación crece, como con $\rho = 28$.
+      feedback:
+        en: >-
+          Separations grow when nothing attracts. Here the origin does: its eigenvalues, {{eigRest}}, are all
+          negative, so both trajectories, and their difference, decay to zero.
+        es: >-
+          Las separaciones crecen cuando nada atrae. Aquí el origen sí atrae: sus valores propios, {{eigRest}}, son
+          todos negativos, así que las dos trayectorias, y su diferencia, decaen a cero.
+    - text:
+        en: Both spiral into the wing centers $C_\pm$.
+        es: Las dos se acercan en espiral a los centros de las alas $C_\pm$.
+      feedback:
+        en: >-
+          Below $\rho = 1$ there are no wing centers: $C_\pm$ exist only for $\rho > 1$, when the heating is strong
+          enough to start the rolls. The origin is the only equilibrium, and it attracts.
+        es: >-
+          Por debajo de $\rho = 1$ no hay centros de alas: $C_\pm$ solo existen con $\rho > 1$, cuando el
+          calentamiento basta para poner en marcha los rollos. El origen es el único equilibrio, y atrae.
+
+- id: lab-hopf-below
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 4: $\rho = 23$ is a little below $\rho_H =$ {{rhoH}}, and the run starts close to
+      $C_+$. What will the oscillation of $x$ around $C_+$ do?
+    es: >-
+      Antes de hacer el experimento 4: $\rho = 23$ está un poco por debajo de $\rho_H =$ {{rhoH}}, y la simulación
+      empieza cerca de $C_+$. ¿Qué hará la oscilación de $x$ alrededor de $C_+$?
+  options:
+    - text:
+        en: Shrink, but slowly, a little with every turn.
+        es: Encogerse, pero despacio, un poco en cada vuelta.
+      correct: true
+      feedback:
+        en: >-
+          Right. Below $\rho_H$ the complex pair at $C_\pm$ has a negative real part, so the spiral closes; this
+          close to $\rho_H$ that real part is near zero, so it closes slowly. At $\rho = 10$ the same spiral closed
+          within a few turns.
+        es: >-
+          Correcto. Por debajo de $\rho_H$ el par complejo en $C_\pm$ tiene parte real negativa, así que la espiral
+          se cierra; tan cerca de $\rho_H$ esa parte real es casi cero, así que se cierra despacio. Con
+          $\rho = 10$ la misma espiral se cerraba en pocas vueltas.
+    - text:
+        en: Shrink quickly, within a few turns.
+        es: Encogerse deprisa, en pocas vueltas.
+      feedback:
+        en: >-
+          How fast the spiral closes is set by the real part of the complex pair, and near $\rho_H$ it is close to
+          zero: the oscillation shrinks only a little with every turn. It closed quickly at $\rho = 10$, far below
+          $\rho_H$.
+        es: >-
+          La rapidez con que se cierra la espiral la fija la parte real del par complejo, y cerca de $\rho_H$ es
+          casi cero: la oscilación se encoge solo un poco en cada vuelta. Se cerraba deprisa con $\rho = 10$, muy
+          por debajo de $\rho_H$.
+    - text:
+        en: Grow, because the system is chaotic at $\rho = 28$.
+        es: Crecer, porque el sistema es caótico con $\rho = 28$.
+      feedback:
+        en: >-
+          What happens at 28 says nothing about 23. Below $\rho_H$ the real part of the pair is negative, so
+          states close to $C_+$ spiral in. Experiment 5, just above $\rho_H$, is the one where they spiral out.
+        es: >-
+          Lo que ocurre con 28 no dice nada de 23. Por debajo de $\rho_H$ la parte real del par es negativa, así que
+          los estados cercanos a $C_+$ se acercan en espiral. El experimento 5, justo por encima de $\rho_H$, es
+          aquel en que se alejan.
 
 - id: lab-hopf-side
   kind: prediction

@@ -14,49 +14,68 @@ Under the controls, the **results** table measures the polynomial of the chosen 
 
 <ConceptSection title="Experiments">
 
-Each experiment loads a setup into the laboratory. Make the prediction first, then run it and compare.
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
 
 <Experiment n={1} title="Inside and outside" preset="log">
 
-$\ln(1+x)$ about 0, up to order <Value of="logOrder" />. Its radius of convergence is 1, set by the singularity at $x = -1$.
+$\ln(1+x)$ about 0, up to order <Value of="logOrder" />. Its radius of convergence is 1, set by the singularity at $x = -1$. Predict first.
 
 <KnowledgeCheck id="lab-log-outside" />
 
+<Reveal after="lab-log-outside">
+
 - **Observe.** Inside the band the polynomials close in on the curve, and the error sinks toward the floor of the error panel. Past $x = 1$ they swing away, and the error grows with the order. Move the point $x$ of the results to 1.5: at order <Value of="logOrder" /> the error is about <Value of="logError20At15" />; set $n$ to 1 and it drops to <Value of="logError1At15" />.
 - **Explain.** Outside the interval the terms $x^k/k$ grow, so each one added moves the polynomial farther from the function.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={2} title="A guaranteed number of digits" preset="log" params={{ order: 16 }}>
 
-The worked example of lesson 2, run: $\ln 1.5$ from the polynomial of order <Value of="nNeeded" />, with the results at $x = 0.5$, where the point starts.
+The worked example of lesson 2, run: $\ln 1.5$ from the polynomial of order <Value of="nNeeded" />, with the results at $x = 0.5$, where the point starts. Predict first.
 
-- **Predict.** Lesson 2: at this order the bound is below $5 \times 10^{-7}$, so the polynomial is guaranteed six correct decimals.
-- **Observe.** The results give a bound of <Value of="boundAt" /> and a true error of <Value of="errorAt" />. Now set $n$ to <Value of="nBefore" />: the bound rises to <Value of="boundBefore" />, and the true error to <Value of="errorBefore" />, above the target this time.
+<KnowledgeCheck id="lab-guaranteed-digits" />
+
+<Reveal after="lab-guaranteed-digits">
+
+- **Observe.** The results give a bound of <Value of="boundAt" /> and a true error of <Value of="errorAt" />. Now set $n$ to <Value of="nBefore" />: the bound rises to <Value of="boundBefore" />, and the true error to <Value of="errorBefore" />, above the target of $5 \times 10^{-7}$ this time.
 - **Explain.** Near the center the bound is tight: it overestimates the error, but not by much. Whether one order fewer would also do, only the true error can say.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={3} title="When the bound gives up" preset="log">
 
-The same series, now on the other side of the center.
+The same series, now on the other side of the center. Predict first.
 
-- **Predict.** Lesson 3: left of $x = -1/2$, Lagrange's bound grows with the order although the series converges.
+<KnowledgeCheck id="lab-bound-far" />
+
+<Reveal after="lab-bound-far">
+
 - **Observe.** Move the point $x$ to −0.6. At order <Value of="logOrder" /> the results give a bound of <Value of="farBound" />, while the true error is <Value of="farError" />. Lower the order and watch the bound shrink as the true error grows.
 
 <KnowledgeCheck id="lab-bound-gives-up" />
 
 - **Explain.** The bound charges every point with the largest derivative between −0.6 and 0, which is reached at −0.6 itself. The true error is set by the terms of the series, which shrink like $0.6^k$.
 
+</Reveal>
+
 </Experiment>
 
 <Experiment n={4} title="Singularities you cannot see" preset="arctan">
 
-$\arctan x$ about 0, a function that is smooth on the whole real line.
+$\arctan x$ about 0, a function that is smooth on the whole real line. Predict first.
 
-- **Predict.** Lesson 3: the singularities at $\pm i$ set $R = 1$, so the polynomials should fail past $|x| = 1$, just as the logarithm's did past $x = 1$.
+<KnowledgeCheck id="lab-arctan-edge" />
+
+<Reveal after="lab-arctan-edge">
+
 - **Observe.** The band ends at $\pm 1$, and in the complex plane the circle reaches the two crosses at $\pm i$. Move the point $x$ to 1.5: the results say it is outside the interval, and raising the order makes the error larger, not smaller, although the curve of $\arctan x$ shows nothing special there.
 - **Explain.** The series stops where a disc around the center meets the nearest singularity, and here that singularity is off the real line.
+
+</Reveal>
 
 </Experiment>
 
@@ -66,18 +85,27 @@ The same function, with the center moved to $a = 0.5$. Predict first.
 
 <KnowledgeCheck id="lab-arctan-center" />
 
+<Reveal after="lab-arctan-center">
+
 - **Observe.** The distance to $\pm i$ becomes $\sqrt{1 + a^2} =$ <Value of="atanR" />, and the band now runs from <Value of="atanFrom" /> to <Value of="atanTo" />: it moved with the center and widened. The results show the same radius.
 - **Explain.** The singularities stayed where they were, but the center moved: the radius is the distance between them.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={6} title="No singularity at all" preset="sine">
 
-$\sin x$ about 0, up to order 15.
+$\sin x$ about 0, up to order 15. Predict first.
 
-- **Predict.** The sine has no singularity, so its series should converge for every $x$, however far from 0.
+<KnowledgeCheck id="lab-sine-everywhere" />
+
+<Reveal after="lab-sine-everywhere">
+
 - **Observe.** The band covers the whole plot, and the complex plane reports no singularity. Far from 0 the polynomials need many terms, but they catch up everywhere, eventually: at $x = 1$, where the point starts, order 15 is already within <Value of="sineError" />.
 - **Explain.** The terms $x^k/k!$ may grow for a while, but the factorial always wins.
+
+</Reveal>
 
 </Experiment>
 

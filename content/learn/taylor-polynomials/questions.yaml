@@ -442,6 +442,100 @@
           No lo están: en $x = 1{,}5$ el error es {{logError1At15}} para $T_1$ y {{logError20At15}} para $T_{20}$.
           Fuera del intervalo cada término nuevo empeora las cosas.
 
+- id: lab-guaranteed-digits
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 2: at order {{nNeeded}}, Lagrange's bound for $\ln(1+x)$ at $x = 0.5$ is below
+      $5 \times 10^{-7}$. What will the true error $|f(x) - T_n(x)|$ be?
+    es: >-
+      Antes de hacer el experimento 2: en orden {{nNeeded}}, la cota de Lagrange para $\ln(1+x)$ en $x = 0{,}5$ está
+      por debajo de $5 \times 10^{-7}$. ¿Cuál será el error real $|f(x) - T_n(x)|$?
+  options:
+    - text:
+        en: At most the bound, so at least six decimals are right.
+        es: Como mucho la cota, así que al menos seis decimales son correctos.
+      correct: true
+      feedback:
+        en: >-
+          Right. The bound is a guaranteed ceiling: the true error can be smaller, never larger. Run it: the results
+          give a bound of {{boundAt}} and a true error of {{errorAt}}.
+        es: >-
+          Correcto. La cota es un techo garantizado: el error real puede ser menor, nunca mayor. Ejecútalo: los
+          resultados dan una cota de {{boundAt}} y un error real de {{errorAt}}.
+    - text:
+        en: Exactly the bound.
+        es: Exactamente la cota.
+      feedback:
+        en: >-
+          The bound replaces the unknown $f^{(n+1)}(\xi)$ by its largest size between the center and $x$, so it is a
+          ceiling for the error, not the error itself. Here the true error is {{errorAt}}, below the bound of
+          {{boundAt}}.
+        es: >-
+          La cota reemplaza la desconocida $f^{(n+1)}(\xi)$ por su mayor tamaño entre el centro y $x$, así que es un
+          techo para el error, no el error mismo. Aquí el error real es {{errorAt}}, por debajo de la cota de
+          {{boundAt}}.
+    - text:
+        en: 'Possibly above the bound: the bound is only an estimate.'
+        es: 'Quizá por encima de la cota: la cota es solo una estimación.'
+      feedback:
+        en: >-
+          Lagrange's bound is a guarantee, not an estimate. The remainder equals $f^{(n+1)}(\xi)\,x^{n+1}/(n+1)!$ for
+          some $\xi$ between 0 and $x$, and the bound takes the largest value that expression can have there. The
+          true error, {{errorAt}}, is below it.
+        es: >-
+          La cota de Lagrange es una garantía, no una estimación. El resto es igual a $f^{(n+1)}(\xi)\,x^{n+1}/(n+1)!$
+          para algún $\xi$ entre 0 y $x$, y la cota toma el mayor valor que esa expresión puede tener ahí. El error
+          real, {{errorAt}}, queda por debajo.
+
+- id: lab-bound-far
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 3: at $x = -0.6$, inside the interval of convergence of $\ln(1+x)$, you raise the
+      order of the polynomial. What do the true error and Lagrange's bound do?
+    es: >-
+      Antes de hacer el experimento 3: en $x = -0{,}6$, dentro del intervalo de convergencia de $\ln(1+x)$, subes el
+      orden del polinomio. ¿Qué hacen el error real y la cota de Lagrange?
+  options:
+    - text:
+        en: The true error shrinks, while the bound grows.
+        es: El error real se encoge, mientras que la cota crece.
+      correct: true
+      feedback:
+        en: >-
+          Right. The series converges at $-0.6$, so the true error shrinks with every term. The bound for
+          $\ln(1+x)$ is $\big(|x|/(1+x)\big)^{n+1}/(n+1)$, which grows with $n$ as soon as $|x| > 1 + x$, that is
+          left of $x = -1/2$.
+        es: >-
+          Correcto. La serie converge en $-0{,}6$, así que el error real se encoge con cada término. La cota para
+          $\ln(1+x)$ es $\big(|x|/(1+x)\big)^{n+1}/(n+1)$, que crece con $n$ en cuanto $|x| > 1 + x$, es decir, a la
+          izquierda de $x = -1/2$.
+    - text:
+        en: Both shrink, since $-0.6$ is inside the interval.
+        es: Los dos se encogen, ya que $-0{,}6$ está dentro del intervalo.
+      feedback:
+        en: >-
+          The true error does shrink. The bound does not: it uses the largest derivative between $-0.6$ and 0, and
+          for $\ln(1+x)$ that makes it $\big(|x|/(1+x)\big)^{n+1}/(n+1)$, which grows with $n$ left of
+          $x = -1/2$.
+        es: >-
+          El error real sí se encoge. La cota no: usa la mayor derivada entre $-0{,}6$ y 0, y para $\ln(1+x)$ eso la
+          convierte en $\big(|x|/(1+x)\big)^{n+1}/(n+1)$, que crece con $n$ a la izquierda de $x = -1/2$.
+    - text:
+        en: 'Both grow: the series diverges there.'
+        es: 'Los dos crecen: la serie diverge ahí.'
+      feedback:
+        en: >-
+          $-0.6$ is inside the interval, $|x| < 1$, so the series converges and the true error shrinks. Only the
+          bound grows: it is a ceiling, and left of $x = -1/2$ one too loose to show the convergence.
+        es: >-
+          $-0{,}6$ está dentro del intervalo, $|x| < 1$, así que la serie converge y el error real se encoge. Solo
+          crece la cota: es un techo, y a la izquierda de $x = -1/2$ uno demasiado holgado para mostrar la
+          convergencia.
+
 - id: lab-bound-gives-up
   kind: interpretation
   type: choice
@@ -487,8 +581,55 @@
           Los dos están bien. La cota es un techo garantizado, y aquí uno muy holgado: usa la mayor derivada entre
           $-0{,}6$ y 0, en $-0{,}6$. El error real, {{farError}}, está muy por debajo.
 
+- id: lab-arctan-edge
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 4: $\arctan x$ is smooth on the whole real line. Where will its Taylor polynomials
+      about 0 stop closing in on it as the order grows?
+    es: >-
+      Antes de hacer el experimento 4: $\arctan x$ es suave en toda la recta real. ¿Dónde dejarán sus polinomios de
+      Taylor alrededor de 0 de acercarse a ella al subir el orden?
+  options:
+    - text:
+        en: Past $|x| = 1$, because of the singularities at $\pm i$.
+        es: Más allá de $|x| = 1$, por las singularidades en $\pm i$.
+      correct: true
+      feedback:
+        en: >-
+          Right. Its derivative, $1/(1 + x^2)$, blows up at $x = \pm i$, at distance 1 from the center. A series
+          converges in the largest disc around its center that holds no singularity, and on the real line that
+          disc is the interval $(-1, 1)$.
+        es: >-
+          Correcto. Su derivada, $1/(1 + x^2)$, se dispara en $x = \pm i$, a distancia 1 del centro. Una serie
+          converge en el mayor disco alrededor de su centro que no contiene singularidades, y en la recta real ese
+          disco es el intervalo $(-1, 1)$.
+    - text:
+        en: 'Nowhere: a function smooth on the whole line has a series that converges everywhere.'
+        es: 'En ningún sitio: una función suave en toda la recta tiene una serie que converge en todas partes.'
+      feedback:
+        en: >-
+          Smoothness on the real line is not enough. The radius is set by singularities anywhere in the complex
+          plane, and $\arctan$ has two, at $\pm i$, at distance 1 from 0: the series converges only for $|x| < 1$.
+        es: >-
+          La suavidad en la recta real no basta. El radio lo fijan las singularidades en cualquier punto del plano
+          complejo, y $\arctan$ tiene dos, en $\pm i$, a distancia 1 de 0: la serie solo converge para $|x| < 1$.
+    - text:
+        en: Past $|x| = \pi/2$, where $\arctan x$ levels off.
+        es: Más allá de $|x| = \pi/2$, donde $\arctan x$ se aplana.
+      feedback:
+        en: >-
+          $\pi/2$ is the height $\arctan x$ approaches, not a place on the $x$ axis, and nothing about the curve
+          stops the series. Its singularities do: they sit at $\pm i$, at distance 1, so the polynomials fail past
+          $|x| = 1$.
+        es: >-
+          $\pi/2$ es la altura a la que se acerca $\arctan x$, no un lugar del eje $x$, y nada de la curva detiene
+          la serie. Sí la detienen sus singularidades: están en $\pm i$, a distancia 1, así que los polinomios
+          fallan más allá de $|x| = 1$.
+
 - id: lab-arctan-center
-  kind: problem
+  kind: prediction
   type: numeric
   prompt:
     en: >-
@@ -525,6 +666,50 @@
   solution:
     en: $R = |0.5 - i| = \sqrt{0.5^2 + 1} =$ {{atanR}}, and the right end is $a + R =$ {{atanTo}}.
     es: $R = |0{,}5 - i| = \sqrt{0{,}5^2 + 1} =$ {{atanR}}, y el extremo derecho es $a + R =$ {{atanTo}}.
+
+- id: lab-sine-everywhere
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 6: the sine has no singularity anywhere in the complex plane. How far from 0 will
+      its Taylor polynomials close in on it as the order grows?
+    es: >-
+      Antes de hacer el experimento 6: el seno no tiene ninguna singularidad en el plano complejo. ¿Hasta qué
+      distancia de 0 se acercarán a él sus polinomios de Taylor al subir el orden?
+  options:
+    - text:
+        en: At every $x$, however far from 0.
+        es: En todo $x$, por lejos de 0 que esté.
+      correct: true
+      feedback:
+        en: >-
+          Right. With no singularity, the disc of convergence has no edge: $R = \infty$. Far from 0 the polynomials
+          need many terms, because $x^k/k!$ grows for a while before the factorial wins, but they get there.
+        es: >-
+          Correcto. Sin singularidades, el disco de convergencia no tiene borde: $R = \infty$. Lejos de 0 los
+          polinomios necesitan muchos términos, porque $x^k/k!$ crece durante un tiempo antes de que gane el
+          factorial, pero llegan.
+    - text:
+        en: Only for $|x| < \pi$, before the sine repeats.
+        es: Solo para $|x| < \pi$, antes de que el seno se repita.
+      feedback:
+        en: >-
+          Periodicity does not limit a series; only singularities do, and the sine has none. The series converges
+          at every $x$, though far from 0 it needs many terms.
+        es: >-
+          La periodicidad no limita una serie; solo lo hacen las singularidades, y el seno no tiene ninguna. La serie
+          converge en todo $x$, aunque lejos de 0 necesita muchos términos.
+    - text:
+        en: Only for $|x| < 1$, like $\ln(1+x)$ and $\arctan x$.
+        es: Solo para $|x| < 1$, como $\ln(1+x)$ y $\arctan x$.
+      feedback:
+        en: >-
+          Those radii come from singularities at distance 1 from the center, at $-1$ and at $\pm i$. The sine has
+          none, so its series converges at every $x$.
+        es: >-
+          Esos radios vienen de singularidades a distancia 1 del centro, en $-1$ y en $\pm i$. El seno no tiene
+          ninguna, así que su serie converge en todo $x$.
 
 # --- Final assessment ----------------------------------------------------------------------------------------
 

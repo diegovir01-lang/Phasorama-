@@ -690,6 +690,64 @@
 
 # --- Lesson 5: laboratory ---------------------------------------------------------------------------------
 
+- id: lab-small-swing
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 1: a pendulum 1 m long is released from rest at 10°, and the small-angle formula
+      gives $T_0 =$ {{T0}}. What period should the laboratory measure?
+    es: >-
+      Antes de hacer el experimento 1: un péndulo de 1 m se suelta desde el reposo a 10°, y la fórmula de ángulo
+      pequeño da $T_0 =$ {{T0}}. ¿Qué período debería medir el laboratorio?
+  options:
+    - text:
+        en: A little longer than $T_0$, by less than 1%.
+        es: Un poco más largo que $T_0$, menos de un 1 % más.
+      correct: true
+      feedback:
+        en: >-
+          Right. At 10° the real pull, $mg\sin\theta$, is only slightly weaker than the twin's $mg\theta$, so the
+          real pendulum is only slightly slower: lesson 4's exact period is {{T10}}, {{error10}} longer than $T_0$.
+          Run it and compare the measured period with that number.
+        es: >-
+          Correcto. A 10° el tirón real, $mg\operatorname{sen}\theta$, es apenas más débil que el $mg\theta$ del
+          gemelo, así que el péndulo real es apenas más lento: el período exacto de la lección 4 es {{T10}}, un
+          {{error10}} más que $T_0$. Haz el experimento y compara el período medido con ese número.
+    - text:
+        en: Exactly $T_0$, because 10° is a small angle.
+        es: Exactamente $T_0$, porque 10° es un ángulo pequeño.
+      feedback:
+        en: >-
+          $T_0$ comes from replacing $\sin\theta$ by $\theta$, which is never exact: at 10°, $\theta$ is already
+          {{sinError10}} larger than $\sin\theta$. The real pull is a little weaker, so the period is a little
+          longer: {{T10}}, {{error10}} more than $T_0$. Small, but the laboratory measures it.
+        es: >-
+          $T_0$ sale de cambiar $\operatorname{sen}\theta$ por $\theta$, y eso nunca es exacto: a 10°, $\theta$ ya
+          es un {{sinError10}} mayor que $\operatorname{sen}\theta$. El tirón real es un poco más débil, así que el
+          período es un poco más largo: {{T10}}, un {{error10}} más que $T_0$. Poco, pero el laboratorio lo mide.
+    - text:
+        en: A little shorter than $T_0$.
+        es: Un poco más corto que $T_0$.
+      feedback:
+        en: >-
+          The real restoring force, $mg\sin\theta$, is weaker than the linear model's $mg\theta$, never stronger,
+          so the real pendulum is the slower of the two: its period is {{T10}}, {{error10}} longer than $T_0$.
+        es: >-
+          La fuerza restauradora real, $mg\operatorname{sen}\theta$, es más débil que la $mg\theta$ del modelo
+          lineal, nunca más fuerte, así que el péndulo real es el más lento de los dos: su período es {{T10}}, un
+          {{error10}} más que $T_0$.
+    - text:
+        en: About 10% longer, since the amplitude is 10°.
+        es: Un 10 % más largo, más o menos, ya que la amplitud es de 10°.
+      feedback:
+        en: >-
+          The excess grows roughly as $\theta_0^2/16$, with $\theta_0$ in radians, so at 10° it stays well under
+          1%: the exact period is {{T10}}, {{error10}} longer than $T_0$.
+        es: >-
+          El exceso crece más o menos como $\theta_0^2/16$, con $\theta_0$ en radianes, así que a 10° queda muy
+          por debajo del 1 %: el período exacto es {{T10}}, un {{error10}} más que $T_0$.
+
 - id: lab-four-meters
   kind: prediction
   type: numeric
@@ -724,6 +782,110 @@
     es: >-
       $T_0 = 2\pi\sqrt{L/g}$ con $L = 4\ \mathrm{m}$ da {{T0FourMetres}}: el período de 1 m, {{T0}}, por
       $\sqrt4 = 2$.
+
+- id: lab-moon-ratio
+  kind: prediction
+  type: numeric
+  prompt:
+    en: >-
+      Before you run experiment 3: the same 1 m pendulum goes to the Moon, where $g =$ {{gMoon}} instead of
+      {{g}}. How many times its period on Earth should its period there be?
+    es: >-
+      Antes de hacer el experimento 3: el mismo péndulo de 1 m va a la Luna, donde $g =$ {{gMoon}} en lugar de
+      {{g}}. ¿Cuántas veces su período en la Tierra debería ser allí su período?
+  answer: moonRatio
+  correct:
+    en: >-
+      Right: only $g$ changes, and $T_0 = 2\pi\sqrt{L/g}$ goes as $1/\sqrt{g}$, so the period is
+      $\sqrt{g_\text{Earth}/g_\text{Moon}} =$ {{moonRatio}} times longer: {{T0Moon}} instead of {{T0}}. Now run
+      it and compare with the period the laboratory measures.
+    es: >-
+      Correcto: solo cambia $g$, y $T_0 = 2\pi\sqrt{L/g}$ va como $1/\sqrt{g}$, así que el período es
+      $\sqrt{g_\text{Tierra}/g_\text{Luna}} =$ {{moonRatio}} veces más largo: {{T0Moon}} en vez de {{T0}}. Ahora
+      haz el experimento y compáralo con el período que mide el laboratorio.
+  mistakes:
+    - answer: moonGRatioMistake
+      feedback:
+        en: >-
+          That is the ratio of the two gravities, as if $T \propto 1/g$. The period goes as $1/\sqrt{g}$: the
+          factor is the square root of that ratio.
+        es: >-
+          Ese es el cociente de las dos gravedades, como si $T \propto 1/g$. El período va como $1/\sqrt{g}$: el
+          factor es la raíz cuadrada de ese cociente.
+    - answer: moonInverseMistake
+      feedback:
+        en: >-
+          That makes the period shorter on the Moon. Weaker gravity pulls the bob back more gently, so it swings
+          more slowly: the period grows when $g$ shrinks.
+        es: >-
+          Eso hace el período más corto en la Luna. Una gravedad más débil devuelve la masa con más suavidad, así
+          que oscila más despacio: el período crece cuando $g$ disminuye.
+  hint:
+    en: In $T_0 = 2\pi\sqrt{L/g}$ only $g$ changes, and it sits under a square root, in the denominator.
+    es: En $T_0 = 2\pi\sqrt{L/g}$ solo cambia $g$, y está bajo una raíz cuadrada, en el denominador.
+  solution:
+    en: >-
+      $T_\text{Moon}/T_\text{Earth} = \sqrt{g_\text{Earth}/g_\text{Moon}} =$ {{moonRatio}}: the Earth's {{T0}}
+      becomes {{T0Moon}}.
+    es: >-
+      $T_\text{Luna}/T_\text{Tierra} = \sqrt{g_\text{Tierra}/g_\text{Luna}} =$ {{moonRatio}}: los {{T0}} de la
+      Tierra pasan a ser {{T0Moon}}.
+
+- id: lab-ninety-degrees
+  kind: prediction
+  type: numeric
+  prompt:
+    en: >-
+      Before you run experiment 4: released from rest at 90°, the pendulum has the exact period
+      $T = 4\sqrt{L/g}\,K(m)$, with $m = \sin^2 45^\circ = 1/2$ and $K(1/2) =$ {{K90}}. How many times $T_0$ is
+      that? Give the ratio $T/T_0$.
+    es: >-
+      Antes de hacer el experimento 4: soltado desde el reposo a 90°, el péndulo tiene el período exacto
+      $T = 4\sqrt{L/g}\,K(m)$, con $m = \operatorname{sen}^2 45^\circ = 1/2$ y $K(1/2) =$ {{K90}}. ¿Cuántas veces
+      $T_0$ es eso? Da el cociente $T/T_0$.
+  answer: ratio90
+  correct:
+    en: >-
+      Right: $T/T_0 = 4K(m)/2\pi = 2K(1/2)/\pi =$ {{ratio90}}, whatever the length and the gravity. On Earth, with
+      $L = 1$ m, that is {{T90}} instead of {{T0}}.
+    es: >-
+      Correcto: $T/T_0 = 4K(m)/2\pi = 2K(1/2)/\pi =$ {{ratio90}}, sean cuales sean la longitud y la gravedad. En la
+      Tierra, con $L = 1$ m, son {{T90}} en vez de {{T0}}.
+  mistakes:
+    - answer: ratio90SeriesMistake
+      feedback:
+        en: >-
+          That is the series cut after its first correction, $1 + \theta_0^2/16$. At 90° the terms it leaves out
+          are no longer small; the exact ratio is $4K(m)/2\pi$.
+        es: >-
+          Esa es la serie cortada tras su primera corrección, $1 + \theta_0^2/16$. A 90° los términos que deja
+          fuera ya no son pequeños; el cociente exacto es $4K(m)/2\pi$.
+    - answer: ratioSmallAngleMistake
+      feedback:
+        en: >-
+          A ratio of 1 means no change from $T_0$, which holds only for small swings. At 90° the pull near the top
+          is much weaker than the linear model's, and the period is clearly longer.
+        es: >-
+          Un cociente de 1 significa que no cambia respecto a $T_0$, y eso solo vale para oscilaciones pequeñas. A
+          90° el tirón cerca de arriba es mucho más débil que el del modelo lineal, y el período es claramente más
+          largo.
+    - answer: ratio90NoFourMistake
+      feedback:
+        en: >-
+          You left out the factor 4. $K(m)$ covers a quarter of a swing, from the bottom to the turning point; a
+          full period is four quarters.
+        es: >-
+          Dejaste fuera el factor 4. $K(m)$ cubre un cuarto de oscilación, desde abajo hasta el punto de retorno; un
+          período completo son cuatro cuartos.
+  hint:
+    en: Divide $T = 4\sqrt{L/g}\,K(m)$ by $T_0 = 2\pi\sqrt{L/g}$; the $\sqrt{L/g}$ cancels.
+    es: Divide $T = 4\sqrt{L/g}\,K(m)$ entre $T_0 = 2\pi\sqrt{L/g}$; la $\sqrt{L/g}$ se cancela.
+  solution:
+    en: >-
+      $T/T_0 = 4\sqrt{L/g}\,K(m)\big/\,2\pi\sqrt{L/g} = 2K(1/2)/\pi$, and with $K(1/2) =$ {{K90}} that is
+      {{ratio90}}.
+    es: >-
+      $T/T_0 = 4\sqrt{L/g}\,K(m)\big/\,2\pi\sqrt{L/g} = 2K(1/2)/\pi$, y con $K(1/2) =$ {{K90}} da {{ratio90}}.
 
 - id: lab-swing-or-spin
   kind: prediction
@@ -782,7 +944,7 @@
           tiempo infinito en llegar. {{push2}} es más que eso: la masa pasa por arriba todavía en movimiento.
 
 - id: lab-damped-twin
-  kind: interpretation
+  kind: prediction
   type: choice
   prompt:
     en: In experiment 6 the damping is $\gamma =$ {{dampedGamma}}. How does damping change the period of the small-angle twin?

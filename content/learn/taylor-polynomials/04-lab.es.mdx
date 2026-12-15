@@ -14,49 +14,68 @@ Bajo los controles, la tabla de **resultados** mide el polinomio del orden elegi
 
 <ConceptSection title="Experimentos">
 
-Cada experimento carga una configuración en el laboratorio. Haz primero la predicción; luego ejecútalo y compara.
+Cada experimento empieza con una predicción. Respóndela; después carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
 
 <Experiment n={1} title="Dentro y fuera" preset="log">
 
-$\ln(1+x)$ alrededor de 0, hasta el orden <Value of="logOrder" />. Su radio de convergencia es 1, fijado por la singularidad en $x = -1$.
+$\ln(1+x)$ alrededor de 0, hasta el orden <Value of="logOrder" />. Su radio de convergencia es 1, fijado por la singularidad en $x = -1$. Predice primero.
 
 <KnowledgeCheck id="lab-log-outside" />
 
+<Reveal after="lab-log-outside">
+
 - **Observa.** Dentro de la franja los polinomios se acercan a la curva, y el error baja hacia el piso del panel del error. Pasado $x = 1$ se alejan, y el error crece con el orden. Mueve el punto $x$ de los resultados a 1,5: con orden <Value of="logOrder" /> el error es de unos <Value of="logError20At15" />; pon $n$ en 1 y baja a <Value of="logError1At15" />.
 - **Explica.** Fuera del intervalo los términos $x^k/k$ crecen, así que cada uno que se agrega aleja más el polinomio de la función.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={2} title="Un número garantizado de dígitos" preset="log" params={{ order: 16 }}>
 
-El ejemplo resuelto de la lección 2, ejecutado: $\ln 1{,}5$ a partir del polinomio de orden <Value of="nNeeded" />, con los resultados en $x = 0{,}5$, donde empieza el punto.
+El ejemplo resuelto de la lección 2, ejecutado: $\ln 1{,}5$ a partir del polinomio de orden <Value of="nNeeded" />, con los resultados en $x = 0{,}5$, donde empieza el punto. Predice primero.
 
-- **Predice.** Lección 2: con este orden la cota es menor que $5 \times 10^{-7}$, así que el polinomio tiene garantizados seis decimales correctos.
-- **Observa.** Los resultados dan una cota de <Value of="boundAt" /> y un error real de <Value of="errorAt" />. Ahora pon $n$ en <Value of="nBefore" />: la cota sube a <Value of="boundBefore" />, y el error real a <Value of="errorBefore" />, esta vez por encima del objetivo.
+<KnowledgeCheck id="lab-guaranteed-digits" />
+
+<Reveal after="lab-guaranteed-digits">
+
+- **Observa.** Los resultados dan una cota de <Value of="boundAt" /> y un error real de <Value of="errorAt" />. Ahora pon $n$ en <Value of="nBefore" />: la cota sube a <Value of="boundBefore" />, y el error real a <Value of="errorBefore" />, esta vez por encima del objetivo de $5 \times 10^{-7}$.
 - **Explica.** Cerca del centro la cota es ajustada: sobrestima el error, pero no por mucho. Si un orden menos también serviría, solo el error real puede decirlo.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={3} title="Cuando la cota se rinde" preset="log">
 
-La misma serie, ahora al otro lado del centro.
+La misma serie, ahora al otro lado del centro. Predice primero.
 
-- **Predice.** Lección 3: a la izquierda de $x = -1/2$, la cota de Lagrange crece con el orden aunque la serie converge.
+<KnowledgeCheck id="lab-bound-far" />
+
+<Reveal after="lab-bound-far">
+
 - **Observa.** Mueve el punto $x$ a −0,6. Con orden <Value of="logOrder" /> los resultados dan una cota de <Value of="farBound" />, mientras que el error real es <Value of="farError" />. Baja el orden y mira cómo la cota se achica mientras el error real crece.
 
 <KnowledgeCheck id="lab-bound-gives-up" />
 
 - **Explica.** La cota le cobra a cada punto la mayor derivada entre −0,6 y 0, que se alcanza en el propio −0,6. El error real lo fijan los términos de la serie, que se achican como $0{,}6^k$.
 
+</Reveal>
+
 </Experiment>
 
 <Experiment n={4} title="Singularidades que no se ven" preset="arctan">
 
-$\arctan x$ alrededor de 0, una función suave en toda la recta real.
+$\arctan x$ alrededor de 0, una función suave en toda la recta real. Predice primero.
 
-- **Predice.** Lección 3: las singularidades en $\pm i$ fijan $R = 1$, así que los polinomios deberían fallar pasado $|x| = 1$, igual que los del logaritmo pasado $x = 1$.
+<KnowledgeCheck id="lab-arctan-edge" />
+
+<Reveal after="lab-arctan-edge">
+
 - **Observa.** La franja termina en $\pm 1$, y en el plano complejo el círculo llega a las dos cruces en $\pm i$. Mueve el punto $x$ a 1,5: los resultados dicen que está fuera del intervalo, y subir el orden hace el error más grande, no más chico, aunque la curva de $\arctan x$ no muestra nada especial ahí.
 - **Explica.** La serie se detiene donde un disco alrededor del centro encuentra la singularidad más cercana, y aquí esa singularidad está fuera de la recta real.
+
+</Reveal>
 
 </Experiment>
 
@@ -66,18 +85,27 @@ La misma función, con el centro movido a $a = 0{,}5$. Predice primero.
 
 <KnowledgeCheck id="lab-arctan-center" />
 
+<Reveal after="lab-arctan-center">
+
 - **Observa.** La distancia a $\pm i$ pasa a ser $\sqrt{1 + a^2} =$ <Value of="atanR" />, y la franja ahora va de <Value of="atanFrom" /> a <Value of="atanTo" />: se movió con el centro y se ensanchó. Los resultados muestran el mismo radio.
 - **Explica.** Las singularidades se quedaron donde estaban, pero el centro se movió: el radio es la distancia entre ellos.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={6} title="Ninguna singularidad" preset="sine">
 
-$\operatorname{sen} x$ alrededor de 0, hasta el orden 15.
+$\operatorname{sen} x$ alrededor de 0, hasta el orden 15. Predice primero.
 
-- **Predice.** El seno no tiene singularidades, así que su serie debería converger para todo $x$, por lejos que esté de 0.
+<KnowledgeCheck id="lab-sine-everywhere" />
+
+<Reveal after="lab-sine-everywhere">
+
 - **Observa.** La franja cubre todo el gráfico, y el plano complejo no indica ninguna singularidad. Lejos de 0 los polinomios necesitan muchos términos, pero terminan alcanzando a la función en todas partes: en $x = 1$, donde empieza el punto, el orden 15 ya está a menos de <Value of="sineError" />.
 - **Explica.** Los términos $x^k/k!$ pueden crecer un rato, pero el factorial siempre gana.
+
+</Reveal>
 
 </Experiment>
 

@@ -16,15 +16,20 @@ Bajo los controles, la tabla de **resultados** pone cada predicción de la teor�
 
 <ConceptSection title="Experimentos">
 
-Cada experimento carga una configuración en el laboratorio. Haz primero la predicción; después ejecútalo y compara.
+Cada experimento empieza con una predicción. Respóndela; después carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
 
 <Experiment n={1} title="Una oscilación pequeña" preset="small">
 
-Un péndulo de 1 m soltado desde el reposo a 10°.
+Un péndulo de 1 m soltado desde el reposo a 10°. Predice primero.
 
-- **Predice.** La lección 3 da $T_0 =$ <Value of="T0" />. La lección 4 dice que el período exacto es un <Value of="error10" /> más largo: <Value of="T10" />.
-- **Observa.** Compara el período medido con el exacto en la tabla de resultados, y mira los dos péndulos: durante los <Value of="smallRun" /> de la simulación, el gemelo apenas se aleja del real.
+<KnowledgeCheck id="lab-small-swing" />
+
+<Reveal after="lab-small-swing">
+
+- **Observa.** La tabla de resultados da $T_0 =$ <Value of="T0" /> y el período exacto, <Value of="T10" />, un <Value of="error10" /> más largo: compara con ellos el período medido. Mira también los dos péndulos: durante los <Value of="smallRun" /> de la simulación, el gemelo apenas se aleja del real.
 - **Explica.** A 10° la aproximación $\operatorname{sen}\theta \approx \theta$ es tan buena que cuesta distinguir los dos modelos. Este es el régimen de un reloj de péndulo.
+
+</Reveal>
 
 </Experiment>
 
@@ -34,28 +39,42 @@ La misma oscilación con un hilo de 4 m. Predice primero.
 
 <KnowledgeCheck id="lab-four-meters" />
 
+<Reveal after="lab-four-meters">
+
 - **Observa.** El período medido en la tabla de resultados, frente a tu predicción.
 - **Explica.** $T_0 \propto \sqrt{L}$: cuatro veces la longitud, el doble de período. La masa nunca intervino, y el laboratorio ni siquiera la pide.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={3} title="En la Luna" preset="small" params={{ g: 1.62 }}>
 
-El péndulo de 1 m donde $g =$ <Value of="gMoon" />.
+El péndulo de 1 m donde $g =$ <Value of="gMoon" />. Predice primero.
 
-- **Predice.** En la lección 4 encontraste $T_0 =$ <Value of="T0Moon" />, <Value of="moonRatio" /> veces el de la Tierra.
-- **Observa.** Compara el período medido con esa predicción. Después sube $g$ con su control y mira cómo se acorta el período.
+<KnowledgeCheck id="lab-moon-ratio" />
+
+<Reveal after="lab-moon-ratio">
+
+- **Observa.** La tabla de resultados da $T_0 =$ <Value of="T0Moon" />, <Value of="moonRatio" /> veces el de la Tierra: compara con él el período medido. Después sube $g$ con su control y mira cómo se acorta el período.
 - **Explica.** Un tirón más débil devuelve la masa con más suavidad: $T_0 \propto 1/\sqrt{g}$.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={4} title="Oscilaciones amplias" preset="large" start={{ theta0: 90 }}>
 
-Soltado desde el reposo con el hilo horizontal, a 90°.
+Soltado desde el reposo con el hilo horizontal, a 90°. Predice primero.
 
-- **Predice.** La lección 4 da el período exacto, <Value of="T90" />, <Value of="ratio90" /> veces $T_0$.
-- **Observa.** La tabla de resultados muestra el período exacto y el medido uno junto al otro. Después elige el ejemplo <Preset name="large" />, que empieza a 170°: ahora el gemelo completa más de dos oscilaciones mientras el péndulo real completa una, y el período exacto es <Value of="T170" />.
+<KnowledgeCheck id="lab-ninety-degrees" />
+
+<Reveal after="lab-ninety-degrees">
+
+- **Observa.** La tabla de resultados muestra el período exacto, <Value of="T90" />, <Value of="ratio90" /> veces $T_0$, junto al medido. Después elige el ejemplo <Preset name="large" />, que empieza a 170°: ahora el gemelo completa más de dos oscilaciones mientras el péndulo real completa una, y el período exacto es <Value of="T170" />.
 - **Explica.** Cerca de arriba, $\operatorname{sen}\theta$ queda muy por debajo de $\theta$: el péndulo real recibe un tirón de vuelta mucho más débil que su gemelo y se demora allí arriba. Cuanto más cerca de 180° empieza, más se demora.
+
+</Reveal>
 
 </Experiment>
 
@@ -65,19 +84,27 @@ Dos péndulos parten de abajo, uno impulsado a <Value of="push1" /> y el otro a 
 
 <KnowledgeCheck id="lab-swing-or-spin" />
 
+<Reveal after="lab-swing-or-spin">
+
 - **Observa.** En el plano de fase, un camino se cierra en un óvalo y el otro se aleja como una línea ondulada; la separatriz pasa entre los dos.
 - **Explica.** La energía necesaria para llegar arriba fija un umbral, $\omega = 2\sqrt{g/L} =$ <Value of="separatrixSpeed" />. Por debajo el péndulo oscila, por encima da la vuelta, y un cambio diminuto del impulso cerca del umbral cambia el movimiento por completo.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={6} title="Amortiguamiento" preset="damped">
 
-Un péndulo soltado a 120° con un amortiguamiento $\gamma =$ <Value of="dampedGamma" />: una fuerza de rozamiento proporcional a la velocidad angular.
+Un péndulo soltado a 120° con un amortiguamiento $\gamma =$ <Value of="dampedGamma" />: una fuerza de rozamiento proporcional a la velocidad angular. Predice primero.
 
 <KnowledgeCheck id="lab-damped-twin" />
 
+<Reveal after="lab-damped-twin">
+
 - **Observa.** Las barras de energía se reducen, y en el plano de fase el camino cruza las curvas de energía hacia dentro y se enrolla en espiral hacia abajo. La tabla de resultados da la energía que queda al final, y el período medido del gemelo junto a su teoría, $2\pi/\sqrt{g/L - \gamma^2/4}$.
 - **Explica.** El amortiguamiento quita energía en cada oscilación, así que la amplitud decae. En el péndulo real el período cambia a medida que la amplitud se reduce, y no tiene una fórmula exacta única; en el gemelo, sí.
+
+</Reveal>
 
 </Experiment>
 

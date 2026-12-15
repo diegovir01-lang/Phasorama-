@@ -86,7 +86,8 @@ everything else (title, table of contents, navigation, progress).
 | `<KnowledgeCheck id />` | a question id | Asks one question, where its idea has just appeared |
 | `<Simulation preset />` | a preset | A compact player, without the readout |
 | `<Laboratory />` | | The full player with its readout (only in the `lab` lesson) |
-| `<Experiment n title preset params? start?>` | `params`: parameters on top of the preset; `start`: starting-state values | A numbered experiment with a "Load it in the laboratory" button. Its setup is checked against the simulation's schema when the site is built |
+| `<Experiment n title preset params? start?>` | `params`: parameters on top of the preset; `start`: starting-state values | A numbered experiment with a "Load it in the laboratory" button. Its setup is checked against the simulation's schema when the site is built. Inside it: the setup, one `<KnowledgeCheck>` of kind `prediction`, then one `<Reveal>` (ADR-031) |
+| `<Reveal after>` | the id of the experiment's prediction | What to observe and why it happens, closed until that prediction is answered, with a "See the explanation" button for anyone who would rather skip it. Only inside an `<Experiment>`, after its prediction, and nothing after it; the button that loads the experiment goes between the two. Anything that gives the result away goes inside |
 | `<FinalAssessment />` | | The questions marked `final`, in file order (only in the `assessment` lesson) |
 | `<NextUnits />` | | Links to the units in `next` |
 

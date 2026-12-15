@@ -390,7 +390,13 @@
       "keyEquations": "Ecuaciones clave",
       "mistakes": "Errores frecuentes",
       "experiment": "Experimento {n}",
-      "load": "Cargar en el laboratorio"
+      "load": "Cargar en el laboratorio",
+      "reveal": {
+        "show": "Ver la explicación",
+        "hide": "Ocultar la explicación",
+        "waiting": "Qué observar, y por qué ocurre, se abre cuando respondes la predicción. También puedes abrirlo ya.",
+        "opened": "Ya se muestran la observación y la explicación de este experimento, después del botón que lo carga."
+      }
     },
     "progressPage": {
       "title": "Tu progreso",

@@ -390,7 +390,13 @@
       "keyEquations": "Key equations",
       "mistakes": "Common mistakes",
       "experiment": "Experiment {n}",
-      "load": "Load it in the laboratory"
+      "load": "Load it in the laboratory",
+      "reveal": {
+        "show": "See the explanation",
+        "hide": "Hide the explanation",
+        "waiting": "What to look for, and why it happens, opens when you answer the prediction. You can also open it now.",
+        "opened": "The observation and the explanation of this experiment are now shown, after the button that loads it."
+      }
     },
     "progressPage": {
       "title": "Your progress",

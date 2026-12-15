@@ -401,6 +401,28 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - Progress does not follow a student across devices until P-10.
 - **Commercial note:** Pro now opens one unit of 5 lessons (Taylor). That is thin for US$6 a month. More Pro units before `BILLING=public` would make the offer easier to approve and to sell.
 
+## ADR-031 · Phase 1 corrections: an honest stopwatch, and predictions before results · accepted (your instruction) · 2026-12-15
+
+**Context.** Your review (2026-12-15) found two problems. "How we tested this" promised the pendulum's measured period to one part in 10^8, while the laboratory showed 4.9×10⁻⁷ at 170°. And the experiments printed the result next to the prediction, so a student could read it instead of predicting it.
+
+**Decision.**
+- **The stopwatch** (`measuredPeriod`, `packages/sims/src/pendulum/model.ts`):
+  - The cause: the 10^8 figure came from a test with frames every 4 ms and cubic interpolation, averaged over several periods. The laboratory draws a frame every 20 ms and placed each crossing of θ = 0 on a straight line between two frames: 4.9×10⁻⁷ at 170°, and up to 1.2×10⁻⁴ for the shortest pendulums under the strongest gravity.
+  - The fix: the frame interval that holds a crossing is integrated again with the same RK4 steps, which reproduces the stored frames bit for bit (a test checks it), and the crossing is placed inside its 1 ms step with the cubic Hermite interpolant of the angle and its velocity. At 170° the error is now 1.3×10⁻¹⁰.
+  - New tests build runs exactly as the web Player does (a preset, then the sliders) over the corners of every control: g from 1 to 25, L from 0.1 to 5, amplitudes from 1° to 179° and pushes of ±30 rad/s.
+  - The claims now say what they cover. The period: within 10⁻⁹ for L ≥ 1 m, and within 10⁻⁶ for any setting. The twin's period: within 10⁻⁸. The energy: within 10⁻¹⁰ at L = 1 m on Earth, and 10⁻⁷ for any setting. The twin against the exact linear solution: within 10⁻⁹ at L = 1 m on Earth, and 10⁻⁶ for any setting.
+  - Lorenz and Taylor were checked the same way. Their claims already used the laboratory's own settings, so nothing changed there.
+- **Predictions before results** (`<Reveal>`, `components/learn/Reveal.tsx`):
+  - Every experiment of the three laboratories, 18 in all, now asks a prediction before its setup button. "Observe", "Explain" and anything else that gives the result away sit in a block that stays closed until that prediction is answered.
+  - A "See the explanation" button opens it sooner, and closes it again, for anyone who would rather not predict.
+  - Accessibility: it follows the WAI-ARIA disclosure pattern. The button has `aria-expanded` and controls the block right after it, so focus stays where it was and the revealed text is the next thing to read. An answer given on this visit is announced through a polite live region. An answer restored from an earlier visit opens the block silently.
+  - Ten "Predict" bullets that printed the result became questions, each with feedback for every answer in both languages: pendulum 3, Lorenz 3 and Taylor 4. In Taylor's "When the bound gives up", the existing question gives the numbers away, so it moved inside the block, after the new prediction. Two existing questions that already came before an experiment changed kind to "prediction". That makes 80 questions: pendulum 30, Lorenz 26 and Taylor 24.
+  - A content test checks every experiment in both languages: one `<Reveal>`, opened by a prediction asked just before it, and nothing before it but the setup and that question.
+
+**Consequences.**
+- The block starts closed on the server and opens after hydration for a learner who already answered: below the fold, a returning learner may see it open a moment after the page loads.
+- Questions are asked in the experiment, before its button, so the button sits between the question and the answer.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

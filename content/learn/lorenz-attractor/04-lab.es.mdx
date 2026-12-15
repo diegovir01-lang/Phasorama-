@@ -14,15 +14,20 @@ Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 
 
 <ConceptSection title="Experimentos">
 
-Cada experimento carga una configuración en el laboratorio. Haz primero la predicción; después ejecútalo y compara.
+Cada experimento empieza con una predicción. Respóndela; después carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
 
 <Experiment n={1} title="Caos" preset="butterfly">
 
-Los parámetros clásicos, $\rho = 28$, con los dos inicios a <Value of="delta9" /> de distancia.
+Los parámetros clásicos, $\rho = 28$, con los dos inicios a <Value of="delta9" /> de distancia. Predice primero.
 
-- **Predice.** Lección 2: con $\rho = 28$ todos los equilibrios son inestables, así que las trayectorias no pueden asentarse. Lección 3: la separación debería crecer exponencialmente.
+<KnowledgeCheck id="lab-chaos-separation" />
+
+<Reveal after="lab-chaos-separation">
+
 - **Observa.** En la tabla de resultados los tres equilibrios son inestables, λ es de unos <Value of="rate" />, y |δ| llega a 1 a los <Value of="measured9" />. En la gráfica de log₁₀|δ|, una recta con baches que luego se estabiliza.
 - **Explica.** Sin ningún lugar donde asentarse, las trayectorias vagan por el atractor, y sobre él los estados cercanos se separan.
+
+</Reveal>
 
 </Experiment>
 
@@ -32,29 +37,43 @@ Los mismos inicios con $\rho = 10$, por debajo de $\rho_H$. Predice primero.
 
 <KnowledgeCheck id="lab-spiral-separation" />
 
+<Reveal after="lab-spiral-separation">
+
 - **Observa.** Las dos trayectorias se acercan en espiral a C+, en <Value of="spiralC" />. La tabla de resultados da C± estables y una tasa de crecimiento negativa, y la curva de log₁₀|δ| baja hasta volverse ruido en el nivel de redondeo del computador.
 - **Después.** Pon $\rho$ en 20 y ejecútalo otra vez. La tabla sigue diciendo que C± son estables, y sin embargo la trayectoria pasa de un ala a la otra <Value of="switches20" /> veces, la última a los <Value of="lastSwitch20" />, antes de acercarse en espiral.
 - **Explica.** La estabilidad es local: C± atraen a los estados que se acercan lo suficiente, y un estado que empieza lejos puede vagar mucho tiempo antes de que eso pase.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={3} title="Reposo" preset="rest">
 
-$\rho = 0{,}5$: un calentamiento demasiado débil para poner en marcha los rollos.
+$\rho = 0{,}5$: un calentamiento demasiado débil para poner en marcha los rollos. Predice primero.
 
-- **Predice.** Lección 2: por debajo de $\rho = 1$ el origen es el único equilibrio, con valores propios <Value of="eigRest" />, todos negativos.
+<KnowledgeCheck id="lab-rest-separation" />
+
+<Reveal after="lab-rest-separation">
+
 - **Observa.** La tabla no muestra centros de alas y da un origen estable; las dos trayectorias decaen hacia O, y su separación también.
 - **Explica.** La capa queda en reposo: el calor la atraviesa solo por conducción.
+
+</Reveal>
 
 </Experiment>
 
 <Experiment n={4} title="Justo por debajo del valor de Hopf" preset="butterfly" params={{ rho: 23 }} start={{ x0: 8.2, y0: 8.2, z0: 22 }}>
 
-$\rho = 23$, un poco por debajo de $\rho_H =$ <Value of="rhoH" />, con la simulación empezando cerca de C+.
+$\rho = 23$, un poco por debajo de $\rho_H =$ <Value of="rhoH" />, con la simulación empezando cerca de C+. Predice primero.
 
-- **Predice.** La parte real del par complejo en C± es negativa, pero por poco: la espiral debería cerrarse, despacio.
+<KnowledgeCheck id="lab-hopf-below" />
+
+<Reveal after="lab-hopf-below">
+
 - **Observa.** La tabla da C± estables, con una mayor parte real apenas por debajo de cero. En la gráfica de $x$, la oscilación alrededor de C+ se encoge un poco con cada vuelta.
 - **Explica.** Cerca de $\rho_H$ la parte real está cerca de cero, así que el decaimiento es lento. Muy por debajo, con $\rho = 10$, la misma espiral se cerraba en unas pocas vueltas.
+
+</Reveal>
 
 </Experiment>
 
@@ -64,8 +83,12 @@ $\rho = 26$, un poco por encima de $\rho_H$, de nuevo empezando cerca de C+. Pre
 
 <KnowledgeCheck id="lab-hopf-side" />
 
+<Reveal after="lab-hopf-side">
+
 - **Observa.** La tabla da ahora C± inestables, con una mayor parte real apenas por encima de cero. En la gráfica de $x$, la oscilación alrededor de C+ crece con cada vuelta.
 - **Explica.** Cruzar $\rho_H$ cambió el signo de la parte real, y con él el sentido de la espiral: es la bifurcación de Hopf de la lección 2, vista en una simulación.
+
+</Reveal>
 
 </Experiment>
 
@@ -75,8 +98,12 @@ El primer experimento otra vez, con el inicio B a <Value of="delta12" /> de A: m
 
 <KnowledgeCheck id="lab-precision-wait" />
 
+<Reveal after="lab-precision-wait">
+
 - **Observa.** En la tabla, |δ| llega ahora a 1 a los <Value of="measured12" />, frente a los <Value of="measured9" /> del experimento 1.
 - **Explica.** Tres cifras más de precisión compraron <Value of="later" /> de predicción. Prueba por tu cuenta n de −1 a −12: la figura de la lección 3 reúne los doce resultados.
+
+</Reveal>
 
 </Experiment>
 

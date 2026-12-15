@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { apply, EMPTY_PROGRESS, parseProgress, type Progress, type ProgressEvent } from "@/lib/learn/progress";
+import { apply, EMPTY_PROGRESS, parseProgress, questionKey, type Progress, type ProgressEvent } from "@/lib/learn/progress";
 
 /**
  * The learner's progress, kept in this browser (ADR-030). One key in localStorage, read once and cached; every
@@ -16,6 +16,8 @@ export const STORAGE_KEY = "phasorama.progress.v1";
 
 let cache: Progress | null = null;
 const listeners = new Set<() => void>();
+/** Questions answered since this page was loaded, as questionKey gives them: not restored from storage. */
+const answeredNow = new Set<string>();
 
 function read(): Progress {
   if (cache) return cache;
@@ -37,6 +39,7 @@ export const timestamp = (): number => Date.now();
 
 /** Applies one event and saves it. A browser that refuses storage still gets the change for this visit. */
 export function record(event: ProgressEvent): void {
+  if (event.type === "answer") answeredNow.add(questionKey(event.unit, event.question));
   const before = read();
   const after = apply(before, event);
   if (after === before) return;
@@ -48,6 +51,12 @@ export function record(event: ProgressEvent): void {
   }
   notify();
 }
+
+/**
+ * Whether the learner answered this question on this visit, as opposed to on an earlier one: lets a component
+ * announce what an answer just changed, and stay quiet about what a reload restores. Always false on the server.
+ */
+export const answeredThisVisit = (key: string): boolean => answeredNow.has(key);
 
 /** Forgets everything (the progress page's reset button). */
 export function clearAll(): void {
