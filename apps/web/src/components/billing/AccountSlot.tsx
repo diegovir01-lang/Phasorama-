@@ -16,6 +16,8 @@ export async function AccountSlot() {
       locale={locale}
       labels={{
         signIn: t("signIn"),
+        signInButton: t("signInButton"),
+        signInShort: t("signInShort"),
         open: t("open"),
         signedInAs: t("signedInAs"),
         plan: { free: t("plan.free"), pro: t("plan.pro") },

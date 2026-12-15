@@ -5,6 +5,7 @@
   },
   "nav": {
     "switchLocale": "Español",
+    "switchLocaleShort": "ES",
     "switchLocaleLabel": "Ver esta página en español",
     "home": "Phasorama home"
   },
@@ -214,6 +215,8 @@
   },
   "accountMenu": {
     "signIn": "Sign in or create your account",
+    "signInButton": "Sign in",
+    "signInShort": "Sign in",
     "open": "Open your account menu",
     "signedInAs": "Signed in as",
     "plan": {

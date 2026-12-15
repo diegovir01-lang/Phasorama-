@@ -5,6 +5,7 @@
   },
   "nav": {
     "switchLocale": "English",
+    "switchLocaleShort": "EN",
     "switchLocaleLabel": "View this page in English",
     "home": "Inicio de Phasorama"
   },
@@ -214,6 +215,8 @@
   },
   "accountMenu": {
     "signIn": "Iniciar sesión o crear tu cuenta",
+    "signInButton": "Iniciar sesión",
+    "signInShort": "Entrar",
     "open": "Abrir el menú de tu cuenta",
     "signedInAs": "Sesión iniciada como",
     "plan": {

@@ -99,20 +99,21 @@ export default async function SimulationPage({ params }: { params: Params }) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8">
       <header className="flex items-center justify-between py-6">
-        <Link href="/" className="flex items-center gap-3 rounded-lg text-primary">
-          <Mark className="h-9 w-9" />
-          <span className="font-display text-xl font-semibold tracking-tight text-ink">Phasorama</span>
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 rounded-lg text-primary">
+          <Mark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+          <span className="font-display text-lg font-semibold tracking-tight text-ink max-[359px]:sr-only sm:text-xl">Phasorama</span>
         </Link>
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex items-center gap-2 sm:gap-5">
         <BillingNav />
         <Link
           href={{ pathname: "/simulations/[slug]", params: { slug: mod.meta.slug[other] } }}
           locale={other}
           hrefLang={other}
           aria-label={t("nav.switchLocaleLabel")}
-          className="rounded-full border border-border px-4 py-2 text-sm text-ink hover:border-primary hover:text-primary"
+          className="rounded-full border border-border px-3 py-2 sm:px-4 text-sm text-ink hover:border-primary hover:text-primary"
         >
-          {t("nav.switchLocale")}
+          <span className="sm:hidden">{t("nav.switchLocaleShort")}</span>
+          <span className="hidden sm:inline">{t("nav.switchLocale")}</span>
         </Link>
         <AccountSlot />
         </div>

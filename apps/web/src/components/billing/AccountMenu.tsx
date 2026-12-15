@@ -8,6 +8,8 @@ import { menuStart, type Me } from "@/lib/billing/menu";
 
 export interface AccountMenuLabels {
   signIn: string;
+  signInButton: string;
+  signInShort: string;
   open: string;
   signedInAs: string;
   plan: { free: string; pro: string };
@@ -91,11 +93,12 @@ export function AccountMenu({
     return (
       <Link
         href="/account"
-        aria-label={labels.signIn}
         title={labels.signIn}
-        className={`flex h-10 w-10 items-center justify-center border border-border text-ink hover:border-primary hover:text-primary ${ring}`}
+        className={`flex h-10 shrink-0 items-center gap-1.5 bg-primary px-3 text-sm font-bold whitespace-nowrap text-on-primary hover:opacity-90 sm:px-4 ${ring}`}
       >
         <PersonIcon />
+        <span className="sm:hidden">{labels.signInShort}</span>
+        <span className="hidden sm:inline">{labels.signInButton}</span>
       </Link>
     );
   }
@@ -111,7 +114,7 @@ export function AccountMenu({
         aria-label={labels.open}
         title={labels.open}
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-10 w-10 items-center justify-center bg-primary font-display text-lg font-semibold text-on-primary hover:opacity-90 ${ring}`}
+        className={`flex h-10 w-10 shrink-0 items-center justify-center bg-primary font-display text-lg font-semibold text-on-primary hover:opacity-90 ${ring}`}
       >
         <span aria-hidden="true">{view.initial}</span>
       </button>
