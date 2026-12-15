@@ -271,7 +271,8 @@
     "fineprint": "Precios en dólares estadounidenses; los impuestos que apliquen se suman al pagar. Cancela cuando quieras desde tu cuenta, y pide el reembolso completo dentro de los 14 días siguientes a cualquier cobro.",
     "merchant": "Los pagos los gestiona Paddle.com, nuestro revendedor y comerciante registrado (Merchant of Record).",
     "termsLink": "Términos",
-    "refundsLink": "Política de reembolsos"
+    "refundsLink": "Política de reembolsos",
+    "privacyLink": "Privacidad"
   },
   "account": {
     "title": "Tu cuenta",

@@ -63,12 +63,15 @@ export default async function PricingPage({ params }: { params: Params }) {
       <div className="mx-auto mt-10 max-w-2xl space-y-2 text-center text-sm text-muted">
         <p>{t("fineprint")}</p>
         <p>{t("merchant")}</p>
-        <p className="flex justify-center gap-4">
+        <p className="flex flex-wrap justify-center gap-x-4 gap-y-1">
           <Link href="/terms" className="underline underline-offset-2 hover:text-primary">
             {t("termsLink")}
           </Link>
           <Link href="/refunds" className="underline underline-offset-2 hover:text-primary">
             {t("refundsLink")}
+          </Link>
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-primary">
+            {t("privacyLink")}
           </Link>
         </p>
       </div>

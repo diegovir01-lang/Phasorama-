@@ -271,7 +271,8 @@
     "fineprint": "Prices in US dollars; taxes, where they apply, are added at checkout. Cancel anytime from your account, and ask for a full refund within 14 days of any charge.",
     "merchant": "Payments are handled by Paddle.com, our reseller and Merchant of Record.",
     "termsLink": "Terms",
-    "refundsLink": "Refund policy"
+    "refundsLink": "Refund policy",
+    "privacyLink": "Privacy"
   },
   "account": {
     "title": "Your account",
