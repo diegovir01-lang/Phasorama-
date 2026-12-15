@@ -3,9 +3,9 @@
  *
  * - off (default): no pricing page, no accounts, every simulation open; the site as it was.
  * - owner: everything works, but only for a browser signed in to the owner's panel. Everyone else sees "off".
- * - preview: everyone sees the pricing page (what Paddle's website review asks for), but accounts, checkout
- *   and the Pro gate still work only in the owner's browser. Nobody else can pay, and every simulation stays
- *   open to them.
+ * - preview: everyone sees the pricing page (what Paddle's website review asks for) and can create an account
+ *   and sign in, but checkout and the Pro gate work only in the owner's browser. Nobody else can pay, and every
+ *   simulation stays open to them.
  * - public: everyone.
  * preview and public need the legal texts approved (BILLING_LEGAL_APPROVED); until then they act as "owner".
  *
@@ -36,6 +36,11 @@ export function billingMode(env: BillingEnv, legalApproved = BILLING_LEGAL_APPRO
 /** Whether this request gets accounts, checkout and the Pro gate: everyone in "public", else only the owner. */
 export function billingVisible(mode: BillingMode, isOwner: boolean): boolean {
   return mode === "public" || ((mode === "owner" || mode === "preview") && isOwner);
+}
+
+/** Whether this request can sign in and see its account: everyone in "preview" and "public", only the owner in "owner". */
+export function accountsVisible(mode: BillingMode, isOwner: boolean): boolean {
+  return mode === "public" || mode === "preview" || (mode === "owner" && isOwner);
 }
 
 /** Whether this request sees the pricing page: everyone in "preview" and "public", only the owner in "owner". */

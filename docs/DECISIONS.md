@@ -297,7 +297,7 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
   - adds `current_plan_in(provider)`: the rules of `current_plan()`, limited to one environment;
   - until it runs, the code falls back to `current_plan()`, so the sandbox keeps working as now;
   - covered by 4 more PGlite tests.
-- **`BILLING=preview` ("vitrina"):** everyone sees the pricing page and the pricing link, with "Subscriptions open very soon" in place of the buy button. No one is asked to sign in and nothing is locked; the owner keeps the full flow. This is what Paddle's domain review needs, without opening sales. Like `public`, it needs the approved legal texts.
+- **`BILLING=preview` ("vitrina"):** everyone sees the pricing page and the pricing link, with "Subscriptions open very soon" in place of the buy button. Since 2026-12-15 (your request: "el plan es cuanto antes ponerlo a la venta") everyone can also create an account and sign in, with the "Iniciar sesión" button in every header; nothing is locked, and only the owner can pay. This is what Paddle's domain review needs, without opening sales. Like `public`, it needs the approved legal texts.
 - A change to `BILLING` or to the Paddle variables takes effect at the next deploy, because the home and simulation pages are built once.
 
 **Go-live checklist.** Steps marked ✋ spend money, change payment settings or start real charges, so they wait for your explicit approval.
@@ -309,6 +309,8 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 6. ✋ In Vercel: replace `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET` and `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` with the live ones, add `PADDLE_ENVIRONMENT=live`, redeploy, and sync prices from the panel.
 7. ✋ Set `BILLING=public` and redeploy. Buy Pro once with a real card, check the account page and the panel, then refund it from Paddle.
 8. Delete the sandbox notification destination.
+
+**The waitlist is closed (2026-12-15, your request).** The home page invites people to create a free account instead; accounts are the list now. The form, its server action and its code are gone; the `waitlist` table and its rows stay, still shown and exportable in the panel, and the privacy notice says the list is closed (version `2026-12-15.3`).
 
 **Consequences.** This deploy changes nothing for visitors (`BILLING=owner`, sandbox). Going back to the sandbox means putting back the sandbox keys and removing `PADDLE_ENVIRONMENT`; live rows stay stored and unused. **Commercial note:** today Pro opens one simulation (Taylor) plus features marked "coming soon". Paddle's reviewers and buyers may find that thin; more Pro content before `BILLING=public` would make the offer easier to approve and to sell.
 

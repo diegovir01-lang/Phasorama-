@@ -30,16 +30,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function PricingPage({ params }: { params: Params }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const { visible, pricing } = await billingHere();
+  const { visible, accounts, pricing } = await billingHere();
   if (!pricing) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("pricing");
-  const [account, prices, messages] = await Promise.all([visible ? readAccount() : null, readPrices(), getMessages()]);
+  const [account, prices, messages] = await Promise.all([accounts ? readAccount() : null, readPrices(), getMessages()]);
 
   const token = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN;
   const environment = paddleEnvironment(process.env);
   const checkout =
-    account?.email && keyFits(token, environment)
+    visible && account?.email && keyFits(token, environment)
       ? {
           token,
           environment,

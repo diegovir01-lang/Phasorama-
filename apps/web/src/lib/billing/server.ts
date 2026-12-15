@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { isOwnerPreview, OWNER_COOKIE } from "../admin-auth";
 import { serviceClient } from "../supabase-server";
 import { userClient } from "../supabase-user";
-import { billingMode, billingVisible, paddleEnvironment, pricingVisible, providerFor, type BillingMode } from "./mode";
+import { accountsVisible, billingMode, billingVisible, paddleEnvironment, pricingVisible, providerFor, type BillingMode } from "./mode";
 import { currentPlan } from "./plan-query";
 import { CURRENCY, INTERVALS, PRO_PRICES, type BillingInterval, type PlanId } from "./plans";
 
@@ -11,11 +11,11 @@ import { CURRENCY, INTERVALS, PRO_PRICES, type BillingInterval, type PlanId } fr
  * Whether this request sees billing (ADR-027, ADR-029): the mode; `visible` for accounts, checkout and the Pro
  * gate; `pricing` for the pricing page, which "preview" shows to everyone.
  */
-export async function billingHere(): Promise<{ mode: BillingMode; visible: boolean; pricing: boolean }> {
+export async function billingHere(): Promise<{ mode: BillingMode; visible: boolean; accounts: boolean; pricing: boolean }> {
   const mode = billingMode(process.env);
-  if (mode === "off") return { mode, visible: false, pricing: false };
+  if (mode === "off") return { mode, visible: false, accounts: false, pricing: false };
   const owner = isOwnerPreview((await cookies()).get(OWNER_COOKIE)?.value, process.env.ADMIN_PASSWORD, Date.now());
-  return { mode, visible: billingVisible(mode, owner), pricing: pricingVisible(mode, owner) };
+  return { mode, visible: billingVisible(mode, owner), accounts: accountsVisible(mode, owner), pricing: pricingVisible(mode, owner) };
 }
 
 export interface SubscriptionView {

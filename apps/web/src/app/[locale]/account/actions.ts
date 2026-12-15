@@ -17,11 +17,11 @@ const localeOf = (form: FormData): AppLocale => (form.get("locale") === "es" ? "
 
 /** Sends the sign-in link. Supabase answers alike for new and existing emails, so nothing reveals which is which. */
 export async function sendSignInLink(_previous: SignInState, form: FormData): Promise<SignInState> {
-  const { visible } = await billingHere();
+  const { accounts } = await billingHere();
   const supabase = await userClient();
   const origin = linkOrigin((await headers()).get("origin"), SITE_URL);
   return submitSignIn(form, {
-    visible,
+    visible: accounts,
     send: supabase
       ? async ({ email, locale, metadata }) => {
           const { error } = await supabase.auth.signInWithOtp({

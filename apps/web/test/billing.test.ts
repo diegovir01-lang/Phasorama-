@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { billingMode, billingVisible, keyEnvironment, keyFits, paddleConfig, paddleEnvironment, pricingVisible, providerFor } from "../src/lib/billing/mode";
+import { accountsVisible, billingMode, billingVisible, keyEnvironment, keyFits, paddleConfig, paddleEnvironment, pricingVisible, providerFor } from "../src/lib/billing/mode";
 import { parsePaddleEvent, planPriceSync, verifyPaddleSignature, type PaddlePrice } from "../src/lib/billing/paddle";
 import { PaddleError, paddleRequest, portalUrl, syncProPrices } from "../src/lib/billing/paddle-api";
 import { formatPrice, isProSim, monthlyEquivalent, PRO_PRICES, yearlySavingsPercent } from "../src/lib/billing/plans";
@@ -47,6 +47,10 @@ describe("billing mode", () => {
     expect(billingMode({ ...db, BILLING: "preview" }, false)).toBe("owner");
     expect(pricingVisible("preview", false)).toBe(true);
     expect(billingVisible("preview", false)).toBe(false);
+    expect(accountsVisible("preview", false)).toBe(true);
+    expect(accountsVisible("owner", false)).toBe(false);
+    expect(accountsVisible("owner", true)).toBe(true);
+    expect(accountsVisible("off", true)).toBe(false);
     expect(billingVisible("preview", true)).toBe(true);
     expect(pricingVisible("owner", false)).toBe(false);
     expect(pricingVisible("public", false)).toBe(true);

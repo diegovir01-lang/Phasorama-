@@ -179,27 +179,11 @@
     "home": "Home",
     "simulation": "Simulation"
   },
-  "waitlist": {
-    "heading": "Get early access",
-    "lead": "Leave your email and we will tell you when Phasorama opens, and invite you to try it first. No spam: a few emails before launch, and you can leave at any time.",
-    "email": "Email",
-    "role": "You are… (optional)",
-    "roleNone": "Prefer not to say",
-    "roles": {
-      "hs_student": "A high-school student",
-      "uni_student": "A university student",
-      "teacher": "A teacher or professor",
-      "self_learner": "Learning on my own",
-      "other": "Something else"
-    },
-    "consent": "I authorize Phasorama to process my email, language and, if I give it, my profile, to tell me about the launch, invite me to the beta and ask for my opinion, as set out in the <link>privacy notice</link>. I am 18 or older, or my legal guardian authorizes this sign-up.",
-    "submit": "Join the waitlist",
-    "sending": "Sending…",
-    "ok": "Thank you! You are on the list. We will write to you when Phasorama opens. If you change your mind, write to us and we will delete your email.",
-    "invalidEmail": "That email does not look right. Please check it.",
-    "consentRequired": "To join, tick the box authorizing us to use your email.",
-    "unavailable": "The waitlist is not open yet. Please come back soon.",
-    "error": "Something went wrong on our side. Please try again in a few minutes."
+  "join": {
+    "heading": "Start for free",
+    "lead": "Create your account with just your email: we send you a link to sign in, no passwords. Pro opens every simulation.",
+    "account": "Create a free account",
+    "pricing": "See plans"
   },
   "privacy": {
     "title": "Privacy notice",

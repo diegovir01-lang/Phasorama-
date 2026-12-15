@@ -27,8 +27,8 @@ const STATUSES = ["trialing", "active", "past_due", "paused", "canceled", "expir
 export default async function AccountPage({ params, searchParams }: { params: Params; searchParams: Search }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const { visible } = await billingHere();
-  if (!visible) notFound();
+  const { accounts } = await billingHere();
+  if (!accounts) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("account");
   const search = await searchParams;

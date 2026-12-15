@@ -6,11 +6,11 @@ import { Portrait } from "@/components/Portrait";
 import { SimPlayer } from "@/components/sim/SimPlayer";
 import { registry } from "@phasorama/sims";
 import { SIM_PAGES } from "@/content/sim-pages";
-import { WaitlistForm } from "@/components/WaitlistForm";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { AccountSlot } from "@/components/billing/AccountSlot";
 import { BillingNav, ProTag } from "@/components/billing/BillingNav";
+import { billingMode } from "@/lib/billing/mode";
 import { isProSim } from "@/lib/billing/plans";
 import { billingLegalLive, legalLive } from "@/lib/legal";
 
@@ -22,6 +22,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations();
   const other = locale === "es" ? "en" : "es";
+  // Accounts open to everyone (ADR-029): the invitation to create one replaces the old waitlist.
+  const mode = billingMode(process.env);
+  const open = mode === "preview" || mode === "public";
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8">
@@ -67,15 +70,22 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </figure>
         </section>
 
-        {legalLive(process.env.VERCEL_ENV) && (
-          <section aria-labelledby="waitlist" className="grid gap-8 border-t border-border py-12 md:grid-cols-[1fr_1.1fr]">
+        {open && (
+          <section aria-labelledby="join" className="grid items-center gap-6 border-t border-border py-12 md:grid-cols-[1.1fr_1fr]">
             <div>
-              <h2 id="waitlist" className="font-display text-2xl font-semibold tracking-tight">
-                {t("waitlist.heading")}
+              <h2 id="join" className="font-display text-2xl font-semibold tracking-tight">
+                {t("join.heading")}
               </h2>
-              <p className="mt-4 max-w-md leading-relaxed text-muted">{t("waitlist.lead")}</p>
+              <p className="mt-4 max-w-md leading-relaxed text-muted">{t("join.lead")}</p>
             </div>
-            <WaitlistForm />
+            <div className="flex flex-wrap gap-3 md:justify-end">
+              <Link href="/account" className="rounded-full bg-primary px-6 py-3 font-bold text-on-primary hover:opacity-90">
+                {t("join.account")}
+              </Link>
+              <Link href="/pricing" className="rounded-full border border-border px-6 py-3 font-bold text-ink hover:border-primary hover:text-primary">
+                {t("join.pricing")}
+              </Link>
+            </div>
           </section>
         )}
 

@@ -19,6 +19,7 @@ describe("account icon", () => {
 
   it("offers sign-in to everyone when public, and to the owner's browser alone when it is the owner's", () => {
     expect(menuStart("public", "")).toBe("signin");
+    expect(menuStart("preview", "")).toBe("signin");
     expect(menuStart("owner", "")).toBe("none");
     expect(menuStart("owner", "other=1")).toBe("none");
     expect(menuStart("owner", `a=1; ${OWNER_HINT_COOKIE}=1`)).toBe("signin");

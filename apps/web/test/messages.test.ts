@@ -38,7 +38,7 @@ describe("texts sent to the browser", () => {
     const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [join(dir, f)]));
     const src = new URL("../src", import.meta.url).pathname;
     // Sent everywhere by the layout, or by the page that renders the component.
-    const sent = ["player", "sims", "waitlist", "pricing", "account.signIn"];
+    const sent = ["player", "sims", "pricing", "account.signIn"];
     for (const file of files(src).filter((f) => f.endsWith(".tsx"))) {
       const code = readFileSync(file, "utf8");
       if (!code.startsWith('"use client"')) continue;

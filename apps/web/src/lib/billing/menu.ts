@@ -23,7 +23,7 @@ export function menuStart(
     .map((c) => c.trim().split("=")[0] ?? "");
   if (names.some((n) => /^sb-[a-z0-9-]+-auth-token(\.\d+)?$/.test(n)))
     return "ask";
-  if (mode === "public") return "signin";
+  if (mode === "public" || mode === "preview") return "signin";
   return names.includes(OWNER_HINT_COOKIE) ? "signin" : "none";
 }
 

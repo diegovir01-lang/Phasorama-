@@ -186,7 +186,7 @@ function Waitlist({ rows, now, days }: { rows: Parameters<typeof summarizeWaitli
 const MODE: Record<string, string> = {
   off: "Apagadas: nadie ve precios ni cuentas, y todas las simulaciones están abiertas.",
   owner: "Solo tú: los precios, la cuenta y el bloqueo Pro funcionan únicamente en este navegador (mientras tengas la sesión del panel).",
-  preview: "Vitrina: todo el mundo ve la página de precios (lo que pide la revisión de Paddle), pero solo tú puedes crear cuenta y pagar; para los demás, todo sigue abierto.",
+  preview: "Vitrina: todo el mundo ve la página de precios (lo que pide la revisión de Paddle), y cualquiera puede crear cuenta, pero solo tú puedes pagar; para los demás, todo sigue abierto.",
   public: "Públicas: todo el mundo ve precios y cuentas, y Pro está bloqueado para quien no paga.",
 };
 const SETTING: Record<string, string> = { ok: "✓ configurada", missing: "✗ falta", wrong: "✗ es del otro entorno de Paddle: rechazada" };
