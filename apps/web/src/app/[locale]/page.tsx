@@ -52,10 +52,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <main className="flex-1">
         <section className="grid items-center gap-10 py-10 md:grid-cols-[1.1fr_1fr] md:py-16">
           <div>
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs uppercase tracking-wider text-muted">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
-              {t("hero.status")}
-            </p>
             <h1 className="font-display text-4xl max-[359px]:text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
               {t("hero.title")}
             </h1>

@@ -10,7 +10,6 @@
     "home": "Phasorama home"
   },
   "hero": {
-    "status": "In development",
     "title": "See the mathematics move.",
     "lead": "Phasorama is a lab for learning mathematics and physics by experimenting: interactive simulations checked against reference solutions, short explanations, and quizzes that explain every wrong answer.",
     "soon": "Try the three labs now: swing a pendulum, follow the Lorenz butterfly effect and watch a Taylor series converge. In English and Spanish."

@@ -10,7 +10,6 @@
     "home": "Inicio de Phasorama"
   },
   "hero": {
-    "status": "En desarrollo",
     "title": "Mira moverse las matemáticas.",
     "lead": "Phasorama es un laboratorio para aprender matemáticas y física experimentando: simulaciones interactivas comprobadas contra soluciones de referencia, explicaciones breves y quizzes que explican cada respuesta incorrecta.",
     "soon": "Ya puedes probar los tres laboratorios: mueve un péndulo, sigue el efecto mariposa de Lorenz y mira converger una serie de Taylor. En español e inglés."
