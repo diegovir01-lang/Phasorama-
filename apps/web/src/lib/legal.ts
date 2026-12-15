@@ -7,7 +7,7 @@
  */
 
 /** The version of the notice a person accepts; stored with every waitlist row. Change it when the text changes. */
-export const CONSENT_VERSION = "2026-12-15";
+export const CONSENT_VERSION = "2026-12-15.2";
 
 /**
  * Who is responsible for the data: what Decree 1377, art. 13 asks the notice to name (name, domicile, address,
