@@ -2,6 +2,7 @@ import { createRequire } from "node:module";
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { KATEX_MACROS } from "./src/lib/learn/katex-macros";
 
 /** The one KaTeX of the repository (pnpm-workspace.yaml): the lessons' math, the questions' and the stylesheet. */
 const KATEX_VERSION = (createRequire(import.meta.url)("katex/package.json") as { version: string }).version;
@@ -41,7 +42,7 @@ const withMDX = createMDX({
   extension: /\.mdx$/,
   options: {
     remarkPlugins: [["remark-math"]],
-    rehypePlugins: [["rehype-katex", { strict: true, throwOnError: true, output: "htmlAndMathml", katexVersion: KATEX_VERSION }]],
+    rehypePlugins: [["rehype-katex", { strict: true, throwOnError: true, output: "htmlAndMathml", macros: KATEX_MACROS, katexVersion: KATEX_VERSION }]],
   },
 });
 

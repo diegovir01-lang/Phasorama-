@@ -18,11 +18,15 @@ export interface Series {
   label: string;
   /** Sorted by x. */
   points: readonly (readonly [number, number])[];
-  /** Which of the three series colors (--series-1..3). */
-  color: 1 | 2 | 3;
-  /** Dashed, so two series never differ by color alone. */
-  dash?: boolean;
+  /** One of the three series colors (--series-1..3), whose meaning each unit fixes, or a neutral ink. */
+  color: SeriesColor;
+  /** Dashed or dotted, so two series never differ by color alone. */
+  dash?: boolean | "dot";
 }
+
+export type SeriesColor = 1 | 2 | 3 | "ink" | "muted";
+export const colorVar = (c: SeriesColor) => (typeof c === "number" ? `var(--series-${c})` : `var(--${c})`);
+const dashArray = (d: Series["dash"], long: string) => (d === "dot" ? "2 4" : d ? long : undefined);
 
 export type Guide =
   | { kind: "hline"; y: number; label?: string }
@@ -134,7 +138,7 @@ export function Plot({
           {series.map((s) => (
             <li key={s.id} className="flex items-center gap-2">
               <svg width="28" height="10" aria-hidden="true">
-                <line x1="1" y1="5" x2="27" y2="5" stroke={`var(--series-${s.color})`} strokeWidth="2.5" strokeDasharray={s.dash ? "5 4" : undefined} />
+                <line x1="1" y1="5" x2="27" y2="5" stroke={colorVar(s.color)} strokeWidth="2.5" strokeDasharray={dashArray(s.dash, "5 4")} />
               </svg>
               {s.label}
             </li>
@@ -224,11 +228,11 @@ export function Plot({
               key={s.id}
               d={path(s)}
               fill="none"
-              stroke={`var(--series-${s.color})`}
+              stroke={colorVar(s.color)}
               strokeWidth="2"
               strokeLinejoin="round"
               strokeLinecap="round"
-              strokeDasharray={s.dash ? "6 5" : undefined}
+              strokeDasharray={dashArray(s.dash, "6 5")}
             />
           ))}
           {marker && Number.isFinite(marker.x) && (
@@ -237,7 +241,7 @@ export function Plot({
               {series.map((s) => {
                 const v = valueAt(s.points, marker.x);
                 if (!Number.isFinite(v) || v < y.min || v > y.max) return null;
-                return <circle key={s.id} cx={sx(marker.x)} cy={sy(v)} r="5" fill={`var(--series-${s.color})`} stroke="var(--surface)" strokeWidth="2" />;
+                return <circle key={s.id} cx={sx(marker.x)} cy={sy(v)} r="5" fill={colorVar(s.color)} stroke="var(--surface)" strokeWidth="2" />;
               })}
             </g>
           )}
@@ -249,13 +253,13 @@ export function Plot({
 }
 
 /** A row of label–value pairs under a graph: what the marker reads. */
-export function Readout({ rows }: { rows: readonly { label: string; value: string; color?: 1 | 2 | 3 }[] }) {
+export function Readout({ rows }: { rows: readonly { label: string; value: string; color?: SeriesColor }[] }) {
   return (
     <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
       {rows.map((r) => (
         <div key={r.label} className="flex items-baseline justify-between gap-3 border-b border-border py-1">
           <dt className="flex items-center gap-2 text-muted">
-            {r.color && <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: `var(--series-${r.color})` }} />}
+            {r.color && <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: colorVar(r.color) }} />}
             {r.label}
           </dt>
           <dd className="font-mono text-ink tabular-nums">{r.value}</dd>

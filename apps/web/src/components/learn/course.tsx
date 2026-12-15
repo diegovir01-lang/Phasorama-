@@ -58,13 +58,21 @@ export function AccessTag({ access, t }: { access: "free" | "pro"; t: T }) {
   );
 }
 
-export function CourseIntroduction({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro: string; children?: ReactNode }) {
-  return (
-    <header className="mt-4">
+export function CourseIntroduction({ eyebrow, title, intro, children, aside }: { eyebrow: string; title: string; intro: string; children?: ReactNode; aside?: ReactNode }) {
+  const text = (
+    <>
       <p className="font-mono text-xs tracking-wider text-muted uppercase">{eyebrow}</p>
       <h1 className="mt-2 font-display text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{title}</h1>
       <p className="mt-4 max-w-3xl text-lg leading-relaxed">{intro}</p>
       {children}
+    </>
+  );
+  // A unit's cover sits beside the introduction on wide screens and after it on narrow ones.
+  if (!aside) return <header className="mt-4">{text}</header>;
+  return (
+    <header className="mt-4 md:grid md:grid-cols-[minmax(0,1fr)_19rem] md:items-start md:gap-10">
+      <div>{text}</div>
+      <div className="mt-8 md:mt-6">{aside}</div>
     </header>
   );
 }

@@ -2,13 +2,18 @@
 
 <MathematicalDerivation title="La ecuación de movimiento">
 
-La lección 2 terminó con la segunda ley de Newton a lo largo de la trayectoria, $mL\ddot\theta = -mg\operatorname{sen}\theta$. Al dividir los dos lados entre $mL$:
+La lección 2 terminó con la segunda ley de Newton a lo largo de la trayectoria, $mL\ddot\theta = -mg\operatorname{sen}\theta$. Al dividir los dos lados entre $mL$, la masa se va de los dos:
 
 $$
-\ddot\theta = -\frac{g}{L}\,\operatorname{sen}\theta .
+\begin{gathered}
+\frac{\hl{m}L\,\ddot\theta}{\hl{m}L} = -\frac{\hl{m}g\operatorname{sen}\theta}{\hl{m}L} \\[6pt]
+\Longrightarrow\quad \ddot\theta = -\frac{g}{L}\,\operatorname{sen}\theta .
+\end{gathered}
 $$
 
 La misma ecuación sale de la ley de Newton para la rotación alrededor del punto de suspensión. El momento del peso es $\tau = -mgL\operatorname{sen}\theta$, el momento de inercia de una masa puntual a distancia $L$ es $I = mL^2$, y $\tau = I\ddot\theta$ da $mL^2\ddot\theta = -mgL\operatorname{sen}\theta$, que es la misma ecuación una vez dividida entre $mL^2$.
+
+<Figure id="lever-arm" caption="El peso tira a lo largo de una línea vertical que pasa a L sen θ del punto de suspensión. Esa distancia es el brazo de palanca: cuanto más se aleja el péndulo, más largo es, hasta L a 90°." />
 
 Dos cosas llaman la atención.
 
@@ -40,17 +45,20 @@ para alguna función $F$ que depende solo de la amplitud. La masa no puede apare
 Para un ángulo pequeño medido en radianes, $\operatorname{sen}\theta$ y $\theta$ son casi el mismo número. La serie de Taylor del seno muestra cuánto se parecen:
 
 $$
-\operatorname{sen}\theta = \theta - \frac{\theta^3}{6} + \frac{\theta^5}{120} - \cdots
+\operatorname{sen}\theta = \theta \hl{- \frac{\theta^3}{6} + \frac{\theta^5}{120} - \cdots}
 $$
 
 así que el error relativo de cambiar $\operatorname{sen}\theta$ por $\theta$ es de unos $\theta^2/6$. A 10° es del <Value of="sinError10" />, a 20° del <Value of="sinError20" /> y a 30° del <Value of="sinError30" />.
 
 <InteractiveGraph id="small-angle" caption="sen θ y θ (en radianes) en función del ángulo. Arrastra el marcador: los resultados dan el error relativo, y la línea vertical marca dónde pasa del 1 %." />
 
-Con $\operatorname{sen}\theta \approx \theta$ la ecuación se vuelve **lineal**:
+Con $\operatorname{sen}\theta \approx \theta$, es decir, sin los términos resaltados, la ecuación se vuelve **lineal**:
 
 $$
-\ddot\theta = -\omega_0^2\,\theta , \qquad \omega_0 = \sqrt{\frac{g}{L}} .
+\begin{gathered}
+\ddot\theta = -\frac{g}{L}\,\hl{\operatorname{sen}\theta} \\[6pt]
+\longrightarrow\quad \ddot\theta = -\frac{g}{L}\,\hl{\theta} = -\omega_0^2\,\theta , \quad \omega_0 = \sqrt{\frac{g}{L}} .
+\end{gathered}
 $$
 
 Es la ecuación del movimiento armónico simple de la lección 1: ahora la fuerza restauradora es proporcional al desplazamiento.
@@ -59,13 +67,31 @@ Es la ecuación del movimiento armónico simple de la lección 1: ahora la fuerz
 
 <MathematicalDerivation title="La solución y el período">
 
-Prueba con $\theta(t) = A\cos(\omega_0 t + \varphi)$. Al derivar dos veces queda $\ddot\theta = -\omega_0^2 A\cos(\omega_0 t + \varphi) = -\omega_0^2\,\theta$, así que resuelve la ecuación para cualquier amplitud $A$ y cualquier fase $\varphi$. Esos dos números los fija la forma en que empieza el movimiento: soltado desde el reposo a $\theta_0$, $A = \theta_0$ y $\varphi = 0$.
+<Steps>
 
-El coseno se repite cuando $\omega_0 t$ avanza $2\pi$, así que el período es
+<Step n={1} title="Probar un coseno">
+
+Prueba con $\theta(t) = A\cos(\omega_0 t + \varphi)$. Cada derivada hace bajar un factor $\omega_0$ y cambia el coseno por un seno, y viceversa; al derivar dos veces vuelve el coseno, con un signo menos:
 
 $$
-T_0 = \frac{2\pi}{\omega_0} = 2\pi\sqrt{\frac{L}{g}} .
+\ddot\theta = \hl{-\omega_0^2}\,A\cos(\omega_0 t + \varphi) = -\omega_0^2\,\theta .
 $$
+
+Así que resuelve la ecuación para cualquier amplitud $A$ y cualquier fase $\varphi$. Esos dos números los fija la forma en que empieza el movimiento: soltado desde el reposo a $\theta_0$, $A = \theta_0$ y $\varphi = 0$.
+
+</Step>
+
+<Step n={2} title="Una vuelta completa, un período" figure="phasor" wide>
+
+El ángulo $\omega_0 t + \varphi$ crece a ritmo constante, como el de un punto que gira en un círculo, y el coseno es la altura de ese punto. Se repite cuando el punto completa una vuelta, es decir, cuando $\omega_0 t$ avanza $2\pi$:
+
+$$
+\omega_0\,\hl{T_0} = 2\pi \quad\Longrightarrow\quad T_0 = \frac{2\pi}{\omega_0} = 2\pi\sqrt{\frac{L}{g}} .
+$$
+
+</Step>
+
+</Steps>
 
 El análisis dimensional había adivinado $\sqrt{L/g}$; la aproximación aporta el $2\pi$. Y la amplitud no aparece en absoluto: para oscilaciones pequeñas, el péndulo es isócrono.
 

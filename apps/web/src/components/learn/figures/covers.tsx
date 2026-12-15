@@ -1,0 +1,82 @@
+import type { ReactNode } from "react";
+import type { Locale } from "@/lib/learn/model";
+import { C, DEG, f1, plot, Text } from "./kit";
+import { EARTH, portrait } from "./pendulum-data";
+
+/**
+ * Unit covers (ADR-033): the one picture a unit builds up to, computed from the unit's own model and shown on its
+ * front page. A cover is not decoration: its caption says what the reader will be able to read in it by the end.
+ */
+
+const TEXT = {
+  en: {
+    "simple-pendulum": {
+      label: "The phase plane of a frictionless pendulum, angle across and angular velocity up: closed loops around the bottom, where it swings; wavy lines above and below, where it spins over the top; and the separatrix between them.",
+      caption: "Every motion of a frictionless pendulum in one picture: inside the separatrix it swings, outside it spins. By the end of the unit you can read it.",
+      swings: "swings",
+      spins: "spins",
+      separatrix: "separatrix",
+    },
+  },
+  es: {
+    "simple-pendulum": {
+      label: "El plano de fase de un péndulo sin rozamiento, con el ángulo en horizontal y la velocidad angular en vertical: lazos cerrados alrededor de abajo, donde oscila; líneas onduladas arriba y abajo, donde da vueltas por arriba; y la separatriz entre ellos.",
+      caption: "Todos los movimientos de un péndulo sin rozamiento en una imagen: dentro de la separatriz oscila, fuera de ella da vueltas. Al final de la unidad sabrás leerla.",
+      swings: "oscila",
+      spins: "da vueltas",
+      separatrix: "separatriz",
+    },
+  },
+} as const;
+
+/** The pendulum: its phase portrait, swings in blue, the separatrix in ink (the unit's colours). */
+function PendulumCover({ locale }: { locale: Locale }) {
+  const tx = TEXT[locale]["simple-pendulum"];
+  const p = plot(360, 220, { l: 8, r: 8, t: 10, b: 10 }, [-180, 180], [-9.6, 9.6]);
+  const orbits = portrait([0.15, 0.45, 0.8, 1, 1.35]);
+  const path = (line: readonly (readonly [number, number])[]) => p.line(line.map(([th, w]) => [th / DEG, w] as const));
+  const top = Math.sqrt(2 * 1.35 * 2 * EARTH.g * EARTH.L) / EARTH.L;
+  return (
+    <svg viewBox="0 0 360 220" role="img" aria-label={tx.label} className="block h-auto w-full">
+      <line x1={p.sx(-180)} x2={p.sx(180)} y1={f1(p.sy(0))} y2={f1(p.sy(0))} stroke={C.border} />
+      <line x1={f1(p.sx(0))} x2={f1(p.sx(0))} y1={p.sy(9.6)} y2={p.sy(-9.6)} stroke={C.border} />
+      {orbits.map((o) =>
+        o.lines.map((line, i) => (
+          <path key={`${o.fraction}-${i}`} d={path(line)} fill="none" stroke={o.kind === "separatrix" ? C.ink : C.blue} strokeWidth={o.kind === "separatrix" ? 2.5 : 1.75} />
+        )),
+      )}
+      <Text x={p.sx(0)} y={p.sy(0)} size={13} anchor="middle" baseline="middle">
+        {tx.swings}
+      </Text>
+      <Text x={p.sx(0)} y={p.sy(top) - 8} size={13} anchor="middle">
+        {tx.spins}
+      </Text>
+      <Text x={p.sx(-150)} y={p.sy(0) - 12} size={13} anchor="start">
+        {tx.separatrix}
+      </Text>
+    </svg>
+  );
+}
+
+const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
+  "simple-pendulum": PendulumCover,
+};
+
+const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(
+  Object.keys(TEXT.en).map((id) => [id, { en: TEXT.en[id as keyof typeof TEXT.en].caption, es: TEXT.es[id as keyof typeof TEXT.es].caption }]),
+);
+
+/** The units that have a cover. */
+export const COVER_UNITS = Object.keys(COVERS);
+
+/** A unit's cover with its caption, or nothing for a unit without one. */
+export function UnitCover({ unit, locale }: { unit: string; locale: Locale }) {
+  const Draw = COVERS[unit];
+  if (!Draw) return null;
+  return (
+    <figure className="rounded-2xl border border-border bg-surface p-3">
+      <Draw locale={locale} />
+      <figcaption className="mt-2 text-xs leading-relaxed text-muted">{CAPTIONS[unit]![locale]}</figcaption>
+    </figure>
+  );
+}

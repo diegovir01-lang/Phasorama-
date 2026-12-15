@@ -41,7 +41,7 @@ export function lessonComponents(ctx: LessonContext): MDXComponents {
     if (!q) throw new Error(`${unit.id}: no question "${id}" in questions.yaml`);
     return q;
   };
-  const figureOf = (q: RenderedQuestion) => (q.figure ? <Figure id={q.figure} locale={locale} numbers={values.numbers} /> : undefined);
+  const figureOf = (q: RenderedQuestion) => (q.figure ? <Figure id={q.figure} bare locale={locale} numbers={values.numbers} /> : undefined);
 
   /** The text the canvas carries as its label, rendered on the server too: the stand-in until it paints. */
   const standIn = (preset: string) => {
@@ -166,6 +166,26 @@ export function lessonComponents(ctx: LessonContext): MDXComponents {
       <aside className="mt-12 rounded-2xl border border-border bg-surface p-6 [&>h2:first-child]:mt-0">{children}</aside>
     ),
     Figure: ({ id, caption }: { id: string; caption?: string }) => <Figure id={id} caption={caption} locale={locale} numbers={values.numbers} />,
+    /**
+     * A derivation, one key step at a time (ADR-033): each step's text and equations, with the drawing of that
+     * step beside them on a wide screen and under them on a phone (`wide` puts a large drawing under the text
+     * everywhere). `\hl{…}` in an equation highlights the term that changes.
+     */
+    Steps: ({ children }: { children?: ReactNode }) => <ol className="mt-6 grid gap-6">{children}</ol>,
+    Step: ({ n, title, figure, wide, children }: { n: number; title: string; figure?: string; wide?: boolean; children?: ReactNode }) => (
+      <li className={`grid gap-4 ${figure && !wide ? "md:grid-cols-[minmax(0,1fr)_16rem] md:items-start" : ""}`}>
+        <div className="min-w-0 [&>p:first-of-type]:mt-1">
+          <p className="font-mono text-xs tracking-wider text-muted uppercase">{t("learn.blocks.step", { n })}</p>
+          <h3 className="mt-1 font-bold">{title}</h3>
+          {children}
+        </div>
+        {figure && (
+          <div className="rounded-xl border border-border bg-surface p-3">
+            <Figure id={figure} bare locale={locale} numbers={values.numbers} />
+          </div>
+        )}
+      </li>
+    ),
     InteractiveGraph: ({ id, caption }: { id: string; caption?: string }) => (
       <figure className="my-8 rounded-2xl border border-border bg-surface p-4 sm:p-5">
         <InteractiveGraph id={id} />

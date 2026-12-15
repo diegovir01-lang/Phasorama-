@@ -422,7 +422,8 @@
         "hide": "Ocultar la explicación",
         "waiting": "Qué observar, y por qué ocurre, se abre cuando respondes la predicción. También puedes abrirlo ya.",
         "opened": "Ya se muestran la observación y la explicación de este experimento, después del botón que lo carga."
-      }
+      },
+      "step": "Paso {n}"
     },
     "progressPage": {
       "title": "Tu progreso",

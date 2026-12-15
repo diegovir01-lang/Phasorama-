@@ -422,7 +422,8 @@
         "hide": "Hide the explanation",
         "waiting": "What to look for, and why it happens, opens when you answer the prediction. You can also open it now.",
         "opened": "The observation and the explanation of this experiment are now shown, after the button that loads it."
-      }
+      },
+      "step": "Step {n}"
     },
     "progressPage": {
       "title": "Your progress",

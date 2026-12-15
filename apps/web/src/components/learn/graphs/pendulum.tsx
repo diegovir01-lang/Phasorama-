@@ -139,7 +139,7 @@ export function PeriodAmplitudeGraph() {
   const series: Series[] = useMemo(
     () => [
       { id: "exact", label: t("exact"), color: 1, points: sample(0, 179, 358, periodRatio) },
-      { id: "series", label: t("series"), color: 3, dash: true, points: sample(0, 179, 358, (d) => 1 + (d * RAD) ** 2 / 16) },
+      { id: "series", label: t("series"), color: "ink", dash: "dot", points: sample(0, 179, 358, (d) => 1 + (d * RAD) ** 2 / 16) },
       { id: "small", label: t("small"), color: 2, dash: true, points: [[0, 1], [179, 1]] },
     ],
     [t],
@@ -166,7 +166,7 @@ export function PeriodAmplitudeGraph() {
       <Readout
         rows={[
           { label: t("readout.exact"), value: f(exact, 4), color: 1 },
-          { label: t("readout.series"), value: f(1 + (deg * RAD) ** 2 / 16, 4), color: 3 },
+          { label: t("readout.series"), value: f(1 + (deg * RAD) ** 2 / 16, 4), color: "ink" },
           { label: t("readout.longer"), value: pct(exact - 1, exact - 1 < 0.01 ? 2 : 1, decimal) },
           { label: t("readout.seriesError"), value: pct(Math.abs(1 + (deg * RAD) ** 2 / 16 - exact) / exact, 2, decimal) },
         ]}
@@ -177,9 +177,11 @@ export function PeriodAmplitudeGraph() {
 
 /** T₀ = 2π√(L/g) against L, on the Moon, the Earth and Jupiter. */
 const BODIES = [
-  { id: "moon", g: 1.62, color: 3 as const, dash: true },
-  { id: "earth", g: 9.81, color: 1 as const, dash: false },
-  { id: "jupiter", g: 24.79, color: 2 as const, dash: true },
+  // All three are T₀, so none takes a model color (blue and orange mean the exact and small-angle models in this
+  // unit, magenta gravity's force): ink, told apart by their dashes and named in the readout.
+  { id: "moon", g: 1.62, color: "ink" as const, dash: "dot" as const },
+  { id: "earth", g: 9.81, color: "ink" as const, dash: false },
+  { id: "jupiter", g: 24.79, color: "ink" as const, dash: true },
 ];
 
 export function PeriodLengthGraph() {

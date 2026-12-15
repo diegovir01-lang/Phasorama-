@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { AccessTag, Breadcrumbs, CourseIntroduction, LearningObjectives, NextUnits, Prerequisites } from "@/components/learn/course";
+import { COVER_UNITS, UnitCover } from "@/components/learn/figures/covers";
 import { UnitLessons, UnitStart } from "@/components/learn/nav";
 import { Shell } from "@/components/Shell";
 import { hrefs, staticParams, unitBySlug, unitPath } from "@/lib/learn/catalog";
@@ -49,7 +50,12 @@ export default async function UnitPage({ params }: { params: Params }) {
           { label: unit.title[locale] },
         ]}
       />
-      <CourseIntroduction eyebrow={`${course.title[locale]} · ${module.title[locale]}`} title={unit.title[locale]} intro={unit.intro[locale]}>
+      <CourseIntroduction
+        eyebrow={`${course.title[locale]} · ${module.title[locale]}`}
+        title={unit.title[locale]}
+        intro={unit.intro[locale]}
+        aside={COVER_UNITS.includes(unit.id) ? <UnitCover unit={unit.id} locale={locale} /> : undefined}
+      >
         <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs tracking-wider text-muted uppercase">
           <AccessTag access={unit.access} t={t} />
           <span>{t("learn.unitMeta", { lessons: unit.lessons.length, minutes: unit.lessons.reduce((a, l) => a + l.minutes, 0) })}</span>

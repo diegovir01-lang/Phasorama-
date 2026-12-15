@@ -18,37 +18,70 @@ La masa, por último, no importa en absoluto: se canceló en la ecuación de mov
 
 <MathematicalDerivation title="El período exacto, a cualquier amplitud">
 
-$T_0$ se apoya en $\operatorname{sen}\theta \approx \theta$. Para ver qué pasa a amplitudes grandes, vuelve a la energía de la lección 2, por unidad de masa, para una suelta desde el reposo a $\theta_0$:
+$T_0$ se apoya en $\operatorname{sen}\theta \approx \theta$. Para ver qué pasa a amplitudes grandes, sigue la ecuación exacta en cuatro pasos.
+
+<Steps>
+
+<Step n={1} title="La rapidez en cada ángulo" figure="speed-angle">
+
+Vuelve a la energía de la lección 2, por unidad de masa, para una suelta desde el reposo a $\theta_0$:
 
 $$
 \tfrac12 L^2\dot\theta^{\,2} + gL\,(1-\cos\theta) = gL\,(1-\cos\theta_0) .
 $$
 
-Da la rapidez angular en cada ángulo:
+Despeja la rapidez angular:
 
 $$
-\dot\theta = \sqrt{\frac{2g}{L}}\;\sqrt{\cos\theta - \cos\theta_0} .
+\hl{\dot\theta} = \sqrt{\frac{2g}{L}}\;\sqrt{\cos\theta - \cos\theta_0} .
 $$
+
+Es máxima abajo y cae a cero en el punto de retorno.
+
+</Step>
+
+<Step n={2} title="Sumar el tiempo de un cuarto de oscilación" figure="quarter-integrand">
 
 Una oscilación tiene cuatro cuartos iguales, y uno de ellos va desde abajo, $\theta = 0$, hasta el punto de retorno $\theta_0$. Al sumar $dt = d\theta/\dot\theta$ a lo largo de él:
 
 $$
-\frac{T}{4} = \sqrt{\frac{L}{2g}}\int_0^{\theta_0}\frac{d\theta}{\sqrt{\cos\theta - \cos\theta_0}} .
+\frac{T}{4} = \int_0^{\theta_0}\frac{d\theta}{\hl{\dot\theta}} = \sqrt{\frac{L}{2g}}\int_0^{\theta_0}\frac{d\theta}{\sqrt{\cos\theta - \cos\theta_0}} .
 $$
 
-El integrando se dispara en el punto de retorno, donde el péndulo se detiene. El cambio de variable $\operatorname{sen}(\theta/2) = \operatorname{sen}(\theta_0/2)\,\operatorname{sen}\varphi$ lo evita y deja una integral conocida:
+El integrando se dispara en el punto de retorno, donde el péndulo se detiene, pero el área bajo él es finita.
+
+</Step>
+
+<Step n={3} title="Quitar el infinito" figure="elliptic-integrand">
+
+El cambio de variable $\operatorname{sen}(\theta/2) = \operatorname{sen}(\theta_0/2)\,\operatorname{sen}\varphi$ evita que el integrando se dispare y deja una integral conocida:
 
 $$
-T = 4\sqrt{\frac{L}{g}}\;K(m), \qquad m = \operatorname{sen}^2\frac{\theta_0}{2}, \qquad K(m) = \int_0^{\pi/2}\frac{d\varphi}{\sqrt{1 - m\operatorname{sen}^2\varphi}} .
+\begin{gathered}
+T = 4\sqrt{\frac{L}{g}}\;\hl{K(m)}, \qquad m = \operatorname{sen}^2\frac{\theta_0}{2}, \\[6pt]
+K(m) = \int_0^{\pi/2}\frac{d\varphi}{\sqrt{1 - m\operatorname{sen}^2\varphi}} .
+\end{gathered}
 $$
 
-$K$ es la **integral elíptica completa de primera especie**. No tiene fórmula con funciones elementales, pero es fácil de calcular, y todas las bibliotecas científicas la incluyen. Al dividir entre $T_0 = 2\pi\sqrt{L/g}$:
+En la nueva variable nada se dispara: el integrando va de 1 hasta $1/\sqrt{1-m}$. Una oscilación muy pequeña tiene $m \approx 0$, un integrando plano en 1 y el área $\pi/2$, que devuelve $T_0$.
+
+$K$ es la **integral elíptica completa de primera especie**. No tiene fórmula con funciones elementales, pero es fácil de calcular, y todas las bibliotecas científicas la incluyen.
+
+</Step>
+
+<Step n={4} title="Comparar con el período de ángulo pequeño">
+
+Al dividir entre $T_0 = 2\pi\sqrt{L/g}$:
 
 $$
-\frac{T}{T_0} = \frac{2}{\pi}K(m) = 1 + \frac{\theta_0^{\,2}}{16} + \frac{11\,\theta_0^{\,4}}{3072} + \cdots
+\frac{T}{T_0} = \frac{2}{\pi}K(m) = 1 \hl{+ \frac{\theta_0^{\,2}}{16}} + \frac{11\,\theta_0^{\,4}}{3072} + \cdots
 $$
 
 con $\theta_0$ en radianes. Para amplitudes pequeñas $K(m)$ está cerca de $\pi/2$ y $T$ está cerca de $T_0$; la primera corrección crece como el cuadrado de la amplitud.
+
+</Step>
+
+</Steps>
 
 </MathematicalDerivation>
 
@@ -56,7 +89,11 @@ con $\theta_0$ en radianes. Para amplitudes pequeñas $K(m)$ está cerca de $\pi
 
 <ConceptSection title="Cuánto se alarga el período">
 
-El péndulo real siempre es más lento que su gemelo de ángulo pequeño, porque $\operatorname{sen}\theta < \theta$: en cada ángulo recibe un tirón de vuelta un poco menor que el que supone el modelo lineal. Arrastra el marcador para comparar el cociente exacto con la serie de dos términos.
+El péndulo real siempre es más lento que su gemelo de ángulo pequeño, porque $\operatorname{sen}\theta < \theta$: en cada ángulo recibe un tirón de vuelta un poco menor que el que supone el modelo lineal.
+
+<Figure id="restoring-force" caption="El tirón de vuelta hacia abajo en función del ángulo, en unidades de g/L, para el péndulo real y su gemelo de ángulo pequeño. La diferencia entre los dos explica por qué el péndulo real es más lento, y por qué solo el real puede pasar por arriba." />
+
+Arrastra el marcador para comparar el cociente exacto con la serie de dos términos.
 
 <InteractiveGraph id="period-amplitude" caption="El período dividido entre T₀ en función de la amplitud: exacto, con la serie 1 + θ₀²/16, y la línea de ángulo pequeño en 1. Cerca de 180° el período exacto crece sin límite." />
 
@@ -111,6 +148,8 @@ $$
 que para un péndulo de 1 m en la Tierra es <Value of="separatrixSpeed" />. El movimiento justo con esa energía, que se acerca arrastrándose hacia arriba sin llegar nunca, se llama **separatriz**: separa las oscilaciones de las vueltas. La simulación de abajo impulsa dos péndulos desde abajo a <Value of="push1" /> y <Value of="push2" />, uno a cada lado de ella.
 
 <Simulation preset="swing-or-spin" />
+
+<Figure id="phase-portrait" caption="Órbitas de energía constante en el plano de fase, calculadas con la energía de la lección 2, para el péndulo real (1 m, en la Tierra) y su gemelo de ángulo pequeño con las mismas cinco energías. Solo el péndulo real tiene una separatriz, y más allá de ella da vueltas." />
 
 El gemelo de ángulo pequeño no puede hacer esto. Su fuerza restauradora crece sin límite con el ángulo, así que todos sus movimientos son oscilaciones, por fuerte que sea el impulso.
 

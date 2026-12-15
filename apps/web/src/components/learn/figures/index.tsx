@@ -1,0 +1,35 @@
+import type { ReactNode } from "react";
+import type { FIGURE_IDS } from "../figure-ids";
+import type { FigureProps } from "./kit";
+import { LORENZ_FIGURES } from "./lorenz";
+import { PENDULUM_FIGURES } from "./pendulum";
+import { TAYLOR_FIGURES } from "./taylor";
+
+export type { FigureProps } from "./kit";
+
+/**
+ * The lessons' static figures (ADR-030, ADR-033): SVG drawn on the server from the units' own models, never
+ * images with numbers baked in. A figure's text is in both languages beside its geometry; its caption is in
+ * the lesson.
+ */
+export const FIGURES: Record<(typeof FIGURE_IDS)[number], (props: FigureProps) => ReactNode> = {
+  ...PENDULUM_FIGURES,
+  ...LORENZ_FIGURES,
+  ...TAYLOR_FIGURES,
+};
+
+/**
+ * A figure with its caption. `bare` draws it alone, for a question's figure or a derivation step, which
+ * already sit in their own box.
+ */
+export function Figure({ id, caption, bare, ...props }: FigureProps & { id: string; caption?: ReactNode; bare?: boolean }) {
+  const Draw = FIGURES[id as (typeof FIGURE_IDS)[number]];
+  if (!Draw) throw new Error(`No figure named "${id}"`);
+  if (bare) return <Draw {...props} />;
+  return (
+    <figure className="my-8 rounded-2xl border border-border bg-surface p-4 sm:p-5">
+      <Draw {...props} />
+      {caption && <figcaption className="mt-4 text-sm leading-relaxed text-muted">{caption}</figcaption>}
+    </figure>
+  );
+}

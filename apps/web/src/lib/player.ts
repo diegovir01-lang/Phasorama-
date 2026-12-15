@@ -2,8 +2,8 @@ import type { InitialControl, Theme } from "@phasorama/sim-core";
 import { z } from "zod";
 
 /** Font stacks shared with globals.css (a test keeps the two in sync). */
-export const FONT_SANS = '"Atkinson Hyperlegible", system-ui, sans-serif';
-export const FONT_MONO = '"DM Mono", ui-monospace, monospace';
+export const FONT_SANS = '"Atkinson Hyperlegible", "Atkinson Fallback", system-ui, sans-serif';
+export const FONT_MONO = '"DM Mono", "DM Mono Fallback", ui-monospace, monospace';
 
 // ---------------------------------------------------------------- clock → frame
 

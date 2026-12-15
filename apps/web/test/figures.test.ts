@@ -1,0 +1,158 @@
+import { ellipticK } from "@phasorama/sim-core";
+import { energy, swingPeriod } from "@phasorama/sims";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { FIGURE_IDS } from "../src/components/learn/figure-ids";
+import { FIGURES } from "../src/components/learn/figures";
+import { COVER_UNITS, UnitCover } from "../src/components/learn/figures/covers";
+import {
+  cycleSnapshots,
+  EARTH,
+  ellipticIntegrand,
+  energyExchange,
+  linearPortrait,
+  portrait,
+  quarterIntegrand,
+  separatrixSpeed,
+  speedAt,
+  swing,
+  tensionFromState,
+  tensionRatio,
+} from "../src/components/learn/figures/pendulum-data";
+import { UNIT_VALUES } from "../src/content/learn/values";
+import { LOCALES } from "../src/lib/learn/model";
+
+/**
+ * The lessons' figures (ADR-033). Every figure renders in both languages with a text alternative, and the
+ * numbers each one draws agree with the equations its lesson prints: a figure is never just a picture.
+ */
+
+const DECIMAL = { en: ".", es: "," } as const;
+const RAD = Math.PI / 180;
+
+/** Simpson's rule on [a, b] with n (even) intervals. */
+function simpson(f: (x: number) => number, a: number, b: number, n = 2000) {
+  const h = (b - a) / n;
+  let s = f(a) + f(b);
+  for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h);
+  return (s * h) / 3;
+}
+
+/** The midpoint rule, for an integrand that is finite inside [a, b] but only has a limit at b. */
+function midpoint(f: (x: number) => number, a: number, b: number, n = 20000) {
+  const h = (b - a) / n;
+  let s = 0;
+  for (let i = 0; i < n; i++) s += f(a + (i + 0.5) * h);
+  return s * h;
+}
+
+describe("the figure registry", () => {
+  it("lists exactly the figures it can draw", () => {
+    expect(Object.keys(FIGURES).sort()).toEqual([...FIGURE_IDS].sort());
+  });
+
+  for (const locale of LOCALES) {
+    it(`${locale}: draws every figure, each with a text alternative and only finite numbers`, () => {
+      const numbers = {
+        ...UNIT_VALUES["simple-pendulum"]!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES["lorenz-attractor"]!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES["taylor-polynomials"]!(DECIMAL[locale]).numbers,
+      };
+      for (const id of FIGURE_IDS) {
+        const html = renderToStaticMarkup(createElement(FIGURES[id], { locale, numbers }));
+        expect(html, id).toMatch(/<svg/);
+        // A picture names what it shows: an aria-label on the drawing, or a screen-reader text beside it.
+        expect(html, `${id}: text alternative`).toMatch(/role="img" aria-label="[^"]{20,}"|class="sr-only"/);
+        expect(html, `${id}: a number that is not one`).not.toMatch(/NaN|Infinity|undefined/);
+        // The other language's decimal mark never leaks into tick labels.
+        if (locale === "es") expect(html, `${id}: decimal point in Spanish`).not.toMatch(/>\s*−?\d+\.\d+\s*</);
+      }
+      for (const unit of COVER_UNITS) {
+        const html = renderToStaticMarkup(createElement(UnitCover, { unit, locale }));
+        expect(html, `${unit} cover`).toMatch(/role="img" aria-label="[^"]{20,}"[\s\S]*<figcaption/);
+        expect(html, `${unit} cover`).not.toMatch(/NaN|Infinity|undefined/);
+      }
+    });
+  }
+});
+
+describe("pendulum figures agree with the lessons' equations", () => {
+  it("restoring-cycle: half a period reverses the angle, and a quarter gives the speed the energy predicts", () => {
+    const [start, quarter, half, threeQuarters] = cycleSnapshots(30);
+    expect(start!.theta).toBeCloseTo(30 * RAD, 9);
+    expect(half!.theta).toBeCloseTo(-30 * RAD, 3);
+    // ½L²ω² = gL(1 − cos θ₀) at the bottom.
+    const bottom = Math.sqrt((2 * EARTH.g * (1 - Math.cos(30 * RAD))) / EARTH.L);
+    expect(Math.abs(quarter!.omega)).toBeCloseTo(bottom, 2);
+    expect(Math.abs(threeQuarters!.omega)).toBeCloseTo(bottom, 2);
+    expect(quarter!.pull).toBeCloseTo(0, 1);
+    expect(Math.sign(start!.pull)).toBe(-1);
+  });
+
+  it("tension-swing: Newton along the string gives T/mg = 3 cos θ − 2 cos θ₀ all along a simulated swing", () => {
+    for (const deg of [30, 60, 120]) {
+      const s = swing(deg, 1);
+      for (let k = 0; k < s.t.length; k += 50) {
+        expect(tensionFromState(s.theta[k]!, s.omega[k]!), `${deg}° at t = ${s.t[k]}`).toBeCloseTo(tensionRatio(s.theta[k]!, deg * RAD), 5);
+      }
+    }
+    // The figure's labels: 2 mg at the bottom and 0.5 mg at the turning point of a 60° swing.
+    expect(tensionRatio(0, 60 * RAD)).toBeCloseTo(2, 12);
+    expect(tensionRatio(60 * RAD, 60 * RAD)).toBeCloseTo(0.5, 12);
+  });
+
+  it("energy-exchange: K + U stays the energy of the release, and the two trade places each quarter", () => {
+    const rows = energyExchange(60);
+    for (const r of rows) {
+      expect(r.K + r.U).toBeCloseTo(1, 6);
+      expect(r.E).toBeCloseTo(1, 6);
+      expect(r.K).toBeGreaterThan(-1e-9);
+    }
+    const near = (phase: number) => rows.reduce((a, b) => (Math.abs(b.phase - phase) < Math.abs(a.phase - phase) ? b : a));
+    expect(near(0).U).toBeCloseTo(1, 4);
+    expect(near(0.25).K).toBeCloseTo(1, 2);
+    expect(near(0.5).U).toBeCloseTo(1, 2);
+  });
+
+  it("speed-angle: dθ/dt from the energy equation is the simulated angular speed", () => {
+    const s = swing(120, 1);
+    for (let k = 0; k < s.t.length; k += 40) expect(speedAt(s.theta[k]!, 120 * RAD), `t = ${s.t[k]}`).toBeCloseTo(Math.abs(s.omega[k]!), 4);
+  });
+
+  it("quarter-integrand and elliptic-integrand: both areas give the exact period", () => {
+    for (const deg of [10, 60, 120, 170]) {
+      const theta0 = deg * RAD;
+      const T = swingPeriod(EARTH, theta0);
+      // The spike at θ₀ is integrable but not smooth: integrate in θ = θ₀ sin u, which removes it.
+      const quarter = Math.sqrt(EARTH.L / (2 * EARTH.g)) * midpoint((u) => quarterIntegrand(theta0 * Math.sin(u), theta0) * theta0 * Math.cos(u), 0, Math.PI / 2);
+      expect(quarter, `${deg}°: area × √(L/2g) = T/4`).toBeCloseTo(T / 4, 5);
+      const m = Math.sin(theta0 / 2) ** 2;
+      const K = simpson((phi) => ellipticIntegrand(phi, m), 0, Math.PI / 2);
+      expect(K, `${deg}°: area = K(m)`).toBeCloseTo(ellipticK(m), 9);
+      expect(4 * Math.sqrt(EARTH.L / EARTH.g) * K, `${deg}°: T = 4√(L/g) K(m)`).toBeCloseTo(T, 8);
+    }
+    // The flat line of a tiny swing: area π/2, which gives T₀.
+    expect(simpson((phi) => ellipticIntegrand(phi, 0), 0, Math.PI / 2)).toBeCloseTo(Math.PI / 2, 12);
+    // The figure's 120° curve runs from 1 to 1/√(1 − m) = 2.
+    expect(ellipticIntegrand(Math.PI / 2, Math.sin(60 * RAD) ** 2)).toBeCloseTo(2, 12);
+  });
+
+  it("phase-portrait: every orbit keeps its energy, the separatrix reaches the top, and the twin's ellipses keep theirs", () => {
+    const fractions = [0.12, 0.42, 0.78, 1, 1.3];
+    const real = portrait(fractions);
+    expect(real.map((o) => o.kind)).toEqual(["swing", "swing", "swing", "separatrix", "spin"]);
+    for (const o of real) {
+      const E = o.fraction * 2 * EARTH.g * EARTH.L;
+      for (const line of o.lines) for (const [th, w] of line) expect(energy(EARTH, th, w), `${o.kind} at θ = ${th}`).toBeCloseTo(E, 6);
+    }
+    // The separatrix crosses the bottom at the speed that just reaches the top.
+    const sep = real[3]!.lines.flat();
+    const atBottom = sep.reduce((a, b) => (Math.abs(b[0]) < Math.abs(a[0]) ? b : a));
+    expect(Math.abs(atBottom[1])).toBeCloseTo(separatrixSpeed(), 2);
+    for (const o of linearPortrait(fractions)) {
+      const E = o.fraction * 2 * EARTH.g * EARTH.L;
+      for (const [th, w] of o.points) expect(0.5 * EARTH.L ** 2 * w * w + 0.5 * EARTH.g * EARTH.L * th * th).toBeCloseTo(E, 9);
+    }
+  });
+});

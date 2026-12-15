@@ -18,37 +18,70 @@ The mass, finally, does not matter at all: it cancelled out of the equation of m
 
 <MathematicalDerivation title="The exact period, at any amplitude">
 
-$T_0$ rests on $\sin\theta \approx \theta$. To see what happens at large amplitudes, go back to the energy of lesson 2, per unit mass, for a release from rest at $\theta_0$:
+$T_0$ rests on $\sin\theta \approx \theta$. To see what happens at large amplitudes, follow the exact equation through four steps.
+
+<Steps>
+
+<Step n={1} title="The speed at every angle" figure="speed-angle">
+
+Go back to the energy of lesson 2, per unit mass, for a release from rest at $\theta_0$:
 
 $$
 \tfrac12 L^2\dot\theta^{\,2} + gL\,(1-\cos\theta) = gL\,(1-\cos\theta_0) .
 $$
 
-It gives the angular speed at every angle:
+Solve it for the angular speed:
 
 $$
-\dot\theta = \sqrt{\frac{2g}{L}}\;\sqrt{\cos\theta - \cos\theta_0} .
+\hl{\dot\theta} = \sqrt{\frac{2g}{L}}\;\sqrt{\cos\theta - \cos\theta_0} .
 $$
+
+It is largest at the bottom and falls to zero at the turning point.
+
+</Step>
+
+<Step n={2} title="Add up the time of a quarter swing" figure="quarter-integrand">
 
 A swing has four equal quarters, and one of them goes from the bottom, $\theta = 0$, up to the turning point $\theta_0$. Adding up $dt = d\theta/\dot\theta$ along it:
 
 $$
-\frac{T}{4} = \sqrt{\frac{L}{2g}}\int_0^{\theta_0}\frac{d\theta}{\sqrt{\cos\theta - \cos\theta_0}} .
+\frac{T}{4} = \int_0^{\theta_0}\frac{d\theta}{\hl{\dot\theta}} = \sqrt{\frac{L}{2g}}\int_0^{\theta_0}\frac{d\theta}{\sqrt{\cos\theta - \cos\theta_0}} .
 $$
 
-The integrand blows up at the turning point, where the pendulum stops. The substitution $\sin(\theta/2) = \sin(\theta_0/2)\,\sin\varphi$ removes that, and leaves a standard integral:
+The integrand blows up at the turning point, where the pendulum stops, but the area under it stays finite.
+
+</Step>
+
+<Step n={3} title="Remove the infinity" figure="elliptic-integrand">
+
+The substitution $\sin(\theta/2) = \sin(\theta_0/2)\,\sin\varphi$ removes the blow-up, and leaves a standard integral:
 
 $$
-T = 4\sqrt{\frac{L}{g}}\;K(m), \qquad m = \sin^2\frac{\theta_0}{2}, \qquad K(m) = \int_0^{\pi/2}\frac{d\varphi}{\sqrt{1 - m\sin^2\varphi}} .
+\begin{gathered}
+T = 4\sqrt{\frac{L}{g}}\;\hl{K(m)}, \qquad m = \sin^2\frac{\theta_0}{2}, \\[6pt]
+K(m) = \int_0^{\pi/2}\frac{d\varphi}{\sqrt{1 - m\sin^2\varphi}} .
+\end{gathered}
 $$
 
-$K$ is the **complete elliptic integral of the first kind**. It has no formula in elementary functions, but it is easy to compute, and every scientific library has it. Dividing by $T_0 = 2\pi\sqrt{L/g}$:
+In the new variable nothing blows up: the integrand goes from 1 up to $1/\sqrt{1-m}$. A very small swing has $m \approx 0$, a flat integrand at 1 and the area $\pi/2$, which gives back $T_0$.
+
+$K$ is the **complete elliptic integral of the first kind**. It has no formula in elementary functions, but it is easy to compute, and every scientific library has it.
+
+</Step>
+
+<Step n={4} title="Compare with the small-angle period">
+
+Dividing by $T_0 = 2\pi\sqrt{L/g}$:
 
 $$
-\frac{T}{T_0} = \frac{2}{\pi}K(m) = 1 + \frac{\theta_0^{\,2}}{16} + \frac{11\,\theta_0^{\,4}}{3072} + \cdots
+\frac{T}{T_0} = \frac{2}{\pi}K(m) = 1 \hl{+ \frac{\theta_0^{\,2}}{16}} + \frac{11\,\theta_0^{\,4}}{3072} + \cdots
 $$
 
 with $\theta_0$ in radians. For small amplitudes $K(m)$ is close to $\pi/2$ and $T$ is close to $T_0$; the first correction grows as the square of the amplitude.
+
+</Step>
+
+</Steps>
 
 </MathematicalDerivation>
 
@@ -56,7 +89,11 @@ with $\theta_0$ in radians. For small amplitudes $K(m)$ is close to $\pi/2$ and 
 
 <ConceptSection title="How much longer the period gets">
 
-The real pendulum is always slower than its small-angle twin, because $\sin\theta < \theta$: at every angle it is pulled back a little less than the linear model assumes. Drag the marker to compare the exact ratio with the two-term series.
+The real pendulum is always slower than its small-angle twin, because $\sin\theta < \theta$: at every angle it is pulled back a little less than the linear model assumes.
+
+<Figure id="restoring-force" caption="The pull back toward the bottom against the angle, in units of g/L, for the real pendulum and its small-angle twin. The gap between them is why the real pendulum is slower, and why only the real one can go over the top." />
+
+Drag the marker to compare the exact ratio with the two-term series.
 
 <InteractiveGraph id="period-amplitude" caption="The period divided by T₀ against the amplitude: exact, from the series 1 + θ₀²/16, and the small-angle line at 1. Near 180° the exact period grows without limit." />
 
@@ -111,6 +148,8 @@ $$
 which for a 1 m pendulum on Earth is <Value of="separatrixSpeed" />. The motion right at that energy, which creeps up toward the top and never quite arrives, is called the **separatrix**: it separates the swings from the turns. The simulation below pushes two pendulums from the bottom at <Value of="push1" /> and <Value of="push2" />, one on either side of it.
 
 <Simulation preset="swing-or-spin" />
+
+<Figure id="phase-portrait" caption="Orbits of constant energy in the phase plane, computed from the energy of lesson 2, for the real pendulum (1 m, Earth) and its small-angle twin at the same five energies. Only the real pendulum has a separatrix, and spins beyond it." />
 
 The small-angle twin cannot do this. Its restoring force grows with the angle without limit, so every one of its motions is an oscillation, however hard the push.
 

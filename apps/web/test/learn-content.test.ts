@@ -35,6 +35,45 @@ const attrs = (src: string, tag: string, attr: string) =>
 /** The sequence of block components a lesson uses, with their ids: both languages must have the same. */
 const skeleton = (src: string) => [...src.matchAll(/<([A-Z][A-Za-z]*)\b([^>]*?)\/?>/g)].map((m) => `${m[1]}${/\s(?:id|of|preset|name|n|after)=("[^"]*"|\{[^}]*\})/.exec(m[2]!)?.[0] ?? ""}`);
 
+/** Units whose lessons keep the rhythm below (ADR-033); the rest are being redrawn. */
+const PACED = new Set(["simple-pendulum"]);
+
+/**
+ * The runs of prose in a lesson: consecutive paragraphs and lists with no figure, graph, question, example,
+ * simulation, table or illustrated derivation step between them. Display equations neither count nor break a
+ * run, and neither does the one sentence that leads into one ("Dividing by T₀:"). Reference blocks (summary, key
+ * equations, common mistakes, assumptions, how we tested) and the inside of worked examples and experiments,
+ * which have their own structure, are not prose runs.
+ */
+function proseRuns(src: string) {
+  const BREAK = /^<(Figure|InteractiveGraph|KnowledgeCheck|WorkedExample|Simulation|Laboratory|Experiment|FinalAssessment|table)\b|^<Step\b[^>]*\sfigure="/;
+  const SKIP = /^<(Summary|KeyEquations|CommonMistakes|Assumptions|Checks|WorkedExample|Experiment)\b/;
+  const runs: { length: number; start: string }[] = [];
+  let run = { length: 0, start: "" };
+  let skip: string | null = null;
+  const close = () => {
+    if (run.length) runs.push(run);
+    run = { length: 0, start: "" };
+  };
+  const blocks = src.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  blocks.forEach((block, k) => {
+    if (skip) {
+      if (block.startsWith(`</${skip}>`) || block.endsWith(`</${skip}>`)) skip = null;
+      return;
+    }
+    const open = SKIP.exec(block);
+    if (open && !block.endsWith("/>") && !block.endsWith(`</${open[1]}>`)) skip = open[1]!;
+    if (BREAK.test(block) || open) return close();
+    if (/^(<|\{\/\*|\$\$)/.test(block)) return;
+    const sentences = block.replace(/\$[^$]*\$/g, "x").split(/[.?!]\s+(?=\S)/).length;
+    if (block.endsWith(":") && sentences === 1 && blocks[k + 1]?.startsWith("$$")) return;
+    if (!run.length) run.start = block.slice(0, 60);
+    run.length++;
+  });
+  close();
+  return runs;
+}
+
 describe("the catalog", () => {
   const listings = allListings();
 
@@ -124,7 +163,7 @@ describe("lesson files", () => {
             expect(finals.has(id), `${where}: "${id}" belongs to the final assessment`).toBe(false);
           }
           for (const id of attrs(src, "InteractiveGraph", "id")) expect(GRAPH_IDS, `${where}: graph ${id}`).toContain(id);
-          for (const id of attrs(src, "Figure", "id")) expect(FIGURE_IDS, `${where}: figure ${id}`).toContain(id);
+          for (const id of [...attrs(src, "Figure", "id"), ...attrs(src, "Step", "figure")]) expect(FIGURE_IDS, `${where}: figure ${id}`).toContain(id);
           for (const name of [...attrs(src, "Preset", "name"), ...attrs(src, "Simulation", "preset"), ...attrs(src, "Experiment", "preset")])
             expect(presets, `${where}: preset ${name}`).toContain(name);
           expect(src, `${where}: no raw "NaN"`).not.toMatch(/NaN|undefined/);
@@ -191,6 +230,16 @@ describe("lesson files", () => {
         expect(skeleton(es), lesson.id).toEqual(skeleton(en));
         expect(es.match(/^\$\$$/gm)?.length ?? 0, `${lesson.id}: display equations`).toBe(en.match(/^\$\$$/gm)?.length ?? 0);
         expect(attrs(es, "Value", "of"), `${lesson.id}: values`).toEqual(attrs(en, "Value", "of"));
+        expect(attrs(es, "Step", "figure"), `${lesson.id}: step figures`).toEqual(attrs(en, "Step", "figure"));
+        expect(es.match(/\\hl\{/g)?.length ?? 0, `${lesson.id}: highlighted terms`).toBe(en.match(/\\hl\{/g)?.length ?? 0);
+      });
+    });
+
+    it.runIf(PACED.has(unit.id))(`${unit.id}: no more than three paragraphs in a row without a figure, a question or an example`, () => {
+      unit.lessons.forEach((lesson, i) => {
+        for (const locale of LOCALES) {
+          for (const run of proseRuns(source(unit, i, locale))) expect.soft(run.length, `${locale} ${lesson.id}: ${run.start}`).toBeLessThanOrEqual(3);
+        }
       });
     });
   }

@@ -3,7 +3,7 @@ import { draw } from "./draw";
 import { derivative, lift, schema, sceneFor, wrapAngle, type PendulumParams, type PendulumScene } from "./model";
 
 export type { Contour, Motion, MotionKind, PendulumParams, PendulumScene } from "./model";
-export { energy, measuredPeriod, motionFor, swingPeriod, wrapAngle } from "./model";
+export { contour, energy, measuredPeriod, motionFor, swingPeriod, wrapAngle } from "./model";
 export { layout as pendulumLayout } from "./draw";
 
 const deg = (d: number) => (d * Math.PI) / 180;

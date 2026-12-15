@@ -13,6 +13,7 @@ export {
   type LorenzScene,
 } from "./lorenz";
 export {
+  contour as pendulumContour,
   energy,
   measuredPeriod,
   motionFor,

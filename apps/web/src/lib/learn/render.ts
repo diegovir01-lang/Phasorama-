@@ -4,12 +4,13 @@
  * texts come from this repository, never from users; everything outside the math is escaped anyway.
  */
 import katex from "katex";
+import { KATEX_MACROS } from "./katex-macros";
 
 const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ESCAPES[c]!);
 
 const tex = (source: string, display: boolean) =>
-  katex.renderToString(source, { displayMode: display, throwOnError: true, strict: true, output: "htmlAndMathml" });
+  katex.renderToString(source, { displayMode: display, throwOnError: true, strict: true, output: "htmlAndMathml", macros: { ...KATEX_MACROS } });
 
 /** One paragraph's worth of text: math, emphasis and values. */
 function inline(text: string, values: Readonly<Record<string, string>>): string {

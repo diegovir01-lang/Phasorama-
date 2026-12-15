@@ -81,7 +81,9 @@ everything else (title, table of contents, navigation, progress).
 | `<Assumptions>` | | What the model or the derivation assumes (lab lessons list the simulation's) |
 | `<Summary>`, `<KeyEquations>`, `<CommonMistakes>` | | The synthesis lesson's parts; a summary can also close any lesson |
 | `<Checks>` | | How the simulation was verified (lab lessons) |
-| `<Figure id caption?>` | an id from `figure-ids.ts` | A static drawing, computed from values |
+| `<Figure id caption?>` | an id from `figure-ids.ts` | A static SVG figure in a frame, drawn from the unit's model (ADR-033). Only where it shows what the text cannot |
+| `<Steps>`, `<Step n title figure? wide?>` | `figure`: a figure id; `wide`: the figure under the text instead of beside it | A derivation step by step, each key step beside its figure (below it on a phone) |
+| `\hl{…}` | inside display math | Highlights the term that changes in a step: the one cancelled, dropped or substituted |
 | `<InteractiveGraph id caption?>` | an id from `graphs/ids.ts` | A small plot the reader can move |
 | `<KnowledgeCheck id />` | a question id | Asks one question, where its idea has just appeared |
 | `<Simulation preset />` | a preset | A compact player, without the readout |
@@ -189,6 +191,8 @@ For every unit and language, the content tests check:
 - that every question is used once, and that every value, preset, figure and graph a lesson names exists;
 - that both languages match;
 - that final assessments are complete;
+- the rhythm (ADR-033): no more than three paragraphs in a row without a figure, a graph, a question, an example
+  or an illustrated step;
 - that numeric mistakes can be told apart;
 - the questions' answers, recomputed by hand or against the SciPy and mpmath references.
 
