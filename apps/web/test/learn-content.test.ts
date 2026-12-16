@@ -136,7 +136,7 @@ describe("lesson files", () => {
     const web = createRequire(import.meta.url);
     const katexCss = readFileSync(web.resolve("katex/dist/katex.min.css"), "utf8");
     const ours = readFileSync(fileURLToPath(new URL("../src/lib/learn/katex-fonts.css", import.meta.url)), "utf8");
-    const faces = [...ours.matchAll(/@font-face\s*{([^}]*)}/g)].map((m) => m[1]!);
+    const faces = [...ours.matchAll(/@font-face\s*{([^}]*)}/g)].map((m) => m[1]!).filter((f) => f.includes("url("));
     expect(faces).toHaveLength(KATEX_PRELOAD_FONTS.length);
     for (const font of KATEX_PRELOAD_FONTS) {
       expect(existsSync(join(web.resolve("katex/package.json"), "..", "dist", "fonts", font)), font).toBe(true);
@@ -147,6 +147,29 @@ describe("lesson files", () => {
       expect(theirs, font).toBeDefined();
       for (const name of ["font-family", "font-style", "font-weight"]) expect(descriptor(face!, name), `${font} ${name}`).toBe(descriptor(theirs!, name));
     }
+  });
+
+  it("set the math, until KaTeX's fonts arrive, in local fallbacks shaped like them", () => {
+    // Without them a slow connection lays the inline math out in a narrower font, and lines rewrap when KaTeX's
+    // fonts arrive. Each fallback is a local font only (nothing to download), scaled, and listed right after the
+    // KaTeX family it stands in for, in rules that override the ones KaTeX's stylesheet sets those families in.
+    const web = createRequire(import.meta.url);
+    const katexCss = readFileSync(web.resolve("katex/dist/katex.min.css"), "utf8");
+    const ours = readFileSync(fileURLToPath(new URL("../src/lib/learn/katex-fonts.css", import.meta.url)), "utf8");
+    const fallbacks = [...ours.matchAll(/@font-face\s*{([^}]*)}/g)].map((m) => m[1]!).filter((f) => !f.includes("url("));
+    const stack = (css: string, selector: string) => css.match(new RegExp(`${selector.replace(/\./g, "\\.")}\\s*{\\s*font(?:-family)?:([^;}]+)`))?.[1]!.trim();
+    for (const [family, selector] of [["KaTeX_Main", ".katex"], ["KaTeX_Math", ".katex .mathnormal"]] as const) {
+      const face = fallbacks.find((f) => f.includes(`font-family: "${family} Fallback"`));
+      expect(face, family).toBeDefined();
+      const sources = face!.match(/src:\s*([^;]+)/)![1]!.split(/,\s*(?=local)/);
+      for (const source of sources) expect(source, family).toMatch(/^local\("[^"]+"\)$/);
+      const size = Number(face!.match(/size-adjust:\s*([\d.]+)%/)?.[1]);
+      expect(size, family).toBeGreaterThan(100);
+      expect(size, family).toBeLessThan(130);
+      expect(stack(katexCss, selector), `KaTeX's ${selector}`).toContain(family);
+      expect(stack(ours, selector), `our ${selector}`).toMatch(new RegExp(`^${family}, "${family} Fallback"`));
+    }
+    expect(fallbacks).toHaveLength(2);
   });
 
   const table = readFileSync(fileURLToPath(new URL("../src/content/learn/lessons.ts", import.meta.url)), "utf8");

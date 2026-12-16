@@ -23,3 +23,37 @@
   font-weight: 400;
   src: url("/fonts/katex/KaTeX_Size1-Regular.woff2") format("woff2");
 }
+
+/*
+ * Fallbacks shaped like KaTeX's two text fonts, so that a line of prose with math does not rewrap when they arrive
+ * after the page is drawn (ADR-033). Without them the inline math is laid out in Times, 15 to 18 % narrower, and a
+ * line near the edge of the column gains or loses a word: a layout shift of up to 0.18 on a slow connection. A local
+ * Times New Roman or Liberation Serif (same metrics), scaled to KaTeX's average width over the characters the
+ * lessons' inline math uses (KaTeX_Main 117.95 %, KaTeX_Math 114.69 %), with KaTeX's own line metrics.
+ */
+@font-face {
+  font-family: "KaTeX_Main Fallback";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("LiberationSerif");
+  size-adjust: 117.95%;
+  ascent-override: 76.56%;
+  descent-override: 23.06%;
+  line-gap-override: 7.63%;
+}
+@font-face {
+  font-family: "KaTeX_Math Fallback";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("LiberationSerif-Italic");
+  size-adjust: 114.69%;
+  ascent-override: 62.52%;
+  descent-override: 19.01%;
+  line-gap-override: 7.85%;
+}
+.katex {
+  font-family: KaTeX_Main, "KaTeX_Main Fallback", math, "Times New Roman", serif;
+}
+.katex .mathnormal {
+  font-family: KaTeX_Math, "KaTeX_Math Fallback";
+}
