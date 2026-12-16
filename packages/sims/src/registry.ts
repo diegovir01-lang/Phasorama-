@@ -1,4 +1,5 @@
 import type { AnySimModule } from "@phasorama/sim-core";
+import { linearPlane } from "./linear-plane";
 import { lorenz } from "./lorenz";
 import { pendulum } from "./pendulum";
 import { taylor } from "./taylor";
@@ -9,6 +10,7 @@ import { vanDerPol } from "./van-der-pol";
  * the repository changes. Keys are the modules' ids.
  */
 export const registry = {
+  "linear-plane": linearPlane,
   lorenz,
   pendulum,
   taylor,

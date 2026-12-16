@@ -6,6 +6,7 @@
   "description": "The simulation catalogue: one self-contained, deterministic module per simulation. Pure TypeScript, no DOM.",
   "exports": {
     ".": "./src/index.ts",
+    "./linear-plane": "./src/linear-plane/index.ts",
     "./lorenz": "./src/lorenz/index.ts",
     "./pendulum": "./src/pendulum/index.ts",
     "./taylor": "./src/taylor/index.ts",

@@ -74,6 +74,23 @@ def lorenz(sigma: float, rho: float, beta: float) -> RHS:
     return f
 
 
+def linear_plane(a: float, b: float, c: float, d: float) -> RHS:
+    """x' = a x + b y, y' = c x + d y. Same as packages/sims/src/linear-plane/model.ts."""
+
+    def f(_t: float, u: np.ndarray) -> np.ndarray:
+        return np.array([a * u[0] + b * u[1], c * u[0] + d * u[1]])
+
+    return f
+
+
+def linear_plane_exact(a: float, b: float, c: float, d: float, u0: tuple[float, ...], t: np.ndarray) -> np.ndarray:
+    """e^{At} u0 from scipy.linalg.expm, frame by frame: an independent check of the closed form the TS model uses."""
+    from scipy.linalg import expm
+
+    A = np.array([[a, b], [c, d]])
+    return np.array([expm(A * tk) @ np.array(u0) for tk in t])
+
+
 SYSTEMS: dict[str, System] = {
     "damped-oscillator": System(
         id="damped-oscillator",
@@ -120,6 +137,31 @@ SYSTEMS: dict[str, System] = {
         substeps=20,
         frames=1000,
         rhs=pendulum(9.81, 1.0, 0.1),
+    ),
+    # The laboratory's spiral preset, the damped oscillator x'' + x' + 4x = 0: lambda = -1/2 +- i sqrt(15)/2.
+    "linear-plane": System(
+        id="linear-plane",
+        description="u' = A u, A = [[0, 1], [-4, -1]] (stable spiral), state [x, y]",
+        params={"a": 0.0, "b": 1.0, "c": -4.0, "d": -1.0},
+        initial=(2.0, 0.0),
+        t0=0.0,
+        dt=0.002,
+        substeps=10,
+        frames=500,
+        rhs=linear_plane(0.0, 1.0, -4.0, -1.0),
+    ),
+    # The saddle preset: lambda = 3 along (1, 2) and -1 along (1, -2). The start is just off the incoming line,
+    # so the solution first shrinks, then grows like e^(3t).
+    "linear-plane-saddle": System(
+        id="linear-plane-saddle",
+        description="u' = A u, A = [[1, 1], [4, 1]] (saddle), state [x, y]",
+        params={"a": 1.0, "b": 1.0, "c": 4.0, "d": 1.0},
+        initial=(-1.2, 2.3),
+        t0=0.0,
+        dt=0.002,
+        substeps=10,
+        frames=125,
+        rhs=linear_plane(1.0, 1.0, 4.0, 1.0),
     ),
     # Chaotic: errors grow about e^(0.9 t), so only a short horizon (5 s) is compared, at 1e-8.
     "lorenz": System(

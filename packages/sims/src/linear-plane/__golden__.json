@@ -1,0 +1,38 @@
+{
+  "id": "linear-plane",
+  "version": "1.0.0",
+  "presets": {
+    "center": {
+      "timeline": "43cc12a7370f27f2aa77a18915863433e0e25f6d8c49a14a6abc4667a1abe533",
+      "draw": {
+        "0": "eaa35e23a6db14dcc782c71ef76dc4236569d97a2db0c56affc086c84b555426",
+        "160": "6820f1c1909bc4e4f4ad04c87d3caa94b7933743243022324f6a1b8605d7955c",
+        "320": "5ebdcabeb7b8282ae75053a237402058570b0b7d461a5088dbf7d6ec3fc23964"
+      }
+    },
+    "node": {
+      "timeline": "1ecd8012e4fdc13e860e7b0679555ffa1b5a0fb2ac30c748da100bd52b021548",
+      "draw": {
+        "0": "20d7761ec09ff032bdad7f839986f88bffc0a662dc45c9af6e491d35d6300c07",
+        "150": "1406918e2af4e2232b3051861ca4485e4d2428594dac966c65262d4b68149ca8",
+        "300": "4f884922ec99450f328b791e49ba3a2190b591ca60cb03389c536ef99a8335d1"
+      }
+    },
+    "saddle": {
+      "timeline": "c1db9e5677d7dead45068e61bc8a73ef6b24e2f05f8f3f40f135a4a2a8fb2749",
+      "draw": {
+        "0": "227e12c519c355e3ac26deb8ff903f290ad0891f48ed8319ff80107bbc742e67",
+        "75": "bd756eae6d213b976f984e91cbd001bb5cc3b38979096ab6b8af4d6e97c96048",
+        "150": "f60d90cd5a86e032a34772efa478584b2ddf9f21b0e975b50b5f080ff8351fe9"
+      }
+    },
+    "spiral": {
+      "timeline": "781114f88b0dfdf9e7bcfd16b937fd3ed2f0dc2253cca8dd652031f94c69e55b",
+      "draw": {
+        "0": "430498766959b1fb8cd5d9adf47b157125d25af4c99f52808967667faf68f425",
+        "250": "51c9c65cda80b8deb5b631d78322e6e5d03bdf4d07feee0005ad5928d3a85f78",
+        "500": "330d15b6c1ec7c68555c667a6e2d4bda6ed0171bed731b32bd8749a15c98111a"
+      }
+    }
+  }
+}

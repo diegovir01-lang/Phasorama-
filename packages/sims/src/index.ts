@@ -1,4 +1,19 @@
 export {
+  eigenLabel as linearEigenLabel,
+  exactError as linearExactError,
+  flow as linearFlow,
+  kindOf as linearKindOf,
+  linearLayout,
+  linearPlane,
+  measuredPeriod as linearMeasuredPeriod,
+  measuredRate as linearMeasuredRate,
+  vectorField as linearVectorField,
+  type EigenDirection,
+  type LinearKind,
+  type LinearParams,
+  type LinearScene,
+} from "./linear-plane";
+export {
   derivative as lorenzDerivative,
   equilibria as lorenzEquilibria,
   hopfRho,

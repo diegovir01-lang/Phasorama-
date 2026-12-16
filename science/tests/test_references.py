@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from phasorama_science.references import build, path_for, scaled_error, solve
-from phasorama_science.systems import SYSTEMS, damped_oscillator_exact
+from phasorama_science.systems import SYSTEMS, damped_oscillator_exact, linear_plane_exact
 
 
 def load(system_id: str) -> dict:
@@ -92,3 +92,12 @@ def test_period_ratio_small_angle_series() -> None:
         th = case["theta0"]
         if th < 0.2:
             assert abs(case["ratio"] - (1 + th**2 / 16 + 11 * th**4 / 3072)) < th**6 / 100
+
+
+@pytest.mark.parametrize("system_id", ["linear-plane", "linear-plane-saddle"])
+def test_linear_plane_reference_matches_the_matrix_exponential(system_id: str) -> None:
+    # Linear systems have an exact solution, e^{At} u0; SciPy's expm computes it independently of solve_ivp.
+    system = SYSTEMS[system_id]
+    p = system.params
+    exact = linear_plane_exact(p["a"], p["b"], p["c"], p["d"], system.initial, system.times())
+    assert scaled_error(np.array(load(system.id)["states"]), exact) <= 1e-11
