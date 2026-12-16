@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { FIGURE_IDS } from "../figure-ids";
 import type { FigureProps } from "./kit";
+import { LINEAR_FIGURES } from "./linear";
 import { LORENZ_FIGURES } from "./lorenz";
 import { PENDULUM_FIGURES } from "./pendulum";
 import { TAYLOR_FIGURES } from "./taylor";
@@ -16,6 +17,7 @@ export const FIGURES: Record<(typeof FIGURE_IDS)[number], (props: FigureProps) =
   ...PENDULUM_FIGURES,
   ...LORENZ_FIGURES,
   ...TAYLOR_FIGURES,
+  ...LINEAR_FIGURES,
 };
 
 /**

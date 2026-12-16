@@ -20,6 +20,7 @@ builds up to, on its front page.
 | Simple pendulum | the motion and the exact model: θ, velocity, kinetic energy | the small-angle model: θ for sin θ, T₀, the twin | gravity: the weight, its components, potential energy | geometry, the string and its tension |
 | Lorenz attractor | start A | start B | heat and temperature | equilibria, measurements and fits |
 | Taylor polynomials | the polynomials Tₙ, their error, and where the series converges (interval and disc) | Lagrange's bound | a series that diverges | the function f and its derivatives |
+| Linear systems in the plane | solutions: the followed trajectory and the others | eigen-directions, the straight-line solutions (dashed: a line of equilibria) | the borders of the trace–determinant map | the equilibrium, the field, vectors and measured quantities |
 
 Question figures use ink and grey only, so that colour never gives the answer away. The simulations keep
 their own colours, chosen per trajectory; they are a known exception, because changing them would change
@@ -92,6 +93,29 @@ their stored fingerprints (ADR-033).
 | 4 Laboratory | What you are looking at | Which panel is which | The simulation labels its panels itself, and lessons 1–3 explain them | — | not needed |
 | 5 Synthesis | — | Reference only; its long equations are now stacked so they fit a phone, and the rule for the radius is stated in one sentence | — | — | not needed |
 | Unit page | — | What the unit leads to | Cover: sin x and its Taylor polynomials of orders 1 to 15 | Cover (data) | done |
+
+## Linear systems in the plane (done)
+
+Every curve is the exact solution e^(At)u₀ that the simulation is checked against (`linear-data.ts`), and a test
+checks that each matrix and start a lesson prints next to a simulation is the one it loads
+(`linear-lessons.test.ts`).
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 The phase plane | One moving point instead of two curves | That x(t), y(t) and the point (x, y) are the same motion | `time-to-plane`: the damped spring against time and in the plane, with four numbered instants in both | Comparison (data) | done |
+| 1 | The arrows that move the point | Au as an arrow at every point, and a trajectory tangent to them | `direction-field`, with Au = (2, −6) at (1, 2) | Data | done |
+| 2 Eigenvectors | Looking for straight-line solutions | Motion along v at a rate set by λ: equal times, growing or shrinking steps | `straight-line`, λ > 0 and λ < 0 | Comparison (diagram) | done |
+| 2 | A saddle, solved | Hyperbolas that come in along v₂ and leave along v₁ | Step 3 with `saddle-portrait` | Step (data) | done |
+| 2 | A node, term by term | Why trajectories enter along the slow direction | `fast-slow`: x(t) as its slow and fast terms, and the trajectory bending onto v₁ | Comparison (data) | done |
+| 3 Complex eigenvalues | The solution, without leaving the real numbers | The rotation part as an ellipse, scaled by e^(αt) | Step 3 with `rotation-envelope` | Step (data) | done |
+| 3 | Spirals and centers | The sign of α | `spiral-center`: α < 0, = 0, > 0 with the same β | Comparison (data) | done |
+| 3 | How much friction stops the swinging | How the motion changes with friction | The `damping` graph: x(t), its envelope and the critical case, with a slider for p | Graph | done |
+| 4 The map | Two numbers decide the picture | All the kinds in one plane, and where the presets sit | `trace-det-map` | Diagram (data) | done |
+| 4 | A drug in two compartments | Two eigenvalues as two phases of a decay | `two-phase`: B(t) on a log scale with both asymptotes | Data | done |
+| 4 | The borders | The cases on the borders | `borders`: a line of equilibria, a degenerate node, a star | Comparison (data) | done |
+| 5 Laboratory | What you are looking at | Which panel is which | The simulation labels its panels itself, and lessons 1–4 explain them | — | not needed |
+| 6 Synthesis | Final assessment | A portrait to match to its matrix | `quiz-saddle`, in ink and grey | Question (data) | done |
+| Unit page | — | What the unit leads to | Cover: the trace–determinant map with a small portrait in each region | Cover (data) | done |
 
 ## Rhythm
 

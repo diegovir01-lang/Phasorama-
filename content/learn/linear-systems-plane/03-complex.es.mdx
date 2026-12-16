@@ -2,7 +2,13 @@
 
 <ConceptSection title="Cuando los valores propios son complejos">
 
-Para el resorte de la lección 1, $A = \begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix}$, así que $\tau = -1$ y $\Delta = 4$. Entonces $\tau^2 - 4\Delta = -15$ es negativo, la raíz cuadrada de la fórmula de $\lambda$ es imaginaria, y los valores propios son un par complejo:
+Para el resorte de la lección 1, la matriz y sus dos números son:
+
+$$
+A = \begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix} , \qquad \tau = -1 , \quad \Delta = 4 .
+$$
+
+Entonces $\tau^2 - 4\Delta = -15$ es negativo, la raíz cuadrada de la fórmula de $\lambda$ es imaginaria, y los valores propios son un par complejo:
 
 $$
 \lambda = \alpha \pm i\beta , \qquad \alpha = \frac{\tau}{2} , \quad \beta = \frac{\sqrt{4\Delta - \tau^2}}{2} .
@@ -75,7 +81,7 @@ El signo de $\alpha = \tau/2$ da tres casos:
 - $\alpha > 0$: una **espiral inestable**. Giran y se alejan, creciendo en cada vuelta por un factor del mismo tipo, ahora mayor que 1.
 - $\alpha = 0$: un **centro**. Las trayectorias son elipses cerradas que se repiten para siempre, y cada una tarda lo mismo en dar la vuelta, $2\pi/\beta$, sea cual sea su tamaño.
 
-<Figure id="spiral-center" caption="Los tres casos, con el mismo β = 2. Izquierda: α = −0,25, una espiral estable. Centro: α = 0, un centro. Derecha: α = 0,25, una espiral inestable. Las curvas discontinuas son la envolvente e^(αt) que escala la elipse." />
+<Figure id="spiral-center" caption="Los tres casos, con el mismo β = 2. Izquierda: α = −0,25, una espiral estable. Centro: α = 0, un centro. Derecha: α = 0,25, una espiral inestable. Una vuelta dura 2π/β = π, así que cada vuelta multiplica la distancia al origen por e^(απ): cerca de 0,46 a la izquierda, exactamente 1 en el centro, cerca de 2,2 a la derecha." />
 
 <WorkedExample title="El resorte, vuelta a vuelta">
 
@@ -89,7 +95,7 @@ Para $\ddot x + \dot x + 4x = 0$:
 
 <Simulation preset="center" />
 
-<Preset name="center" /> es el resorte sin aceite: $d = 0$, un centro. Los tres inicios trazan tres elipses, y en la gráfica de $x$ en función del tiempo las tres cruzan el cero a la vez, cada $\pi/2$: las oscilaciones grandes y las pequeñas duran lo mismo. Pon $d = -1$ para devolver el aceite, y las elipses se convierten en las espirales del ejemplo.
+<Preset name="center" /> es el resorte sin aceite, $\ddot x + 4x = 0$: $d = 0$, un centro. Los tres inicios trazan tres elipses, y en la gráfica de $x$ en función del tiempo las tres cruzan el cero a la vez, cada $\pi/2$: las oscilaciones grandes y las pequeñas duran lo mismo. Pon $d = -1$ para devolver el aceite, y las elipses se convierten en las espirales del ejemplo.
 
 <KnowledgeCheck id="ls-center-period" />
 

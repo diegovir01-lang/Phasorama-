@@ -50,4 +50,16 @@ export const FIGURE_IDS = [
   "nearest-singularity",
   "pessimistic-bound",
   "flat-function",
+  // Linear systems in the plane
+  "time-to-plane",
+  "direction-field",
+  "straight-line",
+  "saddle-portrait",
+  "fast-slow",
+  "rotation-envelope",
+  "spiral-center",
+  "trace-det-map",
+  "two-phase",
+  "borders",
+  "quiz-saddle",
 ] as const;

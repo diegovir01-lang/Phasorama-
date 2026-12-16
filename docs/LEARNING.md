@@ -197,4 +197,5 @@ For every unit and language, the content tests check:
 - the questions' answers, recomputed by hand or against the SciPy and mpmath references.
 
 When a unit states a number, add a test that recomputes it independently, as `learn-content.test.ts` does for
-the three units today.
+every unit today. When a lesson prints a matrix or a start beside a simulation, check it is the one the simulation
+loads, as `linear-lessons.test.ts` does for the linear-systems unit.

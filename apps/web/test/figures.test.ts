@@ -1,5 +1,5 @@
 import { ellipticK, formatFixed, formatScientific } from "@phasorama/sim-core";
-import { energy, lorenzDerivative, lorenzJacobian, swingPeriod, taylorCoefficients } from "@phasorama/sims";
+import { energy, linearPlane, lorenzDerivative, lorenzJacobian, swingPeriod, taylorCoefficients } from "@phasorama/sims";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -55,6 +55,7 @@ import {
   tangentZoom,
   termSizes,
 } from "../src/components/learn/figures/taylor-data";
+import { at, det, eigenpairs, NODE, nodeSplit, PK_MATRIX, pkPhases, SADDLE, SPRING, springInstants, trace } from "../src/components/learn/figures/linear-data";
 import { LN_TARGET, UNIT_VALUES } from "../src/content/learn/values";
 import { LOCALES } from "../src/lib/learn/model";
 
@@ -93,6 +94,7 @@ describe("the figure registry", () => {
         ...UNIT_VALUES["simple-pendulum"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["lorenz-attractor"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["taylor-polynomials"]!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES["linear-systems-plane"]!(DECIMAL[locale]).numbers,
       };
       for (const id of FIGURE_IDS) {
         const html = renderToStaticMarkup(createElement(FIGURES[id], { locale, numbers }));
@@ -100,6 +102,8 @@ describe("the figure registry", () => {
         // A picture names what it shows: an aria-label on the drawing, or a screen-reader text beside it.
         expect(html, `${id}: text alternative`).toMatch(/role="img" aria-label="[^"]{20,}"|class="sr-only"/);
         expect(html, `${id}: a number that is not one`).not.toMatch(/NaN|Infinity|undefined/);
+        // A paragraph holds only text: a list or a block inside one is invalid HTML, and breaks hydration.
+        expect(html, `${id}: a block inside a paragraph`).not.toMatch(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?<(?:ul|ol|div|figure|p|table)\b/);
         // The other language's decimal mark never leaks into tick labels.
         if (locale === "es") expect(html, `${id}: decimal point in Spanish`).not.toMatch(/>\s*−?\d+\.\d+\s*</);
       }
@@ -478,5 +482,75 @@ describe("Taylor figures agree with the lessons' equations", () => {
   it("cover: sin x's polynomials about 0 have only odd powers, with coefficients (−1)ᵏ/(2k + 1)!", () => {
     const c = taylorCoefficients("sin", 0, 15);
     for (let k = 0; k <= 15; k++) expect(c[k]).toBeCloseTo(k % 2 ? (-1) ** ((k - 1) / 2) / factorial(k) : 0, 15);
+  });
+});
+
+describe("linear-systems figures agree with the lessons' equations", () => {
+  const { text } = UNIT_VALUES["linear-systems-plane"]!(".");
+  const presets = linearPlane.presets;
+
+  it("the figures' matrices are the laboratory's presets", () => {
+    expect(presets["spiral"]!.params).toMatchObject(SPRING);
+    expect(presets["saddle"]!.params).toMatchObject(SADDLE);
+    expect(presets["node"]!.params).toMatchObject(NODE);
+  });
+
+  it("time-to-plane: the numbered instants are the start, x = 0, y = 0 and x = 0 again, a half period of 2π/β apart", () => {
+    const [m0, m1, m2, m3] = springInstants();
+    expect(m0!.u).toEqual([2, 0]);
+    expect(Math.abs(m1!.u[0])).toBeLessThan(1e-12);
+    expect(Math.abs(m2!.u[1])).toBeLessThan(1e-12);
+    expect(Math.abs(m3!.u[0])).toBeLessThan(1e-12);
+    const beta = Math.sqrt(4 * det(SPRING) - trace(SPRING) ** 2) / 2;
+    // Successive zeros of x(t) = Re(c e^{(α + iβ)t}) are π/β apart.
+    expect(m3!.t - m1!.t).toBeCloseTo(Math.PI / beta, 10);
+    expect(m1!.t).toBeLessThan(m2!.t);
+    expect(m2!.t).toBeLessThan(m3!.t);
+  });
+
+  it("fast-slow: the start (2.4, 0) is 1.6 v₁ + 0.8 v₂, and the two terms add up to the exact x(t)", () => {
+    const split = nodeSplit();
+    expect(split.c1).toBeCloseTo(1.6, 14);
+    expect(split.c2).toBeCloseTo(0.8, 14);
+    expect(text.nodeC1).toBe("1.6");
+    expect(text.nodeC2).toBe("0.8");
+    for (const t of [0, 0.3, 1, 2.5]) expect(split.slow(t) + split.fast(t)).toBeCloseTo(at(NODE, [2.4, 0], t)[0], 12);
+    expect(text.nodeX1).toBe(formatFixed(split.slow(1) + split.fast(1), 3, "."));
+  });
+
+  it("saddle-portrait and fast-slow: the drawn eigen-lines are A's eigenvectors, with the lessons' eigenvalues", () => {
+    const check = (A: typeof SADDLE, lambdas: number[], dirs: [number, number][]) => {
+      const pairs = eigenpairs(A);
+      expect(pairs.map((e) => e.lambda)).toEqual(lambdas.map((l) => expect.closeTo(l, 12)));
+      pairs.forEach((e, i) => {
+        const [x, y] = e.v;
+        expect(A.a * x + A.b * y).toBeCloseTo(e.lambda * x, 12);
+        expect(A.c * x + A.d * y).toBeCloseTo(e.lambda * y, 12);
+        // Parallel to the lesson's eigenvector.
+        expect(x * dirs[i]![1] - y * dirs[i]![0]).toBeCloseTo(0, 12);
+      });
+    };
+    check(SADDLE, [3, -1], [[1, 2], [1, -2]]);
+    check(NODE, [-1, -4], [[1, 1], [1, -2]]);
+  });
+
+  it("two-phase: the drawn phases are PK_MATRIX's eigenvalues, their half-lives are the lesson's, and B(0) = 1", () => {
+    const ph = pkPhases();
+    expect(ph.fast + ph.slow).toBeCloseTo(trace(PK_MATRIX), 14);
+    expect(ph.fast * ph.slow).toBeCloseTo(det(PK_MATRIX), 14);
+    expect(ph.cFast + ph.cSlow).toBeCloseTo(1, 14);
+    for (const t of [0, 1, 6, 24]) expect(ph.cFast * Math.exp(ph.fast * t) + ph.cSlow * Math.exp(ph.slow * t)).toBeCloseTo(ph.blood(t), 12);
+    expect(text.pkHalfFast).toBe(`${formatFixed(Math.LN2 / -ph.fast, 2, ".")}\u00a0h`);
+    expect(text.pkHalfSlow).toBe(`${formatFixed(Math.LN2 / -ph.slow, 1, ".")}\u00a0h`);
+  });
+
+  it("spiral-center: one turn of A = (α, 2; −2, α) multiplies the distance to the origin by e^(απ), as the caption says", () => {
+    for (const [alpha, factor] of [[-0.25, 0.46], [0, 1], [0.25, 2.2]] as const) {
+      const A = { a: alpha, b: 2, c: -2, d: alpha };
+      const u = at(A, [1, 0], Math.PI);
+      expect(u[1]).toBeCloseTo(0, 12);
+      expect(u[0]).toBeCloseTo(Math.exp(alpha * Math.PI), 12);
+      expect(u[0]).toBeCloseTo(factor, 1);
+    }
   });
 });

@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatScientific, parseRunConfig } from "@phasorama/sim-core";
-import { catalogue, isSimId, lorenz, registry, taylor } from "@phasorama/sims";
+import { catalogue, isSimId, linearKindOf, lorenz, registry, taylor } from "@phasorama/sims";
 import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
@@ -455,6 +455,78 @@ describe("unit values", () => {
     for (let k = 400; k > 20; k--) tail += 0.6 ** k / k;
     expect(v.farError).toBe(formatScientific(tail, 1, "."));
     expect(v.logError1At15).toBe(Math.abs(Math.log(2.5) - 1.5).toFixed(2));
+  });
+});
+
+describe("linear systems: the numbers and answers check out by hand", () => {
+  const { numbers: n, text: v } = UNIT_VALUES["linear-systems-plane"]!(".");
+  const questions = loadQuestions("linear-systems-plane");
+  const correct = (id: string) => {
+    const q = questions.find((x) => x.id === id)!;
+    if (q.type !== "choice") throw new Error(`${id} is not a choice`);
+    return q.options.find((o) => o.correct)!.text.en;
+  };
+  const kind = (a: number, b: number, c: number, d: number) => linearKindOf(a + d, a * d - b * c).kind;
+  const roots = (p: number, q: number) => [(-p + Math.sqrt(p * p - 4 * q)) / 2, (-p - Math.sqrt(p * p - 4 * q)) / 2];
+
+  it("lesson 1: the arrow at (1, 2) and the check's at (−1, 1), for A = (0, 1; −4, −1)", () => {
+    expect(v.speedAt).toBe(Math.hypot(2, -6).toFixed(2));
+    // A(−1, 1) = (1, 4 − 1) = (1, 3).
+    expect(n.velocityCheck).toBeCloseTo(Math.hypot(1, 3), 14);
+  });
+
+  it("lesson 2: the node's start splits as 1.6 v₁ + 0.8 v₂, and the check's largest eigenvalue is 4", () => {
+    expect([v.nodeStart, v.nodeC1, v.nodeC2]).toEqual(["(2.4, 0.0)", "1.6", "0.8"]);
+    const x1 = 1.6 * Math.exp(-1) + 0.8 * Math.exp(-4);
+    expect(v.nodeX1).toBe(x1.toFixed(3));
+    expect(v.nodeFastShare).toBe(`${((100 * 0.8 * Math.exp(-4)) / x1).toFixed(1)}%`);
+    // A = (3, 2; 2, 0): λ² − 3λ − 4 = (λ − 4)(λ + 1).
+    expect(n.eigBig).toBeCloseTo(4, 14);
+    expect(correct("ls-eigenvector")).toMatch(/5/);
+  });
+
+  it("lesson 3: the spring's α, β, period and shrink per turn, and the checks' springs", () => {
+    const beta = Math.sqrt(15) / 2;
+    expect(v.spiralAlpha).toBe("−0.5");
+    expect(v.spiralBeta).toBe(beta.toFixed(3));
+    expect(v.spiralPeriod).toBe(((2 * Math.PI) / beta).toFixed(2));
+    expect(v.spiralShrink).toBe(Math.exp((-0.5 * 2 * Math.PI) / beta).toFixed(3));
+    // ẍ + 2ẋ + 9x = 0: λ = −1 ± i√8; critical damping at p = 2√9.
+    expect(n.springPeriod9).toBeCloseTo((2 * Math.PI) / Math.sqrt(8), 14);
+    expect(n.critical9).toBe(6);
+    // A = (1, −2; 5, −1) at (1, 0) moves along (1, 5): up, so counterclockwise.
+    expect(correct("ls-rotation")).toMatch(/^Counterclockwise/);
+  });
+
+  it("lesson 4: the drug's two phases, from λ² + 1.05λ + 0.075 = 0", () => {
+    const [slow, fast] = roots(1.05, 0.3 * 0.25);
+    expect(v.pkFast).toBe(`${fast!.toFixed(3).replace("-", "−")}\u00a0h⁻¹`);
+    expect(v.pkSlow).toBe(`${slow!.toFixed(4).replace("-", "−")}\u00a0h⁻¹`);
+    expect(v.pkHalfFast).toBe(`${(Math.LN2 / -fast!).toFixed(2)}\u00a0h`);
+    expect(v.pkHalfSlow).toBe(`${(Math.LN2 / -slow!).toFixed(1)}\u00a0h`);
+  });
+
+  it("the map's questions: each correct option is the kind the trace and determinant give", () => {
+    // τ = −3, Δ = 2, as A = (0, 1; −2, −3).
+    expect(kind(0, 1, -2, -3)).toBe("stable-node");
+    expect(correct("ls-map-region")).toMatch(/^A stable node/);
+    // (τ, Δ) = (4, 3), as A = (0, 1; −3, 4).
+    expect(kind(0, 1, -3, 4)).toBe("unstable-node");
+    expect(correct("final-map-point")).toMatch(/^An unstable node/);
+    expect(kind(-1, 2, -2, -1)).toBe("stable-spiral");
+    expect(correct("final-kind-spiral")).toMatch(/^A stable spiral/);
+    // det < 0 is a saddle whatever the trace.
+    for (const tau of [-5, 0, 5]) expect(linearKindOf(tau, -1).kind).toBe("saddle");
+    expect(questions.find((q) => q.id === "ls-map-saddle")).toMatchObject({ answer: true });
+  });
+
+  it("the laboratory and the final assessment", () => {
+    // ẍ + 5ẋ + 4x = 0 has λ = −1 and −4; ẍ − ẋ + 4x = 0 grows by e^(π·0.5/β) per turn, β = √15/2.
+    expect(v.overEig).toBe(roots(5, 4).map((r) => String(r).replace("-", "−")).join(", "));
+    expect(v.negGrowth).toBe(Math.exp((2 * Math.PI * 0.5) / (Math.sqrt(15) / 2)).toFixed(1));
+    // ẍ + 2ẋ + 10x = 0: λ = −1 ± 3i; and e^(−t/2) falls to 1 % at t = 2 ln 100.
+    expect(n.finalPeriod).toBeCloseTo((2 * Math.PI) / 3, 14);
+    expect(n.finalDecay).toBeCloseTo(2 * Math.log(100), 14);
   });
 });
 

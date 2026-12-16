@@ -2,7 +2,13 @@
 
 <ConceptSection title="When the eigenvalues are complex">
 
-For the spring of lesson 1, $A = \begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix}$, so $\tau = -1$ and $\Delta = 4$. Then $\tau^2 - 4\Delta = -15$ is negative, the square root in the formula for $\lambda$ is imaginary, and the eigenvalues are a complex pair:
+For the spring of lesson 1, the matrix and its two numbers are:
+
+$$
+A = \begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix} , \qquad \tau = -1 , \quad \Delta = 4 .
+$$
+
+Then $\tau^2 - 4\Delta = -15$ is negative, the square root in the formula for $\lambda$ is imaginary, and the eigenvalues are a complex pair:
 
 $$
 \lambda = \alpha \pm i\beta , \qquad \alpha = \frac{\tau}{2} , \quad \beta = \frac{\sqrt{4\Delta - \tau^2}}{2} .
@@ -75,7 +81,7 @@ The sign of $\alpha = \tau/2$ gives three cases:
 - $\alpha > 0$: an **unstable spiral**. They turn and move away, growing by the same kind of factor, now larger than 1, on every turn.
 - $\alpha = 0$: a **center**. The trajectories are closed ellipses that repeat forever, and every one of them takes the same time to go round, $2\pi/\beta$, whatever its size.
 
-<Figure id="spiral-center" caption="The three cases, with the same β = 2. Left: α = −0.25, a stable spiral. Middle: α = 0, a center. Right: α = 0.25, an unstable spiral. The dashed curves are the envelope e^(αt) that scales the ellipse." />
+<Figure id="spiral-center" caption="The three cases, with the same β = 2. Left: α = −0.25, a stable spiral. Middle: α = 0, a center. Right: α = 0.25, an unstable spiral. One turn takes 2π/β = π, so each turn multiplies the distance to the origin by e^(απ): about 0.46 on the left, exactly 1 in the middle, about 2.2 on the right." />
 
 <WorkedExample title="The spring, turn by turn">
 
@@ -89,7 +95,7 @@ For $\ddot x + \dot x + 4x = 0$:
 
 <Simulation preset="center" />
 
-<Preset name="center" /> is the spring without oil: $d = 0$, a center. The three starts trace three ellipses, and in the plot of $x$ against time all three cross zero together, every $\pi/2$: big and small swings take the same time. Set $d = -1$ to bring the oil back, and the ellipses become the spirals of the worked example.
+<Preset name="center" /> is the spring without oil, $\ddot x + 4x = 0$: $d = 0$, a center. The three starts trace three ellipses, and in the plot of $x$ against time all three cross zero together, every $\pi/2$: big and small swings take the same time. Set $d = -1$ to bring the oil back, and the ellipses become the spirals of the worked example.
 
 <KnowledgeCheck id="ls-center-period" />
 

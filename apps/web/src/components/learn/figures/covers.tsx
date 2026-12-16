@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/learn/model";
 import { C, DEG, f1, plot, Text } from "./kit";
+import { LinearCoverDrawing } from "./linear";
 import { LorenzCoverDrawing } from "./lorenz";
 import { TaylorCoverDrawing } from "./taylor";
 import { EARTH, portrait } from "./pendulum-data";
@@ -27,6 +28,10 @@ const TEXT = {
       label: "sin x for x from −7.5 to 7.5, drawn dark, with its Taylor polynomials about 0 of orders 1, 3, 5 and so on up to 15, drawn in blue. Each one follows the curve near 0 and then leaves it, and each higher order leaves it farther out.",
       caption: "sin x and its Taylor polynomials about 0, orders 1 to 15: each new term follows the curve a little farther. By the end of the unit you can say how large each one's error is, and how far a series can reach.",
     },
+    "linear-systems-plane": {
+      label: "The trace–determinant map, trace across and determinant up, with its magenta borders: the trace axis, the upper half of the determinant axis and the parabola Δ = τ²/4. In each region sits a small phase portrait of a system from it: a saddle below the trace axis; a stable node at the left and an unstable node at the right, outside the parabola; a stable spiral, a center and an unstable spiral above, inside it. Orange lines mark the straight-line solutions of the saddle and the nodes.",
+      caption: "Every linear system in the plane is one point on this map, and its point says what its trajectories do: saddle, node, spiral or center. By the end of the unit you can place a system on it from two numbers, and draw its portrait.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -43,6 +48,10 @@ const TEXT = {
     "taylor-polynomials": {
       label: "sen x para x de −7,5 a 7,5, en oscuro, con sus polinomios de Taylor alrededor de 0 de órdenes 1, 3, 5 y así hasta 15, en azul. Cada uno sigue a la curva cerca de 0 y luego se aparta, y cada orden más alto se aparta más lejos.",
       caption: "sen x y sus polinomios de Taylor alrededor de 0, de órdenes 1 a 15: cada término nuevo sigue a la curva un poco más lejos. Al final de la unidad sabrás decir qué tan grande es el error de cada uno y hasta dónde llega una serie.",
+    },
+    "linear-systems-plane": {
+      label: "El mapa traza–determinante, con la traza en horizontal y el determinante en vertical, y sus fronteras magenta: el eje de la traza, la mitad superior del eje del determinante y la parábola Δ = τ²/4. En cada región hay un pequeño retrato de fase de un sistema de ella: una silla debajo del eje de la traza; un nodo estable a la izquierda y uno inestable a la derecha, fuera de la parábola; una espiral estable, un centro y una espiral inestable arriba, dentro de ella. Rectas naranjas marcan las soluciones en línea recta de la silla y de los nodos.",
+      caption: "Cada sistema lineal en el plano es un punto de este mapa, y su punto dice qué hacen sus trayectorias: silla, nodo, espiral o centro. Al final de la unidad sabrás ubicar un sistema en él con dos números y dibujar su retrato.",
     },
   },
 } as const;
@@ -86,10 +95,16 @@ function TaylorCover({ locale }: { locale: Locale }) {
   return <TaylorCoverDrawing label={TEXT[locale]["taylor-polynomials"].label} />;
 }
 
+/** Linear systems: the trace–determinant map with a small portrait in each region (the unit's colours). */
+function LinearCover({ locale }: { locale: Locale }) {
+  return <LinearCoverDrawing label={TEXT[locale]["linear-systems-plane"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
   "taylor-polynomials": TaylorCover,
+  "linear-systems-plane": LinearCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

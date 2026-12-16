@@ -476,6 +476,45 @@ One entry per decision: what, why, consequences. Newest last. Status is **accept
 - Adding a figure means a component in the unit's file, its id in `figure-ids.ts` and, when it shows data, a check in `figures.test.ts`.
 - On Android, which has none of those local fonts, the fallback is unscaled and a heading can still rewrap once.
 
+## ADR-034 · Two units that were "coming soon": linear systems in the plane (free) and Van der Pol (Pro, first lesson free) · accepted (your instruction) · 2026-12-16
+
+**Context.** Your instruction (2026-12-16): build the units the catalog listed as coming soon, following the
+guidelines and style of the existing ones. Two were listed: *Linear systems in the plane* (Mathematics → ordinary
+differential equations) and *Van der Pol oscillator* (Complex systems → nonlinear dynamics).
+
+**Decision.**
+- **Access.** *Linear systems in the plane* is **free**: it is the prerequisite the Lorenz unit (free) already
+  names, and a paid unit in the middle of a free path would stop readers halfway. *Van der Pol* is **Pro with its
+  first lesson free** (`preview: true`), as Taylor polynomials: it builds on the free units and is the first unit
+  about limit cycles, the kind of content Pro is for. Both are as `BILLING` sets them: nothing is locked while it
+  is `preview`, except for the owner.
+- **The linear unit** has six lessons, like the pendulum's: the phase plane, straight-line solutions
+  (eigenvectors), complex eigenvalues, the trace–determinant map, the laboratory and the synthesis. Its examples
+  are physical where they can be: a damped spring throughout, a drug in two compartments for the two phases of a
+  decay, and the critical damping of an oscillator.
+- **Its simulation** (`packages/sims/src/linear-plane`) integrates ẋ = Ax with RK4 like the others, and also
+  computes the exact solution e^(At)u₀ in closed form for every kind of matrix. Tests check the closed form against
+  SciPy (`solve_ivp`, DOP853) to 10⁻¹⁰ on a spiral and a saddle, the presets' RK4 runs against it to 10⁻⁹, the
+  measured period against 2π/β to three decimals and the measured rates against the eigenvalues. Presets: saddle,
+  node, spiral (the spring) and center.
+- **Its figures** (`figures/linear.tsx`) draw the exact solution through `figures/linear-data.ts`, so a figure
+  and the lesson's formulas cannot disagree; colours: blue for solutions, orange for eigen-directions, magenta for
+  the map's borders, ink for the equilibrium, the field and vectors. The question figure is in ink and grey. The
+  cover is the trace–determinant map with a small portrait in each region. The `damping` graph moves the friction
+  of ẍ + pẋ + 4x = 0 and shows the eigenvalues, the period and the long-run rate.
+- **What a lesson prints, its simulation loads.** `linear-lessons.test.ts` reads every matrix and start a lesson
+  prints (as a matrix or as the spring ẍ + pẋ + qx = 0) and checks the lesson that first shows a preset prints its
+  matrix, and that every matrix and start an experiment's setup prints is the one its button loads. The trace–
+  determinant map places the presets from their own matrices.
+- **One claim corrected while writing.** Critical damping is where the oscillation stops and where the slowest
+  part of the motion dies fastest (the largest Re λ is most negative at p = 2√q); it is not where the mass settles
+  within a tolerance soonest, which happens slightly below it. The lessons, the common mistakes and the graph's
+  readout say the first.
+
+**Consequences.**
+- The Lorenz unit's first prerequisite (`linear-systems-plane`) is now a unit that exists, and its page links to it.
+- Pro gains a unit; the free path (pendulum, linear systems, Lorenz) stays whole.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |
