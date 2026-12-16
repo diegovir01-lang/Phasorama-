@@ -4,7 +4,9 @@
 
 Calienta suavemente desde abajo una capa delgada de fluido. Al principio el calor sube solo por conducción, de molécula en molécula, y el fluido se queda quieto. Caliéntala más y el fluido caliente del fondo, más liviano que el fluido frío de arriba, empieza a subir mientras el frío baja: la capa se organiza en **rollos** que giran. Esto es la **convección**; entre dos placas planas se llama convección de Rayleigh–Bénard.
 
-Que la capa gire o no lo decide un equilibrio de fuerzas. La flotación impulsa el movimiento, y la viscosidad y la difusión del calor lo frenan. Su cociente es un solo número, el número de Rayleigh, y los rollos aparecen cuando pasa de un valor crítico. Si se calienta todavía más, los rollos estables dan paso a un movimiento que nunca se asienta.
+Que la capa gire o no lo decide un equilibrio de fuerzas. La flotación impulsa el movimiento, y la viscosidad y la difusión del calor lo frenan. Su cociente es un solo número, el número de Rayleigh, y los rollos aparecen cuando pasa de un valor crítico. Si se calienta todavía más, los rollos estacionarios dan paso a un movimiento que nunca se asienta.
+
+<Figure id="convection" caption="La misma capa por debajo y por encima del número de Rayleigh crítico. El magenta marca el fluido caliente; las flechas de los rollos muestran hacia dónde gira el fluido." />
 
 En 1963 el meteorólogo Edward Lorenz tomó las ecuaciones de una capa así y conservó solo tres de sus infinitos modos de movimiento. Lo que quedó era lo bastante pequeño para los computadores de la época, y aun así se comportó de una manera que nadie esperaba.
 
@@ -13,7 +15,11 @@ En 1963 el meteorólogo Edward Lorenz tomó las ecuaciones de una capa así y co
 <ConceptSection title="Tres variables y tres parámetros">
 
 $$
-\dot x = \sigma\,(y - x), \qquad \dot y = x\,(\rho - z) - y, \qquad \dot z = x y - \beta z .
+\begin{aligned}
+\dot x &= \sigma\,(y - x), \\
+\dot y &= x\,(\rho - z) - y, \\
+\dot z &= x y - \beta z .
+\end{aligned}
 $$
 
 Un punto encima indica una derivada respecto al tiempo. Las tres variables describen la capa en un instante:
@@ -21,6 +27,8 @@ Un punto encima indica una derivada respecto al tiempo. Las tres variables descr
 - $x$ mide qué tan rápido gira el fluido, y su signo da el sentido de giro.
 - $y$ mide la diferencia de temperatura entre las corrientes que suben y las que bajan.
 - $z$ mide cuánto se aparta la temperatura, del fondo de la capa a la parte de arriba, de un perfil en línea recta.
+
+<Figure id="lorenz-xyz" caption="Lo que mide cada variable. Los tres modos de Lorenz conservan un patrón de rollos y dos de temperatura; x, y y z dicen qué tan fuerte es cada uno en ese instante." />
 
 Los tres parámetros describen el fluido y cómo se calienta:
 
@@ -64,6 +72,8 @@ En <Preset name="butterfly" /> los dos inicios están a <Value of="delta9" /> de
 
 **Una simetría de espejo.** Cambia el signo de $x$ y de $y$ y deja $z$ igual. La primera ecuación queda $-\dot x = \sigma(-y + x)$, que es la misma ecuación con ambos lados multiplicados por $-1$; con la segunda pasa lo mismo; y la tercera solo contiene $xy$, que no cambia. Así que si $(x(t), y(t), z(t))$ es una trayectoria, su imagen especular $(-x(t), -y(t), z(t))$ también lo es. Por eso el atractor tiene dos alas que son reflejo una de la otra respecto al eje $z$.
 
+<Figure id="mirror-symmetry" caption="Un tramo de trayectoria en el ala derecha y su imagen especular (−x, −y, z). Por la simetría, la imagen especular también es una trayectoria, y recorre el ala izquierda del mismo atractor. Vista de lado, la reflexión solo invierte x." />
+
 <KnowledgeCheck id="lorenz-symmetry" />
 
 **Los volúmenes se encogen.** Sigue una nube pequeña de estados iniciales. Qué tan rápido cambia su volumen lo fija la divergencia del campo de velocidades, la suma de la derivada de cada lado derecho respecto a su propia variable:
@@ -80,6 +90,8 @@ $$
 
 Con los valores de Lorenz la tasa es <Value of="contraction" />: cada segundo, un volumen se multiplica por <Value of="volumeSecond" />. Un sistema que pierde volumen así se llama **disipativo**, como un péndulo con fricción. Todas sus trayectorias se amontonan en un conjunto de volumen cero, el atractor. Y sin embargo, como muestra la simulación, sobre él las trayectorias cercanas se separan. Las dos cosas pasan a la vez: la nube se estira en una dirección y se aplasta mucho más en las otras, como una masa que se estira con el rodillo y se dobla sobre sí misma.
 
+<Figure id="stretch-fold" caption="Una bola de 240 inicios, seguida con las propias ecuaciones del modelo. Se estira en un hilo a lo largo de un ala, luego se reparte entre las dos alas y se pliega, mientras su volumen se encoge como dice la divergencia." />
+
 <KnowledgeCheck id="lorenz-volume" />
 
 </ConceptSection>
@@ -89,6 +101,8 @@ Con los valores de Lorenz la tasa es <Value of="contraction" />: cada segundo, u
 Las ecuaciones de Lorenz son casi lineales: los únicos términos no lineales son los productos $xz$ y $xy$. Esos dos términos son esenciales. Un sistema lineal puede estirar una nube de estados, pero no puede doblarla de vuelta: sus soluciones son sumas de exponenciales y oscilaciones, que crecen sin límite, se apagan o se repiten. Sin $xz$ ni $xy$ no hay caos.
 
 La tercera variable también es esencial. En un plano dos trayectorias nunca pueden cruzarse, porque cada punto tiene una sola velocidad, y eso le deja a una trayectoria que se queda en una región acotada solo dos destinos: acercarse a un equilibrio o a un lazo cerrado (el teorema de Poincaré–Bendixson). Para estirarse y doblarse sin cruzarse consigo misma, una trayectoria necesita al menos tres dimensiones.
+
+<Figure id="projection-crossing" caption="Cinco segundos de una trayectoria, vista de lado. En esta vista la curva se cruza consigo misma, pero las dos pasadas por el punto marcado están a distinta profundidad y: en tres dimensiones no se tocan. En un plano no podrían." />
 
 </ConceptSection>
 

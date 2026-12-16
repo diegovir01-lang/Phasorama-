@@ -26,21 +26,41 @@ La gráfica de abajo muestra log₁₀|δ| para los dos inicios. El crecimiento 
 
 <MathematicalDerivation title="De una tasa de crecimiento a un horizonte">
 
+<Steps>
+
+<Step n={1} title="Una recta en logaritmos" figure="log-separation">
+
 Toma logaritmos de la ley exponencial:
 
 $$
-\ln|\delta(t)| \approx \ln|\delta_0| + \lambda t .
+\ln|\delta(t)| \approx \ln|\delta_0| + \hl{\lambda t} .
 $$
 
 La tasa de crecimiento es la pendiente de $\ln|\delta|$ en función del tiempo, y de ella salen dos tiempos. La separación se duplica cada $t_2 = \ln 2/\lambda$ y se multiplica por diez cada $t_{10} = \ln 10/\lambda$.
 
+</Step>
+
+<Step n={2} title="Llega a la tolerancia" figure="log-horizon">
+
 Un pronóstico es útil mientras su error se mantiene por debajo de cierta tolerancia $\Delta$. Igualar $|\delta(t^*)| = \Delta$ y despejar el tiempo da el **horizonte de predicción**:
 
 $$
-t^* \approx \frac{1}{\lambda}\,\ln\frac{\Delta}{|\delta_0|} .
+t^* \approx \frac{1}{\lambda}\,\hl{\ln\frac{\Delta}{|\delta_0|}} .
 $$
 
-El horizonte crece solo con el logaritmo de la precisión. Cada factor 10 en la precisión del inicio suma el mismo tiempo, $\ln 10/\lambda$, por bueno que ya sea el inicio.
+</Step>
+
+<Step n={3} title="Cada cifra compra el mismo tiempo">
+
+El horizonte crece solo con el logaritmo de la precisión. Cada factor 10 en la precisión del inicio suma el mismo tiempo, $\ln 10/\lambda$, por bueno que ya sea el inicio:
+
+$$
+|\delta_0| \to \frac{|\delta_0|}{10} \quad\Longrightarrow\quad t^* \to t^* + \hl{\frac{\ln 10}{\lambda}} .
+$$
+
+</Step>
+
+</Steps>
 
 </MathematicalDerivation>
 

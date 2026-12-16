@@ -5,7 +5,11 @@
 An **equilibrium** is a state where nothing changes: $\dot x = \dot y = \dot z = 0$. Set the three right-hand sides to zero:
 
 $$
-\sigma\,(y - x) = 0, \qquad x\,(\rho - z) - y = 0, \qquad xy - \beta z = 0 .
+\begin{aligned}
+\sigma\,(y - x) &= 0, \\
+x\,(\rho - z) - y &= 0, \\
+xy - \beta z &= 0 .
+\end{aligned}
 $$
 
 The first gives $y = x$. Put it into the second: $x(\rho - z) - x = x\,(\rho - 1 - z) = 0$, so either $x = 0$ or $z = \rho - 1$.
@@ -16,6 +20,8 @@ The first gives $y = x$. Put it into the second: $x(\rho - z) - x = x\,(\rho - 1
 $$
 C_\pm = \left(\pm\sqrt{\beta(\rho-1)},\ \pm\sqrt{\beta(\rho-1)},\ \rho - 1\right).
 $$
+
+<Figure id="equilibria-rolls" caption="The three equilibria as states of the layer. O is the layer at rest; C₊ and C₋ are steady rolls, mirror images of each other." />
 
 These are steady rolls, turning one way ($C_+$) or the other ($C_-$). They are born at $\rho = 1$, when the heating reaches the point where convection starts, and the mirror symmetry of lesson 1 maps each onto the other.
 
@@ -38,6 +44,8 @@ where $J$, the **Jacobian matrix**, holds the partial derivatives of the three r
 A number $\lambda$ is an **eigenvalue** of the matrix $J$ if $J v = \lambda v$ for some vector $v \neq 0$, its **eigenvector**. The eigenvalues are the roots of $\det(J - \lambda I) = 0$. Along $v$ the linear system reduces to $\dot u = \lambda u$, so a displacement along $v$ evolves as $e^{\lambda t}$.
 
 </Definition>
+
+<Figure id="eigen-behaviors" caption="The four ways a linear system in a plane can behave near an equilibrium, drawn from u̇ = Au. With real eigenvalues the states approach or leave without turning; a complex pair makes them spiral. In three dimensions the same cases combine." />
 
 A real eigenvalue makes displacements along its eigenvector grow ($\lambda > 0$) or decay ($\lambda < 0$). A complex pair $\lambda = a \pm ib$ gives $e^{at}(\cos bt \pm i \sin bt)$: a rotation with angular frequency $b$, inside an envelope that grows or shrinks as $e^{at}$. Either way, the real parts decide.
 
@@ -63,6 +71,8 @@ $$
 \lambda = \frac{-(\sigma + 1) \pm \sqrt{(\sigma + 1)^2 + 4\sigma(\rho - 1)}}{2} .
 $$
 
+<Figure id="origin-eigenvalues" caption="The three eigenvalues at the origin as ρ grows, with σ = 10 and β = 8/3. λ₊ crosses zero exactly at ρ = 1, where C± are born." />
+
 For $\rho < 1$ the square root is smaller than $\sigma + 1$, and both roots are negative: the origin is stable, and the layer stays at rest. At $\rho = 0.5$, for instance, the three eigenvalues are <Value of="eigRest" />. For $\rho > 1$ the square root is larger than $\sigma + 1$, and the $+$ sign gives a positive eigenvalue: the origin turns unstable at the moment $C_\pm$ are born.
 
 </MathematicalDerivation>
@@ -74,26 +84,51 @@ For $\rho < 1$ the square root is smaller than $\sigma + 1$, and both roots are 
 At $C_+$ and $C_-$ (the same for both, by the symmetry) the eigenvalues are the roots of a cubic:
 
 $$
-\lambda^3 + a_2\lambda^2 + a_1\lambda + a_0 = 0, \qquad a_2 = \sigma + \beta + 1, \quad a_1 = \beta(\sigma + \rho), \quad a_0 = 2\sigma\beta(\rho - 1) .
+\begin{gathered}
+\lambda^3 + a_2\lambda^2 + a_1\lambda + a_0 = 0, \\[6pt]
+a_2 = \sigma + \beta + 1, \quad a_1 = \beta(\sigma + \rho), \\
+a_0 = 2\sigma\beta(\rho - 1) .
+\end{gathered}
 $$
 
+<Steps>
+
+<Step n={1} title="Follow the roots as ρ grows" figure="hopf-crossing">
+
 For $\rho > 1$ all three coefficients are positive, so the cubic has no positive real root, and at least one root is real and negative. Just above $\rho = 1$ the other two are real and negative too; a little higher they become a complex pair, and trajectories reach $C_\pm$ in spirals.
+
+</Step>
+
+<Step n={2} title="Cross the imaginary axis">
 
 The pair can only change from stable to unstable by crossing the imaginary axis, at some $\lambda = i\omega$. Put that into the cubic and separate the real and imaginary parts:
 
 $$
-a_0 - a_2\,\omega^2 = 0, \qquad a_1\,\omega - \omega^3 = 0 \qquad\Longrightarrow\qquad \omega^2 = a_1, \quad a_0 = a_1 a_2 .
+\begin{gathered}
+a_0 - a_2\,\omega^2 = 0, \qquad a_1\,\omega - \omega^3 = 0 \\[6pt]
+\Longrightarrow\qquad \omega^2 = a_1, \quad \hl{a_0 = a_1 a_2} .
+\end{gathered}
 $$
+
+</Step>
+
+<Step n={3} title="Solve for ρ" figure="routh-hurwitz">
 
 So the crossing happens when $2\sigma\beta(\rho - 1) = \beta(\sigma + \rho)(\sigma + \beta + 1)$. Collect the terms in $\rho$ and solve:
 
 $$
-\rho_H = \frac{\sigma\,(\sigma + \beta + 3)}{\sigma - \beta - 1} ,
+\hl{\rho_H} = \frac{\sigma\,(\sigma + \beta + 3)}{\sigma - \beta - 1} ,
 $$
 
 which exists only if $\sigma > \beta + 1$. Below $\rho_H$, $a_1 a_2 > a_0$, and the pair has a negative real part (the Routh–Hurwitz criterion: a cubic with positive coefficients has all its roots in the left half-plane exactly when $a_1 a_2 > a_0$). Above $\rho_H$ the real part is positive. This change of stability, where a complex pair crosses the imaginary axis, is a **Hopf bifurcation**: $C_\pm$ stop drawing trajectories in and start pushing them away in spirals.
 
+</Step>
+
+</Steps>
+
 </MathematicalDerivation>
+
+<Figure id="equilibria-branches" caption="Everything this lesson has found, in one picture: where the equilibria are and whether they attract, against ρ. The origin hands its stability to C± at ρ = 1; C± lose theirs at ρ_H, and from there on no equilibrium attracts." />
 
 Move the marker across $\rho_H$ and watch the largest real part of the eigenvalues at $C_\pm$ change sign.
 
@@ -130,6 +165,8 @@ At the origin the eigenvalues are <Value of="eigOrigin" />: one positive, so the
 <ConceptSection title="What stability promises, and what it does not">
 
 Stability is a statement about states *close* to an equilibrium. It says nothing about how far its pull reaches. Below $\rho_H$, a trajectory that starts far from $C_\pm$ can wander for a long time before it is caught. At $\rho = 20$, for example, the start of the <Preset name="butterfly" /> preset crosses from one wing to the other <Value of="switches20" /> times, the last at <Value of="lastSwitch20" />, before it spirals in toward one center, although both centers are stable all along. Just below $\rho_H$ it gets more extreme: there the chaotic attractor already exists beside the two stable centers, and a start can wander on it forever (Kaplan and Yorke, 1979).
+
+<Figure id="transient" caption="x against time at ρ = 20, from the butterfly preset's start. The trajectory switches wings again and again, although both centers are stable, until its last switch; then it spirals in toward the center of one wing." />
 
 </ConceptSection>
 

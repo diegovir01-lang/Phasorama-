@@ -1,8 +1,10 @@
 import "katex/dist/katex.min.css";
+import "@/lib/learn/katex-fonts.css";
 
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import { Breadcrumbs, NextUnits } from "@/components/learn/course";
 import { lessonComponents } from "@/components/learn/mdx";
 import { LessonNav, UnitLessons } from "@/components/learn/nav";
@@ -10,6 +12,7 @@ import { Shell } from "@/components/Shell";
 import { LESSONS } from "@/content/learn/lessons";
 import { UNIT_VALUES } from "@/content/learn/values";
 import { hrefs, lessonBySlug, lessonPath, neighbors, staticParams, unitPath } from "@/lib/learn/catalog";
+import { KATEX_FONT_DIR, KATEX_PRELOAD_FONTS } from "@/lib/learn/katex-fonts";
 import type { Locale } from "@/lib/learn/model";
 import { lessonLinks, localeOf, otherLocale, pageMetadata } from "@/lib/learn/pages";
 import { finalQuestions, loadQuestions, renderQuestion } from "@/lib/learn/questions";
@@ -42,6 +45,8 @@ export default async function LessonPage({ params }: { params: Params }) {
   const { locale, found } = f;
   const { discipline, course, unit, lesson, index } = found;
   setRequestLocale(locale);
+  // The math's fonts arrive with the page instead of after it, so the equations never move (katex-fonts.ts).
+  for (const font of KATEX_PRELOAD_FONTS) preload(`${KATEX_FONT_DIR}/${font}`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   const load = LESSONS[unit.id]?.[lesson.id]?.[locale];
   if (!load) throw new Error(`${unit.id}/${lesson.id}: no ${locale} lesson file`);
   const { default: Content } = await load();

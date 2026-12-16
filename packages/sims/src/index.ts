@@ -1,6 +1,8 @@
 export {
+  derivative as lorenzDerivative,
   equilibria as lorenzEquilibria,
   hopfRho,
+  jacobian as lorenzJacobian,
   lorenz,
   lorenzCamera,
   lorenzLayout,

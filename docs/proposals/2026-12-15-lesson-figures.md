@@ -1,6 +1,6 @@
 # Lesson figures: audit and plan (phase 3)
 
-Date: 2026-12-15 · Decision: ADR-033 · Status: pendulum done; Lorenz and Taylor in progress
+Date: 2026-12-15 · Decision: ADR-033 · Status: pendulum and Lorenz done; Taylor in progress
 
 Every lesson was read looking for what a reader has to picture without help: a motion, a geometry, a quantity
 that changes with another, a step of a derivation. Each row names that difficulty and the figure that answers
@@ -48,23 +48,26 @@ their stored fingerprints (ADR-033).
 | Unit page | — | What the unit leads to | Cover: the phase portrait | Cover (data) | done |
 | 2 or 4 | History | A real pendulum clock | Photo of a Huygens pendulum clock | Photo | **not done**: its licence cannot be checked from this environment (Wikimedia Commons is not reachable). It needs a file with a verified free licence, its author and its source |
 
-## Lorenz attractor (planned)
+## Lorenz attractor (done)
 
-| Lesson | Section | Hard to picture | Figure | Type |
-|---|---|---|---|---|
-| 1 The model | A layer of fluid heated from below | What the convection roll looks like and where x, y, z live in it | `convection-roll` | Diagram |
-| 1 | Three variables | What x, y and z each measure | `lorenz-xyz`: three panels, one per variable | Sequence |
-| 1 | Two properties | The mirror symmetry (x, y) → (−x, −y) | `mirror-symmetry`, computed | Data |
-| 1 | Two properties | Volumes shrink at the rate σ + 1 + β | `volume-shrink`: a cloud of starts, computed | Data |
-| 1 | What chaos needs | Why two dimensions are not enough: trajectories cannot cross | `no-crossing`: 2D against 3D | Comparison |
-| 2 Equilibria | Where the system could rest | The three equilibria and how they appear at ρ = 1 | `equilibria-branches`: the pitchfork, stable and unstable | Data |
-| 2 | Stability | What a real or complex eigenvalue does near an equilibrium | `eigen-behaviors` | Sequence |
-| 2 | Wing centres and Hopf | The pair of eigenvalues crossing the axis at ρ_H | `hopf` graph recoloured to ink; steps in the derivation | Step |
-| 2 | Below ρ_H | A transient that settles | `settling` at ρ = 20, computed | Data |
-| 3 The butterfly | From a growth rate to a horizon | The logarithm of the separation, its slope and its ceiling | `log-separation`, annotated; steps in the derivation | Step (data) |
-| 3 | Twelve starts | (exists) the horizon against the digits | `prediction-horizon` | Data |
-| 4 Laboratory | What you are looking at | Which colour is which start, and where the equilibria sit on the attractor | `attractor-key` | Diagram (data) |
-| Unit page | — | — | Cover: the attractor, x against z | Cover (data) |
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 The model | A layer of fluid heated from below | What changes when the heating passes the critical value | `convection`: the layer conducting, and turning in rolls | Comparison | done |
+| 1 | Three variables | What x, y and z each measure in the fluid | `lorenz-xyz`: the rolls and the bent temperature profile, numbered notes | Diagram | done |
+| 1 | Two properties | The mirror symmetry (x, y, z) → (−x, −y, z) | `mirror-symmetry`: one visit to a wing and its mirror image, on the attractor, computed | Data | done |
+| 1 | Two properties | Volumes shrink while nearby states separate: stretching and folding | `stretch-fold`: a ball of 240 starts at 0, 0.5, 2 and 3 s, computed | Sequence (data) | done |
+| 1 | What chaos needs | Why a trajectory needs three dimensions: a side view crosses itself, the trajectory does not | `projection-crossing`: the two passes and their values of y, computed | Diagram (data) | done |
+| 2 Equilibria | Where the system could rest | What O, C₊ and C₋ are in the fluid | `equilibria-rolls` | Comparison | done |
+| 2 | Stability | What real and complex eigenvalues do near an equilibrium | `eigen-behaviors`: four linear systems in the plane | Sequence (data) | done |
+| 2 | The origin | Which eigenvalue changes sign at ρ = 1 | `origin-eigenvalues`, from the Jacobian | Data | done |
+| 2 | Wing centres and Hopf value | Each step of ρ_H: the roots moving, the crossing at iω, the condition a₁a₂ = a₀ | Steps 1–3 with `hopf-crossing` and `routh-hurwitz`; the `hopf` graph recoloured to ink | Step (data) | done |
+| 2 | After the derivation | All of it at once: where the equilibria are and whether they attract | `equilibria-branches`, stability from the eigenvalues | Data | done |
+| 2 | What stability promises | A far start wandering before a stable centre catches it | `transient` at ρ = 20, the preset's own run | Data | done |
+| 3 The butterfly | From a growth rate to a horizon | The slope of ln|δ|, its ceiling, and the horizon as rise over slope | Steps 1–3 with `log-separation` (the laboratory's fit) and `log-horizon` | Step (data) | done |
+| 3 | Twelve starts | The horizon against the digits | `prediction-horizon` | Data | done (existed) |
+| 4 Laboratory | What you are looking at | Which start is which, where the equilibria sit | The simulation labels both starts and the three equilibria itself, and lesson 1 explains them | — | not needed |
+| 5 Synthesis | — | Reference only; its long equations are now stacked so they fit a phone | — | — | not needed |
+| Unit page | — | What the unit leads to | Cover: one trajectory from the side, with O, C₊ and C₋ | Cover (data) | done |
 
 ## Taylor polynomials (planned)
 

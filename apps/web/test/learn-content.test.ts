@@ -14,6 +14,7 @@ import { CATALOG } from "../src/content/learn/catalog";
 import { UNITS } from "../src/content/learn/units";
 import { LN_TARGET, UNIT_VALUES } from "../src/content/learn/values";
 import { close, DEFAULT_TOLERANCE } from "../src/lib/learn/grading";
+import { KATEX_FONT_DIR, KATEX_PRELOAD_FONTS } from "../src/lib/learn/katex-fonts";
 import { allListings, findListing, labLesson } from "../src/lib/learn/catalog";
 import { LOCALES, type Locale, type UnitDef } from "../src/lib/learn/model";
 import { finalQuestions, loadQuestions, renderQuestion } from "../src/lib/learn/questions";
@@ -36,7 +37,7 @@ const attrs = (src: string, tag: string, attr: string) =>
 const skeleton = (src: string) => [...src.matchAll(/<([A-Z][A-Za-z]*)\b([^>]*?)\/?>/g)].map((m) => `${m[1]}${/\s(?:id|of|preset|name|n|after)=("[^"]*"|\{[^}]*\})/.exec(m[2]!)?.[0] ?? ""}`);
 
 /** Units whose lessons keep the rhythm below (ADR-033); the rest are being redrawn. */
-const PACED = new Set(["simple-pendulum"]);
+const PACED = new Set(["simple-pendulum", "lorenz-attractor"]);
 
 /**
  * The runs of prose in a lesson: consecutive paragraphs and lists with no figure, graph, question, example,
@@ -130,6 +131,25 @@ describe("lesson files", () => {
     const web = createRequire(import.meta.url);
     const rehype = createRequire(join(realpathSync(fileURLToPath(new URL("../node_modules/rehype-katex", import.meta.url))), "package.json"));
     expect((rehype("katex/package.json") as { version: string }).version).toBe((web("katex/package.json") as { version: string }).version);
+  });
+
+  it("preload KaTeX's own fonts, declared as KaTeX declares them", () => {
+    // katex-fonts.css repoints three of KaTeX's families at the address the lesson page preloads. Each must be a
+    // font KaTeX ships, with the same family, style and weight as in KaTeX's stylesheet, or it would not replace it.
+    const web = createRequire(import.meta.url);
+    const katexCss = readFileSync(web.resolve("katex/dist/katex.min.css"), "utf8");
+    const ours = readFileSync(fileURLToPath(new URL("../src/lib/learn/katex-fonts.css", import.meta.url)), "utf8");
+    const faces = [...ours.matchAll(/@font-face\s*{([^}]*)}/g)].map((m) => m[1]!);
+    expect(faces).toHaveLength(KATEX_PRELOAD_FONTS.length);
+    for (const font of KATEX_PRELOAD_FONTS) {
+      expect(existsSync(join(web.resolve("katex/package.json"), "..", "dist", "fonts", font)), font).toBe(true);
+      const face = faces.find((f) => f.includes(`url("${KATEX_FONT_DIR}/${font}")`));
+      expect(face, font).toBeDefined();
+      const descriptor = (css: string, name: string) => css.match(new RegExp(`${name}:\\s*([^;]+)`))?.[1]!.trim();
+      const theirs = katexCss.match(new RegExp(`@font-face{([^}]*url\\(fonts/${font.replace(".", "\\.")}\\)[^}]*)}`))?.[1];
+      expect(theirs, font).toBeDefined();
+      for (const name of ["font-family", "font-style", "font-weight"]) expect(descriptor(face!, name), `${font} ${name}`).toBe(descriptor(theirs!, name));
+    }
   });
 
   const table = readFileSync(fileURLToPath(new URL("../src/content/learn/lessons.ts", import.meta.url)), "utf8");

@@ -19,13 +19,23 @@
 The Lorenz system, and its equilibria for $\rho > 1$:
 
 $$
-\dot x = \sigma\,(y - x), \quad \dot y = x\,(\rho - z) - y, \quad \dot z = x y - \beta z ; \qquad C_\pm = \left(\pm\sqrt{\beta(\rho-1)},\ \pm\sqrt{\beta(\rho-1)},\ \rho - 1\right) .
+\begin{gathered}
+\begin{aligned}
+\dot x &= \sigma\,(y - x), \\
+\dot y &= x\,(\rho - z) - y, \\
+\dot z &= x y - \beta z ;
+\end{aligned} \\[8pt]
+C_\pm = \left(\pm c,\ \pm c,\ \rho - 1\right), \quad c = \sqrt{\beta(\rho-1)} .
+\end{gathered}
 $$
 
 The Jacobian matrix, and the Hopf value where $C_\pm$ lose their stability:
 
 $$
-J = \begin{pmatrix} -\sigma & \sigma & 0 \\ \rho - z & -1 & -x \\ y & x & -\beta \end{pmatrix} , \qquad \rho_H = \frac{\sigma\,(\sigma + \beta + 3)}{\sigma - \beta - 1} .
+\begin{gathered}
+J = \begin{pmatrix} -\sigma & \sigma & 0 \\ \rho - z & -1 & -x \\ y & x & -\beta \end{pmatrix} , \\[8pt]
+\rho_H = \frac{\sigma\,(\sigma + \beta + 3)}{\sigma - \beta - 1} .
+\end{gathered}
 $$
 
 The growth of a small separation, and the prediction horizon for a tolerance $\Delta$:

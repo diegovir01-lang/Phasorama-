@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/learn/model";
 import { C, DEG, f1, plot, Text } from "./kit";
+import { LorenzCoverDrawing } from "./lorenz";
 import { EARTH, portrait } from "./pendulum-data";
 
 /**
@@ -17,6 +18,10 @@ const TEXT = {
       spins: "spins",
       separatrix: "separatrix",
     },
+    "lorenz-attractor": {
+      label: "One trajectory of the Lorenz equations at ρ = 28 over 30 seconds, seen from the side, x across and z up: two wings, the right one around the equilibrium C₊ and the left one around C₋, with the origin O below, between them.",
+      caption: "One trajectory of Lorenz's equations, seen from the side: it circles C₊, then C₋, and never repeats. By the end of the unit you can say why it never settles, and why no one can tell which wing it will be on a minute from now.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -25,6 +30,10 @@ const TEXT = {
       swings: "oscila",
       spins: "da vueltas",
       separatrix: "separatriz",
+    },
+    "lorenz-attractor": {
+      label: "Una trayectoria de las ecuaciones de Lorenz con ρ = 28 durante 30 segundos, vista de lado, con x en horizontal y z en vertical: dos alas, la derecha alrededor del equilibrio C₊ y la izquierda alrededor de C₋, con el origen O debajo, entre ellas.",
+      caption: "Una trayectoria de las ecuaciones de Lorenz, vista de lado: rodea C₊, luego C₋, y nunca se repite. Al final de la unidad sabrás decir por qué nunca se asienta, y por qué nadie puede saber en qué ala estará dentro de un minuto.",
     },
   },
 } as const;
@@ -58,8 +67,14 @@ function PendulumCover({ locale }: { locale: Locale }) {
   );
 }
 
+/** The Lorenz attractor: one trajectory from the side, in blue, with its three equilibria in ink. */
+function LorenzCover({ locale }: { locale: Locale }) {
+  return <LorenzCoverDrawing label={TEXT[locale]["lorenz-attractor"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
+  "lorenz-attractor": LorenzCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

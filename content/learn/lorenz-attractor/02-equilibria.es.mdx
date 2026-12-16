@@ -5,7 +5,11 @@
 Un **equilibrio** es un estado donde nada cambia: $\dot x = \dot y = \dot z = 0$. Iguala a cero los tres lados derechos:
 
 $$
-\sigma\,(y - x) = 0, \qquad x\,(\rho - z) - y = 0, \qquad xy - \beta z = 0 .
+\begin{aligned}
+\sigma\,(y - x) &= 0, \\
+x\,(\rho - z) - y &= 0, \\
+xy - \beta z &= 0 .
+\end{aligned}
 $$
 
 La primera da $y = x$. Llévalo a la segunda: $x(\rho - z) - x = x\,(\rho - 1 - z) = 0$, así que o bien $x = 0$, o bien $z = \rho - 1$.
@@ -17,7 +21,9 @@ $$
 C_\pm = \left(\pm\sqrt{\beta(\rho-1)},\ \pm\sqrt{\beta(\rho-1)},\ \rho - 1\right).
 $$
 
-Son rollos estables, que giran en un sentido ($C_+$) o en el otro ($C_-$). Nacen en $\rho = 1$, cuando el calentamiento llega al punto en que empieza la convección, y la simetría de espejo de la lección 1 lleva cada uno al otro.
+<Figure id="equilibria-rolls" caption="Los tres equilibrios como estados de la capa. O es la capa en reposo; C₊ y C₋ son rollos estacionarios, imagen especular uno del otro." />
+
+Son rollos estacionarios, que giran en un sentido ($C_+$) o en el otro ($C_-$). Nacen en $\rho = 1$, cuando el calentamiento llega al punto en que empieza la convección, y la simetría de espejo de la lección 1 lleva cada uno al otro.
 
 </MathematicalDerivation>
 
@@ -38,6 +44,8 @@ donde $J$, la **matriz jacobiana**, reúne las derivadas parciales de los tres l
 Un número $\lambda$ es un **valor propio** de la matriz $J$ si $J v = \lambda v$ para algún vector $v \neq 0$, su **vector propio**. Los valores propios son las raíces de $\det(J - \lambda I) = 0$. A lo largo de $v$ el sistema lineal se reduce a $\dot u = \lambda u$, así que un desplazamiento en la dirección de $v$ evoluciona como $e^{\lambda t}$.
 
 </Definition>
+
+<Figure id="eigen-behaviors" caption="Las cuatro formas en que un sistema lineal en un plano puede comportarse cerca de un equilibrio, trazadas con u̇ = Au. Con valores propios reales los estados se acercan o se alejan sin girar; un par complejo los hace girar en espiral. En tres dimensiones se combinan los mismos casos." />
 
 Un valor propio real hace que los desplazamientos a lo largo de su vector propio crezcan ($\lambda > 0$) o decaigan ($\lambda < 0$). Un par complejo $\lambda = a \pm ib$ da $e^{at}(\cos bt \pm i \operatorname{sen} bt)$: una rotación con frecuencia angular $b$, dentro de una envolvente que crece o se encoge como $e^{at}$. En ambos casos deciden las partes reales.
 
@@ -63,6 +71,8 @@ $$
 \lambda = \frac{-(\sigma + 1) \pm \sqrt{(\sigma + 1)^2 + 4\sigma(\rho - 1)}}{2} .
 $$
 
+<Figure id="origin-eigenvalues" caption="Los tres valores propios en el origen al crecer ρ, con σ = 10 y β = 8/3. λ₊ cruza el cero justo en ρ = 1, donde nacen C±." />
+
 Para $\rho < 1$ la raíz cuadrada es menor que $\sigma + 1$, y las dos raíces son negativas: el origen es estable, y la capa se queda en reposo. Con $\rho = 0{,}5$, por ejemplo, los tres valores propios son <Value of="eigRest" />. Para $\rho > 1$ la raíz cuadrada es mayor que $\sigma + 1$, y el signo $+$ da un valor propio positivo: el origen se vuelve inestable justo cuando nacen $C_\pm$.
 
 </MathematicalDerivation>
@@ -74,26 +84,51 @@ Para $\rho < 1$ la raíz cuadrada es menor que $\sigma + 1$, y las dos raíces s
 En $C_+$ y en $C_-$ (iguales para los dos, por la simetría) los valores propios son las raíces de una cúbica:
 
 $$
-\lambda^3 + a_2\lambda^2 + a_1\lambda + a_0 = 0, \qquad a_2 = \sigma + \beta + 1, \quad a_1 = \beta(\sigma + \rho), \quad a_0 = 2\sigma\beta(\rho - 1) .
+\begin{gathered}
+\lambda^3 + a_2\lambda^2 + a_1\lambda + a_0 = 0, \\[6pt]
+a_2 = \sigma + \beta + 1, \quad a_1 = \beta(\sigma + \rho), \\
+a_0 = 2\sigma\beta(\rho - 1) .
+\end{gathered}
 $$
 
+<Steps>
+
+<Step n={1} title="Sigue las raíces al crecer ρ" figure="hopf-crossing">
+
 Para $\rho > 1$ los tres coeficientes son positivos, así que la cúbica no tiene raíces reales positivas, y al menos una raíz es real y negativa. Justo por encima de $\rho = 1$ las otras dos también son reales y negativas; un poco más arriba se vuelven un par complejo, y las trayectorias llegan a $C_\pm$ en espiral.
+
+</Step>
+
+<Step n={2} title="Cruza el eje imaginario">
 
 El par solo puede pasar de estable a inestable cruzando el eje imaginario, en algún $\lambda = i\omega$. Llévalo a la cúbica y separa las partes real e imaginaria:
 
 $$
-a_0 - a_2\,\omega^2 = 0, \qquad a_1\,\omega - \omega^3 = 0 \qquad\Longrightarrow\qquad \omega^2 = a_1, \quad a_0 = a_1 a_2 .
+\begin{gathered}
+a_0 - a_2\,\omega^2 = 0, \qquad a_1\,\omega - \omega^3 = 0 \\[6pt]
+\Longrightarrow\qquad \omega^2 = a_1, \quad \hl{a_0 = a_1 a_2} .
+\end{gathered}
 $$
+
+</Step>
+
+<Step n={3} title="Despeja ρ" figure="routh-hurwitz">
 
 Así que el cruce ocurre cuando $2\sigma\beta(\rho - 1) = \beta(\sigma + \rho)(\sigma + \beta + 1)$. Agrupa los términos en $\rho$ y despeja:
 
 $$
-\rho_H = \frac{\sigma\,(\sigma + \beta + 3)}{\sigma - \beta - 1} ,
+\hl{\rho_H} = \frac{\sigma\,(\sigma + \beta + 3)}{\sigma - \beta - 1} ,
 $$
 
 que existe solo si $\sigma > \beta + 1$. Por debajo de $\rho_H$, $a_1 a_2 > a_0$, y el par tiene parte real negativa (el criterio de Routh–Hurwitz: una cúbica con coeficientes positivos tiene todas sus raíces en el semiplano izquierdo justo cuando $a_1 a_2 > a_0$). Por encima de $\rho_H$ la parte real es positiva. Este cambio de estabilidad, en el que un par complejo cruza el eje imaginario, es una **bifurcación de Hopf**: $C_\pm$ dejan de atraer a las trayectorias y empiezan a alejarlas en espiral.
 
+</Step>
+
+</Steps>
+
 </MathematicalDerivation>
+
+<Figure id="equilibria-branches" caption="Todo lo que encontró esta lección, en una imagen: dónde están los equilibrios y si atraen, en función de ρ. El origen cede su estabilidad a C± en ρ = 1; C± la pierden en ρ_H, y desde ahí ningún equilibrio atrae." />
 
 Mueve el marcador a través de $\rho_H$ y observa cómo cambia de signo la mayor parte real de los valores propios en $C_\pm$.
 
@@ -130,6 +165,8 @@ En el origen los valores propios son <Value of="eigOrigin" />: uno es positivo, 
 <ConceptSection title="Lo que promete la estabilidad, y lo que no">
 
 La estabilidad habla de los estados *cercanos* a un equilibrio. No dice nada sobre hasta dónde llega su atracción. Por debajo de $\rho_H$, una trayectoria que empieza lejos de $C_\pm$ puede vagar mucho tiempo antes de ser atrapada. Con $\rho = 20$, por ejemplo, el inicio del ejemplo <Preset name="butterfly" /> pasa de un ala a la otra <Value of="switches20" /> veces, la última a los <Value of="lastSwitch20" />, antes de acercarse en espiral a un centro, aunque los dos centros son estables todo el tiempo. Justo por debajo de $\rho_H$ es aún más extremo: ahí el atractor caótico ya existe junto a los dos centros estables, y un inicio puede vagar por él para siempre (Kaplan y Yorke, 1979).
+
+<Figure id="transient" caption="x en función del tiempo con ρ = 20, desde el inicio del preajuste mariposa. La trayectoria cambia de ala una y otra vez, aunque los dos centros son estables, hasta su último cambio; después se acerca en espiral al centro de un ala." />
 
 </ConceptSection>
 

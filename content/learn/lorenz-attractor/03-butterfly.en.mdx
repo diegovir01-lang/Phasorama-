@@ -26,21 +26,41 @@ The bottom plot shows log₁₀|δ| for the two starts. Exponential growth turns
 
 <MathematicalDerivation title="From a growth rate to a horizon">
 
+<Steps>
+
+<Step n={1} title="A straight line in logarithms" figure="log-separation">
+
 Take logarithms of the exponential law:
 
 $$
-\ln|\delta(t)| \approx \ln|\delta_0| + \lambda t .
+\ln|\delta(t)| \approx \ln|\delta_0| + \hl{\lambda t} .
 $$
 
 The growth rate is the slope of $\ln|\delta|$ against time, and two times follow from it. The separation doubles every $t_2 = \ln 2/\lambda$ and grows tenfold every $t_{10} = \ln 10/\lambda$.
 
+</Step>
+
+<Step n={2} title="Reach the tolerance" figure="log-horizon">
+
 A forecast is useful while its error stays below some tolerance $\Delta$. Setting $|\delta(t^*)| = \Delta$ and solving for the time gives the **prediction horizon**:
 
 $$
-t^* \approx \frac{1}{\lambda}\,\ln\frac{\Delta}{|\delta_0|} .
+t^* \approx \frac{1}{\lambda}\,\hl{\ln\frac{\Delta}{|\delta_0|}} .
 $$
 
-The horizon grows only with the logarithm of the precision. Every factor of 10 in the precision of the start adds the same time, $\ln 10/\lambda$, however good the start already is.
+</Step>
+
+<Step n={3} title="Every digit buys the same time">
+
+The horizon grows only with the logarithm of the precision. Every factor of 10 in the precision of the start adds the same time, $\ln 10/\lambda$, however good the start already is:
+
+$$
+|\delta_0| \to \frac{|\delta_0|}{10} \quad\Longrightarrow\quad t^* \to t^* + \hl{\frac{\ln 10}{\lambda}} .
+$$
+
+</Step>
+
+</Steps>
 
 </MathematicalDerivation>
 

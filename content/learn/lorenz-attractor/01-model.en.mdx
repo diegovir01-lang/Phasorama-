@@ -6,6 +6,8 @@ Heat a thin layer of fluid gently from below. At first the heat climbs by conduc
 
 Whether the layer rolls is decided by a balance. Buoyancy drives the motion, and viscosity and the diffusion of heat damp it. Their ratio is a single number, the Rayleigh number, and the rolls appear when it passes a critical value. Heat the layer harder still and the steady rolls give way to motion that never settles.
 
+<Figure id="convection" caption="The same layer below and above the critical Rayleigh number. Magenta marks warm fluid; the arrows on the rolls show which way the fluid turns." />
+
 In 1963 the meteorologist Edward Lorenz took the equations of such a layer and kept only three of their infinitely many modes of motion. What was left was small enough for the computers of the time, and it still behaved in a way nobody expected.
 
 </ConceptSection>
@@ -13,7 +15,11 @@ In 1963 the meteorologist Edward Lorenz took the equations of such a layer and k
 <ConceptSection title="Three variables and three parameters">
 
 $$
-\dot x = \sigma\,(y - x), \qquad \dot y = x\,(\rho - z) - y, \qquad \dot z = x y - \beta z .
+\begin{aligned}
+\dot x &= \sigma\,(y - x), \\
+\dot y &= x\,(\rho - z) - y, \\
+\dot z &= x y - \beta z .
+\end{aligned}
 $$
 
 A dot means a derivative with respect to time. The three variables describe the layer at one instant:
@@ -21,6 +27,8 @@ A dot means a derivative with respect to time. The three variables describe the 
 - $x$ measures how fast the fluid rolls, and its sign gives the direction of rotation.
 - $y$ measures the temperature difference between the rising and the sinking currents.
 - $z$ measures how far the temperature, from the bottom of the layer to the top, departs from a straight-line profile.
+
+<Figure id="lorenz-xyz" caption="What each variable measures. Lorenz's three modes keep one pattern of rolls and two patterns of temperature; x, y and z say how strong each one is at that instant." />
 
 The three parameters describe the fluid and how it is heated:
 
@@ -64,6 +72,8 @@ In <Preset name="butterfly" /> the two starts are <Value of="delta9" /> apart. F
 
 **A mirror symmetry.** Change the sign of $x$ and $y$ and leave $z$ alone. The first equation becomes $-\dot x = \sigma(-y + x)$, which is the same equation with both sides multiplied by $-1$; the second does the same; and the third contains only $xy$, which does not change. So if $(x(t), y(t), z(t))$ is a trajectory, its mirror image $(-x(t), -y(t), z(t))$ is one too. That is why the attractor has two wings that are reflections of each other through the $z$ axis.
 
+<Figure id="mirror-symmetry" caption="A stretch of a trajectory on the right wing and its mirror image (−x, −y, z). By the symmetry the mirror image is a trajectory too, and it runs along the left wing of the same attractor. Seen from the side, the reflection only flips x." />
+
 <KnowledgeCheck id="lorenz-symmetry" />
 
 **Volumes shrink.** Follow a small cloud of starting states. How fast its volume changes is set by the divergence of the velocity field, the sum of the derivative of each right-hand side with respect to its own variable:
@@ -80,6 +90,8 @@ $$
 
 With Lorenz's values the rate is <Value of="contraction" />: every second, a volume is multiplied by <Value of="volumeSecond" />. A system that loses volume like this is called **dissipative**, like a pendulum with friction. All its trajectories crowd onto a set of zero volume, the attractor. And yet, as the simulation shows, nearby trajectories on it separate. Both happen at once: the cloud is stretched in one direction and squeezed much harder in the others, like dough that is rolled thin and folded over.
 
+<Figure id="stretch-fold" caption="A ball of 240 starts, followed with the model's own equations. It is drawn out into a thread along one wing, then split between the two wings and folded over, while its volume shrinks as the divergence says." />
+
 <KnowledgeCheck id="lorenz-volume" />
 
 </ConceptSection>
@@ -89,6 +101,8 @@ With Lorenz's values the rate is <Value of="contraction" />: every second, a vol
 The Lorenz equations are almost linear: the only nonlinear terms are the products $xz$ and $xy$. Those two terms are essential. A linear system can stretch a cloud of states, but it cannot fold it back: its solutions are sums of exponentials and oscillations, which grow without bound, die out or repeat. Without $xz$ and $xy$ there is no chaos.
 
 The third variable is essential too. In a plane two trajectories can never cross, because each point has a single velocity, and that leaves a trajectory that stays in a bounded region only two fates: to approach an equilibrium or a closed loop (the Poincaré–Bendixson theorem). To stretch and fold without crossing itself, a trajectory needs at least three dimensions.
+
+<Figure id="projection-crossing" caption="Five seconds of one trajectory, seen from the side. In this view the curve crosses itself, but the two passes through the circled point are at different depths y: in three dimensions they miss each other. In a plane they could not." />
 
 </ConceptSection>
 

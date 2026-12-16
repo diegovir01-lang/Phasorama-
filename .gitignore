@@ -16,3 +16,4 @@ __pycache__/
 docs/database/package.json
 docs/database/package-lock.json
 apps/web/next-env.d.ts
+apps/web/public/fonts/katex/

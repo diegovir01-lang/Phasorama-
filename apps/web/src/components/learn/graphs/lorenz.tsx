@@ -30,7 +30,7 @@ export function HopfGraph() {
       {
         id: "re",
         label: t("series"),
-        color: 1,
+        color: "ink",
         points: Array.from({ length: 391 }, (_, i) => {
           const r = 1.01 + (i * (40 - 1.01)) / 390;
           return [r, largestRealPart(r)] as const;
@@ -67,7 +67,7 @@ export function HopfGraph() {
       <Readout
         rows={[
           { label: t("readout.eigenvalues"), value: c ? c.eigenvalues.map(z).join(decimal === "," ? "; " : ", ") : "—" },
-          { label: t("readout.largest"), value: f(largest, 3), color: 1 },
+          { label: t("readout.largest"), value: f(largest, 3), color: "ink" },
           { label: t("readout.verdict"), value: largest < 0 ? t("stable") : t("unstable") },
           { label: t("readout.rhoH"), value: f(rhoH, 2) },
         ]}

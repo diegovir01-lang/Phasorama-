@@ -1,11 +1,22 @@
+import { copyFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { KATEX_FONT_DIR, KATEX_PRELOAD_FONTS } from "./src/lib/learn/katex-fonts";
 import { KATEX_MACROS } from "./src/lib/learn/katex-macros";
 
 /** The one KaTeX of the repository (pnpm-workspace.yaml): the lessons' math, the questions' and the stylesheet. */
 const KATEX_VERSION = (createRequire(import.meta.url)("katex/package.json") as { version: string }).version;
+
+// The KaTeX fonts a lesson preloads (src/lib/learn/katex-fonts.ts), copied from the same KaTeX package on every
+// build so they can never drift from its stylesheet. public/fonts/katex is not committed.
+const katexFonts = join(dirname(createRequire(import.meta.url).resolve("katex/package.json")), "dist", "fonts");
+const publicFonts = fileURLToPath(new URL(`./public${KATEX_FONT_DIR}/`, import.meta.url));
+mkdirSync(publicFonts, { recursive: true });
+for (const font of KATEX_PRELOAD_FONTS) copyFileSync(join(katexFonts, font), join(publicFonts, font));
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },

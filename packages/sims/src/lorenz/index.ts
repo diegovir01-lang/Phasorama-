@@ -3,7 +3,7 @@ import { draw, formatSeparation } from "./draw";
 import { derivative, liftFor, schema, sceneFor, separationAt, type LorenzParams, type LorenzScene } from "./model";
 
 export type { LorenzEquilibrium, LorenzParams, LorenzScene } from "./model";
-export { equilibria, hopfRho, jacobian, powerOfTen, separationAt, separationRate } from "./model";
+export { derivative, equilibria, hopfRho, jacobian, powerOfTen, separationAt, separationRate } from "./model";
 export { cameraAt as lorenzCamera, layout as lorenzLayout } from "./draw";
 
 const CLASSIC = { sigma: 10, rho: 28, beta: 8 / 3, separation: -9 };
