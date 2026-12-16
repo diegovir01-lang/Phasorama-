@@ -1,29 +1,37 @@
 {
   "id": "van-der-pol",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "presets": {
     "harmonic": {
       "timeline": "005fd83541ea5569055bc5705a0ec8aa88d445513a9a87b667e80d2b68342423",
       "draw": {
-        "0": "a31c3d925f28161280a6a504c6425f289ff377e59fc897e40dfbe3f2f1db959c",
-        "350": "78aebf90bd9902030ece3f169188294c7fe077ef3c7ccb75dcee2251d0dea602",
-        "700": "2193ae9ae75ea311e3cf666bc146c58cbf3d93cf5fbccb78ee41c82aaed0ffa0"
+        "0": "d78b9d302d715f2e7e3995488ff4712c45927de37fcb96f93fec9a32c48028af",
+        "350": "d6341743f71106ab9e55b8679202a50567af6a67cbbe29da9ad87bacf31935e7",
+        "700": "3cc7da5d3083f97c4e35e0ce98e48942086b9b10b14845c2efb6e8cd78083f72"
       }
     },
     "portrait": {
       "timeline": "c7ff9efa4336e8dfb104150f89f381605232e2b4f7af6f8392415b76ece217f0",
       "draw": {
-        "0": "76df8f589fa8196dbb00c100dd7303612a82338f787ff5c86da6fa82f0981236",
-        "500": "3a39ae590e2f624c1757b25237737ef8e1d25762222fde2eb56ee0042dc4eb18",
-        "1000": "d9f8510be92331e429e71a770d645a55bb50ae18f0e21d936041c3bf9e311148"
+        "0": "f95624443081b53abec154e6fa019a2299d623d3c294a05b1fef3154ddc7486b",
+        "500": "4bd6d0ca4e8895950c96d7cfc8ff6e4ddfe04e2a203bbb4d5d74a607666f1ced",
+        "1000": "0445a2722c0b8762db3907c05141514810a9fdcce9d0dc5b6400bc044b035b4d"
       }
     },
     "relaxation": {
       "timeline": "6f2acce53f3f44b9bd64222f7e7a8f98ea02880b5b7544a2099c04afd14045ad",
       "draw": {
-        "0": "acb6bae146314c47a13d228e4ceba9ac8e740a937a1e7e28c9fa76009aa3575f",
-        "750": "c0dd885c97ac4c88abc43571fb7d050441acfa85dd9f01600031ee0db20443b0",
-        "1500": "6ebbda5cf5a7096f0bfd720638e93897349a3acbf09dc3e83e9584743016a11d"
+        "0": "adc728241e625d153fb947adbeeabc571d18260687614d80bdf404b3c8bcd76d",
+        "750": "5ff49bad833ffcfdc3fdf7c26f1b5b610b604d214cbd66910ad2f9a5f042570c",
+        "1500": "7b3566106ee0ce373f83af9d6a87a77a83b514f99b3fa88c98b45f58fa3c8fe0"
+      }
+    },
+    "weak": {
+      "timeline": "acefdb159b288e429089e7d931fad4409ee4aee1cc37bb688b0cf2011c984757",
+      "draw": {
+        "0": "1b1d57a8e1733b95e2607d867ba1c538ae23375613a8a81135911078a0c3b6f3",
+        "1500": "f78fbcf374b5135f7f9d3bcbd07a96d450de4d6e20769cdaa6bdb8bea6f46ad1",
+        "3000": "8f7eb2b14b456fb113c638ff2a4289abdede673d06ef76519b4b1d04226f4990"
       }
     }
   }

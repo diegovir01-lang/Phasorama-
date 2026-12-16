@@ -90,6 +90,8 @@ export interface PlayerProps {
   readout?: boolean;
   /** Load what the lesson's experiment buttons send (lab-events.ts). One listening player per page. */
   listen?: boolean;
+  /** Layers to start with switched off or on; every other layer starts on. The hero turns panels off this way. */
+  initialLayers?: Record<string, boolean>;
 }
 
 /** What a simulation's readout receives: the current run, and the reader's decimal mark. */
@@ -128,6 +130,7 @@ export function Player({
   children,
   readout = false,
   listen = false,
+  initialLayers,
   Readout,
 }: PlayerProps & { Readout?: ComponentType<ReadoutProps> }) {
   const simId = mod.id;
@@ -143,7 +146,10 @@ export function Player({
     () => parseRunConfig(mod, { simId: mod.id, simVersion: mod.version, seed: 0, ...mod.presets[setup.preset], params, initial }),
     [mod, setup.preset, params, initial],
   );
-  const [layers, setLayers] = useState<Record<string, boolean>>(() => Object.fromEntries((mod.layers ?? []).map((k: string) => [k, true])));
+  const [layers, setLayers] = useState<Record<string, boolean>>(() => ({
+    ...Object.fromEntries((mod.layers ?? []).map((k: string) => [k, true])),
+    ...initialLayers,
+  }));
   const run = useMemo(() => mod.simulate(config), [mod, config]);
   // Labels drawn inside the canvas (legends), translated; a simulation without them gets an empty record.
   const canvasKey = `sims.${simId}.canvas`;

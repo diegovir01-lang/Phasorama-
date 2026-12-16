@@ -265,12 +265,46 @@
     },
     "van-der-pol": {
       "title": "Oscilador de Van der Pol",
-      "describe": "Retrato de fase del oscilador de Van der Pol con μ = {mu}. {kind, select, center {Cada órbita es un lazo cerrado alrededor del origen, un centro: nada atrae ni repele.} unstable_focus {Las trayectorias se alejan en espiral del origen, un foco inestable, y se asientan en una sola órbita cerrada, el ciclo límite.} unstable_node {Las trayectorias salen del origen, un nodo inestable, sin girar en espiral, y se asientan en una sola órbita cerrada, el ciclo límite.} other {Las trayectorias se asientan en una sola órbita cerrada, el ciclo límite.}}",
+      "describe": "Retrato de fase del oscilador de Van der Pol con μ = {mu}. {kind, select, center {Cada órbita es un lazo cerrado alrededor del origen, un centro: nada atrae ni repele.} unstable_focus {Las trayectorias se alejan en espiral del origen, una espiral inestable, y se asientan en una única órbita cerrada, el ciclo límite.} unstable_node {Las trayectorias salen del origen, un nodo inestable, sin girar, y se asientan en una única órbita cerrada, el ciclo límite.} other {Las trayectorias se asientan en una única órbita cerrada, el ciclo límite.}}",
       "params": {
         "mu": "μ, amortiguamiento no lineal"
       },
       "layers": {
-        "field": "Campo de vectores"
+        "field": "Campo vectorial",
+        "series": "x(t) junto al plano"
+      },
+      "presets": {
+        "harmonic": "Armónico (μ = 0)",
+        "weak": "Débil (μ = 0,25)",
+        "portrait": "Dentro y fuera",
+        "relaxation": "Relajación (μ = 4)"
+      },
+      "kinds": {
+        "center": "centro",
+        "unstable-focus": "espiral inestable",
+        "unstable-node": "nodo inestable"
+      },
+      "readout": {
+        "title": "Resultados: la teoría junto a la simulación",
+        "mu": "μ",
+        "eigenvalues": "Valores propios en el origen",
+        "eigenNote": "(μ ± √(μ² − 4))/2",
+        "kind": "Tipo de equilibrio en el origen",
+        "unstable": "inestable: las oscilaciones pequeñas crecen",
+        "neutral": "ni atrae ni repele",
+        "periodMeasured": "Periodo medido en x(t)",
+        "periodNote": "entre los dos últimos máximos del primer arranque",
+        "amplitude": "Amplitud medida",
+        "amplitudeNote": "x en el último máximo",
+        "change": "Cambio de amplitud en la última vuelta",
+        "growing": "todavía crece",
+        "shrinking": "todavía decrece",
+        "settled": "asentada: sobre el ciclo",
+        "tooShort": "la corrida ({duration}) es demasiado corta para dos máximos",
+        "small": "Estimación del periodo 2π(1 + μ²/16), μ pequeño",
+        "large": "Estimación del periodo (3 − 2 ln 2)μ, μ grande",
+        "noLarge": "μ = 0: no hay relajación",
+        "difference": "difiere de la medición en {diff}"
       }
     }
   },

@@ -2,7 +2,9 @@ import { createOdeRunner, formatFixed, simulateOde, type SimModule } from "@phas
 import { draw } from "./draw";
 import { derivative, schema, sceneFor, type VdpParams, type VdpScene } from "./model";
 
-export type { VdpParams, VdpScene } from "./model";
+export type { CycleMeasure, VdpParams, VdpScene } from "./model";
+export { largeMuPeriod, measureCycle, smallMuPeriod } from "./model";
+export { layout } from "./draw";
 
 /**
  * Van der Pol oscillator. The contract's toy simulation (roadmap week 2) and the live hero of the home page;
@@ -10,7 +12,7 @@ export type { VdpParams, VdpScene } from "./model";
  */
 export const vanDerPol: SimModule<VdpParams, VdpScene> = {
   id: "van-der-pol",
-  version: "1.0.0",
+  version: "1.1.0",
   meta: {
     subject: "dynamics",
     level: "university",
@@ -22,7 +24,7 @@ export const vanDerPol: SimModule<VdpParams, VdpScene> = {
   schema,
   limits: { dim: 2, dt: { min: 1e-4, max: 0.01 }, maxSubsteps: 200, maxFrames: 5000, maxTrajectories: 3, maxSteps: 3e6 },
   defaults: { mu: 1.5 },
-  layers: ["field"],
+  layers: ["field", "series"],
   presets: {
     // The brand portrait: one start inside the cycle, two outside; all three end on the same cycle.
     portrait: {
@@ -38,6 +40,18 @@ export const vanDerPol: SimModule<VdpParams, VdpScene> = {
     },
     // Large μ: slow drifts along the cubic nullcline and fast jumps between its branches.
     relaxation: { params: { mu: 4 }, initial: [[0.5, 0]], dt: 0.001, substeps: 20, frames: 1500 },
+    // Small μ: one start near the origin grows, one far outside shrinks, both to the same nearly circular cycle of
+    // amplitude 2. Sixty time units: growth from 0.1 takes about 40 at this μ.
+    weak: {
+      params: { mu: 0.25 },
+      initial: [
+        [0.1, 0],
+        [3.5, 0],
+      ],
+      dt: 0.005,
+      substeps: 4,
+      frames: 3000,
+    },
     // μ = 0: the harmonic oscillator, a center; every orbit is a circle and none attracts.
     harmonic: {
       params: { mu: 0 },

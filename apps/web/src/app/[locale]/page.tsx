@@ -82,7 +82,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </p>
           </div>
           <figure className="m-0 mx-auto w-full max-w-sm md:max-w-md">
-            <SimPlayer simId="van-der-pol" preset="portrait" autoplay speed={2}>
+            <SimPlayer simId="van-der-pol" preset="portrait" autoplay speed={2} initialLayers={{ series: false }}>
               <Portrait label={t("portrait.label")} />
             </SimPlayer>
             <figcaption className="mt-3 text-sm text-muted">{t("portrait.caption")}</figcaption>

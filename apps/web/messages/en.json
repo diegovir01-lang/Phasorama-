@@ -265,12 +265,46 @@
     },
     "van-der-pol": {
       "title": "Van der Pol oscillator",
-      "describe": "Phase portrait of the Van der Pol oscillator with μ = {mu}. {kind, select, center {Every orbit is a closed loop around the origin, a center: nothing attracts or repels.} unstable_focus {Trajectories spiral away from the origin, an unstable focus, and settle on a single closed orbit, the limit cycle.} unstable_node {Trajectories leave the origin, an unstable node, without spiraling and settle on a single closed orbit, the limit cycle.} other {Trajectories settle on a single closed orbit, the limit cycle.}}",
+      "describe": "Phase portrait of the Van der Pol oscillator with μ = {mu}. {kind, select, center {Every orbit is a closed loop around the origin, a center: nothing attracts or repels.} unstable_focus {Trajectories spiral away from the origin, an unstable spiral, and settle on a single closed orbit, the limit cycle.} unstable_node {Trajectories leave the origin, an unstable node, without spiraling and settle on a single closed orbit, the limit cycle.} other {Trajectories settle on a single closed orbit, the limit cycle.}}",
       "params": {
         "mu": "μ, nonlinear damping"
       },
       "layers": {
-        "field": "Vector field"
+        "field": "Vector field",
+        "series": "x(t) beside the plane"
+      },
+      "presets": {
+        "harmonic": "Harmonic (μ = 0)",
+        "weak": "Weak (μ = 0.25)",
+        "portrait": "Inside and outside",
+        "relaxation": "Relaxation (μ = 4)"
+      },
+      "kinds": {
+        "center": "center",
+        "unstable-focus": "unstable spiral",
+        "unstable-node": "unstable node"
+      },
+      "readout": {
+        "title": "Results: theory beside the simulation",
+        "mu": "μ",
+        "eigenvalues": "Eigenvalues at the origin",
+        "eigenNote": "(μ ± √(μ² − 4))/2",
+        "kind": "Kind of equilibrium at the origin",
+        "unstable": "unstable: small oscillations grow",
+        "neutral": "neither attracts nor repels",
+        "periodMeasured": "Period measured on x(t)",
+        "periodNote": "between the last two maxima of the first start",
+        "amplitude": "Amplitude measured",
+        "amplitudeNote": "x at the last maximum",
+        "change": "Change of amplitude over the last turn",
+        "growing": "still growing",
+        "shrinking": "still shrinking",
+        "settled": "settled: on the cycle",
+        "tooShort": "the run ({duration}) is too short for two maxima",
+        "small": "Period estimate 2π(1 + μ²/16), small μ",
+        "large": "Period estimate (3 − 2 ln 2)μ, large μ",
+        "noLarge": "μ = 0: no relaxation",
+        "difference": "differs from the measurement by {diff}"
       }
     }
   },
