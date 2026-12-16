@@ -1,0 +1,81 @@
+{/* Linear systems in the plane, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Two numbers decide the picture">
+
+Lessons 2 and 3 showed that the eigenvalues decide the phase portrait, and the eigenvalues depend on $A$ only through the trace $\tau$ and the determinant $\Delta$: they are the roots of $\lambda^2 - \tau\lambda + \Delta = 0$. So every $2 \times 2$ matrix can be placed as a point $(\tau, \Delta)$ on a plane, and the region where it falls names its portrait. Since $\lambda_1 \lambda_2 = \Delta$ and $\lambda_1 + \lambda_2 = \tau$:
+
+- $\Delta < 0$: the eigenvalues are real, with a negative product, so they have opposite signs: a **saddle**.
+- $\Delta > 0$ and $\tau^2 > 4\Delta$: real, with a positive product, so they have the same sign, the sign of $\tau$: a **node**, stable if $\tau < 0$.
+- $\Delta > 0$ and $\tau^2 < 4\Delta$: complex, with real part $\tau/2$: a **spiral**, stable if $\tau < 0$.
+- $\Delta > 0$ and $\tau = 0$: purely imaginary, a **center**.
+
+<Figure id="trace-det-map" caption="The trace–determinant map. Below the τ axis, saddles. Above it, the parabola τ² = 4Δ separates nodes, outside it, from spirals, inside; the left half is stable and the right half unstable. The four presets of the simulation are marked." />
+
+<KeyIdea>
+
+The origin attracts every solution exactly when $\tau < 0$ and $\Delta > 0$, the upper-left quarter of the map. Both conditions are needed: $\Delta > 0$ rules out saddles, and $\tau < 0$ makes the real parts negative.
+
+</KeyIdea>
+
+<KnowledgeCheck id="ls-map-region" />
+
+<KnowledgeCheck id="ls-map-saddle" />
+
+</ConceptSection>
+
+<WorkedExample title="A drug in two compartments">
+
+A drug injected into a vein spreads from the blood, with amount $B$, into the tissues, with amount $T$, at the rate $k_{12} = 0.5\ \text{h}^{-1}$. It comes back at $k_{21} = 0.25\ \text{h}^{-1}$, and the kidneys clear it from the blood at $k_{10} = 0.3\ \text{h}^{-1}$:
+
+$$
+\begin{aligned}
+\dot B &= -(k_{10} + k_{12})\,B + k_{21}\,T, \\
+\dot T &= k_{12}\,B - k_{21}\,T .
+\end{aligned}
+$$
+
+1. $\tau = -(k_{10} + k_{12}) - k_{21} =$ <Value of="pkTrace" />, and $\Delta = (k_{10} + k_{12})\,k_{21} - k_{12} k_{21} = k_{10} k_{21} =$ <Value of="pkDet" />.
+2. $\tau < 0$ and $\Delta > 0$, so the origin, no drug left, is stable. The discriminant $\tau^2 - 4\Delta =$ <Value of="pkDisc" /> is positive: a stable node. The drug leaves without oscillating, as it should.
+3. The eigenvalues are <Value of="pkFast" /> and <Value of="pkSlow" />. Their half-lives, $\ln 2 / |\lambda|$, are <Value of="pkHalfFast" /> and <Value of="pkHalfSlow" />.
+4. A blood test shows both. On a logarithmic scale, $B$ first falls fast, while the drug spreads into the tissues, and then slowly, while the body clears it. Every term of a node is an exponential, so each phase is a straight line on that scale.
+
+<Figure id="two-phase" caption="The amount of drug in the blood, on a logarithmic scale, after an injection at t = 0. A fast phase with a half-life of about 0.7 h, then a slow one of about 9 h: the two eigenvalues of the node." />
+
+</WorkedExample>
+
+<ConceptSection title="The borders">
+
+The regions of the map are separated by three borders, and on each the portrait is a special case.
+
+- **$\Delta = 0$**: one eigenvalue is zero, $\det A = 0$, and a whole line of points is at rest. Trajectories move straight toward that line or away from it.
+- **$\tau^2 = 4\Delta$**: the two eigenvalues are equal. Usually there is a single eigen-direction, and the trajectories all enter (or leave) tangent to it: a **degenerate node**. When $A = \lambda I$, every direction is an eigen-direction, and the trajectories are straight rays: a **star**.
+- **$\tau = 0$ with $\Delta > 0$**: the centers, between the stable and unstable spirals.
+
+<Figure id="borders" caption="The three borders of the map, with an example of each. A line of equilibria (Δ = 0), a degenerate node with a single eigen-direction (τ² = 4Δ) and a star (A = −I, every direction an eigen-direction)." />
+
+Inside a region, a small change of $A$ moves $(\tau, \Delta)$ a little and leaves the type of the portrait as it was. On a border, a change however small can switch it. That is why centers are fragile: the slightest friction turns the ellipses of a frictionless spring into spirals. The same holds for nonlinear systems. Near an equilibrium whose eigenvalues all have nonzero real parts, the linear part decides the stability and the shape of the portrait (the Hartman–Grobman theorem); on the $\tau = 0$ border it does not, and the nonlinear terms decide whether trajectories spiral in, spiral out or close up. The Van der Pol unit shows what they can do.
+
+</ConceptSection>
+
+<ConceptSection title="The spring on the map">
+
+For $\ddot x + p\dot x + qx = 0$, the matrix $\begin{pmatrix} 0 & 1 \\ -q & -p \end{pmatrix}$ has $\tau = -p$ and $\Delta = q$. A stiffer spring moves the point up; more friction moves it left. With a fixed spring, the friction slides the point along a horizontal line: from the center at $p = 0$, across the spirals, to the parabola at $p^2 = 4q$, the critical damping of lesson 3, and on into the nodes.
+
+<Simulation preset="spiral" />
+
+The small square of the simulation is the map, with the marker at $(\tau, \Delta)$. In <Preset name="spiral" />, $d = -p$: set $d = 0$ and the marker sits on the border of the centers; $d = -4$ puts it on the parabola, critical damping; $d = -5$ inside the nodes. Then try $d = 1$, negative friction: the marker crosses into the unstable spirals, and the trajectory grows.
+
+<KnowledgeCheck id="ls-critical-damping" />
+
+</ConceptSection>
+
+<Summary>
+
+- The trace $\tau$ and the determinant $\Delta$ decide the phase portrait, through the eigenvalues they give.
+- $\Delta < 0$: saddle. $\Delta > 0$: a node when $\tau^2 > 4\Delta$, a spiral when $\tau^2 < 4\Delta$, a center when $\tau = 0$.
+- The origin attracts every solution exactly when $\tau < 0$ and $\Delta > 0$.
+- On the borders the portrait is a special case: a line of equilibria ($\Delta = 0$), a degenerate node or a star ($\tau^2 = 4\Delta$), centers ($\tau = 0$). A small change of $A$ can switch it.
+- Away from the borders a small change of $A$ keeps the type, which is why the linear part decides the picture near most equilibria of nonlinear systems too.
+- For $\ddot x + p\dot x + qx = 0$, $(\tau, \Delta) = (-p, q)$, and critical damping is where that point meets the parabola.
+
+</Summary>

@@ -2,6 +2,11 @@ import { dmath, ellipticK, formatFixed, formatScientific, frameTime, parseRunCon
 import {
   hopfRho,
   lagrangeBounds,
+  linearMeasuredPeriod,
+  linearMeasuredRate,
+  linearExactError,
+  linearPlane,
+  type LinearParams,
   lorenz,
   lorenzEquilibria,
   pendulum,
@@ -455,9 +460,149 @@ function taylorValues(decimal: "." | ","): UnitValues {
   return { text, numbers };
 }
 
+/** A preset of the linear-systems laboratory run as the laboratory runs it, with optional changes. */
+function linearRun(preset: string, params: Partial<LinearParams> = {}, start?: readonly [number, number]) {
+  const p = linearPlane.presets[preset]!;
+  const initial = start ? [[...start], ...(p.initial ?? []).slice(1)] : p.initial;
+  const config = parseRunConfig(linearPlane, {
+    simId: linearPlane.id,
+    simVersion: linearPlane.version,
+    seed: 0,
+    ...p,
+    initial,
+    params: { ...linearPlane.defaults, ...p.params, ...params },
+  });
+  return { config, run: linearPlane.simulate(config) };
+}
+
+/**
+ * The linear-systems unit's numbers. The matrices are the laboratory's presets (a test checks that the lessons
+ * print the same ones); the questions' own matrices and starts are their inputs. Answers, and the wrong answers
+ * that common mistakes give (named *Mistake*), are computed here.
+ */
+function linearValues(decimal: "." | ","): UnitValues {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const list = (xs: number[], digits: number) => xs.map((x) => f(x, digits)).join(decimal === "," ? "; " : ", ");
+  const pct = (x: number, digits: number) => `${f(x * 100, digits)}${decimal === "," ? `${NBSP}%` : "%"}`;
+  const hours = (x: number, digits: number) => `${f(x, digits)}${NBSP}h`;
+  const perHour = (x: number, digits: number) => `${f(x, digits)}${NBSP}h⁻¹`;
+  const roots = (tau: number, det: number) => {
+    const disc = tau * tau - 4 * det;
+    return [(tau + Math.sqrt(disc)) / 2, (tau - Math.sqrt(disc)) / 2] as const;
+  };
+
+  // Lesson 1: the damped spring's velocity at (1, 2), and the check's at (−1, 1).
+  const spring = linearPlane.presets["spiral"]!.params as LinearParams;
+  const velocity = (u: readonly [number, number], A: LinearParams) => [A.a * u[0] + A.b * u[1], A.c * u[0] + A.d * u[1]] as const;
+  const [vx, vy] = velocity([1, 2], spring);
+  const [cx, cy] = velocity([-1, 1], spring);
+  const [tx, ty] = velocity([-1, 1], { a: spring.a, b: spring.c, c: spring.b, d: spring.d });
+
+  // Lesson 2: the node's followed start split along v₁ = (1, 1) and v₂ = (1, −2).
+  const node = linearRun("node");
+  const [x0, y0] = node.config.initial[0]!;
+  const c2 = (x0! - y0!) / 3;
+  const c1 = x0! - c2;
+  const slow = c1 * Math.exp(-1);
+  const fast = c2 * Math.exp(-4);
+  // The check: A = [[3, 2], [2, 0]], τ = 3, Δ = −4.
+  const [eigBig] = roots(3, -4);
+
+  // Lesson 3: the damped spring, x'' + x' + 4x = 0, and the check's x'' + 2x' + 9x = 0.
+  const tauS = spring.a + spring.d;
+  const detS = spring.a * spring.d - spring.b * spring.c;
+  const alpha = tauS / 2;
+  const beta = Math.sqrt(4 * detS - tauS * tauS) / 2;
+  const beta9 = Math.sqrt(4 * 9 - 2 * 2) / 2;
+
+  // Lesson 4: the two-compartment model, rates per hour.
+  const k12 = 0.5;
+  const k21 = 0.25;
+  const k10 = 0.3;
+  const pkTau = -(k10 + k12) - k21;
+  const pkDet = (k10 + k12) * k21 - k12 * k21;
+  const [pkSlow, pkFast] = roots(pkTau, pkDet);
+
+  // Lesson 5: what the laboratory measures.
+  const saddle = linearRun("saddle");
+  const line = linearRun("saddle", {}, [-1.2, 2.4]);
+  const over = linearRun("node", { a: 0, b: 1, c: -4, d: -5 }, [1, 0]);
+  const center = linearRun("center");
+  const negative = linearRun("spiral", { d: 1 }, [0.2, 0]);
+  const negBeta = Math.sqrt(4 * 4 - 1) / 2;
+  const worstExact = Math.max(
+    ...Object.keys(linearPlane.presets).flatMap((name) => {
+      const { config, run } = linearRun(name);
+      return run.timeline.map((_, i) => {
+        const tl = run.timeline[i]!;
+        return linearExactError(tl, config);
+      });
+    }),
+  );
+
+  // Final assessment: x'' + 2x' + 10x = 0 (λ = −1 ± 3i), and the spring's envelope e^{−t/2} down to 1 %.
+  const numbers: Record<string, number> = {
+    velocityCheck: Math.hypot(cx, cy),
+    velocityCheckTransposeMistake: Math.hypot(tx, ty),
+    velocityCheckSumMistake: Math.abs(cx) + Math.abs(cy),
+    eigBig,
+    eigBigNoHalfMistake: 2 * eigBig,
+    eigBigSignMistake: (-3 + Math.sqrt(9 + 16)) / 2,
+    springPeriod9: (2 * Math.PI) / beta9,
+    springPeriod9UndampedMistake: (2 * Math.PI) / 3,
+    springPeriod9NoTwoPiMistake: 1 / beta9,
+    critical9: 2 * Math.sqrt(9),
+    critical9NoTwoMistake: Math.sqrt(9),
+    critical9SquareMistake: 4 * 9,
+    finalPeriod: (2 * Math.PI) / 3,
+    finalPeriodUndampedMistake: (2 * Math.PI) / Math.sqrt(10),
+    finalPeriodInverseMistake: 3 / (2 * Math.PI),
+    finalDecay: Math.log(100) / -alpha,
+    finalDecayNoAlphaMistake: Math.log(100),
+    finalDecayLog10Mistake: 2 / -alpha,
+  };
+  const text: Record<string, string> = {
+    speedAt: f(Math.hypot(vx, vy), 2),
+    velocityCheck: f(numbers.velocityCheck!, 2),
+    nodeStart: `(${list([x0!, y0!], 1)})`,
+    nodeC1: f(c1, 1),
+    nodeC2: f(c2, 1),
+    nodeX1: f(slow + fast, 3),
+    nodeFastShare: pct(fast / (slow + fast), 1),
+    eigBig: f(eigBig, 0),
+    spiralAlpha: f(alpha, 1),
+    spiralBeta: f(beta, 3),
+    spiralPeriod: f((2 * Math.PI) / beta, 2),
+    centerPeriod: f(Math.PI, 2),
+    spiralShrink: f(Math.exp((2 * Math.PI * alpha) / beta), 3),
+    springPeriod9: f(numbers.springPeriod9!, 2),
+    beta9: f(beta9, 3),
+    critical9: f(numbers.critical9!, 0),
+    pkTrace: perHour(pkTau, 2),
+    pkDet: `${f(pkDet, 3)}${NBSP}h⁻²`,
+    pkDisc: `${f(pkTau * pkTau - 4 * pkDet, 4)}${NBSP}h⁻²`,
+    pkFast: perHour(pkFast, 3),
+    pkSlow: perHour(pkSlow, 4),
+    pkHalfFast: hours(Math.LN2 / -pkFast, 2),
+    pkHalfSlow: hours(Math.LN2 / -pkSlow, 1),
+    saddleRate: f(linearMeasuredRate(saddle.run.timeline[0]!, saddle.config), 2),
+    lineRate: f(linearMeasuredRate(line.run.timeline[0]!, line.config), 3),
+    nodeRate: f(linearMeasuredRate(node.run.timeline[0]!, node.config), 2),
+    overEig: list(over.run.scene.eigenvalues.map((z) => z.re), 0),
+    centerMeasured: f(linearMeasuredPeriod(center.run.timeline[0]!, center.config), 4),
+    negGrowth: f(Math.exp((2 * Math.PI * 0.5) / negBeta), 1),
+    negRate: f(linearMeasuredRate(negative.run.timeline[0]!, negative.config), 2),
+    worstExact: formatScientific(worstExact, 0, decimal),
+    finalPeriod: f(numbers.finalPeriod!, 2),
+    finalDecay: f(numbers.finalDecay!, 2),
+  };
+  return { text, numbers };
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
   "lorenz-attractor": lorenzValues,
   "taylor-polynomials": taylorValues,
+  "linear-systems-plane": linearValues,
 };

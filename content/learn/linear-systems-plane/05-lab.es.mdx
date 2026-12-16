@@ -1,0 +1,135 @@
+{/* Sistemas lineales en el plano, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El panel grande es el plano de fase de $\dot u = Au$, con el campo de direcciones en gris. La curva azul es el inicio seguido, el que fijas con $x_0$ e $y_0$; las curvas grises son otros inicios del ejemplo. Cuando los valores propios son reales, unas rectas naranjas marcan las direcciones propias, con flechas que entran para un valor propio negativo y salen para uno positivo. El símbolo en el origen indica el tipo de equilibrio. El menú de capas oculta el campo o las direcciones propias.
+
+Junto al plano, o debajo en una pantalla estrecha, una gráfica muestra $x$ (continua) e $y$ (discontinua) del inicio seguido en función del tiempo, y el cuadrito muestra el mapa traza–determinante, con un marcador en $(\tau, \Delta)$. La franja de arriba da el tiempo, los valores propios, $\tau$ y $\Delta$.
+
+Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 2 a 4 junto a lo que mide la simulación: la traza, el determinante y el discriminante; los valores propios y el tipo de equilibrio; las direcciones propias; el período $2\pi/\beta$ y el período medido con los cruces por cero de $x(t)$; la mayor parte real de los valores propios y la tasa de crecimiento de $|u|$, ajustada a $\ln|u|$ en la segunda mitad de la simulación; y la mayor diferencia entre la simulación y la solución exacta de la lección 3.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela; después carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Una silla" preset="saddle">
+
+$A = \begin{pmatrix} 1 & 1 \\ 4 & 1 \end{pmatrix}$, la silla de la lección 2, con el inicio seguido en $(-1{,}2;\ 2{,}3)$, justo debajo de la recta de $v_2 = (1, -2)$. Predice primero.
+
+<KnowledgeCheck id="lab-saddle" />
+
+<Reveal after="lab-saddle">
+
+- **Observa.** La trayectoria azul se acerca por la recta de $(1, -2)$, se frena cerca del origen y se aleja por la recta de $(1, 2)$, hacia abajo a la izquierda. La tabla da los valores propios 3 y −1, y una tasa de crecimiento de <Value of="saddleRate" /> frente a una mayor parte real de 3.
+- **Explica.** El inicio está justo debajo de la recta que entra, así que $c_1$ es pequeño y negativo. El término $e^{3t}$ empieza diminuto, pero crece mientras el otro se apaga, y apunta según $-v_1$. La tasa medida se acerca a 3 a medida que ese término toma el mando.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Exactamente sobre la recta" preset="saddle" start={{ x0: -1.2, y0: 2.4 }}>
+
+La misma silla, con el inicio seguido movido a $(-1{,}2;\ 2{,}4)$, exactamente sobre la recta de $v_2$. Predice primero.
+
+<KnowledgeCheck id="lab-on-line" />
+
+<Reveal after="lab-on-line">
+
+- **Observa.** La trayectoria va derecho al origen y se queda sobre la recta hasta el final de la simulación. La tasa de crecimiento medida es <Value of="lineRate" />.
+- **Explica.** Sobre la recta, $c_1 = 0$ y solo queda el término $e^{-t}$. Un error de redondeo de unos $10^{-16}$ fuera de la recta crecería como $e^{3t}$, pero en las 3 unidades de tiempo de la simulación solo por un factor de unos 8000, que sigue siendo invisible. Ningún inicio real está exactamente sobre la recta, y en una simulación más larga cualquier inicio se aleja: por eso la silla es inestable.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Un nodo" preset="node">
+
+$A = \begin{pmatrix} -2 & 1 \\ 2 & -3 \end{pmatrix}$, el nodo de la lección 2, con valores propios −1 y −4, y el inicio seguido en $(2{,}4;\ 0)$. Predice primero.
+
+<KnowledgeCheck id="lab-node" />
+
+<Reveal after="lab-node">
+
+- **Observa.** Las ocho trayectorias se curvan hacia la recta de $(1, 1)$ y entran al origen por ella. La tasa de crecimiento medida es <Value of="nodeRate" />.
+- **Explica.** El término $e^{-4t}$ desaparece tras más o menos una unidad de tiempo, y desde entonces $|u|$ se encoge como $e^{-t}$. El valor propio más cercano a cero fija tanto la dirección de llegada como el ritmo.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Aceite espeso" preset="node" params={{ a: 0, b: 1, c: -4, d: -5 }} start={{ x0: 1, y0: 0 }}>
+
+El resorte $\ddot x + 5\dot x + 4x = 0$: mucho más rozamiento que en la lección 1, con la masa llevada a $x = 1$ y soltada. Predice primero.
+
+<KnowledgeCheck id="lab-overdamped" />
+
+<Reveal after="lab-overdamped">
+
+- **Observa.** Los valores propios son <Value of="overEig" />, el equilibrio es un nodo estable, y la tabla no mide ningún período. En la gráfica, $x$ vuelve a cero sin cruzarlo.
+- **Después.** Pon $d = -4$: los valores propios se encuentran en −2, un nodo degenerado, y $x$ sigue sin cruzar el cero. Pon $d = -3$: se vuelven complejos, y la masa oscila.
+- **Explica.** Con $p = 5$, $p > 2\sqrt{q} = 4$: el resorte está pasado del amortiguamiento crítico, así que los valores propios son reales y nada gira.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Un centro" preset="center">
+
+El resorte sin rozamiento, $\ddot x + 4x = 0$, con tres inicios en $x = 0{,}5$, 1 y 1,5. Predice primero.
+
+<KnowledgeCheck id="lab-center" />
+
+<Reveal after="lab-center">
+
+- **Observa.** Tres elipses, cada una el doble de alta que de ancha, una dentro de otra. El período medido es <Value of="centerMeasured" />, frente a $2\pi/\beta = \pi$.
+- **Explica.** A lo largo de una trayectoria $4x^2 + y^2$ se mantiene constante: su derivada es $8x\dot x + 2y\dot y = 8xy - 8xy = 0$. Así que $y$ llega al doble de la mayor $x$. Y por superposición, las elipses grandes son la pequeña ampliada, recorrida al mismo ritmo.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Rozamiento negativo" preset="spiral" params={{ d: 1 }} start={{ x0: 0.2, y0: 0 }}>
+
+El resorte con $d = +1$: ahora el aceite empuja la masa en lugar de frenarla, $\ddot x - \dot x + 4x = 0$. El inicio seguido es pequeño, $(0{,}2;\ 0)$. Predice primero.
+
+<KnowledgeCheck id="lab-negative" />
+
+<Reveal after="lab-negative">
+
+- **Observa.** Una espiral inestable: la trayectoria gira en sentido horario y se aleja, cada vuelta <Value of="negGrowth" /> veces mayor que la anterior, hasta salir del panel. La tasa de crecimiento medida es <Value of="negRate" />, cerca de $\alpha = 0{,}5$.
+- **Explica.** $\tau = 1 > 0$ pone el punto en las espirales inestables del mapa. Un sistema lineal no tiene nada que pueda detener el crecimiento. Un oscilador real que recibe un empuje cuando se mueve despacio y un freno cuando se mueve rápido se asienta, en cambio, en un ciclo de tamaño fijo: es el oscilador de Van der Pol, que necesita un término no lineal.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+Lo que este laboratorio deja fuera:
+
+- Los sistemas reales son lineales solo aproximadamente: un resorte cumple la ley de Hooke para estiramientos pequeños, y el rozamiento es proporcional a la velocidad solo a baja velocidad. El modelo describe el movimiento cerca de un equilibrio, donde esas aproximaciones valen.
+- La unidad de tiempo es la que usen las entradas de $A$. Para el resorte de la lección 1, con sus coeficientes por segundo, es el segundo; para el fármaco de la lección 4 sería la hora.
+- Las ecuaciones se resuelven en pasos fijos de 0,002 unidades de tiempo con el método de Runge–Kutta de cuarto orden. Para este sistema se conoce la solución exacta, así que la tabla de resultados informa qué tan lejos se mantiene de ella la simulación.
+
+</Assumptions>
+
+<Checks>
+
+## Cómo lo comprobamos
+
+Estas comprobaciones se ejecutan solas con cada cambio de esta simulación, y solo publicamos un cambio cuando las pasa todas.
+
+- La solución exacta de la lección 3, y sus equivalentes para valores propios reales, coinciden con un integrador independiente y de alta precisión (DOP853 de SciPy con tolerancia $10^{-12}$, comprobado a su vez con la exponencial de matrices de SciPy) en una espiral y una silla, con un margen de $10^{-10}$ del mayor valor.
+- Para todo tipo de equilibrio, la solución exacta resuelve $\dot u = Au$, empieza en $u_0$, y avanzar un tiempo $s$ y luego $t$ da lo mismo que avanzar $s + t$.
+- En todos los ejemplos, la simulación se mantiene a menos de $10^{-9}$ de la solución exacta, relativo al tamaño del estado; la mayor diferencia entre los cuatro es de unos <Value of="worstExact" />.
+- Los valores y direcciones propios de cada ejemplo son los calculados a mano en las lecciones 2 y 3, y la clasificación se comprueba en cada región del mapa y en sus fronteras, incluidos el valor propio repetido y la estrella.
+- El período medido en $x(t)$ coincide con $2\pi/\beta$ con tres decimales, y la tasa de crecimiento medida tiende a la mayor parte real de los valores propios.
+- Los mismos ajustes siempre dibujan los mismos fotogramas: se guarda y se compara una huella de cada ejemplo.
+
+</Checks>

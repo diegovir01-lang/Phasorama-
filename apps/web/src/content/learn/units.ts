@@ -266,6 +266,101 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["simple-pendulum", "lorenz-attractor", "power-series"],
   },
+  {
+    id: "linear-systems-plane",
+    slug: { en: "linear-systems-in-the-plane", es: "sistemas-lineales-en-el-plano" },
+    title: { en: "Linear systems in the plane", es: "Sistemas lineales en el plano" },
+    summary: {
+      en: "Two quantities that drive each other, u̇ = Au: how two eigenvalues decide every possible picture, from saddles to spirals.",
+      es: "Dos cantidades que se impulsan entre sí, u̇ = Au: cómo dos valores propios deciden todos los dibujos posibles, de las sillas a las espirales.",
+    },
+    intro: {
+      en: "A spring with friction, a circuit with a resistor, a drug moving between the blood and the tissues: in each, two quantities change at rates set by both of them. Written as one equation for a moving point in a plane, u̇ = Au, they all behave in one of a handful of ways, and two numbers of the matrix A tell which. This unit draws those pictures, finds the straight-line solutions behind them, and turns the whole classification into a single map.",
+      es: "Un resorte con rozamiento, un circuito con una resistencia, un fármaco que pasa de la sangre a los tejidos: en cada uno, dos cantidades cambian a ritmos que fijan las dos. Escritos como una sola ecuación para un punto que se mueve en un plano, u̇ = Au, todos se comportan de una entre pocas maneras, y dos números de la matriz A dicen cuál. Esta unidad dibuja esas maneras, encuentra las soluciones en línea recta que hay detrás y convierte toda la clasificación en un solo mapa.",
+    },
+    access: "free",
+    sim: { id: "linear-plane", preset: "spiral", presets: ["saddle", "node", "spiral", "center"] },
+    applications: [
+      {
+        en: "Damped oscillators: a mass on a spring with friction and a circuit with a resistor, a coil and a capacitor obey the same equation, ẍ + pẋ + qx = 0.",
+        es: "Los osciladores amortiguados: una masa en un resorte con rozamiento y un circuito con resistencia, bobina y condensador obedecen la misma ecuación, ẍ + pẋ + qx = 0.",
+      },
+      {
+        en: "Compartment models in pharmacology: a drug passing between the blood and the tissues while the body clears it is a stable node.",
+        es: "Los modelos de compartimentos en farmacología: un fármaco que pasa entre la sangre y los tejidos mientras el cuerpo lo elimina es un nodo estable.",
+      },
+      {
+        en: "The stability of any equilibrium: near one, a nonlinear system behaves like its linear part, which is how the Lorenz unit decides its stability.",
+        es: "La estabilidad de cualquier equilibrio: cerca de uno, un sistema no lineal se comporta como su parte lineal, y así decide la unidad de Lorenz su estabilidad.",
+      },
+    ],
+    objectives: [
+      { en: "Write a second-order equation as a first-order system, and read its phase plane: trajectories, direction field, equilibria.", es: "Escribir una ecuación de segundo orden como un sistema de primer orden y leer su plano de fase: trayectorias, campo de direcciones, equilibrios." },
+      { en: "Find the straight-line solutions from the eigenvalues and eigenvectors of A, and build every solution from them.", es: "Encontrar las soluciones en línea recta a partir de los valores y vectores propios de A, y construir con ellas todas las soluciones." },
+      { en: "Turn a complex pair α ± iβ into a rotation with angular frequency β inside an envelope e^{αt}.", es: "Convertir un par complejo α ± iβ en una rotación de frecuencia angular β dentro de una envolvente e^{αt}." },
+      { en: "Classify the equilibrium from the trace and the determinant alone, on the trace–determinant map.", es: "Clasificar el equilibrio solo con la traza y el determinante, en el mapa traza–determinante." },
+      { en: "Test every prediction in a simulation that also measures its own distance from the exact solution.", es: "Poner a prueba cada predicción en una simulación que además mide su propia distancia a la solución exacta." },
+    ],
+    prerequisites: {
+      units: ["derivative", "linear-maps"],
+      concepts: [
+        { en: "The derivative as a rate of change, and the solution e^{λt} of ẋ = λx.", es: "La derivada como tasa de cambio, y la solución e^{λt} de ẋ = λx." },
+        { en: "2×2 matrices: the product with a vector and the determinant.", es: "Matrices 2×2: el producto por un vector y el determinante." },
+        { en: "Complex numbers a + ib (Euler's formula is recapped in lesson 3).", es: "Números complejos a + ib (la fórmula de Euler se repasa en la lección 3)." },
+      ],
+    },
+    lessons: [
+      {
+        id: "phase-plane",
+        slug: { en: "the-phase-plane", es: "el-plano-de-fase" },
+        title: { en: "The phase plane", es: "El plano de fase" },
+        summary: { en: "Two quantities as one point that moves, the arrows that move it, and why trajectories never cross.", es: "Dos cantidades como un solo punto que se mueve, las flechas que lo mueven y por qué las trayectorias nunca se cruzan." },
+        kind: "concepts",
+        minutes: 15,
+      },
+      {
+        id: "eigen",
+        slug: { en: "straight-line-solutions", es: "soluciones-en-linea-recta" },
+        title: { en: "Straight-line solutions and eigenvalues", es: "Soluciones en línea recta y valores propios" },
+        summary: { en: "Solutions that move along a line, the eigenvalues that set their pace, and every solution built from two of them.", es: "Soluciones que se mueven sobre una recta, los valores propios que fijan su ritmo y todas las soluciones construidas con dos de ellas." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "complex",
+        slug: { en: "spirals-and-centers", es: "espirales-y-centros" },
+        title: { en: "Complex eigenvalues: spirals and centers", es: "Valores propios complejos: espirales y centros" },
+        summary: { en: "When the eigenvalues are α ± iβ: a rotation at angular frequency β, growing or shrinking as e^{αt}.", es: "Cuando los valores propios son α ± iβ: una rotación de frecuencia angular β que crece o se encoge como e^{αt}." },
+        kind: "derivation",
+        minutes: 20,
+      },
+      {
+        id: "map",
+        slug: { en: "the-trace-determinant-map", es: "el-mapa-traza-determinante" },
+        title: { en: "The trace–determinant map", es: "El mapa traza–determinante" },
+        summary: { en: "Every linear system in the plane on one map, its borders, and what happens on them.", es: "Todos los sistemas lineales del plano en un mapa, sus fronteras y lo que pasa en ellas." },
+        kind: "analysis",
+        minutes: 20,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: saddles, a start on the line, nodes, an overdamped spring, a center and negative damping.", es: "Seis experimentos: sillas, un inicio sobre la recta, nodos, un resorte sobreamortiguado, un centro y amortiguamiento negativo." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["equilibria-and-linearization", "van-der-pol", "lorenz-attractor"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

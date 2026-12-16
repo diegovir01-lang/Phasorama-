@@ -1,0 +1,81 @@
+{/* Sistemas lineales en el plano, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Dos números deciden el dibujo">
+
+Las lecciones 2 y 3 mostraron que los valores propios deciden el retrato de fase, y los valores propios dependen de $A$ solo a través de la traza $\tau$ y el determinante $\Delta$: son las raíces de $\lambda^2 - \tau\lambda + \Delta = 0$. Así que toda matriz de $2 \times 2$ se puede ubicar como un punto $(\tau, \Delta)$ de un plano, y la región donde cae nombra su retrato. Como $\lambda_1 \lambda_2 = \Delta$ y $\lambda_1 + \lambda_2 = \tau$:
+
+- $\Delta < 0$: los valores propios son reales, con producto negativo, así que tienen signos opuestos: una **silla**.
+- $\Delta > 0$ y $\tau^2 > 4\Delta$: reales, con producto positivo, así que tienen el mismo signo, el de $\tau$: un **nodo**, estable si $\tau < 0$.
+- $\Delta > 0$ y $\tau^2 < 4\Delta$: complejos, con parte real $\tau/2$: una **espiral**, estable si $\tau < 0$.
+- $\Delta > 0$ y $\tau = 0$: imaginarios puros, un **centro**.
+
+<Figure id="trace-det-map" caption="El mapa traza–determinante. Debajo del eje τ, las sillas. Encima, la parábola τ² = 4Δ separa los nodos, por fuera, de las espirales, por dentro; la mitad izquierda es estable y la derecha inestable. Están marcados los cuatro ejemplos de la simulación." />
+
+<KeyIdea>
+
+El origen atrae a todas las soluciones exactamente cuando $\tau < 0$ y $\Delta > 0$, el cuarto superior izquierdo del mapa. Hacen falta las dos condiciones: $\Delta > 0$ descarta las sillas, y $\tau < 0$ hace negativas las partes reales.
+
+</KeyIdea>
+
+<KnowledgeCheck id="ls-map-region" />
+
+<KnowledgeCheck id="ls-map-saddle" />
+
+</ConceptSection>
+
+<WorkedExample title="Un fármaco en dos compartimentos">
+
+Un fármaco inyectado en una vena pasa de la sangre, con cantidad $B$, a los tejidos, con cantidad $T$, con tasa $k_{12} = 0{,}5\ \text{h}^{-1}$. Vuelve con tasa $k_{21} = 0{,}25\ \text{h}^{-1}$, y los riñones lo eliminan de la sangre con tasa $k_{10} = 0{,}3\ \text{h}^{-1}$:
+
+$$
+\begin{aligned}
+\dot B &= -(k_{10} + k_{12})\,B + k_{21}\,T, \\
+\dot T &= k_{12}\,B - k_{21}\,T .
+\end{aligned}
+$$
+
+1. $\tau = -(k_{10} + k_{12}) - k_{21} =$ <Value of="pkTrace" />, y $\Delta = (k_{10} + k_{12})\,k_{21} - k_{12} k_{21} = k_{10} k_{21} =$ <Value of="pkDet" />.
+2. $\tau < 0$ y $\Delta > 0$, así que el origen, sin fármaco, es estable. El discriminante $\tau^2 - 4\Delta =$ <Value of="pkDisc" /> es positivo: un nodo estable. El fármaco se va sin oscilar, como debe ser.
+3. Los valores propios son <Value of="pkFast" /> y <Value of="pkSlow" />. Sus vidas medias, $\ln 2 / |\lambda|$, son <Value of="pkHalfFast" /> y <Value of="pkHalfSlow" />.
+4. Un análisis de sangre muestra las dos. En escala logarítmica, $B$ primero cae rápido, mientras el fármaco pasa a los tejidos, y luego despacio, mientras el cuerpo lo elimina. Cada término de un nodo es una exponencial, así que cada fase es una recta en esa escala.
+
+<Figure id="two-phase" caption="La cantidad de fármaco en la sangre, en escala logarítmica, tras una inyección en t = 0. Una fase rápida con una vida media de unas 0,7 h, y luego una lenta de unas 9 h: los dos valores propios del nodo." />
+
+</WorkedExample>
+
+<ConceptSection title="Las fronteras">
+
+Tres fronteras separan las regiones del mapa, y en cada una el retrato es un caso especial.
+
+- **$\Delta = 0$**: un valor propio es cero, $\det A = 0$, y toda una recta de puntos está en reposo. Las trayectorias se mueven en línea recta hacia esa recta o alejándose de ella.
+- **$\tau^2 = 4\Delta$**: los dos valores propios son iguales. Por lo general hay una sola dirección propia, y todas las trayectorias entran (o salen) tangentes a ella: un **nodo degenerado**. Cuando $A = \lambda I$, toda dirección es propia, y las trayectorias son rayos rectos: una **estrella**.
+- **$\tau = 0$ con $\Delta > 0$**: los centros, entre las espirales estables y las inestables.
+
+<Figure id="borders" caption="Las tres fronteras del mapa, con un ejemplo de cada una. Una recta de equilibrios (Δ = 0), un nodo degenerado con una sola dirección propia (τ² = 4Δ) y una estrella (A = −I, toda dirección es propia)." />
+
+Dentro de una región, un cambio pequeño de $A$ mueve un poco $(\tau, \Delta)$ y deja el tipo de retrato como estaba. En una frontera, un cambio por pequeño que sea puede cambiarlo. Por eso los centros son frágiles: el menor rozamiento convierte las elipses de un resorte sin rozamiento en espirales. Lo mismo vale para los sistemas no lineales. Cerca de un equilibrio cuyos valores propios tienen todos parte real no nula, la parte lineal decide la estabilidad y la forma del retrato (el teorema de Hartman–Grobman); en la frontera $\tau = 0$ no la decide, y son los términos no lineales los que deciden si las trayectorias entran en espiral, salen en espiral o se cierran. La unidad de Van der Pol muestra lo que pueden hacer.
+
+</ConceptSection>
+
+<ConceptSection title="El resorte en el mapa">
+
+Para $\ddot x + p\dot x + qx = 0$, la matriz $\begin{pmatrix} 0 & 1 \\ -q & -p \end{pmatrix}$ tiene $\tau = -p$ y $\Delta = q$. Un resorte más rígido sube el punto; más rozamiento lo mueve a la izquierda. Con un resorte fijo, el rozamiento desliza el punto por una recta horizontal: desde el centro en $p = 0$, a través de las espirales, hasta la parábola en $p^2 = 4q$, el amortiguamiento crítico de la lección 3, y luego hacia los nodos.
+
+<Simulation preset="spiral" />
+
+El cuadrito de la simulación es el mapa, con el marcador en $(\tau, \Delta)$. En <Preset name="spiral" />, $d = -p$: pon $d = 0$ y el marcador queda en la frontera de los centros; $d = -4$ lo lleva a la parábola, el amortiguamiento crítico; $d = -5$, dentro de los nodos. Luego prueba $d = 1$, rozamiento negativo: el marcador pasa a las espirales inestables, y la trayectoria crece.
+
+<KnowledgeCheck id="ls-critical-damping" />
+
+</ConceptSection>
+
+<Summary>
+
+- La traza $\tau$ y el determinante $\Delta$ deciden el retrato de fase, a través de los valores propios que dan.
+- $\Delta < 0$: silla. $\Delta > 0$: un nodo cuando $\tau^2 > 4\Delta$, una espiral cuando $\tau^2 < 4\Delta$, un centro cuando $\tau = 0$.
+- El origen atrae a todas las soluciones exactamente cuando $\tau < 0$ y $\Delta > 0$.
+- En las fronteras el retrato es un caso especial: una recta de equilibrios ($\Delta = 0$), un nodo degenerado o una estrella ($\tau^2 = 4\Delta$), centros ($\tau = 0$). Un cambio pequeño de $A$ puede cambiarlo.
+- Lejos de las fronteras un cambio pequeño de $A$ conserva el tipo, y por eso la parte lineal decide el dibujo cerca de la mayoría de los equilibrios de los sistemas no lineales también.
+- Para $\ddot x + p\dot x + qx = 0$, $(\tau, \Delta) = (-p, q)$, y el amortiguamiento crítico está donde ese punto toca la parábola.
+
+</Summary>

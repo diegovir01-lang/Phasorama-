@@ -1,0 +1,125 @@
+{/* Sistemas lineales en el plano, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Dos cantidades que se impulsan entre sí">
+
+Una masa cuelga de un resorte y se mueve dentro de aceite. Su posición $x$ cambia a un ritmo que fija su velocidad, y su velocidad cambia a un ritmo que fijan el resorte, que la devuelve hacia $x = 0$, y el aceite, que la frena. Elige la masa, el resorte y el aceite de modo que la ley de Newton quede
+
+$$
+\ddot x + \dot x + 4x = 0 .
+$$
+
+Es una sola ecuación de segundo orden, pero esconde dos cantidades que cambian juntas. Llama $y = \dot x$ a la velocidad. La ecuación dice entonces dos cosas a la vez: $x$ cambia al ritmo $y$, e $y$ cambia al ritmo $-4x - y$:
+
+$$
+\begin{aligned}
+\dot x &= y, \\
+\dot y &= -4x - y .
+\end{aligned}
+$$
+
+Reúne en una matriz los cuatro números fijos que multiplican a $x$ y a $y$ a la derecha, y el par se convierte en una sola ecuación para el vector $u = (x, y)$:
+
+$$
+\dot u = A\,u , \qquad A = \begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix} .
+$$
+
+<Definition term="Sistema lineal en el plano">
+
+Un **sistema lineal en el plano** es $\dot u = Au$, donde $u = (x, y)$ y $A$ es una matriz fija de $2 \times 2$; cada cantidad cambia a un ritmo que depende de las dos, en proporción, y de nada más:
+
+$$
+\begin{gathered}
+\begin{pmatrix} \dot x \\ \dot y \end{pmatrix} = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} , \\[6pt]
+\dot x = ax + by, \qquad \dot y = cx + dy .
+\end{gathered}
+$$
+
+</Definition>
+
+Cualquier ecuación $\ddot x + p\,\dot x + q\,x = 0$ se convierte en un sistema de la misma manera: con $y = \dot x$, su matriz es $\begin{pmatrix} 0 & 1 \\ -q & -p \end{pmatrix}$. Un circuito con una resistencia, una bobina y un condensador en serie obedece una ecuación exactamente de esta forma, con la carga del condensador en lugar de $x$, y lo mismo vale para cualquier oscilador cuyo rozamiento sea proporcional a su velocidad.
+
+<KnowledgeCheck id="ls-second-order-matrix" />
+
+</ConceptSection>
+
+<ConceptSection title="Un punto que se mueve en lugar de dos curvas">
+
+El dibujo habitual del resorte muestra $x$ en función del tiempo. El **plano de fase** conserva las dos cantidades y deja fuera el tiempo: en cada instante marca el punto $(x, y)$, la posición en horizontal y la velocidad en vertical. Con el paso del tiempo el punto se mueve, y la curva que traza es una **trayectoria**.
+
+<Figure id="time-to-plane" caption="El mismo movimiento del resorte, dos veces. A la izquierda, x e y en función del tiempo; a la derecha, el punto (x, y) en el plano de fase. Cada punto numerado marca el mismo instante en los dos dibujos: las dos curvas de la izquierda se convierten en una sola espiral a la derecha." />
+
+Leer el plano requiere algo de práctica. Donde la trayectoria cruza el eje $x$ la velocidad es cero: la masa está en el extremo de una oscilación, a punto de devolverse. Donde cruza el eje $y$ la masa pasa por su posición de reposo, con su mayor rapidez. Por encima del eje $x$ la masa se mueve hacia la derecha, así que $x$ crece; por debajo, $x$ decrece. La espiral se cierra sobre el origen porque el aceite se lleva un poco de energía en cada oscilación.
+
+</ConceptSection>
+
+<ConceptSection title="Las flechas que mueven el punto">
+
+La ecuación $\dot u = Au$ hace más que decir a dónde va el punto. En cada punto $u$ del plano da la velocidad $Au$ de una trayectoria que pase por ahí. Dibuja esa velocidad como una flechita en muchos puntos y obtienes el **campo de direcciones** del sistema. Una trayectoria sigue las flechas: en cada uno de sus puntos es tangente a la flecha de ese punto.
+
+<WorkedExample title="Leer una flecha">
+
+Para el resorte, en el punto $u = (1, 2)$:
+
+1. $Au = (0 \cdot 1 + 1 \cdot 2,\ -4 \cdot 1 - 1 \cdot 2) = (2, -6)$.
+2. El punto se mueve hacia la derecha y hacia abajo. $x$ crece porque la masa se mueve hacia la derecha; $y$ baja porque el resorte y el aceite frenan la masa.
+3. El punto se mueve con rapidez $\sqrt{2^2 + 6^2} =$ <Value of="speedAt" />. Cerca del origen las flechas son más cortas: $Au$ es proporcional a $u$, así que la rapidez se anula en el origen.
+
+</WorkedExample>
+
+<KnowledgeCheck id="ls-velocity" />
+
+<Figure id="direction-field" caption="El campo de direcciones del resorte: en cada punto una flecha en la dirección de Au, todas dibujadas del mismo largo. La trayectoria azul empieza en (2, 0) y es tangente a cada flecha por la que pasa." />
+
+</ConceptSection>
+
+<ConceptSection title="El reposo, y por qué las trayectorias nunca se cruzan">
+
+Un punto donde la velocidad es cero es un **equilibrio**: un punto colocado allí se queda allí para siempre. En $\dot u = Au$ el origen siempre lo es, porque $A\,0 = 0$, y cuando $\det A \neq 0$ es el único, porque entonces $Au = 0$ tiene la única solución $u = 0$. Para el resorte, el origen es la masa quieta en su posición de reposo. (Cuando $\det A = 0$ toda una recta de puntos está en reposo; la lección 4 vuelve sobre ese caso).
+
+En cualquier otro punto la flecha es fija, y eso tiene una consecuencia fuerte. Si dos trayectorias se encontraran en un punto, dos movimientos distintos continuarían desde el mismo estado. Pero el estado fija el futuro: por cada punto pasa una sola solución. Así que dos trayectorias nunca se cruzan, ni se tocan. Una trayectoria tampoco puede cruzarse a sí misma; si vuelve a un punto por el que ya pasó, se repite exactamente, como un lazo cerrado.
+
+<KeyIdea>
+
+En el plano de fase, cada punto lleva una flecha, y por cada punto pasa una trayectoria. Las trayectorias llenan el plano como la veta de la madera: pueden acercarse, pero nunca se cruzan. Todo el movimiento, para todos los inicios a la vez, cabe en un solo dibujo: el **retrato de fase**.
+
+</KeyIdea>
+
+<KnowledgeCheck id="ls-crossing" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+El panel grande es el plano de fase, con el campo de direcciones en gris. La curva azul es la trayectoria del inicio seguido, con un punto donde está ahora; las curvas grises son otros inicios. Al lado, o debajo en una pantalla estrecha, una gráfica muestra $x$ (continua) e $y$ (discontinua) en función del tiempo, y un cuadrito muestra el mapa traza–determinante, que explica la lección 4. La franja de arriba da el tiempo y los valores propios de $A$, el tema de las lecciones 2 y 3.
+
+<Simulation preset="spiral" />
+
+En <Preset name="spiral" /> el inicio seguido es $(2, 0)$: la masa llevada dos unidades a la derecha y soltada. Su trayectoria gira en sentido horario alrededor del origen y se cierra sobre él, mientras $x$ e $y$ oscilan con una amplitud que se encoge. La entrada $d$ guarda el rozamiento: ponla en $0$ y el aceite desaparece, la trayectoria se cierra en una elipse, y la oscilación nunca se apaga.
+
+</ConceptSection>
+
+<ConceptSection title="Sumar soluciones">
+
+Una propiedad más hace especiales a los sistemas lineales. Si $u_1(t)$ y $u_2(t)$ son soluciones, también lo es cualquier combinación $c_1 u_1(t) + c_2 u_2(t)$:
+
+$$
+\begin{aligned}
+\frac{d}{dt}\left(c_1 u_1 + c_2 u_2\right) &= c_1 A u_1 + c_2 A u_2 \\
+&= A\left(c_1 u_1 + c_2 u_2\right) .
+\end{aligned}
+$$
+
+Es el **principio de superposición**, y de él salen dos consecuencias. Multiplicar un inicio por 2 multiplica por 2 toda su trayectoria, así que el retrato de fase se ve igual a cualquier escala: cerca del origen y lejos de él, las mismas formas, solo más grandes o más pequeñas. Y dos soluciones que empiezan en direcciones distintas bastan para construir todas las demás, eligiendo $c_1$ y $c_2$ de modo que coincidan con el inicio. La lección 2 encuentra dos soluciones así, tan simples como es posible: rectas.
+
+</ConceptSection>
+
+<Summary>
+
+- Una ecuación de segundo orden $\ddot x + p\dot x + qx = 0$ se convierte en el sistema $\dot u = Au$, con $u = (x, \dot x)$ y $A = \begin{pmatrix} 0 & 1 \\ -q & -p \end{pmatrix}$.
+- El plano de fase muestra el estado $(x, y)$ como un punto que se mueve; la curva que traza es una trayectoria.
+- En cada punto la velocidad es $Au$. Dibujadas como flechas, esas velocidades forman el campo de direcciones, y las trayectorias lo siguen.
+- El origen siempre es un equilibrio, y el único cuando $\det A \neq 0$.
+- Las trayectorias nunca se cruzan, porque el estado fija el futuro.
+- Las combinaciones de soluciones son soluciones, así que el retrato de fase se ve igual a cualquier escala.
+
+</Summary>

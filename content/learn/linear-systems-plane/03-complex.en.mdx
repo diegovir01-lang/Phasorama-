@@ -1,0 +1,125 @@
+{/* Linear systems in the plane, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="When the eigenvalues are complex">
+
+For the spring of lesson 1, $A = \begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix}$, so $\tau = -1$ and $\Delta = 4$. Then $\tau^2 - 4\Delta = -15$ is negative, the square root in the formula for $\lambda$ is imaginary, and the eigenvalues are a complex pair:
+
+$$
+\lambda = \alpha \pm i\beta , \qquad \alpha = \frac{\tau}{2} , \quad \beta = \frac{\sqrt{4\Delta - \tau^2}}{2} .
+$$
+
+For the spring, $\alpha =$ <Value of="spiralAlpha" /> and $\beta =$ <Value of="spiralBeta" />. No real vector satisfies $Av = \lambda v$ when $\lambda$ is not real, so there is no straight-line solution, and the phase portrait agrees: every trajectory turns around the origin. The exponential still describes the motion, but with a complex exponent, and Euler's formula says what that means.
+
+<Definition term="Euler's formula">
+
+For a real number $\theta$, $e^{i\theta} = \cos\theta + i\sin\theta$, and so:
+
+$$
+e^{(\alpha + i\beta)\,t} = e^{\alpha t}\left(\cos\beta t + i \sin\beta t\right) .
+$$
+
+That is a rotation with **angular frequency** $\beta$, one turn every $2\pi/\beta$, scaled by $e^{\alpha t}$, which grows when $\alpha > 0$ and shrinks when $\alpha < 0$. The imaginary part sets how fast the trajectories turn; the real part, whether they close in or move away.
+
+</Definition>
+
+<KnowledgeCheck id="ls-spiral-period" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="The solution, without leaving the real numbers">
+
+<Steps>
+
+<Step n={1} title="Split off the rotation">
+
+Write $A = \alpha I + N$, with $N = A - \alpha I$. Every $2 \times 2$ matrix satisfies its own characteristic equation, $A^2 - \tau A + \Delta I = 0$ (the Cayley–Hamilton theorem; multiply it out to check). Put $A = \alpha I + N$ and $\tau = 2\alpha$ into it:
+
+$$
+\begin{gathered}
+(\alpha I + N)^2 - 2\alpha(\alpha I + N) + \Delta I = 0 \\[4pt]
+\Longrightarrow\quad N^2 = (\alpha^2 - \Delta)\,I = \hl{-\beta^2\,I} .
+\end{gathered}
+$$
+
+Applied twice, $N$ acts like multiplication by $-\beta^2$, just as $i^2 = -1$: $N$ is a rotation in disguise.
+
+</Step>
+
+<Step n={2} title="Guess and check">
+
+Try this:
+
+$$
+\hl{u(t) = e^{\alpha t}\left(\cos\beta t\; u_0 + \frac{\sin\beta t}{\beta}\, N u_0\right)} .
+$$
+
+At $t = 0$ it gives $u_0$. Its derivative is $\alpha u + e^{\alpha t}\left(-\beta\sin\beta t\; u_0 + \cos\beta t\; N u_0\right)$. On the other side, $Au = \alpha u + Nu$, and since $N^2 u_0 = -\beta^2 u_0$, $Nu$ is exactly the second term of the derivative. So $u(t)$ solves $\dot u = Au$ from $u_0$, and since the solution from a start is unique, it is the solution.
+
+</Step>
+
+<Step n={3} title="Read it" figure="rotation-envelope">
+
+Inside the parentheses, two fixed vectors, $u_0$ and $Nu_0/\beta$, are combined with the coefficients $\cos\beta t$ and $\sin\beta t$. That combination goes around a closed ellipse, once every $2\pi/\beta$. The factor $e^{\alpha t}$ in front scales the ellipse as it turns: it shrinks if $\alpha < 0$ and grows if $\alpha > 0$.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Spirals and centers">
+
+The sign of $\alpha = \tau/2$ gives three cases:
+
+- $\alpha < 0$: a **stable spiral**. Trajectories turn around the origin and close in on it; each turn multiplies their size by $e^{2\pi\alpha/\beta}$, a number less than 1.
+- $\alpha > 0$: an **unstable spiral**. They turn and move away, growing by the same kind of factor, now larger than 1, on every turn.
+- $\alpha = 0$: a **center**. The trajectories are closed ellipses that repeat forever, and every one of them takes the same time to go round, $2\pi/\beta$, whatever its size.
+
+<Figure id="spiral-center" caption="The three cases, with the same β = 2. Left: α = −0.25, a stable spiral. Middle: α = 0, a center. Right: α = 0.25, an unstable spiral. The dashed curves are the envelope e^(αt) that scales the ellipse." />
+
+<WorkedExample title="The spring, turn by turn">
+
+For $\ddot x + \dot x + 4x = 0$:
+
+1. $\alpha =$ <Value of="spiralAlpha" /> and $\beta =$ <Value of="spiralBeta" />.
+2. One turn takes $2\pi/\beta =$ <Value of="spiralPeriod" />. Without the oil, $\tau = 0$, $\beta = 2$ and a turn takes $\pi =$ <Value of="centerPeriod" />: the friction slows the oscillation down a little, as well as damping it.
+3. Each turn multiplies the size of the swing by $e^{2\pi\alpha/\beta} =$ <Value of="spiralShrink" />: after one turn, about a fifth of it is left.
+
+</WorkedExample>
+
+<Simulation preset="center" />
+
+<Preset name="center" /> is the spring without oil: $d = 0$, a center. The three starts trace three ellipses, and in the plot of $x$ against time all three cross zero together, every $\pi/2$: big and small swings take the same time. Set $d = -1$ to bring the oil back, and the ellipses become the spirals of the worked example.
+
+<KnowledgeCheck id="ls-center-period" />
+
+</ConceptSection>
+
+<ConceptSection title="Which way they turn">
+
+With complex eigenvalues the trajectories all turn the same way, and one arrow is enough to tell which. At the point $(1, 0)$ the velocity is $A(1, 0) = (a, c)$. If $c < 0$, the arrow there points down: on the right of the origin the point moves down, so it turns clockwise. If $c > 0$, it turns counterclockwise. (Complex eigenvalues need $bc < 0$, so $c$ is never zero here.) For the spring, $c = -4$: clockwise, as the simulation shows.
+
+<KnowledgeCheck id="ls-rotation" />
+
+</ConceptSection>
+
+<ConceptSection title="How much friction stops the swinging">
+
+Make the oil thicker: $\ddot x + p\dot x + 4x = 0$, with $\tau = -p$ and $\Delta = 4$. The discriminant $\tau^2 - 4\Delta = p^2 - 16$ is negative while $p < 4$: the mass swings while it settles, inside the envelope $e^{-pt/2}$. At $p = 4$ the two eigenvalues meet at $-2$; above it they are real and negative, and the mass creeps back without swinging past its rest position. The border, $p = 2\sqrt{q}$ for a general $\ddot x + p\dot x + qx = 0$, is called **critical damping**.
+
+Move $p$ across the border and watch the swing disappear. In the long run the mass returns fastest right at the border: below it the envelope $e^{-pt/2}$ shrinks more slowly, and above it the eigenvalue closer to zero creeps back toward zero. The readout under the graph gives that long-run rate, the largest real part of the eigenvalues.
+
+<InteractiveGraph id="damping" caption="x(t) for ẍ + pẋ + 4x = 0, starting from x = 1 at rest. Below p = 4 the mass swings inside the envelope e^(−pt/2); from p = 4 on it returns without swinging past zero." />
+
+</ConceptSection>
+
+<Summary>
+
+- When $\tau^2 < 4\Delta$ the eigenvalues are complex, $\lambda = \alpha \pm i\beta$ with $\alpha = \tau/2$ and $\beta = \sqrt{4\Delta - \tau^2}/2$, and there is no straight-line solution.
+- The solution is $u(t) = e^{\alpha t}\left(\cos\beta t\, u_0 + \frac{\sin\beta t}{\beta} N u_0\right)$, with $N = A - \alpha I$: an ellipse traced once every $2\pi/\beta$, scaled by $e^{\alpha t}$.
+- $\alpha < 0$ gives a stable spiral, $\alpha > 0$ an unstable spiral and $\alpha = 0$ a center, where every orbit takes the same time $2\pi/\beta$.
+- Each turn multiplies the size by $e^{2\pi\alpha/\beta}$.
+- The sign of $c$ gives the direction of rotation: clockwise when $c < 0$.
+- An oscillator $\ddot x + p\dot x + qx = 0$ stops swinging from $p = 2\sqrt{q}$ on, critical damping.
+
+</Summary>

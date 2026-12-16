@@ -10,6 +10,7 @@ type LoadedProps = Omit<PlayerProps, "mod">;
 // One chunk per simulation, so a page downloads only the simulation it shows. Each call is written out in
 // full because Next.js preloads a dynamic import rendered on the server only when it can read the path here.
 const PLAYERS: Record<SimId, ComponentType<LoadedProps>> = {
+  "linear-plane": dynamic(() => import("./players/linear-plane")),
   lorenz: dynamic(() => import("./players/lorenz")),
   pendulum: dynamic(() => import("./players/pendulum")),
   taylor: dynamic(() => import("./players/taylor")),

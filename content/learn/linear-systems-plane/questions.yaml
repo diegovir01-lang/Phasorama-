@@ -1,0 +1,1133 @@
+# Linear systems in the plane: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. Inputs the question itself chooses (the matrices, p = 2, q = 9) are not results.
+
+# --- Lesson 1: the phase plane ----------------------------------------------------------------------------
+
+- id: ls-second-order-matrix
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      With $y = \dot x$, the equation $\ddot x + 3\dot x + 2x = 0$ becomes a system $\dot u = Au$ for $u = (x, y)$.
+      Which is $A$?
+    es: >-
+      Con $y = \dot x$, la ecuación $\ddot x + 3\dot x + 2x = 0$ se convierte en un sistema $\dot u = Au$ para
+      $u = (x, y)$. ¿Cuál es $A$?
+  options:
+    - text:
+        en: $\begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix}$
+        es: $\begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix}$
+      correct: true
+      feedback:
+        en: >-
+          Right. The first row says $\dot x = y$. The second comes from the equation itself, solved for the
+          highest derivative: $\dot y = \ddot x = -2x - 3y$.
+        es: >-
+          Correcto. La primera fila dice $\dot x = y$. La segunda sale de la propia ecuación, despejando la derivada
+          más alta: $\dot y = \ddot x = -2x - 3y$.
+    - text:
+        en: $\begin{pmatrix} 0 & 1 \\ -3 & -2 \end{pmatrix}$
+        es: $\begin{pmatrix} 0 & 1 \\ -3 & -2 \end{pmatrix}$
+      feedback:
+        en: >-
+          The two coefficients are swapped. In the second row, the entry under $x$ multiplies $x$, and in the
+          equation $x$ carries the 2: $\dot y = -2x - 3y$.
+        es: >-
+          Los dos coeficientes están intercambiados. En la segunda fila, la entrada bajo $x$ multiplica a $x$, y en
+          la ecuación $x$ lleva el 2: $\dot y = -2x - 3y$.
+    - text:
+        en: $\begin{pmatrix} 0 & 1 \\ 2 & 3 \end{pmatrix}$
+        es: $\begin{pmatrix} 0 & 1 \\ 2 & 3 \end{pmatrix}$
+      feedback:
+        en: >-
+          The signs are lost. Solving $\ddot x + 3\dot x + 2x = 0$ for $\ddot x$ moves both terms to the other
+          side, so they change sign: $\dot y = -2x - 3y$.
+        es: >-
+          Se perdieron los signos. Al despejar $\ddot x$ de $\ddot x + 3\dot x + 2x = 0$, los dos términos pasan al
+          otro lado y cambian de signo: $\dot y = -2x - 3y$.
+    - text:
+        en: $\begin{pmatrix} 1 & 0 \\ -2 & -3 \end{pmatrix}$
+        es: $\begin{pmatrix} 1 & 0 \\ -2 & -3 \end{pmatrix}$
+      feedback:
+        en: >-
+          The first row would say $\dot x = x$. It must say $\dot x = y$, since $y$ is the velocity: a 0 under $x$
+          and a 1 under $y$.
+        es: >-
+          La primera fila diría $\dot x = x$. Debe decir $\dot x = y$, porque $y$ es la velocidad: un 0 bajo $x$ y
+          un 1 bajo $y$.
+
+- id: ls-velocity
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      For the spring of this lesson, $A = \begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix}$. How fast does the point
+      move through the phase plane when it passes $(-1, 1)$? Give the length of $Au$.
+    es: >-
+      Para el resorte de esta lección, $A = \begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix}$. ¿Qué tan rápido se
+      mueve el punto por el plano de fase cuando pasa por $(-1, 1)$? Da la longitud de $Au$.
+  answer: velocityCheck
+  correct:
+    en: >-
+      Right. $Au = (0 \cdot (-1) + 1 \cdot 1,\ -4 \cdot (-1) - 1 \cdot 1) = (1, 3)$, and its length is
+      $\sqrt{1 + 9} =$ {{velocityCheck}}. The mass is left of its rest position and moving right; the spring
+      speeds it up more than the oil slows it, so $y$ grows.
+    es: >-
+      Correcto. $Au = (0 \cdot (-1) + 1 \cdot 1,\ -4 \cdot (-1) - 1 \cdot 1) = (1, 3)$, y su longitud es
+      $\sqrt{1 + 9} =$ {{velocityCheck}}. La masa está a la izquierda de su posición de reposo y se mueve hacia la
+      derecha; el resorte la acelera más de lo que el aceite la frena, así que $y$ crece.
+  mistakes:
+    - answer: velocityCheckTransposeMistake
+      feedback:
+        en: >-
+          You multiplied by the columns of $A$ instead of its rows. Each component of $Au$ is a row times $u$:
+          the first is $0 \cdot (-1) + 1 \cdot 1 = 1$, the second $-4 \cdot (-1) - 1 \cdot 1 = 3$.
+        es: >-
+          Multiplicaste por las columnas de $A$ en lugar de sus filas. Cada componente de $Au$ es una fila por
+          $u$: la primera es $0 \cdot (-1) + 1 \cdot 1 = 1$, la segunda $-4 \cdot (-1) - 1 \cdot 1 = 3$.
+    - answer: velocityCheckSumMistake
+      feedback:
+        en: >-
+          You added the two components, $1 + 3$. The length of a vector is the square root of the sum of their
+          squares: $\sqrt{1^2 + 3^2}$.
+        es: >-
+          Sumaste las dos componentes, $1 + 3$. La longitud de un vector es la raíz cuadrada de la suma de sus
+          cuadrados: $\sqrt{1^2 + 3^2}$.
+  hint:
+    en: Compute $Au$ row by row, then its length $\sqrt{(Au)_x^2 + (Au)_y^2}$.
+    es: Calcula $Au$ fila por fila, y luego su longitud $\sqrt{(Au)_x^2 + (Au)_y^2}$.
+  solution:
+    en: >-
+      $Au = (1, 3)$, so the speed is $\sqrt{1^2 + 3^2} = \sqrt{10} =$ {{velocityCheck}}.
+    es: >-
+      $Au = (1, 3)$, así que la rapidez es $\sqrt{1^2 + 3^2} = \sqrt{10} =$ {{velocityCheck}}.
+
+- id: ls-crossing
+  kind: concept
+  type: truefalse
+  prompt:
+    en: >-
+      Two different trajectories of $\dot u = Au$ can cross each other at a point other than the origin, if they
+      arrive there at different times.
+    es: >-
+      Dos trayectorias distintas de $\dot u = Au$ pueden cruzarse en un punto distinto del origen, si llegan allí
+      en momentos distintos.
+  answer: false
+  correct:
+    en: >-
+      Right. The arrow at a point does not depend on time: whoever arrives there, and whenever, continues the same
+      way. Two trajectories through the same point are the same trajectory, so different ones never cross or
+      touch.
+    es: >-
+      Correcto. La flecha en un punto no depende del tiempo: quien llegue allí, y cuando sea, sigue igual. Dos
+      trayectorias que pasan por el mismo punto son la misma trayectoria, así que trayectorias distintas nunca se
+      cruzan ni se tocan.
+  incorrect:
+    en: >-
+      The arrow at a point, $Au$, does not depend on time. A state reached at any time continues the same way, so
+      two trajectories through the same point are one and the same: different trajectories never cross.
+    es: >-
+      La flecha en un punto, $Au$, no depende del tiempo. Un estado alcanzado en cualquier momento sigue igual, así
+      que dos trayectorias que pasan por el mismo punto son una sola: trayectorias distintas nunca se cruzan.
+
+# --- Lesson 2: straight-line solutions --------------------------------------------------------------------
+
+- id: ls-eigenvector
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      For $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$, which of these is an eigenvector, with its
+      eigenvalue?
+    es: >-
+      Para $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$, ¿cuál de estos es un vector propio, con su valor
+      propio?
+  options:
+    - text:
+        en: $v = (1, 1)$, with $\lambda = 5$
+        es: $v = (1, 1)$, con $\lambda = 5$
+      correct: true
+      feedback:
+        en: >-
+          Right. $A(1, 1) = (4 + 1, 2 + 3) = (5, 5) = 5\,(1, 1)$. So $e^{5t}(1, 1)$ is a straight-line solution,
+          moving out along the diagonal.
+        es: >-
+          Correcto. $A(1, 1) = (4 + 1, 2 + 3) = (5, 5) = 5\,(1, 1)$. Así que $e^{5t}(1, 1)$ es una solución en línea
+          recta, que se aleja por la diagonal.
+    - text:
+        en: $v = (1, 1)$, with $\lambda = 2$
+        es: $v = (1, 1)$, con $\lambda = 2$
+      feedback:
+        en: >-
+          $(1, 1)$ is an eigenvector, but $A(1, 1) = (5, 5)$, five times $v$, not twice. The other eigenvalue, 2,
+          belongs to $(1, -2)$: $A(1, -2) = (2, -4)$.
+        es: >-
+          $(1, 1)$ es un vector propio, pero $A(1, 1) = (5, 5)$, cinco veces $v$, no el doble. El otro valor propio,
+          2, corresponde a $(1, -2)$: $A(1, -2) = (2, -4)$.
+    - text:
+        en: $v = (1, 2)$, with $\lambda = 5$
+        es: $v = (1, 2)$, con $\lambda = 5$
+      feedback:
+        en: >-
+          $A(1, 2) = (6, 8)$, which is not a multiple of $(1, 2)$: the trajectory through it does not stay on its
+          line. Check a candidate by computing $Av$ and comparing it with $v$.
+        es: >-
+          $A(1, 2) = (6, 8)$, que no es múltiplo de $(1, 2)$: la trayectoria que pasa por ahí no se queda en su
+          recta. Comprueba un candidato calculando $Av$ y comparándolo con $v$.
+    - text:
+        en: $v = (2, 1)$, with $\lambda = 3$
+        es: $v = (2, 1)$, con $\lambda = 3$
+      feedback:
+        en: >-
+          $A(2, 1) = (9, 7)$, not a multiple of $(2, 1)$. Check a candidate by computing $Av$: here $A(1, 1) =
+          (5, 5)$ works, with $\lambda = 5$.
+        es: >-
+          $A(2, 1) = (9, 7)$, que no es múltiplo de $(2, 1)$. Comprueba un candidato calculando $Av$: aquí
+          $A(1, 1) = (5, 5)$ funciona, con $\lambda = 5$.
+
+- id: ls-saddle-exit
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      In the saddle of this lesson, $u(t) = c_1 e^{3t}(1, 2) + c_2 e^{-t}(1, -2)$. A solution starts with
+      $c_1 = 0.001$ and $c_2 = 2$. What does it do?
+    es: >-
+      En la silla de esta lección, $u(t) = c_1 e^{3t}(1, 2) + c_2 e^{-t}(1, -2)$. Una solución empieza con
+      $c_1 = 0{,}001$ y $c_2 = 2$. ¿Qué hace?
+  options:
+    - text:
+        en: It comes close to the origin along the line of $(1, -2)$, then leaves along the line of $(1, 2)$.
+        es: Se acerca al origen por la recta de $(1, -2)$, y luego se aleja por la recta de $(1, 2)$.
+      correct: true
+      feedback:
+        en: >-
+          Right. At first the $e^{-t}$ term is far larger, and the point comes in along $(1, -2)$. But
+          $0.001\,e^{3t}$ keeps growing while $2e^{-t}$ dies: past $t \approx 2$ the first term takes over, and the
+          point leaves along $(1, 2)$.
+        es: >-
+          Correcto. Al principio el término $e^{-t}$ es mucho mayor, y el punto se acerca por $(1, -2)$. Pero
+          $0{,}001\,e^{3t}$ sigue creciendo mientras $2e^{-t}$ se apaga: pasado $t \approx 2$ manda el primer
+          término, y el punto se aleja por $(1, 2)$.
+    - text:
+        en: It goes into the origin, because $c_1$ is tiny.
+        es: Entra al origen, porque $c_1$ es diminuto.
+      feedback:
+        en: >-
+          A tiny coefficient on a growing exponential does not stay tiny: $0.001\,e^{3t}$ passes 1 before $t = 3$.
+          Only $c_1 = 0$ exactly sends the solution into the origin.
+        es: >-
+          Un coeficiente diminuto en una exponencial que crece no se queda diminuto: $0{,}001\,e^{3t}$ pasa de 1
+          antes de $t = 3$. Solo $c_1 = 0$ exacto lleva la solución al origen.
+    - text:
+        en: It leaves along the line of $(1, -2)$, because $c_2$ is the larger coefficient.
+        es: Se aleja por la recta de $(1, -2)$, porque $c_2$ es el coeficiente mayor.
+      feedback:
+        en: >-
+          The coefficient of $(1, -2)$ multiplies $e^{-t}$, which dies. The size of the coefficients matters only
+          at the start; as time passes the larger eigenvalue, 3, takes over.
+        es: >-
+          El coeficiente de $(1, -2)$ multiplica a $e^{-t}$, que se apaga. El tamaño de los coeficientes solo
+          importa al principio; con el tiempo manda el valor propio mayor, 3.
+    - text:
+        en: It turns around the origin.
+        es: Gira alrededor del origen.
+      feedback:
+        en: >-
+          The eigenvalues are real, so nothing turns: the solution is a sum of two straight-line motions. It comes
+          in along $(1, -2)$ and leaves along $(1, 2)$.
+        es: >-
+          Los valores propios son reales, así que nada gira: la solución es una suma de dos movimientos en línea
+          recta. Llega por $(1, -2)$ y se va por $(1, 2)$.
+
+- id: ls-largest-eigenvalue
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      Find the larger eigenvalue of $A = \begin{pmatrix} 3 & 2 \\ 2 & 0 \end{pmatrix}$, the one that decides where
+      the solutions go.
+    es: >-
+      Encuentra el valor propio mayor de $A = \begin{pmatrix} 3 & 2 \\ 2 & 0 \end{pmatrix}$, el que decide a dónde
+      van las soluciones.
+  answer: eigBig
+  correct:
+    en: >-
+      Right. $\tau = 3$ and $\Delta = 0 - 4 = -4$, so $\lambda^2 - 3\lambda - 4 = (\lambda - 4)(\lambda + 1) = 0$,
+      and $\lambda_1 =$ {{eigBig}}. The other, −1, has the opposite sign: the origin is a saddle.
+    es: >-
+      Correcto. $\tau = 3$ y $\Delta = 0 - 4 = -4$, así que $\lambda^2 - 3\lambda - 4 = (\lambda - 4)(\lambda + 1) =
+      0$, y $\lambda_1 =$ {{eigBig}}. El otro, −1, tiene el signo contrario: el origen es una silla.
+  mistakes:
+    - answer: eigBigNoHalfMistake
+      feedback:
+        en: >-
+          You forgot to divide by 2: $\lambda = (\tau \pm \sqrt{\tau^2 - 4\Delta})/2 = (3 \pm 5)/2$.
+        es: >-
+          Olvidaste dividir entre 2: $\lambda = (\tau \pm \sqrt{\tau^2 - 4\Delta})/2 = (3 \pm 5)/2$.
+    - answer: eigBigSignMistake
+      feedback:
+        en: >-
+          You used $-\tau$ in the formula. The characteristic equation is $\lambda^2 - \tau\lambda + \Delta = 0$,
+          so $\lambda = (+\tau \pm \sqrt{\tau^2 - 4\Delta})/2$, with $\tau = 3$.
+        es: >-
+          Usaste $-\tau$ en la fórmula. La ecuación característica es $\lambda^2 - \tau\lambda + \Delta = 0$, así
+          que $\lambda = (+\tau \pm \sqrt{\tau^2 - 4\Delta})/2$, con $\tau = 3$.
+  hint:
+    en: Compute $\tau = a + d$ and $\Delta = ad - bc$, then solve $\lambda^2 - \tau\lambda + \Delta = 0$.
+    es: Calcula $\tau = a + d$ y $\Delta = ad - bc$, y resuelve $\lambda^2 - \tau\lambda + \Delta = 0$.
+  solution:
+    en: >-
+      $\tau = 3$, $\Delta = 3 \cdot 0 - 2 \cdot 2 = -4$, and $\lambda = (3 \pm \sqrt{9 + 16})/2 = (3 \pm 5)/2$: the
+      larger is {{eigBig}}.
+    es: >-
+      $\tau = 3$, $\Delta = 3 \cdot 0 - 2 \cdot 2 = -4$, y $\lambda = (3 \pm \sqrt{9 + 16})/2 = (3 \pm 5)/2$: el
+      mayor es {{eigBig}}.
+
+- id: ls-node-tangent
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      In the node of this lesson, $\lambda_1 = -1$ belongs to $v_1 = (1, 1)$ and $\lambda_2 = -4$ to
+      $v_2 = (1, -2)$. Along which direction do almost all trajectories enter the origin?
+    es: >-
+      En el nodo de esta lección, $\lambda_1 = -1$ corresponde a $v_1 = (1, 1)$ y $\lambda_2 = -4$ a
+      $v_2 = (1, -2)$. ¿En qué dirección entran al origen casi todas las trayectorias?
+  options:
+    - text:
+        en: Along $(1, 1)$, the direction of $\lambda_1 = -1$.
+        es: Por $(1, 1)$, la dirección de $\lambda_1 = -1$.
+      correct: true
+      feedback:
+        en: >-
+          Right. Both terms die, but $e^{-4t}$ dies much faster than $e^{-t}$. Near the origin only the slow term
+          is left, so the point arrives along $(1, 1)$. Only starts exactly on the line of $(1, -2)$ arrive along
+          it.
+        es: >-
+          Correcto. Los dos términos se apagan, pero $e^{-4t}$ se apaga mucho más rápido que $e^{-t}$. Cerca del
+          origen solo queda el término lento, así que el punto llega por $(1, 1)$. Solo los inicios que están
+          exactamente sobre la recta de $(1, -2)$ llegan por ella.
+    - text:
+        en: Along $(1, -2)$, the direction of the faster eigenvalue.
+        es: Por $(1, -2)$, la dirección del valor propio más rápido.
+      feedback:
+        en: >-
+          The fast term is the first to disappear. What is left near the origin is the slow term, $c_1 e^{-t}
+          (1, 1)$, so the trajectories arrive along $(1, 1)$.
+        es: >-
+          El término rápido es el primero en desaparecer. Lo que queda cerca del origen es el término lento,
+          $c_1 e^{-t}(1, 1)$, así que las trayectorias llegan por $(1, 1)$.
+    - text:
+        en: Each along the straight line from its own start.
+        es: Cada una por la recta que va desde su propio inicio.
+      feedback:
+        en: >-
+          Only starts on an eigenvector move along a straight line. The others are a sum of two terms that die at
+          different paces, so they bend, onto the direction of the slow one, $(1, 1)$.
+        es: >-
+          Solo los inicios sobre un vector propio se mueven en línea recta. Los demás son una suma de dos términos
+          que se apagan a ritmos distintos, así que se curvan, hacia la dirección del lento, $(1, 1)$.
+    - text:
+        en: They spiral in, from every direction.
+        es: Entran en espiral, desde todas las direcciones.
+      feedback:
+        en: >-
+          Spirals need complex eigenvalues. Here both are real, so nothing turns: the trajectories bend onto
+          $(1, 1)$ and arrive along it.
+        es: >-
+          Las espirales necesitan valores propios complejos. Aquí los dos son reales, así que nada gira: las
+          trayectorias se curvan hacia $(1, 1)$ y llegan por ella.
+
+# --- Lesson 3: spirals and centers ------------------------------------------------------------------------
+
+- id: ls-spiral-period
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A mass on a spring obeys $\ddot x + 2\dot x + 9x = 0$, with time in seconds. How long does one swing take,
+      from one maximum of $x$ to the next? Give $2\pi/\beta$.
+    es: >-
+      Una masa en un resorte cumple $\ddot x + 2\dot x + 9x = 0$, con el tiempo en segundos. ¿Cuánto dura una
+      oscilación, de un máximo de $x$ al siguiente? Da $2\pi/\beta$.
+  answer: springPeriod9
+  unit: s
+  correct:
+    en: >-
+      Right. $\tau = -2$ and $\Delta = 9$, so $\alpha = -1$ and $\beta = \sqrt{36 - 4}/2 =$ {{beta9}}. One swing
+      takes $2\pi/\beta =$ {{springPeriod9}}, a little longer than without friction.
+    es: >-
+      Correcto. $\tau = -2$ y $\Delta = 9$, así que $\alpha = -1$ y $\beta = \sqrt{36 - 4}/2 =$ {{beta9}}. Una
+      oscilación dura $2\pi/\beta =$ {{springPeriod9}}, un poco más que sin rozamiento.
+  mistakes:
+    - answer: springPeriod9UndampedMistake
+      feedback:
+        en: >-
+          That is the period without friction, $2\pi/3$. The friction changes $\beta$: $\beta =
+          \sqrt{4\Delta - \tau^2}/2$, with $\tau = -2$, not $\sqrt{\Delta}$.
+        es: >-
+          Ese es el período sin rozamiento, $2\pi/3$. El rozamiento cambia $\beta$: $\beta =
+          \sqrt{4\Delta - \tau^2}/2$, con $\tau = -2$, no $\sqrt{\Delta}$.
+    - answer: springPeriod9NoTwoPiMistake
+      feedback:
+        en: >-
+          You gave $1/\beta$. $\beta$ is an angular frequency, in radians per second: one full turn is $2\pi$
+          radians, so it takes $2\pi/\beta$.
+        es: >-
+          Diste $1/\beta$. $\beta$ es una frecuencia angular, en radianes por segundo: una vuelta completa son
+          $2\pi$ radianes, así que dura $2\pi/\beta$.
+  hint:
+    en: >-
+      The matrix is $\begin{pmatrix} 0 & 1 \\ -9 & -2 \end{pmatrix}$. Find $\tau$ and $\Delta$, then
+      $\beta = \sqrt{4\Delta - \tau^2}/2$.
+    es: >-
+      La matriz es $\begin{pmatrix} 0 & 1 \\ -9 & -2 \end{pmatrix}$. Encuentra $\tau$ y $\Delta$, y luego
+      $\beta = \sqrt{4\Delta - \tau^2}/2$.
+  solution:
+    en: >-
+      $\tau = -2$, $\Delta = 9$, $\beta = \sqrt{4 \cdot 9 - 4}/2 = \sqrt{8} =$ {{beta9}}, and
+      $2\pi/\beta =$ {{springPeriod9}}.
+    es: >-
+      $\tau = -2$, $\Delta = 9$, $\beta = \sqrt{4 \cdot 9 - 4}/2 = \sqrt{8} =$ {{beta9}}, y
+      $2\pi/\beta =$ {{springPeriod9}}.
+
+- id: ls-center-period
+  kind: concept
+  type: truefalse
+  prompt:
+    en: >-
+      Every trajectory of $\ddot x + 4x = 0$ takes the same time to go once around the origin, however large its
+      ellipse.
+    es: >-
+      Todas las trayectorias de $\ddot x + 4x = 0$ tardan lo mismo en dar una vuelta alrededor del origen, por
+      grande que sea su elipse.
+  answer: true
+  correct:
+    en: >-
+      Right. The eigenvalues are $\pm 2i$, and every orbit takes $2\pi/\beta = \pi$. By superposition, a large
+      ellipse is a small one scaled up, traced at the same pace. A real pendulum is different: its equation is
+      not linear, and its period grows with the amplitude.
+    es: >-
+      Correcto. Los valores propios son $\pm 2i$, y cada órbita tarda $2\pi/\beta = \pi$. Por superposición, una
+      elipse grande es una pequeña ampliada, recorrida al mismo ritmo. Un péndulo real es distinto: su ecuación no
+      es lineal, y su período crece con la amplitud.
+  incorrect:
+    en: >-
+      In a linear system a large orbit is a small one scaled up, traced at the same pace: every orbit takes
+      $2\pi/\beta = \pi$. A period that grows with the size needs a nonlinear equation, like the pendulum's.
+    es: >-
+      En un sistema lineal una órbita grande es una pequeña ampliada, recorrida al mismo ritmo: cada órbita tarda
+      $2\pi/\beta = \pi$. Un período que crece con el tamaño necesita una ecuación no lineal, como la del péndulo.
+
+- id: ls-rotation
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      The eigenvalues of $A = \begin{pmatrix} 1 & -2 \\ 5 & -1 \end{pmatrix}$ are $\pm 3i$. Which way do its
+      trajectories turn around the origin?
+    es: >-
+      Los valores propios de $A = \begin{pmatrix} 1 & -2 \\ 5 & -1 \end{pmatrix}$ son $\pm 3i$. ¿En qué sentido
+      giran sus trayectorias alrededor del origen?
+  options:
+    - text:
+        en: Counterclockwise.
+        es: En sentido antihorario.
+      correct: true
+      feedback:
+        en: >-
+          Right. At $(1, 0)$ the velocity is $(a, c) = (1, 5)$: on the right of the origin the point moves up,
+          so it turns counterclockwise. The spring of lesson 1, with $c = -4$, turns clockwise.
+        es: >-
+          Correcto. En $(1, 0)$ la velocidad es $(a, c) = (1, 5)$: a la derecha del origen el punto sube, así que
+          gira en sentido antihorario. El resorte de la lección 1, con $c = -4$, gira en sentido horario.
+    - text:
+        en: Clockwise.
+        es: En sentido horario.
+      feedback:
+        en: >-
+          Look at one arrow: at $(1, 0)$ the velocity is $(1, 5)$, pointing up. A point to the right of the origin
+          that moves up turns counterclockwise.
+        es: >-
+          Mira una flecha: en $(1, 0)$ la velocidad es $(1, 5)$, hacia arriba. Un punto a la derecha del origen
+          que sube gira en sentido antihorario.
+    - text:
+        en: It depends on the start.
+        es: Depende del inicio.
+      feedback:
+        en: >-
+          With complex eigenvalues every trajectory turns the same way: the arrows of the field all go around in
+          one sense. At $(1, 0)$ the velocity $(1, 5)$ points up, so the sense is counterclockwise.
+        es: >-
+          Con valores propios complejos todas las trayectorias giran en el mismo sentido: las flechas del campo
+          rodean el origen en un solo sentido. En $(1, 0)$ la velocidad $(1, 5)$ apunta hacia arriba, así que el
+          sentido es antihorario.
+    - text:
+        en: 'Neither: purely imaginary eigenvalues mean the point does not move.'
+        es: 'Ninguno: valores propios imaginarios puros significan que el punto no se mueve.'
+      feedback:
+        en: >-
+          Purely imaginary eigenvalues make a center: the point goes around a closed ellipse forever, at angular
+          frequency 3. At $(1, 0)$ it moves up, so it turns counterclockwise.
+        es: >-
+          Valores propios imaginarios puros dan un centro: el punto recorre una elipse cerrada para siempre, con
+          frecuencia angular 3. En $(1, 0)$ sube, así que gira en sentido antihorario.
+
+# --- Lesson 4: the trace–determinant map ------------------------------------------------------------------
+
+- id: ls-map-region
+  kind: concept
+  type: choice
+  prompt:
+    en: A matrix has trace $\tau = -3$ and determinant $\Delta = 2$. What is the origin?
+    es: Una matriz tiene traza $\tau = -3$ y determinante $\Delta = 2$. ¿Qué es el origen?
+  options:
+    - text:
+        en: A stable node.
+        es: Un nodo estable.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\Delta > 0$ and $\tau^2 - 4\Delta = 9 - 8 = 1 > 0$: two real eigenvalues of the same sign, the
+          sign of $\tau$. They are −1 and −2, and the origin attracts without anything turning.
+        es: >-
+          Correcto. $\Delta > 0$ y $\tau^2 - 4\Delta = 9 - 8 = 1 > 0$: dos valores propios reales del mismo signo,
+          el de $\tau$. Son −1 y −2, y el origen atrae sin que nada gire.
+    - text:
+        en: A stable spiral.
+        es: Una espiral estable.
+      feedback:
+        en: >-
+          A spiral needs $\tau^2 < 4\Delta$. Here $\tau^2 = 9$ and $4\Delta = 8$: the point is just outside the
+          parabola, among the nodes.
+        es: >-
+          Una espiral necesita $\tau^2 < 4\Delta$. Aquí $\tau^2 = 9$ y $4\Delta = 8$: el punto está justo fuera de
+          la parábola, entre los nodos.
+    - text:
+        en: A saddle.
+        es: Una silla.
+      feedback:
+        en: >-
+          Saddles have $\Delta < 0$, eigenvalues of opposite signs. Here $\Delta = 2 > 0$, so both eigenvalues have
+          the sign of $\tau$, negative.
+        es: >-
+          Las sillas tienen $\Delta < 0$, valores propios de signos opuestos. Aquí $\Delta = 2 > 0$, así que los dos
+          valores propios tienen el signo de $\tau$, negativo.
+    - text:
+        en: An unstable node.
+        es: Un nodo inestable.
+      feedback:
+        en: >-
+          It is a node, but the eigenvalues add up to $\tau = -3$ and multiply to $\Delta = 2$: both are negative,
+          so it is stable.
+        es: >-
+          Es un nodo, pero los valores propios suman $\tau = -3$ y su producto es $\Delta = 2$: los dos son
+          negativos, así que es estable.
+
+- id: ls-map-saddle
+  kind: concept
+  type: truefalse
+  prompt:
+    en: Whenever $\det A < 0$, the origin is a saddle, whatever the trace.
+    es: Siempre que $\det A < 0$, el origen es una silla, sea cual sea la traza.
+  answer: true
+  correct:
+    en: >-
+      Right. The product of the eigenvalues is $\Delta$. If it is negative, they are real (complex pairs have a
+      positive product, $\alpha^2 + \beta^2$) and of opposite signs: a saddle, for any $\tau$.
+    es: >-
+      Correcto. El producto de los valores propios es $\Delta$. Si es negativo, son reales (los pares complejos
+      tienen producto positivo, $\alpha^2 + \beta^2$) y de signos opuestos: una silla, con cualquier $\tau$.
+  incorrect:
+    en: >-
+      The product of the eigenvalues is $\Delta$. A complex pair has a positive product, $\alpha^2 + \beta^2$, so a
+      negative $\Delta$ means two real eigenvalues of opposite signs: a saddle, whatever $\tau$ is.
+    es: >-
+      El producto de los valores propios es $\Delta$. Un par complejo tiene producto positivo, $\alpha^2 + \beta^2$,
+      así que un $\Delta$ negativo significa dos valores propios reales de signos opuestos: una silla, sea cual sea
+      $\tau$.
+
+- id: ls-critical-damping
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      For $\ddot x + p\dot x + 9x = 0$, what is the smallest friction $p$ for which the mass no longer swings past
+      its rest position?
+    es: >-
+      Para $\ddot x + p\dot x + 9x = 0$, ¿cuál es el menor rozamiento $p$ con el que la masa ya no pasa de largo
+      su posición de reposo?
+  answer: critical9
+  correct:
+    en: >-
+      Right. $(\tau, \Delta) = (-p, 9)$ meets the parabola $\tau^2 = 4\Delta$ at $p^2 = 36$, so $p = 2\sqrt{9} =$
+      {{critical9}}. From there on the eigenvalues are real, and nothing turns.
+    es: >-
+      Correcto. $(\tau, \Delta) = (-p, 9)$ toca la parábola $\tau^2 = 4\Delta$ cuando $p^2 = 36$, así que
+      $p = 2\sqrt{9} =$ {{critical9}}. A partir de ahí los valores propios son reales, y nada gira.
+  mistakes:
+    - answer: critical9NoTwoMistake
+      feedback:
+        en: >-
+          That is $\sqrt{q}$. The border is $\tau^2 = 4\Delta$, so $p^2 = 4q$ and $p = 2\sqrt{q}$.
+        es: >-
+          Eso es $\sqrt{q}$. La frontera es $\tau^2 = 4\Delta$, así que $p^2 = 4q$ y $p = 2\sqrt{q}$.
+    - answer: critical9SquareMistake
+      feedback:
+        en: >-
+          That is $p^2 = 4q$, not $p$. Take the square root: $p = 2\sqrt{q}$.
+        es: >-
+          Eso es $p^2 = 4q$, no $p$. Saca la raíz cuadrada: $p = 2\sqrt{q}$.
+  hint:
+    en: The point $(\tau, \Delta) = (-p, q)$ leaves the spirals when it reaches the parabola $\tau^2 = 4\Delta$.
+    es: El punto $(\tau, \Delta) = (-p, q)$ sale de las espirales cuando llega a la parábola $\tau^2 = 4\Delta$.
+  solution:
+    en: >-
+      $\tau^2 = 4\Delta$ gives $p^2 = 4 \cdot 9 = 36$, so $p =$ {{critical9}}.
+    es: >-
+      $\tau^2 = 4\Delta$ da $p^2 = 4 \cdot 9 = 36$, así que $p =$ {{critical9}}.
+
+# --- Lesson 5: the laboratory -----------------------------------------------------------------------------
+
+- id: lab-saddle
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 1: the followed start, $(-1.2, 2.3)$, is just below the line of $v_2 = (1, -2)$,
+      which comes into the origin. Where will its trajectory go?
+    es: >-
+      Antes de hacer el experimento 1: el inicio seguido, $(-1{,}2;\ 2{,}3)$, está justo debajo de la recta de
+      $v_2 = (1, -2)$, que entra al origen. ¿A dónde irá su trayectoria?
+  options:
+    - text:
+        en: In along the line of $(1, -2)$, then out along the line of $(1, 2)$, toward the lower left.
+        es: Entrará por la recta de $(1, -2)$ y saldrá por la recta de $(1, 2)$, hacia abajo a la izquierda.
+      correct: true
+      feedback:
+        en: >-
+          Right. The $e^{-t}$ term brings it in, while the $e^{3t}$ term, small but growing, takes over. Its
+          coefficient is negative because the start is below the incoming line, so the point leaves along
+          $-(1, 2)$.
+        es: >-
+          Correcto. El término $e^{-t}$ la acerca, mientras el término $e^{3t}$, pequeño pero creciente, toma el
+          mando. Su coeficiente es negativo porque el inicio está debajo de la recta que entra, así que el punto
+          sale por $-(1, 2)$.
+    - text:
+        en: Into the origin, since it starts so close to the incoming line.
+        es: Al origen, porque empieza muy cerca de la recta que entra.
+      feedback:
+        en: >-
+          Close is not on. The small part along $(1, 2)$ grows as $e^{3t}$ and wins; only a start exactly on the
+          line goes in.
+        es: >-
+          Cerca no es encima. La pequeña parte en la dirección de $(1, 2)$ crece como $e^{3t}$ y gana; solo un
+          inicio exactamente sobre la recta entra.
+    - text:
+        en: In along the line of $(1, -2)$, then out toward the upper right.
+        es: Entrará por la recta de $(1, -2)$ y saldrá hacia arriba a la derecha.
+      feedback:
+        en: >-
+          It leaves along the line of $(1, 2)$, but on the side where it started. The start is below the incoming
+          line, so the growing term points along $-(1, 2)$: down and to the left.
+        es: >-
+          Sale por la recta de $(1, 2)$, pero del lado en que empezó. El inicio está debajo de la recta que entra,
+          así que el término creciente apunta según $-(1, 2)$: hacia abajo y a la izquierda.
+
+- id: lab-on-line
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 2: the start is now exactly on the line of $v_2$, whose eigenvalue is −1. What
+      growth rate of $|u|$ will the table measure?
+    es: >-
+      Antes de hacer el experimento 2: el inicio está ahora exactamente sobre la recta de $v_2$, cuyo valor propio
+      es −1. ¿Qué tasa de crecimiento de $|u|$ medirá la tabla?
+  options:
+    - text:
+        en: About −1.
+        es: Cerca de −1.
+      correct: true
+      feedback:
+        en: >-
+          Right. On the line, $c_1 = 0$, and $u(t) = e^{-t}u_0$: $|u|$ shrinks at the rate −1, and the point goes
+          straight into the origin.
+        es: >-
+          Correcto. Sobre la recta, $c_1 = 0$, y $u(t) = e^{-t}u_0$: $|u|$ se encoge con tasa −1, y el punto va
+          derecho al origen.
+    - text:
+        en: About 3, since the larger eigenvalue always wins.
+        es: Cerca de 3, porque el valor propio mayor siempre gana.
+      feedback:
+        en: >-
+          The larger eigenvalue wins only if its term is present. On the line, $c_1 = 0$ exactly, so only the
+          $e^{-t}$ term is left.
+        es: >-
+          El valor propio mayor gana solo si su término está presente. Sobre la recta, $c_1 = 0$ exactamente, así
+          que solo queda el término $e^{-t}$.
+    - text:
+        en: About 1, the average of 3 and −1.
+        es: Cerca de 1, el promedio de 3 y −1.
+      feedback:
+        en: >-
+          Rates do not average. On the line only one term is present, $e^{-t}u_0$, and $|u|$ shrinks at the rate
+          −1.
+        es: >-
+          Las tasas no se promedian. Sobre la recta hay un solo término, $e^{-t}u_0$, y $|u|$ se encoge con tasa
+          −1.
+
+- id: lab-node
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 3: the node's eigenvalues are −1 and −4. Over the second half of the run, at what
+      rate will $|u|$ shrink?
+    es: >-
+      Antes de hacer el experimento 3: los valores propios del nodo son −1 y −4. En la segunda mitad de la
+      simulación, ¿con qué tasa se encogerá $|u|$?
+  options:
+    - text:
+        en: About −1, the eigenvalue closer to zero.
+        es: Cerca de −1, el valor propio más cercano a cero.
+      correct: true
+      feedback:
+        en: >-
+          Right. By then the $e^{-4t}$ term has gone, and what is left decays as $e^{-t}$. The slow eigenvalue sets
+          the pace, and also the direction of arrival.
+        es: >-
+          Correcto. Para entonces el término $e^{-4t}$ ya desapareció, y lo que queda decae como $e^{-t}$. El valor
+          propio lento fija el ritmo, y también la dirección de llegada.
+    - text:
+        en: About −4, the fastest eigenvalue.
+        es: Cerca de −4, el valor propio más rápido.
+      feedback:
+        en: >-
+          The fast term is the first to vanish. What remains in the second half is the slow term, so $|u|$ shrinks
+          as $e^{-t}$.
+        es: >-
+          El término rápido es el primero en desaparecer. Lo que queda en la segunda mitad es el término lento, así
+          que $|u|$ se encoge como $e^{-t}$.
+    - text:
+        en: About −2.5, the average of the two.
+        es: Cerca de −2,5, el promedio de los dos.
+      feedback:
+        en: >-
+          Rates do not average. Each term decays at its own rate, and once the fast one has gone only the slow
+          rate, −1, is left.
+        es: >-
+          Las tasas no se promedian. Cada término decae a su propio ritmo, y cuando el rápido ya no está solo queda
+          la tasa lenta, −1.
+
+- id: lab-overdamped
+  kind: prediction
+  type: truefalse
+  prompt:
+    en: >-
+      Before you run experiment 4: with this much friction, $\ddot x + 5\dot x + 4x = 0$, the mass still swings
+      back and forth across $x = 0$, only more slowly.
+    es: >-
+      Antes de hacer el experimento 4: con tanto rozamiento, $\ddot x + 5\dot x + 4x = 0$, la masa sigue
+      oscilando a uno y otro lado de $x = 0$, solo que más despacio.
+  answer: false
+  correct:
+    en: >-
+      Right. $\tau = -5$ and $\Delta = 4$, so $\tau^2 = 25 > 16 = 4\Delta$: real eigenvalues, {{overEig}}, and a
+      stable node. The mass creeps back to $x = 0$ without crossing it.
+    es: >-
+      Correcto. $\tau = -5$ y $\Delta = 4$, así que $\tau^2 = 25 > 16 = 4\Delta$: valores propios reales,
+      {{overEig}}, y un nodo estable. La masa vuelve despacio a $x = 0$ sin cruzarlo.
+  incorrect:
+    en: >-
+      Past critical damping the eigenvalues are real, here {{overEig}}, and nothing turns: $\tau^2 = 25$ is larger
+      than $4\Delta = 16$. The mass creeps back to $x = 0$ without crossing it.
+    es: >-
+      Pasado el amortiguamiento crítico los valores propios son reales, aquí {{overEig}}, y nada gira:
+      $\tau^2 = 25$ es mayor que $4\Delta = 16$. La masa vuelve despacio a $x = 0$ sin cruzarlo.
+
+- id: lab-center
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 5: $\ddot x + 4x = 0$, with no friction at all. What will the three trajectories
+      look like?
+    es: >-
+      Antes de hacer el experimento 5: $\ddot x + 4x = 0$, sin ningún rozamiento. ¿Cómo serán las tres
+      trayectorias?
+  options:
+    - text:
+        en: Closed ellipses, each twice as tall as it is wide.
+        es: Elipses cerradas, cada una el doble de alta que de ancha.
+      correct: true
+      feedback:
+        en: >-
+          Right. $4x^2 + y^2$ stays constant along each trajectory, so the largest $y$ is twice the largest $x$.
+          The trajectories close up because nothing takes energy away.
+        es: >-
+          Correcto. $4x^2 + y^2$ se mantiene constante en cada trayectoria, así que la mayor $y$ es el doble de la
+          mayor $x$. Las trayectorias se cierran porque nada se lleva la energía.
+    - text:
+        en: Circles.
+        es: Circunferencias.
+      feedback:
+        en: >-
+          The trajectories are closed, but $y = \dot x$ swings twice as far as $x$: with $x = \cos 2t$,
+          $y = -2\sin 2t$. Each trajectory is an ellipse twice as tall as it is wide.
+        es: >-
+          Las trayectorias son cerradas, pero $y = \dot x$ oscila el doble que $x$: con $x = \cos 2t$,
+          $y = -2\operatorname{sen} 2t$. Cada trayectoria es una elipse el doble de alta que de ancha.
+    - text:
+        en: Spirals that close in slowly, as the oscillation loses energy.
+        es: Espirales que se cierran despacio, a medida que la oscilación pierde energía.
+      feedback:
+        en: >-
+          With no friction there is nothing to take energy away: $\tau = 0$, a center. The trajectories are closed
+          ellipses, traced again and again.
+        es: >-
+          Sin rozamiento no hay nada que se lleve la energía: $\tau = 0$, un centro. Las trayectorias son elipses
+          cerradas, recorridas una y otra vez.
+
+- id: lab-negative
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 6: with $d = +1$, the oil pushes the mass instead of braking it. What will the
+      followed trajectory do?
+    es: >-
+      Antes de hacer el experimento 6: con $d = +1$, el aceite empuja la masa en lugar de frenarla. ¿Qué hará la
+      trayectoria seguida?
+  options:
+    - text:
+        en: Spiral outward forever, growing by the same factor on every turn.
+        es: Alejarse en espiral para siempre, creciendo el mismo factor en cada vuelta.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\tau = 1$ and $\Delta = 4$: an unstable spiral, with $\alpha = 0.5$. Every turn multiplies the
+          size by {{negGrowth}}, and nothing in a linear system can stop it.
+        es: >-
+          Correcto. $\tau = 1$ y $\Delta = 4$: una espiral inestable, con $\alpha = 0{,}5$. Cada vuelta multiplica
+          el tamaño por {{negGrowth}}, y nada en un sistema lineal puede detenerlo.
+    - text:
+        en: Grow for a while, then settle on a cycle of fixed size.
+        es: Crecer un rato y luego asentarse en un ciclo de tamaño fijo.
+      feedback:
+        en: >-
+          A cycle that trajectories approach needs a nonlinear term, like the Van der Pol oscillator's. A linear
+          system scales: if one turn grows by a factor, every turn does, at any size.
+        es: >-
+          Un ciclo al que se acerquen las trayectorias necesita un término no lineal, como el del oscilador de Van
+          der Pol. Un sistema lineal escala: si una vuelta crece un factor, todas crecen igual, a cualquier tamaño.
+    - text:
+        en: Spiral into the origin, only more slowly than with $d = -1$.
+        es: Entrar en espiral al origen, solo que más despacio que con $d = -1$.
+      feedback:
+        en: >-
+          With $d = +1$ the trace is $+1$, so the real part of the eigenvalues, $\alpha = 0.5$, is positive: the
+          spiral opens instead of closing.
+        es: >-
+          Con $d = +1$ la traza es $+1$, así que la parte real de los valores propios, $\alpha = 0{,}5$, es
+          positiva: la espiral se abre en lugar de cerrarse.
+
+# --- Final assessment -------------------------------------------------------------------------------------
+
+- id: final-kind-spiral
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: What kind of equilibrium is the origin for $A = \begin{pmatrix} -1 & 2 \\ -2 & -1 \end{pmatrix}$?
+    es: ¿Qué tipo de equilibrio es el origen para $A = \begin{pmatrix} -1 & 2 \\ -2 & -1 \end{pmatrix}$?
+  options:
+    - text:
+        en: A stable spiral.
+        es: Una espiral estable.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\tau = -2$ and $\Delta = 1 + 4 = 5$, so $\tau^2 - 4\Delta = -16 < 0$: $\lambda = -1 \pm 2i$. The
+          trajectories turn, clockwise since $c = -2$, and close in.
+        es: >-
+          Correcto. $\tau = -2$ y $\Delta = 1 + 4 = 5$, así que $\tau^2 - 4\Delta = -16 < 0$: $\lambda = -1 \pm 2i$.
+          Las trayectorias giran, en sentido horario porque $c = -2$, y se cierran.
+    - text:
+        en: A center.
+        es: Un centro.
+      feedback:
+        en: >-
+          A center needs $\tau = 0$. Here $\tau = -2$, so the real part of the eigenvalues is $-1$: the ellipses
+          shrink into spirals.
+        es: >-
+          Un centro necesita $\tau = 0$. Aquí $\tau = -2$, así que la parte real de los valores propios es $-1$:
+          las elipses se encogen en espirales.
+    - text:
+        en: A stable node.
+        es: Un nodo estable.
+      feedback:
+        en: >-
+          A node needs $\tau^2 > 4\Delta$. Here $\tau^2 = 4$ and $4\Delta = 20$, so the eigenvalues are complex,
+          $-1 \pm 2i$, and the trajectories turn.
+        es: >-
+          Un nodo necesita $\tau^2 > 4\Delta$. Aquí $\tau^2 = 4$ y $4\Delta = 20$, así que los valores propios son
+          complejos, $-1 \pm 2i$, y las trayectorias giran.
+    - text:
+        en: An unstable spiral.
+        es: Una espiral inestable.
+      feedback:
+        en: >-
+          It is a spiral, but $\tau = -2 < 0$: the real part of the eigenvalues is negative, so it closes in.
+        es: >-
+          Es una espiral, pero $\tau = -2 < 0$: la parte real de los valores propios es negativa, así que se cierra.
+
+- id: final-trace-negative
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: If the trace of $A$ is negative, the origin attracts every solution of $\dot u = Au$.
+    es: Si la traza de $A$ es negativa, el origen atrae a todas las soluciones de $\dot u = Au$.
+  answer: false
+  correct:
+    en: >-
+      Right. The determinant must be positive too. For $A = \begin{pmatrix} 1 & 0 \\ 0 & -2 \end{pmatrix}$, the
+      trace is −1, but $\Delta = -2 < 0$: the eigenvalues are 1 and −2, a saddle.
+    es: >-
+      Correcto. El determinante también debe ser positivo. Para $A = \begin{pmatrix} 1 & 0 \\ 0 & -2
+      \end{pmatrix}$, la traza es −1, pero $\Delta = -2 < 0$: los valores propios son 1 y −2, una silla.
+  incorrect:
+    en: >-
+      A negative trace is not enough: $\Delta$ must be positive too. $A = \begin{pmatrix} 1 & 0 \\ 0 & -2
+      \end{pmatrix}$ has trace −1 and eigenvalues 1 and −2: a saddle, from which almost every solution leaves.
+    es: >-
+      Una traza negativa no basta: $\Delta$ también debe ser positivo. $A = \begin{pmatrix} 1 & 0 \\ 0 & -2
+      \end{pmatrix}$ tiene traza −1 y valores propios 1 y −2: una silla, de la que casi todas las soluciones se
+      alejan.
+
+- id: final-portrait
+  final: true
+  kind: graph
+  type: choice
+  figure: quiz-saddle
+  prompt:
+    en: Which matrix has the phase portrait in the figure?
+    es: ¿Qué matriz tiene el retrato de fase de la figura?
+  options:
+    - text:
+        en: $\begin{pmatrix} 1 & 1 \\ 4 & 1 \end{pmatrix}$
+        es: $\begin{pmatrix} 1 & 1 \\ 4 & 1 \end{pmatrix}$
+      correct: true
+      feedback:
+        en: >-
+          Right. Its eigenvalues are 3 and −1, a saddle, with $(1, 2)$ for 3 and $(1, -2)$ for −1. In the figure,
+          trajectories leave along the line $y = 2x$ and come in along $y = -2x$.
+        es: >-
+          Correcto. Sus valores propios son 3 y −1, una silla, con $(1, 2)$ para 3 y $(1, -2)$ para −1. En la
+          figura, las trayectorias salen por la recta $y = 2x$ y entran por $y = -2x$.
+    - text:
+        en: $\begin{pmatrix} 1 & -1 \\ -4 & 1 \end{pmatrix}$
+        es: $\begin{pmatrix} 1 & -1 \\ -4 & 1 \end{pmatrix}$
+      feedback:
+        en: >-
+          This is a saddle too, with eigenvalues 3 and −1, but its lines are swapped: $(1, -2)$ goes out and
+          $(1, 2)$ comes in. In the figure, the trajectories leave along $y = 2x$.
+        es: >-
+          También es una silla, con valores propios 3 y −1, pero sus rectas están intercambiadas: $(1, -2)$ sale y
+          $(1, 2)$ entra. En la figura, las trayectorias salen por $y = 2x$.
+    - text:
+        en: $\begin{pmatrix} -1 & -1 \\ -4 & -1 \end{pmatrix}$
+        es: $\begin{pmatrix} -1 & -1 \\ -4 & -1 \end{pmatrix}$
+      feedback:
+        en: >-
+          A saddle with the right lines, but with the arrows reversed: its eigenvalues are 1, along $(1, -2)$, and
+          −3, along $(1, 2)$. In the figure the line $y = 2x$ goes out, not in.
+        es: >-
+          Una silla con las rectas correctas, pero con las flechas al revés: sus valores propios son 1, según
+          $(1, -2)$, y −3, según $(1, 2)$. En la figura la recta $y = 2x$ sale, no entra.
+    - text:
+        en: $\begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix}$
+        es: $\begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix}$
+      feedback:
+        en: >-
+          That is the spring of lesson 1, a stable spiral: its trajectories turn and close in. The figure shows
+          two straight lines and trajectories that come in along one and leave along the other, a saddle.
+        es: >-
+          Es el resorte de la lección 1, una espiral estable: sus trayectorias giran y se cierran. La figura muestra
+          dos rectas y trayectorias que entran por una y salen por la otra, una silla.
+
+- id: final-period
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      An oscillator obeys $\ddot x + 2\dot x + 10x = 0$, with time in seconds. How long does one turn of its
+      spiral take?
+    es: >-
+      Un oscilador cumple $\ddot x + 2\dot x + 10x = 0$, con el tiempo en segundos. ¿Cuánto dura una vuelta de su
+      espiral?
+  answer: finalPeriod
+  unit: s
+  correct:
+    en: >-
+      Right. $\tau = -2$ and $\Delta = 10$, so $\lambda = -1 \pm 3i$, and one turn takes $2\pi/3 =$
+      {{finalPeriod}}.
+    es: >-
+      Correcto. $\tau = -2$ y $\Delta = 10$, así que $\lambda = -1 \pm 3i$, y una vuelta dura $2\pi/3 =$
+      {{finalPeriod}}.
+  mistakes:
+    - answer: finalPeriodUndampedMistake
+      feedback:
+        en: >-
+          That is $2\pi/\sqrt{10}$, the period without friction. With it, $\beta = \sqrt{4\Delta - \tau^2}/2 =
+          \sqrt{40 - 4}/2 = 3$.
+        es: >-
+          Eso es $2\pi/\sqrt{10}$, el período sin rozamiento. Con él, $\beta = \sqrt{4\Delta - \tau^2}/2 =
+          \sqrt{40 - 4}/2 = 3$.
+    - answer: finalPeriodInverseMistake
+      feedback:
+        en: >-
+          That is $\beta/2\pi$, the number of turns per second. The time for one turn is its inverse, $2\pi/\beta$.
+        es: >-
+          Eso es $\beta/2\pi$, el número de vueltas por segundo. El tiempo de una vuelta es su inverso,
+          $2\pi/\beta$.
+  hint:
+    en: Find $\beta = \sqrt{4\Delta - \tau^2}/2$ for $A = \begin{pmatrix} 0 & 1 \\ -10 & -2 \end{pmatrix}$.
+    es: Encuentra $\beta = \sqrt{4\Delta - \tau^2}/2$ para $A = \begin{pmatrix} 0 & 1 \\ -10 & -2 \end{pmatrix}$.
+  solution:
+    en: >-
+      $\tau = -2$, $\Delta = 10$, $\beta = \sqrt{40 - 4}/2 = 3$, and $2\pi/\beta =$ {{finalPeriod}}.
+    es: >-
+      $\tau = -2$, $\Delta = 10$, $\beta = \sqrt{40 - 4}/2 = 3$, y $2\pi/\beta =$ {{finalPeriod}}.
+
+- id: final-decay
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      For the spring of lesson 1, $\ddot x + \dot x + 4x = 0$, the swings shrink inside the envelope
+      $e^{\alpha t}$. How long until the envelope is down to 1% of its starting size?
+    es: >-
+      En el resorte de la lección 1, $\ddot x + \dot x + 4x = 0$, las oscilaciones se encogen dentro de la
+      envolvente $e^{\alpha t}$. ¿Cuánto tarda la envolvente en bajar al 1 % de su tamaño inicial?
+  answer: finalDecay
+  unit: s
+  correct:
+    en: >-
+      Right. $\alpha = \tau/2 = -0.5$, and $e^{-0.5t} = 0.01$ gives $t = \ln 100/0.5 =$ {{finalDecay}}, a little
+      under three turns of {{spiralPeriod}}.
+    es: >-
+      Correcto. $\alpha = \tau/2 = -0{,}5$, y $e^{-0{,}5t} = 0{,}01$ da $t = \ln 100/0{,}5 =$ {{finalDecay}}, algo
+      menos de tres vueltas de {{spiralPeriod}}.
+  mistakes:
+    - answer: finalDecayNoAlphaMistake
+      feedback:
+        en: >-
+          That is $\ln 100$, the time for an envelope $e^{-t}$. Here the rate is $\alpha = \tau/2 = -0.5$, half as
+          fast, so it takes twice as long.
+        es: >-
+          Eso es $\ln 100$, el tiempo para una envolvente $e^{-t}$. Aquí la tasa es $\alpha = \tau/2 = -0{,}5$, la
+          mitad, así que tarda el doble.
+    - answer: finalDecayLog10Mistake
+      feedback:
+        en: >-
+          You used $\log_{10} 100 = 2$. The envelope is a power of $e$, so the logarithm must be natural:
+          $t = \ln 100/0.5$.
+        es: >-
+          Usaste $\log_{10} 100 = 2$. La envolvente es una potencia de $e$, así que el logaritmo debe ser natural:
+          $t = \ln 100/0{,}5$.
+  hint:
+    en: $\alpha = \tau/2$. Solve $e^{\alpha t} = 0.01$ with a natural logarithm.
+    es: $\alpha = \tau/2$. Resuelve $e^{\alpha t} = 0{,}01$ con un logaritmo natural.
+  solution:
+    en: >-
+      $\alpha = -1/2$, so $t = \ln(100)/0.5 = 2\ln 100 =$ {{finalDecay}}.
+    es: >-
+      $\alpha = -1/2$, así que $t = \ln(100)/0{,}5 = 2\ln 100 =$ {{finalDecay}}.
+
+- id: final-map-point
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: On the trace–determinant map, a matrix sits at $(\tau, \Delta) = (4, 3)$. What is the origin?
+    es: En el mapa traza–determinante, una matriz está en $(\tau, \Delta) = (4, 3)$. ¿Qué es el origen?
+  options:
+    - text:
+        en: An unstable node.
+        es: Un nodo inestable.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\Delta > 0$ and $\tau^2 - 4\Delta = 16 - 12 = 4 > 0$: real eigenvalues, 3 and 1, both positive.
+          Every solution leaves without turning.
+        es: >-
+          Correcto. $\Delta > 0$ y $\tau^2 - 4\Delta = 16 - 12 = 4 > 0$: valores propios reales, 3 y 1, los dos
+          positivos. Todas las soluciones se alejan sin girar.
+    - text:
+        en: An unstable spiral.
+        es: Una espiral inestable.
+      feedback:
+        en: >-
+          A spiral needs $\tau^2 < 4\Delta$; here $16 > 12$, so the point is outside the parabola, among the
+          nodes.
+        es: >-
+          Una espiral necesita $\tau^2 < 4\Delta$; aquí $16 > 12$, así que el punto está fuera de la parábola,
+          entre los nodos.
+    - text:
+        en: A saddle.
+        es: Una silla.
+      feedback:
+        en: >-
+          Saddles are below the $\tau$ axis, with $\Delta < 0$. Here $\Delta = 3 > 0$: the eigenvalues have the
+          same sign.
+        es: >-
+          Las sillas están debajo del eje $\tau$, con $\Delta < 0$. Aquí $\Delta = 3 > 0$: los valores propios
+          tienen el mismo signo.
+    - text:
+        en: A stable node.
+        es: Un nodo estable.
+      feedback:
+        en: >-
+          It is a node, but $\tau > 0$: both eigenvalues are positive, and the solutions leave.
+        es: >-
+          Es un nodo, pero $\tau > 0$: los dos valores propios son positivos, y las soluciones se alejan.
+
+- id: final-limit
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: >-
+      Some linear system $\dot u = Au$ has a closed orbit that nearby trajectories approach, a cycle that attracts
+      them.
+    es: >-
+      Algún sistema lineal $\dot u = Au$ tiene una órbita cerrada a la que se acercan las trayectorias vecinas, un
+      ciclo que las atrae.
+  answer: false
+  correct:
+    en: >-
+      Right. A linear system has closed orbits only in a center, and there they come in a whole family: each
+      orbit scaled by any factor is another orbit, so none attracts its neighbors. An attracting cycle, a limit
+      cycle, needs a nonlinear term: that is the Van der Pol unit.
+    es: >-
+      Correcto. Un sistema lineal tiene órbitas cerradas solo en un centro, y allí vienen en una familia entera:
+      cada órbita multiplicada por cualquier factor es otra órbita, así que ninguna atrae a sus vecinas. Un ciclo
+      que atrae, un ciclo límite, necesita un término no lineal: es la unidad de Van der Pol.
+  incorrect:
+    en: >-
+      In a linear system, closed orbits appear only in a center, and each one scaled by any factor is another
+      orbit, so its neighbors stay on their own orbits. An attracting cycle, a limit cycle, needs a nonlinear
+      term, like the Van der Pol oscillator's.
+    es: >-
+      En un sistema lineal, las órbitas cerradas solo aparecen en un centro, y cada una multiplicada por cualquier
+      factor es otra órbita, así que sus vecinas siguen en sus propias órbitas. Un ciclo que atrae, un ciclo
+      límite, necesita un término no lineal, como el del oscilador de Van der Pol.

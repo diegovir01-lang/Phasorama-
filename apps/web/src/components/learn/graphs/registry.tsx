@@ -11,6 +11,7 @@ const GRAPHS: Record<GraphId, ComponentType> = {
   "period-amplitude": dynamic(() => import("./pendulum").then((m) => m.PeriodAmplitudeGraph)),
   "period-length": dynamic(() => import("./pendulum").then((m) => m.PeriodLengthGraph)),
   hopf: dynamic(() => import("./lorenz").then((m) => m.HopfGraph)),
+  damping: dynamic(() => import("./linear").then((m) => m.DampingGraph)),
 };
 
 /** An interactive graph by id (ids.ts). */

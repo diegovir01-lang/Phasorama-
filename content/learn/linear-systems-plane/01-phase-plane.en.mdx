@@ -1,0 +1,125 @@
+{/* Linear systems in the plane, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Two quantities that drive each other">
+
+A mass hangs on a spring and moves through oil. Its position $x$ changes at a rate set by its velocity, and its velocity changes at a rate set by the spring, which pulls it back toward $x = 0$, and by the oil, which brakes it. Choose the mass, the spring and the oil so that Newton's law reads
+
+$$
+\ddot x + \dot x + 4x = 0 .
+$$
+
+It is one equation of second order, but it hides two quantities that change together. Call the velocity $y = \dot x$. The equation then says two things at once: $x$ changes at the rate $y$, and $y$ changes at the rate $-4x - y$:
+
+$$
+\begin{aligned}
+\dot x &= y, \\
+\dot y &= -4x - y .
+\end{aligned}
+$$
+
+Collect in a matrix the four fixed numbers that multiply $x$ and $y$ on the right, and the pair becomes a single equation for the vector $u = (x, y)$:
+
+$$
+\dot u = A\,u , \qquad A = \begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix} .
+$$
+
+<Definition term="Linear system in the plane">
+
+A **linear system in the plane** is $\dot u = Au$, where $u = (x, y)$ and $A$ is a fixed $2 \times 2$ matrix; each quantity changes at a rate that depends on both, in proportion, and on nothing else:
+
+$$
+\begin{gathered}
+\begin{pmatrix} \dot x \\ \dot y \end{pmatrix} = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} , \\[6pt]
+\dot x = ax + by, \qquad \dot y = cx + dy .
+\end{gathered}
+$$
+
+</Definition>
+
+Any equation $\ddot x + p\,\dot x + q\,x = 0$ becomes a system in the same way: with $y = \dot x$, its matrix is $\begin{pmatrix} 0 & 1 \\ -q & -p \end{pmatrix}$. A circuit with a resistor, a coil and a capacitor in series obeys an equation of exactly this form, with the charge on the capacitor in place of $x$, and so does any oscillator whose friction is proportional to its velocity.
+
+<KnowledgeCheck id="ls-second-order-matrix" />
+
+</ConceptSection>
+
+<ConceptSection title="One moving point instead of two curves">
+
+The usual picture of the spring plots $x$ against time. The **phase plane** keeps both quantities and leaves time out: at each instant it marks the point $(x, y)$, the position across and the velocity up. As time passes the point moves, and the curve it traces is a **trajectory**.
+
+<Figure id="time-to-plane" caption="The same motion of the spring, twice. On the left, x and y against time; on the right, the point (x, y) in the phase plane. Each numbered dot marks the same instant in both pictures: the two curves on the left become one spiral on the right." />
+
+Reading the plane takes a little practice. Where the trajectory crosses the $x$ axis the velocity is zero: the mass is at the end of a swing, about to turn back. Where it crosses the $y$ axis the mass passes through its rest position, at its highest speed. Above the $x$ axis the mass moves to the right, so $x$ grows; below it, $x$ shrinks. The spiral closes in on the origin because the oil takes away a little energy with every swing.
+
+</ConceptSection>
+
+<ConceptSection title="The arrows that move the point">
+
+The equation $\dot u = Au$ does more than say where the point goes. At every point $u$ of the plane it gives the velocity $Au$ of a trajectory passing there. Draw that velocity as a small arrow at many points and you get the **direction field** of the system. A trajectory follows the arrows: at each of its points, it is tangent to the arrow there.
+
+<WorkedExample title="Reading one arrow">
+
+For the spring, at the point $u = (1, 2)$:
+
+1. $Au = (0 \cdot 1 + 1 \cdot 2,\ -4 \cdot 1 - 1 \cdot 2) = (2, -6)$.
+2. The point moves to the right and down. $x$ grows because the mass moves to the right; $y$ falls because the spring and the oil both slow the mass down.
+3. The point moves at the speed $\sqrt{2^2 + 6^2} =$ <Value of="speedAt" />. Close to the origin the arrows are shorter: $Au$ is proportional to $u$, so the speed falls to zero at the origin.
+
+</WorkedExample>
+
+<KnowledgeCheck id="ls-velocity" />
+
+<Figure id="direction-field" caption="The direction field of the spring: at each point an arrow along Au, all drawn at the same length. The blue trajectory starts at (2, 0) and is tangent to every arrow it passes." />
+
+</ConceptSection>
+
+<ConceptSection title="Rest, and why trajectories never cross">
+
+A point where the velocity is zero is an **equilibrium**: a point placed there stays there forever. For $\dot u = Au$ the origin is always one, because $A\,0 = 0$, and when $\det A \neq 0$ it is the only one, because $Au = 0$ then has the single solution $u = 0$. For the spring, the origin is the mass at rest at its rest position. (When $\det A = 0$ a whole line of points is at rest; lesson 4 comes back to that case.)
+
+At every other point the arrow is fixed, and that has a strong consequence. If two trajectories met at a point, two different motions would continue from the same state. But the state fixes the future: through each point passes a single solution. So two trajectories never cross, and never touch. A trajectory cannot cross itself either; if it returns to a point it has visited, it repeats itself exactly, as a closed loop.
+
+<KeyIdea>
+
+In the phase plane, each point carries one arrow, and through each point passes one trajectory. Trajectories fill the plane like the grain of wood: they can come close, but they never cross. The whole motion, for every start at once, fits in one picture: the **phase portrait**.
+
+</KeyIdea>
+
+<KnowledgeCheck id="ls-crossing" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The large panel is the phase plane, with the direction field in gray. The blue curve is the trajectory of the followed start, with a dot where the point is now; the gray curves are other starts. Beside it, or below it on a narrow screen, one plot shows $x$ (solid) and $y$ (dashed) against time, and a small square shows the trace–determinant map, which lesson 4 explains. The strip at the top gives the time and the eigenvalues of $A$, the subject of lessons 2 and 3.
+
+<Simulation preset="spiral" />
+
+In <Preset name="spiral" /> the followed start is $(2, 0)$: the mass pulled two units to the right and let go. Its trajectory turns clockwise around the origin and closes in on it, while $x$ and $y$ swing with a shrinking amplitude. The entry $d$ holds the friction: set it to $0$ and the oil is gone, the trajectory closes into an ellipse, and the swing never dies down.
+
+</ConceptSection>
+
+<ConceptSection title="Adding solutions">
+
+One more property makes linear systems special. If $u_1(t)$ and $u_2(t)$ are solutions, so is any combination $c_1 u_1(t) + c_2 u_2(t)$:
+
+$$
+\begin{aligned}
+\frac{d}{dt}\left(c_1 u_1 + c_2 u_2\right) &= c_1 A u_1 + c_2 A u_2 \\
+&= A\left(c_1 u_1 + c_2 u_2\right) .
+\end{aligned}
+$$
+
+This is the **superposition principle**, and two consequences follow. Multiplying a start by 2 multiplies its whole trajectory by 2, so the phase portrait looks the same at every scale: near the origin and far from it, the same shapes, only larger or smaller. And two solutions that start in different directions are enough to build every other one, by choosing $c_1$ and $c_2$ to match the start. Lesson 2 finds two such solutions that are as simple as possible: straight lines.
+
+</ConceptSection>
+
+<Summary>
+
+- A second-order equation $\ddot x + p\dot x + qx = 0$ becomes the system $\dot u = Au$, with $u = (x, \dot x)$ and $A = \begin{pmatrix} 0 & 1 \\ -q & -p \end{pmatrix}$.
+- The phase plane shows the state $(x, y)$ as one moving point; the curve it traces is a trajectory.
+- At each point the velocity is $Au$. Drawn as arrows, these velocities make the direction field, and trajectories follow it.
+- The origin is always an equilibrium, and the only one when $\det A \neq 0$.
+- Trajectories never cross, because the state fixes the future.
+- Combinations of solutions are solutions, so the phase portrait looks the same at every scale.
+
+</Summary>

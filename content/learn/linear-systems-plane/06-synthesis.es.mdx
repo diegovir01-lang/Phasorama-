@@ -1,0 +1,70 @@
+{/* Sistemas lineales en el plano, lección 6: síntesis y evaluación final (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Dos cantidades que cambian a ritmos proporcionales a ambas forman un sistema lineal $\dot u = Au$. Una ecuación de segundo orden $\ddot x + p\dot x + qx = 0$ se convierte en uno con $u = (x, \dot x)$.
+- En el plano de fase el estado es un punto que se mueve, su velocidad es $Au$, y las trayectorias nunca se cruzan.
+- Las soluciones en línea recta $e^{\lambda t}v$ salen de los valores y vectores propios de $A$, las raíces de $\lambda^2 - \tau\lambda + \Delta = 0$. Con dos valores propios reales toda solución es una suma de dos de ellas, y manda el valor propio mayor.
+- Un par complejo $\alpha \pm i\beta$ hace girar las trayectorias con frecuencia angular $\beta$ dentro de una envolvente $e^{\alpha t}$: espirales, o centros cuando $\alpha = 0$.
+- La traza y el determinante deciden el retrato: sillas debajo del eje $\tau$, nodos y espirales encima, a uno y otro lado de la parábola $\tau^2 = 4\Delta$, estables a la izquierda.
+- El origen atrae a todas las soluciones exactamente cuando $\tau < 0$ y $\Delta > 0$. Lejos de las fronteras del mapa, un cambio pequeño de $A$ conserva el tipo; en ellas, puede cambiarlo.
+
+</Summary>
+
+<KeyEquations>
+
+El sistema, su traza y su determinante:
+
+$$
+\begin{gathered}
+\dot u = Au , \qquad A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} , \\[6pt]
+\tau = a + d , \qquad \Delta = ad - bc .
+\end{gathered}
+$$
+
+Los valores propios, y la solución general cuando son reales y distintos:
+
+$$
+\begin{gathered}
+\lambda = \frac{\tau \pm \sqrt{\tau^2 - 4\Delta}}{2} , \\[6pt]
+u(t) = c_1\,e^{\lambda_1 t}\,v_1 + c_2\,e^{\lambda_2 t}\,v_2 .
+\end{gathered}
+$$
+
+La solución cuando son complejos, $\lambda = \alpha \pm i\beta$, con $N = A - \alpha I$:
+
+$$
+u(t) = e^{\alpha t}\left(\cos\beta t\; u_0 + \frac{\operatorname{sen}\beta t}{\beta}\, N u_0\right) .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Una traza negativa hace estable el origen.** El determinante también debe ser positivo: con $\Delta < 0$ el origen es una silla, sea cual sea la traza.
+- **Valores propios complejos significan inestabilidad.** La parte imaginaria solo hace girar las trayectorias; la parte real decide si se cierran o se alejan.
+- **Una trayectoria puede pasar por el origen y salir del otro lado.** El origen es un equilibrio: las trayectorias se le acercan cuando $t \to \infty$, o salen de él cuando $t \to -\infty$, pero nunca lo alcanzan en un tiempo finito.
+- **El valor propio de mayor tamaño decide a dónde van las soluciones.** Lo decide el mayor, contando el signo: con −1 y −4, es −1 el que fija la dirección de llegada y el ritmo.
+- **Un inicio sobre la recta que entra a una silla entra, así que la silla es estable ahí.** La estabilidad pregunta por todos los inicios cercanos, y casi todos se alejan.
+- **Más rozamiento siempre devuelve antes un oscilador al reposo.** A la larga, la vuelta es más rápida en el amortiguamiento crítico, $p = 2\sqrt q$; pasado él, el valor propio lento vuelve a acercarse a cero.
+- **En un centro, las órbitas grandes tardan más.** Cada órbita tarda $2\pi/\beta$: en un sistema lineal las órbitas grandes son las pequeñas ampliadas.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva">
+
+Cerca de un equilibrio, cualquier sistema suave en el plano se comporta como su parte lineal, y el mapa traza–determinante nombra entonces lo que pasa ahí: así decidió la unidad de Lorenz la estabilidad de sus equilibrios, en tres dimensiones. Pero un sistema lineal nunca puede asentarse en un ciclo aislado: sus órbitas cerradas vienen en familias enteras, como en un centro, y un oscilador con rozamiento negativo crece para siempre. El oscilador de Van der Pol añade un rozamiento no lineal, negativo para oscilaciones pequeñas y positivo para las grandes, y gana un ciclo al que se acercan todas las trayectorias. En tres dimensiones la no linealidad va aún más lejos, hasta el caos del atractor de Lorenz.
+
+<NextUnits />
+
+</ConceptSection>

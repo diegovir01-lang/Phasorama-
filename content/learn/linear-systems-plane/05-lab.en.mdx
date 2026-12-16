@@ -1,0 +1,135 @@
+{/* Linear systems in the plane, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The large panel is the phase plane of $\dot u = Au$, with the direction field in gray. The blue curve is the followed start, the one you set with $x_0$ and $y_0$; the gray curves are other starts of the preset. When the eigenvalues are real, orange lines mark the eigen-directions, with arrows pointing in for a negative eigenvalue and out for a positive one. The symbol at the origin names the kind of equilibrium. The layers menu hides the field or the eigen-directions.
+
+Beside the plane, or below it on a narrow screen, one plot shows $x$ (solid) and $y$ (dashed) of the followed start against time, and the small square shows the trace–determinant map, with a marker at $(\tau, \Delta)$. The strip at the top gives the time, the eigenvalues, $\tau$ and $\Delta$.
+
+Under the controls, the **results** table puts the theory of lessons 2 to 4 beside what the run measures: the trace, the determinant and the discriminant; the eigenvalues and the kind of equilibrium; the eigen-directions; the period $2\pi/\beta$ and the period measured from the zero crossings of $x(t)$; the largest real part of the eigenvalues and the growth rate of $|u|$, fitted to $\ln|u|$ over the second half of the run; and the largest difference between the run and the exact solution of lesson 3.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="A saddle" preset="saddle">
+
+$A = \begin{pmatrix} 1 & 1 \\ 4 & 1 \end{pmatrix}$, the saddle of lesson 2, with the followed start at $(-1.2, 2.3)$, just below the line of $v_2 = (1, -2)$. Predict first.
+
+<KnowledgeCheck id="lab-saddle" />
+
+<Reveal after="lab-saddle">
+
+- **Observe.** The blue trajectory comes in along the line of $(1, -2)$, slows down near the origin, and leaves along the line of $(1, 2)$, toward the lower left. The table gives the eigenvalues 3 and −1, and a growth rate of <Value of="saddleRate" /> against a largest real part of 3.
+- **Explain.** The start lies just below the incoming line, so $c_1$ is small and negative. The $e^{3t}$ term starts tiny, but it grows while the other term dies, and it points along $-v_1$. The measured rate comes close to 3 as that term takes over.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Exactly on the line" preset="saddle" start={{ x0: -1.2, y0: 2.4 }}>
+
+The same saddle, with the followed start moved to $(-1.2, 2.4)$, exactly on the line of $v_2$. Predict first.
+
+<KnowledgeCheck id="lab-on-line" />
+
+<Reveal after="lab-on-line">
+
+- **Observe.** The trajectory runs straight into the origin and stays on the line to the end of the run. The measured growth rate is <Value of="lineRate" />.
+- **Explain.** On the line, $c_1 = 0$ and only the $e^{-t}$ term is left. A rounding error of about $10^{-16}$ off the line would grow as $e^{3t}$, but in the 3 time units of the run only by a factor of about 8000, which is still invisible. No real start is exactly on the line, and over a longer run any start leaves: that is why the saddle is unstable.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="A node" preset="node">
+
+$A = \begin{pmatrix} -2 & 1 \\ 2 & -3 \end{pmatrix}$, the node of lesson 2, with eigenvalues −1 and −4, and the followed start at $(2.4, 0)$. Predict first.
+
+<KnowledgeCheck id="lab-node" />
+
+<Reveal after="lab-node">
+
+- **Observe.** All eight trajectories bend onto the line of $(1, 1)$ and enter the origin along it. The measured growth rate is <Value of="nodeRate" />.
+- **Explain.** The $e^{-4t}$ term is gone after about one time unit, and from then on $|u|$ shrinks as $e^{-t}$. The eigenvalue closer to zero sets both the direction of arrival and the pace.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Thick oil" preset="node" params={{ a: 0, b: 1, c: -4, d: -5 }} start={{ x0: 1, y0: 0 }}>
+
+The spring $\ddot x + 5\dot x + 4x = 0$: much more friction than in lesson 1, with the mass pulled to $x = 1$ and let go. Predict first.
+
+<KnowledgeCheck id="lab-overdamped" />
+
+<Reveal after="lab-overdamped">
+
+- **Observe.** The eigenvalues are <Value of="overEig" />, the equilibrium is a stable node, and the table measures no period. In the plot, $x$ goes back to zero without crossing it.
+- **Then.** Set $d = -4$: the eigenvalues meet at −2, a degenerate node, and $x$ still does not cross zero. Set $d = -3$: they become complex, and the mass swings.
+- **Explain.** With $p = 5$, $p > 2\sqrt{q} = 4$: the spring is past critical damping, so the eigenvalues are real and nothing turns.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="A center" preset="center">
+
+The spring without friction, $\ddot x + 4x = 0$, with three starts at $x = 0.5$, 1 and 1.5. Predict first.
+
+<KnowledgeCheck id="lab-center" />
+
+<Reveal after="lab-center">
+
+- **Observe.** Three ellipses, each twice as tall as it is wide, one inside the other. The measured period is <Value of="centerMeasured" />, against $2\pi/\beta = \pi$.
+- **Explain.** Along a trajectory $4x^2 + y^2$ stays constant: its derivative is $8x\dot x + 2y\dot y = 8xy - 8xy = 0$. So $y$ reaches twice the largest $x$. And by superposition, the bigger ellipses are the small one scaled up, traced at the same pace.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Negative friction" preset="spiral" params={{ d: 1 }} start={{ x0: 0.2, y0: 0 }}>
+
+The spring with $d = +1$: the oil now pushes the mass along instead of braking it, $\ddot x - \dot x + 4x = 0$. The followed start is small, $(0.2, 0)$. Predict first.
+
+<KnowledgeCheck id="lab-negative" />
+
+<Reveal after="lab-negative">
+
+- **Observe.** An unstable spiral: the trajectory turns clockwise and moves away, each turn <Value of="negGrowth" /> times larger than the one before, until it leaves the panel. The measured growth rate is <Value of="negRate" />, close to $\alpha = 0.5$.
+- **Explain.** $\tau = 1 > 0$ puts the point in the unstable spirals of the map. A linear system has nothing that could stop the growth. A real oscillator that is pushed when it moves slowly and braked when it moves fast settles on a cycle of fixed size instead: that is the Van der Pol oscillator, which needs a nonlinear term.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+What this laboratory leaves out:
+
+- Real systems are linear only approximately: a spring obeys Hooke's law for small stretches, and friction is proportional to the velocity only at low speeds. The model describes the motion near an equilibrium, where those approximations hold.
+- The time unit is whatever unit the entries of $A$ use. For the spring of lesson 1, with its coefficients per second, it is the second; for the drug of lesson 4 it would be the hour.
+- The equations are solved in fixed steps of 0.002 time units with the fourth-order Runge–Kutta method. For this system the exact solution is known, so the results table reports how far the run stays from it.
+
+</Assumptions>
+
+<Checks>
+
+## How we tested this
+
+These checks run automatically on every change to this simulation, and we publish a change only when it passes all of them.
+
+- The exact solution of lesson 3, and its counterparts for real eigenvalues, match an independent, high-accuracy solver (SciPy's DOP853 at a tolerance of $10^{-12}$, itself checked against SciPy's matrix exponential) on a spiral and a saddle, to within $10^{-10}$ of the largest value.
+- For every kind of equilibrium, the exact solution solves $\dot u = Au$, starts at $u_0$, and running it for a time $s$ and then for $t$ gives the same as running it for $s + t$.
+- In every preset, the simulation stays within $10^{-9}$ of the exact solution, relative to the size of the state; the largest difference over all four is about <Value of="worstExact" />.
+- The eigenvalues and eigen-directions of every preset are the ones computed by hand in lessons 2 and 3, and the classification is checked in every region of the map and on its borders, the repeated eigenvalue and the star included.
+- The period measured on $x(t)$ matches $2\pi/\beta$ to three decimals, and the measured growth rate tends to the largest real part of the eigenvalues.
+- The same settings always draw the same frames: a fingerprint of every preset is stored and compared.
+
+</Checks>

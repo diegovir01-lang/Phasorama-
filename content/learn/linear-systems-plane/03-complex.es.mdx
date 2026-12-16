@@ -1,0 +1,125 @@
+{/* Sistemas lineales en el plano, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Cuando los valores propios son complejos">
+
+Para el resorte de la lección 1, $A = \begin{pmatrix} 0 & 1 \\ -4 & -1 \end{pmatrix}$, así que $\tau = -1$ y $\Delta = 4$. Entonces $\tau^2 - 4\Delta = -15$ es negativo, la raíz cuadrada de la fórmula de $\lambda$ es imaginaria, y los valores propios son un par complejo:
+
+$$
+\lambda = \alpha \pm i\beta , \qquad \alpha = \frac{\tau}{2} , \quad \beta = \frac{\sqrt{4\Delta - \tau^2}}{2} .
+$$
+
+Para el resorte, $\alpha =$ <Value of="spiralAlpha" /> y $\beta =$ <Value of="spiralBeta" />. Ningún vector real cumple $Av = \lambda v$ cuando $\lambda$ no es real, así que no hay solución en línea recta, y el retrato de fase lo confirma: todas las trayectorias giran alrededor del origen. La exponencial sigue describiendo el movimiento, pero con un exponente complejo, y la fórmula de Euler dice qué significa eso.
+
+<Definition term="Fórmula de Euler">
+
+Para un número real $\theta$, $e^{i\theta} = \cos\theta + i\operatorname{sen}\theta$, y por tanto:
+
+$$
+e^{(\alpha + i\beta)\,t} = e^{\alpha t}\left(\cos\beta t + i \operatorname{sen}\beta t\right) .
+$$
+
+Es una rotación con **frecuencia angular** $\beta$, una vuelta cada $2\pi/\beta$, escalada por $e^{\alpha t}$, que crece cuando $\alpha > 0$ y se encoge cuando $\alpha < 0$. La parte imaginaria fija qué tan rápido giran las trayectorias; la parte real, si se cierran o se alejan.
+
+</Definition>
+
+<KnowledgeCheck id="ls-spiral-period" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="La solución, sin salir de los números reales">
+
+<Steps>
+
+<Step n={1} title="Separar la rotación">
+
+Escribe $A = \alpha I + N$, con $N = A - \alpha I$. Toda matriz de $2 \times 2$ cumple su propia ecuación característica, $A^2 - \tau A + \Delta I = 0$ (el teorema de Cayley–Hamilton; multiplica para comprobarlo). Lleva a ella $A = \alpha I + N$ y $\tau = 2\alpha$:
+
+$$
+\begin{gathered}
+(\alpha I + N)^2 - 2\alpha(\alpha I + N) + \Delta I = 0 \\[4pt]
+\Longrightarrow\quad N^2 = (\alpha^2 - \Delta)\,I = \hl{-\beta^2\,I} .
+\end{gathered}
+$$
+
+Aplicada dos veces, $N$ actúa como multiplicar por $-\beta^2$, igual que $i^2 = -1$: $N$ es una rotación disfrazada.
+
+</Step>
+
+<Step n={2} title="Conjeturar y comprobar">
+
+Prueba con esto:
+
+$$
+\hl{u(t) = e^{\alpha t}\left(\cos\beta t\; u_0 + \frac{\operatorname{sen}\beta t}{\beta}\, N u_0\right)} .
+$$
+
+En $t = 0$ da $u_0$. Su derivada es $\alpha u + e^{\alpha t}\left(-\beta\operatorname{sen}\beta t\; u_0 + \cos\beta t\; N u_0\right)$. Del otro lado, $Au = \alpha u + Nu$, y como $N^2 u_0 = -\beta^2 u_0$, $Nu$ es exactamente el segundo término de la derivada. Así que $u(t)$ resuelve $\dot u = Au$ desde $u_0$, y como la solución desde un inicio es única, es la solución.
+
+</Step>
+
+<Step n={3} title="Leerla" figure="rotation-envelope">
+
+Dentro del paréntesis, dos vectores fijos, $u_0$ y $Nu_0/\beta$, se combinan con los coeficientes $\cos\beta t$ y $\operatorname{sen}\beta t$. Esa combinación recorre una elipse cerrada, una vez cada $2\pi/\beta$. El factor $e^{\alpha t}$ de adelante escala la elipse mientras gira: la encoge si $\alpha < 0$ y la agranda si $\alpha > 0$.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Espirales y centros">
+
+El signo de $\alpha = \tau/2$ da tres casos:
+
+- $\alpha < 0$: una **espiral estable**. Las trayectorias giran alrededor del origen y se cierran sobre él; cada vuelta multiplica su tamaño por $e^{2\pi\alpha/\beta}$, un número menor que 1.
+- $\alpha > 0$: una **espiral inestable**. Giran y se alejan, creciendo en cada vuelta por un factor del mismo tipo, ahora mayor que 1.
+- $\alpha = 0$: un **centro**. Las trayectorias son elipses cerradas que se repiten para siempre, y cada una tarda lo mismo en dar la vuelta, $2\pi/\beta$, sea cual sea su tamaño.
+
+<Figure id="spiral-center" caption="Los tres casos, con el mismo β = 2. Izquierda: α = −0,25, una espiral estable. Centro: α = 0, un centro. Derecha: α = 0,25, una espiral inestable. Las curvas discontinuas son la envolvente e^(αt) que escala la elipse." />
+
+<WorkedExample title="El resorte, vuelta a vuelta">
+
+Para $\ddot x + \dot x + 4x = 0$:
+
+1. $\alpha =$ <Value of="spiralAlpha" /> y $\beta =$ <Value of="spiralBeta" />.
+2. Una vuelta dura $2\pi/\beta =$ <Value of="spiralPeriod" />. Sin el aceite, $\tau = 0$, $\beta = 2$ y una vuelta dura $\pi =$ <Value of="centerPeriod" />: el rozamiento hace la oscilación un poco más lenta, además de amortiguarla.
+3. Cada vuelta multiplica el tamaño de la oscilación por $e^{2\pi\alpha/\beta} =$ <Value of="spiralShrink" />: tras una vuelta queda más o menos una quinta parte.
+
+</WorkedExample>
+
+<Simulation preset="center" />
+
+<Preset name="center" /> es el resorte sin aceite: $d = 0$, un centro. Los tres inicios trazan tres elipses, y en la gráfica de $x$ en función del tiempo las tres cruzan el cero a la vez, cada $\pi/2$: las oscilaciones grandes y las pequeñas duran lo mismo. Pon $d = -1$ para devolver el aceite, y las elipses se convierten en las espirales del ejemplo.
+
+<KnowledgeCheck id="ls-center-period" />
+
+</ConceptSection>
+
+<ConceptSection title="En qué sentido giran">
+
+Con valores propios complejos todas las trayectorias giran en el mismo sentido, y basta una flecha para saber cuál. En el punto $(1, 0)$ la velocidad es $A(1, 0) = (a, c)$. Si $c < 0$, la flecha allí apunta hacia abajo: a la derecha del origen el punto baja, así que gira en sentido horario. Si $c > 0$, gira en sentido antihorario. (Los valores propios complejos exigen $bc < 0$, así que aquí $c$ nunca es cero). Para el resorte, $c = -4$: sentido horario, como muestra la simulación.
+
+<KnowledgeCheck id="ls-rotation" />
+
+</ConceptSection>
+
+<ConceptSection title="Cuánto rozamiento detiene la oscilación">
+
+Espesa el aceite: $\ddot x + p\dot x + 4x = 0$, con $\tau = -p$ y $\Delta = 4$. El discriminante $\tau^2 - 4\Delta = p^2 - 16$ es negativo mientras $p < 4$: la masa oscila mientras se asienta, dentro de la envolvente $e^{-pt/2}$. En $p = 4$ los dos valores propios se encuentran en $-2$; por encima son reales y negativos, y la masa vuelve despacio sin pasar de largo su posición de reposo. La frontera, $p = 2\sqrt{q}$ para una $\ddot x + p\dot x + qx = 0$ cualquiera, se llama **amortiguamiento crítico**.
+
+Mueve $p$ a través de la frontera y mira cómo desaparece la oscilación. A la larga, la masa vuelve más rápido justo en la frontera: por debajo, la envolvente $e^{-pt/2}$ se encoge más despacio, y por encima, el valor propio más cercano a cero vuelve a acercarse a cero. La lectura bajo la gráfica da esa tasa a la larga, la mayor parte real de los valores propios.
+
+<InteractiveGraph id="damping" caption="x(t) para ẍ + pẋ + 4x = 0, partiendo de x = 1 en reposo. Por debajo de p = 4 la masa oscila dentro de la envolvente e^(−pt/2); desde p = 4 vuelve sin pasar de largo el cero." />
+
+</ConceptSection>
+
+<Summary>
+
+- Cuando $\tau^2 < 4\Delta$ los valores propios son complejos, $\lambda = \alpha \pm i\beta$ con $\alpha = \tau/2$ y $\beta = \sqrt{4\Delta - \tau^2}/2$, y no hay solución en línea recta.
+- La solución es $u(t) = e^{\alpha t}\left(\cos\beta t\, u_0 + \frac{\operatorname{sen}\beta t}{\beta} N u_0\right)$, con $N = A - \alpha I$: una elipse recorrida una vez cada $2\pi/\beta$, escalada por $e^{\alpha t}$.
+- $\alpha < 0$ da una espiral estable, $\alpha > 0$ una espiral inestable y $\alpha = 0$ un centro, donde cada órbita tarda lo mismo, $2\pi/\beta$.
+- Cada vuelta multiplica el tamaño por $e^{2\pi\alpha/\beta}$.
+- El signo de $c$ da el sentido de giro: horario cuando $c < 0$.
+- Un oscilador $\ddot x + p\dot x + qx = 0$ deja de oscilar desde $p = 2\sqrt{q}$, el amortiguamiento crítico.
+
+</Summary>

@@ -1,0 +1,153 @@
+{/* Sistemas lineales en el plano, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<MathematicalDerivation title="En busca de soluciones en línea recta">
+
+Toma el sistema con la matriz:
+
+$$
+A = \begin{pmatrix} 1 & 1 \\ 4 & 1 \end{pmatrix} .
+$$
+
+Su retrato de fase, dibujado más abajo, tiene dos rectas por el origen que llaman la atención: una trayectoria que empieza sobre una de ellas se queda en ella, entrando o saliendo en línea recta. Una solución que se queda en la recta de un vector fijo $v$ tiene la forma $u(t) = s(t)\,v$, y la conjetura más simple para el factor $s(t)$ es una exponencial:
+
+$$
+u(t) = e^{\lambda t}\,v .
+$$
+
+Llévala a $\dot u = Au$. El lado izquierdo es $\lambda e^{\lambda t} v$ y el derecho $e^{\lambda t} A v$. La exponencial nunca es cero, así que la conjetura funciona exactamente cuando
+
+$$
+A\,v = \lambda\,v .
+$$
+
+<Definition term="Valor propio y vector propio">
+
+Un número $\lambda$ es un **valor propio** de $A$ cuando $Av = \lambda v$ para algún vector $v \neq 0$, llamado **vector propio** de $\lambda$. Entonces $u(t) = e^{\lambda t} v$ resuelve $\dot u = Au$: una solución en línea recta, que se aleja en la dirección de $v$ si $\lambda > 0$ y se acerca al origen si $\lambda < 0$.
+
+</Definition>
+
+<Figure id="straight-line" caption="Sobre un vector propio, Av apunta igual que v, así que una trayectoria que empieza en la recta se queda en ella. Con λ > 0 se aleja; con λ < 0 se acerca, cada vez más despacio, y llega al origen solo cuando t → ∞." />
+
+Para encontrar los valores propios, escribe $Av = \lambda v$ como $(A - \lambda I)\,v = 0$. Una matriz lleva un vector no nulo a cero solo si su determinante es cero, así que $\det(A - \lambda I) = 0$. Para una matriz cualquiera de $2 \times 2$,
+
+$$
+\begin{aligned}
+\det\begin{pmatrix} a - \lambda & b \\ c & d - \lambda \end{pmatrix} &= (a - \lambda)(d - \lambda) - bc \\
+&= \lambda^2 - (a + d)\,\lambda + (ad - bc) .
+\end{aligned}
+$$
+
+Aparecen dos combinaciones de las entradas, y decidirán todo en esta unidad: la **traza** $\tau = a + d$ y el **determinante** $\Delta = ad - bc$. Los valores propios son las raíces de la ecuación característica:
+
+$$
+\begin{gathered}
+\hl{\lambda^2 - \tau\,\lambda + \Delta = 0} , \\[6pt]
+\lambda = \frac{\tau \pm \sqrt{\tau^2 - 4\Delta}}{2} .
+\end{gathered}
+$$
+
+Sumar y multiplicar las dos raíces da un par de datos útiles: $\lambda_1 + \lambda_2 = \tau$ y $\lambda_1 \lambda_2 = \Delta$.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="ls-eigenvector" />
+
+<MathematicalDerivation title="Una silla, resuelta">
+
+<Steps>
+
+<Step n={1} title="Los valores propios">
+
+Para $A = \begin{pmatrix} 1 & 1 \\ 4 & 1 \end{pmatrix}$, $\tau = 1 + 1 = 2$ y $\Delta = 1 \cdot 1 - 1 \cdot 4 = -3$:
+
+$$
+\begin{gathered}
+\lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1) = 0 , \\[4pt]
+\lambda_1 = 3 , \qquad \lambda_2 = -1 .
+\end{gathered}
+$$
+
+</Step>
+
+<Step n={2} title="Los vectores propios">
+
+Para $\lambda_1 = 3$, la primera fila de $(A - 3I)\,v = 0$ dice $-2v_x + v_y = 0$, así que $v_y = 2v_x$, y sirve $v_1 = (1, 2)$. Para $\lambda_2 = -1$, la primera fila de $(A + I)\,v = 0$ dice $2v_x + v_y = 0$, y $v_2 = (1, -2)$. Las segundas filas dicen lo mismo, porque $A - \lambda I$ tiene determinante cero: sus dos filas son proporcionales, así que basta una.
+
+</Step>
+
+<Step n={3} title="Todas las soluciones" figure="saddle-portrait">
+
+Por superposición, cualquier combinación de las dos soluciones en línea recta es solución:
+
+$$
+u(t) = c_1\,e^{3t} \begin{pmatrix} 1 \\ 2 \end{pmatrix} + c_2\,e^{-t} \begin{pmatrix} 1 \\ -2 \end{pmatrix} .
+$$
+
+En $t = 0$ debe coincidir con el inicio, $c_1 v_1 + c_2 v_2 = u_0$: dos ecuaciones para $c_1$ y $c_2$, con una sola solución porque $v_1$ y $v_2$ apuntan en direcciones distintas. Así que esta fórmula contiene todas las soluciones del sistema.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Leer la silla">
+
+El primer término crece como $e^{3t}$ y el segundo se apaga como $e^{-t}$. Una trayectoria que empieza cerca de la recta de $v_2$ primero se acerca por ella, mientras el segundo término todavía es el mayor; luego manda el primer término y la trayectoria se aleja por la recta de $v_1$. Las trayectorias parecen hipérbolas alrededor de las dos rectas. Solo un inicio exactamente sobre la recta de $v_2$, con $c_1 = 0$, entra al origen; cualquier otro inicio termina alejándose.
+
+Un equilibrio como este, con valores propios de signos opuestos, es una **silla** (o punto de silla). Es inestable: inicios tan cercanos a él como se quiera se alejan, salvo que estén exactamente sobre una recta.
+
+<KnowledgeCheck id="ls-saddle-exit" />
+
+<KeyIdea>
+
+Con dos valores propios reales distintos, toda solución es una suma de dos movimientos en línea recta,
+
+$$
+u(t) = c_1\,e^{\lambda_1 t}\,v_1 + c_2\,e^{\lambda_2 t}\,v_2 ,
+$$
+
+y con el tiempo manda el término del valor propio mayor. Ese valor propio, $\lambda_1$, decide a dónde van las soluciones: si es positivo se alejan, en la dirección de $v_1$; si es negativo todo entra.
+
+</KeyIdea>
+
+<KnowledgeCheck id="ls-largest-eigenvalue" />
+
+</ConceptSection>
+
+<ConceptSection title="Los dos valores propios negativos: un nodo">
+
+Cuando los dos valores propios son negativos, los dos términos se apagan y toda solución entra al origen, sin girar a su alrededor. El equilibrio es un **nodo estable**. Los dos términos se apagan a ritmos distintos, y eso da forma al dibujo.
+
+<WorkedExample title="Un nodo, término a término">
+
+Toma $A = \begin{pmatrix} -2 & 1 \\ 2 & -3 \end{pmatrix}$ y el inicio <Value of="nodeStart" />.
+
+1. $\tau = -5$ y $\Delta = 6 - 2 = 4$, así que $\lambda^2 + 5\lambda + 4 = (\lambda + 1)(\lambda + 4) = 0$: $\lambda_1 = -1$ y $\lambda_2 = -4$.
+2. Los vectores propios son $v_1 = (1, 1)$ y $v_2 = (1, -2)$: comprueba que $Av_1 = -v_1$ y $Av_2 = -4v_2$.
+3. Ajusta el inicio: $c_1 + c_2 = 2{,}4$ y $c_1 - 2c_2 = 0$, así que $c_1 =$ <Value of="nodeC1" /> y $c_2 =$ <Value of="nodeC2" />.
+4. En $t = 1$, $x = c_1 e^{-1} + c_2 e^{-4} =$ <Value of="nodeX1" />, y el término de $\lambda_2 = -4$ es apenas el <Value of="nodeFastShare" /> de eso. El término rápido casi desapareció; de aquí en adelante el punto se mueve en la dirección de $v_1$.
+
+</WorkedExample>
+
+<Simulation preset="node" />
+
+En <Preset name="node" /> los ocho inicios están sobre una circunferencia. Cada trayectoria se curva hasta correr por la recta de $v_1 = (1, 1)$, la dirección del valor propio más cercano a cero, y entra al origen por ella. Los dos inicios de la diagonal, $(1{,}7;\ 1{,}7)$ y $(-1{,}7;\ -1{,}7)$, ya están sobre esa recta y entran en línea recta.
+
+<Figure id="fast-slow" caption="El inicio seguido del nodo, separado en sus dos términos. Izquierda: x(t) en función del tiempo con sus dos términos, el lento de λ₁ = −1 y el rápido de λ₂ = −4, que hacia t ≈ 1 ya desapareció. Derecha: la trayectoria, que se curva desde su inicio hacia la recta de v₁ = (1, 1) a medida que el término rápido se apaga." />
+
+<KnowledgeCheck id="ls-node-tangent" />
+
+Cuando los dos valores propios son positivos, el mismo dibujo corre hacia atrás: un **nodo inestable**, del que toda solución se aleja sin girar. Cerca del origen las trayectorias salen por la dirección más lenta, la del valor propio más cercano a cero; lejos domina el término rápido, y corren paralelas al otro vector propio.
+
+</ConceptSection>
+
+<Summary>
+
+- Una solución en línea recta $u(t) = e^{\lambda t} v$ existe exactamente cuando $Av = \lambda v$: $\lambda$ es un valor propio y $v$ un vector propio.
+- Los valores propios son las raíces de $\lambda^2 - \tau\lambda + \Delta = 0$, con la traza $\tau = a + d$ y el determinante $\Delta = ad - bc$; su suma es $\tau$ y su producto $\Delta$.
+- Con dos valores propios reales distintos, toda solución es $c_1 e^{\lambda_1 t} v_1 + c_2 e^{\lambda_2 t} v_2$, con $c_1$ y $c_2$ fijados por el inicio.
+- Valores propios de signos opuestos dan una silla: solo la recta del negativo entra, y el origen es inestable.
+- Dos valores propios negativos dan un nodo estable, al que las trayectorias entran en la dirección del vector propio del valor propio más cercano a cero. Dos positivos dan un nodo inestable.
+
+</Summary>

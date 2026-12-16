@@ -40,6 +40,75 @@
     "show": "Show"
   },
   "sims": {
+    "linear-plane": {
+      "title": "Linear systems in the plane",
+      "describe": "Phase portrait of x′ = {a} x + {b} y, y′ = {c} x + {d} y, with the followed solution starting at ({x0}, {y0}). {kind, select, saddle {The origin is a saddle: the eigenvalues {l1} and {l2} have opposite signs, so solutions come in along one straight line and leave along the other.} stable_node {The origin is a stable node: both eigenvalues, {l1} and {l2}, are negative, and every solution goes into it without turning around it.} unstable_node {The origin is an unstable node: both eigenvalues, {l1} and {l2}, are positive, and every solution leaves it without turning around it.} stable_spiral {The origin is a stable spiral: the eigenvalues {re} ± {im}i have a negative real part, so solutions turn around it while closing in.} unstable_spiral {The origin is an unstable spiral: the eigenvalues {re} ± {im}i have a positive real part, so solutions turn around it while moving away.} center {The origin is a center: the eigenvalues ±{im}i are purely imaginary, and every solution goes around a closed ellipse.} other {The determinant is zero: a whole line of points is at rest.}} The run lasts {duration} time units.",
+      "params": {
+        "a": "a, row 1, column 1",
+        "b": "b, row 1, column 2",
+        "c": "c, row 2, column 1",
+        "d": "d, row 2, column 2"
+      },
+      "initial": {
+        "x0": "x₀ of the followed solution",
+        "y0": "y₀ of the followed solution"
+      },
+      "canvas": {
+        "saddle": "saddle",
+        "node": "node",
+        "spiral": "spiral",
+        "stable": "stable"
+      },
+      "presets": {
+        "saddle": "Saddle",
+        "node": "Node",
+        "spiral": "Spiral",
+        "center": "Center"
+      },
+      "layers": {
+        "field": "Vector field",
+        "eigenvectors": "Eigenvector directions"
+      },
+      "kinds": {
+        "saddle": "saddle",
+        "stable-node": "stable node",
+        "unstable-node": "unstable node",
+        "stable-spiral": "stable spiral",
+        "unstable-spiral": "unstable spiral",
+        "center": "center",
+        "singular": "a line of equilibria (Δ = 0)"
+      },
+      "readout": {
+        "title": "Results: theory beside the simulation",
+        "trace": "Trace τ = a + d",
+        "det": "Determinant Δ = ad − bc",
+        "disc": "Discriminant τ² − 4Δ",
+        "discNegative": "negative: complex eigenvalues",
+        "discPositive": "positive: two real eigenvalues",
+        "discZero": "zero: one repeated eigenvalue",
+        "eigenvalues": "Eigenvalues",
+        "repeated": "repeated: the border between nodes and spirals",
+        "kind": "Kind of equilibrium at the origin",
+        "stable": "stable: every solution tends to it",
+        "unstable": "unstable: some solutions move away",
+        "neutral": "neither attracts nor repels",
+        "direction": "Direction of {name} = {lambda}",
+        "directions": "Eigen-directions",
+        "noDirections": "complex eigenvalues: no straight-line solutions",
+        "everyDirection": "A = λI: every direction is one",
+        "periodTheory": "Period 2π/β, theory",
+        "periodMeasured": "Period measured on x(t)",
+        "noOscillation": "real eigenvalues: no oscillation",
+        "tooShort": "the run ({duration}) is too short for two half-turns",
+        "difference": "differs from the theory by {diff}",
+        "rateTheory": "Largest real part of the eigenvalues",
+        "rateMeasured": "Growth rate of |u| measured",
+        "rateNote": "slope of ln|u| over the second half of the run",
+        "noRate": "the followed solution is at the origin",
+        "exact": "Largest difference from the exact solution e^(At) u₀",
+        "exactNote": "relative, over the whole run"
+      }
+    },
     "lorenz": {
       "title": "Lorenz attractor",
       "describe": "The Lorenz system with σ = {sigma}, ρ = {rho} and β = {beta}, started at ({x0}, {y0}, {z0}) and at a second point {separation} away along x. {regime, select, origin {With ρ at most 1 the origin is the only equilibrium, and every trajectory decays to it.} settle {The equilibria C+ and C− are stable: trajectories that come near them are drawn in.} other {All three equilibria are unstable: none of them draws in the trajectories around it.}} After {duration} s the two trajectories are {final} apart{grew, select, yes {: the tiny difference has grown.} other {: the difference has shrunk.}}",
@@ -577,6 +646,28 @@
         },
         "stable": "stable: they attract",
         "unstable": "unstable: they repel"
+      },
+      "damping": {
+        "series": "x(t)",
+        "envelope": "Envelope, proportional to e^(−pt/2)",
+        "critical": "Critical damping, p = 4",
+        "x": "t (s)",
+        "y": "x",
+        "label": "x(t) for ẍ + pẋ + 4x = 0, released from x = 1 at rest, with p = {p}: {kind}.",
+        "control": "Friction p",
+        "repeated": "repeated",
+        "kinds": {
+          "none": "no friction: it swings forever",
+          "under": "it swings while it settles",
+          "critical": "critical damping: just no swing",
+          "over": "overdamped: it creeps back without swinging"
+        },
+        "readout": {
+          "eigenvalues": "Eigenvalues",
+          "kind": "Behavior",
+          "period": "One swing, 2π/β",
+          "rate": "Long-run decay rate, largest Re λ"
+        }
       }
     }
   }

@@ -78,4 +78,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/taylor-polynomials/05-synthesis.es.mdx"),
     },
   },
+  "linear-systems-plane": {
+    "phase-plane": {
+      en: () => import("../../../../../content/learn/linear-systems-plane/01-phase-plane.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-systems-plane/01-phase-plane.es.mdx"),
+    },
+    eigen: {
+      en: () => import("../../../../../content/learn/linear-systems-plane/02-eigen.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-systems-plane/02-eigen.es.mdx"),
+    },
+    complex: {
+      en: () => import("../../../../../content/learn/linear-systems-plane/03-complex.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-systems-plane/03-complex.es.mdx"),
+    },
+    map: {
+      en: () => import("../../../../../content/learn/linear-systems-plane/04-map.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-systems-plane/04-map.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/linear-systems-plane/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-systems-plane/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/linear-systems-plane/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-systems-plane/06-synthesis.es.mdx"),
+    },
+  },
 };

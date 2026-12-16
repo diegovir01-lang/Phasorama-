@@ -260,11 +260,24 @@ export const CATALOG: readonly DisciplineDef[] = [
         slug: { en: "ordinary-differential-equations", es: "ecuaciones-diferenciales-ordinarias" },
         title: { en: "Ordinary differential equations", es: "Ecuaciones diferenciales ordinarias" },
         summary: { en: "Equations whose unknown is a motion: first order, second order and linear systems.", es: "Ecuaciones cuya incógnita es un movimiento: primer orden, segundo orden y sistemas lineales." },
+        intro: {
+          en: "A differential equation gives the rule for how something changes, and asks for the motion that follows it. The course's linear-systems module, open now, starts with the case that underlies all the others: two quantities that drive each other's rates, u̇ = Au, solved completely and drawn as pictures in a plane.",
+          es: "Una ecuación diferencial da la regla de cómo cambia algo y pide el movimiento que la sigue. El módulo de sistemas lineales del curso, ya abierto, empieza por el caso que está debajo de todos los demás: dos cantidades que se impulsan entre sí, u̇ = Au, resuelto por completo y dibujado como figuras en un plano.",
+        },
+        objectives: [
+          { en: "Turn a model into a system of first-order equations and read its phase plane.", es: "Convertir un modelo en un sistema de ecuaciones de primer orden y leer su plano de fase." },
+          { en: "Solve linear systems with eigenvalues and eigenvectors, real or complex.", es: "Resolver sistemas lineales con valores y vectores propios, reales o complejos." },
+          { en: "Predict the long-run behavior without solving, from the trace and the determinant.", es: "Predecir el comportamiento a largo plazo sin resolver, con la traza y el determinante." },
+        ],
+        prerequisites: [
+          { en: "Derivatives, and exponentials e^{λt}.", es: "Derivadas, y exponenciales e^{λt}." },
+          { en: "2×2 matrices and determinants; complex numbers.", es: "Matrices 2×2 y determinantes; números complejos." },
+        ],
         modules: [
           {
             id: "linear-systems",
             title: { en: "Linear systems", es: "Sistemas lineales" },
-            units: [{ id: "linear-systems-plane", title: { en: "Linear systems in the plane", es: "Sistemas lineales en el plano" }, status: "soon" }],
+            units: [{ unit: "linear-systems-plane" }],
           },
         ],
       },

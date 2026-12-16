@@ -1,0 +1,153 @@
+{/* Linear systems in the plane, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<MathematicalDerivation title="Looking for straight-line solutions">
+
+Take the system with the matrix:
+
+$$
+A = \begin{pmatrix} 1 & 1 \\ 4 & 1 \end{pmatrix} .
+$$
+
+Its phase portrait, drawn below, has two straight lines through the origin that stand out: a trajectory that starts on one of them stays on it, moving straight in or straight out. A solution that stays on the line through a fixed vector $v$ has the form $u(t) = s(t)\,v$, and the simplest guess for the factor $s(t)$ is an exponential:
+
+$$
+u(t) = e^{\lambda t}\,v .
+$$
+
+Put it into $\dot u = Au$. The left side is $\lambda e^{\lambda t} v$ and the right side is $e^{\lambda t} A v$. The exponential is never zero, so the guess works exactly when
+
+$$
+A\,v = \lambda\,v .
+$$
+
+<Definition term="Eigenvalue and eigenvector">
+
+A number $\lambda$ is an **eigenvalue** of $A$ when $Av = \lambda v$ for some vector $v \neq 0$, called an **eigenvector** for $\lambda$. Then $u(t) = e^{\lambda t} v$ solves $\dot u = Au$: a straight-line solution, which moves out along $v$ if $\lambda > 0$ and in toward the origin if $\lambda < 0$.
+
+</Definition>
+
+<Figure id="straight-line" caption="Along an eigenvector, Av points the same way as v, so a trajectory that starts on the line stays on it. With λ > 0 it moves out; with λ < 0 it moves in, slowing down as it goes, and reaches the origin only as t → ∞." />
+
+To find the eigenvalues, write $Av = \lambda v$ as $(A - \lambda I)\,v = 0$. A matrix sends a nonzero vector to zero only if its determinant is zero, so $\det(A - \lambda I) = 0$. For a general $2 \times 2$ matrix,
+
+$$
+\begin{aligned}
+\det\begin{pmatrix} a - \lambda & b \\ c & d - \lambda \end{pmatrix} &= (a - \lambda)(d - \lambda) - bc \\
+&= \lambda^2 - (a + d)\,\lambda + (ad - bc) .
+\end{aligned}
+$$
+
+Two combinations of the entries appear, and they will decide everything in this unit: the **trace** $\tau = a + d$ and the **determinant** $\Delta = ad - bc$. The eigenvalues are the roots of the characteristic equation:
+
+$$
+\begin{gathered}
+\hl{\lambda^2 - \tau\,\lambda + \Delta = 0} , \\[6pt]
+\lambda = \frac{\tau \pm \sqrt{\tau^2 - 4\Delta}}{2} .
+\end{gathered}
+$$
+
+Adding and multiplying the two roots gives a useful pair of facts: $\lambda_1 + \lambda_2 = \tau$ and $\lambda_1 \lambda_2 = \Delta$.
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="ls-eigenvector" />
+
+<MathematicalDerivation title="A saddle, solved">
+
+<Steps>
+
+<Step n={1} title="The eigenvalues">
+
+For $A = \begin{pmatrix} 1 & 1 \\ 4 & 1 \end{pmatrix}$, $\tau = 1 + 1 = 2$ and $\Delta = 1 \cdot 1 - 1 \cdot 4 = -3$:
+
+$$
+\begin{gathered}
+\lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1) = 0 , \\[4pt]
+\lambda_1 = 3 , \qquad \lambda_2 = -1 .
+\end{gathered}
+$$
+
+</Step>
+
+<Step n={2} title="The eigenvectors">
+
+For $\lambda_1 = 3$, the first row of $(A - 3I)\,v = 0$ reads $-2v_x + v_y = 0$, so $v_y = 2v_x$, and $v_1 = (1, 2)$ will do. For $\lambda_2 = -1$, the first row of $(A + I)\,v = 0$ reads $2v_x + v_y = 0$, and $v_2 = (1, -2)$. The second rows say the same, because $A - \lambda I$ has determinant zero: its two rows are proportional, so one row is enough.
+
+</Step>
+
+<Step n={3} title="Every solution" figure="saddle-portrait">
+
+By superposition, every combination of the two straight-line solutions is a solution:
+
+$$
+u(t) = c_1\,e^{3t} \begin{pmatrix} 1 \\ 2 \end{pmatrix} + c_2\,e^{-t} \begin{pmatrix} 1 \\ -2 \end{pmatrix} .
+$$
+
+At $t = 0$ it must equal the start, $c_1 v_1 + c_2 v_2 = u_0$: two equations for $c_1$ and $c_2$, with a single solution because $v_1$ and $v_2$ point in different directions. So this formula holds every solution of the system.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Reading the saddle">
+
+The first term grows as $e^{3t}$ and the second dies as $e^{-t}$. A trajectory that starts near the line of $v_2$ first comes in along it, while the second term is still the larger one; then the first term takes over and the trajectory leaves along the line of $v_1$. The trajectories look like hyperbolas around the two lines. Only a start exactly on the line of $v_2$, with $c_1 = 0$, goes into the origin; every other start eventually leaves.
+
+An equilibrium like this one, with eigenvalues of opposite signs, is a **saddle**. It is unstable: starts as close to it as you like move away, unless they lie exactly on one line.
+
+<KnowledgeCheck id="ls-saddle-exit" />
+
+<KeyIdea>
+
+With two different real eigenvalues, every solution is a sum of two straight-line motions,
+
+$$
+u(t) = c_1\,e^{\lambda_1 t}\,v_1 + c_2\,e^{\lambda_2 t}\,v_2 ,
+$$
+
+and as time passes the term with the larger eigenvalue takes over. That eigenvalue, $\lambda_1$, decides where solutions go: if it is positive they leave, along $v_1$; if it is negative everything comes in.
+
+</KeyIdea>
+
+<KnowledgeCheck id="ls-largest-eigenvalue" />
+
+</ConceptSection>
+
+<ConceptSection title="Both eigenvalues negative: a node">
+
+When both eigenvalues are negative, both terms die out and every solution goes into the origin, without turning around it. The equilibrium is a **stable node**. The two terms die at different paces, and that shapes the picture.
+
+<WorkedExample title="A node, term by term">
+
+Take $A = \begin{pmatrix} -2 & 1 \\ 2 & -3 \end{pmatrix}$ and the start <Value of="nodeStart" />.
+
+1. $\tau = -5$ and $\Delta = 6 - 2 = 4$, so $\lambda^2 + 5\lambda + 4 = (\lambda + 1)(\lambda + 4) = 0$: $\lambda_1 = -1$ and $\lambda_2 = -4$.
+2. The eigenvectors are $v_1 = (1, 1)$ and $v_2 = (1, -2)$: check that $Av_1 = -v_1$ and $Av_2 = -4v_2$.
+3. Match the start: $c_1 + c_2 = 2.4$ and $c_1 - 2c_2 = 0$, so $c_1 =$ <Value of="nodeC1" /> and $c_2 =$ <Value of="nodeC2" />.
+4. At $t = 1$, $x = c_1 e^{-1} + c_2 e^{-4} =$ <Value of="nodeX1" />, and the term of $\lambda_2 = -4$ is only <Value of="nodeFastShare" /> of it. The fast term has almost gone; from here on the point moves along $v_1$.
+
+</WorkedExample>
+
+<Simulation preset="node" />
+
+In <Preset name="node" /> the eight starts lie on a circle. Every trajectory bends until it runs along the line of $v_1 = (1, 1)$, the direction of the eigenvalue closer to zero, and enters the origin along it. The two starts on the diagonal, $(1.7, 1.7)$ and $(-1.7, -1.7)$, already lie on that line and come straight in.
+
+<Figure id="fast-slow" caption="The followed start of the node, split into its two terms. Left: x(t) against time with its two terms, the slow one of λ₁ = −1 and the fast one of λ₂ = −4, which is gone by t ≈ 1. Right: the trajectory, which bends from its start onto the line of v₁ = (1, 1) as the fast term dies." />
+
+<KnowledgeCheck id="ls-node-tangent" />
+
+When both eigenvalues are positive, the same picture runs backward: an **unstable node**, which every solution leaves without turning. Near the origin the trajectories leave along the slower direction, the eigenvalue closer to zero; far away the faster term dominates, and they run parallel to the other eigenvector.
+
+</ConceptSection>
+
+<Summary>
+
+- A straight-line solution $u(t) = e^{\lambda t} v$ exists exactly when $Av = \lambda v$: $\lambda$ is an eigenvalue and $v$ an eigenvector.
+- The eigenvalues are the roots of $\lambda^2 - \tau\lambda + \Delta = 0$, with the trace $\tau = a + d$ and the determinant $\Delta = ad - bc$; their sum is $\tau$ and their product $\Delta$.
+- With two different real eigenvalues, every solution is $c_1 e^{\lambda_1 t} v_1 + c_2 e^{\lambda_2 t} v_2$, with $c_1$ and $c_2$ fixed by the start.
+- Eigenvalues of opposite signs make a saddle: only the line of the negative one goes in, and the origin is unstable.
+- Two negative eigenvalues make a stable node, which trajectories enter along the eigenvector of the eigenvalue closer to zero. Two positive ones make an unstable node.
+
+</Summary>

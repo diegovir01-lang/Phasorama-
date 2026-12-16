@@ -1,0 +1,70 @@
+{/* Linear systems in the plane, lesson 6: synthesis and final assessment (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**The unit on one page.**
+
+- Two quantities that change at rates proportional to both form a linear system $\dot u = Au$. A second-order equation $\ddot x + p\dot x + qx = 0$ becomes one with $u = (x, \dot x)$.
+- In the phase plane the state is one moving point, its velocity is $Au$, and trajectories never cross.
+- Straight-line solutions $e^{\lambda t}v$ come from the eigenvalues and eigenvectors of $A$, the roots of $\lambda^2 - \tau\lambda + \Delta = 0$. With two real eigenvalues every solution is a sum of two of them, and the larger eigenvalue takes over.
+- A complex pair $\alpha \pm i\beta$ turns the trajectories at angular frequency $\beta$ inside an envelope $e^{\alpha t}$: spirals, or centers when $\alpha = 0$.
+- The trace and the determinant decide the portrait: saddles below the $\tau$ axis, nodes and spirals above it on either side of the parabola $\tau^2 = 4\Delta$, stable on the left.
+- The origin attracts every solution exactly when $\tau < 0$ and $\Delta > 0$. Away from the borders of the map, a small change of $A$ keeps the type; on them, it can switch it.
+
+</Summary>
+
+<KeyEquations>
+
+The system, its trace and its determinant:
+
+$$
+\begin{gathered}
+\dot u = Au , \qquad A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} , \\[6pt]
+\tau = a + d , \qquad \Delta = ad - bc .
+\end{gathered}
+$$
+
+The eigenvalues, and the general solution when they are real and different:
+
+$$
+\begin{gathered}
+\lambda = \frac{\tau \pm \sqrt{\tau^2 - 4\Delta}}{2} , \\[6pt]
+u(t) = c_1\,e^{\lambda_1 t}\,v_1 + c_2\,e^{\lambda_2 t}\,v_2 .
+\end{gathered}
+$$
+
+The solution when they are complex, $\lambda = \alpha \pm i\beta$, with $N = A - \alpha I$:
+
+$$
+u(t) = e^{\alpha t}\left(\cos\beta t\; u_0 + \frac{\sin\beta t}{\beta}\, N u_0\right) .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **A negative trace makes the origin stable.** The determinant must be positive too: with $\Delta < 0$ the origin is a saddle, whatever the trace.
+- **Complex eigenvalues mean instability.** The imaginary part only makes the trajectories turn; the real part decides whether they close in or move away.
+- **A trajectory can pass through the origin and out the other side.** The origin is an equilibrium: trajectories approach it as $t \to \infty$, or leave it as $t \to -\infty$, but never reach it in a finite time.
+- **The eigenvalue with the largest size decides where solutions go.** The larger one, counting the sign, does: for −1 and −4, it is −1 that sets the direction of arrival and the pace.
+- **A start on the incoming line of a saddle goes in, so the saddle is stable there.** Stability asks about every start nearby, and almost all of them leave.
+- **More friction always brings an oscillator back faster.** In the long run the return is fastest at critical damping, $p = 2\sqrt q$; past it, the slow eigenvalue moves back toward zero.
+- **In a center, bigger orbits take longer.** Every orbit takes $2\pi/\beta$: in a linear system the bigger orbits are the small ones scaled up.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+Near an equilibrium, any smooth system in the plane behaves like its linear part, and the trace–determinant map then names what happens there: that is how the Lorenz unit decided the stability of its equilibria, in three dimensions. But a linear system can never settle on an isolated cycle: its closed orbits come in whole families, as in a center, and an oscillator with negative friction grows forever. The Van der Pol oscillator adds a nonlinear friction, negative for small swings and positive for large ones, and gains a cycle that every trajectory approaches. In three dimensions nonlinearity goes further still, to the chaos of the Lorenz attractor.
+
+<NextUnits />
+
+</ConceptSection>
