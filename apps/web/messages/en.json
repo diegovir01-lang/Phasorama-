@@ -19,26 +19,6 @@
     "noAccount": "No account needed: your progress is saved in this browser.",
     "pricing": "See plans"
   },
-  "proof": {
-    "heading": "Checked, not assumed",
-    "lead": "Every simulation is compared with the theory and with independent reference solutions, automatically, on every change to the code. One example, computed by that same code when this page was built: a {L} pendulum released from rest at {amplitude}.",
-    "rows": {
-      "smallAngle": "Small-angle formula, 2π√(L/g)",
-      "exact": "Exact theory, 4√(L/g)·K(m)",
-      "measured": "Simulation: measured period",
-      "relative": "Difference between the simulation and the exact theory"
-    },
-    "verdict": "The simulation matches the exact theory to {digits} significant figures. At this amplitude, the small-angle formula falls {short} short.",
-    "more": "How we test the pendulum",
-    "figure": {
-      "title": "The angle of the pendulum released at {amplitude}, computed by the simulation",
-      "desc": "The pendulum starts at {amplitude}, swings through the bottom and returns to where it started at {measured}, where the exact theory predicts {exact}. The small-angle formula predicts {smallAngle}.",
-      "sim": "simulation",
-      "axisTime": "t (s)",
-      "axisAngle": "θ (°)"
-    },
-    "caption": "The blue curve is the angle the simulation computes; the circle marks where it returns to its start. The solid line is the period of the exact theory, T, and the dashed orange line that of the small-angle formula, T₀."
-  },
   "portrait": {
     "label": "Phase portrait of the Van der Pol oscillator with mu = 1.5: three trajectories starting at different points all approach the same closed orbit, a limit cycle, around an unstable equilibrium at the origin.",
     "caption": "Van der Pol oscillator: three starting points, one limit cycle. Change μ to reshape it."

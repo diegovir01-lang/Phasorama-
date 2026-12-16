@@ -8,11 +8,9 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { AccountSlot } from "@/components/billing/AccountSlot";
 import { BillingNav } from "@/components/billing/BillingNav";
-import { Proof } from "@/components/home/Proof";
 import { AccessTag } from "@/components/learn/course";
-import { homeProof } from "@/content/home-proof";
 import { billingMode } from "@/lib/billing/mode";
-import { hrefs, labLesson, placeOf, UNITS } from "@/lib/learn/catalog";
+import { hrefs, placeOf, UNITS } from "@/lib/learn/catalog";
 import { billingLegalLive, legalLive } from "@/lib/legal";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -26,9 +24,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const open = mode === "preview" || mode === "public";
   const first = UNITS.find((u) => u.access === "free")!;
   const firstPlace = placeOf(first.id)!;
-  const pendulumPlace = placeOf("simple-pendulum")!;
-  const pendulumLab = labLesson(pendulumPlace.unit)!;
-  const decimal = locale === "es" ? "," : ".";
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8">
@@ -93,8 +88,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <figcaption className="mt-3 text-sm text-muted">{t("portrait.caption")}</figcaption>
           </figure>
         </section>
-
-        <Proof proof={homeProof()} decimal={decimal} labHref={hrefs.lesson(locale, pendulumPlace, pendulumLab)} t={t} />
 
         <section aria-labelledby="learn" className="border-t border-border py-12">
           <div className="flex flex-wrap items-baseline justify-between gap-3">

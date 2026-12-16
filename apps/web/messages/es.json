@@ -19,26 +19,6 @@
     "noAccount": "Sin cuenta: tu progreso se guarda en este navegador.",
     "pricing": "Ver planes"
   },
-  "proof": {
-    "heading": "Comprobado, no supuesto",
-    "lead": "Cada simulación se compara con la teoría y con soluciones de referencia independientes, automáticamente, con cada cambio del código. Un ejemplo, calculado por ese mismo código al construir esta página: un péndulo de {L} soltado desde el reposo a {amplitude}.",
-    "rows": {
-      "smallAngle": "Fórmula de ángulo pequeño, 2π√(L/g)",
-      "exact": "Teoría exacta, 4√(L/g)·K(m)",
-      "measured": "Simulación: período medido",
-      "relative": "Diferencia entre la simulación y la teoría exacta"
-    },
-    "verdict": "La simulación coincide con la teoría exacta en {digits} cifras significativas. A esta amplitud, la fórmula de ángulo pequeño se queda un {short} corta.",
-    "more": "Cómo comprobamos el péndulo",
-    "figure": {
-      "title": "El ángulo del péndulo soltado a {amplitude}, calculado por la simulación",
-      "desc": "El péndulo parte de {amplitude}, pasa por abajo y vuelve a su punto de partida a los {measured}, donde la teoría exacta predice {exact}. La fórmula de ángulo pequeño predice {smallAngle}.",
-      "sim": "simulación",
-      "axisTime": "t (s)",
-      "axisAngle": "θ (°)"
-    },
-    "caption": "La curva azul es el ángulo que calcula la simulación; el círculo marca dónde vuelve a su punto de partida. La línea continua es el período de la teoría exacta, T, y la discontinua naranja el de la fórmula de ángulo pequeño, T₀."
-  },
   "portrait": {
     "label": "Retrato de fase del oscilador de Van der Pol con mu = 1,5: tres trayectorias que parten de puntos distintos se acercan a la misma órbita cerrada, un ciclo límite, alrededor de un equilibrio inestable en el origen.",
     "caption": "Oscilador de Van der Pol: tres puntos de partida, un solo ciclo límite. Cambia μ para deformarlo."
