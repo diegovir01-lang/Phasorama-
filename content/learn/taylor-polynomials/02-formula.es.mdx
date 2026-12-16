@@ -40,31 +40,55 @@ Antes de la siguiente pregunta, prueba con el coseno por tu cuenta: sus derivada
 
 <MathematicalDerivation title="El error: el resto de Lagrange">
 
+<Steps>
+
+<Step n={1} title="Integrar por partes">
+
 Llamemos $R_n(x) = f(x) - T_n(x)$ al error. Para encontrar una fórmula, se parte del teorema fundamental del cálculo, $f(x) = f(a) + \int_a^x f'(t)\,dt$, y se integra por partes, tomando $-(x - t)$ como primitiva de 1 en $t$:
 
 $$
-\int_a^x f'(t)\,dt = \Bigl[-(x - t)\,f'(t)\Bigr]_{t=a}^{t=x} + \int_a^x (x - t)\,f''(t)\,dt = f'(a)\,(x - a) + \int_a^x (x - t)\,f''(t)\,dt .
+\begin{aligned}
+\int_a^x f'(t)\,dt &= \Bigl[-(x - t)\,f'(t)\Bigr]_{t=a}^{t=x} \\[4pt]
+&\quad + \int_a^x (x - t)\,f''(t)\,dt \\[6pt]
+&= \hl{f'(a)\,(x - a)} \\[4pt]
+&\quad + \int_a^x (x - t)\,f''(t)\,dt .
+\end{aligned}
 $$
 
 Aparecieron los dos primeros términos de $T_n$. Integrando por partes otra vez, ahora con $-(x - t)^2/2$ como primitiva de $x - t$, aparece el término siguiente, $f''(a)(x - a)^2/2$. Después de $n$ pasos, si $f$ tiene $n + 1$ derivadas continuas,
 
 $$
-f(x) = T_n(x) + R_n(x), \qquad R_n(x) = \int_a^x f^{(n+1)}(t)\,\frac{(x - t)^n}{n!}\,dt .
+\begin{gathered}
+f(x) = T_n(x) + R_n(x), \\[6pt]
+R_n(x) = \int_a^x f^{(n+1)}(t)\,\hl{\frac{(x - t)^n}{n!}}\,dt .
+\end{gathered}
 $$
+
+</Step>
+
+<Step n={2} title="Sacar la derivada" figure="remainder-xi">
 
 El peso $(x - t)^n/n!$ mantiene un solo signo entre $a$ y $x$, así que el teorema del valor medio para integrales permite sacar $f^{(n+1)}$ de la integral, evaluada en algún punto $\xi$ entre $a$ y $x$. La integral que queda vale $(x - a)^{n+1}/(n+1)!$, y el resultado es la **forma de Lagrange** del resto:
 
 $$
-R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - a)^{n+1} .
+R_n(x) = \frac{\hl{f^{(n+1)}(\xi)}}{(n+1)!}\,(x - a)^{n+1} .
 $$
+
+</Step>
+
+<Step n={3} title="Acotar lo desconocido" figure="lagrange-band">
 
 Se parece al término siguiente del polinomio, salvo que la derivada se toma en un $\xi$ desconocido en lugar de en $a$. Nada dice cuál es $\xi$, así que una cota garantizada reemplaza $|f^{(n+1)}(\xi)|$ por una cota superior $M$ suya en todo el intervalo entre $a$ y $x$:
 
 $$
-|R_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n+1)!} .
+|R_n(x)| \le \frac{\hl{M}\,|x - a|^{n+1}}{(n+1)!} .
 $$
 
 Para $\operatorname{sen} x$ y $\cos x$, $M = 1$ sirve en todos los órdenes, porque ninguna de sus derivadas supera nunca 1 en tamaño.
+
+</Step>
+
+</Steps>
 
 </MathematicalDerivation>
 
@@ -76,6 +100,8 @@ En $x = 0{,}5$, la lección 1 midió el error de $x - x^3/6$: <Value of="sinT3Er
 2. El seno no tiene término en $x^4$, así que el mismo polinomio es también $T_4$. Como $T_4$: $|R_4(0{,}5)| \le 0{,}5^5/5! =$ <Value of="sinBound4" />, casi exactamente el error real.
 
 La cota depende de cómo se describa el polinomio, y conviene usar el orden más alto que lo describe: entonces el primer término que queda fuera fija el tamaño del error.
+
+<Figure id="bound-vs-error" caption="El error real de x − x³/6 y la cota de Lagrange, leída como T₃ y como T₄, en escala logarítmica. Leída como T₄, la cota queda casi sobre el error, en todos los x que se muestran y no solo en 0,5." />
 
 </WorkedExample>
 
@@ -92,6 +118,8 @@ $$
 1. Las derivadas son $f^{(n+1)}(\xi) = (-1)^n\, n!/(1+\xi)^{n+1}$, de mayor tamaño en $\xi = 0$ en el intervalo de $0$ a $1/2$. Al ponerlo en la forma de Lagrange se obtiene la cota de arriba.
 2. Con orden <Value of="nBefore" /> la cota es <Value of="boundBefore" />, todavía no alcanza; con orden <Value of="nNeeded" /> es <Value of="boundAt" />. Así que el orden <Value of="nNeeded" /> basta con seguridad.
 3. El error verdadero con ese orden es <Value of="errorAt" />, un poco menor que la cota: el polinomio da <Value of="tn" /> y $\ln 1{,}5 =$ <Value of="ln15" />, iguales hasta el sexto decimal.
+
+<Figure id="ln-bound-steps" caption="La cota de Lagrange y el error real de Tₙ(1/2) para ln 1,5, orden por orden, en escala logarítmica. Ambos bajan más o menos a la mitad en cada orden. La línea discontinua es el objetivo: el primer orden cuya cota queda debajo basta con seguridad." />
 
 </WorkedExample>
 

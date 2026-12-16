@@ -39,6 +39,7 @@ export {
   orderAt,
   probePoint,
   radius as taylorRadius,
+  singularities as taylorSingularities,
   taylor,
   taylorLayout,
   taylorValue,

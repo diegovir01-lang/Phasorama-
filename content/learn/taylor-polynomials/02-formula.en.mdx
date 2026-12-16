@@ -40,31 +40,55 @@ Before the next question, try the cosine on your own: its derivatives repeat eve
 
 <MathematicalDerivation title="The error: Lagrange's remainder">
 
+<Steps>
+
+<Step n={1} title="Integrate by parts">
+
 Call the error $R_n(x) = f(x) - T_n(x)$. To find a formula for it, start from the fundamental theorem of calculus, $f(x) = f(a) + \int_a^x f'(t)\,dt$, and integrate by parts, taking $-(x - t)$ as the antiderivative of 1 in $t$:
 
 $$
-\int_a^x f'(t)\,dt = \Bigl[-(x - t)\,f'(t)\Bigr]_{t=a}^{t=x} + \int_a^x (x - t)\,f''(t)\,dt = f'(a)\,(x - a) + \int_a^x (x - t)\,f''(t)\,dt .
+\begin{aligned}
+\int_a^x f'(t)\,dt &= \Bigl[-(x - t)\,f'(t)\Bigr]_{t=a}^{t=x} \\[4pt]
+&\quad + \int_a^x (x - t)\,f''(t)\,dt \\[6pt]
+&= \hl{f'(a)\,(x - a)} \\[4pt]
+&\quad + \int_a^x (x - t)\,f''(t)\,dt .
+\end{aligned}
 $$
 
 The first two terms of $T_n$ have appeared. Integrate by parts again, now with $-(x - t)^2/2$ as the antiderivative of $x - t$, and the next term, $f''(a)(x - a)^2/2$, appears. After $n$ steps, if $f$ has $n + 1$ continuous derivatives,
 
 $$
-f(x) = T_n(x) + R_n(x), \qquad R_n(x) = \int_a^x f^{(n+1)}(t)\,\frac{(x - t)^n}{n!}\,dt .
+\begin{gathered}
+f(x) = T_n(x) + R_n(x), \\[6pt]
+R_n(x) = \int_a^x f^{(n+1)}(t)\,\hl{\frac{(x - t)^n}{n!}}\,dt .
+\end{gathered}
 $$
+
+</Step>
+
+<Step n={2} title="Take the derivative out" figure="remainder-xi">
 
 The weight $(x - t)^n/n!$ keeps one sign between $a$ and $x$, so the mean value theorem for integrals lets $f^{(n+1)}$ come out of the integral, evaluated at some point $\xi$ between $a$ and $x$. The integral that is left equals $(x - a)^{n+1}/(n+1)!$, and the result is **Lagrange's form** of the remainder:
 
 $$
-R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - a)^{n+1} .
+R_n(x) = \frac{\hl{f^{(n+1)}(\xi)}}{(n+1)!}\,(x - a)^{n+1} .
 $$
+
+</Step>
+
+<Step n={3} title="Bound what is unknown" figure="lagrange-band">
 
 It looks like the next term of the polynomial, except that the derivative is taken at an unknown $\xi$ instead of at $a$. Nothing says which $\xi$, so a guaranteed bound replaces $|f^{(n+1)}(\xi)|$ by an upper bound $M$ for it on the whole interval between $a$ and $x$:
 
 $$
-|R_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n+1)!} .
+|R_n(x)| \le \frac{\hl{M}\,|x - a|^{n+1}}{(n+1)!} .
 $$
 
 For $\sin x$ and $\cos x$, $M = 1$ works at every order, since none of their derivatives is ever larger than 1 in size.
+
+</Step>
+
+</Steps>
 
 </MathematicalDerivation>
 
@@ -76,6 +100,8 @@ At $x = 0.5$, lesson 1 measured the error of $x - x^3/6$ as <Value of="sinT3Erro
 2. The sine has no $x^4$ term, so the same polynomial is also $T_4$. As $T_4$: $|R_4(0.5)| \le 0.5^5/5! =$ <Value of="sinBound4" />, almost exactly the real error.
 
 The bound depends on how the polynomial is described, and it pays to use the highest order that describes it: the first term left out then sets the size of the error.
+
+<Figure id="bound-vs-error" caption="The true error of x − x³/6 and Lagrange's bound, read as T₃ and as T₄, on a logarithmic scale. Read as T₄, the bound lies almost on the error, at every x shown and not only at 0.5." />
 
 </WorkedExample>
 
@@ -92,6 +118,8 @@ $$
 1. The derivatives are $f^{(n+1)}(\xi) = (-1)^n\, n!/(1+\xi)^{n+1}$, largest in size at $\xi = 0$ on the interval from $0$ to $1/2$. Put that into Lagrange's form to get the bound above.
 2. At order <Value of="nBefore" /> the bound is <Value of="boundBefore" />, not yet enough; at order <Value of="nNeeded" /> it is <Value of="boundAt" />. So order <Value of="nNeeded" /> is guaranteed to do.
 3. The true error at that order is <Value of="errorAt" />, a little below the bound: the polynomial gives <Value of="tn" /> and $\ln 1.5 =$ <Value of="ln15" />, the same to six decimals.
+
+<Figure id="ln-bound-steps" caption="Lagrange's bound and the true error of Tₙ(1/2) for ln 1.5, order by order, on a logarithmic scale. Both fall by about half at each order. The dashed line is the target: the first order whose bound is below it is guaranteed to do." />
 
 </WorkedExample>
 

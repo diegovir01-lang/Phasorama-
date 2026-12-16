@@ -36,9 +36,6 @@ const attrs = (src: string, tag: string, attr: string) =>
 /** The sequence of block components a lesson uses, with their ids: both languages must have the same. */
 const skeleton = (src: string) => [...src.matchAll(/<([A-Z][A-Za-z]*)\b([^>]*?)\/?>/g)].map((m) => `${m[1]}${/\s(?:id|of|preset|name|n|after)=("[^"]*"|\{[^}]*\})/.exec(m[2]!)?.[0] ?? ""}`);
 
-/** Units whose lessons keep the rhythm below (ADR-033); the rest are being redrawn. */
-const PACED = new Set(["simple-pendulum", "lorenz-attractor"]);
-
 /**
  * The runs of prose in a lesson: consecutive paragraphs and lists with no figure, graph, question, example,
  * simulation, table or illustrated derivation step between them. Display equations neither count nor break a
@@ -255,7 +252,7 @@ describe("lesson files", () => {
       });
     });
 
-    it.runIf(PACED.has(unit.id))(`${unit.id}: no more than three paragraphs in a row without a figure, a question or an example`, () => {
+    it(`${unit.id}: no more than three paragraphs in a row without a figure, a question or an example`, () => {
       unit.lessons.forEach((lesson, i) => {
         for (const locale of LOCALES) {
           for (const run of proseRuns(source(unit, i, locale))) expect.soft(run.length, `${locale} ${lesson.id}: ${run.start}`).toBeLessThanOrEqual(3);

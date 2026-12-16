@@ -1,7 +1,4 @@
-import "@fontsource/atkinson-hyperlegible/400.css";
-import "@fontsource/atkinson-hyperlegible/700.css";
-import "@fontsource/dm-mono/400.css";
-import "@fontsource/unbounded/600.css";
+import "../site-fonts.css";
 import "../globals.css";
 
 import type { Metadata } from "next";
@@ -10,9 +7,11 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
 import { routing } from "@/i18n/routing";
 import { ANALYTICS_DOMAIN, ANALYTICS_SCRIPT, analyticsWebsiteId } from "@/lib/analytics";
 import { robotsFor, SITE_URL } from "@/lib/site";
+import { SITE_FONT_DIR, SITE_FONTS } from "@/lib/site-fonts";
 
 const ANALYTICS_ID = analyticsWebsiteId({
   NEXT_PUBLIC_ANALYTICS_WEBSITE_ID: process.env.NEXT_PUBLIC_ANALYTICS_WEBSITE_ID,
@@ -48,6 +47,8 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  // The text's fonts arrive with the page instead of after it, so no paragraph rewraps (site-fonts.ts).
+  for (const { file } of SITE_FONTS.filter((f) => f.preload)) preload(`${SITE_FONT_DIR}/${file}`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   // The browser gets only the texts its interactive parts use; everything else is rendered on the server.
   // Pages with their own client texts (pricing, account) add them with a provider of their own.
   const messages = await getMessages();

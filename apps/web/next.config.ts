@@ -7,6 +7,7 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { KATEX_FONT_DIR, KATEX_PRELOAD_FONTS } from "./src/lib/learn/katex-fonts";
 import { KATEX_MACROS } from "./src/lib/learn/katex-macros";
+import { SITE_FONT_DIR, SITE_FONTS } from "./src/lib/site-fonts";
 
 /** The one KaTeX of the repository (pnpm-workspace.yaml): the lessons' math, the questions' and the stylesheet. */
 const KATEX_VERSION = (createRequire(import.meta.url)("katex/package.json") as { version: string }).version;
@@ -17,6 +18,12 @@ const katexFonts = join(dirname(createRequire(import.meta.url).resolve("katex/pa
 const publicFonts = fileURLToPath(new URL(`./public${KATEX_FONT_DIR}/`, import.meta.url));
 mkdirSync(publicFonts, { recursive: true });
 for (const font of KATEX_PRELOAD_FONTS) copyFileSync(join(katexFonts, font), join(publicFonts, font));
+
+// The site's own fonts (src/lib/site-fonts.ts), copied the same way from the Fontsource packages they come from.
+// public/fonts/site is not committed either.
+const siteFonts = fileURLToPath(new URL(`./public${SITE_FONT_DIR}/`, import.meta.url));
+mkdirSync(siteFonts, { recursive: true });
+for (const { pkg, file } of SITE_FONTS) copyFileSync(join(dirname(createRequire(import.meta.url).resolve(`${pkg}/package.json`)), "files", file), join(siteFonts, file));
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },

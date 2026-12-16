@@ -12,6 +12,8 @@ $$
 
 When $|x| < 1$ the terms end up shrinking at least as fast as those of a geometric series with ratio below 1, and the series converges. When $|x| > 1$ they grow, and it diverges. This is the ratio test.
 
+<Figure id="term-ratio" caption="The size of the terms of the series of ln(1 + x) for three values of |x|. Inside the interval they shrink, more slowly the closer |x| is to 1. Outside, at |x| = 1.1, they shrink for a while and then grow without end, because their ratio tends to |x|." />
+
 <Definition term="Radius of convergence">
 
 Every power series $\sum c_k\,(x - a)^k$ has a **radius of convergence** $R$, which may be 0 or infinite: the series converges for $|x - a| < R$ and diverges for $|x - a| > R$. The values of $x$ from $a - R$ to $a + R$ form the **interval of convergence**. At its two ends anything can happen, and each end has to be checked on its own.
@@ -19,6 +21,8 @@ Every power series $\sum c_k\,(x - a)^k$ has a **radius of convergence** $R$, wh
 </Definition>
 
 For $\ln(1+x)$ about 0, $R = 1$. At $x = 1$ the series is $1 - 1/2 + 1/3 - \cdots$, which converges to $\ln 2 =$ <Value of="ln2" />, but slowly: twenty terms give <Value of="lnAtOne20" />. At $x = -1$ it is minus the harmonic series, which diverges, as $\ln 0$ suggests.
+
+<Figure id="interval-ends" caption="The two ends of the interval of convergence of ln(1 + x), each with an answer of its own: at x = 1 the partial sums close in on ln 2, and at x = −1 they fall without end." />
 
 </ConceptSection>
 
@@ -48,15 +52,30 @@ A complex number is $z = u + iv$, with $u$ and $v$ real and $i^2 = -1$. It is dr
 
 <MathematicalDerivation title="The radius is a distance in the complex plane">
 
+<Steps>
+
+<Step n={1} title="Let the series take complex values">
+
 A power series uses nothing but additions and multiplications, so it makes sense for a complex $z$ as well: $\sum c_k\,(z - a)^k$. The ratio test above only used the size $|z - a|$, so the series converges at every point of the disc $|z - a| < R$ and diverges outside it. The interval of convergence is the slice of that disc along the real line.
+
+</Step>
+
+<Step n={2} title="Find where arctan's series must stop" figure="complex-disk">
 
 Now write the derivative of the arctangent as a geometric series in $-x^2$,
 
 $$
-\frac{1}{1 + x^2} = 1 - x^2 + x^4 - x^6 + \cdots ,
+\begin{aligned}
+\frac{1}{1 + x^2} &= \frac{1}{1 - (\hl{-x^2})} \\[6pt]
+&= 1 - x^2 + x^4 - x^6 + \cdots ,
+\end{aligned}
 $$
 
 and integrate term by term: that gives the series of $\arctan x$. Over the complex numbers, $1/(1 + z^2)$ becomes infinite at $z = \pm i$, where $z^2 = -1$. The sum of a power series is finite and smooth everywhere inside its disc, so it cannot follow $1/(1 + z^2)$ up to those points: the radius is at most their distance from 0, which is 1. And for $|z| < 1$ the geometric series does converge, so $R = 1$ exactly.
+
+</Step>
+
+<Step n={3} title="Measure the distance" figure="nearest-singularity">
 
 The same holds for every function in this unit: **the radius of convergence is the distance from the center to the nearest singularity**, the nearest point of the complex plane where the function stops being analytic, typically because it, or one of its derivatives, becomes infinite there.
 
@@ -64,6 +83,10 @@ The same holds for every function in this unit: **the radius of convergence is t
 - $1/(1 - x)$: it is at $1$, so $R = |1 - a|$.
 - $\arctan x$: they are at $\pm i$, so $R = |a - i| = \sqrt{1 + a^2}$.
 - $\sin x$, $\cos x$ and $e^x$ have no singularity at all: their series converge for every $x$.
+
+</Step>
+
+</Steps>
 
 </MathematicalDerivation>
 
@@ -87,6 +110,8 @@ $$
 
 Left of $x = -1/2$ the fraction $|x|/(1+x)$ is larger than 1, and the bound grows with the order, although the series converges all the way to $-1$. The bound is still true; it is just useless there, because it charges every point with the worst derivative on the interval. Proving convergence there takes another form of the remainder, Cauchy's. Experiment 3 of the laboratory puts numbers on it.
 
+<Figure id="pessimistic-bound" caption="Lagrange's bound and the true error for ln(1 + x) about 0 at x = −0.6, on a logarithmic scale. The series converges there, and the error shrinks at every order; the bound, which charges each order with the worst derivative on the interval, grows." />
+
 </ConceptSection>
 
 <ConceptSection title="Smooth is not enough">
@@ -98,6 +123,8 @@ g(x) = e^{-1/x^2} \quad (x \neq 0), \qquad g(0) = 0,
 $$
 
 is smooth on the whole real line, and every one of its derivatives at 0 is 0, because it approaches 0 faster than any power of $x$. Its Taylor series about 0 is $0 + 0x + 0x^2 + \cdots$, which converges for every $x$: to 0, not to $g$. In the complex plane the culprit shows itself. Along the imaginary axis, $z = iy$, the function becomes $e^{1/y^2}$, which explodes as $y \to 0$. A function that equals its Taylor series near every point is called **analytic**; $g$ is smooth but not analytic at 0.
+
+<Figure id="flat-function" caption="A smooth function whose Taylor series about 0 converges everywhere, but to the wrong function. Near 0, g is flatter than any power of x, so every one of its derivatives there is 0." />
 
 </ConceptSection>
 

@@ -1,7 +1,4 @@
-import "@fontsource/atkinson-hyperlegible/400.css";
-import "@fontsource/atkinson-hyperlegible/700.css";
-import "@fontsource/dm-mono/400.css";
-import "@fontsource/unbounded/600.css";
+import "../site-fonts.css";
 import "../globals.css";
 
 import type { Metadata } from "next";

@@ -1,5 +1,5 @@
-import { ellipticK } from "@phasorama/sim-core";
-import { energy, lorenzDerivative, lorenzJacobian, swingPeriod } from "@phasorama/sims";
+import { ellipticK, formatFixed, formatScientific } from "@phasorama/sim-core";
+import { energy, lorenzDerivative, lorenzJacobian, swingPeriod, taylorCoefficients } from "@phasorama/sims";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -38,7 +38,24 @@ import {
   spread,
   transient,
 } from "../src/components/learn/figures/lorenz-data";
-import { UNIT_VALUES } from "../src/content/learn/values";
+import {
+  atanPoles,
+  boundVsError,
+  digitsPerTerm,
+  flat,
+  lagrangeBand,
+  lnSteps,
+  MATCH,
+  nearestSingularities,
+  partialSums,
+  pessimistic,
+  polynomial,
+  powerDerivative,
+  remainderXi,
+  tangentZoom,
+  termSizes,
+} from "../src/components/learn/figures/taylor-data";
+import { LN_TARGET, UNIT_VALUES } from "../src/content/learn/values";
 import { LOCALES } from "../src/lib/learn/model";
 
 /**
@@ -301,5 +318,165 @@ describe("Lorenz figures agree with the lessons' equations", () => {
     expect(fit.ln[0]).toBeCloseTo(Math.log(1e-9), 6);
     expect(-fit.ln[0]! / lorenzNumbers.rate!).toBeCloseTo((9 * Math.LN10) / lorenzNumbers.rate!, 6);
     expect(lorenzNumbers.horizon6).toBeCloseTo((6 * Math.LN10) / fit.slope, 10);
+  });
+});
+
+describe("Taylor figures agree with the lessons' equations", () => {
+  const { text } = UNIT_VALUES["taylor-polynomials"]!(".");
+  const factorial = (k: number): number => (k <= 1 ? 1 : k * factorial(k - 1));
+
+  it("tangent-zoom: the gap at the edge is w − sin w, and each fourfold zoom shrinks it, against the window, more than tenfold", () => {
+    const views = tangentZoom();
+    for (const v of views) expect(v.gap).toBeCloseTo(v.w - Math.sin(v.w), 14);
+    for (let i = 1; i < views.length; i++) {
+      expect(views[i - 1]!.w / views[i]!.w).toBe(4);
+      const shrink = views[i - 1]!.relative / views[i]!.relative;
+      // The gap goes as w³/6, so the gap per window width as w²: the factor tends to 16 from below.
+      expect(shrink).toBeGreaterThan(10);
+      expect(shrink).toBeLessThan(16);
+    }
+  });
+
+  it("derivative-matching: Tₙ of eˣ about 0 has the value and the first n derivatives of eˣ there, and not the next", () => {
+    for (const n of MATCH.orders) {
+      const c = taylorCoefficients(MATCH.fn, MATCH.a, n + 1);
+      // p^(k)(0) = k! c_k, and every derivative of eˣ at 0 is 1.
+      for (let k = 0; k <= n; k++) expect(factorial(k) * c[k]!).toBeCloseTo(1, 14);
+      const t = polynomial(MATCH.fn, MATCH.a, n);
+      // Tₙ stops at degree n: its (n + 1)-th finite difference vanishes, while eˣ's does not.
+      const h = 0.25;
+      const diff = (f: (x: number) => number) => Array.from({ length: n + 2 }, (_, j) => (j % 2 ? -1 : 1) * f((n + 1 - j) * h) * (factorial(n + 1) / (factorial(j) * factorial(n + 1 - j)))).reduce((a, b) => a + b, 0);
+      expect(Math.abs(diff(t))).toBeLessThan(1e-12);
+      expect(diff(Math.exp)).toBeGreaterThan(1e-3);
+    }
+  });
+
+  it("factorial-diagonal: at x = a, the j-th derivative of (x − a)ᵏ is k! when j = k and 0 otherwise", () => {
+    for (let k = 0; k <= 6; k++)
+      for (let j = 0; j <= 6; j++) {
+        const { coefficient, power } = powerDerivative(k, j);
+        if (j <= k) expect(coefficient).toBe(factorial(k) / factorial(k - j));
+        expect(power === 0 ? coefficient : 0, `k = ${k}, j = ${j}`).toBe(j === k ? factorial(k) : 0);
+      }
+  });
+
+  it("digits-per-term: the errors of sin x's polynomials at 0.5, and each new term adds more digits than the last", () => {
+    const d = digitsPerTerm();
+    expect(d.errors[0]).toBeCloseTo(0.5 - Math.sin(0.5), 15);
+    expect(d.errors[1]).toBeCloseTo(Math.abs(Math.sin(0.5) - (0.5 - 0.5 ** 3 / 6)), 15);
+    // Past the first terms the error is the first term left out, to within a few percent.
+    d.orders.forEach((n, i) => expect(d.errors[i]! / (0.5 ** (n + 2) / factorial(n + 2))).toBeCloseTo(1, 1));
+    for (let i = 1; i < d.gains.length; i++) expect(d.gains[i]).toBeGreaterThan(d.gains[i - 1]!);
+  });
+
+  it("remainder-xi: R₂(1) for eˣ is the integral of eᵗ(1 − t)²/2!, and its weighted mean is e^ξ with ξ between a and x", () => {
+    const r = remainderXi();
+    expect(r.remainder).toBeCloseTo(Math.E - 2.5, 14);
+    expect(simpson((t) => Math.exp(t) * r.weight(t), 0, 1)).toBeCloseTo(r.remainder, 12);
+    expect(simpson(r.weight, 0, 1)).toBeCloseTo(r.weightArea, 12);
+    expect(r.weightArea).toBeCloseTo(1 / 6, 15);
+    expect(Math.exp(r.xi)).toBeCloseTo(r.mean, 14);
+    // The weight is heaviest near a, so ξ sits in the half of the interval next to it.
+    expect(r.xi).toBeGreaterThan(0);
+    expect(r.xi).toBeLessThan(0.5);
+  });
+
+  it("lagrange-band: the error of eˣ's T₂ never leaves ±M|x|³/3!, with M = 1 left of 0 and M = eˣ right of it", () => {
+    for (const q of lagrangeBand()) {
+      expect(q.error).toBeCloseTo(Math.exp(q.x) - (1 + q.x + q.x ** 2 / 2), 14);
+      expect(q.bound).toBeCloseTo(((q.x < 0 ? 1 : Math.exp(q.x)) * Math.abs(q.x) ** 3) / 6, 14);
+      expect(Math.abs(q.error)).toBeLessThanOrEqual(q.bound);
+    }
+  });
+
+  it("bound-vs-error: read as T₄ the bound sits just above the error; read as T₃ it is ten times higher at x = 0.5", () => {
+    for (const q of boundVsError(0.04, 1.6)) {
+      expect(q.asT3).toBeCloseTo(q.x ** 4 / 24, 15);
+      expect(q.asT4).toBeCloseTo(q.x ** 5 / 120, 15);
+      expect(q.error).toBeLessThanOrEqual(q.asT4);
+      expect(q.error / q.asT4).toBeGreaterThan(0.93);
+      expect(q.asT4).toBeLessThan(q.asT3);
+    }
+    const at = boundVsError(0.5, 0.5, 1)[0]!;
+    expect(at.asT3 / at.asT4).toBeCloseTo(10, 12);
+    expect(formatScientific(at.error, 2, ".")).toBe(text.sinT3Error);
+  });
+
+  it("ln-bound-steps: the bound is (1/2)ⁿ⁺¹/(n + 1), the first order under the target is the lesson's, and the error stays below the bound", () => {
+    const { rows, needed } = lnSteps(LN_TARGET);
+    for (const r of rows) {
+      expect(r.bound).toBeCloseTo(0.5 ** (r.n + 1) / (r.n + 1), 15);
+      expect(r.error).toBeLessThanOrEqual(r.bound);
+    }
+    expect(String(needed)).toBe(text.nNeeded);
+    expect(rows[needed]!.bound).toBeLessThanOrEqual(LN_TARGET);
+    expect(rows[needed - 1]!.bound).toBeGreaterThan(LN_TARGET);
+    expect(formatScientific(rows[needed]!.error, 1, ".")).toBe(text.errorAt);
+  });
+
+  it("term-ratio: the k-th term is |x|ᵏ/k, consecutive terms keep a ratio that tends to |x|, and at 1.1 they turn and grow", () => {
+    for (const x of [0.7, 0.95, 1.1]) {
+      const sizes = termSizes(x);
+      sizes.forEach((t) => expect(t.size / (x ** t.k / t.k)).toBeCloseTo(1, 12));
+      expect(sizes[39]!.size / sizes[38]!.size).toBeCloseTo((x * 39) / 40, 12);
+    }
+    const out = termSizes(1.1);
+    const smallest = out.reduce((a, t) => (t.size < a.size ? t : a));
+    // |x|ᵏ/k is smallest near k = 1/ln|x|.
+    expect(Math.abs(smallest.k - 1 / Math.log(1.1))).toBeLessThan(1);
+    expect(out.at(-1)!.size).toBeGreaterThan(3 * smallest.size);
+  });
+
+  it("interval-ends: at x = 1 the sums close in on ln 2, twenty giving the lesson's number; at x = −1 they are minus the harmonic sums", () => {
+    const right = partialSums(1);
+    right.forEach((r) => expect(Math.abs(r.sum - Math.LN2)).toBeLessThanOrEqual(1 / (r.n + 1)));
+    expect(formatFixed(right[19]!.sum, 6, ".")).toBe(text.lnAtOne20);
+    let harmonic = 0;
+    for (const r of partialSums(-1)) {
+      harmonic += 1 / r.n;
+      expect(r.sum).toBeCloseTo(-harmonic, 12);
+    }
+  });
+
+  it("complex-disk and nearest-singularity: each radius is the distance to the nearest singularity, and the coefficients agree", () => {
+    const { poles, radius } = atanPoles();
+    expect(poles.map((s) => Math.hypot(s.re, s.im))).toEqual([1, 1]);
+    expect(radius).toBe(1);
+    const a = 0.5;
+    const expected = { ln1p: 1 + a, geometric: 1 - a, atan: Math.sqrt(1 + a * a) };
+    for (const { fn, radius: r, singularities } of nearestSingularities(a)) {
+      expect(r).toBeCloseTo(expected[fn], 15);
+      expect(Math.min(...singularities.map((s) => Math.hypot(s.re - a, s.im)))).toBeCloseTo(r, 15);
+      // Cauchy–Hadamard: 1/R is the limit superior of |c_k|^(1/k).
+      const c = taylorCoefficients(fn, a, 400);
+      let root = 0;
+      for (let k = 380; k <= 400; k++) root = Math.max(root, Math.abs(c[k]!) ** (1 / k));
+      expect(1 / root / r).toBeGreaterThan(0.97);
+      expect(1 / root / r).toBeLessThan(1.03);
+    }
+  });
+
+  it("pessimistic-bound: at x = −0.6 the bound is 1.5ⁿ⁺¹/(n + 1) and grows, while the true error shrinks at every order", () => {
+    const rows = pessimistic();
+    rows.forEach((r) => expect(r.bound / (1.5 ** (r.n + 1) / (r.n + 1))).toBeCloseTo(1, 12));
+    // 1.5ⁿ⁺¹/(n + 1) is flat from n = 1 to 2 and grows from then on.
+    expect(rows[2]!.bound).toBeCloseTo(rows[1]!.bound, 14);
+    for (let n = 3; n < rows.length; n++) expect(rows[n]!.bound).toBeGreaterThan(rows[n - 1]!.bound);
+    for (let n = 1; n < rows.length; n++) expect(rows[n]!.error).toBeLessThan(rows[n - 1]!.error);
+    expect(formatFixed(rows[20]!.bound, 0, ".")).toBe(text.farBound);
+    expect(formatScientific(rows[20]!.error, 1, ".")).toBe(text.farError);
+  });
+
+  it("flat-function: g is 0 at 0 with flat derivatives, and near 0 it falls below x², x⁶ and x¹⁰", () => {
+    expect(flat(0)).toBe(0);
+    // Difference quotients of every low order vanish at 0: g(h)/hᵐ → 0.
+    for (const m of [1, 2, 5, 10, 20]) expect(flat(0.05) / 0.05 ** m).toBeLessThan(1e-100);
+    for (const m of [2, 6, 10]) expect(flat(0.15)).toBeLessThan(0.15 ** m);
+    expect(flat(-1.3)).toBeCloseTo(flat(1.3), 15);
+  });
+
+  it("cover: sin x's polynomials about 0 have only odd powers, with coefficients (−1)ᵏ/(2k + 1)!", () => {
+    const c = taylorCoefficients("sin", 0, 15);
+    for (let k = 0; k <= 15; k++) expect(c[k]).toBeCloseTo(k % 2 ? (-1) ** ((k - 1) / 2) / factorial(k) : 0, 15);
   });
 });

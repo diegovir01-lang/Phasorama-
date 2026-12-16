@@ -2,13 +2,16 @@
 
 <ConceptSection title="Por qué polinomios">
 
-Un polinomio no necesita más que sumas y multiplicaciones. Escrito en forma anidada, que es la regla de Horner,
+Un polinomio no necesita más que sumas y multiplicaciones, como deja ver su forma anidada, la regla de Horner:
 
 $$
-c_0 + c_1 x + c_2 x^2 + c_3 x^3 = c_0 + x\,\bigl(c_1 + x\,(c_2 + x\,c_3)\bigr),
+\begin{gathered}
+c_0 + c_1 x + c_2 x^2 + c_3 x^3 \\[4pt]
+= c_0 + x\,\bigl(c_1 + x\,(c_2 + x\,c_3)\bigr) .
+\end{gathered}
 $$
 
-un polinomio de grado $n$ cuesta $n$ multiplicaciones y $n$ sumas. Funciones como $\operatorname{sen} x$, $e^x$ o $\ln x$ no tienen una receta así. Las bibliotecas matemáticas las evalúan reduciendo primero el argumento a un intervalo pequeño (para el seno, con su periodicidad y sus simetrías) y evaluando luego en ese intervalo un polinomio elegido con cuidado, o un cociente de dos. La física hace lo mismo a mano: cerca de $\theta = 0$ reemplaza $\operatorname{sen}\theta$ por $\theta$, y la ecuación del péndulo pasa a ser una que se puede resolver.
+Un polinomio de grado $n$ cuesta $n$ multiplicaciones y $n$ sumas. Funciones como $\operatorname{sen} x$, $e^x$ o $\ln x$ no tienen una receta así. Las bibliotecas matemáticas las evalúan reduciendo primero el argumento a un intervalo pequeño (para el seno, con su periodicidad y sus simetrías) y evaluando luego en ese intervalo un polinomio elegido con cuidado, o un cociente de dos. La física hace lo mismo a mano: cerca de $\theta = 0$ reemplaza $\operatorname{sen}\theta$ por $\theta$, y la ecuación del péndulo pasa a ser una que se puede resolver.
 
 Esta unidad se hace tres preguntas: cómo elegir el polinomio, qué tan grande es el error que comete y hasta qué distancia del punto elegido se puede confiar en él.
 
@@ -22,6 +25,8 @@ $$
 T_1(x) = f(a) + f'(a)\,(x - a) .
 $$
 
+<Figure id="tangent-zoom" caption="sen x y su recta tangente en 0, y = x, en ventanas cada una cuatro veces más estrecha que la anterior. Cada ampliación por cuatro reduce más de diez veces la separación en el borde, medida respecto de la ventana: lo bastante cerca del punto, una curva suave no se distingue de su tangente." />
+
 Para $\operatorname{sen} x$ alrededor de $a = 0$: $\operatorname{sen} 0 = 0$ y la pendiente es $\cos 0 = 1$, así que $T_1(x) = x$, la aproximación de ángulos pequeños del péndulo. En $x = 0{,}5$ da $0{,}5$, mientras que $\operatorname{sen} 0{,}5 =$ <Value of="sinHalf" />: un error de <Value of="sinT1Error" />.
 
 </ConceptSection>
@@ -30,28 +35,49 @@ Para $\operatorname{sen} x$ alrededor de $a = 0$: $\operatorname{sen} 0 = 0$ y l
 
 <MathematicalDerivation title="Igualar más derivadas">
 
+<Steps>
+
+<Step n={1} title="Pedir más derivadas" figure="derivative-matching">
+
 La recta tangente tiene el valor correcto y la pendiente correcta en $a$, pero no la curvatura correcta. Así que pidamos más: un polinomio de grado $n$ que coincida con $f$ en $a$ en su valor y en sus primeras $n$ derivadas. Escrito en potencias de $x - a$,
 
 $$
-p(x) = c_0 + c_1 (x - a) + c_2 (x - a)^2 + \cdots + c_n (x - a)^n .
+\begin{aligned}
+p(x) = {}& c_0 + c_1 (x - a) \\[4pt]
+&+ \hl{c_2 (x - a)^2 + \cdots + c_n (x - a)^n} .
+\end{aligned}
 $$
+
+</Step>
+
+<Step n={2} title="Derivar y luego poner x = a" figure="factorial-diagonal">
 
 En $x = a$ todas las potencias se anulan salvo la constante, así que $p(a) = c_0$. Derivando una vez, $p'(x) = c_1 + 2c_2(x - a) + 3c_3(x - a)^2 + \cdots$, y en $a$ solo queda $c_1$. Derivando otra vez, $p''(a) = 2c_2$. En general, derivar $(x - a)^k$ exactamente $k$ veces deja la constante $k!$, mientras que las potencias menores ya se anularon y las mayores todavía llevan un factor $x - a$:
 
 $$
-p^{(k)}(a) = k!\,c_k .
+p^{(k)}(a) = \hl{k!}\,c_k .
 $$
+
+</Step>
+
+<Step n={3} title="Fijar los coeficientes">
 
 Pedir $p^{(k)}(a) = f^{(k)}(a)$ para $k = 0, 1, \ldots, n$ fija todos los coeficientes, $c_k = f^{(k)}(a)/k!$. El resultado es el **polinomio de Taylor de orden $n$** de $f$ alrededor de $a$:
 
 $$
 \begin{aligned}
-T_n(x) &= \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x - a)^k \\[4pt]
-&= f(a) + f'(a)\,(x - a) + \frac{f''(a)}{2!}\,(x - a)^2 + \cdots + \frac{f^{(n)}(a)}{n!}\,(x - a)^n .
+T_n(x) &= \sum_{k=0}^{n} \hl{\frac{f^{(k)}(a)}{k!}}\,(x - a)^k \\[4pt]
+&= f(a) + f'(a)\,(x - a) \\[4pt]
+&\quad + \frac{f''(a)}{2!}\,(x - a)^2 + \cdots \\[4pt]
+&\quad + \frac{f^{(n)}(a)}{n!}\,(x - a)^n .
 \end{aligned}
 $$
 
 Los factoriales no son una convención: deshacen los factores que la derivación hace bajar de cada potencia.
+
+</Step>
+
+</Steps>
 
 </MathematicalDerivation>
 
@@ -62,12 +88,17 @@ Los factoriales no son una convención: deshacen los factores que la derivación
 Las derivadas de $\operatorname{sen} x$ se repiten cada cuatro: $\operatorname{sen} x$, $\cos x$, $-\operatorname{sen} x$, $-\cos x$. En $a = 0$ sus valores recorren el ciclo $0, 1, 0, -1$, así que solo sobreviven las potencias impares, con signos alternados:
 
 $$
-T_n(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots \quad \text{(hasta la potencia } n\text{)} .
+\begin{gathered}
+T_n(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots \\[4pt]
+\text{(hasta la potencia } n\text{)}
+\end{gathered}
 $$
 
 1. Orden 1, la recta tangente: $T_1(x) = x$. En $x = 0{,}5$ el error es <Value of="sinT1Error" />.
 2. Orden 3: $T_3(x) = x - x^3/6$. En $x = 0{,}5$ da <Value of="sinT3Half" />, frente a $\operatorname{sen} 0{,}5 =$ <Value of="sinHalf" />: el error baja a <Value of="sinT3Error" />.
 3. Dos términos consecutivos difieren en un factor $x^2/\bigl((k+1)(k+2)\bigr)$, que se achica al crecer $k$: cerca de 0, cada término nuevo gana más dígitos correctos que el anterior.
+
+<Figure id="digits-per-term" caption="Dígitos correctos de Tₙ(0,5) como aproximación de sen 0,5, para los órdenes impares de 1 a 9. Cada término nuevo agrega más dígitos que el anterior, porque cada uno es menor que el previo en un factor más grande." />
 
 </WorkedExample>
 

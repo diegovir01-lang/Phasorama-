@@ -12,6 +12,8 @@ $$
 
 Cuando $|x| < 1$ los términos terminan achicándose al menos tan rápido como los de una serie geométrica de razón menor que 1, y la serie converge. Cuando $|x| > 1$ crecen, y diverge. Este es el criterio del cociente.
 
+<Figure id="term-ratio" caption="El tamaño de los términos de la serie de ln(1 + x) para tres valores de |x|. Dentro del intervalo se achican, más despacio cuanto más cerca de 1 está |x|. Fuera, en |x| = 1,1, se achican un tiempo y luego crecen sin fin, porque su cociente tiende a |x|." />
+
 <Definition term="Radio de convergencia">
 
 Toda serie de potencias $\sum c_k\,(x - a)^k$ tiene un **radio de convergencia** $R$, que puede ser 0 o infinito: la serie converge si $|x - a| < R$ y diverge si $|x - a| > R$. Los valores de $x$ de $a - R$ a $a + R$ forman el **intervalo de convergencia**. En sus dos extremos puede pasar cualquier cosa, y cada extremo hay que revisarlo por separado.
@@ -19,6 +21,8 @@ Toda serie de potencias $\sum c_k\,(x - a)^k$ tiene un **radio de convergencia**
 </Definition>
 
 Para $\ln(1+x)$ alrededor de 0, $R = 1$. En $x = 1$ la serie es $1 - 1/2 + 1/3 - \cdots$, que converge a $\ln 2 =$ <Value of="ln2" />, pero despacio: veinte términos dan <Value of="lnAtOne20" />. En $x = -1$ es menos la serie armónica, que diverge, como sugiere $\ln 0$.
+
+<Figure id="interval-ends" caption="Los dos extremos del intervalo de convergencia de ln(1 + x), cada uno con su propia respuesta: en x = 1 las sumas parciales se acercan a ln 2, y en x = −1 bajan sin fin." />
 
 </ConceptSection>
 
@@ -48,15 +52,30 @@ Un número complejo es $z = u + iv$, con $u$ y $v$ reales e $i^2 = -1$. Se dibuj
 
 <MathematicalDerivation title="El radio es una distancia en el plano complejo">
 
+<Steps>
+
+<Step n={1} title="Dejar que la serie tome valores complejos">
+
 Una serie de potencias no usa más que sumas y multiplicaciones, así que también tiene sentido para un $z$ complejo: $\sum c_k\,(z - a)^k$. El criterio del cociente de arriba solo usó el tamaño $|z - a|$, así que la serie converge en todos los puntos del disco $|z - a| < R$ y diverge fuera de él. El intervalo de convergencia es el corte de ese disco a lo largo de la recta real.
+
+</Step>
+
+<Step n={2} title="Encontrar dónde debe detenerse la serie de arctan" figure="complex-disk">
 
 Ahora escribe la derivada del arcotangente como una serie geométrica en $-x^2$,
 
 $$
-\frac{1}{1 + x^2} = 1 - x^2 + x^4 - x^6 + \cdots ,
+\begin{aligned}
+\frac{1}{1 + x^2} &= \frac{1}{1 - (\hl{-x^2})} \\[6pt]
+&= 1 - x^2 + x^4 - x^6 + \cdots ,
+\end{aligned}
 $$
 
 e integra término a término: eso da la serie de $\arctan x$. En los números complejos, $1/(1 + z^2)$ se vuelve infinita en $z = \pm i$, donde $z^2 = -1$. La suma de una serie de potencias es finita y suave en todo el interior de su disco, así que no puede seguir a $1/(1 + z^2)$ hasta esos puntos: el radio es a lo sumo su distancia a 0, que es 1. Y para $|z| < 1$ la serie geométrica sí converge, así que $R = 1$ exactamente.
+
+</Step>
+
+<Step n={3} title="Medir la distancia" figure="nearest-singularity">
 
 Lo mismo vale para todas las funciones de esta unidad: **el radio de convergencia es la distancia del centro a la singularidad más cercana**, el punto más cercano del plano complejo donde la función deja de ser analítica, típicamente porque ella, o alguna de sus derivadas, se vuelve infinita ahí.
 
@@ -64,6 +83,10 @@ Lo mismo vale para todas las funciones de esta unidad: **el radio de convergenci
 - $1/(1 - x)$: está en $1$, así que $R = |1 - a|$.
 - $\arctan x$: están en $\pm i$, así que $R = |a - i| = \sqrt{1 + a^2}$.
 - $\operatorname{sen} x$, $\cos x$ y $e^x$ no tienen ninguna singularidad: sus series convergen para todo $x$.
+
+</Step>
+
+</Steps>
 
 </MathematicalDerivation>
 
@@ -87,6 +110,8 @@ $$
 
 A la izquierda de $x = -1/2$ la fracción $|x|/(1+x)$ es mayor que 1, y la cota crece con el orden, aunque la serie converge hasta $-1$. La cota sigue siendo cierta; simplemente ahí no sirve, porque le cobra a cada punto la peor derivada del intervalo. Para probar la convergencia ahí hace falta otra forma del resto, la de Cauchy. El experimento 3 del laboratorio le pone números.
 
+<Figure id="pessimistic-bound" caption="La cota de Lagrange y el error real para ln(1 + x) alrededor de 0 en x = −0,6, en escala logarítmica. La serie converge ahí, y el error se achica en cada orden; la cota, que le cobra a cada orden la peor derivada del intervalo, crece." />
+
 </ConceptSection>
 
 <ConceptSection title="Ser suave no basta">
@@ -98,6 +123,8 @@ g(x) = e^{-1/x^2} \quad (x \neq 0), \qquad g(0) = 0,
 $$
 
 es suave en toda la recta real, y todas sus derivadas en 0 valen 0, porque se acerca a 0 más rápido que cualquier potencia de $x$. Su serie de Taylor alrededor de 0 es $0 + 0x + 0x^2 + \cdots$, que converge para todo $x$: a 0, no a $g$. En el plano complejo la culpable se delata. A lo largo del eje imaginario, $z = iy$, la función se vuelve $e^{1/y^2}$, que explota cuando $y \to 0$. Una función que es igual a su serie de Taylor cerca de cada punto se llama **analítica**; $g$ es suave pero no analítica en 0.
+
+<Figure id="flat-function" caption="Una función suave cuya serie de Taylor alrededor de 0 converge en todas partes, pero a otra función. Cerca de 0, g es más plana que cualquier potencia de x, así que todas sus derivadas ahí valen 0." />
 
 </ConceptSection>
 

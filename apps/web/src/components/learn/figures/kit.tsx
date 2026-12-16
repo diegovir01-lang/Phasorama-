@@ -223,10 +223,10 @@ export function Annotated({ children, notes }: { children: ReactNode; notes: rea
   );
 }
 
-/** A step sequence: small drawings in order, each with its title and a line of text, two across on a phone. */
+/** A step sequence: small drawings in order, each with its title and a line of text; four go two across on a phone, three stay in one row. */
 export function Sequence({ items, label }: { items: readonly { title: ReactNode; svg: ReactNode; text?: ReactNode }[]; label?: string }) {
   return (
-    <ol aria-label={label} className={`grid grid-cols-2 gap-3 ${items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
+    <ol aria-label={label} className={`grid ${items.length === 3 ? "grid-cols-3 gap-2 sm:gap-3" : "grid-cols-2 gap-3 sm:grid-cols-4"}`}>
       {items.map((it, i) => (
         <li key={i} className="flex flex-col rounded-xl border border-border bg-ground p-2.5">
           <p className="flex items-baseline gap-1.5 text-sm font-bold">
@@ -256,8 +256,8 @@ export function Comparison({ items }: { items: readonly { title: ReactNode; svg:
   );
 }
 
-/** A legend: identity never rests on color alone, so every entry also shows its dash or its mark. */
-export function Legend({ items }: { items: readonly { label: ReactNode; color: string; dash?: boolean; dot?: boolean; area?: boolean }[] }) {
+/** A legend: identity never rests on color alone, so every entry also shows its dash or its mark. `dash` is a dash pattern, or `true` for the usual one. */
+export function Legend({ items }: { items: readonly { label: ReactNode; color: string; dash?: boolean | string; dot?: boolean; area?: boolean }[] }) {
   return (
     <ul className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm">
       {items.map((it, i) => (
@@ -268,7 +268,7 @@ export function Legend({ items }: { items: readonly { label: ReactNode; color: s
             ) : it.dot ? (
               <circle cx="13" cy="5" r="4" fill={it.color} />
             ) : (
-              <line x1="1" y1="5" x2="25" y2="5" stroke={it.color} strokeWidth="2.5" strokeDasharray={it.dash ? "5 3" : undefined} />
+              <line x1="1" y1="5" x2="25" y2="5" stroke={it.color} strokeWidth="2.5" strokeDasharray={typeof it.dash === "string" ? it.dash : it.dash ? "5 3" : undefined} />
             )}
           </svg>
           {it.label}

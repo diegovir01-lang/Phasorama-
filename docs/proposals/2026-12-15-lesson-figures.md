@@ -1,6 +1,6 @@
 # Lesson figures: audit and plan (phase 3)
 
-Date: 2026-12-15 · Decision: ADR-033 · Status: pendulum and Lorenz done; Taylor in progress
+Date: 2026-12-15 · Decision: ADR-033 · Status: all three units done
 
 Every lesson was read looking for what a reader has to picture without help: a motion, a geometry, a quantity
 that changes with another, a step of a derivation. Each row names that difficulty and the figure that answers
@@ -19,7 +19,7 @@ builds up to, on its front page.
 |---|---|---|---|---|
 | Simple pendulum | the motion and the exact model: θ, velocity, kinetic energy | the small-angle model: θ for sin θ, T₀, the twin | gravity: the weight, its components, potential energy | geometry, the string and its tension |
 | Lorenz attractor | start A | start B | heat and temperature | equilibria, measurements and fits |
-| Taylor polynomials | the polynomials Tₙ and the interval of convergence | Lagrange's bound | — | the function f |
+| Taylor polynomials | the polynomials Tₙ, their error, and where the series converges (interval and disc) | Lagrange's bound | a series that diverges | the function f and its derivatives |
 
 Question figures use ink and grey only, so that colour never gives the answer away. The simulations keep
 their own colours, chosen per trajectory; they are a known exception, because changing them would change
@@ -69,26 +69,33 @@ their stored fingerprints (ADR-033).
 | 5 Synthesis | — | Reference only; its long equations are now stacked so they fit a phone | — | — | not needed |
 | Unit page | — | What the unit leads to | Cover: one trajectory from the side, with O, C₊ and C₋ | Cover (data) | done |
 
-## Taylor polynomials (planned)
+## Taylor polynomials (done)
 
-| Lesson | Section | Hard to picture | Figure | Type |
-|---|---|---|---|---|
-| 1 The idea | The tangent line | That zooming in makes a smooth curve look straight | `tangent-zoom` | Sequence (data) |
-| 1 | Matching more derivatives | What matching one more derivative adds | `derivative-matching`; steps | Step (data) |
-| 1 | Watching them grow | T₁, T₃, T₅… hugging sin x over wider ranges | `successive-polynomials` | Data |
-| 2 The formula | Lagrange's remainder | A band that is guaranteed to hold the error | `lagrange-band` | Data |
-| 2 | How good is x − x³/6? | The real error against its bound | `bound-vs-error` | Data |
-| 2 | ln 1.5 to six decimals | How the bound shrinks with n until it passes 10⁻⁶ | `ln-bound-steps` | Data |
-| 3 Convergence | From polynomials to a series | Inside the interval the error shrinks, outside it grows | `convergence-interval` | Data |
-| 3 | The radius in the complex plane | Why arctan stops at x = ±1: the poles at ±i | `complex-disk` | Diagram (data) |
-| 3 | When the bound is pessimistic | Bound against true error for ln(1 + x) near x = 1 | `pessimistic-bound` | Data |
-| 3 | Smooth is not enough | e^(−1/x²) and its Taylor polynomial, zero everywhere | `flat-function` | Data |
-| Unit page | — | — | Cover: sin x and its polynomials | Cover (data) |
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 The idea | Why polynomials | Horner's nested form | Its equation, stacked so it fits a phone | — | not needed |
+| 1 | The first step: the tangent line | That zooming in makes a smooth curve look straight | `tangent-zoom`: sin x and its tangent in three windows, each four times narrower, with the gap at the edge as a share of the window (27 %, 2.1 %, 0.13 %) | Sequence (data) | done |
+| 1 | Matching more derivatives | What each matched derivative adds: the value, the slope, the bending | Step 1 with `derivative-matching` (T₀, T₁, T₂ of eˣ about 0) | Step (data) | done |
+| 1 | Matching more derivatives | Why k! appears: differentiating (x − a)ʲ k times and setting x = a leaves only the diagonal | Step 2 with `factorial-diagonal`; step 3 highlights f⁽ᵏ⁾(a)/k! | Step (diagram) | done |
+| 1 | sin x, one term at a time | That each new term adds more digits than the one before | `digits-per-term`: correct digits of Tₙ(0.5) for n = 1 to 9, with the gain of each term | Data | done |
+| 1 | Watching the polynomials grow | T₁, T₃, T₅… hugging sin x over wider ranges | The simulation in that section already shows it; the planned `successive-polynomials` would repeat it | — | not needed |
+| 2 The formula | The error: Lagrange's remainder | Where ξ comes from: the weight (x − t)ⁿ/n! keeps one sign, so the integral is f⁽ⁿ⁺¹⁾(ξ) times the weight's area | Step 1 highlights the term integration by parts brings out; step 2 with `remainder-xi` (eᵗ, n = 2, x = 1) | Step (data) | done |
+| 2 | The error: Lagrange's remainder | A band guaranteed to hold the error | Step 3 with `lagrange-band`: the error of eˣ's T₂ inside ±M\|x\|³/3! | Step (data) | done |
+| 2 | How good is x − x³/6? | The true error against its bound, read as T₃ and as T₄ | `bound-vs-error` | Data | done |
+| 2 | ln 1.5 to six decimals | How the bound and the error fall with n until the bound passes the target | `ln-bound-steps`, with the first order that is enough (16) marked | Data | done |
+| 3 Convergence | From polynomials to a series | The ratio test: terms that shrink inside the interval and grow outside it | `term-ratio`, \|x\| = 0.7, 0.95 and 1.1 | Data | done |
+| 3 | From polynomials to a series | The two ends of the interval of ln(1 + x): one converges to ln 2, the other falls without end | `interval-ends` | Comparison (data) | done |
+| 3 | The radius is a distance in the complex plane | Why arctan stops at \|x\| = 1: the poles at ±i | Step 2 with `complex-disk`, highlighting −x² in the geometric series | Step (diagram) | done |
+| 3 | The radius is a distance in the complex plane | The radius as the distance to the nearest singularity, about a centre other than 0 | Step 3 with `nearest-singularity` (a = 0.5) | Step (diagram) | done |
+| 3 | When the bound is too pessimistic | The bound against the true error for ln(1 + x) at x = −0.6: the series converges there, but the bound grows | `pessimistic-bound` | Data | done |
+| 3 | Smooth is not enough | e^(−1/x²) and its Taylor polynomials, all the zero line, and why: near 0 it is flatter than any power | `flat-function`: two panels, the function and, on a logarithmic scale near 0, against x², x⁶ and x¹⁰ | Data | done |
+| 4 Laboratory | What you are looking at | Which panel is which | The simulation labels its panels itself, and lessons 1–3 explain them | — | not needed |
+| 5 Synthesis | — | Reference only; its long equations are now stacked so they fit a phone, and the rule for the radius is stated in one sentence | — | — | not needed |
+| Unit page | — | What the unit leads to | Cover: sin x and its Taylor polynomials of orders 1 to 15 | Cover (data) | done |
 
 ## Rhythm
 
 No more than three paragraphs in a row without a figure, a graph, a question, an example, a simulation or an
-illustrated derivation step. A test enforces it (`learn-content.test.ts`, `proseRuns`), unit by unit as each
-unit is redrawn. Display equations neither count nor break a run, and neither does the one-sentence line that
+illustrated derivation step. A test enforces it in every unit (`learn-content.test.ts`, `proseRuns`). Display equations neither count nor break a run, and neither does the one-sentence line that
 leads into one. Reference blocks (summary, key equations, common mistakes, assumptions, how we tested) and the
 inside of worked examples and experiments are not counted.

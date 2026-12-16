@@ -18,23 +18,29 @@
 El polinomio de Taylor de orden $n$ alrededor de $a$, y la forma de Lagrange de su error:
 
 $$
-T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x-a)^k , \qquad R_n(x) = f(x) - T_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - a)^{n+1} .
+\begin{aligned}
+T_n(x) &= \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x-a)^k , \\[6pt]
+R_n(x) &= f(x) - T_n(x) \\[4pt]
+&= \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - a)^{n+1} .
+\end{aligned}
 $$
 
-La cota garantizada, cuando $|f^{(n+1)}| \le M$ entre $a$ y $x$, y el radio de convergencia:
+La cota garantizada, cuando $|f^{(n+1)}| \le M$ entre $a$ y $x$:
 
 $$
-|R_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n+1)!} , \qquad R = \text{distancia de } a \text{ a la singularidad más cercana} .
+|R_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n+1)!} .
 $$
+
+El radio de convergencia $R$ es la distancia de $a$ a la singularidad de $f$ más cercana en el plano complejo.
 
 Cinco series alrededor de 0, con sus radios:
 
 $$
 \begin{aligned}
-e^x &= 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots & R &= \infty \\[6pt]
+e^x &= 1 + x + \frac{x^2}{2!} + \cdots & R &= \infty \\[6pt]
 \operatorname{sen} x &= x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots & R &= \infty \\[6pt]
 \cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots & R &= \infty \\[6pt]
-\frac{1}{1 - x} &= 1 + x + x^2 + x^3 + \cdots & R &= 1 \\[6pt]
+\frac{1}{1 - x} &= 1 + x + x^2 + \cdots & R &= 1 \\[6pt]
 \arctan x &= x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots & R &= 1
 \end{aligned}
 $$

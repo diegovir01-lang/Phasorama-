@@ -2,13 +2,16 @@
 
 <ConceptSection title="Why polynomials">
 
-A polynomial needs nothing but additions and multiplications. Written in nested form, which is Horner's rule,
+A polynomial needs nothing but additions and multiplications, as its nested form, Horner's rule, makes plain:
 
 $$
-c_0 + c_1 x + c_2 x^2 + c_3 x^3 = c_0 + x\,\bigl(c_1 + x\,(c_2 + x\,c_3)\bigr),
+\begin{gathered}
+c_0 + c_1 x + c_2 x^2 + c_3 x^3 \\[4pt]
+= c_0 + x\,\bigl(c_1 + x\,(c_2 + x\,c_3)\bigr) .
+\end{gathered}
 $$
 
-a polynomial of degree $n$ costs $n$ multiplications and $n$ additions. Functions such as $\sin x$, $e^x$ or $\ln x$ have no such recipe. Mathematical libraries evaluate them by first reducing the argument to a small interval (for the sine, with its periodicity and symmetries) and then evaluating a carefully chosen polynomial, or a ratio of two, on that interval. Physics does the same by hand: near $\theta = 0$ it replaces $\sin\theta$ by $\theta$, and the pendulum's equation becomes one that can be solved.
+A polynomial of degree $n$ costs $n$ multiplications and $n$ additions. Functions such as $\sin x$, $e^x$ or $\ln x$ have no such recipe. Mathematical libraries evaluate them by first reducing the argument to a small interval (for the sine, with its periodicity and symmetries) and then evaluating a carefully chosen polynomial, or a ratio of two, on that interval. Physics does the same by hand: near $\theta = 0$ it replaces $\sin\theta$ by $\theta$, and the pendulum's equation becomes one that can be solved.
 
 This unit asks three questions: how to choose the polynomial, how large an error it makes, and how far from the chosen point it can be trusted.
 
@@ -22,6 +25,8 @@ $$
 T_1(x) = f(a) + f'(a)\,(x - a) .
 $$
 
+<Figure id="tangent-zoom" caption="sin x and its tangent line at 0, y = x, in windows each four times narrower than the last. Each fourfold zoom shrinks the gap at the edge, measured against the window, more than tenfold: close enough to the point, a smooth curve cannot be told from its tangent." />
+
 For $\sin x$ about $a = 0$: $\sin 0 = 0$ and the slope is $\cos 0 = 1$, so $T_1(x) = x$, the small-angle approximation of the pendulum. At $x = 0.5$ it gives $0.5$, while $\sin 0.5 =$ <Value of="sinHalf" />: an error of <Value of="sinT1Error" />.
 
 </ConceptSection>
@@ -30,28 +35,49 @@ For $\sin x$ about $a = 0$: $\sin 0 = 0$ and the slope is $\cos 0 = 1$, so $T_1(
 
 <MathematicalDerivation title="Matching more derivatives">
 
+<Steps>
+
+<Step n={1} title="Ask for more derivatives" figure="derivative-matching">
+
 The tangent line has the right value and the right slope at $a$, but not the right bending. So ask for more: a polynomial of degree $n$ that agrees with $f$ at $a$ in its value and in its first $n$ derivatives. Write it in powers of $x - a$,
 
 $$
-p(x) = c_0 + c_1 (x - a) + c_2 (x - a)^2 + \cdots + c_n (x - a)^n .
+\begin{aligned}
+p(x) = {}& c_0 + c_1 (x - a) \\[4pt]
+&+ \hl{c_2 (x - a)^2 + \cdots + c_n (x - a)^n} .
+\end{aligned}
 $$
+
+</Step>
+
+<Step n={2} title="Differentiate, then set x = a" figure="factorial-diagonal">
 
 At $x = a$ every power vanishes except the constant, so $p(a) = c_0$. Differentiate once, $p'(x) = c_1 + 2c_2(x - a) + 3c_3(x - a)^2 + \cdots$, and at $a$ only $c_1$ is left. Differentiate again and $p''(a) = 2c_2$. In general, differentiating $(x - a)^k$ exactly $k$ times leaves the constant $k!$, while the lower powers have already vanished and the higher ones still carry a factor $x - a$:
 
 $$
-p^{(k)}(a) = k!\,c_k .
+p^{(k)}(a) = \hl{k!}\,c_k .
 $$
+
+</Step>
+
+<Step n={3} title="Fix the coefficients">
 
 Asking for $p^{(k)}(a) = f^{(k)}(a)$ for $k = 0, 1, \ldots, n$ fixes every coefficient, $c_k = f^{(k)}(a)/k!$. The result is the **Taylor polynomial of order $n$** of $f$ about $a$:
 
 $$
 \begin{aligned}
-T_n(x) &= \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x - a)^k \\[4pt]
-&= f(a) + f'(a)\,(x - a) + \frac{f''(a)}{2!}\,(x - a)^2 + \cdots + \frac{f^{(n)}(a)}{n!}\,(x - a)^n .
+T_n(x) &= \sum_{k=0}^{n} \hl{\frac{f^{(k)}(a)}{k!}}\,(x - a)^k \\[4pt]
+&= f(a) + f'(a)\,(x - a) \\[4pt]
+&\quad + \frac{f''(a)}{2!}\,(x - a)^2 + \cdots \\[4pt]
+&\quad + \frac{f^{(n)}(a)}{n!}\,(x - a)^n .
 \end{aligned}
 $$
 
 The factorials are not a convention: they undo the factors that differentiation brings down from each power.
+
+</Step>
+
+</Steps>
 
 </MathematicalDerivation>
 
@@ -62,12 +88,17 @@ The factorials are not a convention: they undo the factors that differentiation 
 The derivatives of $\sin x$ repeat every four: $\sin x$, $\cos x$, $-\sin x$, $-\cos x$. At $a = 0$ their values cycle through $0, 1, 0, -1$, so only the odd powers survive, with alternating signs:
 
 $$
-T_n(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots \quad \text{(up to the power } n\text{)} .
+\begin{gathered}
+T_n(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots \\[4pt]
+\text{(up to the power } n\text{)}
+\end{gathered}
 $$
 
 1. Order 1, the tangent line: $T_1(x) = x$. At $x = 0.5$ the error is <Value of="sinT1Error" />.
 2. Order 3: $T_3(x) = x - x^3/6$. At $x = 0.5$ it gives <Value of="sinT3Half" />, against $\sin 0.5 =$ <Value of="sinHalf" />: the error falls to <Value of="sinT3Error" />.
 3. Consecutive terms differ by a factor $x^2/\bigl((k+1)(k+2)\bigr)$, which shrinks as $k$ grows: near 0, each new term gains more correct digits than the one before.
+
+<Figure id="digits-per-term" caption="Correct digits of Tₙ(0.5) as an approximation of sin 0.5, for the odd orders 1 to 9. Each new term adds more digits than the one before, because each is smaller than the last by a larger factor." />
 
 </WorkedExample>
 

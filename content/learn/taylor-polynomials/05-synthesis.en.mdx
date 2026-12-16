@@ -18,23 +18,29 @@
 The Taylor polynomial of order $n$ about $a$, and Lagrange's form of its error:
 
 $$
-T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x-a)^k , \qquad R_n(x) = f(x) - T_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - a)^{n+1} .
+\begin{aligned}
+T_n(x) &= \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x-a)^k , \\[6pt]
+R_n(x) &= f(x) - T_n(x) \\[4pt]
+&= \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - a)^{n+1} .
+\end{aligned}
 $$
 
-The guaranteed bound, when $|f^{(n+1)}| \le M$ between $a$ and $x$, and the radius of convergence:
+The guaranteed bound, when $|f^{(n+1)}| \le M$ between $a$ and $x$:
 
 $$
-|R_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n+1)!} , \qquad R = \text{distance from } a \text{ to the nearest singularity} .
+|R_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n+1)!} .
 $$
+
+The radius of convergence $R$ is the distance from $a$ to the nearest singularity of $f$ in the complex plane.
 
 Five series about 0, with their radii:
 
 $$
 \begin{aligned}
-e^x &= 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots & R &= \infty \\[6pt]
+e^x &= 1 + x + \frac{x^2}{2!} + \cdots & R &= \infty \\[6pt]
 \sin x &= x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots & R &= \infty \\[6pt]
 \cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots & R &= \infty \\[6pt]
-\frac{1}{1 - x} &= 1 + x + x^2 + x^3 + \cdots & R &= 1 \\[6pt]
+\frac{1}{1 - x} &= 1 + x + x^2 + \cdots & R &= 1 \\[6pt]
 \arctan x &= x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots & R &= 1
 \end{aligned}
 $$
