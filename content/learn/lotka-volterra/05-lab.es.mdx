@@ -1,0 +1,138 @@
+{/* Depredador y presa: el modelo de Lotka–Volterra, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El plano de fase está a la izquierda, o arriba en una pantalla estrecha: presas $x$ en horizontal, depredadores $y$ en vertical, el campo de direcciones en gris, las nulclinas a trazos y una curva por cada inicio. A su lado, o debajo, se dibujan frente al tiempo las presas (línea continua) y los depredadores (a trazos) del primer inicio. La franja de arriba da el tiempo. Los controles deslizantes fijan las cuatro tasas, la pesca $f$, el tipo de crecimiento de las presas y su capacidad $K$, y el primer inicio, $x_0$ e $y_0$. El menú de capas oculta el campo, las nulclinas o la gráfica frente al tiempo.
+
+Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 1 a 4 junto a lo que mide la simulación: el equilibrio donde viven las dos especies, su tipo y sus valores propios; el periodo de las oscilaciones pequeñas, $2\pi/\omega$; el periodo del primer inicio, medido entre sus dos últimos máximos de presas, y el retraso de los depredadores respecto de las presas; los promedios de presas y depredadores en ese periodo, junto al equilibrio; y cuánto cambió $V$ en la corrida, constante en una órbita cerrada y bajando en una espiral.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela; después carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Tres órbitas" preset="cycles">
+
+El ejemplo con tres inicios, $(10, 2)$, $(7, 2)$ y $(5, 2)$, todos con las presas en su máximo. Predice primero.
+
+<KnowledgeCheck id="lab-lv-periods" />
+
+<Reveal after="lab-lv-periods">
+
+- **Observa.** Tres lazos cerrados, uno dentro de otro, y cada inicio vuelve a donde empezó. La tabla mide un periodo de <Value of="cyclesPeriod" /> para el primer inicio, $(10, 2)$, y un cambio de $V$ de <Value of="cyclesVChange" />: nada, dentro de la precisión de la simulación.
+- **Después.** Pon $x_0 = 5$: el primer inicio está ahora en el lazo más pequeño, y su periodo es <Value of="period5" />.
+- **Explica.** El lazo más grande pasa más cerca de los ejes, donde una de las poblaciones casi ha desaparecido y tarda mucho en volver a crecer. Cada lazo es una curva de nivel de $V$, así que ninguno cambia de tamaño.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Una órbita pequeña" preset="small">
+
+Un solo inicio, $(4{,}4;\ 2)$, a solo un 10 % del equilibrio $(4, 2)$. Predice primero.
+
+<KnowledgeCheck id="lab-lv-small" />
+
+<Reveal after="lab-lv-small">
+
+- **Observa.** Un lazo pequeño, parecido a una elipse. La tabla mide un periodo de <Value of="smallPeriod" />, frente a $2\pi/\omega =$ <Value of="twoPi" />, y un retraso de <Value of="smallLag" />, casi exactamente un cuarto del periodo.
+- **Después.** Pon $x_0 = 4{,}1$: el periodo baja a <Value of="period41" />.
+- **Explica.** Cerca del equilibrio vale la linealización, con valores propios $\pm i$: la órbita se parece a la elipse de un centro, recorrida con frecuencia angular 1. Cuanto más cerca está el inicio, mejor es la coincidencia.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="El promedio de una órbita grande" preset="cycles" start={{ x0: 14, y0: 2 }}>
+
+Otra vez el ejemplo, con el primer inicio llevado a $(14, 2)$, en un lazo mucho mayor. Predice primero.
+
+<KnowledgeCheck id="lab-lv-averages" />
+
+<Reveal after="lab-lv-averages">
+
+- **Observa.** Las presas del primer inicio van de <Value of="bigXMin" /> a 14, y sin embargo en un periodo la tabla mide un promedio de presas de <Value of="bigMeanX" /> y de depredadores de <Value of="bigMeanY" />.
+- **Explica.** En un periodo, $\ln x$ vuelve a su valor inicial, así que el promedio de $\dot x/x = \alpha - \beta y$ es cero: $\langle y \rangle = \alpha/\beta$. El mismo argumento con los depredadores da $\langle x \rangle = \gamma/\delta$. El tamaño del lazo nunca entra.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="La pesca" preset="fishing">
+
+El inicio $(10, 2)$, con una pesquería que saca cada año el 30 % de las dos poblaciones, $f = 0{,}3$. Predice primero.
+
+<KnowledgeCheck id="lab-lv-fishing" />
+
+<Reveal after="lab-lv-fishing">
+
+- **Observa.** El lazo sigue cerrándose, ahora alrededor de <Value of="fishEq" />, y los promedios que mide la tabla en un periodo son <Value of="fishRunX" /> y <Value of="fishRunY" />.
+- **Después.** Pon $f = 0{,}6$: el equilibrio se mueve a <Value of="fish06Eq" />, con aún más presas y aún menos depredadores.
+- **Explica.** La pesca cambia $\alpha$ por $\alpha - f$ y $\gamma$ por $\gamma + f$, así que el equilibrio, que también es el promedio, se mueve a $((\gamma + f)/\delta, (\alpha - f)/\beta)$. Con $f = \alpha$ las presas no pueden crecer ni siquiera sin depredadores, y el equilibrio donde viven las dos especies desaparece.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Presas limitadas" preset="limited">
+
+El inicio $(10, 2)$, con presas logísticas y una capacidad de carga $K = 10$. Predice primero.
+
+<KnowledgeCheck id="lab-lv-limited" />
+
+<Reveal after="lab-lv-limited">
+
+- **Observa.** La trayectoria se cierra en espiral, en sentido antihorario, sobre $(4;\ 1{,}2)$, que la tabla llama espiral estable, con valores propios <Value of="limitedEig" />. Los máximos de presas bajan, <Value of="limitedPeaks" />, y $V$ baja <Value of="limitedVDrop" /> en la corrida.
+- **Después.** Pon $K = 40$: el equilibrio sube a <Value of="k40Eq" />, y los valores propios pasan a ser <Value of="k40Eig" />. La espiral sigue cerrándose, más despacio.
+- **Explica.** Con un $K$ finito, $\dot V = -(\alpha\delta/K)(x - x^*)^2$: $V$ baja siempre que las presas están lejos de $x^*$, así que ningún lazo puede cerrarse. Cuanto mayor es $K$, más despacio baja.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Muy pocas presas" preset="limited" params={{ capacity: 3 }}>
+
+Otra vez presas logísticas, ahora con $K = 3$, por debajo de las $\gamma/\delta = 4$ presas que necesitan los depredadores. Predice primero.
+
+<KnowledgeCheck id="lab-lv-starved" />
+
+<Reveal after="lab-lv-starved">
+
+- **Observa.** La tabla no encuentra ningún equilibrio donde vivan las dos especies. Las presas se quedan en 3 y los depredadores bajan: al final de la corrida han caído a <Value of="starvedY" />.
+- **Después.** Pon $K = 4{,}5$, justo por encima de 4: los depredadores sobreviven, en <Value of="k45Eq" />, pero la tabla lo llama nodo estable. La trayectoria entra sin girar a su alrededor.
+- **Explica.** Por debajo de $K = \gamma/\delta$ las presas nunca llegan al número que necesitan los depredadores, así que estos pasan hambre. Justo por encima, los depredadores son pocos y el amortiguamiento $\alpha x^*/K$ es fuerte, así que $\tau^2 > 4\Delta$: un nodo. La figura de $(\tau, \Delta)$ de la lección 4 muestra dónde se convierte en espiral.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+Lo que este laboratorio deja fuera:
+
+- El modelo trata las dos poblaciones como números que cambian de forma suave, sin edades, estaciones, otras especies ni azar. A los depredadores y presas reales les afecta todo eso, y solo cabe esperar que se traslade el comportamiento cualitativo: el giro, el retraso y los promedios.
+- Las tasas del ejemplo están elegidas para que las cuentas sean claras, no medidas en ninguna especie. El tiempo está en años, y cada población se cuenta en una unidad propia.
+- En un lazo grande, una población baja a una pequeña fracción de su unidad. En una población real eso serían unos pocos animales, que el azar podría eliminar; el modelo la deja recuperarse cada vez.
+- Las ecuaciones se resuelven en pasos fijos de 0,005 años con el método de Runge–Kutta de cuarto orden. Los máximos, el periodo, el retraso y los promedios se miden entre fotogramas con una interpolación que usa las propias ecuaciones.
+
+</Assumptions>
+
+<Checks>
+
+## Cómo lo comprobamos
+
+Estas comprobaciones se ejecutan solas con cada cambio de esta simulación, y solo publicamos un cambio cuando las pasa todas.
+
+- La simulación coincide con un integrador independiente y de alta precisión (DOP853 de SciPy con tolerancia $10^{-12}$) sobre las mismas ecuaciones, con presas sin límite y con presas logísticas, con un margen de $10^{-9}$.
+- Para trece órbitas, con y sin pesca, el periodo, el retraso, los promedios y el mayor número de presas medidos en la simulación coinciden con los que SciPy localiza directamente, comprobados con un segundo integrador (Radau), con un margen de una parte en un millón.
+- A lo largo de cada órbita del modelo básico, $V$ se mantiene constante con un margen de $10^{-9}$; con presas logísticas baja en $\int (\alpha\delta/K)(x - x^*)^2\,dt$, con un margen de una parte en mil millones.
+- Los promedios en un periodo son iguales al equilibrio con un margen de $10^{-10}$, y el periodo de las órbitas más pequeñas está a menos del 0,1 % de $2\pi/\sqrt{\alpha\gamma}$.
+- Los equilibrios, los valores propios y el tipo de cada equilibrio son los calculados a mano en las lecciones 2 y 4, y la matriz de derivadas coincide con una calculada numéricamente.
+- Los mismos ajustes siempre dibujan los mismos fotogramas: se guarda y se compara una huella de cada ejemplo.
+
+</Checks>

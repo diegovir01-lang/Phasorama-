@@ -1,0 +1,72 @@
+{/* Depredador y presa: el modelo de Lotka–Volterra, lección 6: síntesis y evaluación final (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Tres supuestos, presas que se reproducen a un ritmo $\alpha$, depredadores que mueren a un ritmo $\gamma$ y encuentros a un ritmo proporcional a $xy$, dan $\dot x = \alpha x - \beta xy$ y $\dot y = \delta xy - \gamma y$.
+- Las nulclinas se cortan en $(0, 0)$, una silla, y en $(x^*, y^*) = (\gamma/\delta, \alpha/\beta)$, donde viven las dos especies. A su alrededor el movimiento gira en sentido antihorario, y los depredadores llegan a su máximo después de las presas.
+- Allí la linealización es un centro, $\lambda = \pm i\sqrt{\alpha\gamma}$, que por sí solo no puede decidir. La cantidad $V = \delta x - \gamma \ln x + \beta y - \alpha \ln y$ es constante a lo largo de cada trayectoria y tiene su mínimo en el equilibrio, así que cada órbita se cierra. Las órbitas forman una familia: ninguna atrae a las demás.
+- Las órbitas pequeñas tardan $2\pi/\sqrt{\alpha\gamma}$; las mayores tardan más.
+- En cada órbita, los promedios en un periodo son el equilibrio. Pescar las dos especies a un ritmo $f$ lo mueve a $((\gamma + f)/\delta, (\alpha - f)/\beta)$: más presas y menos depredadores en promedio, que es el principio de Volterra.
+- Con presas logísticas, el equilibrio donde viven las dos especies tiene menos depredadores, solo existe cuando $K > \gamma/\delta$ y atrae a todos los inicios: $V$ baja al ritmo $(\alpha\delta/K)(x - x^*)^2$. Las órbitas cerradas del modelo básico son estructuralmente inestables.
+
+</Summary>
+
+<KeyEquations>
+
+El modelo, y la cantidad que no cambia a lo largo de sus trayectorias:
+
+$$
+\begin{gathered}
+\dot x = \alpha x - \beta x y , \qquad \dot y = \delta x y - \gamma y , \\[6pt]
+V = \delta x - \gamma \ln x + \beta y - \alpha \ln y .
+\end{gathered}
+$$
+
+El equilibrio, que también es el promedio en un periodo, y el periodo de las órbitas pequeñas:
+
+$$
+\begin{gathered}
+\langle x \rangle = x^* = \frac{\gamma}{\delta} , \qquad \langle y \rangle = y^* = \frac{\alpha}{\beta} , \\[6pt]
+T_0 = \frac{2\pi}{\sqrt{\alpha\gamma}} .
+\end{gathered}
+$$
+
+Con presas logísticas, el equilibrio donde viven las dos especies y el ritmo al que baja $V$:
+
+$$
+\begin{gathered}
+y^* = \frac{\alpha}{\beta}\left(1 - \frac{x^*}{K}\right) , \\[6pt]
+\dot V = -\frac{\alpha\delta}{K}\,(x - x^*)^2 .
+\end{gathered}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Los depredadores llegan a su máximo a la vez que las presas.** Llegan después: crecen mientras las presas son muchas, así que su máximo llega cuando las presas, al bajar, cruzan $x = \gamma/\delta$.
+- **Las órbitas se cierran porque la linealización es un centro.** Un centro en la linealización no decide nada: los términos descartados podrían convertirlo en una espiral. Lo que cierra las órbitas es la $V$ constante.
+- **Todas las órbitas van hacia un mismo ciclo.** Cada inicio se queda en su propia órbita. Un ciclo que atrae a los demás es un ciclo límite, y este modelo no tiene ninguno.
+- **La población promedio es el centro de la oscilación.** El promedio en un periodo es el equilibrio, y en una órbita grande queda bastante por debajo del centro, porque la órbita se demora en los números bajos.
+- **La pesca baja las dos poblaciones.** Sacar la misma parte de las dos sube el promedio de presas y baja el de depredadores.
+- **Limitar las presas solo encoge un poco los ciclos.** Cualquier $K$ finito convierte las órbitas cerradas en espirales que terminan en el equilibrio, o extingue a los depredadores si $K < \gamma/\delta$.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva">
+
+El término $\beta xy$, un ritmo proporcional a lo a menudo que se encuentran dos grupos, es el mismo que mueve los modelos de epidemias: en el modelo SIR, las personas susceptibles se infectan a un ritmo proporcional al producto de susceptibles e infectadas. Los modelos con depredadores que solo pueden comer hasta cierto ritmo, por muchas presas que haya, pueden tener un ciclo límite, como en la unidad de Van der Pol, y enriquecer a sus presas puede hacer crecer el ciclo en lugar de calmarlo. Y el crecimiento logístico de la lección 4, tomado a saltos, una generación cada vez, da el mapa logístico, que puede ser caótico.
+
+<NextUnits />
+
+</ConceptSection>

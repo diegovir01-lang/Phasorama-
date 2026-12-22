@@ -1,0 +1,120 @@
+{/* Predator and prey: the Lotka–Volterra model, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A linearization that cannot decide">
+
+The simulation shows each start coming back to where it began. Is that exact, or does each turn miss by a little, too little to see? The first tool to try is the one from the linear-systems unit: near an equilibrium, replace the system by its linear part, the Jacobian matrix of the right-hand sides:
+
+$$
+J(x, y) = \begin{pmatrix} \alpha - \beta y & -\beta x \\ \delta y & \delta x - \gamma \end{pmatrix} .
+$$
+
+At the origin, $J = \begin{pmatrix} \alpha & 0 \\ 0 & -\gamma \end{pmatrix}$, with eigenvalues $\alpha > 0$ and $-\gamma < 0$: a saddle. Prey alone grow away from it along the $x$ axis, predators alone die toward it along the $y$ axis. At $(x^*, y^*) = (\gamma/\delta, \alpha/\beta)$ the diagonal vanishes:
+
+$$
+J^* = \begin{pmatrix} 0 & -\beta\gamma/\delta \\ \alpha\delta/\beta & 0 \end{pmatrix} , \qquad \lambda = \pm\, i\sqrt{\alpha\gamma} .
+$$
+
+Purely imaginary eigenvalues: the linear system is a center, with closed ellipses around the equilibrium. But a center sits on the border between stable and unstable spirals on the trace–determinant map, and the terms the linearization drops can push it to either side. The system $\dot x = -y + \varepsilon x(x^2 + y^2)$, $\dot y = x + \varepsilon y(x^2 + y^2)$ has the same linear part at the origin for every $\varepsilon$, a center, yet for $\varepsilon > 0$ its radius obeys $\dot r = \varepsilon r^3$ and every orbit spirals out. Here, the linear part alone cannot tell whether the orbits close.
+
+<KnowledgeCheck id="lv-linear-verdict" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="A quantity that does not change">
+
+<Steps>
+
+<Step n={1} title="Divide one equation by the other">
+
+Along a trajectory, $y$ changes with $x$ at the rate
+
+$$
+\frac{dy}{dx} = \frac{\dot y}{\dot x} = \frac{y\,(\delta x - \gamma)}{x\,(\alpha - \beta y)} .
+$$
+
+Time has dropped out: this equation describes the shape of the orbits, not how fast they are travelled.
+
+</Step>
+
+<Step n={2} title="Separate the variables">
+
+Everything with $y$ goes to one side, everything with $x$ to the other:
+
+$$
+\left(\frac{\alpha}{y} - \beta\right) dy = \left(\delta - \frac{\gamma}{x}\right) dx .
+$$
+
+</Step>
+
+<Step n={3} title="Integrate" figure="v-levels">
+
+Both sides integrate with logarithms: $\alpha \ln y - \beta y = \delta x - \gamma \ln x + C$. Collecting the terms on one side,
+
+$$
+\hl{V(x, y) = \delta x - \gamma \ln x + \beta y - \alpha \ln y}
+$$
+
+takes the same value $C$ at every point of a trajectory. The orbits are curves on which $V$ is constant, its level curves. Its derivative along any solution confirms it:
+
+$$
+\begin{aligned}
+\dot V &= \left(\delta - \frac{\gamma}{x}\right)\dot x + \left(\beta - \frac{\alpha}{y}\right)\dot y \\
+&= (\delta x - \gamma)(\alpha - \beta y) \\
+&\quad + (\beta y - \alpha)(\delta x - \gamma) = 0 .
+\end{aligned}
+$$
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Why a constant V closes the orbit">
+
+$V$ is the sum of two functions of one variable each, $\delta x - \gamma \ln x$ and $\beta y - \alpha \ln y$. Each is shaped like a U: it grows without bound near 0 and for large values, and has a single minimum, at $x = \gamma/\delta$ and at $y = \alpha/\beta$. So $V$ is a bowl with its lowest point at the equilibrium, and every level above the bottom is a closed loop around it. A trajectory cannot leave its loop and never stops on it, because the only equilibrium inside the quadrant is the bottom of the bowl. It goes around and comes back: the orbit closes, exactly.
+
+<WorkedExample title="Which points share an orbit">
+
+In the example, $V = 0.25\,x - \ln x + 0.5\,y - \ln y$.
+
+1. At $(10, 2)$: $V = 2.5 - \ln 10 + 1 - \ln 2 =$ <Value of="v10" />.
+2. At $(4, 5)$: $V = 1 - \ln 4 + 2.5 - \ln 5 =$ <Value of="v45" />, the same value: $(4, 5)$ is on the orbit through $(10, 2)$, at its highest point, where the predators peak.
+3. At the equilibrium $(4, 2)$: $V =$ <Value of="vStar" />, the lowest value $V$ takes. Every orbit has a larger one.
+
+</WorkedExample>
+
+<KnowledgeCheck id="lv-same-orbit" />
+
+So the equilibrium is a true center, but unlike Van der Pol's limit cycle, no orbit is special: each start stays on the loop it began on. A hard winter that kills some prey moves the populations to another loop, and they cycle there from then on. The size of the cycle remembers the history.
+
+</ConceptSection>
+
+<ConceptSection title="The period">
+
+For an orbit close to the equilibrium, the linearization is enough: it turns with angular frequency $\sqrt{\alpha\gamma}$, so a turn takes
+
+$$
+T_0 = \frac{2\pi}{\sqrt{\alpha\gamma}} ,
+$$
+
+$2\pi \approx$ <Value of="twoPi" /> years in the example. Larger orbits take longer. They pass close to the axes, where one population is nearly gone, and from a handful of animals it takes a long time to grow back.
+
+<Simulation preset="small" />
+
+In <Preset name="small" />, the start $(4.4, 2)$ is only 10% away from the equilibrium, and the table measures a period of <Value of="smallPeriod" />, against $T_0 =$ <Value of="twoPi" />. The orbits of the previous lesson, through $(5, 2)$, $(7, 2)$ and $(10, 2)$, take <Value of="period1" />, <Value of="period2" /> and <Value of="period3" /> years.
+
+<Figure id="period-size" caption="The period of the example's orbits against the largest number of prey on them. The dots are measured on the simulation; the dashed line is T₀ = 2π, the period of the linearization. Small orbits match it, and the period grows with the size of the orbit." />
+
+<KnowledgeCheck id="lv-small-period" />
+
+</ConceptSection>
+
+<Summary>
+
+- At $(\gamma/\delta, \alpha/\beta)$ the linearization has eigenvalues $\pm i\sqrt{\alpha\gamma}$: a center, which on its own cannot decide whether the nonlinear orbits close.
+- Dividing the equations and separating variables gives $V = \delta x - \gamma \ln x + \beta y - \alpha \ln y$, constant along every trajectory.
+- $V$ is a bowl with its minimum at the equilibrium, so its level curves are closed loops: every orbit closes, and the equilibrium is a true center. No orbit attracts the others.
+- Small orbits take $T_0 = 2\pi/\sqrt{\alpha\gamma}$; larger ones take longer, because they pass close to the axes, where recovery is slow.
+
+</Summary>

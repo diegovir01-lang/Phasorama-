@@ -1,0 +1,72 @@
+{/* Predator and prey: the Lotka–Volterra model, lesson 6: synthesis and final assessment (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**The unit on one page.**
+
+- Three assumptions, prey that breed at a rate $\alpha$, predators that die at a rate $\gamma$, and meetings at a rate proportional to $xy$, give $\dot x = \alpha x - \beta xy$ and $\dot y = \delta xy - \gamma y$.
+- The nullclines meet at $(0, 0)$, a saddle, and at $(x^*, y^*) = (\gamma/\delta, \alpha/\beta)$, where both live. Around it the motion turns counterclockwise, and the predators peak after the prey.
+- The linearization there is a center, $\lambda = \pm i\sqrt{\alpha\gamma}$, which cannot decide on its own. The quantity $V = \delta x - \gamma \ln x + \beta y - \alpha \ln y$ is constant along every trajectory and has its minimum at the equilibrium, so every orbit closes. The orbits come in a family: none attracts the others.
+- Small orbits take $2\pi/\sqrt{\alpha\gamma}$; larger ones take longer.
+- On every orbit, the averages over a period are the equilibrium. Fishing both species at a rate $f$ moves it to $((\gamma + f)/\delta, (\alpha - f)/\beta)$: more prey and fewer predators on average, which is Volterra's principle.
+- With logistic prey, the equilibrium where both live has fewer predators, exists only when $K > \gamma/\delta$, and attracts every start: $V$ falls at the rate $(\alpha\delta/K)(x - x^*)^2$. The closed orbits of the basic model are structurally unstable.
+
+</Summary>
+
+<KeyEquations>
+
+The model, and the quantity that does not change along its trajectories:
+
+$$
+\begin{gathered}
+\dot x = \alpha x - \beta x y , \qquad \dot y = \delta x y - \gamma y , \\[6pt]
+V = \delta x - \gamma \ln x + \beta y - \alpha \ln y .
+\end{gathered}
+$$
+
+The equilibrium, which is also the average over a period, and the period of small orbits:
+
+$$
+\begin{gathered}
+\langle x \rangle = x^* = \frac{\gamma}{\delta} , \qquad \langle y \rangle = y^* = \frac{\alpha}{\beta} , \\[6pt]
+T_0 = \frac{2\pi}{\sqrt{\alpha\gamma}} .
+\end{gathered}
+$$
+
+With logistic prey, the equilibrium where both live and the rate at which $V$ falls:
+
+$$
+\begin{gathered}
+y^* = \frac{\alpha}{\beta}\left(1 - \frac{x^*}{K}\right) , \\[6pt]
+\dot V = -\frac{\alpha\delta}{K}\,(x - x^*)^2 .
+\end{gathered}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **The predators peak together with the prey.** They peak after: they grow while the prey are many, so their maximum comes when the falling prey cross $x = \gamma/\delta$.
+- **The orbits close because the linearization is a center.** A center in the linearization decides nothing: the dropped terms could turn it into a spiral. What closes the orbits is the constant $V$.
+- **All the orbits are drawn to one cycle.** Each start stays on its own orbit. A cycle that attracts the others is a limit cycle, and this model has none.
+- **The average population is the middle of the swing.** The average over a period is the equilibrium, and on a large orbit it is well below the middle, because the orbit lingers at low numbers.
+- **Fishing lowers both populations.** Taking the same share of both raises the average prey and lowers the average predators.
+- **Limiting the prey only shrinks the cycles a little.** Any finite $K$ turns the closed orbits into spirals that end at the equilibrium, or kills the predators off if $K < \gamma/\delta$.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+The term $\beta xy$, a rate proportional to how often two groups meet, is the same one that drives epidemic models: in the SIR model, susceptible people become infected at a rate proportional to the product of the susceptible and the infected. Models with predators that can eat only so fast, however many prey there are, can have a limit cycle, as in the Van der Pol unit, and enriching their prey can make the cycle grow instead of settling it. And the logistic growth of lesson 4, taken in discrete steps, one generation at a time, gives the logistic map, which can be chaotic.
+
+<NextUnits />
+
+</ConceptSection>

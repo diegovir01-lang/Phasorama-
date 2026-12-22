@@ -12,7 +12,7 @@ import { FIGURE_IDS } from "../src/components/learn/figure-ids";
 import { GRAPH_IDS } from "../src/components/learn/graphs/ids";
 import { CATALOG } from "../src/content/learn/catalog";
 import { UNITS } from "../src/content/learn/units";
-import { LN_TARGET, UNIT_VALUES, vdpCycle, vdpRun } from "../src/content/learn/values";
+import { LN_TARGET, lvRun, UNIT_VALUES, vdpCycle, vdpRun } from "../src/content/learn/values";
 import { close, DEFAULT_TOLERANCE } from "../src/lib/learn/grading";
 import { KATEX_FONT_DIR, KATEX_PRELOAD_FONTS } from "../src/lib/learn/katex-fonts";
 import { allListings, findListing, labLesson } from "../src/lib/learn/catalog";
@@ -593,6 +593,92 @@ describe("van der pol: the numbers and answers check out by hand", () => {
     expect(correct("final-vdp-origin")).toMatch(/^An unstable spiral/);
     expect(correct("final-vdp-cycle")).toBe("B");
     expect(questions.find((q) => q.id === "final-vdp-linear")).toMatchObject({ answer: false });
+  });
+});
+
+describe("lotka-volterra: the numbers and answers check out by hand", () => {
+  const { numbers: n, text: v } = UNIT_VALUES["lotka-volterra"]!(".");
+  const questions = loadQuestions("lotka-volterra");
+  const correct = (id: string) => {
+    const q = questions.find((x) => x.id === id)!;
+    if (q.type !== "choice") throw new Error(`${id} is not a choice`);
+    return q.options.find((o) => o.correct)!.text.en;
+  };
+  // The example: α = 1, β = 0.5, γ = 1, δ = 0.25, so (x*, y*) = (γ/δ, α/β) = (4, 2).
+  const ex = { alpha: 1, beta: 0.5, gamma: 1, delta: 0.25 };
+  const V = (x: number, y: number) => ex.delta * x - ex.gamma * Math.log(x) + ex.beta * y - ex.alpha * Math.log(y);
+  const coexistence = (preset: string, params = {}) => lvRun(preset, params).run.scene.coexistence;
+
+  it("lesson 1: the example's equilibrium, the rates of the worked example and of the checks", () => {
+    expect(lvRun("cycles").config.params).toMatchObject({ ...ex, fishing: 0, growth: "unlimited" });
+    expect(coexistence("cycles")).toMatchObject({ x: 4, y: 2 });
+    expect([v.rate10x, v.rate10y, v.rate3x, v.rate3y]).toEqual(["0", "3", "1.5", "−0.25"]);
+    expect(n.rate63x).toBe(6 * (1 - 0.5 * 3));
+    // lv-region: at (2, 3) both per-animal rates are −0.5.
+    expect([ex.alpha - ex.beta * 3, ex.delta * 2 - ex.gamma]).toEqual([-0.5, -0.5]);
+    expect(correct("lv-region")).toBe("Both are falling.");
+    expect(correct("lv-lag")).toMatch(/^After the prey peak/);
+    // The time plot's lag is about a year, a quarter of a turn of the orbit or less.
+    expect(Math.abs(Number(v.cyclesLag) - 1)).toBeLessThan(0.05);
+  });
+
+  it("lesson 2: the origin is a saddle, the equilibrium a center with ±i, and V matches on the points it pairs", () => {
+    const run = lvRun("cycles").run;
+    const origin = run.scene.equilibria.find((e) => e.role === "extinction")!;
+    expect(origin.classification.kind).toBe("saddle");
+    expect(origin.eigenvalues.map((z) => z.re).sort()).toEqual([-1, 1]);
+    const center = run.scene.coexistence!;
+    expect(center.classification.kind).toBe("center");
+    expect(Math.abs(center.eigenvalues[0].im)).toBeCloseTo(Math.sqrt(ex.alpha * ex.gamma), 12);
+    // (10, 2) and (4, 5) share an orbit, as do (8, 2) and (4, 4): ln 4 + ln 5 = ln 10 + ln 2, and 2 ln 4 = ln 8 + ln 2.
+    expect(V(4, 5)).toBeCloseTo(V(10, 2), 14);
+    expect(V(4, 4)).toBeCloseTo(V(8, 2), 14);
+    for (const q of [V(4, 3), V(8, 4), V(2, 2)]) expect(Math.abs(q - V(8, 2))).toBeGreaterThan(0.05);
+    expect(V(4, 3)).toBeLessThan(V(8, 2));
+    expect(V(2, 2)).toBeLessThan(V(8, 2));
+    expect(correct("lv-same-orbit")).toBe("$(4, 4)$");
+    // The small orbit starts 10 % from the equilibrium; small oscillations with α = 4, γ = 1 take π.
+    expect(lvRun("small").config.initial[0]).toEqual([4.4, 2]);
+    expect(n.smallT4).toBeCloseTo(Math.PI, 14);
+  });
+
+  it("lesson 3: fishing at f = 0.3 and 0.5 moves the equilibrium to ((γ + f)/δ, (α − f)/β)", () => {
+    expect(coexistence("fishing")).toMatchObject({ x: expect.closeTo(5.2, 12), y: expect.closeTo(1.4, 12) });
+    expect(lvRun("fishing").config.initial[0]).toEqual([10, 2]);
+    expect(n.fishPrey).toBeCloseTo(6, 14);
+    expect(correct("lv-war")).toMatch(/^More predators and fewer prey/);
+    expect(correct("lv-pesticide")).toBe("There are more of them.");
+  });
+
+  it("lesson 4: logistic prey, K = 10, 20, 12 and 3", () => {
+    const lim = coexistence("limited")!;
+    expect(lim).toMatchObject({ x: 4, y: expect.closeTo(1.2, 12) });
+    expect(lim.classification.kind).toBe("stable-focus");
+    // τ = −αx*/K = −0.4, Δ = βδx*y* = 0.6: λ = −0.2 ± i√0.56.
+    expect(lim.eigenvalues[0].re).toBeCloseTo(-0.2, 12);
+    expect(Math.abs(lim.eigenvalues[0].im)).toBeCloseTo(Math.sqrt(0.56), 12);
+    expect([v.limitedTau, v.limitedDet]).toEqual(["−0.4", "0.6"]);
+    expect(n.coexistY).toBeCloseTo(2 * (1 - 4 / 20), 14);
+    expect(n.finalLimited).toBeCloseTo(4 / 3, 14);
+    // Below K = γ/δ = 4 there is no equilibrium where both live; at (K, 0) the eigenvalues are −α and δK − γ.
+    expect(coexistence("limited", { capacity: 3 })).toBeNull();
+    const alone = lvRun("limited", { capacity: 3 }).run.scene.equilibria.find((e) => e.role === "prey-only")!;
+    expect(alone).toMatchObject({ x: 3, y: 0 });
+    expect(alone.eigenvalues.map((z) => z.re).sort((a, b) => a - b)).toEqual([-1, expect.closeTo(-0.25, 12)]);
+    // The node–spiral border: (4/K)² = 4(1 − 4/K) at K = 2(√2 + 1) ≈ 4.83, between the lab's 4.5 and 10.
+    expect(coexistence("limited", { capacity: 4.5 })!.classification.kind).toBe("stable-node");
+    expect(coexistence("limited", { capacity: 5 })!.classification.kind).toBe("stable-focus");
+    expect(questions.find((q) => q.id === "lv-limited-end")).toMatchObject({ answer: false });
+    expect(correct("lab-lv-limited")).toBe("The same, 4.");
+  });
+
+  it("the final assessment", () => {
+    expect(n.finalPrey).toBeCloseTo(6, 14);
+    expect(n.finalPeriod).toBeCloseTo((2 * Math.PI) / 0.6, 12);
+    expect(n.finalFish).toBeCloseTo(4, 14);
+    expect(correct("final-lv-portrait")).toBe("B");
+    expect(correct("final-lv-lag")).toMatch(/^A, the one that peaks later/);
+    expect(correct("final-lv-census")).toMatch(/^4 prey and 2 predators/);
   });
 });
 

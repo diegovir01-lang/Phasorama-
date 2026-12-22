@@ -1,0 +1,138 @@
+{/* Predator and prey: the Lotka–Volterra model, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The phase plane is on the left, or on top on a narrow screen: prey $x$ across, predators $y$ up, the direction field in gray, the nullclines dashed and one curve for each start. Beside it, or below it, the prey (solid) and the predators (dashed) of the first start are plotted against time. The strip at the top gives the time. The sliders set the four rates, the fishing $f$, the kind of prey growth and its capacity $K$, and the first start, $x_0$ and $y_0$. The layers menu hides the field, the nullclines or the plot against time.
+
+Under the controls, the **results** table puts the theory of lessons 1 to 4 beside what the run measures: the equilibrium where both live, its kind and its eigenvalues; the period of small oscillations, $2\pi/\omega$; the period of the first start, measured between its last two prey maxima, and the predators' lag behind the prey; the average prey and predators over that period, beside the equilibrium; and how much $V$ changed over the run, constant on a closed orbit and falling on a spiral.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="Three orbits" preset="cycles">
+
+The example with three starts, $(10, 2)$, $(7, 2)$ and $(5, 2)$, all with the prey at their largest. Predict first.
+
+<KnowledgeCheck id="lab-lv-periods" />
+
+<Reveal after="lab-lv-periods">
+
+- **Observe.** Three closed loops, one inside the other, and each start comes back to where it began. The table measures a period of <Value of="cyclesPeriod" /> for the first start, $(10, 2)$, and a change of $V$ of <Value of="cyclesVChange" />: nothing, to the precision of the run.
+- **Then.** Set $x_0 = 5$: the first start is now on the smallest loop, and its period is <Value of="period5" />.
+- **Explain.** The larger loop passes closer to the axes, where one of the populations is nearly gone and takes a long time to grow back. Every loop is a level curve of $V$, so none of them changes size.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="A small orbit" preset="small">
+
+One start, $(4.4, 2)$, just 10% away from the equilibrium $(4, 2)$. Predict first.
+
+<KnowledgeCheck id="lab-lv-small" />
+
+<Reveal after="lab-lv-small">
+
+- **Observe.** A small loop, close to an ellipse. The table measures a period of <Value of="smallPeriod" />, against $2\pi/\omega =$ <Value of="twoPi" />, and a lag of <Value of="smallLag" />, almost exactly a quarter of the period.
+- **Then.** Set $x_0 = 4.1$: the period comes down to <Value of="period41" />.
+- **Explain.** Near the equilibrium the linearization holds, with eigenvalues $\pm i$: the orbit is close to the ellipse of a center, travelled at angular frequency 1. The closer the start, the better the match.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="The average of a large orbit" preset="cycles" start={{ x0: 14, y0: 2 }}>
+
+The example again, with the first start moved out to $(14, 2)$, on a much larger loop. Predict first.
+
+<KnowledgeCheck id="lab-lv-averages" />
+
+<Reveal after="lab-lv-averages">
+
+- **Observe.** The prey of the first start range from <Value of="bigXMin" /> to 14, yet over a period the table measures average prey of <Value of="bigMeanX" /> and average predators of <Value of="bigMeanY" />.
+- **Explain.** Over a period, $\ln x$ comes back to its starting value, so the average of $\dot x/x = \alpha - \beta y$ is zero: $\langle y \rangle = \alpha/\beta$. The same argument for the predators gives $\langle x \rangle = \gamma/\delta$. The size of the loop never enters.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Fishing" preset="fishing">
+
+The start $(10, 2)$, with a fishery taking 30% of both populations a year, $f = 0.3$. Predict first.
+
+<KnowledgeCheck id="lab-lv-fishing" />
+
+<Reveal after="lab-lv-fishing">
+
+- **Observe.** The loop still closes, now around <Value of="fishEq" />, and the averages the table measures over a period are <Value of="fishRunX" /> and <Value of="fishRunY" />.
+- **Then.** Set $f = 0.6$: the equilibrium moves to <Value of="fish06Eq" />, with even more prey and even fewer predators.
+- **Explain.** Fishing replaces $\alpha$ by $\alpha - f$ and $\gamma$ by $\gamma + f$, so the equilibrium, which is also the average, moves to $((\gamma + f)/\delta, (\alpha - f)/\beta)$. At $f = \alpha$ the prey cannot grow even without predators, and the equilibrium where both live is gone.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Limited prey" preset="limited">
+
+The start $(10, 2)$, with logistic prey and a carrying capacity $K = 10$. Predict first.
+
+<KnowledgeCheck id="lab-lv-limited" />
+
+<Reveal after="lab-lv-limited">
+
+- **Observe.** The trajectory spirals counterclockwise into $(4, 1.2)$, which the table calls a stable spiral, with eigenvalues <Value of="limitedEig" />. The prey maxima fall, <Value of="limitedPeaks" />, and $V$ falls by <Value of="limitedVDrop" /> over the run.
+- **Then.** Set $K = 40$: the equilibrium moves up to <Value of="k40Eq" />, and the eigenvalues become <Value of="k40Eig" />. It still spirals in, more slowly.
+- **Explain.** With a finite $K$, $\dot V = -(\alpha\delta/K)(x - x^*)^2$: $V$ falls whenever the prey are away from $x^*$, so no loop can close. The larger $K$, the more slowly it falls.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Too few prey" preset="limited" params={{ capacity: 3 }}>
+
+Logistic prey again, now with $K = 3$, below the $\gamma/\delta = 4$ prey the predators need. Predict first.
+
+<KnowledgeCheck id="lab-lv-starved" />
+
+<Reveal after="lab-lv-starved">
+
+- **Observe.** The table finds no equilibrium where both live. The prey settle at 3 and the predators fall: by the end of the run they are down to <Value of="starvedY" />.
+- **Then.** Set $K = 4.5$, just above 4: the predators survive, at <Value of="k45Eq" />, but the table calls it a stable node. The trajectory goes in without turning around it.
+- **Explain.** Below $K = \gamma/\delta$ the prey never reach the number the predators need, so they starve. Just above it, the predators are few and the damping $\alpha x^*/K$ is strong, so $\tau^2 > 4\Delta$: a node. Lesson 4's figure of $(\tau, \Delta)$ shows where it turns into a spiral.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+What this laboratory leaves out:
+
+- The model treats both populations as numbers that change smoothly, without ages, seasons, other species or chance. Real predators and prey are affected by all of these, and only the qualitative behavior, the rotation, the lag and the averages, should be expected to carry over.
+- The example's rates are chosen to make the arithmetic clear, not measured on any species. Time is in years, and each population is counted in a unit of its own.
+- On a large loop, a population falls to a small fraction of its unit. In a real population that would be a handful of animals, which chance could wipe out; the model lets it recover every time.
+- The equations are solved in fixed steps of 0.005 years with the fourth-order Runge–Kutta method. The maxima, the period, the lag and the averages are measured between frames with an interpolation that uses the equations themselves.
+
+</Assumptions>
+
+<Checks>
+
+## How we tested this
+
+These checks run automatically on every change to this simulation, and we publish a change only when it passes all of them.
+
+- The simulation matches an independent, high-accuracy solver (SciPy's DOP853 at a tolerance of $10^{-12}$) on the same equations, with unlimited and with logistic prey, to within $10^{-9}$.
+- For thirteen orbits, with and without fishing, the period, the lag, the averages and the largest number of prey measured on the simulation match the ones SciPy locates directly, checked with a second solver (Radau), to within one part in a million.
+- Along every orbit of the basic model, $V$ stays constant to within $10^{-9}$; with logistic prey it falls by $\int (\alpha\delta/K)(x - x^*)^2\,dt$, to within one part in a billion.
+- The averages over a period equal the equilibrium to within $10^{-10}$, and the period of the smallest orbits is within 0.1% of $2\pi/\sqrt{\alpha\gamma}$.
+- The equilibria, the eigenvalues and the kind of each equilibrium are the ones computed by hand in lessons 2 and 4, and the matrix of derivatives matches one computed numerically.
+- The same settings always draw the same frames: a fingerprint of every preset is stored and compared.
+
+</Checks>

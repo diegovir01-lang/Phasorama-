@@ -1,0 +1,100 @@
+{/* Depredador y presa: el modelo de Lotka–Volterra, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Tres supuestos">
+
+En 1925 Alfred Lotka publicó un par de ecuaciones para dos poblaciones, una que se come a la otra, cuyos números suben y bajan por turnos. Un año después Vito Volterra llegó a las mismas ecuaciones desde una pregunta sobre peces: el biólogo Umberto D'Ancona había notado que durante la Primera Guerra Mundial, cuando la pesca en el Adriático casi se detuvo, los peces depredadores, como tiburones y rayas, habían pasado a ser una parte mayor de la pesca. Los dos partieron de tres supuestos sobre las presas $x$ y los depredadores $y$:
+
+1. Sin depredadores, las presas crecen en proporción a su número, a un ritmo $\alpha$ por animal: $\dot x = \alpha x$.
+2. Sin presas, los depredadores mueren en proporción a su número, a un ritmo $\gamma$ por animal: $\dot y = -\gamma y$.
+3. Los depredadores encuentran presas a un ritmo proporcional a $xy$, como se encuentran las moléculas en una reacción. Cada encuentro quita presas, a un ritmo total $\beta xy$, y alimenta a los depredadores, que crecen a un ritmo total $\delta xy$.
+
+Juntando todo:
+
+$$
+\begin{aligned}
+\dot x &= \alpha x - \beta x y , \\
+\dot y &= \delta x y - \gamma y .
+\end{aligned}
+$$
+
+<Definition term="Modelo de Lotka–Volterra">
+
+El **modelo de Lotka–Volterra** de depredador y presa es $\dot x = \alpha x - \beta xy$, $\dot y = \delta xy - \gamma y$, con las cuatro tasas positivas: $\alpha$ es la natalidad de las presas, $\gamma$ la mortalidad de los depredadores, $\beta$ la rapidez con que los encuentros quitan presas y $\delta$ la rapidez con que suman depredadores.
+
+</Definition>
+
+<KnowledgeCheck id="lv-term-meaning" />
+
+</ConceptSection>
+
+<ConceptSection title="Crecimiento por animal">
+
+El ejemplo de esta unidad usa $\alpha = 1$, $\beta = 0{,}5$, $\gamma = 1$ y $\delta = 0{,}25$, con el tiempo en años y cada población contada en una unidad propia, por ejemplo miles de presas y cientos de depredadores. Los números están elegidos para que las cuentas sean claras, no ajustados a ninguna población real. Cada ecuación se lee mejor dividida por su población, como un ritmo de crecimiento por animal:
+
+$$
+\frac{\dot x}{x} = \alpha - \beta y , \qquad \frac{\dot y}{y} = \delta x - \gamma .
+$$
+
+Las presas crecen mientras $y < \alpha/\beta = 2$ y disminuyen cuando los depredadores pasan de ese número. Los depredadores crecen mientras $x > \gamma/\delta = 4$ y pasan hambre por debajo. El destino de cada población lo decide la otra.
+
+<WorkedExample title="Dos momentos del ejemplo">
+
+1. En $(x, y) = (10, 2)$: $\dot x = 10\,(1 - 0{,}5 \cdot 2) =$ <Value of="rate10x" /> y $\dot y = 2\,(0{,}25 \cdot 10 - 1) =$ <Value of="rate10y" />. Las presas han dejado de crecer, en su máximo, y los depredadores crecen rápido.
+2. En $(3, 1)$: $\dot x = 3\,(1 - 0{,}5) =$ <Value of="rate3x" /> y $\dot y = 1 \cdot (0{,}75 - 1) =$ <Value of="rate3y" />. Pocos depredadores: las presas se recuperan mientras los depredadores siguen bajando.
+
+</WorkedExample>
+
+<KnowledgeCheck id="lv-growth-rate" />
+
+</ConceptSection>
+
+<ConceptSection title="Las nulclinas">
+
+¿Dónde deja de cambiar cada población? $\dot x = 0$ en el eje $x = 0$ y en la recta horizontal $y = \alpha/\beta$; $\dot y = 0$ en el eje $y = 0$ y en la recta vertical $x = \gamma/\delta$. Estas rectas son las **nulclinas**. Donde una nulclina de $x$ corta a una de $y$, nada cambia: los equilibrios $(0, 0)$, sin ningún animal, y
+
+$$
+(x^*, y^*) = \left(\frac{\gamma}{\delta},\ \frac{\alpha}{\beta}\right) ,
+$$
+
+donde viven las dos especies, $(4, 2)$ en el ejemplo. Las dos rectas que pasan por él dividen el cuadrante en cuatro regiones, y en cada una los signos de $\dot x$ y de $\dot y$ son fijos.
+
+<Figure id="four-regions" caption="Las nulclinas del ejemplo, a trazos: las presas dejan de cambiar en y = 2 y los depredadores en x = 4. En cada una de las cuatro regiones la flecha muestra hacia dónde se mueven las dos poblaciones. Siguiendo las flechas, el movimiento gira en sentido antihorario alrededor del equilibrio (4, 2)." />
+
+<KnowledgeCheck id="lv-region" />
+
+</ConceptSection>
+
+<ConceptSection title="Primero las presas, después los depredadores">
+
+Sigue las flechas desde muchas presas y pocos depredadores, a la derecha del dibujo. Hay comida de sobra, así que los depredadores se multiplican. Cuando pasan de $y = 2$ las presas empiezan a bajar, pero los depredadores siguen creciendo mientras $x > 4$. Después las presas son muy pocas, y los depredadores pasan hambre y también bajan. Con menos depredadores las presas se recuperan, y la vuelta empieza de nuevo.
+
+<KeyIdea>
+
+Los depredadores crecen mientras las presas son muchas, no mientras las presas crecen. Por eso su máximo llega después del de las presas: las presas llegan a su máximo cuando los depredadores cruzan $y = \alpha/\beta$, y los depredadores alcanzan el suyo una región después, a un cuarto de vuelta, cuando las presas, al bajar, cruzan $x = \gamma/\delta$.
+
+</KeyIdea>
+
+<Figure id="time-lag" caption="El ejemplo con inicio en 10 mil presas y 2 cientos de depredadores, frente al tiempo. Las presas (línea continua) están en su máximo al inicio y otra vez un periodo después; los depredadores (a trazos) llegan a su máximo cerca de un año después de cada máximo de presas. Las dos curvas se repiten exactamente." />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+El plano de fase está a la izquierda, o arriba en una pantalla estrecha: presas en horizontal, depredadores en vertical, el campo de direcciones en gris, las nulclinas a trazos y una curva por cada inicio. A su lado, o debajo, se dibujan frente al tiempo las presas (línea continua) y los depredadores (a trazos) del primer inicio. La franja de arriba da el tiempo.
+
+<Simulation preset="cycles" />
+
+En <Preset name="cycles" />, los tres inicios son $(10, 2)$, $(7, 2)$ y $(5, 2)$, todos sobre la nulclina de las presas $y = 2$, así que cada uno empieza en su mayor número de presas. Cada uno gira alrededor del equilibrio en sentido antihorario y vuelve a donde empezó. En el primero, las presas vuelven a su máximo al cabo de <Value of="cyclesPeriod" /> años, y los depredadores llegan a su máximo <Value of="cyclesLag" /> años después de las presas.
+
+<KnowledgeCheck id="lv-lag" />
+
+</ConceptSection>
+
+<Summary>
+
+- Tres supuestos, presas que se reproducen, depredadores que mueren y encuentros a un ritmo proporcional a $xy$, dan $\dot x = \alpha x - \beta xy$ y $\dot y = \delta xy - \gamma y$.
+- Por animal, las presas crecen mientras $y < \alpha/\beta$ y los depredadores mientras $x > \gamma/\delta$: el destino de cada población depende de la otra.
+- Las nulclinas se cortan en $(0, 0)$ y en $(x^*, y^*) = (\gamma/\delta, \alpha/\beta)$, donde viven las dos especies; a su alrededor el movimiento gira en sentido antihorario.
+- Los depredadores llegan a su máximo después de las presas, porque crecen mientras las presas son muchas, no mientras las presas crecen.
+
+</Summary>

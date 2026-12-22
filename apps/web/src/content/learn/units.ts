@@ -449,6 +449,102 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["lorenz-attractor", "equilibria-and-linearization", "logistic-map"],
   },
+  {
+    id: "lotka-volterra",
+    slug: { en: "predator-and-prey-the-lotka-volterra-model", es: "depredador-y-presa-el-modelo-de-lotka-volterra" },
+    title: { en: "Predator and prey: the Lotka–Volterra model", es: "Depredador y presa: el modelo de Lotka–Volterra" },
+    summary: {
+      en: "Two populations that drive each other: why prey and predators rise and fall in turn, what every cycle keeps the same, and what fishing and crowding change.",
+      es: "Dos poblaciones que se impulsan entre sí: por qué presas y depredadores suben y bajan por turnos, qué conserva igual cada ciclo y qué cambian la pesca y la falta de espacio.",
+    },
+    intro: {
+      en: "In the 1920s two people reached the same equations from opposite directions. Alfred Lotka was looking for equations whose solutions oscillate, in chemistry and in biology. Vito Volterra was asked by the biologist Umberto D'Ancona why predatory fish, such as sharks and rays, had become a larger share of the catch in the Adriatic during the First World War, when fishing almost stopped. This unit builds their model from three assumptions, shows why its orbits close, proves that the average of each population over a cycle does not depend on the cycle, and uses that to answer D'Ancona. Then it gives the prey a limit, and the cycles die out.",
+      es: "En la década de 1920 dos personas llegaron a las mismas ecuaciones desde direcciones opuestas. Alfred Lotka buscaba ecuaciones cuyas soluciones oscilaran, en química y en biología. Al matemático Vito Volterra el biólogo Umberto D'Ancona le preguntó por qué los peces depredadores, como tiburones y rayas, habían pasado a ser una parte mayor de la pesca en el Adriático durante la Primera Guerra Mundial, cuando la pesca casi se detuvo. Esta unidad construye su modelo a partir de tres supuestos, muestra por qué sus órbitas se cierran, demuestra que el promedio de cada población en un ciclo no depende del ciclo y lo usa para responder a D'Ancona. Después le pone un límite a las presas, y los ciclos se apagan.",
+    },
+    access: "pro",
+    sim: { id: "lotka-volterra", preset: "cycles", presets: ["cycles", "small", "fishing", "limited"] },
+    applications: [
+      {
+        en: "Fisheries: fishing that takes the same fraction of prey and predators raises the prey's average and lowers the predators', which is how Volterra explained D'Ancona's Adriatic catches.",
+        es: "Las pesquerías: una pesca que se lleva la misma fracción de presas y de depredadores sube el promedio de las presas y baja el de los depredadores, y así explicó Volterra las capturas del Adriático que había reunido D'Ancona.",
+      },
+      {
+        en: "Pest control: an insecticide that kills a pest and its natural enemy alike can raise the pest's average numbers, the same effect as fishing, a classic warning in agriculture.",
+        es: "El control de plagas: un insecticida que mata por igual a una plaga y a su enemigo natural puede subir el número promedio de la plaga, el mismo efecto que la pesca, una advertencia clásica en agricultura.",
+      },
+      {
+        en: "Hares and lynx: the fur records of the Hudson's Bay Company show both populations rising and falling over cycles of about ten years, the textbook picture of predator and prey, although the real cycle involves more than these two species.",
+        es: "Liebres y linces: los registros de pieles de la Compañía de la Bahía de Hudson muestran las dos poblaciones subiendo y bajando en ciclos de unos diez años, la imagen de libro de texto de depredador y presa, aunque el ciclo real implica a más especies que estas dos.",
+      },
+    ],
+    objectives: [
+      { en: "Build the model from three assumptions, and say what each of its terms means.", es: "Construir el modelo a partir de tres supuestos y decir qué significa cada uno de sus términos." },
+      { en: "Find the equilibria and the direction of motion from the nullclines, and explain why the predators peak after the prey.", es: "Encontrar los equilibrios y el sentido del movimiento a partir de las nulclinas, y explicar por qué los depredadores alcanzan su máximo después de las presas." },
+      { en: "Derive the quantity the model conserves, use it to show that the orbits close, and find the period of small oscillations.", es: "Deducir la cantidad que el modelo conserva, usarla para mostrar que las órbitas se cierran y hallar el periodo de las oscilaciones pequeñas." },
+      { en: "Show that the averages over a cycle are the equilibrium, and use that to predict what fishing and pesticides do.", es: "Mostrar que los promedios en un ciclo son el equilibrio, y usarlo para predecir lo que hacen la pesca y los plaguicidas." },
+      { en: "Show that prey with a carrying capacity turn the cycles into a damped spiral, and test every prediction in a simulation that measures its own periods and averages.", es: "Mostrar que unas presas con capacidad de carga convierten los ciclos en una espiral amortiguada, y poner a prueba cada predicción en una simulación que mide sus propios periodos y promedios." },
+    ],
+    prerequisites: {
+      units: ["linear-systems-plane"],
+      concepts: [
+        { en: "The phase plane, and the kinds of equilibrium of a linear system from its eigenvalues (the linear-systems unit).", es: "El plano de fase y los tipos de equilibrio de un sistema lineal según sus valores propios (la unidad de sistemas lineales)." },
+        { en: "Exponential growth and decay, ẋ = λx, and the natural logarithm with its derivative 1/x.", es: "El crecimiento y el decaimiento exponenciales, ẋ = λx, y el logaritmo natural con su derivada 1/x." },
+        { en: "Separating variables in a first-order differential equation.", es: "Separar variables en una ecuación diferencial de primer orden." },
+      ],
+    },
+    lessons: [
+      {
+        id: "model",
+        slug: { en: "two-populations-that-drive-each-other", es: "dos-poblaciones-que-se-impulsan" },
+        title: { en: "Two populations that drive each other", es: "Dos poblaciones que se impulsan entre sí" },
+        summary: { en: "Three assumptions, two equations, the nullclines that split the plane, and why the predators peak after the prey.", es: "Tres supuestos, dos ecuaciones, las nulclinas que dividen el plano y por qué los depredadores llegan a su máximo después de las presas." },
+        kind: "concepts",
+        minutes: 15,
+        preview: true,
+      },
+      {
+        id: "closed-orbits",
+        slug: { en: "why-the-orbits-close", es: "por-que-las-orbitas-se-cierran" },
+        title: { en: "Why the orbits close", es: "Por qué las órbitas se cierran" },
+        summary: { en: "A linearization that cannot decide, the quantity the model conserves, and the period of small and large cycles.", es: "Una linealización que no puede decidir, la cantidad que el modelo conserva y el periodo de los ciclos pequeños y grandes." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "averages",
+        slug: { en: "averages-fishing-and-pesticides", es: "promedios-pesca-y-plaguicidas" },
+        title: { en: "Averages, fishing and pesticides", es: "Promedios, pesca y plaguicidas" },
+        summary: { en: "The averages over a cycle are the equilibrium, whatever the cycle, and why less fishing meant more sharks.", es: "Los promedios en un ciclo son el equilibrio, sea cual sea el ciclo, y por qué menos pesca significó más tiburones." },
+        kind: "analysis",
+        minutes: 20,
+      },
+      {
+        id: "limits",
+        slug: { en: "prey-with-limits", es: "presas-con-limites" },
+        title: { en: "Prey with limits", es: "Presas con límites" },
+        summary: { en: "A carrying capacity for the prey: a stable spiral, a function that only falls, and predators that cannot persist.", es: "Una capacidad de carga para las presas: una espiral estable, una función que solo baja y depredadores que no pueden sostenerse." },
+        kind: "derivation",
+        minutes: 20,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: three orbits, a small one, the averages, fishing, a carrying capacity and too little room.", es: "Seis experimentos: tres órbitas, una pequeña, los promedios, la pesca, una capacidad de carga y muy poco espacio." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["sir", "van-der-pol", "logistic-map"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

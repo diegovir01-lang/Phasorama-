@@ -1,0 +1,119 @@
+{/* Depredador y presa: el modelo de Lotka–Volterra, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Presas que no pueden crecer para siempre">
+
+El primer supuesto del modelo dice que, sin depredadores, las presas crecen en proporción a su número, para siempre. Ninguna población real lo hace: la comida y el espacio se acaban. El arreglo más sencillo es el crecimiento logístico: el crecimiento por animal baja en línea recta, desde $\alpha$ cuando las presas son pocas hasta cero cuando llegan a un número $K$, la **capacidad de carga**. Los depredadores se quedan como estaban:
+
+$$
+\begin{aligned}
+\dot x &= \alpha x \left(1 - \frac{x}{K}\right) - \beta x y , \\
+\dot y &= \delta x y - \gamma y .
+\end{aligned}
+$$
+
+Sin depredadores, $\dot x = \alpha x(1 - x/K)$: por debajo de $K$ las presas crecen, por encima disminuyen, y desde cualquier inicio se quedan en $K$. Cuando $K$ es muy grande, $x/K$ es diminuto allí donde están las poblaciones, y el modelo vuelve a ser el de las lecciones 1 a 3.
+
+<KnowledgeCheck id="lv-logistic-alone" />
+
+</ConceptSection>
+
+<ConceptSection title="Tres equilibrios">
+
+La nulclina de los depredadores no ha cambiado: $\dot y = 0$ en el eje $y = 0$ y en la recta vertical $x = \gamma/\delta$. La de las presas sí: $\dot x = 0$ en el eje $x = 0$ y en la recta $y = (\alpha/\beta)(1 - x/K)$, que ahora baja y corta el eje $x$ en $K$. Se cortan en tres puntos:
+
+$$
+\begin{gathered}
+(0, 0) , \qquad (K, 0) , \\
+(x^*, y^*) = \left(\frac{\gamma}{\delta},\ \frac{\alpha}{\beta}\left(1 - \frac{x^*}{K}\right)\right) .
+\end{gathered}
+$$
+
+El equilibrio donde viven las dos especies tiene las mismas presas que antes, y menos depredadores. Solo existe mientras $K > \gamma/\delta$: las presas tienen que poder crecer más allá del número que necesitan los depredadores, o los depredadores pasan hambre.
+
+<WorkedExample title="El ejemplo con K = 10">
+
+1. Los depredadores siguen necesitando $x^* = \gamma/\delta =$ <Value of="limitedX" /> para mantenerse.
+2. Con las presas limitadas a 10, los depredadores en ese equilibrio son $y^* = 2\,(1 - 4/10) =$ <Value of="limitedY" />, en lugar de 2.
+3. Los otros equilibrios son $(0, 0)$ y $(10, 0)$, las presas solas en su capacidad de carga.
+
+</WorkedExample>
+
+<KnowledgeCheck id="lv-coexist" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="El equilibrio se vuelve estable">
+
+<Steps>
+
+<Step n={1} title="La linealización">
+
+En $(x^*, y^*)$, donde $\alpha(1 - x^*/K) = \beta y^*$, la matriz jacobiana se simplifica:
+
+$$
+J^* = \begin{pmatrix} -\alpha x^*/K & -\beta x^* \\ \delta y^* & 0 \end{pmatrix} .
+$$
+
+El único cambio respecto a la lección 2 es el elemento de arriba a la izquierda, que era 0.
+
+</Step>
+
+<Step n={2} title="Traza y determinante" figure="limited-map">
+
+La traza es $\tau = -\alpha x^*/K < 0$ y el determinante es $\Delta = \beta\delta x^* y^* > 0$. En el mapa traza–determinante de la unidad de sistemas lineales, esa es la mitad estable: una espiral estable cuando $\tau^2 < 4\Delta$, un nodo estable si no. En el ejemplo, $\tau =$ <Value of="limitedTau" /> y $\Delta =$ <Value of="limitedDet" />, así que los valores propios son <Value of="limitedEig" />: una espiral estable. Esta vez la linealización decide, porque los valores propios tienen parte real distinta de cero.
+
+</Step>
+
+<Step n={3} title="También lejos del equilibrio">
+
+La cantidad de la lección 2, escrita como $V = \delta(x - x^* \ln x) + \beta(y - y^* \ln y)$ con el nuevo $y^*$, ahora cambia a lo largo de cada trayectoria, al ritmo
+
+$$
+\hl{\dot V = -\frac{\alpha\delta}{K}\,(x - x^*)^2} \le 0 .
+$$
+
+$V$ baja siempre que $x \neq x^*$, y no puede quedarse constante a lo largo de una trayectoria, porque en la recta $x = x^*$ las presas cambian salvo que $y = y^*$. Así que cada inicio con las dos poblaciones presentes termina en el fondo del cuenco: $(x^*, y^*)$ las atrae a todas, no solo a las cercanas.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Una espiral hacia dentro">
+
+<Simulation preset="limited" />
+
+En <Preset name="limited" />, el inicio vuelve a ser $(10, 2)$, ahora con $K = 10$. La trayectoria ya no se cierra: gira en sentido antihorario alrededor de $(4;\ 1{,}2)$, cada vez un poco más cerca. Los máximos de presas son <Value of="limitedPeaks" />, y la tabla mide cuánto bajó $V$ en la corrida: <Value of="limitedVChange" />.
+
+<Figure id="limited-spiral" caption="El ejemplo con K = 10, desde (10, 2). La nulclina de las presas (a trazos) ahora baja hasta (10, 0); la de los depredadores sigue siendo x = 4. La trayectoria se cierra en espiral sobre el equilibrio (4; 1,2), donde se cortan." />
+
+<KnowledgeCheck id="lv-limited-end" />
+
+</ConceptSection>
+
+<ConceptSection title="Muy poca comida">
+
+Si $K < \gamma/\delta$, las presas nunca pueden llegar al número que necesitan los depredadores, y el equilibrio donde viven las dos especies desaparece. En $(K, 0)$ la jacobiana es triangular, con valores propios $-\alpha$ y $\delta K - \gamma$, y ahora los dos son negativos: las presas solas en su capacidad forman un nodo estable. Con $K = 3$ en el ejemplo, los depredadores disminuyen, a un ritmo que se acerca a $\gamma - \delta K = 0{,}25$ por año, y las presas se quedan en 3.
+
+</ConceptSection>
+
+<ConceptSection title="Una propiedad frágil">
+
+Por grande que sea $K$, mientras sea finito, las órbitas cerradas de las lecciones 1 a 3 se vuelven espirales. Cuanto mayor es $K$, más despacio se cierran en espiral, pero nunca se cierran sobre sí mismas. Lo mismo pasa con casi cualquier cambio de las ecuaciones. Un comportamiento que cualquier cambio pequeño del modelo destruye se llama **estructuralmente inestable**, y las órbitas cerradas de Lotka–Volterra son uno.
+
+Eso no hace inútiles las lecciones 1 a 3. El giro, el retraso de los depredadores y los promedios son robustos: sobreviven al cambio, de forma aproximada. Lo que no sobrevive es la afirmación de que cada ciclo repite exactamente el anterior, con un tamaño fijado por el inicio. Las poblaciones que sí siguen oscilando con un solo tamaño, sea cual sea el inicio, necesitan un ciclo límite, como en la unidad de Van der Pol; los modelos con depredadores que solo pueden comer hasta cierto ritmo, por muchas presas que haya, pueden tener uno.
+
+<KnowledgeCheck id="lv-fragile" />
+
+</ConceptSection>
+
+<Summary>
+
+- Las presas logísticas, $\dot x = \alpha x(1 - x/K) - \beta xy$, se quedan en la capacidad de carga $K$ sin depredadores.
+- El equilibrio donde viven las dos especies conserva $x^* = \gamma/\delta$ y tiene menos depredadores, $y^* = (\alpha/\beta)(1 - x^*/K)$; solo existe cuando $K > \gamma/\delta$.
+- Allí, $\tau = -\alpha x^*/K < 0$ y $\Delta = \beta\delta x^* y^* > 0$: una espiral o un nodo estables. $V$ baja al ritmo $(\alpha\delta/K)(x - x^*)^2$, así que cada inicio con las dos poblaciones presentes termina allí.
+- Cuando $K < \gamma/\delta$ los depredadores se extinguen y las presas se quedan en $K$.
+- Las órbitas cerradas del modelo básico son estructuralmente inestables: cualquier $K$ finito las convierte en espirales. Los ciclos sostenidos de un solo tamaño necesitan un ciclo límite.
+
+</Summary>

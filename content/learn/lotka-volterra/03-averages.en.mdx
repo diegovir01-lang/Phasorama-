@@ -1,0 +1,127 @@
+{/* Predator and prey: the Lotka–Volterra model, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The average over a cycle">
+
+On every orbit the populations rise and fall, some by a little, some by a lot. A census taken once tells little; what a fishery or a farmer cares about is how many animals there are on average, over a whole cycle. For this model that average can be found without solving anything, and it does not depend on the orbit.
+
+</ConceptSection>
+
+<MathematicalDerivation title="The averages are the equilibrium">
+
+<Steps>
+
+<Step n={1} title="Divide by the population">
+
+The prey equation, divided by $x$, is the derivative of $\ln x$:
+
+$$
+\frac{d}{dt}\ln x = \frac{\dot x}{x} = \alpha - \beta y .
+$$
+
+</Step>
+
+<Step n={2} title="Integrate over one period">
+
+After one period $T$ the orbit is back where it started, so $\ln x$ is too, and the left side integrates to zero:
+
+$$
+0 = \ln x(T) - \ln x(0) = \alpha T - \beta \int_0^T y\,dt .
+$$
+
+</Step>
+
+<Step n={3} title="Divide by the period" figure="mean-orbit">
+
+The integral divided by $T$ is the average of $y$ over the cycle:
+
+$$
+\hl{\langle y \rangle = \frac{1}{T}\int_0^T y\,dt = \frac{\alpha}{\beta}} .
+$$
+
+The predator equation divided by $y$ gives, in the same way, $\langle x \rangle = \gamma/\delta$. The averages over a cycle are the coordinates of the equilibrium, on every orbit, large or small.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Whatever the orbit">
+
+In the example the equilibrium is $(4, 2)$. The simulation's three orbits of lesson 1, through $(10, 2)$, $(7, 2)$ and $(5, 2)$, have very different sizes. Measured over the last full cycle of each, their average prey are <Value of="meanX3" />, <Value of="meanX2" /> and <Value of="meanX1" />, from the largest orbit to the smallest, and their average predators <Value of="meanY3" />, <Value of="meanY2" /> and <Value of="meanY1" />: the equilibrium, to the last digit shown.
+
+<KnowledgeCheck id="lv-average-big" />
+
+The average is not the middle of the swing. On the orbit through $(10, 2)$ the prey range from <Value of="xMin10" /> to 10, whose midpoint is <Value of="xMid10" />, yet their average is 4. The orbit spends a long time at low numbers, where everything is slow, and passes the peak quickly.
+
+</ConceptSection>
+
+<ConceptSection title="Fishing">
+
+Now let a fishing fleet take the same fraction $f$ of both populations each year, prey and predators alike, as a net does. Each equation gains a loss term:
+
+$$
+\begin{aligned}
+\dot x &= \alpha x - \beta x y - f x = (\alpha - f)\,x - \beta xy , \\
+\dot y &= \delta x y - \gamma y - f y = \delta xy - (\gamma + f)\,y .
+\end{aligned}
+$$
+
+It is the same model, with $\alpha - f$ in place of $\alpha$ and $\gamma + f$ in place of $\gamma$, as long as $f < \alpha$. So its orbits still close, and its averages are the new equilibrium:
+
+$$
+\langle x \rangle = \frac{\gamma + f}{\delta} , \qquad \langle y \rangle = \frac{\alpha - f}{\beta} .
+$$
+
+<WorkedExample title="Fishing at f = 0.3">
+
+1. The prey: $\langle x \rangle = (1 + 0.3)/0.25 =$ <Value of="fishMeanX" />, up from 4.
+2. The predators: $\langle y \rangle = (1 - 0.3)/0.5 =$ <Value of="fishMeanY" />, down from 2.
+3. Fishing that takes the same share of both leaves more prey on average than no fishing at all.
+
+</WorkedExample>
+
+<KeyIdea>
+
+**Volterra's principle.** Removing the same fraction of prey and predators raises the average number of prey and lowers the average number of predators. The predators lose twice: they are caught, and so is their food.
+
+</KeyIdea>
+
+<Simulation preset="fishing" />
+
+In <Preset name="fishing" />, $f = 0.3$, and the start is $(10, 2)$ again. The equilibrium has moved to $(5.2, 1.4)$, and over the last cycle the table measures averages of <Value of="fishRunX" /> and <Value of="fishRunY" />.
+
+<Figure id="fishing-shift" caption="The orbit through (10, 2) without fishing (solid) and with f = 0.3 (dashed), each with its equilibrium, which is also its average over a cycle. Fishing moves the equilibrium to the right and down: more prey and fewer predators, on average." />
+
+<KnowledgeCheck id="lv-fishing-prey" />
+
+</ConceptSection>
+
+<ConceptSection title="D'Ancona's question">
+
+This is the answer Volterra gave D'Ancona. During the First World War fishing in the Adriatic almost stopped: $f$ fell. By the principle, the average of the predatory fish, $(\alpha - f)/\beta$, rose, and the average of the fish they eat, $(\gamma + f)/\delta$, fell. Both changes raise the share of predators in what the boats bring in, which is what D'Ancona had seen in the records of the fish markets. When fishing resumed after the war, the share went back down.
+
+The model leaves out a great deal about real fish, and its exact numbers should not be trusted. Its claim about the direction of the change needs much less: only that the catch takes a share of both, and that the averages follow the equilibrium.
+
+<KnowledgeCheck id="lv-war" />
+
+</ConceptSection>
+
+<ConceptSection title="Pesticides">
+
+The same reasoning applies to an insecticide that kills a pest and the insects that eat it alike. It acts like fishing, so it raises the pest's average. A textbook case comes from California's citrus groves: a scale insect that threatened the orchards in the late 1800s was brought under control by a ladybird beetle imported to eat it, and when DDT was sprayed in the 1940s it killed the beetles too, and the scale insects became more numerous again.
+
+Two cautions keep the principle honest. It is about averages over a whole cycle, so a single year can sit far from them; and it assumes the treatment takes the same share of both species. A pesticide that spares the predators does not have this effect.
+
+<KnowledgeCheck id="lv-pesticide" />
+
+</ConceptSection>
+
+<Summary>
+
+- Integrating $\frac{d}{dt}\ln x = \alpha - \beta y$ over a period gives $\langle y \rangle = \alpha/\beta$, and likewise $\langle x \rangle = \gamma/\delta$: the averages over a cycle are the equilibrium, on every orbit.
+- The average is not the middle of the swing: the orbit spends long stretches at low numbers.
+- Fishing at a rate $f$ replaces $\alpha$ by $\alpha - f$ and $\gamma$ by $\gamma + f$: the average prey rise to $(\gamma + f)/\delta$ and the average predators fall to $(\alpha - f)/\beta$. This is Volterra's principle.
+- It explains why predatory fish became a larger share of the Adriatic catch when fishing stopped, and why an insecticide that kills a pest and its enemies alike can make the pest more numerous.
+
+</Summary>

@@ -158,6 +158,77 @@
         "final": "Separación final |δ|"
       }
     },
+    "lotka-volterra": {
+      "title": "Depredador y presa (Lotka–Volterra)",
+      "describe": "Retrato de fase de un modelo de depredador y presa, con las presas x en horizontal y los depredadores y en vertical, {growth, select, logistic {con presas limitadas por una capacidad de carga} other {con presas que crecen sin límite}}. {kind, select, center {El equilibrio donde viven las dos especies es un centro: cada inicio recorre su propia órbita cerrada, en sentido antihorario, y vuelve a donde empezó.} stable_focus {El equilibrio donde viven las dos especies es una espiral estable: cada inicio gira a su alrededor en sentido antihorario, cada vez más cerca.} stable_node {El equilibrio donde viven las dos especies es un nodo estable: cada inicio entra en él sin girar a su alrededor.} none {No hay equilibrio donde vivan las dos especies: los depredadores se extinguen.} other {Cada inicio gira alrededor del equilibrio donde viven las dos especies.}} La simulación dura {duration} años.",
+      "params": {
+        "alpha": "α, natalidad de las presas",
+        "beta": "β, tasa de depredación",
+        "gamma": "γ, mortalidad de los depredadores",
+        "delta": "δ, crecimiento de depredadores por encuentro",
+        "fishing": "f, pesca de ambas especies",
+        "growth": "Crecimiento de las presas",
+        "capacity": "K, capacidad de carga (solo crecimiento logístico)"
+      },
+      "options": {
+        "growth": {
+          "unlimited": "Sin límite",
+          "logistic": "Logístico, hasta K"
+        }
+      },
+      "initial": {
+        "x0": "x₀, presas en el primer inicio",
+        "y0": "y₀, depredadores en el primer inicio"
+      },
+      "presets": {
+        "cycles": "Tres órbitas",
+        "small": "Una órbita pequeña",
+        "fishing": "Pesca (f = 0,3)",
+        "limited": "Presas limitadas (K = 10)"
+      },
+      "layers": {
+        "field": "Campo de direcciones",
+        "nullclines": "Nulclinas",
+        "series": "x(t) e y(t) junto al plano"
+      },
+      "kinds": {
+        "center": "centro",
+        "stable-focus": "espiral estable",
+        "stable-node": "nodo estable",
+        "saddle": "silla",
+        "unstable-focus": "espiral inestable",
+        "unstable-node": "nodo inestable",
+        "non-hyperbolic": "caso frontera"
+      },
+      "readout": {
+        "title": "Resultados: la teoría junto a la simulación",
+        "equilibrium": "Equilibrio donde viven ambas (x*, y*)",
+        "equilibriumNote": "((γ + f)/δ; (α − f)/β)",
+        "equilibriumLogistic": "x* = (γ + f)/δ, y* = (α(1 − x*/K) − f)/β",
+        "noPredators": "ninguno: hay muy pocas presas para los depredadores (K ≤ (γ + f)/δ)",
+        "noPrey": "ninguno: la pesca es tan rápida como la natalidad de las presas (f ≥ α)",
+        "kind": "Tipo de ese equilibrio",
+        "neutral": "ni atrae ni repele: cada órbita se cierra",
+        "attracts": "atrae: las órbitas se cierran sobre él",
+        "eigenvalues": "Valores propios allí",
+        "small": "Periodo de las oscilaciones pequeñas, 2π/ω",
+        "smallNote": "ω, la parte imaginaria de los valores propios",
+        "noOscillation": "no hay oscilación: valores propios reales",
+        "period": "Periodo medido",
+        "periodNote": "entre los dos últimos máximos de presas del primer inicio",
+        "lag": "Retraso de los depredadores",
+        "lagNote": "de un máximo de presas al siguiente máximo de depredadores",
+        "meanX": "Promedio de presas en ese periodo",
+        "meanY": "Promedio de depredadores en ese periodo",
+        "versus": "equilibrio: {value}",
+        "vChange": "Cambio de V en la corrida",
+        "vConstant": "constante: la órbita se cierra",
+        "vFalls": "baja: la órbita se cierra en espiral",
+        "vRises": "sube",
+        "noV": "no hay equilibrio donde vivan ambas",
+        "tooShort": "la corrida ({duration}) es demasiado corta para dos máximos de presas"
+      }
+    },
     "pendulum": {
       "title": "Laboratorio del péndulo",
       "describe": "Un péndulo de {L} m con g = {g} m/s², que parte de {theta0}°{moving, select, yes { con una velocidad de {omega0} rad/s} other {}}. {motion, select, swing {Oscila con un período de {period} s, {ratio} veces la predicción de ángulo pequeño, {smallAnglePeriod} s.} spin {Pasa por encima del punto más alto y da una vuelta completa cada {period} s.} separatrix {Sube lentamente hacia el punto más alto sin llegar nunca.} damped {Un amortiguamiento de {gamma} por segundo le quita energía, y se detiene abajo.} other {Cuelga en reposo.}} El péndulo discontinuo sigue la aproximación de ángulo pequeño.",

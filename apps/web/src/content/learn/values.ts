@@ -26,6 +26,12 @@ import {
   smallMuPeriod,
   vanDerPol,
   type VdpParams,
+  lotkaVolterra,
+  lvEquilibria,
+  lvJacobian,
+  lvLyapunov,
+  lvMeasureCycle,
+  type LvParams,
 } from "@phasorama/sims";
 import type { RunConfig } from "@phasorama/sim-core";
 
@@ -771,6 +777,188 @@ function vdpValues(decimal: "." | ","): UnitValues {
   return { text, numbers };
 }
 
+/** A preset of the predator–prey laboratory run as the laboratory runs it, with optional changes of the rates or of the first start. */
+export function lvRun(preset: string, params: Partial<LvParams> = {}, start?: readonly [number, number]) {
+  const p = lotkaVolterra.presets[preset]!;
+  const config = parseRunConfig(lotkaVolterra, {
+    simId: lotkaVolterra.id,
+    simVersion: lotkaVolterra.version,
+    seed: 0,
+    ...p,
+    params: { ...lotkaVolterra.defaults, ...p.params, ...params },
+    initial: start ? [start, ...p.initial!.slice(1)] : p.initial,
+  });
+  const run = lotkaVolterra.simulate(config);
+  return { config, run, cycles: run.timeline.map((tl) => lvMeasureCycle(tl, config)) };
+}
+
+/**
+ * The predator–prey unit's numbers. The rates at a point, V, the equilibria, the periods 2π/√(αγ) and the fished
+ * and limited equilibria are worked by hand in the lessons; the periods, lags, averages, maxima and changes of V
+ * the laboratory shows are measured on its runs, the way its results table measures them. Wrong answers that
+ * common mistakes give are named *Mistake*.
+ */
+function lvValues(decimal: "." | ","): UnitValues {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  // Up to `digits` decimals, without trailing zeros: 4, 1.2, 0.22.
+  const g = (x: number, digits: number) => {
+    const s = f(x, digits);
+    return s.includes(decimal) ? s.replace(/0+$/, "").replace(/[.,]$/, "") : s;
+  };
+  // Spanish lists use "; ", because the comma is the decimal mark.
+  const list = (xs: string[]) => xs.join(decimal === "," ? "; " : ", ");
+  const pair = (a: number, b: number, digits = 2) => (decimal === "," ? `(${g(a, digits)}; ${g(b, digits)})` : `(${g(a, digits)}, ${g(b, digits)})`);
+  const eig = (z: Complex) => `${Math.abs(z.re) < 5e-13 ? "" : f(z.re, 2)} ± ${f(Math.abs(z.im), 2)}i`;
+  // The readout's "change of V over the run" for the first start.
+  const vChange = (r: ReturnType<typeof lvRun>) => {
+    const V = lvLyapunov(r.config.params)!;
+    const tl = r.run.timeline[0]!;
+    const n = r.config.frames;
+    return V(tl[2 * n]!, tl[2 * n + 1]!) - V(tl[0]!, tl[1]!);
+  };
+  const vText = (dv: number) => (Math.abs(dv) < 1e-3 ? formatScientific(dv, 1, decimal) : `${dv > 0 ? "+" : "−"}${f(Math.abs(dv), 3)}`);
+  const coexistence = (p: Partial<LvParams>) => lvEquilibria({ ...lotkaVolterra.defaults, ...p }).find((e) => e.role === "coexistence")!;
+
+  // The example: α = 1, β = 0.5, γ = 1, δ = 0.25.
+  const ex = lotkaVolterra.defaults;
+  const xDot = (x: number, y: number) => x * (ex.alpha - ex.beta * y);
+  const yDot = (x: number, y: number) => y * (ex.delta * x - ex.gamma);
+  const V = lvLyapunov(ex)!;
+
+  // Lessons 1 and 2, experiment 1: three closed orbits; the first start moved to (5, 2) and to (14, 2).
+  const cycles = lvRun("cycles");
+  const byStart = [...cycles.cycles.keys()].sort((a, b) => cycles.config.initial[a]![0]! - cycles.config.initial[b]![0]!);
+  // The least prey on the orbit through (10, 2), read off the frames: within 10⁻³ of SciPy's minimum.
+  const xMin10 = Math.min(...cycles.run.timeline[0]!.filter((_, i) => i % 2 === 0));
+  const at5 = lvRun("cycles", {}, [5, 2]);
+  const big = lvRun("cycles", {}, [14, 2]);
+  const bigX = big.run.timeline[0]!.filter((_, i) => i % 2 === 0);
+  // Lesson 2, experiment 2: the small orbit, and a start closer still.
+  const small = lvRun("small");
+  const at41 = lvRun("small", {}, [4.1, 2]);
+  // Lesson 3, experiment 4: fishing at f = 0.3, and the equilibrium at f = 0.6.
+  const fishing = lvRun("fishing");
+  const fish = coexistence(fishing.config.params);
+  const fish06 = coexistence({ ...fishing.config.params, fishing: 0.6 });
+  const fishF = fishing.config.params.fishing;
+  // Lesson 4, experiments 5 and 6: limited prey at K = 10, 40, 4.5 and 3.
+  const limited = lvRun("limited");
+  const lim = coexistence(limited.config.params);
+  const k40 = coexistence({ ...limited.config.params, capacity: 40 });
+  const k45 = coexistence({ ...limited.config.params, capacity: 4.5 });
+  const starved = lvRun("limited", { capacity: 3 });
+  const [j11, j12, j21, j22] = lvJacobian(limited.config.params, lim.x, lim.y);
+  const limTau = j11 + j22;
+  const limDet = j11 * j22 - j12 * j21;
+  const limitedDv = vChange(limited);
+  const yStar = (K: number) => (ex.alpha / ex.beta) * (1 - ex.gamma / ex.delta / K);
+  // The final assessment's pair: α = 2, β = 0.4, γ = 0.6, δ = 0.1.
+  const fin = { alpha: 2, beta: 0.4, gamma: 0.6, delta: 0.1 };
+
+  const numbers: Record<string, number> = {
+    // Lesson 1's check: the prey's rate at (6, 3).
+    rate63x: xDot(6, 3),
+    rate63xPerAnimalMistake: ex.alpha - ex.beta * 3,
+    rate63xNoPredationMistake: ex.alpha * 6,
+    // Lesson 2's check: small oscillations with α = 4 and γ = 1.
+    smallT4: (2 * Math.PI) / Math.sqrt(4 * 1),
+    smallT4NoRootMistake: (2 * Math.PI) / (4 * 1),
+    smallT4InvertedMistake: 2 * Math.PI * Math.sqrt(4 * 1),
+    // Lesson 3's check: the average prey when fishing at f = 0.5.
+    fishPrey: (ex.gamma + 0.5) / ex.delta,
+    fishPreySignMistake: (ex.gamma - 0.5) / ex.delta,
+    fishPreyUnchangedMistake: ex.gamma / ex.delta,
+    fishPreyPredatorMistake: (ex.alpha - 0.5) / ex.beta,
+    // Lesson 4's check: the predators at the equilibrium with K = 20.
+    coexistY: yStar(20),
+    coexistNoLimitMistake: ex.alpha / ex.beta,
+    coexistRatioMistake: (ex.alpha / ex.beta) * (ex.gamma / ex.delta / 20),
+    coexistPreyMistake: ex.gamma / ex.delta,
+    // Final assessment.
+    finalPrey: fin.gamma / fin.delta,
+    finalPreySwapMistake: fin.alpha / fin.beta,
+    finalPreyInvertedMistake: fin.delta / fin.gamma,
+    finalPeriod: (2 * Math.PI) / Math.sqrt(0.9 * 0.4),
+    finalPeriodNoRootMistake: (2 * Math.PI) / (0.9 * 0.4),
+    finalPeriodInvertedMistake: 2 * Math.PI * Math.sqrt(0.9 * 0.4),
+    finalPeriodSumMistake: (2 * Math.PI) / (0.9 + 0.4),
+    finalFish: (fin.alpha - 0.4) / fin.beta,
+    finalFishSignMistake: (fin.alpha + 0.4) / fin.beta,
+    finalFishUnchangedMistake: fin.alpha / fin.beta,
+    finalFishPreyMistake: (fin.gamma + 0.4) / fin.delta,
+    finalLimited: yStar(12),
+    finalLimitedNoLimitMistake: ex.alpha / ex.beta,
+    finalLimitedRatioMistake: (ex.alpha / ex.beta) * (ex.gamma / ex.delta / 12),
+  };
+  const text: Record<string, string> = {
+    // Lesson 1.
+    rate10x: g(xDot(10, 2), 2),
+    rate10y: g(yDot(10, 2), 2),
+    rate3x: g(xDot(3, 1), 2),
+    rate3y: g(yDot(3, 1), 2),
+    cyclesPeriod: f(cycles.cycles[0]!.period, 2),
+    cyclesLag: f(cycles.cycles[0]!.lag, 2),
+    rate63x: g(numbers.rate63x!, 2),
+    // Lesson 2.
+    v10: f(V(10, 2), 3),
+    v45: f(V(4, 5), 3),
+    vStar: f(V(ex.gamma / ex.delta, ex.alpha / ex.beta), 3),
+    twoPi: f(2 * Math.PI, 3),
+    smallPeriod: f(small.cycles[0]!.period, 3),
+    // The three orbits of the cycles preset, smallest first: through (5, 2), (7, 2) and (10, 2).
+    ...Object.fromEntries(byStart.flatMap((i, k) => [
+      [`period${k + 1}`, f(cycles.cycles[i]!.period, 3)],
+      [`meanX${k + 1}`, f(cycles.cycles[i]!.meanX, 3)],
+      [`meanY${k + 1}`, f(cycles.cycles[i]!.meanY, 3)],
+    ])),
+    v82: f(V(8, 2), 3),
+    v44: f(V(4, 4), 3),
+    v43: f(V(4, 3), 3),
+    v84: f(V(8, 4), 3),
+    v22: f(V(2, 2), 3),
+    smallT4: f(numbers.smallT4!, 2),
+    // Lesson 3.
+    xMin10: f(xMin10, 2),
+    xMid10: f((xMin10 + cycles.config.initial[0]![0]!) / 2, 2),
+    fishMeanX: g((ex.gamma + fishF) / ex.delta, 2),
+    fishMeanY: g((ex.alpha - fishF) / ex.beta, 2),
+    fishRunX: f(fishing.cycles[0]!.meanX, 3),
+    fishRunY: f(fishing.cycles[0]!.meanY, 3),
+    fishPrey: g(numbers.fishPrey!, 2),
+    // Lesson 4.
+    limitedX: g(lim.x, 2),
+    limitedY: g(lim.y, 2),
+    limitedTau: g(limTau, 2),
+    limitedDet: g(limDet, 2),
+    limitedEig: eig(lim.eigenvalues[0]),
+    limitedPeaks: list(limited.cycles[0]!.preyPeaks.map((x) => f(x, 2))),
+    limitedVChange: vText(limitedDv),
+    coexistY: g(numbers.coexistY!, 2),
+    // Laboratory.
+    cyclesVChange: vText(vChange(cycles)),
+    period5: f(at5.cycles[0]!.period, 2),
+    smallLag: f(small.cycles[0]!.lag, 2),
+    period41: f(at41.cycles[0]!.period, 3),
+    bigXMin: f(Math.min(...bigX), 2),
+    bigMeanX: f(big.cycles[0]!.meanX, 3),
+    bigMeanY: f(big.cycles[0]!.meanY, 3),
+    fishEq: pair(fish.x, fish.y),
+    fishEqSwapped: pair((ex.gamma - fishF) / ex.delta, (ex.alpha + fishF) / ex.beta),
+    fish06Eq: pair(fish06.x, fish06.y),
+    limitedVDrop: f(-limitedDv, 3),
+    k40Eq: pair(k40.x, k40.y),
+    k40Eig: eig(k40.eigenvalues[0]),
+    k45Eq: pair(k45.x, k45.y),
+    starvedY: formatScientific(starved.run.timeline[0]!.at(-1)!, 1, decimal),
+    // Final assessment.
+    finalPrey: g(numbers.finalPrey!, 2),
+    finalPeriod: f(numbers.finalPeriod!, 2),
+    finalFish: g(numbers.finalFish!, 2),
+    finalLimited: f(numbers.finalLimited!, 2),
+  };
+  return { text, numbers };
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -778,4 +966,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "taylor-polynomials": taylorValues,
   "linear-systems-plane": linearValues,
   "van-der-pol": vdpValues,
+  "lotka-volterra": lvValues,
 };

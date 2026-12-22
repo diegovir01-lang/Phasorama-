@@ -12,6 +12,7 @@ type LoadedProps = Omit<PlayerProps, "mod">;
 const PLAYERS: Record<SimId, ComponentType<LoadedProps>> = {
   "linear-plane": dynamic(() => import("./players/linear-plane")),
   lorenz: dynamic(() => import("./players/lorenz")),
+  "lotka-volterra": dynamic(() => import("./players/lotka-volterra")),
   pendulum: dynamic(() => import("./players/pendulum")),
   taylor: dynamic(() => import("./players/taylor")),
   "van-der-pol": dynamic(() => import("./players/van-der-pol")),

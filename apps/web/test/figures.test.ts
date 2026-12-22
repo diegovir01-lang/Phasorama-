@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { ellipticK, formatFixed, formatScientific } from "@phasorama/sim-core";
-import { energy, linearPlane, lorenzDerivative, lorenzJacobian, swingPeriod, taylorCoefficients } from "@phasorama/sims";
+import { energy, linearPlane, lorenzDerivative, lorenzJacobian, lotkaVolterra, lvEquilibria, lvJacobian, swingPeriod, taylorCoefficients } from "@phasorama/sims";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -57,6 +57,7 @@ import {
   termSizes,
 } from "../src/components/learn/figures/taylor-data";
 import { at, det, eigenpairs, NODE, nodeSplit, PK_MATRIX, pkPhases, SADDLE, SPRING, springInstants, trace } from "../src/components/learn/figures/linear-data";
+import { closedOrbit, exampleV, periodBySize } from "../src/components/learn/figures/lv-data";
 import { cubic as vdpCubic, energyRate as vdpEnergyRate, gainPerTurn, lienard, limitCycle, periodCurve, settledCycle, vdpRun as vdpFigureRun } from "../src/components/learn/figures/vdp-data";
 import { LN_TARGET, UNIT_VALUES } from "../src/content/learn/values";
 import { LOCALES } from "../src/lib/learn/model";
@@ -98,6 +99,7 @@ describe("the figure registry", () => {
         ...UNIT_VALUES["taylor-polynomials"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["linear-systems-plane"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["van-der-pol"]!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES["lotka-volterra"]!(DECIMAL[locale]).numbers,
       };
       for (const id of FIGURE_IDS) {
         const html = renderToStaticMarkup(createElement(FIGURES[id], { locale, numbers }));
@@ -626,5 +628,55 @@ describe("Van der Pol figures agree with the lessons' equations", () => {
     expect(simpson((x) => (x * x - 1) / x, 1, 2)).toBeCloseTo(1.5 - Math.LN2, 12);
     expect(numbers.branchTime!).toBeCloseTo(4 * simpson((x) => (x * x - 1) / x, 1, 2), 10);
     for (const p of periodCurve().filter((q) => q.mu > 0)) expect(p.period).toBeGreaterThan((3 - 2 * Math.LN2) * p.mu);
+  });
+});
+
+describe("predator–prey figures agree with the lessons' equations", () => {
+  const fixture = JSON.parse(readFileSync(new URL("../../../science/fixtures/lotka-volterra-cycle.json", import.meta.url), "utf8")) as {
+    cases: { params: { fishing: number }; start: [number, number]; period: number; meanY: number; xMin: number }[];
+  };
+  const unfished = fixture.cases.filter((c) => c.params.fishing === 0 && c.start[1] === 2);
+
+  it("period-size: the dots are SciPy's periods, to within 10⁻⁶, and grow with the orbit from 2π", () => {
+    const dots = periodBySize(unfished.map((c) => c.start[0]));
+    unfished.forEach((c, i) => expect(Math.abs(dots[i]!.period - c.period) / c.period, `x₀ = ${c.start[0]}`).toBeLessThan(1e-6));
+    expect(dots[0]!.period / (2 * Math.PI) - 1).toBeLessThan(3e-4);
+    for (let i = 1; i < dots.length; i++) expect(dots[i]!.period).toBeGreaterThan(dots[i - 1]!.period);
+  });
+
+  it("v-levels and the cover: each drawn loop is closed and lies on one level of V", () => {
+    for (const x0 of [4.8, 5, 7, 10, 14]) {
+      const { points } = closedOrbit([x0, 2]);
+      const v0 = exampleV(x0, 2);
+      for (const [x, y] of points) expect(Math.abs(exampleV(x, y) - v0)).toBeLessThan(1e-9);
+      expect(Math.hypot(points.at(-2)![0] - x0, points.at(-2)![1] - 2)).toBeLessThan(0.05);
+    }
+    // The orbit through (10, 2) reaches down to SciPy's least number of prey.
+    const ref = unfished.find((c) => c.start[0] === 10)!;
+    expect(Math.min(...closedOrbit([10, 2]).points.map((u) => u[0]))).toBeCloseTo(ref.xMin, 2);
+  });
+
+  it("mean-orbit: over the drawn period the predators average α/β = 2, below the middle of their swing", () => {
+    const { run, period } = closedOrbit([10, 2]);
+    const ys = run.points.filter((q) => q.t <= period).map((q) => q.u[1]);
+    // The trapezoid rule over the frames, against the exact average.
+    const h = run.config.dt * run.config.substeps;
+    const integral = ys.slice(1).reduce((s, y, i) => s + ((y + ys[i]!) * h) / 2, 0);
+    expect(integral / ((ys.length - 1) * h)).toBeCloseTo(2, 3);
+    expect((Math.min(...ys) + Math.max(...ys)) / 2).toBeGreaterThan(2.5);
+  });
+
+  it("limited-map: the equilibrium's (τ, Δ), from the model's own Jacobian, lies on Δ = 1 + τ and crosses Δ = τ²/4 near K = 2(√2 + 1)", () => {
+    for (const K of [4.5, 10, 40]) {
+      const p = { ...lotkaVolterra.defaults, growth: "logistic" as const, capacity: K };
+      const co = lvEquilibria(p).find((e) => e.role === "coexistence")!;
+      const [a, b, c, d] = lvJacobian(p, co.x, co.y);
+      // The figure draws the point (−4/K, 1 − 4/K).
+      expect(a + d).toBeCloseTo(-4 / K, 12);
+      expect(a * d - b * c).toBeCloseTo(1 - 4 / K, 12);
+      expect(co.classification.kind).toBe(K < 4.8 ? "stable-node" : "stable-focus");
+    }
+    const K = 2 * (Math.SQRT2 + 1);
+    expect((4 / K) ** 2 / 4).toBeCloseTo(1 - 4 / K, 12);
   });
 });

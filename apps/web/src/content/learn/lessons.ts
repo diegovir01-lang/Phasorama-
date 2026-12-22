@@ -126,4 +126,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/van-der-pol/05-synthesis.es.mdx"),
     },
   },
+  "lotka-volterra": {
+    model: {
+      en: () => import("../../../../../content/learn/lotka-volterra/01-model.en.mdx"),
+      es: () => import("../../../../../content/learn/lotka-volterra/01-model.es.mdx"),
+    },
+    "closed-orbits": {
+      en: () => import("../../../../../content/learn/lotka-volterra/02-closed-orbits.en.mdx"),
+      es: () => import("../../../../../content/learn/lotka-volterra/02-closed-orbits.es.mdx"),
+    },
+    averages: {
+      en: () => import("../../../../../content/learn/lotka-volterra/03-averages.en.mdx"),
+      es: () => import("../../../../../content/learn/lotka-volterra/03-averages.es.mdx"),
+    },
+    limits: {
+      en: () => import("../../../../../content/learn/lotka-volterra/04-limits.en.mdx"),
+      es: () => import("../../../../../content/learn/lotka-volterra/04-limits.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/lotka-volterra/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/lotka-volterra/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/lotka-volterra/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/lotka-volterra/06-synthesis.es.mdx"),
+    },
+  },
 };

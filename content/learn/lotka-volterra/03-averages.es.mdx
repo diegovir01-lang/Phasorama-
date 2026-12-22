@@ -1,0 +1,127 @@
+{/* Depredador y presa: el modelo de Lotka–Volterra, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="El promedio en un ciclo">
+
+En cada órbita las poblaciones suben y bajan, unas poco y otras mucho. Un censo hecho una sola vez dice poco; lo que le importa a una pesquería o a quien cultiva es cuántos animales hay en promedio, a lo largo de un ciclo entero. En este modelo ese promedio se puede calcular sin resolver nada, y no depende de la órbita.
+
+</ConceptSection>
+
+<MathematicalDerivation title="Los promedios son el equilibrio">
+
+<Steps>
+
+<Step n={1} title="Dividir por la población">
+
+La ecuación de las presas, dividida por $x$, es la derivada de $\ln x$:
+
+$$
+\frac{d}{dt}\ln x = \frac{\dot x}{x} = \alpha - \beta y .
+$$
+
+</Step>
+
+<Step n={2} title="Integrar en un periodo">
+
+Después de un periodo $T$ la órbita vuelve a donde empezó, así que $\ln x$ también, y el lado izquierdo integra a cero:
+
+$$
+0 = \ln x(T) - \ln x(0) = \alpha T - \beta \int_0^T y\,dt .
+$$
+
+</Step>
+
+<Step n={3} title="Dividir por el periodo" figure="mean-orbit">
+
+La integral dividida por $T$ es el promedio de $y$ en el ciclo:
+
+$$
+\hl{\langle y \rangle = \frac{1}{T}\int_0^T y\,dt = \frac{\alpha}{\beta}} .
+$$
+
+La ecuación de los depredadores dividida por $y$ da, de la misma manera, $\langle x \rangle = \gamma/\delta$. Los promedios en un ciclo son las coordenadas del equilibrio, en cualquier órbita, grande o pequeña.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Sea cual sea la órbita">
+
+En el ejemplo el equilibrio es $(4, 2)$. Las tres órbitas de la simulación de la lección 1, que pasan por $(10, 2)$, $(7, 2)$ y $(5, 2)$, tienen tamaños muy distintos. Medidos en el último ciclo completo de cada una, sus promedios de presas son <Value of="meanX3" />, <Value of="meanX2" /> y <Value of="meanX1" />, de la órbita mayor a la menor, y sus promedios de depredadores <Value of="meanY3" />, <Value of="meanY2" /> y <Value of="meanY1" />: el equilibrio, hasta la última cifra mostrada.
+
+<KnowledgeCheck id="lv-average-big" />
+
+El promedio no es el centro de la oscilación. En la órbita que pasa por $(10, 2)$ las presas van de <Value of="xMin10" /> a 10, cuyo punto medio es <Value of="xMid10" />, y sin embargo su promedio es 4. La órbita pasa mucho tiempo en números bajos, donde todo es lento, y cruza el máximo deprisa.
+
+</ConceptSection>
+
+<ConceptSection title="La pesca">
+
+Ahora una flota pesquera saca cada año la misma fracción $f$ de las dos poblaciones, presas y depredadores por igual, como hace una red. Cada ecuación gana un término de pérdida:
+
+$$
+\begin{aligned}
+\dot x &= \alpha x - \beta x y - f x = (\alpha - f)\,x - \beta xy , \\
+\dot y &= \delta x y - \gamma y - f y = \delta xy - (\gamma + f)\,y .
+\end{aligned}
+$$
+
+Es el mismo modelo, con $\alpha - f$ en lugar de $\alpha$ y $\gamma + f$ en lugar de $\gamma$, siempre que $f < \alpha$. Así que sus órbitas siguen cerrándose, y sus promedios son el nuevo equilibrio:
+
+$$
+\langle x \rangle = \frac{\gamma + f}{\delta} , \qquad \langle y \rangle = \frac{\alpha - f}{\beta} .
+$$
+
+<WorkedExample title="Pesca con f = 0,3">
+
+1. Las presas: $\langle x \rangle = (1 + 0{,}3)/0{,}25 =$ <Value of="fishMeanX" />, frente a 4 sin pesca.
+2. Los depredadores: $\langle y \rangle = (1 - 0{,}3)/0{,}5 =$ <Value of="fishMeanY" />, frente a 2.
+3. Una pesca que saca la misma parte de las dos especies deja, en promedio, más presas que no pescar nada.
+
+</WorkedExample>
+
+<KeyIdea>
+
+**El principio de Volterra.** Quitar la misma fracción de presas y de depredadores sube el número promedio de presas y baja el número promedio de depredadores. Los depredadores pierden dos veces: los pescan a ellos, y también a su alimento.
+
+</KeyIdea>
+
+<Simulation preset="fishing" />
+
+En <Preset name="fishing" />, $f = 0{,}3$, y el inicio vuelve a ser $(10, 2)$. El equilibrio se ha movido a $(5{,}2;\ 1{,}4)$, y en el último ciclo la tabla mide promedios de <Value of="fishRunX" /> y <Value of="fishRunY" />.
+
+<Figure id="fishing-shift" caption="La órbita que pasa por (10, 2) sin pesca (línea continua) y con f = 0,3 (a trazos), cada una con su equilibrio, que también es su promedio en un ciclo. La pesca mueve el equilibrio a la derecha y hacia abajo: más presas y menos depredadores, en promedio." />
+
+<KnowledgeCheck id="lv-fishing-prey" />
+
+</ConceptSection>
+
+<ConceptSection title="La pregunta de D'Ancona">
+
+Esta es la respuesta que Volterra le dio a D'Ancona. Durante la Primera Guerra Mundial la pesca en el Adriático casi se detuvo: $f$ bajó. Por el principio, el promedio de los peces depredadores, $(\alpha - f)/\beta$, subió, y el de los peces de los que se alimentan, $(\gamma + f)/\delta$, bajó. Los dos cambios suben la proporción de depredadores en lo que traen los barcos, que es lo que D'Ancona había visto en los registros de los mercados de pescado. Cuando la pesca se reanudó después de la guerra, la proporción volvió a bajar.
+
+El modelo deja fuera muchísimo sobre los peces reales, y no conviene fiarse de sus números exactos. Su afirmación sobre el sentido del cambio necesita mucho menos: solo que la pesca saque una parte de las dos especies, y que los promedios sigan al equilibrio.
+
+<KnowledgeCheck id="lv-war" />
+
+</ConceptSection>
+
+<ConceptSection title="Los plaguicidas">
+
+El mismo razonamiento vale para un insecticida que mata por igual a una plaga y a los insectos que se la comen. Actúa como la pesca, así que sube el promedio de la plaga. Un caso clásico viene de los huertos de cítricos de California: una cochinilla que amenazaba los huertos a finales del siglo XIX quedó controlada por una mariquita importada para comérsela, y cuando se fumigó con DDT en los años cuarenta murieron también las mariquitas, y las cochinillas volvieron a abundar.
+
+Dos precauciones mantienen honesto el principio. Habla de promedios en un ciclo entero, así que un solo año puede quedar lejos de ellos; y supone que el tratamiento saca la misma parte de las dos especies. Un plaguicida que respeta a los depredadores no tiene este efecto.
+
+<KnowledgeCheck id="lv-pesticide" />
+
+</ConceptSection>
+
+<Summary>
+
+- Integrar $\frac{d}{dt}\ln x = \alpha - \beta y$ en un periodo da $\langle y \rangle = \alpha/\beta$, y del mismo modo $\langle x \rangle = \gamma/\delta$: los promedios en un ciclo son el equilibrio, en cualquier órbita.
+- El promedio no es el centro de la oscilación: la órbita pasa largos ratos en números bajos.
+- Pescar a un ritmo $f$ cambia $\alpha$ por $\alpha - f$ y $\gamma$ por $\gamma + f$: el promedio de presas sube a $(\gamma + f)/\delta$ y el de depredadores baja a $(\alpha - f)/\beta$. Es el principio de Volterra.
+- Explica por qué los peces depredadores pasaron a ser una parte mayor de la pesca del Adriático cuando se dejó de pescar, y por qué un insecticida que mata por igual a una plaga y a sus enemigos puede hacerla más abundante.
+
+</Summary>

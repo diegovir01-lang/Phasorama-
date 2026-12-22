@@ -1,0 +1,120 @@
+{/* Depredador y presa: el modelo de Lotka–Volterra, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Una linealización que no puede decidir">
+
+La simulación muestra cada inicio volviendo a donde empezó. ¿Es exacto, o cada vuelta falla por poco, demasiado poco para verlo? La primera herramienta que conviene probar es la de la unidad de sistemas lineales: cerca de un equilibrio, cambiar el sistema por su parte lineal, la matriz jacobiana de los lados derechos:
+
+$$
+J(x, y) = \begin{pmatrix} \alpha - \beta y & -\beta x \\ \delta y & \delta x - \gamma \end{pmatrix} .
+$$
+
+En el origen, $J = \begin{pmatrix} \alpha & 0 \\ 0 & -\gamma \end{pmatrix}$, con valores propios $\alpha > 0$ y $-\gamma < 0$: una silla. Las presas solas crecen alejándose de él sobre el eje $x$, y los depredadores solos mueren acercándose a él sobre el eje $y$. En $(x^*, y^*) = (\gamma/\delta, \alpha/\beta)$ la diagonal se anula:
+
+$$
+J^* = \begin{pmatrix} 0 & -\beta\gamma/\delta \\ \alpha\delta/\beta & 0 \end{pmatrix} , \qquad \lambda = \pm\, i\sqrt{\alpha\gamma} .
+$$
+
+Valores propios imaginarios puros: el sistema lineal es un centro, con elipses cerradas alrededor del equilibrio. Pero un centro está en la frontera entre las espirales estables y las inestables del mapa traza–determinante, y los términos que la linealización descarta pueden empujarlo hacia cualquiera de los dos lados. El sistema $\dot x = -y + \varepsilon x(x^2 + y^2)$, $\dot y = x + \varepsilon y(x^2 + y^2)$ tiene la misma parte lineal en el origen para cualquier $\varepsilon$, un centro, y sin embargo con $\varepsilon > 0$ su radio cumple $\dot r = \varepsilon r^3$ y cada órbita se abre en espiral. Aquí, la parte lineal sola no puede decir si las órbitas se cierran.
+
+<KnowledgeCheck id="lv-linear-verdict" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="Una cantidad que no cambia">
+
+<Steps>
+
+<Step n={1} title="Dividir una ecuación por la otra">
+
+A lo largo de una trayectoria, $y$ cambia con $x$ al ritmo
+
+$$
+\frac{dy}{dx} = \frac{\dot y}{\dot x} = \frac{y\,(\delta x - \gamma)}{x\,(\alpha - \beta y)} .
+$$
+
+El tiempo ha desaparecido: esta ecuación describe la forma de las órbitas, no lo rápido que se recorren.
+
+</Step>
+
+<Step n={2} title="Separar las variables">
+
+Todo lo que lleva $y$ va a un lado, todo lo que lleva $x$ al otro:
+
+$$
+\left(\frac{\alpha}{y} - \beta\right) dy = \left(\delta - \frac{\gamma}{x}\right) dx .
+$$
+
+</Step>
+
+<Step n={3} title="Integrar" figure="v-levels">
+
+Los dos lados se integran con logaritmos: $\alpha \ln y - \beta y = \delta x - \gamma \ln x + C$. Juntando los términos en un lado,
+
+$$
+\hl{V(x, y) = \delta x - \gamma \ln x + \beta y - \alpha \ln y}
+$$
+
+toma el mismo valor $C$ en todos los puntos de una trayectoria. Las órbitas son curvas en las que $V$ es constante, sus curvas de nivel. Su derivada a lo largo de cualquier solución lo confirma:
+
+$$
+\begin{aligned}
+\dot V &= \left(\delta - \frac{\gamma}{x}\right)\dot x + \left(\beta - \frac{\alpha}{y}\right)\dot y \\
+&= (\delta x - \gamma)(\alpha - \beta y) \\
+&\quad + (\beta y - \alpha)(\delta x - \gamma) = 0 .
+\end{aligned}
+$$
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Por qué una V constante cierra la órbita">
+
+$V$ es la suma de dos funciones de una sola variable cada una, $\delta x - \gamma \ln x$ y $\beta y - \alpha \ln y$. Cada una tiene forma de U: crece sin límite cerca de 0 y para valores grandes, y tiene un único mínimo, en $x = \gamma/\delta$ y en $y = \alpha/\beta$. Así que $V$ es un cuenco con su punto más bajo en el equilibrio, y cada nivel por encima del fondo es un lazo cerrado a su alrededor. Una trayectoria no puede salir de su lazo y nunca se detiene en él, porque el único equilibrio dentro del cuadrante es el fondo del cuenco. Da la vuelta y regresa: la órbita se cierra, exactamente.
+
+<WorkedExample title="Qué puntos comparten órbita">
+
+En el ejemplo, $V = 0{,}25\,x - \ln x + 0{,}5\,y - \ln y$.
+
+1. En $(10, 2)$: $V = 2{,}5 - \ln 10 + 1 - \ln 2 =$ <Value of="v10" />.
+2. En $(4, 5)$: $V = 1 - \ln 4 + 2{,}5 - \ln 5 =$ <Value of="v45" />, el mismo valor: $(4, 5)$ está en la órbita que pasa por $(10, 2)$, en su punto más alto, donde los depredadores llegan a su máximo.
+3. En el equilibrio $(4, 2)$: $V =$ <Value of="vStar" />, el menor valor que toma $V$. Todas las órbitas tienen uno mayor.
+
+</WorkedExample>
+
+<KnowledgeCheck id="lv-same-orbit" />
+
+Así que el equilibrio es un centro de verdad, pero, a diferencia del ciclo límite de Van der Pol, ninguna órbita es especial: cada inicio se queda en el lazo en el que empezó. Un invierno duro que mata algunas presas lleva las poblaciones a otro lazo, y desde entonces dan vueltas en él. El tamaño del ciclo recuerda la historia.
+
+</ConceptSection>
+
+<ConceptSection title="El periodo">
+
+Para una órbita cercana al equilibrio basta la linealización: gira con frecuencia angular $\sqrt{\alpha\gamma}$, así que una vuelta dura
+
+$$
+T_0 = \frac{2\pi}{\sqrt{\alpha\gamma}} ,
+$$
+
+$2\pi \approx$ <Value of="twoPi" /> años en el ejemplo. Las órbitas más grandes tardan más. Pasan cerca de los ejes, donde una de las poblaciones casi ha desaparecido, y a partir de unos pocos animales se tarda mucho en volver a crecer.
+
+<Simulation preset="small" />
+
+En <Preset name="small" />, el inicio $(4{,}4;\ 2)$ está a solo un 10 % del equilibrio, y la tabla mide un periodo de <Value of="smallPeriod" />, frente a $T_0 =$ <Value of="twoPi" />. Las órbitas de la lección anterior, que pasan por $(5, 2)$, $(7, 2)$ y $(10, 2)$, tardan <Value of="period1" />, <Value of="period2" /> y <Value of="period3" /> años.
+
+<Figure id="period-size" caption="El periodo de las órbitas del ejemplo frente al mayor número de presas en ellas. Los puntos están medidos en la simulación; la línea a trazos es T₀ = 2π, el periodo de la linealización. Las órbitas pequeñas coinciden con él, y el periodo crece con el tamaño de la órbita." />
+
+<KnowledgeCheck id="lv-small-period" />
+
+</ConceptSection>
+
+<Summary>
+
+- En $(\gamma/\delta, \alpha/\beta)$ la linealización tiene valores propios $\pm i\sqrt{\alpha\gamma}$: un centro, que por sí solo no puede decidir si las órbitas no lineales se cierran.
+- Dividir las ecuaciones y separar variables da $V = \delta x - \gamma \ln x + \beta y - \alpha \ln y$, constante a lo largo de cada trayectoria.
+- $V$ es un cuenco con su mínimo en el equilibrio, así que sus curvas de nivel son lazos cerrados: cada órbita se cierra, y el equilibrio es un centro de verdad. Ninguna órbita atrae a las demás.
+- Las órbitas pequeñas tardan $T_0 = 2\pi/\sqrt{\alpha\gamma}$; las mayores tardan más, porque pasan cerca de los ejes, donde la recuperación es lenta.
+
+</Summary>

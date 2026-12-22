@@ -1,0 +1,1426 @@
+# Predator and prey, the Lotka–Volterra model: every question of the unit (ADR-030, schema in
+# apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. Inputs the question itself chooses (the rates, the point (6, 3)) are not results.
+
+# --- Lesson 1: two populations that drive each other ---------------------------------------------------------
+
+- id: lv-term-meaning
+  kind: concept
+  type: choice
+  prompt:
+    en: In the prey equation $\dot x = \alpha x - \beta xy$, what does the term $-\beta xy$ describe?
+    es: En la ecuación de las presas $\dot x = \alpha x - \beta xy$, ¿qué describe el término $-\beta xy$?
+  options:
+    - text:
+        en: Prey eaten by predators, at a rate proportional to how often the two meet.
+        es: Las presas que comen los depredadores, a un ritmo proporcional a lo a menudo que se encuentran.
+      correct: true
+      feedback:
+        en: >-
+          Right. Meetings happen at a rate proportional to $xy$, and each one costs the prey: twice the prey or
+          twice the predators, twice the losses.
+        es: >-
+          Correcto. Los encuentros ocurren a un ritmo proporcional a $xy$, y cada uno le cuesta a las presas: el
+          doble de presas o el doble de depredadores, el doble de pérdidas.
+    - text:
+        en: Prey dying of old age, in proportion to their number.
+        es: Las presas que mueren de viejas, en proporción a su número.
+      feedback:
+        en: >-
+          A death rate in proportion to the prey alone would be a term $-c\,x$, with no $y$ in it. This one
+          vanishes when there are no predators: it is predation.
+        es: >-
+          Una mortalidad en proporción solo a las presas sería un término $-c\,x$, sin $y$. Este se anula cuando
+          no hay depredadores: es la depredación.
+    - text:
+        en: Prey competing with each other for food.
+        es: Las presas que compiten entre sí por la comida.
+      feedback:
+        en: >-
+          Competition among the prey would depend on $x$ alone, like the $-\alpha x^2/K$ of logistic growth in
+          lesson 4. This term needs predators, $y > 0$.
+        es: >-
+          La competencia entre presas dependería solo de $x$, como el $-\alpha x^2/K$ del crecimiento logístico
+          de la lección 4. Este término necesita depredadores, $y > 0$.
+    - text:
+        en: New predators being born.
+        es: Los depredadores que nacen.
+      feedback:
+        en: >-
+          The predators' growth is in their own equation, the term $+\delta xy$. In the prey equation the meeting
+          term is a loss: prey eaten.
+        es: >-
+          El crecimiento de los depredadores está en su propia ecuación, el término $+\delta xy$. En la ecuación
+          de las presas el término de los encuentros es una pérdida: presas comidas.
+
+- id: lv-growth-rate
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      In the example ($\alpha = 1$, $\beta = 0.5$, $\gamma = 1$, $\delta = 0.25$), the populations are at
+      $(x, y) = (6, 3)$. At what rate are the prey changing, $\dot x$?
+    es: >-
+      En el ejemplo ($\alpha = 1$, $\beta = 0{,}5$, $\gamma = 1$, $\delta = 0{,}25$), las poblaciones están en
+      $(x, y) = (6, 3)$. ¿A qué ritmo cambian las presas, $\dot x$?
+  answer: rate63x
+  correct:
+    en: >-
+      Right. $\dot x = x(\alpha - \beta y) = 6\,(1 - 1.5) =$ {{rate63x}}. With 3 predators, more than
+      $\alpha/\beta = 2$, the prey are falling.
+    es: >-
+      Correcto. $\dot x = x(\alpha - \beta y) = 6\,(1 - 1{,}5) =$ {{rate63x}}. Con 3 depredadores, más que
+      $\alpha/\beta = 2$, las presas bajan.
+  mistakes:
+    - answer: rate63xPerAnimalMistake
+      feedback:
+        en: >-
+          That is the rate per animal, $\dot x/x = \alpha - \beta y$. The total rate multiplies it by the number of
+          prey, 6.
+        es: >-
+          Ese es el ritmo por animal, $\dot x/x = \alpha - \beta y$. El ritmo total lo multiplica por el número de
+          presas, 6.
+    - answer: rate63xNoPredationMistake
+      feedback:
+        en: >-
+          That is $\alpha x$ alone, the prey without predators. The 3 predators eat $\beta xy = 9$ of them per
+          year, more than are born.
+        es: >-
+          Eso es solo $\alpha x$, las presas sin depredadores. Los 3 depredadores se comen $\beta xy = 9$ al año,
+          más de las que nacen.
+  hint:
+    en: Use $\dot x = \alpha x - \beta xy$ with the example's rates.
+    es: Usa $\dot x = \alpha x - \beta xy$ con las tasas del ejemplo.
+  solution:
+    en: $\dot x = \alpha x - \beta xy = 1 \cdot 6 - 0.5 \cdot 6 \cdot 3 = 6 - 9 =$ {{rate63x}}.
+    es: $\dot x = \alpha x - \beta xy = 1 \cdot 6 - 0{,}5 \cdot 6 \cdot 3 = 6 - 9 =$ {{rate63x}}.
+
+- id: lv-region
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      In the example, the populations are at $(2, 3)$: few prey and many predators. Which way are they moving?
+    es: >-
+      En el ejemplo, las poblaciones están en $(2, 3)$: pocas presas y muchos depredadores. ¿Hacia dónde se
+      mueven?
+  options:
+    - text:
+        en: Both are falling.
+        es: Las dos bajan.
+      correct: true
+      feedback:
+        en: >-
+          Right. $y = 3 > \alpha/\beta = 2$, so the prey fall; $x = 2 < \gamma/\delta = 4$, so the predators
+          starve and fall too. It is the upper-left region, on the way down.
+        es: >-
+          Correcto. $y = 3 > \alpha/\beta = 2$, así que las presas bajan; $x = 2 < \gamma/\delta = 4$, así que los
+          depredadores pasan hambre y también bajan. Es la región de arriba a la izquierda, de bajada.
+    - text:
+        en: The prey fall and the predators grow.
+        es: Las presas bajan y los depredadores crecen.
+      feedback:
+        en: >-
+          The predators grow only while the prey are more than $\gamma/\delta = 4$. With 2, each predator finds
+          too little food: $\dot y = y(\delta x - \gamma) = 3\,(0.5 - 1) < 0$.
+        es: >-
+          Los depredadores solo crecen mientras las presas son más de $\gamma/\delta = 4$. Con 2, cada depredador
+          encuentra muy poca comida: $\dot y = y(\delta x - \gamma) = 3\,(0{,}5 - 1) < 0$.
+    - text:
+        en: The prey grow and the predators fall.
+        es: Las presas crecen y los depredadores bajan.
+      feedback:
+        en: >-
+          The prey grow only while the predators are fewer than $\alpha/\beta = 2$. With 3, they are eaten faster
+          than they breed: $\dot x = x(\alpha - \beta y) = 2\,(1 - 1.5) < 0$.
+        es: >-
+          Las presas solo crecen mientras los depredadores son menos de $\alpha/\beta = 2$. Con 3, se las comen
+          más deprisa de lo que se reproducen: $\dot x = x(\alpha - \beta y) = 2\,(1 - 1{,}5) < 0$.
+    - text:
+        en: Both are growing.
+        es: Las dos crecen.
+      feedback:
+        en: >-
+          Neither is. Look at each per-animal rate: $\alpha - \beta y = -0.5$ for the prey and
+          $\delta x - \gamma = -0.5$ for the predators. Both negative.
+        es: >-
+          Ninguna. Mira cada ritmo por animal: $\alpha - \beta y = -0{,}5$ para las presas y
+          $\delta x - \gamma = -0{,}5$ para los depredadores. Los dos son negativos.
+
+- id: lv-lag
+  kind: interpretation
+  type: choice
+  prompt:
+    en: In a cycle of the model, when do the predators reach their largest number?
+    es: En un ciclo del modelo, ¿cuándo llegan los depredadores a su mayor número?
+  options:
+    - text:
+        en: After the prey peak, when the falling prey pass $x = \gamma/\delta$.
+        es: Después del máximo de presas, cuando las presas, al bajar, pasan por $x = \gamma/\delta$.
+      correct: true
+      feedback:
+        en: >-
+          Right. The predators grow as long as $x > \gamma/\delta$, so they keep growing after the prey have
+          started to fall, and peak only when the prey drop below that number.
+        es: >-
+          Correcto. Los depredadores crecen mientras $x > \gamma/\delta$, así que siguen creciendo después de que
+          las presas empiezan a bajar, y solo llegan a su máximo cuando las presas caen por debajo de ese número.
+    - text:
+        en: At the same moment as the prey peak.
+        es: En el mismo momento que el máximo de presas.
+      feedback:
+        en: >-
+          At the prey peak, $y = \alpha/\beta$ and $x$ is at its largest, well above $\gamma/\delta$, so the
+          predators are still growing fast. Their peak comes later.
+        es: >-
+          En el máximo de presas, $y = \alpha/\beta$ y $x$ está en su mayor valor, muy por encima de
+          $\gamma/\delta$, así que los depredadores siguen creciendo rápido. Su máximo llega después.
+    - text:
+        en: Before the prey peak, which they cause.
+        es: Antes del máximo de presas, que ellos provocan.
+      feedback:
+        en: >-
+          The predators follow the prey, not the other way around: they need many prey to grow, so they rise
+          after the prey have risen.
+        es: >-
+          Los depredadores siguen a las presas, no al revés: necesitan muchas presas para crecer, así que suben
+          después de que hayan subido las presas.
+    - text:
+        en: When the prey are at their lowest.
+        es: Cuando las presas están en su mínimo.
+      feedback:
+        en: >-
+          With the fewest prey, the predators are starving and falling fast. They peak one region earlier, when
+          the prey cross $x = \gamma/\delta$ on their way down.
+        es: >-
+          Con las mínimas presas, los depredadores pasan hambre y bajan deprisa. Su máximo llega antes, cuando las
+          presas cruzan $x = \gamma/\delta$ al bajar.
+
+# --- Lesson 2: why the orbits close --------------------------------------------------------------------------
+
+- id: lv-linear-verdict
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      At the equilibrium where both live, the linearization has eigenvalues $\pm i\sqrt{\alpha\gamma}$. What does
+      that alone say about the orbits of the full model near it?
+    es: >-
+      En el equilibrio donde viven las dos especies, la linealización tiene valores propios $\pm i\sqrt{\alpha\gamma}$.
+      ¿Qué dice eso, por sí solo, de las órbitas del modelo completo cerca de él?
+  options:
+    - text:
+        en: Nothing definite. They could close, or spiral slowly in or out.
+        es: Nada seguro. Podrían cerrarse, o abrirse o cerrarse en espiral despacio.
+      correct: true
+      feedback:
+        en: >-
+          Right. A center is the border case between stable and unstable spirals, and the terms the
+          linearization drops can push it either way. It takes another argument, the constant $V$, to settle it.
+        es: >-
+          Correcto. Un centro es el caso frontera entre espirales estables e inestables, y los términos que la
+          linealización descarta pueden empujarlo hacia cualquier lado. Hace falta otro argumento, la $V$
+          constante, para decidirlo.
+    - text:
+        en: They close, because the eigenvalues are purely imaginary.
+        es: Se cierran, porque los valores propios son imaginarios puros.
+      feedback:
+        en: >-
+          That holds for the linear system, not for the nonlinear one. The system
+          $\dot x = -y + \varepsilon x(x^2 + y^2)$, $\dot y = x + \varepsilon y(x^2 + y^2)$ has the same
+          linearization, and its orbits spiral out.
+        es: >-
+          Eso vale para el sistema lineal, no para el no lineal. El sistema
+          $\dot x = -y + \varepsilon x(x^2 + y^2)$, $\dot y = x + \varepsilon y(x^2 + y^2)$ tiene la misma
+          linealización, y sus órbitas se abren en espiral.
+    - text:
+        en: They spiral in, because the equilibrium is stable.
+        es: Se cierran en espiral, porque el equilibrio es estable.
+      feedback:
+        en: >-
+          A stable spiral needs eigenvalues with a negative real part. Here the real part is zero, the borderline,
+          and the linearization cannot tell which side the full model is on.
+        es: >-
+          Una espiral estable necesita valores propios con parte real negativa. Aquí la parte real es cero, la
+          frontera, y la linealización no puede decir de qué lado queda el modelo completo.
+    - text:
+        en: They leave along a straight line, as from a saddle.
+        es: Se alejan por una recta, como desde una silla.
+      feedback:
+        en: >-
+          A saddle has two real eigenvalues of opposite signs, like the origin of this model. Imaginary eigenvalues
+          mean rotation around the equilibrium.
+        es: >-
+          Una silla tiene dos valores propios reales de signos opuestos, como el origen de este modelo. Los
+          valores propios imaginarios significan giro alrededor del equilibrio.
+
+- id: lv-same-orbit
+  kind: problem
+  type: choice
+  prompt:
+    en: >-
+      In the example, $V = 0.25\,x - \ln x + 0.5\,y - \ln y$. The orbit through $(8, 2)$ also passes through
+      which of these points?
+    es: >-
+      En el ejemplo, $V = 0{,}25\,x - \ln x + 0{,}5\,y - \ln y$. ¿Por cuál de estos puntos pasa también la
+      órbita que pasa por $(8, 2)$?
+  options:
+    - text:
+        en: $(4, 4)$
+        es: $(4, 4)$
+      correct: true
+      feedback:
+        en: >-
+          Right. $V(8, 2) =$ {{v82}} and $V(4, 4) =$ {{v44}}: the same level, so the same orbit. It is the orbit's
+          highest point, where $x = \gamma/\delta$.
+        es: >-
+          Correcto. $V(8, 2) =$ {{v82}} y $V(4, 4) =$ {{v44}}: el mismo nivel, así que la misma órbita. Es el punto
+          más alto de la órbita, donde $x = \gamma/\delta$.
+    - text:
+        en: $(4, 3)$
+        es: $(4, 3)$
+      feedback:
+        en: >-
+          $V(4, 3) =$ {{v43}}, lower than $V(8, 2) =$ {{v82}}: $(4, 3)$ is on a smaller orbit, inside that one.
+        es: >-
+          $V(4, 3) =$ {{v43}}, menor que $V(8, 2) =$ {{v82}}: $(4, 3)$ está en una órbita más pequeña, dentro de
+          esa.
+    - text:
+        en: $(8, 4)$
+        es: $(8, 4)$
+      feedback:
+        en: >-
+          $V(8, 4) =$ {{v84}}, higher than $V(8, 2) =$ {{v82}}: $(8, 4)$ is on a larger orbit, outside that one.
+        es: >-
+          $V(8, 4) =$ {{v84}}, mayor que $V(8, 2) =$ {{v82}}: $(8, 4)$ está en una órbita más grande, fuera de
+          esa.
+    - text:
+        en: $(2, 2)$
+        es: $(2, 2)$
+      feedback:
+        en: >-
+          $V(2, 2) =$ {{v22}}, lower than $V(8, 2) =$ {{v82}}. The orbit through $(8, 2)$ crosses $y = 2$ again on
+          the left, but farther out than $x = 2$.
+        es: >-
+          $V(2, 2) =$ {{v22}}, menor que $V(8, 2) =$ {{v82}}. La órbita que pasa por $(8, 2)$ vuelve a cruzar
+          $y = 2$ por la izquierda, pero más afuera que $x = 2$.
+
+- id: lv-small-period
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      An insect pest breeds at $\alpha = 4$ per year and its predator dies at $\gamma = 1$ per year without food.
+      How long, in years, does a small oscillation around their equilibrium take?
+    es: >-
+      Una plaga de insectos se reproduce a $\alpha = 4$ por año y su depredador muere a $\gamma = 1$ por año sin
+      comida. ¿Cuánto dura, en años, una oscilación pequeña alrededor de su equilibrio?
+  answer: smallT4
+  correct:
+    en: >-
+      Right. $T_0 = 2\pi/\sqrt{\alpha\gamma} = 2\pi/\sqrt 4 = \pi \approx$ {{smallT4}}. The rates $\beta$ and
+      $\delta$ set where the equilibrium is, not how fast the populations turn around it.
+    es: >-
+      Correcto. $T_0 = 2\pi/\sqrt{\alpha\gamma} = 2\pi/\sqrt 4 = \pi \approx$ {{smallT4}}. Las tasas $\beta$ y
+      $\delta$ fijan dónde está el equilibrio, no lo rápido que giran las poblaciones a su alrededor.
+  mistakes:
+    - answer: smallT4NoRootMistake
+      feedback:
+        en: >-
+          You divided by $\alpha\gamma = 4$. The angular frequency is its square root, $\sqrt{\alpha\gamma} = 2$:
+          the eigenvalues are $\pm i\sqrt{\alpha\gamma}$.
+        es: >-
+          Dividiste por $\alpha\gamma = 4$. La frecuencia angular es su raíz cuadrada, $\sqrt{\alpha\gamma} = 2$:
+          los valores propios son $\pm i\sqrt{\alpha\gamma}$.
+    - answer: smallT4InvertedMistake
+      feedback:
+        en: >-
+          You multiplied $2\pi$ by $\sqrt{\alpha\gamma}$. A faster rotation means a shorter period:
+          $T_0 = 2\pi/\sqrt{\alpha\gamma}$.
+        es: >-
+          Multiplicaste $2\pi$ por $\sqrt{\alpha\gamma}$. Un giro más rápido significa un periodo más corto:
+          $T_0 = 2\pi/\sqrt{\alpha\gamma}$.
+  hint:
+    en: Near the equilibrium the eigenvalues are $\pm i\omega$ with $\omega = \sqrt{\alpha\gamma}$, and a turn takes $2\pi/\omega$.
+    es: Cerca del equilibrio los valores propios son $\pm i\omega$ con $\omega = \sqrt{\alpha\gamma}$, y una vuelta dura $2\pi/\omega$.
+  solution:
+    en: $\omega = \sqrt{4 \cdot 1} = 2$, so $T_0 = 2\pi/2 = \pi \approx$ {{smallT4}} years.
+    es: $\omega = \sqrt{4 \cdot 1} = 2$, así que $T_0 = 2\pi/2 = \pi \approx$ {{smallT4}} años.
+
+# --- Lesson 3: averages, fishing and pesticides --------------------------------------------------------------
+
+- id: lv-average-big
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      Two orbits of the example: a small one close to the equilibrium, and a large one through $(14, 2)$. Which
+      has the larger average number of predators over a period?
+    es: >-
+      Dos órbitas del ejemplo: una pequeña cerca del equilibrio y una grande que pasa por $(14, 2)$. ¿Cuál tiene
+      el mayor número promedio de depredadores en un periodo?
+  options:
+    - text:
+        en: Neither. Both average $\alpha/\beta = 2$.
+        es: Ninguna. Las dos promedian $\alpha/\beta = 2$.
+      correct: true
+      feedback:
+        en: >-
+          Right. Integrating $\frac{d}{dt}\ln x = \alpha - \beta y$ over a period gives $\langle y \rangle =
+          \alpha/\beta$ on every orbit. The large one reaches more predators, and fewer, but averages the same.
+        es: >-
+          Correcto. Integrar $\frac{d}{dt}\ln x = \alpha - \beta y$ en un periodo da $\langle y \rangle =
+          \alpha/\beta$ en cualquier órbita. La grande llega a más depredadores, y a menos, pero promedia lo
+          mismo.
+    - text:
+        en: The large one, because it reaches many more predators.
+        es: La grande, porque llega a muchos más depredadores.
+      feedback:
+        en: >-
+          It also falls to many fewer, and stays low for a long time. The average comes out at $\alpha/\beta$,
+          the same on every orbit.
+        es: >-
+          También baja a muchos menos, y se queda abajo mucho tiempo. El promedio sale $\alpha/\beta$, el mismo en
+          cualquier órbita.
+    - text:
+        en: The small one, because it stays close to the equilibrium.
+        es: La pequeña, porque se queda cerca del equilibrio.
+      feedback:
+        en: >-
+          Staying close to the equilibrium keeps the swings small, but the large orbit's average is also the
+          equilibrium: $\langle y \rangle = \alpha/\beta$ on both.
+        es: >-
+          Quedarse cerca del equilibrio mantiene pequeñas las oscilaciones, pero el promedio de la órbita grande
+          también es el equilibrio: $\langle y \rangle = \alpha/\beta$ en las dos.
+    - text:
+        en: It depends on where in the cycle you start counting.
+        es: Depende de en qué punto del ciclo empieces a contar.
+      feedback:
+        en: >-
+          Over a whole period every point of the orbit is counted once, wherever you start, so the average does
+          not depend on it. It is $\alpha/\beta$ on both orbits.
+        es: >-
+          En un periodo entero cada punto de la órbita se cuenta una vez, empieces donde empieces, así que el
+          promedio no depende de eso. Es $\alpha/\beta$ en las dos órbitas.
+
+- id: lv-fishing-prey
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      In the example ($\alpha = 1$, $\beta = 0.5$, $\gamma = 1$, $\delta = 0.25$), a fishery takes $f = 0.5$ of
+      both populations a year. What is the average number of prey over a cycle?
+    es: >-
+      En el ejemplo ($\alpha = 1$, $\beta = 0{,}5$, $\gamma = 1$, $\delta = 0{,}25$), una pesquería saca
+      $f = 0{,}5$ de las dos poblaciones al año. ¿Cuál es el número promedio de presas en un ciclo?
+  answer: fishPrey
+  correct:
+    en: >-
+      Right. $\langle x \rangle = (\gamma + f)/\delta = 1.5/0.25 =$ {{fishPrey}}, up from 4 without fishing. The
+      predators, the ones the prey depend on, are now held down by the fishery as well.
+    es: >-
+      Correcto. $\langle x \rangle = (\gamma + f)/\delta = 1{,}5/0{,}25 =$ {{fishPrey}}, frente a 4 sin pesca.
+      Los depredadores, de los que dependen las presas, ahora también los frena la pesquería.
+  mistakes:
+    - answer: fishPreySignMistake
+      feedback:
+        en: >-
+          You subtracted $f$ from $\gamma$. Fishing adds to the predators' death rate, so $\gamma$ becomes
+          $\gamma + f$, and $\langle x \rangle = (\gamma + f)/\delta$.
+        es: >-
+          Restaste $f$ de $\gamma$. La pesca se suma a la mortalidad de los depredadores, así que $\gamma$ pasa a
+          ser $\gamma + f$, y $\langle x \rangle = (\gamma + f)/\delta$.
+    - answer: fishPreyUnchangedMistake
+      feedback:
+        en: >-
+          That is the average without fishing. The average prey is set by the predators' rates,
+          $\langle x \rangle = (\gamma + f)/\delta$, and fishing changes them.
+        es: >-
+          Ese es el promedio sin pesca. El promedio de presas lo fijan las tasas de los depredadores,
+          $\langle x \rangle = (\gamma + f)/\delta$, y la pesca las cambia.
+    - answer: fishPreyPredatorMistake
+      feedback:
+        en: >-
+          That is the average predators, $(\alpha - f)/\beta$. The average prey comes from the predator equation:
+          $(\gamma + f)/\delta$.
+        es: >-
+          Ese es el promedio de depredadores, $(\alpha - f)/\beta$. El promedio de presas sale de la ecuación de
+          los depredadores: $(\gamma + f)/\delta$.
+  hint:
+    en: Fishing turns $\alpha$ into $\alpha - f$ and $\gamma$ into $\gamma + f$; the averages are the new equilibrium.
+    es: La pesca convierte $\alpha$ en $\alpha - f$ y $\gamma$ en $\gamma + f$; los promedios son el nuevo equilibrio.
+  solution:
+    en: $\langle x \rangle = (\gamma + f)/\delta = (1 + 0.5)/0.25 =$ {{fishPrey}}.
+    es: $\langle x \rangle = (\gamma + f)/\delta = (1 + 0{,}5)/0{,}25 =$ {{fishPrey}}.
+
+- id: lv-war
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      Fishing nearly stops, so $f$ falls to almost zero. By the model, what happens to the averages over a cycle?
+    es: >-
+      La pesca casi se detiene, así que $f$ baja casi a cero. Según el modelo, ¿qué les pasa a los promedios en un
+      ciclo?
+  options:
+    - text:
+        en: More predators and fewer prey, on average.
+        es: Más depredadores y menos presas, en promedio.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\langle y \rangle = (\alpha - f)/\beta$ rises and $\langle x \rangle = (\gamma + f)/\delta$ falls
+          as $f$ goes down. It is what D'Ancona saw in the Adriatic during the First World War.
+        es: >-
+          Correcto. $\langle y \rangle = (\alpha - f)/\beta$ sube y $\langle x \rangle = (\gamma + f)/\delta$ baja
+          al bajar $f$. Es lo que D'Ancona vio en el Adriático durante la Primera Guerra Mundial.
+    - text:
+        en: More of both, since neither is being caught.
+        es: Más de las dos, porque ya no se pesca ninguna.
+      feedback:
+        en: >-
+          The prey are caught less, but their predators are caught less too, and eat more of them. The net effect
+          on the average prey is $(\gamma + f)/\delta$, which falls with $f$.
+        es: >-
+          A las presas se las pesca menos, pero a sus depredadores también, y se comen más presas. El efecto neto
+          en el promedio de presas es $(\gamma + f)/\delta$, que baja con $f$.
+    - text:
+        en: Fewer predators and more prey.
+        es: Menos depredadores y más presas.
+      feedback:
+        en: >-
+          That is what more fishing does. Less fishing moves the equilibrium the other way: up in predators, down
+          in prey.
+        es: >-
+          Eso es lo que hace pescar más. Pescar menos mueve el equilibrio al revés: más depredadores, menos
+          presas.
+    - text:
+        en: Nothing, since the averages are set by the equilibrium.
+        es: Nada, porque los promedios los fija el equilibrio.
+      feedback:
+        en: >-
+          The averages are the equilibrium, but the equilibrium itself moves with $f$:
+          $((\gamma + f)/\delta, (\alpha - f)/\beta)$.
+        es: >-
+          Los promedios son el equilibrio, pero el propio equilibrio se mueve con $f$:
+          $((\gamma + f)/\delta, (\alpha - f)/\beta)$.
+
+- id: lv-pesticide
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      A grower sprays an insecticide that kills aphids and the ladybirds that eat them at the same rate. By the
+      model, what happens to the aphids, on average over a cycle?
+    es: >-
+      Alguien que cultiva fumiga con un insecticida que mata por igual a los pulgones y a las mariquitas que se
+      los comen. Según el modelo, ¿qué les pasa a los pulgones, en promedio en un ciclo?
+  options:
+    - text:
+        en: There are more of them.
+        es: Hay más.
+      correct: true
+      feedback:
+        en: >-
+          Right. The spray acts like fishing at a rate $f$: the aphids' average rises to $(\gamma + f)/\delta$,
+          because their predators are held down too.
+        es: >-
+          Correcto. La fumigación actúa como una pesca a un ritmo $f$: el promedio de pulgones sube a
+          $(\gamma + f)/\delta$, porque también se frena a sus depredadores.
+    - text:
+        en: There are fewer of them.
+        es: Hay menos.
+      feedback:
+        en: >-
+          That would be true if the spray killed only aphids, or killed them faster than the ladybirds. Killing
+          both at the same rate raises the aphids' average to $(\gamma + f)/\delta$.
+        es: >-
+          Eso pasaría si la fumigación matara solo pulgones, o los matara más rápido que a las mariquitas. Matar a
+          las dos especies al mismo ritmo sube el promedio de pulgones a $(\gamma + f)/\delta$.
+    - text:
+        en: The same as before.
+        es: Los mismos que antes.
+      feedback:
+        en: >-
+          The average is the equilibrium, and the spray moves it: $\gamma$ becomes $\gamma + f$, so the aphids'
+          average rises.
+        es: >-
+          El promedio es el equilibrio, y la fumigación lo mueve: $\gamma$ pasa a ser $\gamma + f$, así que el
+          promedio de pulgones sube.
+    - text:
+        en: They die out.
+        es: Se extinguen.
+      feedback:
+        en: >-
+          The prey die out only if the spray kills them as fast as they breed, $f \ge \alpha$. Below that, the
+          aphids' average rises.
+        es: >-
+          Las presas solo se extinguen si la fumigación las mata tan rápido como se reproducen, $f \ge \alpha$.
+          Por debajo de eso, el promedio de pulgones sube.
+
+# --- Lesson 4: prey with limits ------------------------------------------------------------------------------
+
+- id: lv-logistic-alone
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      Logistic prey with $K = 10$ and no predators start at $x = 1$. What happens to them?
+    es: >-
+      Presas logísticas con $K = 10$ y sin depredadores empiezan en $x = 1$. ¿Qué les pasa?
+  options:
+    - text:
+        en: They grow, more and more slowly, and settle at 10.
+        es: Crecen, cada vez más despacio, y se quedan en 10.
+      correct: true
+      feedback:
+        en: >-
+          Right. Each animal's growth, $\alpha(1 - x/K)$, falls as the prey approach $K$ and vanishes there: $K$
+          is a stable equilibrium.
+        es: >-
+          Correcto. El crecimiento de cada animal, $\alpha(1 - x/K)$, baja a medida que las presas se acercan a
+          $K$ y allí se anula: $K$ es un equilibrio estable.
+    - text:
+        en: They grow without limit.
+        es: Crecen sin límite.
+      feedback:
+        en: >-
+          That is the unlimited growth of lessons 1 to 3. With the logistic term, growth stops at $x = K$.
+        es: >-
+          Ese es el crecimiento sin límite de las lecciones 1 a 3. Con el término logístico, el crecimiento se
+          detiene en $x = K$.
+    - text:
+        en: They overshoot 10 and oscillate around it.
+        es: Pasan de 10 y oscilan a su alrededor.
+      feedback:
+        en: >-
+          One population on its own, changing smoothly, cannot overshoot: $\dot x$ is zero only at $K$, so $x$
+          cannot cross it. Oscillations need a second population, like the predators.
+        es: >-
+          Una población sola, que cambia de forma suave, no puede pasarse: $\dot x$ solo es cero en $K$, así que
+          $x$ no puede cruzarlo. Para oscilar hace falta una segunda población, como los depredadores.
+    - text:
+        en: They die out, since there are too few to breed.
+        es: Se extinguen, porque son muy pocas para reproducirse.
+      feedback:
+        en: >-
+          In this model the growth per animal is largest when the prey are few, $\alpha(1 - x/K) \approx \alpha$:
+          small populations grow fastest.
+        es: >-
+          En este modelo el crecimiento por animal es mayor cuando las presas son pocas, $\alpha(1 - x/K) \approx
+          \alpha$: las poblaciones pequeñas crecen más rápido.
+
+- id: lv-coexist
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      The example's rates ($\alpha = 1$, $\beta = 0.5$, $\gamma = 1$, $\delta = 0.25$) with logistic prey and
+      $K = 20$. How many predators are there at the equilibrium where both live?
+    es: >-
+      Las tasas del ejemplo ($\alpha = 1$, $\beta = 0{,}5$, $\gamma = 1$, $\delta = 0{,}25$) con presas
+      logísticas y $K = 20$. ¿Cuántos depredadores hay en el equilibrio donde viven las dos especies?
+  answer: coexistY
+  correct:
+    en: >-
+      Right. $x^* = \gamma/\delta = 4$ as before, and $y^* = (\alpha/\beta)(1 - x^*/K) = 2\,(1 - 0.2) =$
+      {{coexistY}}, a little fewer than the 2 of unlimited prey.
+    es: >-
+      Correcto. $x^* = \gamma/\delta = 4$ como antes, e $y^* = (\alpha/\beta)(1 - x^*/K) = 2\,(1 - 0{,}2) =$
+      {{coexistY}}, algo menos que los 2 con presas sin límite.
+  mistakes:
+    - answer: coexistNoLimitMistake
+      feedback:
+        en: >-
+          That is the equilibrium of unlimited prey. With a carrying capacity, each prey grows more slowly, and it
+          takes fewer predators to stop them: $y^* = (\alpha/\beta)(1 - x^*/K)$.
+        es: >-
+          Ese es el equilibrio con presas sin límite. Con una capacidad de carga, cada presa crece más despacio, y
+          hacen falta menos depredadores para frenarlas: $y^* = (\alpha/\beta)(1 - x^*/K)$.
+    - answer: coexistRatioMistake
+      feedback:
+        en: >-
+          You used $x^*/K$ instead of $1 - x^*/K$. The growth per prey at $x^*$ is $\alpha(1 - x^*/K)$, what is
+          left of $\alpha$ after crowding.
+        es: >-
+          Usaste $x^*/K$ en lugar de $1 - x^*/K$. El crecimiento por presa en $x^*$ es $\alpha(1 - x^*/K)$, lo que
+          queda de $\alpha$ tras el apiñamiento.
+    - answer: coexistPreyMistake
+      feedback:
+        en: >-
+          That is the number of prey at the equilibrium, $x^* = \gamma/\delta$. The question asks for the
+          predators, $y^*$.
+        es: >-
+          Ese es el número de presas en el equilibrio, $x^* = \gamma/\delta$. La pregunta pide los depredadores,
+          $y^*$.
+  hint:
+    en: Find $x^*$ from the predator equation, then $y^*$ from $\alpha(1 - x^*/K) = \beta y^*$.
+    es: Halla $x^*$ con la ecuación de los depredadores, y después $y^*$ con $\alpha(1 - x^*/K) = \beta y^*$.
+  solution:
+    en: $x^* = 1/0.25 = 4$, and $y^* = (1/0.5)\,(1 - 4/20) = 2 \cdot 0.8 =$ {{coexistY}}.
+    es: $x^* = 1/0{,}25 = 4$, e $y^* = (1/0{,}5)\,(1 - 4/20) = 2 \cdot 0{,}8 =$ {{coexistY}}.
+
+- id: lv-limited-end
+  kind: interpretation
+  type: truefalse
+  prompt:
+    en: >-
+      With logistic prey and $K = 10$, the predators still average 2 over the long run, as they did without the
+      limit.
+    es: >-
+      Con presas logísticas y $K = 10$, los depredadores siguen promediando 2 a la larga, como sin el límite.
+  answer: false
+  correct:
+    en: >-
+      Right. The trajectory spirals into the equilibrium $(4, 1.2)$, so in the long run there are
+      {{limitedY}} predators, not 2. The prey, at 4, are the ones that did not change.
+    es: >-
+      Correcto. La trayectoria se cierra en espiral sobre el equilibrio $(4;\ 1{,}2)$, así que a la larga hay
+      {{limitedY}} depredadores, no 2. Las presas, en 4, son las que no cambiaron.
+  incorrect:
+    en: >-
+      With a limit, each prey grows more slowly, and fewer predators are enough to hold them at
+      $x^* = \gamma/\delta = 4$: $y^* = 2\,(1 - 4/10) =$ {{limitedY}}. The trajectory spirals into that point.
+    es: >-
+      Con un límite, cada presa crece más despacio, y bastan menos depredadores para mantenerlas en
+      $x^* = \gamma/\delta = 4$: $y^* = 2\,(1 - 4/10) =$ {{limitedY}}. La trayectoria se cierra en espiral sobre
+      ese punto.
+
+- id: lv-fragile
+  kind: concept
+  type: choice
+  prompt:
+    en: Why is it risky to read a real predator–prey cycle as one of the closed orbits of lessons 1 to 3?
+    es: ¿Por qué es arriesgado leer un ciclo real de depredador y presa como una de las órbitas cerradas de las lecciones 1 a 3?
+  options:
+    - text:
+        en: Almost any change to the model, such as a limit on the prey, turns those orbits into spirals.
+        es: Casi cualquier cambio del modelo, como un límite para las presas, convierte esas órbitas en espirales.
+      correct: true
+      feedback:
+        en: >-
+          Right. The closed orbits are structurally unstable: they rely on $V$ being exactly constant, and any
+          change, however small, breaks that. A cycle that persists in nature needs a sturdier explanation, such
+          as a limit cycle.
+        es: >-
+          Correcto. Las órbitas cerradas son estructuralmente inestables: dependen de que $V$ sea exactamente
+          constante, y cualquier cambio, por pequeño que sea, lo rompe. Un ciclo que persiste en la naturaleza
+          necesita una explicación más firme, como un ciclo límite.
+    - text:
+        en: In the model the predators peak first, and in nature the prey do.
+        es: En el modelo los depredadores llegan primero a su máximo, y en la naturaleza las presas.
+      feedback:
+        en: >-
+          In the model the prey peak first, and the predators follow. The trouble is elsewhere: the closed orbits
+          do not survive small changes to the model.
+        es: >-
+          En el modelo las presas llegan primero a su máximo, y los depredadores las siguen. El problema está en
+          otro lado: las órbitas cerradas no sobreviven a cambios pequeños del modelo.
+    - text:
+        en: The model's cycles are too fast to compare with real ones.
+        es: Los ciclos del modelo son demasiado rápidos para compararlos con los reales.
+      feedback:
+        en: >-
+          The period depends on the rates, $2\pi/\sqrt{\alpha\gamma}$ for small orbits, and can be anything. The
+          problem is that the closed orbits break under small changes to the model.
+        es: >-
+          El periodo depende de las tasas, $2\pi/\sqrt{\alpha\gamma}$ en las órbitas pequeñas, y puede ser
+          cualquiera. El problema es que las órbitas cerradas se rompen con cambios pequeños del modelo.
+    - text:
+        en: There is no risk; every predator–prey model has closed orbits.
+        es: No hay riesgo; todo modelo de depredador y presa tiene órbitas cerradas.
+      feedback:
+        en: >-
+          Lesson 4 is a counterexample: with logistic prey, every orbit spirals into the equilibrium, or the
+          predators die out.
+        es: >-
+          La lección 4 es un contraejemplo: con presas logísticas, cada órbita se cierra en espiral sobre el
+          equilibrio, o los depredadores se extinguen.
+
+# --- Lesson 5: the laboratory --------------------------------------------------------------------------------
+
+- id: lab-lv-periods
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 1: the three starts, $(10, 2)$, $(7, 2)$ and $(5, 2)$, are on three different
+      loops. Which one comes back to its start first?
+    es: >-
+      Antes de hacer el experimento 1: los tres inicios, $(10, 2)$, $(7, 2)$ y $(5, 2)$, están en tres lazos
+      distintos. ¿Cuál vuelve antes a su inicio?
+  options:
+    - text:
+        en: $(5, 2)$, on the smallest loop.
+        es: $(5, 2)$, en el lazo más pequeño.
+      correct: true
+      feedback:
+        en: >-
+          Right: its period is {{period5}}, against {{cyclesPeriod}} for $(10, 2)$. The larger loops pass close to
+          the axes, where recovery is slow.
+        es: >-
+          Correcto: su periodo es {{period5}}, frente a {{cyclesPeriod}} para $(10, 2)$. Los lazos más grandes
+          pasan cerca de los ejes, donde la recuperación es lenta.
+    - text:
+        en: $(10, 2)$, because it moves fastest.
+        es: $(10, 2)$, porque se mueve más rápido.
+      feedback:
+        en: >-
+          It does move fastest near its peak, but its loop is longer, and it crawls along near the axes. Its
+          period, {{cyclesPeriod}}, is the longest of the three.
+        es: >-
+          Es cierto que se mueve más rápido cerca de su máximo, pero su lazo es más largo, y cerca de los ejes
+          avanza muy despacio. Su periodo, {{cyclesPeriod}}, es el más largo de los tres.
+    - text:
+        en: All three at the same time, as in a linear center.
+        es: Los tres a la vez, como en un centro lineal.
+      feedback:
+        en: >-
+          In a linear center every orbit has the same period. This one is nonlinear: only the small orbits take
+          $2\pi/\sqrt{\alpha\gamma}$, and the large ones take longer.
+        es: >-
+          En un centro lineal todas las órbitas tienen el mismo periodo. Este es no lineal: solo las órbitas
+          pequeñas tardan $2\pi/\sqrt{\alpha\gamma}$, y las grandes tardan más.
+    - text:
+        en: None of them; they never come back.
+        es: Ninguno; nunca vuelven.
+      feedback:
+        en: >-
+          Each loop is a level curve of $V$, closed around the equilibrium, so every start comes back exactly. The
+          smallest loop does it first.
+        es: >-
+          Cada lazo es una curva de nivel de $V$, cerrada alrededor del equilibrio, así que cada inicio vuelve
+          exactamente. El lazo más pequeño lo hace antes.
+
+- id: lab-lv-small
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 2: the start $(4.4, 2)$ is 10% away from the equilibrium. About how long will its
+      period be?
+    es: >-
+      Antes de hacer el experimento 2: el inicio $(4{,}4;\ 2)$ está a un 10 % del equilibrio. ¿Más o menos cuánto
+      durará su periodo?
+  options:
+    - text:
+        en: About $2\pi$, the period of the linearization.
+        es: Cerca de $2\pi$, el periodo de la linealización.
+      correct: true
+      feedback:
+        en: >-
+          Right: {{smallPeriod}}, against $2\pi =$ {{twoPi}}. Near the equilibrium, the linearization describes
+          the motion well.
+        es: >-
+          Correcto: {{smallPeriod}}, frente a $2\pi =$ {{twoPi}}. Cerca del equilibrio, la linealización describe
+          bien el movimiento.
+    - text:
+        en: Much shorter than $2\pi$, because the loop is small.
+        es: Mucho menos que $2\pi$, porque el lazo es pequeño.
+      feedback:
+        en: >-
+          A small loop is also travelled slowly: near the equilibrium the rates are small. The two effects cancel
+          and leave the period of the linearization, $2\pi$.
+        es: >-
+          Un lazo pequeño también se recorre despacio: cerca del equilibrio los ritmos son pequeños. Los dos
+          efectos se compensan y dejan el periodo de la linealización, $2\pi$.
+    - text:
+        en: Longer than the {{cyclesPeriod}} of the orbit through $(10, 2)$.
+        es: Más largo que el de {{cyclesPeriod}} de la órbita que pasa por $(10, 2)$.
+      feedback:
+        en: >-
+          The longer periods belong to the larger orbits, which pass near the axes. A small orbit takes close to
+          the shortest possible period, $2\pi$.
+        es: >-
+          Los periodos más largos son de las órbitas más grandes, que pasan cerca de los ejes. Una órbita pequeña
+          tarda casi el periodo más corto posible, $2\pi$.
+    - text:
+        en: It has no period; it stays where it is.
+        es: No tiene periodo; se queda donde está.
+      feedback:
+        en: >-
+          Only the equilibrium itself stays still. Any start next to it goes around it, on a small closed loop.
+        es: >-
+          Solo el propio equilibrio se queda quieto. Cualquier inicio cercano gira a su alrededor, en un lazo
+          cerrado pequeño.
+
+- id: lab-lv-averages
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 3: the first start is now $(14, 2)$, on a large loop. What will its average number
+      of prey over a period be?
+    es: >-
+      Antes de hacer el experimento 3: el primer inicio es ahora $(14, 2)$, en un lazo grande. ¿Cuál será su
+      número promedio de presas en un periodo?
+  options:
+    - text:
+        en: 4, the equilibrium.
+        es: 4, el equilibrio.
+      correct: true
+      feedback:
+        en: >-
+          Right: the table measures {{bigMeanX}}. The average over a period is the equilibrium on every orbit.
+        es: >-
+          Correcto: la tabla mide {{bigMeanX}}. El promedio en un periodo es el equilibrio en cualquier órbita.
+    - text:
+        en: About the middle of its swing, between its least and 14.
+        es: Más o menos el centro de su oscilación, entre su mínimo y 14.
+      feedback:
+        en: >-
+          The orbit spends a long time at low numbers and passes its peak quickly, so the average sits well below
+          the middle: it is exactly 4.
+        es: >-
+          La órbita pasa mucho tiempo en números bajos y cruza su máximo deprisa, así que el promedio queda muy por
+          debajo del centro: es exactamente 4.
+    - text:
+        en: More than 4, since the loop is larger.
+        es: Más de 4, porque el lazo es más grande.
+      feedback:
+        en: >-
+          A larger loop reaches more prey, but also fewer, and lingers there. Over a period, the average comes out
+          at $\gamma/\delta = 4$, whatever the size.
+        es: >-
+          Un lazo más grande llega a más presas, pero también a menos, y se demora allí. En un periodo, el
+          promedio sale $\gamma/\delta = 4$, sea cual sea el tamaño.
+    - text:
+        en: 14, where it starts.
+        es: 14, donde empieza.
+      feedback:
+        en: >-
+          14 is the most prey the orbit ever has, at the start. Over a period they fall far below it, and the
+          average is 4.
+        es: >-
+          14 es lo máximo que llegan a tener las presas en esa órbita, al inicio. En un periodo bajan muy por
+          debajo, y el promedio es 4.
+
+- id: lab-lv-fishing
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 4: with $f = 0.3$, where will the equilibrium where both live be?
+    es: >-
+      Antes de hacer el experimento 4: con $f = 0{,}3$, ¿dónde estará el equilibrio donde viven las dos especies?
+  options:
+    - text:
+        en: >-
+          At {{fishEq}}: more prey and fewer predators.
+        es: >-
+          En {{fishEq}}: más presas y menos depredadores.
+      correct: true
+      feedback:
+        en: >-
+          Right. $x^* = (\gamma + f)/\delta = 1.3/0.25$ and $y^* = (\alpha - f)/\beta = 0.7/0.5$: the fishery moves
+          the equilibrium right and down.
+        es: >-
+          Correcto. $x^* = (\gamma + f)/\delta = 1{,}3/0{,}25$ e $y^* = (\alpha - f)/\beta = 0{,}7/0{,}5$: la pesca
+          mueve el equilibrio a la derecha y hacia abajo.
+    - text:
+        en: >-
+          At {{fishEqSwapped}}: fewer prey and more predators.
+        es: >-
+          En {{fishEqSwapped}}: menos presas y más depredadores.
+      feedback:
+        en: >-
+          That subtracts $f$ from $\gamma$ and adds it to $\alpha$. Fishing removes animals: it lowers the prey's
+          growth, $\alpha - f$, and raises the predators' death rate, $\gamma + f$.
+        es: >-
+          Eso resta $f$ de $\gamma$ y lo suma a $\alpha$. La pesca quita animales: baja el crecimiento de las
+          presas, $\alpha - f$, y sube la mortalidad de los depredadores, $\gamma + f$.
+    - text:
+        en: Still at $(4, 2)$, since both are fished equally.
+        es: Sigue en $(4, 2)$, porque se pesca a las dos por igual.
+      feedback:
+        en: >-
+          Fishing both equally still changes each equation differently: it adds to the predators' losses and takes
+          from the prey's growth. The equilibrium moves to $((\gamma + f)/\delta, (\alpha - f)/\beta)$.
+        es: >-
+          Pescar a las dos por igual cambia cada ecuación de manera distinta: suma a las pérdidas de los
+          depredadores y resta al crecimiento de las presas. El equilibrio se mueve a
+          $((\gamma + f)/\delta, (\alpha - f)/\beta)$.
+    - text:
+        en: Nowhere; the fishing drives both to extinction.
+        es: En ningún sitio; la pesca extingue a las dos.
+      feedback:
+        en: >-
+          Only fishing as fast as the prey breed, $f \ge \alpha = 1$, would do that. At $f = 0.3$ both survive,
+          around a new equilibrium.
+        es: >-
+          Solo una pesca tan rápida como la natalidad de las presas, $f \ge \alpha = 1$, lo haría. Con
+          $f = 0{,}3$ las dos sobreviven, alrededor de un equilibrio nuevo.
+
+- id: lab-lv-limited
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 5: with logistic prey and $K = 10$, the equilibrium where both live has fewer
+      predators than without the limit. And the prey there?
+    es: >-
+      Antes de hacer el experimento 5: con presas logísticas y $K = 10$, el equilibrio donde viven las dos
+      especies tiene menos depredadores que sin el límite. ¿Y las presas allí?
+  options:
+    - text:
+        en: The same, 4.
+        es: Las mismas, 4.
+      correct: true
+      feedback:
+        en: >-
+          Right. The prey at the equilibrium are set by the predators' equation, $\delta x - \gamma = 0$, which the
+          limit does not touch: $x^* = \gamma/\delta = 4$.
+        es: >-
+          Correcto. Las presas del equilibrio las fija la ecuación de los depredadores, $\delta x - \gamma = 0$, que
+          el límite no toca: $x^* = \gamma/\delta = 4$.
+    - text:
+        en: Fewer, because the limit holds them down.
+        es: Menos, porque el límite las frena.
+      feedback:
+        en: >-
+          The limit slows the prey's growth, but the predators still need exactly $\gamma/\delta$ prey to hold
+          steady. It is the predators that adjust: there are fewer of them.
+        es: >-
+          El límite frena el crecimiento de las presas, pero los depredadores siguen necesitando exactamente
+          $\gamma/\delta$ presas para mantenerse. Son los depredadores los que se ajustan: hay menos.
+    - text:
+        en: More, because there are fewer predators to eat them.
+        es: Más, porque hay menos depredadores que se las coman.
+      feedback:
+        en: >-
+          Any number of prey other than $\gamma/\delta$ would make the predators grow or shrink. At the
+          equilibrium the prey are $\gamma/\delta = 4$, as before.
+        es: >-
+          Cualquier número de presas distinto de $\gamma/\delta$ haría crecer o menguar a los depredadores. En el
+          equilibrio las presas son $\gamma/\delta = 4$, como antes.
+    - text:
+        en: 10, the carrying capacity.
+        es: 10, la capacidad de carga.
+      feedback:
+        en: >-
+          The prey reach $K$ only without predators, at the equilibrium $(10, 0)$. Where both live, the prey are
+          $\gamma/\delta = 4$.
+        es: >-
+          Las presas llegan a $K$ solo sin depredadores, en el equilibrio $(10, 0)$. Donde viven las dos especies,
+          las presas son $\gamma/\delta = 4$.
+
+- id: lab-lv-starved
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 6: the prey are limited to $K = 3$, fewer than the $\gamma/\delta = 4$ the
+      predators need. What will happen?
+    es: >-
+      Antes de hacer el experimento 6: las presas están limitadas a $K = 3$, menos de las $\gamma/\delta = 4$ que
+      necesitan los depredadores. ¿Qué pasará?
+  options:
+    - text:
+        en: The predators die out, and the prey settle at 3.
+        es: Los depredadores se extinguen, y las presas se quedan en 3.
+      correct: true
+      feedback:
+        en: >-
+          Right. With at most 3 prey, each predator dies faster than it is fed, $\delta x - \gamma < 0$, so the
+          predators decline toward zero, and the prey grow to their capacity.
+        es: >-
+          Correcto. Con 3 presas como mucho, cada depredador muere más rápido de lo que se alimenta,
+          $\delta x - \gamma < 0$, así que los depredadores bajan hacia cero, y las presas crecen hasta su
+          capacidad.
+    - text:
+        en: Both settle at a new equilibrium, with few predators.
+        es: Las dos se quedan en un equilibrio nuevo, con pocos depredadores.
+      feedback:
+        en: >-
+          That equilibrium needs $K > \gamma/\delta$: its predators, $(\alpha/\beta)(1 - 4/3)$, would be negative.
+          With $K = 3$ there is none.
+        es: >-
+          Ese equilibrio necesita $K > \gamma/\delta$: sus depredadores, $(\alpha/\beta)(1 - 4/3)$, serían
+          negativos. Con $K = 3$ no hay ninguno.
+    - text:
+        en: Both die out.
+        es: Las dos se extinguen.
+      feedback:
+        en: >-
+          The prey do not need the predators: once these are gone, the prey grow to their capacity, 3.
+        es: >-
+          Las presas no necesitan a los depredadores: una vez que estos desaparecen, las presas crecen hasta su
+          capacidad, 3.
+    - text:
+        en: They keep cycling around a closed orbit.
+        es: Siguen dando vueltas en una órbita cerrada.
+      feedback:
+        en: >-
+          There is no equilibrium where both live to cycle around, and with a finite $K$ no orbit can close
+          anyway. The predators die out.
+        es: >-
+          No hay ningún equilibrio donde vivan las dos especies alrededor del cual girar, y con un $K$ finito
+          ninguna órbita puede cerrarse de todos modos. Los depredadores se extinguen.
+
+# --- Final assessment ----------------------------------------------------------------------------------------
+
+- id: final-lv-portrait
+  final: true
+  kind: graph
+  type: choice
+  figure: quiz-portraits
+  prompt:
+    en: Which phase portrait is a predator–prey model with logistic prey?
+    es: ¿Qué retrato de fase es un modelo de depredador y presa con presas logísticas?
+  options:
+    - text:
+        en: B
+        es: B
+      correct: true
+      feedback:
+        en: >-
+          Right. In B the trajectory spirals into the equilibrium where both live: $V$ falls along it, at the rate
+          $(\alpha\delta/K)(x - x^*)^2$.
+        es: >-
+          Correcto. En B la trayectoria se cierra en espiral sobre el equilibrio donde viven las dos especies: $V$
+          baja a lo largo de ella, al ritmo $(\alpha\delta/K)(x - x^*)^2$.
+    - text:
+        en: A
+        es: A
+      feedback:
+        en: >-
+          A shows a family of closed orbits, each start on its own: the basic model, with unlimited prey.
+        es: >-
+          A muestra una familia de órbitas cerradas, cada inicio en la suya: el modelo básico, con presas sin
+          límite.
+    - text:
+        en: C
+        es: C
+      feedback:
+        en: >-
+          C shows a limit cycle: one closed orbit that the trajectories inside and outside approach. Logistic prey
+          alone do not produce one; their orbits spiral into the equilibrium.
+        es: >-
+          C muestra un ciclo límite: una órbita cerrada a la que se acercan las trayectorias de dentro y de fuera.
+          Las presas logísticas solas no lo producen; sus órbitas se cierran en espiral sobre el equilibrio.
+
+- id: final-lv-equilibrium
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A predator–prey pair has $\alpha = 2$, $\beta = 0.4$, $\gamma = 0.6$ and $\delta = 0.1$. How many prey are
+      there at the equilibrium where both live?
+    es: >-
+      Una pareja de depredador y presa tiene $\alpha = 2$, $\beta = 0{,}4$, $\gamma = 0{,}6$ y $\delta = 0{,}1$.
+      ¿Cuántas presas hay en el equilibrio donde viven las dos especies?
+  answer: finalPrey
+  correct:
+    en: >-
+      Right. The predators hold steady when $\delta x = \gamma$, so $x^* = \gamma/\delta = 0.6/0.1 =$
+      {{finalPrey}}.
+    es: >-
+      Correcto. Los depredadores se mantienen cuando $\delta x = \gamma$, así que
+      $x^* = \gamma/\delta = 0{,}6/0{,}1 =$ {{finalPrey}}.
+  mistakes:
+    - answer: finalPreySwapMistake
+      feedback:
+        en: >-
+          That is $\alpha/\beta$, the predators at the equilibrium. The prey come from the predators' equation:
+          $x^* = \gamma/\delta$.
+        es: >-
+          Eso es $\alpha/\beta$, los depredadores en el equilibrio. Las presas salen de la ecuación de los
+          depredadores: $x^* = \gamma/\delta$.
+    - answer: finalPreyInvertedMistake
+      feedback:
+        en: >-
+          You divided the other way. $\delta x^* = \gamma$ gives $x^* = \gamma/\delta$.
+        es: >-
+          Dividiste al revés. $\delta x^* = \gamma$ da $x^* = \gamma/\delta$.
+  hint:
+    en: At the equilibrium where both live, each population's growth per animal is zero.
+    es: En el equilibrio donde viven las dos especies, el crecimiento por animal de cada población es cero.
+  solution:
+    en: $\dot y/y = \delta x - \gamma = 0$ gives $x^* = \gamma/\delta = 0.6/0.1 =$ {{finalPrey}}.
+    es: $\dot y/y = \delta x - \gamma = 0$ da $x^* = \gamma/\delta = 0{,}6/0{,}1 =$ {{finalPrey}}.
+
+- id: final-lv-period
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      Prey that breed at $\alpha = 0.9$ per year and predators that die at $\gamma = 0.4$ per year. How long, in
+      years, does a small oscillation around the equilibrium take?
+    es: >-
+      Presas que se reproducen a $\alpha = 0{,}9$ por año y depredadores que mueren a $\gamma = 0{,}4$ por año.
+      ¿Cuánto dura, en años, una oscilación pequeña alrededor del equilibrio?
+  answer: finalPeriod
+  correct:
+    en: >-
+      Right. $\sqrt{\alpha\gamma} = \sqrt{0.36} = 0.6$, so $T_0 = 2\pi/0.6 \approx$ {{finalPeriod}}.
+    es: >-
+      Correcto. $\sqrt{\alpha\gamma} = \sqrt{0{,}36} = 0{,}6$, así que $T_0 = 2\pi/0{,}6 \approx$ {{finalPeriod}}.
+  mistakes:
+    - answer: finalPeriodNoRootMistake
+      feedback:
+        en: >-
+          You divided by $\alpha\gamma = 0.36$. The angular frequency is its square root, 0.6.
+        es: >-
+          Dividiste por $\alpha\gamma = 0{,}36$. La frecuencia angular es su raíz cuadrada, 0,6.
+    - answer: finalPeriodInvertedMistake
+      feedback:
+        en: >-
+          You multiplied $2\pi$ by the angular frequency. The period is $2\pi$ divided by it.
+        es: >-
+          Multiplicaste $2\pi$ por la frecuencia angular. El periodo es $2\pi$ dividido por ella.
+    - answer: finalPeriodSumMistake
+      feedback:
+        en: >-
+          You divided by $\alpha + \gamma$. The eigenvalues are $\pm i\sqrt{\alpha\gamma}$: a product under a
+          square root, not a sum.
+        es: >-
+          Dividiste por $\alpha + \gamma$. Los valores propios son $\pm i\sqrt{\alpha\gamma}$: un producto bajo una
+          raíz, no una suma.
+  hint:
+    en: Small oscillations take $2\pi/\sqrt{\alpha\gamma}$.
+    es: Las oscilaciones pequeñas tardan $2\pi/\sqrt{\alpha\gamma}$.
+  solution:
+    en: $T_0 = 2\pi/\sqrt{0.9 \cdot 0.4} = 2\pi/0.6 \approx$ {{finalPeriod}} years.
+    es: $T_0 = 2\pi/\sqrt{0{,}9 \cdot 0{,}4} = 2\pi/0{,}6 \approx$ {{finalPeriod}} años.
+
+- id: final-lv-conserved
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: Which statement about $V = \delta x - \gamma \ln x + \beta y - \alpha \ln y$, in the basic model, is true?
+    es: ¿Qué afirmación sobre $V = \delta x - \gamma \ln x + \beta y - \alpha \ln y$, en el modelo básico, es cierta?
+  options:
+    - text:
+        en: It is constant along each trajectory, with a different value on each orbit.
+        es: Es constante a lo largo de cada trayectoria, con un valor distinto en cada órbita.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\dot V = 0$, so each trajectory keeps the value it started with, and its orbit is the level curve
+          of that value: a closed loop around the equilibrium.
+        es: >-
+          Correcto. $\dot V = 0$, así que cada trayectoria conserva el valor con el que empezó, y su órbita es la
+          curva de nivel de ese valor: un lazo cerrado alrededor del equilibrio.
+    - text:
+        en: It decreases along every trajectory, toward its minimum.
+        es: Baja a lo largo de cada trayectoria, hacia su mínimo.
+      feedback:
+        en: >-
+          That happens with logistic prey, where $\dot V = -(\alpha\delta/K)(x - x^*)^2$. In the basic model
+          $\dot V = 0$.
+        es: >-
+          Eso pasa con presas logísticas, donde $\dot V = -(\alpha\delta/K)(x - x^*)^2$. En el modelo básico
+          $\dot V = 0$.
+    - text:
+        en: It has the same value on every orbit.
+        es: Tiene el mismo valor en todas las órbitas.
+      feedback:
+        en: >-
+          Then every orbit would be the same curve. Each orbit is a different level of $V$: larger orbits have
+          larger values.
+        es: >-
+          Entonces todas las órbitas serían la misma curva. Cada órbita es un nivel distinto de $V$: las órbitas
+          mayores tienen valores mayores.
+    - text:
+        en: It is largest at the equilibrium.
+        es: Es máxima en el equilibrio.
+      feedback:
+        en: >-
+          It is smallest there: $V$ is a bowl with its bottom at $(\gamma/\delta, \alpha/\beta)$, and it grows
+          toward the axes and far away.
+        es: >-
+          Es mínima allí: $V$ es un cuenco con su fondo en $(\gamma/\delta, \alpha/\beta)$, y crece hacia los
+          ejes y lejos.
+
+- id: final-lv-fishing
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      The pair with $\alpha = 2$, $\beta = 0.4$, $\gamma = 0.6$ and $\delta = 0.1$ is now fished at $f = 0.4$.
+      What is the average number of predators over a cycle?
+    es: >-
+      La pareja con $\alpha = 2$, $\beta = 0{,}4$, $\gamma = 0{,}6$ y $\delta = 0{,}1$ se pesca ahora a
+      $f = 0{,}4$. ¿Cuál es el número promedio de depredadores en un ciclo?
+  answer: finalFish
+  correct:
+    en: >-
+      Right. $\langle y \rangle = (\alpha - f)/\beta = 1.6/0.4 =$ {{finalFish}}, down from 5 without fishing.
+    es: >-
+      Correcto. $\langle y \rangle = (\alpha - f)/\beta = 1{,}6/0{,}4 =$ {{finalFish}}, frente a 5 sin pesca.
+  mistakes:
+    - answer: finalFishSignMistake
+      feedback:
+        en: >-
+          You added $f$ to $\alpha$. Fishing takes prey away, so their net growth is $\alpha - f$.
+        es: >-
+          Sumaste $f$ a $\alpha$. La pesca quita presas, así que su crecimiento neto es $\alpha - f$.
+    - answer: finalFishUnchangedMistake
+      feedback:
+        en: >-
+          That is the average without fishing. Fishing lowers the prey's net growth to $\alpha - f$, and with it
+          the predators' average.
+        es: >-
+          Ese es el promedio sin pesca. La pesca baja el crecimiento neto de las presas a $\alpha - f$, y con él el
+          promedio de depredadores.
+    - answer: finalFishPreyMistake
+      feedback:
+        en: >-
+          That is the average prey, $(\gamma + f)/\delta$. The average predators come from the prey's equation:
+          $(\alpha - f)/\beta$.
+        es: >-
+          Ese es el promedio de presas, $(\gamma + f)/\delta$. El promedio de depredadores sale de la ecuación de
+          las presas: $(\alpha - f)/\beta$.
+  hint:
+    en: The average over a cycle is the equilibrium of the fished model, with $\alpha - f$ and $\gamma + f$.
+    es: El promedio en un ciclo es el equilibrio del modelo con pesca, con $\alpha - f$ y $\gamma + f$.
+  solution:
+    en: $\langle y \rangle = (\alpha - f)/\beta = (2 - 0.4)/0.4 =$ {{finalFish}}.
+    es: $\langle y \rangle = (\alpha - f)/\beta = (2 - 0{,}4)/0{,}4 =$ {{finalFish}}.
+
+- id: final-lv-lag
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      In a record of two species, species A peaks every cycle about a quarter of a period after species B. Read
+      as a Lotka–Volterra pair, which is the predator?
+    es: >-
+      En un registro de dos especies, la especie A llega a su máximo en cada ciclo más o menos un cuarto de
+      periodo después que la especie B. Leídas como una pareja de Lotka–Volterra, ¿cuál es el depredador?
+  options:
+    - text:
+        en: A, the one that peaks later.
+        es: A, la que llega después a su máximo.
+      correct: true
+      feedback:
+        en: >-
+          Right. In the model the predators grow while the prey are many, so they peak after the prey, about a
+          quarter of a period later on small orbits.
+        es: >-
+          Correcto. En el modelo los depredadores crecen mientras las presas son muchas, así que llegan a su
+          máximo después de las presas, más o menos un cuarto de periodo más tarde en las órbitas pequeñas.
+    - text:
+        en: B, the one that peaks first.
+        es: B, la que llega antes a su máximo.
+      feedback:
+        en: >-
+          In the model the prey lead and the predators follow: B, peaking first, plays the prey.
+        es: >-
+          En el modelo las presas van delante y los depredadores las siguen: B, que llega antes, hace de presa.
+    - text:
+        en: It cannot be told from the timing.
+        es: No se puede saber por los tiempos.
+      feedback:
+        en: >-
+          In the model the timing does tell: the population that peaks later is the predator. Real data can be
+          more complicated, but the question asks for the model's reading.
+        es: >-
+          En el modelo los tiempos sí lo dicen: la población que llega después a su máximo es el depredador. Los
+          datos reales pueden ser más complicados, pero la pregunta pide la lectura del modelo.
+
+- id: final-lv-census
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      A census of the example ($\alpha = 1$, $\beta = 0.5$, $\gamma = 1$, $\delta = 0.25$) counts 9 prey and 1
+      predator. What are the averages over the cycle it is on?
+    es: >-
+      Un censo del ejemplo ($\alpha = 1$, $\beta = 0{,}5$, $\gamma = 1$, $\delta = 0{,}25$) cuenta 9 presas y 1
+      depredador. ¿Cuáles son los promedios en el ciclo en el que está?
+  options:
+    - text:
+        en: 4 prey and 2 predators, the equilibrium.
+        es: 4 presas y 2 depredadores, el equilibrio.
+      correct: true
+      feedback:
+        en: >-
+          Right. Every orbit averages the equilibrium, so one census, wherever it falls in the cycle, says nothing
+          about the averages.
+        es: >-
+          Correcto. Toda órbita promedia el equilibrio, así que un censo, caiga donde caiga en el ciclo, no dice
+          nada de los promedios.
+    - text:
+        en: 9 prey and 1 predator, what the census found.
+        es: 9 presas y 1 depredador, lo que encontró el censo.
+      feedback:
+        en: >-
+          A census is one moment of the cycle. Over a whole period the populations swing around, and average
+          $(\gamma/\delta, \alpha/\beta) = (4, 2)$.
+        es: >-
+          Un censo es un momento del ciclo. En un periodo entero las poblaciones oscilan, y promedian
+          $(\gamma/\delta, \alpha/\beta) = (4, 2)$.
+    - text:
+        en: Halfway between the census and the equilibrium.
+        es: A medio camino entre el censo y el equilibrio.
+      feedback:
+        en: >-
+          The averages do not depend on the orbit at all: on this one, as on every other, they are the
+          equilibrium, $(4, 2)$.
+        es: >-
+          Los promedios no dependen en absoluto de la órbita: en esta, como en cualquier otra, son el equilibrio,
+          $(4, 2)$.
+    - text:
+        en: It cannot be known without the period.
+        es: No se puede saber sin el periodo.
+      feedback:
+        en: >-
+          The period drops out: integrating $\frac{d}{dt}\ln x = \alpha - \beta y$ over one period gives
+          $\langle y \rangle = \alpha/\beta$, whatever its length. Likewise $\langle x \rangle = \gamma/\delta$.
+        es: >-
+          El periodo se cancela: integrar $\frac{d}{dt}\ln x = \alpha - \beta y$ en un periodo da
+          $\langle y \rangle = \alpha/\beta$, dure lo que dure. Del mismo modo, $\langle x \rangle = \gamma/\delta$.
+
+- id: final-lv-limited
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      The example's rates with logistic prey and $K = 12$. How many predators are there at the equilibrium where
+      both live?
+    es: >-
+      Las tasas del ejemplo con presas logísticas y $K = 12$. ¿Cuántos depredadores hay en el equilibrio donde
+      viven las dos especies?
+  answer: finalLimited
+  correct:
+    en: >-
+      Right. $x^* = \gamma/\delta = 4$, and $y^* = (\alpha/\beta)(1 - x^*/K) = 2\,(1 - 1/3) \approx$
+      {{finalLimited}}.
+    es: >-
+      Correcto. $x^* = \gamma/\delta = 4$, e $y^* = (\alpha/\beta)(1 - x^*/K) = 2\,(1 - 1/3) \approx$
+      {{finalLimited}}.
+  mistakes:
+    - answer: finalLimitedNoLimitMistake
+      feedback:
+        en: >-
+          That is $\alpha/\beta$, the predators with unlimited prey. The limit leaves less growth per prey to hold
+          down, so fewer predators: $y^* = (\alpha/\beta)(1 - x^*/K)$.
+        es: >-
+          Eso es $\alpha/\beta$, los depredadores con presas sin límite. El límite deja menos crecimiento por presa
+          que frenar, así que menos depredadores: $y^* = (\alpha/\beta)(1 - x^*/K)$.
+    - answer: finalLimitedRatioMistake
+      feedback:
+        en: >-
+          You used $x^*/K$ instead of $1 - x^*/K$. What the predators must hold down is the growth that crowding
+          leaves, $\alpha(1 - x^*/K)$.
+        es: >-
+          Usaste $x^*/K$ en lugar de $1 - x^*/K$. Lo que los depredadores tienen que frenar es el crecimiento que
+          deja el apiñamiento, $\alpha(1 - x^*/K)$.
+  hint:
+    en: Find $x^*$ from the predators' equation, then $y^*$ from $\alpha(1 - x^*/K) = \beta y^*$.
+    es: Halla $x^*$ con la ecuación de los depredadores, y después $y^*$ con $\alpha(1 - x^*/K) = \beta y^*$.
+  solution:
+    en: $x^* = 1/0.25 = 4$, and $y^* = (1/0.5)\,(1 - 4/12) = 2 \cdot 2/3 \approx$ {{finalLimited}}.
+    es: $x^* = 1/0{,}25 = 4$, e $y^* = (1/0{,}5)\,(1 - 4/12) = 2 \cdot 2/3 \approx$ {{finalLimited}}.

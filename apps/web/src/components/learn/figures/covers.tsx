@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/learn/model";
 import { C, DEG, f1, plot, Text } from "./kit";
 import { LinearCoverDrawing } from "./linear";
 import { LorenzCoverDrawing } from "./lorenz";
+import { LvCoverDrawing } from "./lv";
 import { TaylorCoverDrawing } from "./taylor";
 import { VdpCoverDrawing } from "./vdp";
 import { EARTH, portrait } from "./pendulum-data";
@@ -37,6 +38,10 @@ const TEXT = {
       label: "The phase plane of the Van der Pol oscillator with μ = 1.5, x across and y up. A bold orange closed curve, the limit cycle, goes around the origin and reaches x = ±2. Thin blue trajectories spiral out onto it from next to the origin, and others come in onto it from far outside, from the corners of the picture; all of them end running clockwise along the cycle.",
       caption: "Starts near the origin and far from it, and every one ends on the same closed orbit: the limit cycle. By the end of the unit you can say why it exists, why its amplitude is close to 2 whatever μ is, and how long one turn takes.",
     },
+    "lotka-volterra": {
+      label: "The phase plane of the unit's predator–prey example, prey across and predators up. Five nested blue closed orbits, one drawn bolder, turn counterclockwise around the equilibrium where both live, marked by an ink dot where two dashed magenta nullclines cross: the horizontal line where the prey stop changing and the vertical line where the predators do. The larger orbits pass close to the axes.",
+      caption: "Prey and predators rising and falling in turn, each start on its own closed orbit. By the end of the unit you can say why every orbit closes, why each one averages the same numbers, and what fishing or a limit on the prey does to them.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -61,6 +66,10 @@ const TEXT = {
     "van-der-pol": {
       label: "El plano de fase del oscilador de Van der Pol con μ = 1,5, con x en horizontal e y en vertical. Una curva cerrada naranja gruesa, el ciclo límite, rodea el origen y llega a x = ±2. Trayectorias azules finas se abren en espiral hasta ella desde junto al origen, y otras llegan a ella desde muy lejos, desde las esquinas de la imagen; todas acaban recorriendo el ciclo en sentido horario.",
       caption: "Arranques cerca del origen y lejos de él, y todos acaban en la misma órbita cerrada: el ciclo límite. Al final de la unidad sabrás decir por qué existe, por qué su amplitud es cercana a 2 sea cual sea μ y cuánto dura una vuelta.",
+    },
+    "lotka-volterra": {
+      label: "El plano de fase del ejemplo de depredador y presa de la unidad, con las presas en horizontal y los depredadores en vertical. Cinco órbitas cerradas azules, una dentro de otra y una más gruesa, giran en sentido antihorario alrededor del equilibrio donde viven las dos especies, marcado con un punto en tinta donde se cortan dos nulclinas magenta a trazos: la recta horizontal donde las presas dejan de cambiar y la vertical donde lo hacen los depredadores. Las órbitas mayores pasan cerca de los ejes.",
+      caption: "Presas y depredadores que suben y bajan por turnos, cada inicio en su propia órbita cerrada. Al final de la unidad sabrás decir por qué se cierra cada órbita, por qué todas promedian los mismos números y qué les hacen la pesca o un límite para las presas.",
     },
   },
 } as const;
@@ -109,6 +118,11 @@ function LinearCover({ locale }: { locale: Locale }) {
   return <LinearCoverDrawing label={TEXT[locale]["linear-systems-plane"].label} />;
 }
 
+/** Lotka–Volterra: the example's closed orbits around the equilibrium where both live (the unit's colours). */
+function LvCover({ locale }: { locale: Locale }) {
+  return <LvCoverDrawing label={TEXT[locale]["lotka-volterra"].label} />;
+}
+
 /** Van der Pol: trajectories from inside and outside ending on the limit cycle (the unit's colours). */
 function VdpCover({ locale }: { locale: Locale }) {
   return <VdpCoverDrawing label={TEXT[locale]["van-der-pol"].label} />;
@@ -120,6 +134,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "taylor-polynomials": TaylorCover,
   "linear-systems-plane": LinearCover,
   "van-der-pol": VdpCover,
+  "lotka-volterra": LvCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

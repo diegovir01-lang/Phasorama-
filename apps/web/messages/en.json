@@ -158,6 +158,77 @@
         "final": "Final separation |δ|"
       }
     },
+    "lotka-volterra": {
+      "title": "Predator and prey (Lotka–Volterra)",
+      "describe": "Phase portrait of a predator–prey model, prey x across and predators y up, {growth, select, logistic {with prey limited by a carrying capacity} other {with prey that grow without limit}}. {kind, select, center {The equilibrium where both live is a center: every start goes around its own closed orbit, counterclockwise, and comes back to where it began.} stable_focus {The equilibrium where both live is a stable spiral: every start circles it counterclockwise, closer each time.} stable_node {The equilibrium where both live is a stable node: every start goes into it without circling it.} none {There is no equilibrium where both live: the predators die out.} other {Every start circles the equilibrium where both live.}} The run lasts {duration} years.",
+      "params": {
+        "alpha": "α, prey birth rate",
+        "beta": "β, predation rate",
+        "gamma": "γ, predator death rate",
+        "delta": "δ, predator growth per encounter",
+        "fishing": "f, fishing of both",
+        "growth": "Prey growth",
+        "capacity": "K, carrying capacity (logistic growth only)"
+      },
+      "options": {
+        "growth": {
+          "unlimited": "Unlimited",
+          "logistic": "Logistic, up to K"
+        }
+      },
+      "initial": {
+        "x0": "x₀, prey at the first start",
+        "y0": "y₀, predators at the first start"
+      },
+      "presets": {
+        "cycles": "Three orbits",
+        "small": "A small orbit",
+        "fishing": "Fishing (f = 0.3)",
+        "limited": "Limited prey (K = 10)"
+      },
+      "layers": {
+        "field": "Direction field",
+        "nullclines": "Nullclines",
+        "series": "x(t) and y(t) beside the plane"
+      },
+      "kinds": {
+        "center": "center",
+        "stable-focus": "stable spiral",
+        "stable-node": "stable node",
+        "saddle": "saddle",
+        "unstable-focus": "unstable spiral",
+        "unstable-node": "unstable node",
+        "non-hyperbolic": "borderline case"
+      },
+      "readout": {
+        "title": "Results: the theory beside the simulation",
+        "equilibrium": "Equilibrium where both live (x*, y*)",
+        "equilibriumNote": "((γ + f)/δ, (α − f)/β)",
+        "equilibriumLogistic": "x* = (γ + f)/δ, y* = (α(1 − x*/K) − f)/β",
+        "noPredators": "none: there are too few prey for the predators (K ≤ (γ + f)/δ)",
+        "noPrey": "none: fishing is as fast as the prey breed (f ≥ α)",
+        "kind": "Kind of that equilibrium",
+        "neutral": "neither attracts nor repels: every orbit closes",
+        "attracts": "attracts: the orbits close in on it",
+        "eigenvalues": "Eigenvalues there",
+        "small": "Period of small oscillations, 2π/ω",
+        "smallNote": "ω, the imaginary part of the eigenvalues",
+        "noOscillation": "no oscillation: real eigenvalues",
+        "period": "Period measured",
+        "periodNote": "between the last two prey maxima of the first start",
+        "lag": "Predators' lag",
+        "lagNote": "from a prey maximum to the next predator maximum",
+        "meanX": "Average prey over that period",
+        "meanY": "Average predators over that period",
+        "versus": "equilibrium: {value}",
+        "vChange": "Change of V over the run",
+        "vConstant": "constant: the orbit closes",
+        "vFalls": "falls: the orbit spirals in",
+        "vRises": "rises",
+        "noV": "no equilibrium where both live",
+        "tooShort": "the run ({duration}) is too short for two prey maxima"
+      }
+    },
     "pendulum": {
       "title": "Pendulum lab",
       "describe": "A pendulum {L} m long with g = {g} m/s², starting at {theta0}°{moving, select, yes { and moving at {omega0} rad/s} other {}}. {motion, select, swing {It swings with a period of {period} s, {ratio} times the small-angle prediction of {smallAnglePeriod} s.} spin {It goes over the top, one full turn every {period} s.} separatrix {It creeps up toward the top and never quite gets there.} damped {Damping of {gamma} per second drains its energy, and it settles at the bottom.} other {It hangs at rest.}} The dashed pendulum follows the small-angle approximation.",

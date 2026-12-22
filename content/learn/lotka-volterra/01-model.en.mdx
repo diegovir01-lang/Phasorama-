@@ -1,0 +1,100 @@
+{/* Predator and prey: the Lotka–Volterra model, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Three assumptions">
+
+In 1925 Alfred Lotka published a pair of equations for two populations, one eating the other, whose numbers rise and fall in turn. A year later Vito Volterra reached the same equations from a question about fish: the biologist Umberto D'Ancona had noticed that during the First World War, when fishing in the Adriatic almost stopped, predatory fish such as sharks and rays had become a larger share of the catch. Both started from three assumptions about prey $x$ and predators $y$:
+
+1. Without predators, the prey grow in proportion to their number, at a rate $\alpha$ per animal: $\dot x = \alpha x$.
+2. Without prey, the predators die in proportion to their number, at a rate $\gamma$ per animal: $\dot y = -\gamma y$.
+3. Predators meet prey at a rate proportional to $xy$, as molecules meet in a reaction. Each meeting takes prey away, at a total rate $\beta xy$, and feeds the predators, which grow at a total rate $\delta xy$.
+
+Put together:
+
+$$
+\begin{aligned}
+\dot x &= \alpha x - \beta x y , \\
+\dot y &= \delta x y - \gamma y .
+\end{aligned}
+$$
+
+<Definition term="Lotka–Volterra model">
+
+The **Lotka–Volterra model** of predator and prey is $\dot x = \alpha x - \beta xy$, $\dot y = \delta xy - \gamma y$, with all four rates positive: $\alpha$ is the prey's birth rate, $\gamma$ the predators' death rate, $\beta$ how fast meetings remove prey, and $\delta$ how fast they add predators.
+
+</Definition>
+
+<KnowledgeCheck id="lv-term-meaning" />
+
+</ConceptSection>
+
+<ConceptSection title="Growth per animal">
+
+The example of this unit uses $\alpha = 1$, $\beta = 0.5$, $\gamma = 1$ and $\delta = 0.25$, with time in years and each population counted in a unit of its own, thousands of prey and hundreds of predators, say. The numbers are chosen to keep the arithmetic clear, not fitted to any real population. Each equation reads best divided by its population, as a growth rate per animal:
+
+$$
+\frac{\dot x}{x} = \alpha - \beta y , \qquad \frac{\dot y}{y} = \delta x - \gamma .
+$$
+
+The prey grow while $y < \alpha/\beta = 2$ and shrink once the predators pass that number. The predators grow while $x > \gamma/\delta = 4$ and starve below it. Each population's fate is decided by the other one.
+
+<WorkedExample title="Two moments in the example">
+
+1. At $(x, y) = (10, 2)$: $\dot x = 10\,(1 - 0.5 \cdot 2) =$ <Value of="rate10x" /> and $\dot y = 2\,(0.25 \cdot 10 - 1) =$ <Value of="rate10y" />. The prey have stopped growing, at their largest, and the predators are growing fast.
+2. At $(3, 1)$: $\dot x = 3\,(1 - 0.5) =$ <Value of="rate3x" /> and $\dot y = 1 \cdot (0.75 - 1) =$ <Value of="rate3y" />. Few predators: the prey recover while the predators are still falling.
+
+</WorkedExample>
+
+<KnowledgeCheck id="lv-growth-rate" />
+
+</ConceptSection>
+
+<ConceptSection title="The nullclines">
+
+Where does each population stop changing? $\dot x = 0$ on the axis $x = 0$ and on the horizontal line $y = \alpha/\beta$; $\dot y = 0$ on the axis $y = 0$ and on the vertical line $x = \gamma/\delta$. These lines are the **nullclines**. Where a nullcline of $x$ crosses one of $y$, nothing changes: the equilibria $(0, 0)$, with no animals at all, and
+
+$$
+(x^*, y^*) = \left(\frac{\gamma}{\delta},\ \frac{\alpha}{\beta}\right) ,
+$$
+
+where both live, $(4, 2)$ in the example. The two lines through it split the quadrant into four regions, and in each the signs of $\dot x$ and $\dot y$ are fixed.
+
+<Figure id="four-regions" caption="The nullclines of the example, dashed: the prey stop changing on y = 2, the predators on x = 4. In each of the four regions the arrow shows which way both populations move. Following the arrows, the motion turns counterclockwise around the equilibrium (4, 2)." />
+
+<KnowledgeCheck id="lv-region" />
+
+</ConceptSection>
+
+<ConceptSection title="Prey first, predators after">
+
+Follow the arrows from many prey and few predators, on the right of the picture. Food is plentiful, so the predators multiply. Once they pass $y = 2$ the prey start to fall, but the predators keep growing as long as $x > 4$. Then the prey are too few, and the predators starve and fall too. With fewer predators the prey recover, and the turn starts again.
+
+<KeyIdea>
+
+The predators grow while the prey are many, not while the prey are growing. So their peak comes after the prey's: the prey peak where the predators cross $y = \alpha/\beta$, and the predators peak one region later, a quarter of the way around, where the falling prey cross $x = \gamma/\delta$.
+
+</KeyIdea>
+
+<Figure id="time-lag" caption="The example started at 10 thousand prey and 2 hundred predators, against time. The prey (solid) peak at the start and again one period later; the predators (dashed) peak about a year after each prey peak. Both curves repeat exactly." />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The phase plane is on the left, or on top on a narrow screen: prey across, predators up, the direction field in gray, the nullclines dashed and one curve for each start. Beside it, or below it, the prey (solid) and the predators (dashed) of the first start are plotted against time. The strip at the top gives the time.
+
+<Simulation preset="cycles" />
+
+In <Preset name="cycles" />, the three starts are $(10, 2)$, $(7, 2)$ and $(5, 2)$, all on the prey's nullcline $y = 2$, so each starts at its own largest number of prey. Each one goes around the equilibrium counterclockwise and comes back to where it started. For the first, the prey return to their peak after <Value of="cyclesPeriod" /> years, and the predators peak <Value of="cyclesLag" /> years after the prey.
+
+<KnowledgeCheck id="lv-lag" />
+
+</ConceptSection>
+
+<Summary>
+
+- Three assumptions, prey that breed, predators that die, and meetings at a rate proportional to $xy$, give $\dot x = \alpha x - \beta xy$ and $\dot y = \delta xy - \gamma y$.
+- Per animal, the prey grow while $y < \alpha/\beta$ and the predators while $x > \gamma/\delta$: each population's fate depends on the other.
+- The nullclines meet at $(0, 0)$ and at $(x^*, y^*) = (\gamma/\delta, \alpha/\beta)$, where both live; around it the motion turns counterclockwise.
+- The predators peak after the prey, because they grow while the prey are many, not while the prey are growing.
+
+</Summary>

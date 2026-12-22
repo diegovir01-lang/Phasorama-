@@ -1,0 +1,119 @@
+{/* Predator and prey: the Lotka–Volterra model, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Prey that cannot grow forever">
+
+The first assumption of the model says that, without predators, the prey grow in proportion to their number, forever. No real population does: food and space run out. The simplest fix is logistic growth: the growth per animal falls in a straight line, from $\alpha$ when the prey are few to zero when they reach a number $K$, the **carrying capacity**. The predators are left as they were:
+
+$$
+\begin{aligned}
+\dot x &= \alpha x \left(1 - \frac{x}{K}\right) - \beta x y , \\
+\dot y &= \delta x y - \gamma y .
+\end{aligned}
+$$
+
+Without predators, $\dot x = \alpha x(1 - x/K)$: below $K$ the prey grow, above it they shrink, and from any start they settle at $K$. When $K$ is very large, $x/K$ is tiny wherever the populations are, and the model goes back to the one of lessons 1 to 3.
+
+<KnowledgeCheck id="lv-logistic-alone" />
+
+</ConceptSection>
+
+<ConceptSection title="Three equilibria">
+
+The predators' nullcline has not changed: $\dot y = 0$ on the axis $y = 0$ and on the vertical line $x = \gamma/\delta$. The prey's has: $\dot x = 0$ on the axis $x = 0$ and on the line $y = (\alpha/\beta)(1 - x/K)$, which now slopes down and meets the $x$ axis at $K$. They cross at three points:
+
+$$
+\begin{gathered}
+(0, 0) , \qquad (K, 0) , \\
+(x^*, y^*) = \left(\frac{\gamma}{\delta},\ \frac{\alpha}{\beta}\left(1 - \frac{x^*}{K}\right)\right) .
+\end{gathered}
+$$
+
+The equilibrium where both live has the same prey as before, and fewer predators. It exists only while $K > \gamma/\delta$: the prey must be able to grow past the number the predators need, or the predators starve.
+
+<WorkedExample title="The example with K = 10">
+
+1. The predators still need $x^* = \gamma/\delta =$ <Value of="limitedX" /> to hold steady.
+2. With prey limited to 10, the predators at that equilibrium are $y^* = 2\,(1 - 4/10) =$ <Value of="limitedY" />, instead of 2.
+3. The other equilibria are $(0, 0)$ and $(10, 0)$, prey alone at their carrying capacity.
+
+</WorkedExample>
+
+<KnowledgeCheck id="lv-coexist" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="The equilibrium becomes stable">
+
+<Steps>
+
+<Step n={1} title="The linearization">
+
+At $(x^*, y^*)$, where $\alpha(1 - x^*/K) = \beta y^*$, the Jacobian matrix simplifies:
+
+$$
+J^* = \begin{pmatrix} -\alpha x^*/K & -\beta x^* \\ \delta y^* & 0 \end{pmatrix} .
+$$
+
+The only change from lesson 2 is the top-left entry, which was 0.
+
+</Step>
+
+<Step n={2} title="Trace and determinant" figure="limited-map">
+
+The trace is $\tau = -\alpha x^*/K < 0$ and the determinant is $\Delta = \beta\delta x^* y^* > 0$. On the trace–determinant map of the linear-systems unit, that is the stable half: a stable spiral when $\tau^2 < 4\Delta$, a stable node otherwise. In the example, $\tau =$ <Value of="limitedTau" /> and $\Delta =$ <Value of="limitedDet" />, so the eigenvalues are <Value of="limitedEig" />: a stable spiral. This time the linearization decides, because the eigenvalues have a nonzero real part.
+
+</Step>
+
+<Step n={3} title="Far from the equilibrium too">
+
+The quantity of lesson 2, written as $V = \delta(x - x^* \ln x) + \beta(y - y^* \ln y)$ with the new $y^*$, now changes along every trajectory, at the rate
+
+$$
+\hl{\dot V = -\frac{\alpha\delta}{K}\,(x - x^*)^2} \le 0 .
+$$
+
+$V$ falls wherever $x \neq x^*$, and it cannot stay constant along a trajectory, because on the line $x = x^*$ the prey change unless $y = y^*$. So every start with both populations present ends at the bottom of the bowl: $(x^*, y^*)$ attracts them all, not just the ones nearby.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Spiraling in">
+
+<Simulation preset="limited" />
+
+In <Preset name="limited" />, the start is $(10, 2)$ again, now with $K = 10$. The trajectory no longer closes: it turns counterclockwise around $(4, 1.2)$, a little closer each time. The prey maxima are <Value of="limitedPeaks" />, and the table measures how much $V$ fell over the run: <Value of="limitedVChange" />.
+
+<Figure id="limited-spiral" caption="The example with K = 10, from (10, 2). The prey's nullcline (dashed) now slopes down to (10, 0); the predators' is still x = 4. The trajectory spirals into the equilibrium (4, 1.2), where they cross." />
+
+<KnowledgeCheck id="lv-limited-end" />
+
+</ConceptSection>
+
+<ConceptSection title="Too little food">
+
+If $K < \gamma/\delta$, the prey can never reach the number the predators need, and the equilibrium where both live is gone. At $(K, 0)$ the Jacobian is triangular, with eigenvalues $-\alpha$ and $\delta K - \gamma$, and both are negative now: prey alone at their capacity is a stable node. With $K = 3$ in the example, the predators decline, at a rate that approaches $\gamma - \delta K = 0.25$ per year, and the prey settle at 3.
+
+</ConceptSection>
+
+<ConceptSection title="A fragile property">
+
+However large $K$ is, as long as it is finite, the closed orbits of lessons 1 to 3 become spirals. The larger $K$, the more slowly they spiral in, but they never close. The same happens with almost any change to the equations. A behavior that any small change of the model destroys is called **structurally unstable**, and the closed orbits of Lotka–Volterra are one.
+
+That does not make lessons 1 to 3 useless. The rotation, the lag of the predators and the averages are robust: they survive the change, approximately. What does not survive is the claim that each cycle repeats the last one exactly, at a size set by the start. Populations that do keep cycling at one size, whatever the start, need a limit cycle, as in the Van der Pol unit; models with predators that can eat only so fast, however many prey there are, can have one.
+
+<KnowledgeCheck id="lv-fragile" />
+
+</ConceptSection>
+
+<Summary>
+
+- Logistic prey, $\dot x = \alpha x(1 - x/K) - \beta xy$, settle at the carrying capacity $K$ without predators.
+- The equilibrium where both live keeps $x^* = \gamma/\delta$ and has fewer predators, $y^* = (\alpha/\beta)(1 - x^*/K)$; it exists only when $K > \gamma/\delta$.
+- There, $\tau = -\alpha x^*/K < 0$ and $\Delta = \beta\delta x^* y^* > 0$: a stable spiral or node. $V$ falls at the rate $(\alpha\delta/K)(x - x^*)^2$, so every start with both populations present ends there.
+- When $K < \gamma/\delta$ the predators die out and the prey settle at $K$.
+- The closed orbits of the basic model are structurally unstable: any finite $K$ turns them into spirals. Sustained cycles of one size need a limit cycle.
+
+</Summary>

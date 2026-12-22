@@ -545,6 +545,63 @@ differential equations) and *Van der Pol oscillator* (Complex systems → nonlin
 - No unit is "coming soon" any more. The catalog's "Coming soon" section only renders when it has something
   to show, so it is hidden; the Lorenz synthesis now names Van der Pol as a unit of its own.
 
+## ADR-035 · A new unit: predator and prey, the Lotka–Volterra model (Pro, first lesson free) · accepted (your instruction) · 2026-12-22
+
+**Context.** Your instruction (2026-12-22): "build another module". No unit was listed as coming soon any more
+(ADR-034), so the choice was mine. I chose predator and prey (Lotka–Volterra): it is the next simulation in the
+roadmap (Sim 5) and in `SIMULATIONS.md`; it opens *Biophysics and mathematical biology*, the only discipline
+without a unit; and it builds on the two newest units, linear systems (the linearization and the trace–determinant
+map) and Van der Pol (a closed orbit that is not a limit cycle).
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as Taylor polynomials and Van der Pol: it
+  builds on the free path and is the kind of content Pro is for. It is as `BILLING` sets it: nothing is locked
+  while it is `preview`, except for the owner.
+- **The unit** has six lessons: the model (three assumptions, rates per animal, the nullclines, and why the
+  predators peak after the prey); closed orbits (the linearization gives a center, which it cannot decide, shown
+  with ẋ = −y + εx(x² + y²), ẏ = x + εy(x² + y²); the conserved quantity V; the period, 2π/√(αγ) for small
+  orbits and longer for large ones); averages (the average of each population over any cycle is the equilibrium;
+  fishing, Volterra's principle and D'Ancona's question; pesticides, told qualitatively); prey with limits
+  (logistic prey, three equilibria, V̇ = −(αδ/K)(x − x*)², a stable spiral or node, and why the closed orbits are
+  fragile); the laboratory (six experiments, each with a prediction before the explanation); and the synthesis.
+  The history (Lotka 1925, Volterra 1926, D'Ancona's Adriatic catches, the cottony cushion scale in California)
+  is told without invented figures.
+- **Its simulation** (`packages/sims/src/lotka-volterra`, version 1.0.0) integrates the model with RK4 like the
+  others, with an optional harvest f of both species and optional logistic prey of capacity K. Its scene lists
+  every equilibrium with its eigenvalues and kind; layers draw the direction field, both nullclines and x(t),
+  y(t) of the first start. `measureCycle` reads the period, the predators' lag and the averages over the last
+  period from the frames, with Hermite interpolation. Presets: `cycles`, `small`, `fishing`, `limited`. The
+  first start can be moved (`initialControls` x₀, y₀). The laboratory's readout (`LvReadout`) gives the
+  equilibrium, its kind and eigenvalues, the small-oscillation period 2π/|Im λ|, the measured period and lag,
+  the averages beside the equilibrium, and how much V changed over the run.
+- **Its references.** `lotka-volterra.json` and `lotka-volterra-logistic.json` are the `cycles` and `limited`
+  presets solved by SciPy (DOP853, 10⁻¹²); the simulation matches them within 10⁻⁹. `lotka-volterra-cycle.json`
+  holds thirteen orbits (nine of the example, four with fishing) with their period, lag, averages, extent and V,
+  from event detection, confirmed with Radau; the simulation's measurements match it within 10⁻⁶. The Python
+  tests check the theory itself: the averages equal the equilibrium, V is constant, the period tends to
+  2π/√((α − f)(γ + f)) and grows with the orbit, and with logistic prey V falls by (αδ/K)∫(x − x*)² dt.
+- **Its figures** (`figures/lv.tsx`, numbers from `figures/lv-data.ts`, runs of the simulation's own
+  integrator): blue for the prey and the orbits of the plane, orange (dashed) for the predators over time,
+  magenta (dashed) for the nullclines and the borders of the trace–determinant map, ink for the equilibria,
+  averages, theory and measurements. The question figure is in ink and grey; the cover is the example's
+  closed orbits around its equilibrium. Tests check the drawn periods against the fixture to 10⁻⁶, that every
+  drawn loop lies on one level of V, that the drawn predators average α/β, and that the map places the
+  equilibrium from the model's own Jacobian.
+- **What a lesson prints, its simulation loads.** `lv-lessons.test.ts` checks that every start, fishing rate and
+  capacity a lesson prints beside a simulation, or an experiment's setup prints, is the one its button loads.
+  `learn-content.test.ts` recomputes the unit's typed numbers and answers by hand: the equilibria (4, 2),
+  (5.2, 1.4) and (4, 1.2), the pairs of points on one orbit, the node at K = 4.5 and the spiral at K = 10, and
+  the final assessment.
+- **Claims corrected while writing.** A first draft compared the center to Van der Pol's origin; that origin is
+  never a center, so the lesson uses the εr³ example instead. A sentence that the K = 40 cycles "look closed"
+  for a while was cut, as was a link to a logistic-map unit that does not exist yet.
+
+**Consequences.**
+- *Biophysics and mathematical biology* has its first unit, and its course *Species interactions* has a page of
+  its own (in the sitemap).
+- Pro gains a unit; the free path is unchanged.
+- The unit points ahead to SIR epidemics, Van der Pol and the logistic map; the planned ones show as planned.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

@@ -71,4 +71,14 @@ export const FIGURE_IDS = [
   "two-shapes",
   "period-growth",
   "quiz-cycle",
+  // Predator and prey: the Lotka–Volterra model
+  "four-regions",
+  "time-lag",
+  "v-levels",
+  "period-size",
+  "mean-orbit",
+  "fishing-shift",
+  "limited-map",
+  "limited-spiral",
+  "quiz-portraits",
 ] as const;

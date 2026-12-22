@@ -249,6 +249,7 @@ describe("lotka-volterra: contract", () => {
 
   it("describes the coexistence equilibrium for the accessible text", () => {
     expect(lotkaVolterra.describe!(lotkaVolterra.simulate(configFor(lotkaVolterra, "cycles")), STANDARD_VIEW.number)).toEqual({
+      duration: "30",
       kind: "center",
       growth: "unlimited",
     });

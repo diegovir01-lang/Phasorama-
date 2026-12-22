@@ -22,6 +22,7 @@ builds up to, on its front page.
 | Taylor polynomials | the polynomials Tₙ, their error, and where the series converges (interval and disc) | Lagrange's bound | a series that diverges | the function f and its derivatives |
 | Linear systems in the plane | solutions: the followed trajectory and the others | eigen-directions, the straight-line solutions (dashed: a line of equilibria) | the borders of the trace–determinant map | the equilibrium, the field, vectors and measured quantities |
 | Van der Pol oscillator | other solutions, from inside and outside the cycle (in `period-growth`: the small-μ estimate) | the limit cycle (in `period-growth`: the large-μ estimate) | the cubic w = x³/3 − x and the borders of the trace–determinant map | the equilibrium, the limit μ → ∞, measurements; a grey band where the friction feeds energy in |
+| Predator and prey | the prey x(t), solid, and the orbits of the phase plane (dashed: with fishing) | the predators y(t), dashed | the nullclines, dashed, and the borders of the trace–determinant map | the equilibria, the averages, the theory's lines and measured periods |
 
 Question figures use ink and grey only, so that colour never gives the answer away. The simulations keep
 their own colours, chosen per trajectory; they are a known exception, because changing them would change
@@ -117,6 +118,28 @@ checks that each matrix and start a lesson prints next to a simulation is the on
 | 5 Laboratory | What you are looking at | Which panel is which | The simulation labels its panels itself, and lessons 1–4 explain them | — | not needed |
 | 6 Synthesis | Final assessment | A portrait to match to its matrix | `quiz-saddle`, in ink and grey | Question (data) | done |
 | Unit page | — | What the unit leads to | Cover: the trace–determinant map with a small portrait in each region | Cover (data) | done |
+
+## Predator and prey: the Lotka–Volterra model (done)
+
+Every curve is a run of the simulation's own equations and integrator (`lv-data.ts`). Tests check the drawn
+periods against the SciPy fixture to 10⁻⁶, that each drawn loop is closed and lies on one level of V, that the
+drawn predators average α/β = 2 over their period, and that the trace–determinant map places the equilibrium
+from the model's own Jacobian; `lv-lessons.test.ts` checks each start, fishing rate and capacity a lesson prints
+next to a simulation is the one it loads.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 The model | The nullclines | Which way both populations move in each part of the plane | `four-regions`: both nullclines, an arrow per region and one orbit | Diagram (data) | done |
+| 1 | Prey first, predators after | The predators' lag | `time-lag`: x(t) and y(t) from (10, 2), with the lag marked | Data | done |
+| 2 Closed orbits | Derivation, step 3 | That the orbits are the level curves of V | Step 3 with `v-levels`: four orbits, each with its V | Step (data) | done |
+| 2 | The period | How the period depends on the size of the orbit | `period-size`: measured periods against the largest number of prey, with 2π | Data | done |
+| 3 Averages | Derivation, step 3 | An average that is not the middle of the swing | Step 3 with `mean-orbit`: y(t) over a period, its average and its midpoint | Step (data) | done |
+| 3 | Fishing | Where the cycle moves with fishing | `fishing-shift`: the orbit through (10, 2) with and without fishing, and both equilibria | Comparison (data) | done |
+| 4 Prey with limits | Derivation, step 2 | How the equilibrium changes kind as K grows | Step 2 with `limited-map`: the equilibrium moving along Δ = 1 + τ | Diagram (data) | done |
+| 4 | Spiraling in | The cycles dying out | `limited-spiral`: K = 10 from (10, 2), with the new nullclines | Data | done |
+| 5 Laboratory | What you are looking at | Which panel is which | The simulation labels its panels itself, and lessons 1–4 explain them | — | not needed |
+| 6 Synthesis | Final assessment | Which portrait is which model | `quiz-portraits`, in ink and grey | Question (data) | done |
+| Unit page | — | What the unit is about | Cover: the example's closed orbits around the equilibrium, with the nullclines | Cover (data) | done |
 
 ## Van der Pol oscillator (done)
 

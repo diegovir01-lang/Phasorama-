@@ -489,7 +489,7 @@ export const CATALOG: readonly DisciplineDef[] = [
           {
             id: "predation",
             title: { en: "Predation", es: "Depredación" },
-            units: [{ id: "lotka-volterra", title: { en: "Predator and prey (Lotka–Volterra)", es: "Depredador y presa (Lotka–Volterra)" }, status: "planned" }],
+            units: [{ unit: "lotka-volterra" }],
           },
         ],
       },
