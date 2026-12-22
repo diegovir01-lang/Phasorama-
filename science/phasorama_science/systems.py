@@ -91,6 +91,18 @@ def linear_plane_exact(a: float, b: float, c: float, d: float, u0: tuple[float, 
     return np.array([expm(A * tk) @ np.array(u0) for tk in t])
 
 
+def lotka_volterra(alpha: float, beta: float, gamma: float, delta: float, fishing: float, capacity: float | None) -> RHS:
+    """x' = alpha x (1 - x/K) - f x - beta x y, y' = delta x y - (gamma + f) y; capacity None drops (1 - x/K).
+    Same as packages/sims/src/lotka-volterra/model.ts."""
+    crowd = 0.0 if capacity is None else alpha / capacity
+
+    def f(_t: float, u: np.ndarray) -> np.ndarray:
+        x, y = u[0], u[1]
+        return np.array([x * (alpha - fishing - crowd * x - beta * y), y * (delta * x - (gamma + fishing))])
+
+    return f
+
+
 SYSTEMS: dict[str, System] = {
     "damped-oscillator": System(
         id="damped-oscillator",
@@ -162,6 +174,30 @@ SYSTEMS: dict[str, System] = {
         substeps=10,
         frames=125,
         rhs=linear_plane(1.0, 1.0, 4.0, 1.0),
+    ),
+    # The laboratory's cycles preset, first start: a closed orbit around (4, 2) through the prey maximum (10, 2).
+    "lotka-volterra": System(
+        id="lotka-volterra",
+        description="Lotka-Volterra, alpha = 1, beta = 0.5, gamma = 1, delta = 0.25, state [prey x, predators y]",
+        params={"alpha": 1.0, "beta": 0.5, "gamma": 1.0, "delta": 0.25, "fishing": 0.0, "capacity": 10.0, "logistic": 0.0},
+        initial=(10.0, 2.0),
+        t0=0.0,
+        dt=0.005,
+        substeps=5,
+        frames=1200,
+        rhs=lotka_volterra(1.0, 0.5, 1.0, 0.25, 0.0, None),
+    ),
+    # The limited preset: logistic prey with K = 10, spiraling into (4, 1.2).
+    "lotka-volterra-logistic": System(
+        id="lotka-volterra-logistic",
+        description="Lotka-Volterra with logistic prey, K = 10, otherwise as lotka-volterra, state [x, y]",
+        params={"alpha": 1.0, "beta": 0.5, "gamma": 1.0, "delta": 0.25, "fishing": 0.0, "capacity": 10.0, "logistic": 1.0},
+        initial=(10.0, 2.0),
+        t0=0.0,
+        dt=0.005,
+        substeps=5,
+        frames=1600,
+        rhs=lotka_volterra(1.0, 0.5, 1.0, 0.25, 0.0, 10.0),
     ),
     # Chaotic: errors grow about e^(0.9 t), so only a short horizon (5 s) is compared, at 1e-8.
     "lorenz": System(

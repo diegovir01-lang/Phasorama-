@@ -1,6 +1,7 @@
 import type { AnySimModule } from "@phasorama/sim-core";
 import { linearPlane } from "./linear-plane";
 import { lorenz } from "./lorenz";
+import { lotkaVolterra } from "./lotka-volterra";
 import { pendulum } from "./pendulum";
 import { taylor } from "./taylor";
 import { vanDerPol } from "./van-der-pol";
@@ -12,6 +13,7 @@ import { vanDerPol } from "./van-der-pol";
 export const registry = {
   "linear-plane": linearPlane,
   lorenz,
+  "lotka-volterra": lotkaVolterra,
   pendulum,
   taylor,
   "van-der-pol": vanDerPol,

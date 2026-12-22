@@ -30,6 +30,21 @@ export {
   type LorenzScene,
 } from "./lorenz";
 export {
+  equilibria as lvEquilibria,
+  jacobian as lvJacobian,
+  layout as lvLayout,
+  lotkaVolterra,
+  lyapunov as lvLyapunov,
+  measureCycle as lvMeasureCycle,
+  netRates as lvNetRates,
+  smallPeriod as lvSmallPeriod,
+  vectorField as lvVectorField,
+  type LvCycle,
+  type LvEquilibrium,
+  type LvParams,
+  type LvScene,
+} from "./lotka-volterra";
+export {
   contour as pendulumContour,
   energy,
   measuredPeriod,

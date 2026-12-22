@@ -1,0 +1,38 @@
+{
+  "id": "lotka-volterra",
+  "version": "1.0.0",
+  "presets": {
+    "cycles": {
+      "timeline": "039029cf10c0e20899e5fc3040b65cc5ce5afa9b66eadd62e6770c98a80feaed",
+      "draw": {
+        "0": "fc97f2e0afa3a5892134fe3c98412a138ba16a44258db848f1294971ee93166d",
+        "600": "b7576715352ede3a47c188de19373a17c23762f6c14f99e9069246c613fc68f3",
+        "1200": "bbe47124198f7984e3c0e0f259b4a75a41e3ed7654975f95bf5cfef8d1ac7f54"
+      }
+    },
+    "fishing": {
+      "timeline": "5a387d7087f6ac11d577eb95cf9e36ac8482f8bf72b674de5929c7b6d04d577f",
+      "draw": {
+        "0": "36e33cc7e78641bab8ef994e6a86f4a9bc77297ad638fa5fbbde3c0cec6775e5",
+        "600": "934ace7087412ae3b94b3ca734e98b1c4d6c1a1ffa92bf3dca6543fd46e75373",
+        "1200": "0b8cf0794fac048076c0c5875b50faf4563ec5ef17e9040b89b8b8d2f2f91368"
+      }
+    },
+    "limited": {
+      "timeline": "14bfccb5ebdfb70634aeb44394626e1e1c498be9efa988aa8efbf3cb7a55b71a",
+      "draw": {
+        "0": "48a44d73562a70a3fd40c2726fcf62ee1335cbfb6cfe5d8326b802b16098a21b",
+        "800": "5655a7116ebfa1a7f3886937f2bca065a7cdae1cf3c102d1f2f87eecaf67c59d",
+        "1600": "6ae4f964622769e07c2a54c16f85183fac10bb8a0952129a84b5adc729b6c059"
+      }
+    },
+    "small": {
+      "timeline": "bc1494b0eb63d26b61eb1886f48274bf5726bdcfa75d243ff4c1e16c79ec6fe1",
+      "draw": {
+        "0": "760a2caa0566883e61e9e7ee85d1ee36d45bfca15adbadb4c929e60cfee1720d",
+        "600": "fedea0d79e2f98a5038ea12d3f908c46554184b8f13693632c577a1d7f110dbd",
+        "1200": "a2c8af00ba01065d1529bd902126b612f36f259fa1fe57942831630b3e236207"
+      }
+    }
+  }
+}

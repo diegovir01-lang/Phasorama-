@@ -159,6 +159,24 @@ def write_vdp(check: bool) -> int:
     return 0
 
 
+def write_lv(check: bool) -> int:
+    from .lv import build as build_lv
+
+    data = build_lv()
+    path = path_for("lotka-volterra-cycle")
+    keys = ("period", "lag", "meanX", "meanY", "xMin", "xMax", "yMin", "yMax")
+    if check:
+        stored = json.loads(path.read_text())
+        a = np.array([[c[k] for k in keys] for c in data["cases"]])
+        b = np.array([[c[k] for k in keys] for c in stored["cases"]])
+        ok = a.shape == b.shape and float(np.max(np.abs(a - b) / np.abs(b))) <= 1e-10
+        print(f"lotka-volterra-cycle: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"wrote {path.relative_to(FIXTURES.parent)} ({len(data['cases'])} orbits)")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     FIXTURES.mkdir(exist_ok=True)
@@ -167,6 +185,7 @@ def main(argv: list[str]) -> int:
     status |= write_lorenz(check)
     status |= write_taylor(check)
     status |= write_vdp(check)
+    status |= write_lv(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)
