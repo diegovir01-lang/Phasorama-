@@ -32,6 +32,9 @@ export default async function CatalogPage({ params }: { params: Params }) {
     return u.lessons.map((l) => ({ key: lessonKey(u.id, l.id), href: lessonPath(locale, place, l), title: l.title[locale], unitTitle: u.title[locale] }));
   });
   const soon = allListings().filter((l) => l.listing.status === "soon");
+  // The map's legend names only the statuses something on the map has: no "coming soon" line when nothing is.
+  const present = new Set(allListings().map((l) => l.listing.status));
+  const legend = (["available", "soon", "planned"] as const).filter((s) => present.has(s));
   const courses = CATALOG.reduce((n, d) => n + d.courses.length, 0);
   return (
     <Shell locale={locale} switchHref={hrefs.catalog()} width="max-w-6xl">
@@ -107,7 +110,7 @@ export default async function CatalogPage({ params }: { params: Params }) {
             {t("learn.catalog.mapSummary", { disciplines: CATALOG.length, courses })}
           </summary>
           <div className="border-t border-border px-5 pb-8">
-            <p className="mt-5 max-w-3xl leading-relaxed text-muted">{t("learn.catalog.statuses")}</p>
+            <p className="mt-5 max-w-3xl leading-relaxed text-muted">{legend.map((s) => t(`learn.catalog.statusLegend.${s}`)).join(" ")}</p>
             {CATALOG.map((d) => (
               <section key={d.id} aria-labelledby={`d-${d.id}`} className="mt-10">
                 <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-3">

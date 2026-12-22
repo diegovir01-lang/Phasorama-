@@ -458,9 +458,13 @@
     "catalog": {
       "eyebrow": "Aprender",
       "title": "Cursos",
-      "description": "Todos los cursos de Phasorama, por disciplina: las unidades que ya puedes estudiar, las que vienen pronto y las planificadas.",
+      "description": "Todos los cursos de Phasorama, por disciplina: las unidades que ya puedes estudiar y las planificadas.",
       "lead": "Cuatro disciplinas, cada una con sus cursos; cada curso con sus módulos, y cada módulo con sus unidades. Una unidad está completa cuando tiene sus lecciones, sus preguntas, su laboratorio y su evaluación final.",
-      "statuses": "Disponible: completa y abierta ya. Próximamente: en construcción ahora. Planificado: en el mapa, sin empezar.",
+      "statusLegend": {
+        "available": "Disponible: completa y abierta ya.",
+        "soon": "Próximamente: en construcción ahora.",
+        "planned": "Planificado: en el mapa, sin empezar."
+      },
       "progress": "Ver mi progreso",
       "available": "Disponible ahora",
       "availableLead": "Unidades completas: lecciones, preguntas, laboratorio y evaluación final. Las gratuitas no piden cuenta.",

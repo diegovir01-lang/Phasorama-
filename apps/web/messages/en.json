@@ -458,9 +458,13 @@
     "catalog": {
       "eyebrow": "Learn",
       "title": "Courses",
-      "description": "Every course on Phasorama, by discipline: the units you can take today, the ones coming soon and the ones planned.",
+      "description": "Every course on Phasorama, by discipline: the units you can take today and the ones planned.",
       "lead": "Four disciplines, each a set of courses, each course a set of modules, each module a set of units. A unit is complete when it has its lessons, its questions, its laboratory and its final assessment.",
-      "statuses": "Available: complete and open now. Coming soon: being built now. Planned: on the map, not started.",
+      "statusLegend": {
+        "available": "Available: complete and open now.",
+        "soon": "Coming soon: being built now.",
+        "planned": "Planned: on the map, not started."
+      },
       "progress": "See my progress",
       "available": "Available now",
       "availableLead": "Complete units: lessons, questions, laboratory and final assessment. The free ones need no account.",
