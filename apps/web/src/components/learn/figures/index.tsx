@@ -5,6 +5,7 @@ import { LINEAR_FIGURES } from "./linear";
 import { LORENZ_FIGURES } from "./lorenz";
 import { PENDULUM_FIGURES } from "./pendulum";
 import { TAYLOR_FIGURES } from "./taylor";
+import { VDP_FIGURES } from "./vdp";
 
 export type { FigureProps } from "./kit";
 
@@ -18,6 +19,7 @@ export const FIGURES: Record<(typeof FIGURE_IDS)[number], (props: FigureProps) =
   ...LORENZ_FIGURES,
   ...TAYLOR_FIGURES,
   ...LINEAR_FIGURES,
+  ...VDP_FIGURES,
 };
 
 /**

@@ -1,0 +1,69 @@
+{/* Limit cycles: the Van der Pol oscillator, lesson 5: synthesis and final assessment (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**The unit on one page.**
+
+- The Van der Pol oscillator, $\ddot x - \mu(1 - x^2)\dot x + x = 0$, has a friction that pushes where $|x| < 1$ and brakes where $|x| > 1$. Its energy changes at the rate $\dot E = \mu(1 - x^2)y^2$.
+- Small swings gain energy and grow; large ones lose it and shrink. The swing in between is a limit cycle: an isolated closed orbit that attracts the trajectories on both sides. By Liénard's theorem there is exactly one, for every $\mu > 0$.
+- The origin, the only equilibrium, has $\tau = \mu$ and $\Delta = 1$: an unstable spiral for $0 < \mu < 2$, an unstable node for $\mu > 2$. How the motion leaves it depends on that; where it ends does not.
+- For small $\mu$, averaging the energy over a turn gives $\Delta E \approx \pi\mu r^2(1 - r^2/4)$: the cycle is nearly a circle of radius 2, with period close to $2\pi(1 + \mu^2/16)$.
+- For large $\mu$, the cycle is a relaxation oscillation. In the Liénard plane it creeps along the cubic $w = x^3/3 - x$, jumps from each knee to $x = \mp 2$, and takes a period close to $(3 - 2\ln 2)\mu$.
+- The amplitude stays close to 2 for every $\mu$; the shape and the period change. No linear system has a limit cycle: its closed orbits come in families.
+
+</Summary>
+
+<KeyEquations>
+
+The oscillator, as one equation and as a system:
+
+$$
+\begin{gathered}
+\ddot x - \mu\,(1 - x^2)\,\dot x + x = 0 , \\[6pt]
+\dot x = y , \qquad \dot y = \mu\,(1 - x^2)\,y - x .
+\end{gathered}
+$$
+
+The energy balance, and its average over a turn of radius $r$ when $\mu$ is small:
+
+$$
+\begin{gathered}
+\dot E = \mu\,(1 - x^2)\,y^2 , \\[6pt]
+\Delta E \approx \pi\mu\, r^2\left(1 - \frac{r^2}{4}\right) .
+\end{gathered}
+$$
+
+The period, for small and for large $\mu$:
+
+$$
+T \approx 2\pi\left(1 + \frac{\mu^2}{16}\right) , \qquad T \approx (3 - 2\ln 2)\,\mu .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **A limit cycle is any closed orbit.** It must be isolated: the circles of the harmonic oscillator are closed orbits, but they come in a family and none is a limit cycle.
+- **The friction brakes when the oscillator moves fast.** In this equation, whether it pushes or brakes depends on where the oscillator is, not on how fast it goes: it pushes wherever $|x| < 1$ and brakes wherever $|x| > 1$.
+- **The cycle grows with $\mu$.** Its amplitude stays between 2 and about 2.03; $\mu$ changes its shape and its period.
+- **An unstable node at the origin means the trajectories never oscillate.** The node describes how they leave the origin; far from it they still end on the cycle, and oscillate.
+- **The small-$\mu$ period formula works at any $\mu$.** It is the first correction of a series in $\mu^2$: within 1% up to about $\mu = 1.5$, but far too large at $\mu = 4$.
+- **A linear system with negative friction has a limit cycle.** It has an unstable spiral that grows forever. Stopping the growth at one size takes a nonlinear term.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+In the plane, a limit cycle is about as complicated as long-term behavior can be. The Poincaré–Bendixson theorem says that a trajectory that stays in a bounded region and does not approach an equilibrium must approach a closed orbit: in two dimensions there is no room for chaos. The Lorenz attractor needs a third dimension to escape that rule. In the Van der Pol oscillator the cycle appears at full size as soon as $\mu > 0$; in many other systems a cycle is born small, out of an equilibrium that turns from a stable spiral into an unstable one as a parameter crosses a value, which is called a Hopf bifurcation.
+
+<NextUnits />
+
+</ConceptSection>

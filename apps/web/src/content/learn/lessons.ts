@@ -104,4 +104,26 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/linear-systems-plane/06-synthesis.es.mdx"),
     },
   },
+  "van-der-pol": {
+    "self-sustained": {
+      en: () => import("../../../../../content/learn/van-der-pol/01-self-sustained.en.mdx"),
+      es: () => import("../../../../../content/learn/van-der-pol/01-self-sustained.es.mdx"),
+    },
+    "limit-cycle": {
+      en: () => import("../../../../../content/learn/van-der-pol/02-limit-cycle.en.mdx"),
+      es: () => import("../../../../../content/learn/van-der-pol/02-limit-cycle.es.mdx"),
+    },
+    relaxation: {
+      en: () => import("../../../../../content/learn/van-der-pol/03-relaxation.en.mdx"),
+      es: () => import("../../../../../content/learn/van-der-pol/03-relaxation.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/van-der-pol/04-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/van-der-pol/04-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/van-der-pol/05-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/van-der-pol/05-synthesis.es.mdx"),
+    },
+  },
 };

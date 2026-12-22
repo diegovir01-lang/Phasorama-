@@ -4,6 +4,7 @@ import { C, DEG, f1, plot, Text } from "./kit";
 import { LinearCoverDrawing } from "./linear";
 import { LorenzCoverDrawing } from "./lorenz";
 import { TaylorCoverDrawing } from "./taylor";
+import { VdpCoverDrawing } from "./vdp";
 import { EARTH, portrait } from "./pendulum-data";
 
 /**
@@ -32,6 +33,10 @@ const TEXT = {
       label: "The trace–determinant map, trace across and determinant up, with its magenta borders: the trace axis, the upper half of the determinant axis and the parabola Δ = τ²/4. In each region sits a small phase portrait of a system from it: a saddle below the trace axis; a stable node at the left and an unstable node at the right, outside the parabola; a stable spiral, a center and an unstable spiral above, inside it. Orange lines mark the straight-line solutions of the saddle and the nodes.",
       caption: "Every linear system in the plane is one point on this map, and its point says what its trajectories do: saddle, node, spiral or center. By the end of the unit you can place a system on it from two numbers, and draw its portrait.",
     },
+    "van-der-pol": {
+      label: "The phase plane of the Van der Pol oscillator with μ = 1.5, x across and y up. A bold orange closed curve, the limit cycle, goes around the origin and reaches x = ±2. Thin blue trajectories spiral out onto it from next to the origin, and others come in onto it from far outside, from the corners of the picture; all of them end running clockwise along the cycle.",
+      caption: "Starts near the origin and far from it, and every one ends on the same closed orbit: the limit cycle. By the end of the unit you can say why it exists, why its amplitude is close to 2 whatever μ is, and how long one turn takes.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -52,6 +57,10 @@ const TEXT = {
     "linear-systems-plane": {
       label: "El mapa traza–determinante, con la traza en horizontal y el determinante en vertical, y sus fronteras magenta: el eje de la traza, la mitad superior del eje del determinante y la parábola Δ = τ²/4. En cada región hay un pequeño retrato de fase de un sistema de ella: una silla debajo del eje de la traza; un nodo estable a la izquierda y uno inestable a la derecha, fuera de la parábola; una espiral estable, un centro y una espiral inestable arriba, dentro de ella. Rectas naranjas marcan las soluciones en línea recta de la silla y de los nodos.",
       caption: "Cada sistema lineal en el plano es un punto de este mapa, y su punto dice qué hacen sus trayectorias: silla, nodo, espiral o centro. Al final de la unidad sabrás ubicar un sistema en él con dos números y dibujar su retrato.",
+    },
+    "van-der-pol": {
+      label: "El plano de fase del oscilador de Van der Pol con μ = 1,5, con x en horizontal e y en vertical. Una curva cerrada naranja gruesa, el ciclo límite, rodea el origen y llega a x = ±2. Trayectorias azules finas se abren en espiral hasta ella desde junto al origen, y otras llegan a ella desde muy lejos, desde las esquinas de la imagen; todas acaban recorriendo el ciclo en sentido horario.",
+      caption: "Arranques cerca del origen y lejos de él, y todos acaban en la misma órbita cerrada: el ciclo límite. Al final de la unidad sabrás decir por qué existe, por qué su amplitud es cercana a 2 sea cual sea μ y cuánto dura una vuelta.",
     },
   },
 } as const;
@@ -100,11 +109,17 @@ function LinearCover({ locale }: { locale: Locale }) {
   return <LinearCoverDrawing label={TEXT[locale]["linear-systems-plane"].label} />;
 }
 
+/** Van der Pol: trajectories from inside and outside ending on the limit cycle (the unit's colours). */
+function VdpCover({ locale }: { locale: Locale }) {
+  return <VdpCoverDrawing label={TEXT[locale]["van-der-pol"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
   "taylor-polynomials": TaylorCover,
   "linear-systems-plane": LinearCover,
+  "van-der-pol": VdpCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

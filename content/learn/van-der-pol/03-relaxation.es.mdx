@@ -1,0 +1,116 @@
+{/* Ciclos límite: el oscilador de Van der Pol, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Un rozamiento fuerte">
+
+La lección 2 trabajó con $\mu$ pequeño, donde el ciclo es casi una circunferencia. Ahora haz fuerte el rozamiento.
+
+<Simulation preset="relaxation" />
+
+En <Preset name="relaxation" />, $\mu =$ <Value of="relaxMu" />, y el inicio es $(0{,}5;\ 0)$. Tras su primera vuelta, la trayectoria ya está sobre el ciclo. La amplitud sigue cerca de 2, <Value of="relaxAmp" />, pero el periodo es <Value of="relaxPeriod" />, lejos del $2\pi(1 + \mu^2/16)$ de la lección 2. Lo que más ha cambiado es la forma. En la gráfica de $x$ en función del tiempo, $x$ baja despacio de 2 hasta cerca de 1, cae a $-2$ casi de golpe, sube despacio hasta cerca de $-1$ y salta de vuelta a 2.
+
+<Figure id="two-shapes" caption="x en función del tiempo sobre el ciclo límite, durante dos periodos. A la izquierda, μ = 0,25: una onda suave entre −2 y 2, casi una sinusoide. A la derecha, μ = 5: largas derivas lentas interrumpidas por saltos bruscos. La amplitud es de cerca de 2 en las dos; la forma y el periodo, no." />
+
+Una oscilación que se acumula despacio y luego se suelta de golpe se llama **oscilación de relajación**, un nombre que le dio el propio Van der Pol en 1926. Para ver de dónde salen las derivas lentas y los saltos, el plano $(x, y)$ no es el mejor: durante un salto $y = \dot x$ es enorme, y la trayectoria se sale por arriba o por abajo del dibujo.
+
+</ConceptSection>
+
+<ConceptSection title="Un plano mejor">
+
+Liénard encontró un par de variables mejor. Sea $F(x) = x^3/3 - x$, de modo que $\tfrac{d}{dt}F(x) = (x^2 - 1)\,\dot x$. Los dos términos de rozamiento y aceleración de la ecuación son entonces una sola derivada, $\ddot x - \mu(1 - x^2)\dot x = \tfrac{d}{dt}\left(\dot x + \mu F(x)\right)$, y la ecuación dice que esa derivada vale $-x$. Llama $w = \dot x/\mu + F(x)$:
+
+$$
+\begin{aligned}
+\dot x &= \mu\,\bigl(w - F(x)\bigr), \\
+\dot w &= -x/\mu , \qquad F(x) = \frac{x^3}{3} - x .
+\end{aligned}
+$$
+
+Es el mismo oscilador en coordenadas nuevas, y cuando $\mu$ es grande se lee de un vistazo. $\dot w$ es pequeño, de orden $1/\mu$, mientras que $\dot x$ es enorme, de orden $\mu$, salvo que $w$ esté muy cerca de $F(x)$. Así que el punto o bien corre en horizontal, con $w$ casi fijo, o bien se queda sobre la cúbica $w = F(x)$, donde $\dot x$ es pequeño, y avanza por ella al paso lento que fija $\dot w = -x/\mu$.
+
+<Figure id="lienard-plane" caption="El plano de Liénard para μ = 5. La cúbica magenta w = x³/3 − x es donde ẋ = 0. El ciclo naranja baja despacio por la rama derecha desde x = 2 hasta la rodilla en (1; −2/3), salta a la izquierda con w casi constante, llega a la rama izquierda en x = −2, sube despacio hasta la otra rodilla, (−1; 2/3), y salta de vuelta. El camino de tinta discontinuo es el límite μ → ∞, al que el ciclo se acerca al crecer μ." />
+
+<KnowledgeCheck id="vdp-jump-landing" />
+
+</ConceptSection>
+
+<ConceptSection title="Lento, rápido, lento, rápido">
+
+<WorkedExample title="Una vuelta, pieza por pieza">
+
+1. En la rama derecha $x > 1$, así que $\dot w = -x/\mu < 0$: el punto baja despacio por la cúbica hasta la rodilla en $(1;\ -2/3)$, donde la cúbica tiene su mínimo.
+2. Pasada la rodilla, la cúbica vuelve a subir, y el punto, que sigue bajando, no puede seguirla. Corre a la izquierda con $w = -2/3$ hasta que vuelve a encontrar la cúbica, donde $x^3/3 - x + 2/3 = 0$.
+3. Esa cúbica se factoriza como $(x - 1)^2(x + 2)/3$. La raíz doble $x = 1$ es la rodilla de la que salió, así que el salto llega a $x = -2$.
+4. En espejo, lo mismo pasa del otro lado: el punto sube despacio por la rama izquierda hasta $(-1;\ 2/3)$, corre a la derecha con $w = 2/3$ y llega a $x = 2$, donde empezó la vuelta.
+
+</WorkedExample>
+
+Así que la amplitud es 2 también con $\mu$ grande, el mismo número que con $\mu$ pequeño, por una razón completamente distinta: con $\mu$ pequeño es donde la energía se compensa en una vuelta, y con $\mu$ grande es donde llega un salto desde una rodilla.
+
+</ConceptSection>
+
+<MathematicalDerivation title="El periodo para μ grande">
+
+<Steps>
+
+<Step n={1} title="El tiempo en una rama">
+
+En una rama lenta el punto se queda sobre la cúbica, $w = F(x)$, así que $\dot w = F'(x)\,\dot x = (x^2 - 1)\,\dot x$. Las ecuaciones dicen también que $\dot w = -x/\mu$. Junta las dos y despeja $dt = dx/\dot x$:
+
+$$
+dt = -\mu\,\frac{x^2 - 1}{x}\,dx .
+$$
+
+</Step>
+
+<Step n={2} title="Integrar">
+
+La rama derecha va de $x = 2$ a $x = 1$, así que su duración es:
+
+$$
+t_{\text{rama}} = \mu \int_1^2 \frac{x^2 - 1}{x}\,dx = \mu\left[\frac{x^2}{2} - \ln x\right]_1^2 = \mu\left(\frac{3}{2} - \ln 2\right) .
+$$
+
+</Step>
+
+<Step n={3} title="Sumar las piezas">
+
+La rama izquierda tarda lo mismo, por simetría. Los saltos recorren una distancia de 3 a una velocidad de orden $\mu$, así que tardan un tiempo de orden $1/\mu$, que se vuelve despreciable frente a las ramas cuando $\mu$ es grande. Entonces:
+
+$$
+\hl{T \approx (3 - 2\ln 2)\,\mu} .
+$$
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="vdp-branch-time" />
+
+<ConceptSection title="¿Qué tan buena es la estimación?">
+
+Cada rama tarda <Value of="branchFactor" /> veces $\mu$, y la pendiente de la estimación es $3 - 2\ln 2 =$ <Value of="slope" />: para $\mu$ grande, el periodo crece en proporción a $\mu$, no a $\mu^2$ como diría la fórmula para $\mu$ pequeño. Para $\mu =$ <Value of="relaxMu" />, la estimación da <Value of="relaxEstimate" />, frente a los <Value of="relaxPeriod" /> que mide la simulación. La estimación se queda corta, porque deja fuera el tiempo que el punto pasa doblando las rodillas, donde ni avanza despacio ni corre, y los propios saltos.
+
+Ese tiempo se encoge al crecer $\mu$, comparado con las ramas, pero despacio: con $\mu = 5$ el periodo medido, <Value of="period5" />, todavía supera a la estimación, <Value of="estimate5" />, en un <Value of="excess5" />; con $\mu = 10$, <Value of="period10" /> frente a <Value of="estimate10" />, en un <Value of="excess10" />.
+
+<Figure id="period-growth" caption="El periodo del ciclo límite en función de μ. Los puntos se miden en la simulación. La curva azul discontinua, 2π(1 + μ²/16), es la estimación de la lección 2: vale para μ pequeño y luego sube demasiado rápido. La recta naranja punteada, (3 − 2 ln 2)μ, es la de esta lección: queda por debajo de todos los puntos, pero los puntos suben casi paralelos a ella, y su exceso, en proporción, sigue encogiéndose." />
+
+<KnowledgeCheck id="vdp-relax-scaling" />
+
+</ConceptSection>
+
+<ConceptSection title="Oscilaciones de relajación en otros lugares">
+
+En 1928 Van der Pol y Jan van der Mark construyeron un circuito que producía oscilaciones de relajación y lo propusieron como modelo del latido del corazón: una acumulación lenta y una descarga brusca, latido tras latido, con un ritmo que vuelve tras una perturbación. En 1961 Richard FitzHugh, y Jin-ichi Nagumo al año siguiente, convirtieron la misma imagen en un modelo del impulso nervioso, con una cúbica como $F$ y una variable lenta de recuperación como $w$. Dondequiera que algo se carga despacio y se dispara de golpe, una cúbica y una variable lenta están cerca.
+
+</ConceptSection>
+
+<Summary>
+
+- Para $\mu$ grande el ciclo es una oscilación de relajación: derivas lentas interrumpidas por saltos bruscos. Su amplitud sigue siendo de cerca de 2.
+- En las variables de Liénard, $w = \dot x/\mu + F(x)$ con $F(x) = x^3/3 - x$, el punto avanza despacio por la cúbica $w = F(x)$ y salta en horizontal desde cada rodilla, $(\pm 1;\ \mp 2/3)$, a la rama opuesta, en $x = \mp 2$.
+- Cada rama lenta tarda $\mu(3/2 - \ln 2)$, así que el periodo para $\mu$ grande es $T \approx (3 - 2\ln 2)\mu$: proporcional a $\mu$.
+- La estimación deja fuera el tiempo que se pasa doblando las rodillas, así que se queda corta; en proporción, el error se encoge al crecer $\mu$.
+
+</Summary>

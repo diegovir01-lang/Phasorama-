@@ -1,0 +1,96 @@
+{/* Limit cycles: the Van der Pol oscillator, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The origin pushes out">
+
+The oscillator has a single equilibrium. $\dot x = 0$ requires $y = 0$, and then $\dot y = 0$ requires $x = 0$: the origin, the oscillator at rest. Close to it $x^2$ is tiny next to 1, so the friction term $\mu(1 - x^2)\,y$ is almost $\mu y$. Drop $x^2$ and what is left is a linear system, the linearization at the origin:
+
+$$
+\dot x = y, \quad \dot y = \mu y - x , \qquad A = \begin{pmatrix} 0 & 1 \\ -1 & \mu \end{pmatrix} .
+$$
+
+Its trace is $\tau = \mu$ and its determinant is $\Delta = 1$, so its eigenvalues are:
+
+$$
+\lambda = \frac{\mu \pm \sqrt{\mu^2 - 4}}{2} .
+$$
+
+For $0 < \mu < 2$ they are complex, with real part $\mu/2 > 0$: the origin is an unstable spiral. For $\mu > 2$ they are real, and both positive, since their product is $\Delta = 1$ and their sum is $\mu$: an unstable node. At $\mu = 2$ the two meet at $\lambda = 1$. Whatever $\mu > 0$ is, then, the oscillator at rest is unstable, and the slightest disturbance starts it swinging.
+
+<Figure id="origin-path" caption="The trace–determinant map of the linear-systems unit, with the origin of the Van der Pol oscillator on it. Its linearization has τ = μ and Δ = 1, so as μ grows the origin moves to the right along the line Δ = 1: from a center at μ = 0, through the unstable spirals, across the parabola at μ = 2, into the unstable nodes." />
+
+<KnowledgeCheck id="vdp-origin-kind" />
+
+</ConceptSection>
+
+<ConceptSection title="Exactly one cycle">
+
+<Simulation preset="portrait" />
+
+In <Preset name="portrait" />, $\mu =$ <Value of="portraitMu" />, and the readout gives the eigenvalues at the origin, <Value of="portraitEig" />: an unstable spiral. The first start, $(0.1, 0)$, is next to the origin, and it spirals out. The other two start far outside, at $(-3.2, 4.2)$ and $(3.2, -4.2)$, and fall inward. All three end on the same closed loop, whose maximum the readout measures at <Value of="portraitAmp" />.
+
+Near the origin the linearization holds, so each turn of a small swing multiplies its size by $e^{2\pi\alpha/\beta}$, as for any unstable spiral, with $\alpha = \mu/2$ and $\beta = \sqrt{1 - \mu^2/4}$. The swing grows until $x$ reaches the region $|x| > 1$, where the linearization no longer holds and the braking begins.
+
+<KnowledgeCheck id="vdp-small-growth" />
+
+That every start ends on the same loop is not luck. In 1928 Alfred-Marie Liénard proved a theorem that covers this equation: for every $\mu > 0$, the Van der Pol oscillator has **exactly one** limit cycle, and every trajectory except the equilibrium approaches it. Lesson 1 explained where it comes from: inside it the energy gained wins, outside it the energy lost wins. What the theorem adds is that there is only one balance, so a second cycle never appears.
+
+</ConceptSection>
+
+<MathematicalDerivation title="Averaging: why the amplitude is 2">
+
+<Steps>
+
+<Step n={1} title="A turn is almost a circle">
+
+When $\mu$ is small, the friction changes the motion very little during a single turn: the oscillator moves almost as the harmonic one does, $x \approx r\cos t$ and $y \approx -r\sin t$, around a circle of radius $r$ in a time $2\pi$. Over that turn the energy changes by the integral of $\dot E = \mu(1 - x^2)\,y^2$:
+
+$$
+\Delta E \approx \mu \int_0^{2\pi} \left(1 - r^2\cos^2 t\right) r^2 \sin^2 t \; dt .
+$$
+
+</Step>
+
+<Step n={2} title="Two integrals">
+
+Over a whole turn, $\int_0^{2\pi} \sin^2 t\,dt = \pi$, since $\sin^2$ and $\cos^2$ share the circle equally and add up to 1; and $\int_0^{2\pi} \sin^2 t\,\cos^2 t\,dt = \int_0^{2\pi} \tfrac{1}{4}\sin^2 2t\,dt = \pi/4$. Then:
+
+$$
+\Delta E \approx \mu\left(\pi r^2 - \frac{\pi}{4}\,r^4\right) = \hl{\pi\mu\, r^2\left(1 - \frac{r^2}{4}\right)} .
+$$
+
+</Step>
+
+<Step n={3} title="Read it" figure="energy-per-turn">
+
+The energy change per turn is positive for $r < 2$, so small turns grow; it is negative for $r > 2$, so large turns shrink; and it is zero at $r = 2$. The turn of radius 2 is the one that neither gains nor loses: the limit cycle, a circle of radius 2 when $\mu$ is small. The radius does not depend on $\mu$, which only sets how fast the trajectories approach it.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="vdp-scaled-amplitude" />
+
+<ConceptSection title="The period">
+
+On the cycle the oscillator does not move exactly as the harmonic oscillator does, so its period is not exactly $2\pi$. A finer version of the same averaging, the Poincaré–Lindstedt method, finds the first correction:
+
+$$
+T \approx 2\pi\left(1 + \frac{\mu^2}{16}\right) .
+$$
+
+The correction is of order $\mu^2$, so at small $\mu$ it is tiny. For the example above, $\mu =$ <Value of="portraitMu" />, the estimate is <Value of="portraitEstimate" />, and the simulation measures <Value of="portraitPeriod" />: they differ by <Value of="portraitDiff" />. The amplitude barely moves either: <Value of="portraitAmp" />, against the 2 of the averaging. Lesson 3 shows what happens when $\mu$ is large: the amplitude stays close to 2, but the period runs far away from this estimate.
+
+<KnowledgeCheck id="vdp-amplitude-mu" />
+
+</ConceptSection>
+
+<Summary>
+
+- The only equilibrium is the origin. Its linearization has $\tau = \mu$ and $\Delta = 1$, so for every $\mu > 0$ it is unstable: a spiral for $\mu < 2$, a node for $\mu > 2$.
+- Near the origin, a small swing grows by $e^{2\pi\alpha/\beta}$ per turn, with $\alpha = \mu/2$ and $\beta = \sqrt{1 - \mu^2/4}$, until it reaches $|x| > 1$.
+- Liénard's theorem: for every $\mu > 0$ there is exactly one limit cycle, and every trajectory except the origin approaches it.
+- For small $\mu$, averaging the energy over a turn gives $\Delta E \approx \pi\mu r^2(1 - r^2/4)$, so the cycle is close to a circle of radius 2, and its period is close to $2\pi(1 + \mu^2/16)$.
+
+</Summary>

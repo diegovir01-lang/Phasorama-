@@ -1,0 +1,69 @@
+{/* Ciclos límite: el oscilador de Van der Pol, lección 5: síntesis y evaluación final (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- El oscilador de Van der Pol, $\ddot x - \mu(1 - x^2)\dot x + x = 0$, tiene un rozamiento que empuja donde $|x| < 1$ y frena donde $|x| > 1$. Su energía cambia al ritmo $\dot E = \mu(1 - x^2)y^2$.
+- Las oscilaciones pequeñas ganan energía y crecen; las grandes la pierden y se encogen. La oscilación intermedia es un ciclo límite: una órbita cerrada aislada que atrae a las trayectorias de ambos lados. Por el teorema de Liénard hay exactamente uno, para cada $\mu > 0$.
+- El origen, el único equilibrio, tiene $\tau = \mu$ y $\Delta = 1$: una espiral inestable para $0 < \mu < 2$, un nodo inestable para $\mu > 2$. De eso depende cómo sale el movimiento de él; no dónde termina.
+- Para $\mu$ pequeño, promediar la energía en una vuelta da $\Delta E \approx \pi\mu r^2(1 - r^2/4)$: el ciclo es casi una circunferencia de radio 2, con un periodo cercano a $2\pi(1 + \mu^2/16)$.
+- Para $\mu$ grande, el ciclo es una oscilación de relajación. En el plano de Liénard avanza despacio por la cúbica $w = x^3/3 - x$, salta desde cada rodilla a $x = \mp 2$ y tarda un periodo cercano a $(3 - 2\ln 2)\mu$.
+- La amplitud se queda cerca de 2 para cualquier $\mu$; la forma y el periodo cambian. Ningún sistema lineal tiene un ciclo límite: sus órbitas cerradas vienen en familias.
+
+</Summary>
+
+<KeyEquations>
+
+El oscilador, como una ecuación y como un sistema:
+
+$$
+\begin{gathered}
+\ddot x - \mu\,(1 - x^2)\,\dot x + x = 0 , \\[6pt]
+\dot x = y , \qquad \dot y = \mu\,(1 - x^2)\,y - x .
+\end{gathered}
+$$
+
+El balance de energía, y su promedio en una vuelta de radio $r$ cuando $\mu$ es pequeño:
+
+$$
+\begin{gathered}
+\dot E = \mu\,(1 - x^2)\,y^2 , \\[6pt]
+\Delta E \approx \pi\mu\, r^2\left(1 - \frac{r^2}{4}\right) .
+\end{gathered}
+$$
+
+El periodo, para $\mu$ pequeño y para $\mu$ grande:
+
+$$
+T \approx 2\pi\left(1 + \frac{\mu^2}{16}\right) , \qquad T \approx (3 - 2\ln 2)\,\mu .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Un ciclo límite es cualquier órbita cerrada.** Debe estar aislado: las circunferencias del oscilador armónico son órbitas cerradas, pero vienen en una familia y ninguna es un ciclo límite.
+- **El rozamiento frena cuando el oscilador va rápido.** En esta ecuación, que empuje o frene depende de dónde está el oscilador, no de lo rápido que va: empuja dondequiera que $|x| < 1$ y frena dondequiera que $|x| > 1$.
+- **El ciclo crece con $\mu$.** Su amplitud se queda entre 2 y cerca de 2,03; $\mu$ cambia su forma y su periodo.
+- **Un nodo inestable en el origen significa que las trayectorias nunca oscilan.** El nodo describe cómo salen del origen; lejos de él igual terminan en el ciclo, y oscilan.
+- **La fórmula del periodo para $\mu$ pequeño vale para cualquier $\mu$.** Es la primera corrección de una serie en $\mu^2$: acierta con un error menor del 1 % hasta cerca de $\mu = 1{,}5$, pero da un valor demasiado grande con $\mu = 4$.
+- **Un sistema lineal con rozamiento negativo tiene un ciclo límite.** Tiene una espiral inestable que crece para siempre. Detener el crecimiento en un tamaño requiere un término no lineal.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva">
+
+En el plano, un ciclo límite es casi lo más complicado que puede llegar a ser el comportamiento a largo plazo. El teorema de Poincaré–Bendixson dice que una trayectoria que se queda en una región acotada y no se acerca a un equilibrio debe acercarse a una órbita cerrada: en dos dimensiones no hay sitio para el caos. El atractor de Lorenz necesita una tercera dimensión para escapar de esa regla. En el oscilador de Van der Pol el ciclo aparece con su tamaño completo en cuanto $\mu > 0$; en muchos otros sistemas un ciclo nace pequeño, de un equilibrio que pasa de espiral estable a espiral inestable cuando un parámetro cruza un valor, lo que se llama una bifurcación de Hopf.
+
+<NextUnits />
+
+</ConceptSection>

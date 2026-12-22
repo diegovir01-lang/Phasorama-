@@ -1,0 +1,106 @@
+{/* Ciclos límite: el oscilador de Van der Pol, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Un rozamiento que cambia de signo">
+
+En la unidad de sistemas lineales, el rozamiento era un número fijo. Un resorte en aceite, $\ddot x + p\,\dot x + qx = 0$ con $p > 0$, termina en reposo; con $p < 0$ el aceite empuja, y la oscilación crece sin fin. Un reloj de péndulo, un corazón que late o un oscilador electrónico no hacen ni lo uno ni lo otro: cada uno oscila con un tamaño propio, y vuelve a él cuando algo lo perturba. En la década de 1920, Balthasar van der Pol, que estudiaba circuitos con válvulas de vacío, escribió la ecuación más sencilla que se comporta así. Su rozamiento depende de dónde está el oscilador:
+
+$$
+\ddot x - \mu\,(1 - x^2)\,\dot x + x = 0 , \qquad \mu \ge 0 .
+$$
+
+Comparado con el resorte, el coeficiente de rozamiento es $p = -\mu(1 - x^2)$. Mientras $|x| < 1$ es negativo, y el rozamiento empuja el movimiento, como lo hace el amplificador del circuito; en cuanto $|x| > 1$ es positivo, y frena. El número $\mu$ fija la intensidad del efecto, y con $\mu = 0$ desaparece: la ecuación se convierte en el oscilador armónico $\ddot x + x = 0$. Con $y = \dot x$, la ecuación se convierte en el sistema que corre la simulación:
+
+$$
+\begin{aligned}
+\dot x &= y, \\
+\dot y &= \mu\,(1 - x^2)\,y - x .
+\end{aligned}
+$$
+
+<Definition term="Oscilador de Van der Pol">
+
+El **oscilador de Van der Pol** es $\ddot x - \mu(1 - x^2)\dot x + x = 0$, con $\mu \ge 0$: un oscilador armónico con un rozamiento que empuja donde $|x| < 1$ y frena donde $|x| > 1$. El tiempo y $x$ se miden en unidades que hacen 1 la frecuencia angular natural, así que una oscilación del oscilador armónico, $\mu = 0$, dura $2\pi$.
+
+</Definition>
+
+<KnowledgeCheck id="vdp-friction-sign" />
+
+</ConceptSection>
+
+<ConceptSection title="Por dónde entra y sale la energía">
+
+Para el oscilador armónico, $E = (x^2 + y^2)/2$ es la energía, cinética más potencial, y nunca cambia. Con el rozamiento activo, sí cambia. Derívala a lo largo de una trayectoria y usa las dos ecuaciones:
+
+$$
+\begin{aligned}
+\dot E &= x\,\dot x + y\,\dot y = xy + y\left(\mu(1 - x^2)\,y - x\right) \\
+&= \mu\,(1 - x^2)\,y^2 .
+\end{aligned}
+$$
+
+El factor $y^2$ nunca es negativo, así que el signo de $\dot E$ es el signo de $1 - x^2$, sin importar hacia dónde se mueva el oscilador. En la franja $|x| < 1$ el rozamiento aporta energía; fuera de ella, el rozamiento se la lleva.
+
+<WorkedExample title="Dos momentos de una oscilación">
+
+Con $\mu = 1$:
+
+1. En $(x, y) = (0{,}5;\ 1)$: $\dot E = 1 \cdot (1 - 0{,}25) \cdot 1^2 =$ <Value of="rateIn" />. Entra energía.
+2. En $(1{,}5;\ 1)$, con la misma velocidad pero más afuera: $\dot E = 1 \cdot (1 - 2{,}25) \cdot 1^2 =$ <Value of="rateOut" />. Sale energía.
+3. Una oscilación pequeña nunca sale de la franja, así que solo gana. Una muy grande pasa la mayor parte de cada vuelta fuera de ella, y pierde más de lo que gana.
+
+</WorkedExample>
+
+<Figure id="energy-bands" caption="El plano de fase dividido según el signo del rozamiento. En la franja gris, |x| < 1, cada paso aporta energía; fuera de ella, sale energía. El lazo naranja es la órbita cerrada para μ = 0,25: cruza la franja y las regiones de fuera, y en una vuelta la energía que gana y la que pierde se compensan." />
+
+<KnowledgeCheck id="vdp-energy-rate" />
+
+</ConceptSection>
+
+<ConceptSection title="La oscilación que ni gana ni pierde">
+
+Una oscilación pequeña gana energía en cada vuelta, así que la vuelta siguiente es mayor. Una oscilación grande pierde energía, así que la siguiente es menor. En algún punto intermedio hay una oscilación cuyas ganancias en la franja pagan exactamente sus pérdidas fuera de ella, vuelta tras vuelta: esa oscilación se repite, una trayectoria cerrada en el plano de fase. La lección 2 muestra que su amplitud es muy cercana a 2.
+
+<KeyIdea>
+
+Un rozamiento que empuja las oscilaciones pequeñas y frena las grandes hace que un oscilador elija su propio tamaño. Las oscilaciones demasiado pequeñas crecen, las demasiado grandes se encogen, y ambas se acercan a la única órbita cerrada que hay entre ellas.
+
+</KeyIdea>
+
+<Definition term="Ciclo límite">
+
+Un **ciclo límite** es una trayectoria cerrada aislada: las trayectorias vecinas no son cerradas, sino que giran en espiral hacia él o alejándose de él. Es **estable** cuando las de ambos lados se le acercan.
+
+</Definition>
+
+<Figure id="cycle-attracts" caption="El oscilador de Van der Pol con μ = 1. El lazo naranja es su ciclo límite. Una trayectoria azul que empieza junto al origen se abre en espiral hasta él, y otra que empieza fuera, en (−3; 2,5), se cierra en espiral sobre él: desde cualquier lado, el movimiento termina en el mismo lazo." />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+El plano de fase está a la izquierda, o arriba en una pantalla angosta, con el campo de direcciones en gris y una curva por cada inicio. A su lado, o debajo, aparece $x$ en función del tiempo para cada inicio, con los mismos colores. La franja superior da $\mu$ y el tiempo.
+
+<Simulation preset="weak" />
+
+En <Preset name="weak" />, $\mu =$ <Value of="weakMu" />. El primer inicio, $(0{,}1;\ 0)$, es una oscilación diminuta: se abre en espiral, despacio al principio, y su primer máximo es apenas <Value of="weakInnerFirst" />. El segundo empieza lejos, en $x =$ <Value of="weakOuterStart" />, y pierde energía tan rápido que su primer máximo ya es <Value of="weakOuterFirst" />. Tras <Value of="weakDuration" /> unidades de tiempo sus máximos son <Value of="weakInnerAmp" /> y <Value of="weakOuterAmp" />: la misma órbita cerrada, alcanzada desde dentro y desde fuera.
+
+<KnowledgeCheck id="vdp-start-size" />
+
+</ConceptSection>
+
+<ConceptSection title="Por qué un sistema lineal no puede hacer esto">
+
+Pon $\mu = 0$ en la simulación. El rozamiento desaparece, $\dot E = 0$, y cada circunferencia $x^2 + y^2 = r^2$ es una trayectoria: el origen es un centro, como en la unidad de sistemas lineales. Cada inicio conserva el tamaño con el que empezó, y ninguna órbita es especial.
+
+Ningún sistema lineal tiene un ciclo límite. Por superposición, si $u(t)$ es una órbita cerrada de $\dot u = Au$, también lo es $c\,u(t)$ para cualquier número $c$: las órbitas cerradas de un sistema lineal vienen en familias enteras, una dentro de otra, y ninguna está aislada. Una órbita que elige un tamaño necesita un término no lineal, aquí el $x^2$ del rozamiento.
+
+</ConceptSection>
+
+<Summary>
+
+- El oscilador de Van der Pol, $\ddot x - \mu(1 - x^2)\dot x + x = 0$, tiene un rozamiento que empuja donde $|x| < 1$ y frena donde $|x| > 1$; $\mu$ fija su intensidad.
+- La energía $E = (x^2 + y^2)/2$ cambia al ritmo $\dot E = \mu(1 - x^2)y^2$: entra donde $|x| < 1$ y sale donde $|x| > 1$, sin importar hacia dónde se mueva el oscilador.
+- Las oscilaciones pequeñas ganan energía y crecen; las grandes la pierden y se encogen. La oscilación intermedia se repite: un ciclo límite, una órbita cerrada aislada que atrae a las trayectorias de ambos lados.
+- Con $\mu = 0$ cada circunferencia es una órbita, un centro, y nada es especial. Ningún sistema lineal tiene un ciclo límite: sus órbitas cerradas vienen en familias.
+
+</Summary>

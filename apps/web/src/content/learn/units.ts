@@ -361,6 +361,94 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["equilibria-and-linearization", "van-der-pol", "lorenz-attractor"],
   },
+  {
+    id: "van-der-pol",
+    slug: { en: "limit-cycles-the-van-der-pol-oscillator", es: "ciclos-limite-el-oscilador-de-van-der-pol" },
+    title: { en: "Limit cycles: the Van der Pol oscillator", es: "Ciclos límite: el oscilador de Van der Pol" },
+    summary: {
+      en: "An oscillator that chooses its own size: friction that pushes small swings and brakes large ones, and the one closed orbit every motion ends on.",
+      es: "Un oscilador que elige su propio tamaño: un rozamiento que empuja las oscilaciones pequeñas y frena las grandes, y la única órbita cerrada en la que acaba todo movimiento.",
+    },
+    intro: {
+      en: "A pendulum clock, a beating heart and an electronic oscillator all keep a steady rhythm of their own size: nudge them, and they come back to the same swing. No linear system can do that. Balthasar van der Pol found the simplest equation that does while studying circuits with vacuum tubes in the 1920s. This unit follows the energy that its friction feeds in and takes out, proves that the swing settles at an amplitude close to 2, and explains the slow drifts and sudden jumps it makes when its friction is strong.",
+      es: "Un reloj de péndulo, un corazón que late y un oscilador electrónico mantienen un ritmo estable de un tamaño propio: si se los perturba, vuelven a la misma oscilación. Ningún sistema lineal puede hacer eso. Balthasar van der Pol encontró la ecuación más simple que lo hace mientras estudiaba circuitos con válvulas de vacío en la década de 1920. Esta unidad sigue la energía que su rozamiento aporta y quita, demuestra que la oscilación se asienta en una amplitud cercana a 2 y explica las derivas lentas y los saltos bruscos que hace cuando su rozamiento es fuerte.",
+    },
+    access: "pro",
+    sim: { id: "van-der-pol", preset: "portrait", presets: ["harmonic", "weak", "portrait", "relaxation"] },
+    applications: [
+      {
+        en: "Electronic oscillators: Van der Pol found the equation in a circuit with a triode, a vacuum tube, which feeds energy into small oscillations and limits large ones; oscillator circuits that settle on their own amplitude work the same way.",
+        es: "Los osciladores electrónicos: Van der Pol encontró la ecuación en un circuito con un tríodo, una válvula de vacío, que aporta energía a las oscilaciones pequeñas y limita las grandes; los circuitos osciladores que se asientan en su propia amplitud funcionan igual.",
+      },
+      {
+        en: "The heartbeat: in 1928 Van der Pol and Van der Mark built a model of the heart from relaxation oscillators, the slow-and-sudden rhythm of lesson 3.",
+        es: "El latido del corazón: en 1928 Van der Pol y Van der Mark construyeron un modelo del corazón con osciladores de relajación, el ritmo lento y brusco de la lección 3.",
+      },
+      {
+        en: "Nerve impulses: the FitzHugh–Nagumo model of a neuron is a modified Van der Pol oscillator, with a slow recovery and a fast spike.",
+        es: "Los impulsos nerviosos: el modelo de FitzHugh–Nagumo de una neurona es un oscilador de Van der Pol modificado, con una recuperación lenta y un disparo rápido.",
+      },
+    ],
+    objectives: [
+      { en: "Explain how a friction that pushes small swings and brakes large ones sets the size of an oscillation, from the energy it feeds in and takes out.", es: "Explicar cómo un rozamiento que empuja las oscilaciones pequeñas y frena las grandes fija el tamaño de una oscilación, a partir de la energía que aporta y quita." },
+      { en: "Tell a limit cycle from the closed orbits of a center, and say why no linear system has one.", es: "Distinguir un ciclo límite de las órbitas cerradas de un centro, y decir por qué ningún sistema lineal tiene uno." },
+      { en: "Classify the origin from its linearization, and derive the amplitude 2 of the cycle by averaging the energy over one turn.", es: "Clasificar el origen a partir de su linealización, y deducir la amplitud 2 del ciclo promediando la energía en una vuelta." },
+      { en: "Explain relaxation oscillations with the cubic of the Liénard plane, and estimate their period as (3 − 2 ln 2)μ.", es: "Explicar las oscilaciones de relajación con la cúbica del plano de Liénard, y estimar su periodo como (3 − 2 ln 2)μ." },
+      { en: "Test each estimate in a simulation that measures the period and the amplitude of its own runs.", es: "Poner a prueba cada estimación en una simulación que mide el periodo y la amplitud de sus propias corridas." },
+    ],
+    prerequisites: {
+      units: ["linear-systems-plane"],
+      concepts: [
+        { en: "The phase plane, and the kinds of equilibrium of a linear system: spirals, nodes, centers (the linear-systems unit).", es: "El plano de fase y los tipos de equilibrio de un sistema lineal: espirales, nodos, centros (la unidad de sistemas lineales)." },
+        { en: "The energy of a harmonic oscillator, (x² + ẋ²)/2.", es: "La energía de un oscilador armónico, (x² + ẋ²)/2." },
+        { en: "Integrals of polynomials, of 1/x, and of sin² and cos² over a period.", es: "Integrales de polinomios, de 1/x, y de sen² y cos² en un periodo." },
+      ],
+    },
+    lessons: [
+      {
+        id: "self-sustained",
+        slug: { en: "an-oscillation-that-keeps-itself-going", es: "una-oscilacion-que-se-mantiene-sola" },
+        title: { en: "An oscillation that keeps itself going", es: "Una oscilación que se mantiene sola" },
+        summary: { en: "A friction that changes sign, the energy it feeds in and takes out, and the closed orbit where they balance.", es: "Un rozamiento que cambia de signo, la energía que aporta y quita, y la órbita cerrada donde se equilibran." },
+        kind: "concepts",
+        minutes: 15,
+        preview: true,
+      },
+      {
+        id: "limit-cycle",
+        slug: { en: "the-limit-cycle", es: "el-ciclo-limite" },
+        title: { en: "The limit cycle", es: "El ciclo límite" },
+        summary: { en: "The origin that pushes out, the averaging that gives the amplitude 2, and the period for small μ.", es: "El origen que empuja hacia fuera, el promedio que da la amplitud 2 y el periodo para μ pequeño." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "relaxation",
+        slug: { en: "relaxation-oscillations", es: "oscilaciones-de-relajacion" },
+        title: { en: "Relaxation oscillations", es: "Oscilaciones de relajación" },
+        summary: { en: "Strong friction: slow drifts along a cubic, sudden jumps, and a period that grows like (3 − 2 ln 2)μ.", es: "Rozamiento fuerte: derivas lentas sobre una cúbica, saltos bruscos y un periodo que crece como (3 − 2 ln 2)μ." },
+        kind: "analysis",
+        minutes: 20,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: inside and outside, no friction, the same size for every μ, the small-μ period, a node at the origin and relaxation.", es: "Seis experimentos: dentro y fuera, sin rozamiento, el mismo tamaño para todo μ, el periodo con μ pequeño, un nodo en el origen y la relajación." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["lorenz-attractor", "equilibria-and-linearization", "logistic-map"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

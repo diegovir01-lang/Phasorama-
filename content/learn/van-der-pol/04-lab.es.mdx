@@ -1,0 +1,135 @@
+{/* Ciclos límite: el oscilador de Van der Pol, lección 4: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El plano de fase está a la izquierda, o arriba en una pantalla estrecha, con el campo de direcciones en gris y una curva por cada inicio del ejemplo. A su lado, o debajo, aparece $x$ en función del tiempo para cada inicio, con los mismos colores. La franja de arriba da $\mu$ y el tiempo. El menú de capas oculta el campo o la gráfica de $x$ en función del tiempo. El control deslizante fija $\mu$, de 0 a 5.
+
+Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 1 a 3 junto a lo que mide la simulación: los valores propios en el origen y el tipo de equilibrio que le dan; el periodo y la amplitud del primer inicio, medidos entre sus dos últimos máximos; cuánto cambió su amplitud en la última vuelta, que dice si ya se asentó en el ciclo; y las dos estimaciones del periodo, $2\pi(1 + \mu^2/16)$ para $\mu$ pequeño y $(3 - 2\ln 2)\mu$ para $\mu$ grande, cada una con su diferencia respecto de la medición.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela; después carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Desde dentro y desde fuera" preset="weak">
+
+$\mu = 0{,}25$, con un inicio que es una oscilación diminuta, $(0{,}1;\ 0)$, y otro muy fuera del ciclo, $(3{,}5;\ 0)$. Predice primero.
+
+<KnowledgeCheck id="lab-vdp-inside-outside" />
+
+<Reveal after="lab-vdp-inside-outside">
+
+- **Observa.** El inicio de fuera pierde casi todo su exceso en su primera vuelta: su siguiente máximo ya es <Value of="weakOuterFirst" />. El de dentro necesita muchas vueltas: tras la primera, su máximo es apenas <Value of="weakInnerFirst" />, y aun al final de la simulación la tabla lo ve todavía creciendo, en <Value of="weakChange" /> en la última vuelta, con una amplitud de <Value of="weakInnerAmp" />.
+- **Explica.** El balance de la lección 2, $\Delta E \approx \pi\mu r^2(1 - r^2/4)$, es desparejo. Muy afuera, la pérdida crece como $r^4$, así que una oscilación grande se recorta rápido. Cerca del origen, la ganancia es proporcional a $r^2$, la propia energía, así que una oscilación pequeña solo crece en el mismo factor en cada vuelta, y cuanto más se acerca a 2, menor se vuelve ese factor.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Sin rozamiento" preset="harmonic">
+
+$\mu = 0$: el oscilador armónico, con inicios en $(1;\ 0)$ y $(2{,}5;\ 0)$. Predice primero.
+
+<KnowledgeCheck id="lab-vdp-harmonic" />
+
+<Reveal after="lab-vdp-harmonic">
+
+- **Observa.** Dos circunferencias, una dentro de la otra, y cada una conserva su tamaño: sus máximos se quedan en <Value of="harmonicAmps" />. La tabla llama centro al origen y mide un periodo de <Value of="harmonicPeriod" />, frente a $2\pi =$ <Value of="twoPi" />.
+- **Después.** Pon $\mu = 0{,}1$ y ejecuta de nuevo. Las dos circunferencias empiezan a derivar hacia un radio de 2, la de dentro hacia fuera y la de fuera hacia dentro.
+- **Explica.** Con $\mu = 0$, $\dot E = 0$ en todas partes, cada circunferencia es una órbita y ningún tamaño es especial: las órbitas cerradas vienen en una familia, como en todo sistema lineal. Cualquier $\mu > 0$ elige la única órbita donde la energía se compensa.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Un empuje más fuerte" preset="portrait" params={{ mu: 3 }}>
+
+$\mu = 3$, el doble del valor del ejemplo, con un inicio junto al origen y dos muy afuera. Predice primero.
+
+<KnowledgeCheck id="lab-vdp-amplitude" />
+
+<Reveal after="lab-vdp-amplitude">
+
+- **Observa.** El ciclo ya no es redondo, pero su amplitud es <Value of="amp3" />.
+- **Después.** Pon $\mu = 5$: la amplitud es <Value of="amp5" />.
+- **Explica.** Con $\mu$ pequeño, la amplitud es 2 porque ahí la energía se compensa en una vuelta; con $\mu$ grande, porque ahí llega un salto desde una rodilla. Entre los dos, nunca sale del estrecho intervalo que va de 2 a cerca de 2,03. Lo que cambia $\mu$ es la forma y el periodo.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="¿Qué tan buena es la estimación para μ pequeño?" preset="weak">
+
+$\mu = 0{,}25$ otra vez. Esta vez mira en la tabla el periodo del primer inicio. Predice primero.
+
+<KnowledgeCheck id="lab-vdp-small-period" />
+
+<Reveal after="lab-vdp-small-period">
+
+- **Observa.** El periodo medido es <Value of="weakPeriod" /> y la estimación $2\pi(1 + \mu^2/16)$ es <Value of="weakEstimate" />: difieren en <Value of="weakDiff" />.
+- **Después.** Pon $\mu = 1{,}5$: la diferencia crece a <Value of="weakDiff15" />. Pon $\mu = 3$: es de <Value of="weakDiff3" />.
+- **Explica.** La estimación conserva la primera corrección de una serie en potencias de $\mu^2$. Los términos que deja fuera empiezan en $\mu^4$, así que son despreciables con $\mu$ pequeño y crecen rápido al crecer $\mu$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="¿Espiral o nodo?" preset="portrait" params={{ mu: 2.5 }}>
+
+$\mu = 2{,}5$, pasado el valor $\mu = 2$ en el que los valores propios del origen dejan de ser complejos. Predice primero.
+
+<KnowledgeCheck id="lab-vdp-node" />
+
+<Reveal after="lab-vdp-node">
+
+- **Observa.** La tabla da los valores propios <Value of="nodeEig" /> y llama al origen nodo inestable. El inicio junto al origen sale de él sin girar a su alrededor, pero termina en un ciclo como los demás, con un periodo de <Value of="nodePeriod" />.
+- **Explica.** Los valores propios describen el movimiento solo cerca del origen, donde vale la linealización. Deciden cómo sale el movimiento del origen, girando o no, pero no dónde termina: eso se fija lejos del origen, por el balance entre la franja $|x| < 1$ y las regiones de fuera.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Relajación" preset="relaxation">
+
+$\mu = 4$, con un inicio en $(0{,}5;\ 0)$. Predice primero.
+
+<KnowledgeCheck id="lab-vdp-relaxation" />
+
+<Reveal after="lab-vdp-relaxation">
+
+- **Observa.** En la gráfica de $x$ en función del tiempo, derivas lentas y saltos bruscos. La tabla mide un periodo de <Value of="relaxPeriod" />; la estimación para $\mu$ grande da <Value of="relaxEstimate" />, y difiere de él en <Value of="relaxDiff" />.
+- **Después.** Pon $\mu = 5$: la diferencia baja a <Value of="relaxDiff5" />.
+- **Explica.** La estimación cuenta solo las ramas lentas. Deja fuera el tiempo que se pasa doblando las rodillas y saltando, que se encoge, comparado con las ramas, al crecer $\mu$, pero despacio, como mostró la lección 3.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+Lo que este laboratorio deja fuera:
+
+- La ecuación de Van der Pol es un modelo, el más sencillo con un rozamiento que empuja las oscilaciones pequeñas y frena las grandes. Un circuito, un corazón o un reloj reales tienen su propia no linealidad, y de ellos solo se traslada el comportamiento cualitativo: un ciclo que atrae.
+- El tiempo y $x$ se miden en unidades que hacen iguales a 1 la frecuencia angular natural y el borde de la franja. En un circuito, la unidad de tiempo sería $\sqrt{LC}$, y $x$ un voltaje medido respecto del voltaje en el que el amplificador deja de empujar.
+- Las ecuaciones se resuelven en pasos fijos con el método de Runge–Kutta de cuarto orden, de entre 0,001 y 0,005 unidades de tiempo según el ejemplo. El periodo y la amplitud se miden a partir de los máximos de $x(t)$, interpolados entre fotogramas.
+
+</Assumptions>
+
+<Checks>
+
+## Cómo lo comprobamos
+
+Estas comprobaciones se ejecutan solas con cada cambio de esta simulación, y solo publicamos un cambio cuando las pasa todas.
+
+- La simulación coincide con un integrador independiente y de alta precisión (DOP853 de SciPy con tolerancia $10^{-12}$) sobre las mismas ecuaciones, con un margen de $10^{-9}$.
+- Para $\mu$ de 0,1 a 5, el periodo y la amplitud medidos en la simulación coinciden con los que SciPy encuentra localizando directamente los máximos de $x(t)$, comprobados con un segundo integrador (Radau), con un margen de una parte en un millón.
+- Esos periodos de referencia se comportan como dice la teoría: a menos del 1 % de $2\pi(1 + \mu^2/16)$ hasta $\mu = 1{,}5$, siempre por encima de $(3 - 2\ln 2)\mu$, y más cerca de ella, en proporción, al crecer $\mu$.
+- Los valores propios en el origen y el tipo de equilibrio son los calculados a mano en la lección 2, a ambos lados de $\mu = 2$ y en $\mu = 0$.
+- Los mismos ajustes siempre dibujan los mismos fotogramas: se guarda y se compara una huella de cada ejemplo.
+
+</Checks>

@@ -1,0 +1,106 @@
+{/* Limit cycles: the Van der Pol oscillator, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A friction that changes sign">
+
+In the linear-systems unit, friction was a fixed number. A spring in oil, $\ddot x + p\,\dot x + qx = 0$ with $p > 0$, comes to rest; with $p < 0$ the oil pushes, and the swing grows without end. A pendulum clock, a beating heart or an electronic oscillator does neither: each keeps swinging at a size of its own, and comes back to it when disturbed. In the 1920s Balthasar van der Pol, studying circuits with vacuum tubes, wrote down the simplest equation that behaves this way. Its friction depends on where the oscillator is:
+
+$$
+\ddot x - \mu\,(1 - x^2)\,\dot x + x = 0 , \qquad \mu \ge 0 .
+$$
+
+Compared with the spring, the friction coefficient is $p = -\mu(1 - x^2)$. While $|x| < 1$ it is negative, and the friction pushes the motion along, as the circuit's amplifier does; once $|x| > 1$ it is positive, and it brakes. The number $\mu$ sets how strong the effect is, and at $\mu = 0$ it is gone: the equation becomes the harmonic oscillator $\ddot x + x = 0$. With $y = \dot x$ the equation becomes the system the simulation runs:
+
+$$
+\begin{aligned}
+\dot x &= y, \\
+\dot y &= \mu\,(1 - x^2)\,y - x .
+\end{aligned}
+$$
+
+<Definition term="Van der Pol oscillator">
+
+The **Van der Pol oscillator** is $\ddot x - \mu(1 - x^2)\dot x + x = 0$, with $\mu \ge 0$: a harmonic oscillator with a friction that pushes where $|x| < 1$ and brakes where $|x| > 1$. Time and $x$ are measured in units that make the natural angular frequency 1, so a swing of the harmonic oscillator, $\mu = 0$, takes $2\pi$.
+
+</Definition>
+
+<KnowledgeCheck id="vdp-friction-sign" />
+
+</ConceptSection>
+
+<ConceptSection title="Where the energy comes in and goes out">
+
+For the harmonic oscillator, $E = (x^2 + y^2)/2$ is the energy, kinetic plus potential, and it never changes. With the friction on, it does. Differentiate it along a trajectory and use the two equations:
+
+$$
+\begin{aligned}
+\dot E &= x\,\dot x + y\,\dot y = xy + y\left(\mu(1 - x^2)\,y - x\right) \\
+&= \mu\,(1 - x^2)\,y^2 .
+\end{aligned}
+$$
+
+The factor $y^2$ is never negative, so the sign of $\dot E$ is the sign of $1 - x^2$, whichever way the oscillator moves. In the band $|x| < 1$ the friction feeds energy in; outside it, the friction takes energy out.
+
+<WorkedExample title="Two moments of one swing">
+
+With $\mu = 1$:
+
+1. At $(x, y) = (0.5, 1)$: $\dot E = 1 \cdot (1 - 0.25) \cdot 1^2 =$ <Value of="rateIn" />. Energy comes in.
+2. At $(1.5, 1)$, the same speed further out: $\dot E = 1 \cdot (1 - 2.25) \cdot 1^2 =$ <Value of="rateOut" />. Energy goes out.
+3. A small swing never leaves the band, so it only gains. A very large one spends most of each turn outside it, and loses more than it gains.
+
+</WorkedExample>
+
+<Figure id="energy-bands" caption="The phase plane split by the sign of the friction. In the gray band, |x| < 1, every passage feeds energy in; outside it, energy goes out. The orange loop is the closed orbit for μ = 0.25: it crosses the band and the regions outside it, and over one turn the energy it gains and the energy it loses cancel." />
+
+<KnowledgeCheck id="vdp-energy-rate" />
+
+</ConceptSection>
+
+<ConceptSection title="The swing that neither gains nor loses">
+
+A small swing gains energy on every turn, so the next turn is larger. A large swing loses energy, so the next turn is smaller. Somewhere in between there is a swing whose gains in the band exactly pay for its losses outside it, turn after turn: that swing repeats itself, a closed trajectory in the phase plane. Lesson 2 shows that its amplitude is very close to 2.
+
+<KeyIdea>
+
+A friction that pushes small swings and brakes large ones makes an oscillator choose its own size. Swings that are too small grow, swings that are too large shrink, and both approach the one closed orbit in between.
+
+</KeyIdea>
+
+<Definition term="Limit cycle">
+
+A **limit cycle** is an isolated closed trajectory: the trajectories next to it are not closed, but spiral toward it or away from it. It is **stable** when those on both sides approach it.
+
+</Definition>
+
+<Figure id="cycle-attracts" caption="The Van der Pol oscillator with μ = 1. The orange loop is its limit cycle. A blue trajectory that starts next to the origin spirals out onto it, and one that starts outside, at (−3, 2.5), spirals in onto it: from either side, the motion ends on the same loop." />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The phase plane is on the left, or on top on a narrow screen, with the direction field in gray and one curve for each start. Beside it, or below it, $x$ is plotted against time for each start, in the same colors. The strip at the top gives $\mu$ and the time.
+
+<Simulation preset="weak" />
+
+In <Preset name="weak" />, $\mu =$ <Value of="weakMu" />. The first start, $(0.1, 0)$, is a tiny swing: it spirals out, slowly at first, and its first maximum is only <Value of="weakInnerFirst" />. The second starts far out, at $x =$ <Value of="weakOuterStart" />, and loses energy so fast that its first maximum is already <Value of="weakOuterFirst" />. After <Value of="weakDuration" /> time units their maxima are <Value of="weakInnerAmp" /> and <Value of="weakOuterAmp" />: the same closed orbit, reached from inside and from outside.
+
+<KnowledgeCheck id="vdp-start-size" />
+
+</ConceptSection>
+
+<ConceptSection title="Why a linear system cannot do this">
+
+Set $\mu = 0$ in the simulation. The friction is gone, $\dot E = 0$, and every circle $x^2 + y^2 = r^2$ is a trajectory: the origin is a center, as in the linear-systems unit. Each start keeps the size it began with, and no orbit is special.
+
+No linear system has a limit cycle. By superposition, if $u(t)$ is a closed orbit of $\dot u = Au$, so is $c\,u(t)$ for every number $c$: the closed orbits of a linear system come in whole families, nested one inside another, and none is isolated. An orbit that picks out one size needs a nonlinear term, here the $x^2$ in the friction.
+
+</ConceptSection>
+
+<Summary>
+
+- The Van der Pol oscillator, $\ddot x - \mu(1 - x^2)\dot x + x = 0$, has a friction that pushes where $|x| < 1$ and brakes where $|x| > 1$; $\mu$ sets its strength.
+- The energy $E = (x^2 + y^2)/2$ changes at the rate $\dot E = \mu(1 - x^2)y^2$: in where $|x| < 1$, out where $|x| > 1$, whichever way the oscillator moves.
+- Small swings gain energy and grow; large ones lose it and shrink. The swing in between repeats itself: a limit cycle, an isolated closed orbit that attracts the trajectories on both sides.
+- At $\mu = 0$ every circle is an orbit, a center, and nothing is special. No linear system has a limit cycle: its closed orbits come in families.
+
+</Summary>

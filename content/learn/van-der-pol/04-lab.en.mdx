@@ -1,0 +1,135 @@
+{/* Limit cycles: the Van der Pol oscillator, lesson 4: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The phase plane is on the left, or on top on a narrow screen, with the direction field in gray and one curve for each start of the example. Beside it, or below it, $x$ is plotted against time for each start, in the same colors. The strip at the top gives $\mu$ and the time. The layers menu hides the field or the plot of $x$ against time. The slider sets $\mu$, from 0 to 5.
+
+Under the controls, the **results** table puts the theory of lessons 1 to 3 beside what the run measures: the eigenvalues at the origin and the kind of equilibrium they make it; the period and the amplitude of the first start, measured between its last two maxima; how much its amplitude changed over the last turn, which says whether it has settled on the cycle; and the two estimates of the period, $2\pi(1 + \mu^2/16)$ for small $\mu$ and $(3 - 2\ln 2)\mu$ for large $\mu$, each with its difference from the measurement.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="From inside and from outside" preset="weak">
+
+$\mu = 0.25$, with one start that is a tiny swing, $(0.1, 0)$, and one far outside the cycle, $(3.5, 0)$. Predict first.
+
+<KnowledgeCheck id="lab-vdp-inside-outside" />
+
+<Reveal after="lab-vdp-inside-outside">
+
+- **Observe.** The outer start loses most of its excess in its first turn: its next maximum is already <Value of="weakOuterFirst" />. The inner one needs many turns: after its first, its maximum is only <Value of="weakInnerFirst" />, and even at the end of the run the table sees it still growing, by <Value of="weakChange" /> over the last turn, at an amplitude of <Value of="weakInnerAmp" />.
+- **Explain.** Lesson 2's balance, $\Delta E \approx \pi\mu r^2(1 - r^2/4)$, is lopsided. Far outside, the loss grows like $r^4$, so a large swing is cut down fast. Near the origin, the gain is proportional to $r^2$, the energy itself, so a small swing only grows by the same factor every turn, and the closer it gets to 2 the smaller the factor becomes.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="No friction" preset="harmonic">
+
+$\mu = 0$: the harmonic oscillator, with starts at $(1, 0)$ and $(2.5, 0)$. Predict first.
+
+<KnowledgeCheck id="lab-vdp-harmonic" />
+
+<Reveal after="lab-vdp-harmonic">
+
+- **Observe.** Two circles, one inside the other, and each keeps its size: their maxima stay at <Value of="harmonicAmps" />. The table calls the origin a center and measures a period of <Value of="harmonicPeriod" />, against $2\pi =$ <Value of="twoPi" />.
+- **Then.** Set $\mu = 0.1$ and run again. Both circles begin to drift toward a radius of 2, the inner one out and the outer one in.
+- **Explain.** With $\mu = 0$, $\dot E = 0$ everywhere, every circle is an orbit, and no size is special: the closed orbits come in a family, as in every linear system. Any $\mu > 0$ singles out the one orbit where the energy balances.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="A stronger push" preset="portrait" params={{ mu: 3 }}>
+
+$\mu = 3$, twice the value of the example, with one start next to the origin and two far outside. Predict first.
+
+<KnowledgeCheck id="lab-vdp-amplitude" />
+
+<Reveal after="lab-vdp-amplitude">
+
+- **Observe.** The cycle is no longer round, but its amplitude is <Value of="amp3" />.
+- **Then.** Set $\mu = 5$: the amplitude is <Value of="amp5" />.
+- **Explain.** At small $\mu$, the amplitude is 2 because that is where the energy balances over a turn; at large $\mu$, because that is where a jump from a knee lands. In between, it never leaves the narrow range from 2 to about 2.03. What $\mu$ changes is the shape and the period.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="How good is the small-μ estimate?" preset="weak">
+
+$\mu = 0.25$ again. This time look at the period of the first start in the table. Predict first.
+
+<KnowledgeCheck id="lab-vdp-small-period" />
+
+<Reveal after="lab-vdp-small-period">
+
+- **Observe.** The measured period is <Value of="weakPeriod" /> and the estimate $2\pi(1 + \mu^2/16)$ is <Value of="weakEstimate" />: they differ by <Value of="weakDiff" />.
+- **Then.** Set $\mu = 1.5$: the difference grows to <Value of="weakDiff15" />. Set $\mu = 3$: it is <Value of="weakDiff3" />.
+- **Explain.** The estimate keeps the first correction of a series in powers of $\mu^2$. The terms it leaves out start at $\mu^4$, so they are negligible at small $\mu$ and grow fast as $\mu$ grows.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Spiral or node?" preset="portrait" params={{ mu: 2.5 }}>
+
+$\mu = 2.5$, past the value $\mu = 2$ where the eigenvalues at the origin stop being complex. Predict first.
+
+<KnowledgeCheck id="lab-vdp-node" />
+
+<Reveal after="lab-vdp-node">
+
+- **Observe.** The table gives the eigenvalues <Value of="nodeEig" /> and calls the origin an unstable node. The start next to the origin leaves it without turning around it, but it ends on a cycle like the others, with a period of <Value of="nodePeriod" />.
+- **Explain.** The eigenvalues describe the motion only near the origin, where the linearization holds. They decide how the motion leaves the origin, turning or not, but not where it ends: that is set far from the origin, by the balance between the band $|x| < 1$ and the regions outside it.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Relaxation" preset="relaxation">
+
+$\mu = 4$, with a start at $(0.5, 0)$. Predict first.
+
+<KnowledgeCheck id="lab-vdp-relaxation" />
+
+<Reveal after="lab-vdp-relaxation">
+
+- **Observe.** In the plot of $x$ against time, slow drifts and sudden jumps. The table measures a period of <Value of="relaxPeriod" />; the large-$\mu$ estimate gives <Value of="relaxEstimate" />, and differs from it by <Value of="relaxDiff" />.
+- **Then.** Set $\mu = 5$: the difference falls to <Value of="relaxDiff5" />.
+- **Explain.** The estimate counts only the slow branches. It leaves out the time spent rounding the knees and jumping, which shrinks, compared with the branches, as $\mu$ grows, but slowly, as lesson 3 showed.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+What this laboratory leaves out:
+
+- The Van der Pol equation is a model, the simplest one with a friction that pushes small swings and brakes large ones. A real circuit, heart or clock has its own nonlinearity, and only its qualitative behavior, one attracting cycle, carries over.
+- Time and $x$ are measured in units that make the natural angular frequency and the edge of the band both equal to 1. In a circuit, the time unit would be $\sqrt{LC}$, and $x$ a voltage measured against the one at which the amplifier stops pushing.
+- The equations are solved in fixed steps with the fourth-order Runge–Kutta method, between 0.001 and 0.005 time units depending on the example. The period and the amplitude are measured from the maxima of $x(t)$, interpolated between frames.
+
+</Assumptions>
+
+<Checks>
+
+## How we tested this
+
+These checks run automatically on every change to this simulation, and we publish a change only when it passes all of them.
+
+- The simulation matches an independent, high-accuracy solver (SciPy's DOP853 at a tolerance of $10^{-12}$) on the same equations, to within $10^{-9}$.
+- For $\mu$ from 0.1 to 5, the period and the amplitude measured on the simulation match the ones SciPy finds by locating the maxima of $x(t)$ directly, checked with a second solver (Radau), to within one part in a million.
+- Those reference periods behave as the theory says: within 1% of $2\pi(1 + \mu^2/16)$ up to $\mu = 1.5$, always above $(3 - 2\ln 2)\mu$, and closer to it, in proportion, as $\mu$ grows.
+- The eigenvalues at the origin and the kind of equilibrium are the ones computed by hand in lesson 2, on both sides of $\mu = 2$ and at $\mu = 0$.
+- The same settings always draw the same frames: a fingerprint of every preset is stored and compared.
+
+</Checks>

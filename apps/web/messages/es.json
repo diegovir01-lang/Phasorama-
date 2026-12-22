@@ -293,7 +293,7 @@
         "unstable": "inestable: las oscilaciones pequeñas crecen",
         "neutral": "ni atrae ni repele",
         "periodMeasured": "Periodo medido en x(t)",
-        "periodNote": "entre los dos últimos máximos del primer arranque",
+        "periodNote": "entre los dos últimos máximos del primer inicio",
         "amplitude": "Amplitud medida",
         "amplitudeNote": "x en el último máximo",
         "change": "Cambio de amplitud en la última vuelta",

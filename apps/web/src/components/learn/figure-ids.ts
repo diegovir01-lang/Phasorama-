@@ -62,4 +62,13 @@ export const FIGURE_IDS = [
   "two-phase",
   "borders",
   "quiz-saddle",
+  // Limit cycles: the Van der Pol oscillator
+  "energy-bands",
+  "energy-per-turn",
+  "origin-path",
+  "cycle-attracts",
+  "lienard-plane",
+  "two-shapes",
+  "period-growth",
+  "quiz-cycle",
 ] as const;

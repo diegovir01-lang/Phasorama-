@@ -1,0 +1,96 @@
+{/* Ciclos límite: el oscilador de Van der Pol, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="El origen empuja hacia fuera">
+
+El oscilador tiene un solo equilibrio. $\dot x = 0$ exige $y = 0$, y entonces $\dot y = 0$ exige $x = 0$: el origen, el oscilador en reposo. Cerca de él, $x^2$ es diminuto al lado de 1, así que el término de rozamiento $\mu(1 - x^2)\,y$ es casi $\mu y$. Quita $x^2$ y lo que queda es un sistema lineal, la linealización en el origen:
+
+$$
+\dot x = y, \quad \dot y = \mu y - x , \qquad A = \begin{pmatrix} 0 & 1 \\ -1 & \mu \end{pmatrix} .
+$$
+
+Su traza es $\tau = \mu$ y su determinante es $\Delta = 1$, así que sus valores propios son:
+
+$$
+\lambda = \frac{\mu \pm \sqrt{\mu^2 - 4}}{2} .
+$$
+
+Para $0 < \mu < 2$ son complejos, con parte real $\mu/2 > 0$: el origen es una espiral inestable. Para $\mu > 2$ son reales, y los dos positivos, porque su producto es $\Delta = 1$ y su suma es $\mu$: un nodo inestable. En $\mu = 2$ los dos coinciden en $\lambda = 1$. Sea cual sea $\mu > 0$, entonces, el oscilador en reposo es inestable, y la menor perturbación lo pone a oscilar.
+
+<Figure id="origin-path" caption="El mapa traza–determinante de la unidad de sistemas lineales, con el origen del oscilador de Van der Pol sobre él. Su linealización tiene τ = μ y Δ = 1, así que al crecer μ el origen se mueve a la derecha por la recta Δ = 1: desde un centro en μ = 0, pasando por las espirales inestables, cruzando la parábola en μ = 2, hasta los nodos inestables." />
+
+<KnowledgeCheck id="vdp-origin-kind" />
+
+</ConceptSection>
+
+<ConceptSection title="Exactamente un ciclo">
+
+<Simulation preset="portrait" />
+
+En <Preset name="portrait" />, $\mu =$ <Value of="portraitMu" />, y la lectura da los valores propios en el origen, <Value of="portraitEig" />: una espiral inestable. El primer inicio, $(0{,}1;\ 0)$, está junto al origen, y se abre en espiral. Los otros dos empiezan muy afuera, en $(-3{,}2;\ 4{,}2)$ y $(3{,}2;\ -4{,}2)$, y caen hacia dentro. Los tres terminan en el mismo lazo cerrado, cuyo máximo la lectura mide en <Value of="portraitAmp" />.
+
+Cerca del origen vale la linealización, así que cada vuelta de una oscilación pequeña multiplica su tamaño por $e^{2\pi\alpha/\beta}$, como en cualquier espiral inestable, con $\alpha = \mu/2$ y $\beta = \sqrt{1 - \mu^2/4}$. La oscilación crece hasta que $x$ llega a la región $|x| > 1$, donde la linealización deja de valer y empieza el frenado.
+
+<KnowledgeCheck id="vdp-small-growth" />
+
+Que todos los inicios terminen en el mismo lazo no es suerte. En 1928 Alfred-Marie Liénard demostró un teorema que cubre esta ecuación: para cada $\mu > 0$, el oscilador de Van der Pol tiene **exactamente un** ciclo límite, y toda trayectoria salvo el equilibrio se acerca a él. La lección 1 explicó de dónde sale: dentro de él gana la energía que entra, fuera de él gana la que sale. Lo que añade el teorema es que hay un solo equilibrio de ese tipo, así que nunca aparece un segundo ciclo.
+
+</ConceptSection>
+
+<MathematicalDerivation title="Promediar: por qué la amplitud es 2">
+
+<Steps>
+
+<Step n={1} title="Una vuelta es casi una circunferencia">
+
+Cuando $\mu$ es pequeño, el rozamiento cambia muy poco el movimiento durante una sola vuelta: el oscilador se mueve casi como el armónico, $x \approx r\cos t$ e $y \approx -r\operatorname{sen} t$, alrededor de una circunferencia de radio $r$ en un tiempo $2\pi$. En esa vuelta, la energía cambia en la integral de $\dot E = \mu(1 - x^2)\,y^2$:
+
+$$
+\Delta E \approx \mu \int_0^{2\pi} \left(1 - r^2\cos^2 t\right) r^2 \operatorname{sen}^2 t \; dt .
+$$
+
+</Step>
+
+<Step n={2} title="Dos integrales">
+
+En una vuelta completa, $\int_0^{2\pi} \operatorname{sen}^2 t\,dt = \pi$, porque $\operatorname{sen}^2$ y $\cos^2$ se reparten la circunferencia por igual y suman 1; y $\int_0^{2\pi} \operatorname{sen}^2 t\,\cos^2 t\,dt = \int_0^{2\pi} \tfrac{1}{4}\operatorname{sen}^2 2t\,dt = \pi/4$. Entonces:
+
+$$
+\Delta E \approx \mu\left(\pi r^2 - \frac{\pi}{4}\,r^4\right) = \hl{\pi\mu\, r^2\left(1 - \frac{r^2}{4}\right)} .
+$$
+
+</Step>
+
+<Step n={3} title="Leerla" figure="energy-per-turn">
+
+El cambio de energía por vuelta es positivo para $r < 2$, así que las vueltas pequeñas crecen; es negativo para $r > 2$, así que las grandes se encogen; y es cero en $r = 2$. La vuelta de radio 2 es la que ni gana ni pierde: el ciclo límite, una circunferencia de radio 2 cuando $\mu$ es pequeño. El radio no depende de $\mu$, que solo fija lo rápido que las trayectorias se le acercan.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="vdp-scaled-amplitude" />
+
+<ConceptSection title="El periodo">
+
+Sobre el ciclo, el oscilador no se mueve exactamente como el armónico, así que su periodo no es exactamente $2\pi$. Una versión más fina del mismo promedio, el método de Poincaré–Lindstedt, encuentra la primera corrección:
+
+$$
+T \approx 2\pi\left(1 + \frac{\mu^2}{16}\right) .
+$$
+
+La corrección es de orden $\mu^2$, así que con $\mu$ pequeño es diminuta. Para el ejemplo de arriba, $\mu =$ <Value of="portraitMu" />, la estimación es <Value of="portraitEstimate" />, y la simulación mide <Value of="portraitPeriod" />: difieren en <Value of="portraitDiff" />. La amplitud tampoco se mueve casi: <Value of="portraitAmp" />, frente al 2 del promedio. La lección 3 muestra qué pasa cuando $\mu$ es grande: la amplitud sigue cerca de 2, pero el periodo se aleja mucho de esta estimación.
+
+<KnowledgeCheck id="vdp-amplitude-mu" />
+
+</ConceptSection>
+
+<Summary>
+
+- El único equilibrio es el origen. Su linealización tiene $\tau = \mu$ y $\Delta = 1$, así que para cada $\mu > 0$ es inestable: una espiral para $\mu < 2$, un nodo para $\mu > 2$.
+- Cerca del origen, una oscilación pequeña crece en un factor $e^{2\pi\alpha/\beta}$ por vuelta, con $\alpha = \mu/2$ y $\beta = \sqrt{1 - \mu^2/4}$, hasta que llega a $|x| > 1$.
+- El teorema de Liénard: para cada $\mu > 0$ hay exactamente un ciclo límite, y toda trayectoria salvo el origen se acerca a él.
+- Para $\mu$ pequeño, promediar la energía en una vuelta da $\Delta E \approx \pi\mu r^2(1 - r^2/4)$, así que el ciclo es casi una circunferencia de radio 2, y su periodo es cercano a $2\pi(1 + \mu^2/16)$.
+
+</Summary>

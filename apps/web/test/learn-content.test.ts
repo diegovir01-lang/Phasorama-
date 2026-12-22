@@ -12,7 +12,7 @@ import { FIGURE_IDS } from "../src/components/learn/figure-ids";
 import { GRAPH_IDS } from "../src/components/learn/graphs/ids";
 import { CATALOG } from "../src/content/learn/catalog";
 import { UNITS } from "../src/content/learn/units";
-import { LN_TARGET, UNIT_VALUES } from "../src/content/learn/values";
+import { LN_TARGET, UNIT_VALUES, vdpCycle, vdpRun } from "../src/content/learn/values";
 import { close, DEFAULT_TOLERANCE } from "../src/lib/learn/grading";
 import { KATEX_FONT_DIR, KATEX_PRELOAD_FONTS } from "../src/lib/learn/katex-fonts";
 import { allListings, findListing, labLesson } from "../src/lib/learn/catalog";
@@ -527,6 +527,72 @@ describe("linear systems: the numbers and answers check out by hand", () => {
     // ẍ + 2ẋ + 10x = 0: λ = −1 ± 3i; and e^(−t/2) falls to 1 % at t = 2 ln 100.
     expect(n.finalPeriod).toBeCloseTo((2 * Math.PI) / 3, 14);
     expect(n.finalDecay).toBeCloseTo(2 * Math.log(100), 14);
+  });
+});
+
+describe("van der pol: the numbers and answers check out by hand", () => {
+  const { numbers: n, text: v } = UNIT_VALUES["van-der-pol"]!(".");
+  const questions = loadQuestions("van-der-pol");
+  const correct = (id: string) => {
+    const q = questions.find((x) => x.id === id)!;
+    if (q.type !== "choice") throw new Error(`${id} is not a choice`);
+    return q.options.find((o) => o.correct)!.text.en;
+  };
+  const rate = (mu: number, x: number, y: number) => mu * (1 - x * x) * y * y;
+  const kindAt = (mu: number) => vdpRun("portrait", { mu }).run.scene.equilibrium.classification.kind;
+
+  it("lesson 1: the energy rates of the worked example and of the check", () => {
+    expect([v.rateIn, v.rateOut]).toEqual(["0.75", "−1.25"]);
+    expect(n.energyRate).toBe(rate(1, 1.5, 2));
+    expect(n.energyRate).toBe(-5);
+    expect(correct("vdp-friction-sign")).toMatch(/^It pushes/);
+  });
+
+  it("lesson 2: the origin's eigenvalues, a small swing's growth per turn and the scaled oscillator's cycle", () => {
+    // μ = 1.5: λ = 0.75 ± i√(4 − 2.25)/2.
+    expect(v.portraitEig).toBe(`0.75 ± ${(Math.sqrt(4 - 2.25) / 2).toFixed(2)}i`);
+    expect(v.eig3).toBe(`${((3 + Math.sqrt(5)) / 2).toFixed(2)}, ${((3 - Math.sqrt(5)) / 2).toFixed(2)}`);
+    expect(kindAt(1.5)).toBe("unstable-focus");
+    expect(kindAt(3)).toBe("unstable-node");
+    expect(correct("vdp-origin-kind")).toMatch(/^An unstable node/);
+    // μ = 0.5: α = 1/4, β = √15/4, one turn multiplies the size by e^(2π/√15).
+    expect(n.smallGrowth).toBeCloseTo(Math.exp((2 * Math.PI) / Math.sqrt(15)), 12);
+    // x = 3z turns ẍ − μ(1 − x²/9)ẋ + x = 0 into Van der Pol for z, whose cycle reaches 2: the simulation agrees.
+    expect(Math.abs(vdpCycle(0.1).amplitude - 2)).toBeLessThan(0.001);
+    expect(n.scaledAmplitude).toBe(3 * 2);
+  });
+
+  it("lesson 3: the jump lands at x = −2, and a slow branch at μ = 4 takes 4(3/2 − ln 2)", () => {
+    // x³/3 − x + 2/3 = (x − 1)²(x + 2)/3.
+    for (const x of [-3, -2, 0, 1, 2.5]) expect(x ** 3 / 3 - x + 2 / 3).toBeCloseTo(((x - 1) ** 2 * (x + 2)) / 3, 12);
+    expect(correct("vdp-jump-landing")).toBe("$x = -2$");
+    expect(n.branchTime).toBeCloseTo(4 * (1.5 - Math.LN2), 14);
+    expect(v.slope).toBe((3 - 2 * Math.LN2).toFixed(3));
+    expect(v.branchFactor).toBe((1.5 - Math.LN2).toFixed(3));
+    expect(questions.find((q) => q.id === "vdp-relax-scaling")).toMatchObject({ answer: true });
+  });
+
+  it("the laboratory: the harmonic circles, the node's eigenvalues, and the readout's differences", () => {
+    expect(v.harmonicAmps).toBe("1.000, 2.500");
+    expect(v.harmonicPeriod).toBe(v.twoPi);
+    // μ = 2.5: λ = (2.5 ± 1.5)/2.
+    expect(v.nodeEig).toBe("2.0, 0.5");
+    expect(kindAt(2.5)).toBe("unstable-node");
+    // The readout's difference is |estimate − T| / T; the large-μ one shrinks from μ = 4 to 5.
+    expect(Number.parseFloat(v.relaxDiff!)).toBeGreaterThan(Number.parseFloat(v.relaxDiff5!));
+    expect(Number.parseFloat(v.weakDiff15!)).toBeLessThan(Number.parseFloat(v.weakDiff3!));
+    for (const amp of [v.amp3, v.amp5, v.relaxAmp, v.portraitAmp]) expect(Number(amp)).toBeGreaterThan(2);
+    for (const amp of [v.amp3, v.amp5, v.relaxAmp, v.portraitAmp]) expect(Number(amp)).toBeLessThan(2.03);
+  });
+
+  it("the final assessment", () => {
+    expect(n.finalEnergy).toBe(rate(2, 0.5, -2));
+    expect(n.finalRelax).toBeCloseTo((3 - 2 * Math.LN2) * 8, 14);
+    expect(n.finalDouble).toBeCloseTo(Math.LN2 / (0.4 / 2), 14);
+    expect(kindAt(1)).toBe("unstable-focus");
+    expect(correct("final-vdp-origin")).toMatch(/^An unstable spiral/);
+    expect(correct("final-vdp-cycle")).toBe("B");
+    expect(questions.find((q) => q.id === "final-vdp-linear")).toMatchObject({ answer: false });
   });
 });
 

@@ -1,0 +1,979 @@
+# Limit cycles, the Van der Pol oscillator: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. Inputs the question itself chooses (μ = 1, the point (1.5, 2)) are not results.
+
+# --- Lesson 1: a self-sustained oscillation ---------------------------------------------------------------
+
+- id: vdp-friction-sign
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      With $\mu = 1$, the oscillator passes $x = 0.5$, moving to the right. What does the friction term
+      $-\mu(1 - x^2)\dot x$ do to the motion at that moment?
+    es: >-
+      Con $\mu = 1$, el oscilador pasa por $x = 0{,}5$, moviéndose hacia la derecha. ¿Qué le hace al movimiento,
+      en ese momento, el término de rozamiento $-\mu(1 - x^2)\dot x$?
+  options:
+    - text:
+        en: It pushes the motion along, feeding energy in.
+        es: Empuja el movimiento y aporta energía.
+      correct: true
+      feedback:
+        en: >-
+          Right. At $x = 0.5$ the coefficient is $p = -\mu(1 - x^2) = -0.75$, negative: a friction with the
+          wrong sign, which pushes. Inside the band $|x| < 1$ it always does, whichever way the oscillator moves.
+        es: >-
+          Correcto. En $x = 0{,}5$ el coeficiente es $p = -\mu(1 - x^2) = -0{,}75$, negativo: un rozamiento con el
+          signo cambiado, que empuja. Dentro de la franja $|x| < 1$ siempre lo hace, se mueva hacia donde se mueva
+          el oscilador.
+    - text:
+        en: It brakes the motion, taking energy out.
+        es: Frena el movimiento y se lleva energía.
+      feedback:
+        en: >-
+          It brakes only where $|x| > 1$. At $x = 0.5$, $1 - x^2 = 0.75$ is positive, so the coefficient
+          $p = -\mu(1 - x^2)$ is negative: the friction pushes.
+        es: >-
+          Solo frena donde $|x| > 1$. En $x = 0{,}5$, $1 - x^2 = 0{,}75$ es positivo, así que el coeficiente
+          $p = -\mu(1 - x^2)$ es negativo: el rozamiento empuja.
+    - text:
+        en: It brakes, because the oscillator is moving to the right.
+        es: Frena, porque el oscilador se mueve hacia la derecha.
+      feedback:
+        en: >-
+          The direction does not matter: the term is proportional to $\dot x$, so it acts along the motion or
+          against it whichever way the oscillator goes. What decides is the sign of $1 - x^2$, positive at
+          $x = 0.5$: it pushes.
+        es: >-
+          La dirección no importa: el término es proporcional a $\dot x$, así que actúa a favor o en contra del
+          movimiento vaya hacia donde vaya el oscilador. Lo que decide es el signo de $1 - x^2$, positivo en
+          $x = 0{,}5$: empuja.
+    - text:
+        en: Nothing, because the friction only acts at the ends of the swing.
+        es: Nada, porque el rozamiento solo actúa en los extremos de la oscilación.
+      feedback:
+        en: >-
+          It acts whenever the oscillator moves, $\dot x \neq 0$. At the ends of the swing $\dot x = 0$, and that
+          is exactly where it does nothing.
+        es: >-
+          Actúa siempre que el oscilador se mueve, $\dot x \neq 0$. En los extremos de la oscilación $\dot x = 0$, y
+          es justo ahí donde no hace nada.
+
+- id: vdp-energy-rate
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      With $\mu = 1$, the oscillator passes $(x, y) = (1.5, 2)$. At what rate is its energy
+      $E = (x^2 + y^2)/2$ changing?
+    es: >-
+      Con $\mu = 1$, el oscilador pasa por $(x, y) = (1{,}5;\ 2)$. ¿A qué ritmo cambia su energía
+      $E = (x^2 + y^2)/2$?
+  answer: energyRate
+  correct:
+    en: >-
+      Right. $\dot E = \mu(1 - x^2)y^2 = 1 \cdot (1 - 2.25) \cdot 4 =$ {{energyRate}}. Outside the band the
+      friction takes energy out, and at this speed it takes it fast.
+    es: >-
+      Correcto. $\dot E = \mu(1 - x^2)y^2 = 1 \cdot (1 - 2{,}25) \cdot 4 =$ {{energyRate}}. Fuera de la franja el
+      rozamiento se lleva energía, y a esta velocidad se la lleva rápido.
+  mistakes:
+    - answer: energyRateNoSquareMistake
+      feedback:
+        en: >-
+          You multiplied by $y$ instead of $y^2$. The friction force is $\mu(1 - x^2)y$, and the power it delivers
+          is force times velocity, which brings in a second factor $y$: $\dot E = \mu(1 - x^2)y^2$.
+        es: >-
+          Multiplicaste por $y$ en lugar de $y^2$. La fuerza de rozamiento es $\mu(1 - x^2)y$, y la potencia que
+          entrega es fuerza por velocidad, lo que trae un segundo factor $y$: $\dot E = \mu(1 - x^2)y^2$.
+    - answer: energyRateSignMistake
+      feedback:
+        en: >-
+          The size is right but the sign is not. At $x = 1.5$, $1 - x^2 = -1.25$ is negative: outside the band the
+          energy goes out, so $\dot E < 0$.
+        es: >-
+          El tamaño es correcto, pero el signo no. En $x = 1{,}5$, $1 - x^2 = -1{,}25$ es negativo: fuera de la
+          franja la energía sale, así que $\dot E < 0$.
+  hint:
+    en: Use $\dot E = \mu(1 - x^2)\,y^2$, from the lesson.
+    es: Usa $\dot E = \mu(1 - x^2)\,y^2$, de la lección.
+  solution:
+    en: >-
+      $\dot E = \mu(1 - x^2)y^2 = 1 \cdot (1 - 2.25) \cdot 2^2 = -1.25 \cdot 4 =$ {{energyRate}}.
+    es: >-
+      $\dot E = \mu(1 - x^2)y^2 = 1 \cdot (1 - 2{,}25) \cdot 2^2 = -1{,}25 \cdot 4 =$ {{energyRate}}.
+
+- id: vdp-start-size
+  kind: interpretation
+  type: truefalse
+  prompt:
+    en: >-
+      In the simulation, the start that begins farther from the origin ends on a larger closed orbit than the one
+      that begins near it.
+    es: >-
+      En la simulación, el inicio que empieza más lejos del origen termina en una órbita cerrada mayor que el que
+      empieza cerca de él.
+  answer: false
+  correct:
+    en: >-
+      Right. Both end on the same closed orbit, with maxima of {{weakInnerAmp}} and {{weakOuterAmp}}: the limit
+      cycle. Its size is set by the balance between the energy in and the energy out, not by where the motion
+      began.
+    es: >-
+      Correcto. Los dos terminan en la misma órbita cerrada, con máximos de {{weakInnerAmp}} y {{weakOuterAmp}}:
+      el ciclo límite. Su tamaño lo fija el balance entre la energía que entra y la que sale, no el lugar donde
+      empezó el movimiento.
+  incorrect:
+    en: >-
+      That is how a center behaves, where every start keeps its size. Here the outer start shrinks and the inner
+      one grows, and both end on the same orbit, with maxima of {{weakInnerAmp}} and {{weakOuterAmp}}.
+    es: >-
+      Así se comporta un centro, donde cada inicio conserva su tamaño. Aquí el inicio de fuera se encoge y el de
+      dentro crece, y los dos terminan en la misma órbita, con máximos de {{weakInnerAmp}} y {{weakOuterAmp}}.
+
+# --- Lesson 2: one limit cycle ---------------------------------------------------------------------------------
+
+- id: vdp-origin-kind
+  kind: concept
+  type: choice
+  prompt:
+    en: For $\mu = 3$, what kind of equilibrium is the origin?
+    es: Para $\mu = 3$, ¿qué tipo de equilibrio es el origen?
+  options:
+    - text:
+        en: An unstable node.
+        es: Un nodo inestable.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\mu^2 - 4 = 5 > 0$, so the eigenvalues $(3 \pm \sqrt 5)/2$ are real: {{eig3}}. Both are
+          positive, since their product is $\Delta = 1$ and their sum is 3.
+        es: >-
+          Correcto. $\mu^2 - 4 = 5 > 0$, así que los valores propios $(3 \pm \sqrt 5)/2$ son reales: {{eig3}}. Los
+          dos son positivos, porque su producto es $\Delta = 1$ y su suma es 3.
+    - text:
+        en: An unstable spiral.
+        es: Una espiral inestable.
+      feedback:
+        en: >-
+          That is the origin for $0 < \mu < 2$. At $\mu = 3$, $\mu^2 - 4 = 5$ is positive, so the eigenvalues are
+          real, {{eig3}}, and nothing turns: a node.
+        es: >-
+          Ese es el origen para $0 < \mu < 2$. Con $\mu = 3$, $\mu^2 - 4 = 5$ es positivo, así que los valores
+          propios son reales, {{eig3}}, y nada gira: un nodo.
+    - text:
+        en: A saddle.
+        es: Una silla.
+      feedback:
+        en: >-
+          A saddle needs $\Delta < 0$, one eigenvalue of each sign. Here $\Delta = 1$ for every $\mu$, so the two
+          eigenvalues, {{eig3}}, have the same sign.
+        es: >-
+          Una silla necesita $\Delta < 0$, un valor propio de cada signo. Aquí $\Delta = 1$ para cualquier $\mu$,
+          así que los dos valores propios, {{eig3}}, tienen el mismo signo.
+    - text:
+        en: A stable node.
+        es: Un nodo estable.
+      feedback:
+        en: >-
+          It is a node, but the trace $\tau = \mu = 3$ is positive, so the eigenvalues, {{eig3}}, are positive and
+          trajectories leave it.
+        es: >-
+          Es un nodo, pero la traza $\tau = \mu = 3$ es positiva, así que los valores propios, {{eig3}}, son
+          positivos y las trayectorias se alejan de él.
+
+- id: vdp-small-growth
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      For $\mu = 0.5$, by what factor does each turn multiply the size of a small swing near the origin?
+    es: >-
+      Para $\mu = 0{,}5$, ¿por qué factor multiplica cada vuelta el tamaño de una oscilación pequeña cerca del
+      origen?
+  answer: smallGrowth
+  correct:
+    en: >-
+      Right. $\alpha = 1/4$ and $\beta = \sqrt{1 - 1/16} = \sqrt{15}/4$, so $2\pi\alpha/\beta = 2\pi/\sqrt{15}$
+      and the factor is $e^{2\pi/\sqrt{15}} =$ {{smallGrowth}}. Even a weak push multiplies a small swing
+      several times over in one turn.
+    es: >-
+      Correcto. $\alpha = 1/4$ y $\beta = \sqrt{1 - 1/16} = \sqrt{15}/4$, así que $2\pi\alpha/\beta =
+      2\pi/\sqrt{15}$ y el factor es $e^{2\pi/\sqrt{15}} =$ {{smallGrowth}}. Incluso un empuje débil multiplica
+      varias veces una oscilación pequeña en una vuelta.
+  mistakes:
+    - answer: smallGrowthNoTwoPiMistake
+      feedback:
+        en: >-
+          You used $e^{\alpha/\beta}$. One turn takes a time $2\pi/\beta$, and the size grows as $e^{\alpha t}$,
+          so the factor per turn is $e^{2\pi\alpha/\beta}$.
+        es: >-
+          Usaste $e^{\alpha/\beta}$. Una vuelta dura $2\pi/\beta$, y el tamaño crece como $e^{\alpha t}$, así que
+          el factor por vuelta es $e^{2\pi\alpha/\beta}$.
+    - answer: smallGrowthBetaOneMistake
+      feedback:
+        en: >-
+          You took a turn to last $2\pi$, as in the harmonic oscillator. The friction slows the turning a little:
+          $\beta = \sqrt{1 - \mu^2/4}$, and a turn lasts $2\pi/\beta$.
+        es: >-
+          Tomaste una vuelta de duración $2\pi$, como en el oscilador armónico. El rozamiento frena un poco el giro:
+          $\beta = \sqrt{1 - \mu^2/4}$, y una vuelta dura $2\pi/\beta$.
+  hint:
+    en: The eigenvalues are $\alpha \pm i\beta$ with $\alpha = \mu/2$ and $\beta = \sqrt{1 - \mu^2/4}$; each turn multiplies the size by $e^{2\pi\alpha/\beta}$.
+    es: Los valores propios son $\alpha \pm i\beta$ con $\alpha = \mu/2$ y $\beta = \sqrt{1 - \mu^2/4}$; cada vuelta multiplica el tamaño por $e^{2\pi\alpha/\beta}$.
+  solution:
+    en: >-
+      $\alpha = 1/4$, $\beta = \sqrt{15}/4$, so $2\pi\alpha/\beta = 2\pi/\sqrt{15}$ and the factor is
+      $e^{2\pi/\sqrt{15}} =$ {{smallGrowth}}.
+    es: >-
+      $\alpha = 1/4$, $\beta = \sqrt{15}/4$, así que $2\pi\alpha/\beta = 2\pi/\sqrt{15}$ y el factor es
+      $e^{2\pi/\sqrt{15}} =$ {{smallGrowth}}.
+
+- id: vdp-scaled-amplitude
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      In the oscillator $\ddot x - \mu\,(1 - x^2/9)\,\dot x + x = 0$ the friction changes sign at $|x| = 3$
+      instead of 1. For small $\mu$, what is the amplitude of its limit cycle?
+    es: >-
+      En el oscilador $\ddot x - \mu\,(1 - x^2/9)\,\dot x + x = 0$ el rozamiento cambia de signo en $|x| = 3$ en
+      lugar de 1. Para $\mu$ pequeño, ¿cuál es la amplitud de su ciclo límite?
+  answer: scaledAmplitude
+  correct:
+    en: >-
+      Right. With $x = 3z$, $1 - x^2/9 = 1 - z^2$, and dividing by 3 leaves the Van der Pol equation for $z$,
+      whose cycle has amplitude 2. So $x$ reaches $3 \cdot 2 =$ {{scaledAmplitude}}: the cycle is always twice
+      as wide as the band.
+    es: >-
+      Correcto. Con $x = 3z$, $1 - x^2/9 = 1 - z^2$, y al dividir entre 3 queda la ecuación de Van der Pol para
+      $z$, cuyo ciclo tiene amplitud 2. Así que $x$ llega a $3 \cdot 2 =$ {{scaledAmplitude}}: el ciclo siempre
+      es el doble de ancho que la franja.
+  mistakes:
+    - answer: scaledAmplitudeKneeMistake
+      feedback:
+        en: >-
+          That is where the friction changes sign, the edge of the band. The cycle must also spend part of each
+          turn outside the band, losing what it gained inside, so it reaches further.
+        es: >-
+          Ahí es donde el rozamiento cambia de signo, el borde de la franja. El ciclo también debe pasar parte de
+          cada vuelta fuera de la franja, perdiendo lo que ganó dentro, así que llega más lejos.
+    - answer: scaledAmplitudeVdpMistake
+      feedback:
+        en: >-
+          That is the amplitude for a band of half-width 1. Here the band is three times wider; write $x = 3z$ and
+          the equation for $z$ is the Van der Pol equation.
+        es: >-
+          Esa es la amplitud para una franja de semiancho 1. Aquí la franja es tres veces más ancha; escribe
+          $x = 3z$ y la ecuación para $z$ es la de Van der Pol.
+  hint:
+    en: Write $x = 3z$ and look at the equation for $z$.
+    es: Escribe $x = 3z$ y mira la ecuación para $z$.
+  solution:
+    en: >-
+      With $x = 3z$: $3\ddot z - \mu(1 - z^2)\,3\dot z + 3z = 0$, the Van der Pol equation for $z$. Its cycle
+      reaches $z = 2$, so $x = 3 \cdot 2 =$ {{scaledAmplitude}}.
+    es: >-
+      Con $x = 3z$: $3\ddot z - \mu(1 - z^2)\,3\dot z + 3z = 0$, la ecuación de Van der Pol para $z$. Su ciclo
+      llega a $z = 2$, así que $x = 3 \cdot 2 =$ {{scaledAmplitude}}.
+
+- id: vdp-amplitude-mu
+  kind: prediction
+  type: truefalse
+  prompt:
+    en: >-
+      Raise $\mu$ from 1.5 to 4, so that the push inside the band and the braking outside it are both much
+      stronger. The amplitude of the limit cycle roughly doubles.
+    es: >-
+      Sube $\mu$ de 1,5 a 4, de modo que el empuje dentro de la franja y el frenado fuera de ella sean los dos
+      mucho más fuertes. La amplitud del ciclo límite más o menos se duplica.
+  answer: false
+  correct:
+    en: >-
+      Right. $\mu$ scales the gains and the losses together, so the balance point barely moves: at $\mu = 4$ the
+      amplitude is {{relaxAmp}}. What changes is the shape and the period, as lesson 3 shows.
+    es: >-
+      Correcto. $\mu$ escala por igual las ganancias y las pérdidas, así que el punto de equilibrio casi no se
+      mueve: con $\mu = 4$ la amplitud es {{relaxAmp}}. Lo que cambia es la forma y el periodo, como muestra la
+      lección 3.
+  incorrect:
+    en: >-
+      $\mu$ multiplies the gains inside the band and the losses outside it by the same factor, so the swing where
+      they cancel stays near 2: at $\mu = 4$ the amplitude is {{relaxAmp}}.
+    es: >-
+      $\mu$ multiplica por el mismo factor las ganancias dentro de la franja y las pérdidas fuera de ella, así que
+      la oscilación en la que se compensan se queda cerca de 2: con $\mu = 4$ la amplitud es {{relaxAmp}}.
+
+# --- Lesson 3: relaxation oscillations -----------------------------------------------------------------------
+
+- id: vdp-jump-landing
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      In the Liénard plane, the point leaves the cubic $w = x^3/3 - x$ at the knee $(1, -2/3)$ and races left at
+      $w = -2/3$. At what $x$ does it reach the cubic again?
+    es: >-
+      En el plano de Liénard, el punto deja la cúbica $w = x^3/3 - x$ en la rodilla $(1;\ -2/3)$ y corre a la
+      izquierda con $w = -2/3$. ¿En qué $x$ vuelve a alcanzar la cúbica?
+  options:
+    - text:
+        en: $x = -2$
+        es: $x = -2$
+      correct: true
+      feedback:
+        en: >-
+          Right. It needs $x^3/3 - x = -2/3$, that is $(x - 1)^2(x + 2)/3 = 0$. The double root is the knee it left,
+          so it lands at $x = -2$: the amplitude is 2.
+        es: >-
+          Correcto. Necesita $x^3/3 - x = -2/3$, es decir $(x - 1)^2(x + 2)/3 = 0$. La raíz doble es la rodilla de la
+          que salió, así que llega a $x = -2$: la amplitud es 2.
+    - text:
+        en: $x = -1$
+        es: $x = -1$
+      feedback:
+        en: >-
+          That is the other knee, but it sits at $w = F(-1) = 2/3$, not $-2/3$. Racing at $w = -2/3$, the point
+          meets the cubic further left, where $F(x) = -2/3$.
+        es: >-
+          Esa es la otra rodilla, pero está en $w = F(-1) = 2/3$, no en $-2/3$. Corriendo con $w = -2/3$, el punto
+          encuentra la cúbica más a la izquierda, donde $F(x) = -2/3$.
+    - text:
+        en: $x = -\sqrt 3$
+        es: $x = -\sqrt 3$
+      feedback:
+        en: >-
+          At $x = -\sqrt 3$ the cubic crosses $w = 0$. The point keeps $w = -2/3$ during the jump, so it lands where
+          $F(x) = -2/3$.
+        es: >-
+          En $x = -\sqrt 3$ la cúbica cruza $w = 0$. El punto conserva $w = -2/3$ durante el salto, así que llega
+          donde $F(x) = -2/3$.
+    - text:
+        en: $x = 0$
+        es: $x = 0$
+      feedback:
+        en: >-
+          At $x = 0$ the cubic is at $w = 0$, above the point. Racing left at $w = -2/3$, the point passes under it
+          and meets the left branch where $F(x) = -2/3$.
+        es: >-
+          En $x = 0$ la cúbica está en $w = 0$, por encima del punto. Corriendo a la izquierda con $w = -2/3$, el
+          punto pasa por debajo y encuentra la rama izquierda donde $F(x) = -2/3$.
+
+- id: vdp-branch-time
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      For $\mu = 4$, about how long does the point take to creep down the right branch of the cubic, from $x = 2$
+      to the knee at $x = 1$?
+    es: >-
+      Para $\mu = 4$, ¿cuánto tarda aproximadamente el punto en bajar despacio por la rama derecha de la cúbica,
+      de $x = 2$ a la rodilla en $x = 1$?
+  answer: branchTime
+  correct:
+    en: >-
+      Right. $t = \mu\int_1^2 (x^2 - 1)/x\,dx = \mu(3/2 - \ln 2) =$ {{branchTime}}. Twice that, for the two
+      branches, is the large-$\mu$ estimate of the period.
+    es: >-
+      Correcto. $t = \mu\int_1^2 (x^2 - 1)/x\,dx = \mu(3/2 - \ln 2) =$ {{branchTime}}. El doble de eso, por las
+      dos ramas, es la estimación del periodo para $\mu$ grande.
+  mistakes:
+    - answer: branchTimeNoLogMistake
+      feedback:
+        en: >-
+          The logarithm is missing. $(x^2 - 1)/x = x - 1/x$, and the antiderivative of $1/x$ is $\ln x$:
+          $[x^2/2 - \ln x]_1^2 = 3/2 - \ln 2$.
+        es: >-
+          Falta el logaritmo. $(x^2 - 1)/x = x - 1/x$, y la primitiva de $1/x$ es $\ln x$:
+          $[x^2/2 - \ln x]_1^2 = 3/2 - \ln 2$.
+    - answer: branchTimeWholeMistake
+      feedback:
+        en: >-
+          That is the whole period, both branches. The question asks for one branch: half of it,
+          $\mu(3/2 - \ln 2)$.
+        es: >-
+          Ese es el periodo completo, las dos ramas. La pregunta pide una rama: la mitad,
+          $\mu(3/2 - \ln 2)$.
+    - answer: branchTimeLogSignMistake
+      feedback:
+        en: >-
+          The logarithm enters with a minus sign: $(x^2 - 1)/x = x - 1/x$, so the antiderivative is
+          $x^2/2 - \ln x$, and the result is $\mu(3/2 - \ln 2)$.
+        es: >-
+          El logaritmo entra con signo menos: $(x^2 - 1)/x = x - 1/x$, así que la primitiva es $x^2/2 - \ln x$, y
+          el resultado es $\mu(3/2 - \ln 2)$.
+  hint:
+    en: On the branch, $dt = -\mu\,(x^2 - 1)/x\;dx$. Integrate from $x = 2$ to $x = 1$.
+    es: En la rama, $dt = -\mu\,(x^2 - 1)/x\;dx$. Integra de $x = 2$ a $x = 1$.
+  solution:
+    en: >-
+      $t = \mu\int_1^2 \left(x - 1/x\right)dx = \mu\left[x^2/2 - \ln x\right]_1^2 = 4\,(3/2 - \ln 2) =$
+      {{branchTime}}.
+    es: >-
+      $t = \mu\int_1^2 \left(x - 1/x\right)dx = \mu\left[x^2/2 - \ln x\right]_1^2 = 4\,(3/2 - \ln 2) =$
+      {{branchTime}}.
+
+- id: vdp-relax-scaling
+  kind: interpretation
+  type: truefalse
+  prompt:
+    en: For large $\mu$, the period of the limit cycle grows in proportion to $\mu$, not to $\mu^2$.
+    es: Para $\mu$ grande, el periodo del ciclo límite crece en proporción a $\mu$, no a $\mu^2$.
+  answer: true
+  correct:
+    en: >-
+      Right. Each slow branch takes $\mu(3/2 - \ln 2)$, so $T \approx (3 - 2\ln 2)\mu$. The $\mu^2$ belongs to
+      the small-$\mu$ formula, which no longer holds there.
+    es: >-
+      Correcto. Cada rama lenta tarda $\mu(3/2 - \ln 2)$, así que $T \approx (3 - 2\ln 2)\mu$. El $\mu^2$ es de la
+      fórmula para $\mu$ pequeño, que ahí ya no vale.
+  incorrect:
+    en: >-
+      The $\mu^2$ comes from the small-$\mu$ formula, $2\pi(1 + \mu^2/16)$, which fails for large $\mu$. There
+      the period is set by the slow branches, each lasting $\mu(3/2 - \ln 2)$: $T \approx (3 - 2\ln 2)\mu$.
+    es: >-
+      El $\mu^2$ viene de la fórmula para $\mu$ pequeño, $2\pi(1 + \mu^2/16)$, que falla con $\mu$ grande. Ahí el
+      periodo lo fijan las ramas lentas, cada una de duración $\mu(3/2 - \ln 2)$: $T \approx (3 - 2\ln 2)\mu$.
+
+# --- Lesson 4: the laboratory (predictions before each experiment) --------------------------------------------
+
+- id: lab-vdp-inside-outside
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 1: at $\mu = 0.25$, one start is a tiny swing, $(0.1, 0)$, and the other is far
+      outside, $(3.5, 0)$. Which one gets close to the cycle first?
+    es: >-
+      Antes de hacer el experimento 1: con $\mu = 0{,}25$, un inicio es una oscilación diminuta, $(0{,}1;\ 0)$, y
+      el otro está muy afuera, $(3{,}5;\ 0)$. ¿Cuál se acerca antes al ciclo?
+  options:
+    - text:
+        en: The one outside.
+        es: El de fuera.
+      correct: true
+      feedback:
+        en: >-
+          Right. Far outside, the losses grow like $r^4$ and cut a large swing down within a turn. Near the origin,
+          the gain is proportional to the energy itself, so a tiny swing grows by a modest factor per turn and
+          needs many turns.
+        es: >-
+          Correcto. Muy afuera, las pérdidas crecen como $r^4$ y recortan una oscilación grande en una vuelta. Cerca
+          del origen, la ganancia es proporcional a la propia energía, así que una oscilación diminuta crece en un
+          factor modesto por vuelta y necesita muchas vueltas.
+    - text:
+        en: The one inside, since it starts with almost no energy to get rid of.
+        es: El de dentro, porque empieza casi sin energía de la que deshacerse.
+      feedback:
+        en: >-
+          It has no energy to lose, but it has a lot to gain, and it gains slowly: in proportion to the energy it
+          already has. The outer start sheds its excess much faster.
+        es: >-
+          No tiene energía que perder, pero tiene mucha que ganar, y la gana despacio: en proporción a la energía
+          que ya tiene. El inicio de fuera se deshace de su exceso mucho más rápido.
+    - text:
+        en: Both at the same time, since the cycle attracts equally from both sides.
+        es: Los dos a la vez, porque el ciclo atrae por igual desde ambos lados.
+      feedback:
+        en: >-
+          It attracts from both sides, but not at the same pace from every distance. The energy balance per turn,
+          $\pi\mu r^2(1 - r^2/4)$, is lopsided: large far outside, tiny near the origin.
+        es: >-
+          Atrae desde ambos lados, pero no al mismo ritmo desde cualquier distancia. El balance de energía por
+          vuelta, $\pi\mu r^2(1 - r^2/4)$, es desparejo: grande muy afuera, diminuto cerca del origen.
+
+- id: lab-vdp-harmonic
+  kind: prediction
+  type: truefalse
+  prompt:
+    en: >-
+      Before you run experiment 2: with $\mu = 0$, the two starts, $(1, 0)$ and $(2.5, 0)$, end on the same
+      closed orbit.
+    es: >-
+      Antes de hacer el experimento 2: con $\mu = 0$, los dos inicios, $(1;\ 0)$ y $(2{,}5;\ 0)$, terminan en la
+      misma órbita cerrada.
+  answer: false
+  correct:
+    en: >-
+      Right. Without friction the energy never changes, so each start stays on the circle it began on: a center,
+      with no limit cycle.
+    es: >-
+      Correcto. Sin rozamiento la energía nunca cambia, así que cada inicio se queda en la circunferencia en la
+      que empezó: un centro, sin ciclo límite.
+  incorrect:
+    en: >-
+      With $\mu = 0$, $\dot E = 0$: nothing feeds energy in or takes it out, so each start keeps the circle it
+      began on. A single attracting orbit needs $\mu > 0$.
+    es: >-
+      Con $\mu = 0$, $\dot E = 0$: nada aporta ni se lleva energía, así que cada inicio conserva la circunferencia
+      en la que empezó. Una única órbita que atraiga necesita $\mu > 0$.
+
+- id: lab-vdp-amplitude
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 3: at $\mu = 3$, twice the value of the example, about how large will the
+      amplitude of the cycle be?
+    es: >-
+      Antes de hacer el experimento 3: con $\mu = 3$, el doble del valor del ejemplo, ¿de qué tamaño será más o
+      menos la amplitud del ciclo?
+  options:
+    - text:
+        en: About 2, as for small $\mu$.
+        es: Cerca de 2, como con $\mu$ pequeño.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\mu$ scales the gains and the losses together, and for large $\mu$ the jumps land at $x = \pm 2$.
+          The amplitude stays between 2 and about 2.03 for every $\mu$.
+        es: >-
+          Correcto. $\mu$ escala juntas las ganancias y las pérdidas, y para $\mu$ grande los saltos llegan a
+          $x = \pm 2$. La amplitud se queda entre 2 y cerca de 2,03 para cualquier $\mu$.
+    - text:
+        en: About 3, growing with $\mu$.
+        es: Cerca de 3, creciendo con $\mu$.
+      feedback:
+        en: >-
+          The push grows with $\mu$, but so does the braking, by the same factor. The balance point stays near 2.
+        es: >-
+          El empuje crece con $\mu$, pero el frenado también, en el mismo factor. El punto de equilibrio se queda
+          cerca de 2.
+    - text:
+        en: About 1, the edge of the band, since the braking is stronger.
+        es: Cerca de 1, el borde de la franja, porque el frenado es más fuerte.
+      feedback:
+        en: >-
+          A cycle that never left the band would only gain energy. It must spend part of each turn outside, so it
+          reaches beyond 1: to about 2, for every $\mu$.
+        es: >-
+          Un ciclo que nunca saliera de la franja solo ganaría energía. Debe pasar parte de cada vuelta fuera, así
+          que llega más allá de 1: a cerca de 2, para cualquier $\mu$.
+
+- id: lab-vdp-small-period
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 4: at $\mu = 0.25$, how far will the measured period be from the estimate
+      $2\pi(1 + \mu^2/16)$?
+    es: >-
+      Antes de hacer el experimento 4: con $\mu = 0{,}25$, ¿qué tan lejos estará el periodo medido de la
+      estimación $2\pi(1 + \mu^2/16)$?
+  options:
+    - text:
+        en: Less than 0.1%.
+        es: Menos del 0,1 %.
+      correct: true
+      feedback:
+        en: >-
+          Right. The terms the estimate leaves out start at $\mu^4$, and $0.25^4$ is about 0.004: the difference
+          is far below 0.1%.
+        es: >-
+          Correcto. Los términos que la estimación deja fuera empiezan en $\mu^4$, y $0{,}25^4$ es cerca de 0,004:
+          la diferencia queda muy por debajo del 0,1 %.
+    - text:
+        en: About 1%.
+        es: Cerca del 1 %.
+      feedback:
+        en: >-
+          That is the difference at $\mu = 1.5$. The error grows like $\mu^4$, so at $\mu = 0.25$ it is
+          hundreds of times smaller.
+        es: >-
+          Esa es la diferencia con $\mu = 1{,}5$. El error crece como $\mu^4$, así que con $\mu = 0{,}25$ es
+          cientos de veces menor.
+    - text:
+        en: About 10%.
+        es: Cerca del 10 %.
+      feedback:
+        en: >-
+          That is the size of the difference at $\mu = 3$, where the estimate is failing. At $\mu = 0.25$ the
+          correction itself is only $\mu^2/16 \approx 0.4\%$, and the estimate gets most of it right.
+        es: >-
+          Ese es el tamaño de la diferencia con $\mu = 3$, donde la estimación está fallando. Con $\mu = 0{,}25$ la
+          corrección misma es solo $\mu^2/16 \approx 0{,}4\ \%$, y la estimación acierta casi toda.
+
+- id: lab-vdp-node
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 5: at $\mu = 2.5$, what will the origin be, and will the trajectories still end on
+      a cycle?
+    es: >-
+      Antes de hacer el experimento 5: con $\mu = 2{,}5$, ¿qué será el origen, y las trayectorias seguirán
+      terminando en un ciclo?
+  options:
+    - text:
+        en: An unstable node, and the trajectories still end on a cycle.
+        es: Un nodo inestable, y las trayectorias siguen terminando en un ciclo.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\mu^2 - 4 > 0$, so the eigenvalues are real and positive, {{nodeEig}}. That only changes how
+          the motion leaves the origin; the cycle is set far from it.
+        es: >-
+          Correcto. $\mu^2 - 4 > 0$, así que los valores propios son reales y positivos, {{nodeEig}}. Eso solo
+          cambia cómo sale el movimiento del origen; el ciclo se fija lejos de él.
+    - text:
+        en: An unstable node, and without any turning near the origin there is no cycle.
+        es: Un nodo inestable, y sin giro cerca del origen no hay ciclo.
+      feedback:
+        en: >-
+          The node only describes the motion near the origin. Farther out the friction brakes, the trajectories
+          turn, and Liénard's theorem guarantees a cycle for every $\mu > 0$.
+        es: >-
+          El nodo solo describe el movimiento cerca del origen. Más afuera el rozamiento frena, las trayectorias
+          giran, y el teorema de Liénard garantiza un ciclo para cada $\mu > 0$.
+    - text:
+        en: An unstable spiral, as at $\mu = 1.5$, with a cycle around it.
+        es: Una espiral inestable, como con $\mu = 1{,}5$, con un ciclo alrededor.
+      feedback:
+        en: >-
+          The cycle is there, but the origin has changed kind: past $\mu = 2$, $\mu^2 - 4 > 0$ and the eigenvalues
+          are real, {{nodeEig}}. It is a node.
+        es: >-
+          El ciclo está, pero el origen cambió de tipo: pasado $\mu = 2$, $\mu^2 - 4 > 0$ y los valores propios son
+          reales, {{nodeEig}}. Es un nodo.
+
+- id: lab-vdp-relaxation
+  kind: prediction
+  type: truefalse
+  prompt:
+    en: >-
+      Before you run experiment 6: at $\mu = 4$, the large-$\mu$ estimate $(3 - 2\ln 2)\mu$ will be within 5% of the
+      measured period.
+    es: >-
+      Antes de hacer el experimento 6: con $\mu = 4$, la estimación para $\mu$ grande, $(3 - 2\ln 2)\mu$, quedará a
+      menos del 5 % del periodo medido.
+  answer: false
+  correct:
+    en: >-
+      Right. $\mu = 4$ is not large enough: the time spent rounding the knees and jumping is still a large part of
+      the period, and the estimate misses it.
+    es: >-
+      Correcto. $\mu = 4$ no es lo bastante grande: el tiempo que se pasa doblando las rodillas y saltando sigue
+      siendo una parte grande del periodo, y la estimación no lo cuenta.
+  incorrect:
+    en: >-
+      The estimate counts only the slow branches. At $\mu = 4$, rounding the knees and jumping still take a large
+      part of the period, so the estimate is far too short.
+    es: >-
+      La estimación cuenta solo las ramas lentas. Con $\mu = 4$, doblar las rodillas y saltar todavía ocupan una
+      parte grande del periodo, así que la estimación se queda muy corta.
+
+# --- Final assessment --------------------------------------------------------------------------------------------
+
+- id: final-vdp-cycle
+  final: true
+  kind: graph
+  type: choice
+  figure: quiz-cycle
+  prompt:
+    en: Which phase portrait shows a limit cycle?
+    es: ¿Qué retrato de fase muestra un ciclo límite?
+  options:
+    - text:
+        en: B
+        es: B
+      correct: true
+      feedback:
+        en: >-
+          Right. In B one closed orbit is isolated: the trajectory inside spirals out onto it and the one outside
+          spirals in. That is a limit cycle.
+        es: >-
+          Correcto. En B una órbita cerrada está aislada: la trayectoria de dentro se abre en espiral hasta ella y
+          la de fuera se cierra sobre ella. Eso es un ciclo límite.
+    - text:
+        en: A
+        es: A
+      feedback:
+        en: >-
+          The circles of A are closed orbits, but they come in a family, one inside another, as in a center. None
+          is isolated, so none is a limit cycle.
+        es: >-
+          Las circunferencias de A son órbitas cerradas, pero vienen en una familia, una dentro de otra, como en un
+          centro. Ninguna está aislada, así que ninguna es un ciclo límite.
+    - text:
+        en: Both
+        es: Las dos
+      feedback:
+        en: >-
+          Only B. Closed orbits are not enough: a limit cycle must be isolated, with neighbors that spiral toward it
+          or away from it. In A every neighbor of a circle is another circle.
+        es: >-
+          Solo B. No basta con órbitas cerradas: un ciclo límite debe estar aislado, con vecinas que giren en
+          espiral hacia él o alejándose de él. En A toda vecina de una circunferencia es otra circunferencia.
+
+- id: final-vdp-energy
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      With $\mu = 2$, the oscillator passes $(x, y) = (0.5, -2)$, moving left. At what rate is its energy
+      changing?
+    es: >-
+      Con $\mu = 2$, el oscilador pasa por $(x, y) = (0{,}5;\ -2)$, moviéndose hacia la izquierda. ¿A qué ritmo
+      cambia su energía?
+  answer: finalEnergy
+  correct:
+    en: >-
+      Right. $\dot E = \mu(1 - x^2)y^2 = 2 \cdot 0.75 \cdot 4 =$ {{finalEnergy}}. Inside the band the energy comes
+      in, whichever way the oscillator moves.
+    es: >-
+      Correcto. $\dot E = \mu(1 - x^2)y^2 = 2 \cdot 0{,}75 \cdot 4 =$ {{finalEnergy}}. Dentro de la franja la
+      energía entra, se mueva hacia donde se mueva el oscilador.
+  mistakes:
+    - answer: finalEnergyNoSquareMistake
+      feedback:
+        en: >-
+          You multiplied by $y$ instead of $y^2$. The rate is force times velocity, $\mu(1 - x^2)y \cdot y$, so
+          the sign of $y$ drops out.
+        es: >-
+          Multiplicaste por $y$ en lugar de $y^2$. El ritmo es fuerza por velocidad, $\mu(1 - x^2)y \cdot y$, así
+          que el signo de $y$ desaparece.
+    - answer: finalEnergySignMistake
+      feedback:
+        en: >-
+          At $x = 0.5$, inside the band, $1 - x^2 = 0.75$ is positive and $y^2$ is too: the energy comes in, so
+          $\dot E > 0$. The direction of motion does not change that.
+        es: >-
+          En $x = 0{,}5$, dentro de la franja, $1 - x^2 = 0{,}75$ es positivo, y también $y^2$: la energía entra,
+          así que $\dot E > 0$. La dirección del movimiento no cambia eso.
+  hint:
+    en: Use $\dot E = \mu(1 - x^2)\,y^2$.
+    es: Usa $\dot E = \mu(1 - x^2)\,y^2$.
+  solution:
+    en: >-
+      $\dot E = 2 \cdot (1 - 0.25) \cdot (-2)^2 = 2 \cdot 0.75 \cdot 4 =$ {{finalEnergy}}.
+    es: >-
+      $\dot E = 2 \cdot (1 - 0{,}25) \cdot (-2)^2 = 2 \cdot 0{,}75 \cdot 4 =$ {{finalEnergy}}.
+
+- id: final-vdp-origin
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: For $\mu = 1$, what kind of equilibrium is the origin?
+    es: Para $\mu = 1$, ¿qué tipo de equilibrio es el origen?
+  options:
+    - text:
+        en: An unstable spiral.
+        es: Una espiral inestable.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\tau = 1$ and $\Delta = 1$, so $\tau^2 - 4\Delta = -3 < 0$: the eigenvalues $(1 \pm i\sqrt 3)/2$
+          are complex with a positive real part.
+        es: >-
+          Correcto. $\tau = 1$ y $\Delta = 1$, así que $\tau^2 - 4\Delta = -3 < 0$: los valores propios
+          $(1 \pm i\sqrt 3)/2$ son complejos, con parte real positiva.
+    - text:
+        en: A stable spiral.
+        es: Una espiral estable.
+      feedback:
+        en: >-
+          It is a spiral, but the trace $\tau = \mu = 1$ is positive, so the real part of the eigenvalues, $1/2$,
+          is positive too: small swings grow.
+        es: >-
+          Es una espiral, pero la traza $\tau = \mu = 1$ es positiva, así que la parte real de los valores propios,
+          $1/2$, también lo es: las oscilaciones pequeñas crecen.
+    - text:
+        en: An unstable node.
+        es: Un nodo inestable.
+      feedback:
+        en: >-
+          The origin is a node only from $\mu = 2$ on. At $\mu = 1$, $\mu^2 - 4 = -3$ is negative, so the
+          eigenvalues are complex and the trajectories turn.
+        es: >-
+          El origen es un nodo solo desde $\mu = 2$. Con $\mu = 1$, $\mu^2 - 4 = -3$ es negativo, así que los
+          valores propios son complejos y las trayectorias giran.
+    - text:
+        en: A center.
+        es: Un centro.
+      feedback:
+        en: >-
+          Only at $\mu = 0$. For $\mu = 1$ the trace is 1, not 0, so the eigenvalues have a positive real part and
+          small swings grow.
+        es: >-
+          Solo con $\mu = 0$. Para $\mu = 1$ la traza es 1, no 0, así que los valores propios tienen parte real
+          positiva y las oscilaciones pequeñas crecen.
+
+- id: final-vdp-small-amplitude
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: >-
+      For small $\mu$, the limit cycle is close to a circle of radius 2, whatever the exact value of $\mu$.
+    es: >-
+      Para $\mu$ pequeño, el ciclo límite es casi una circunferencia de radio 2, sea cual sea el valor exacto de
+      $\mu$.
+  answer: true
+  correct:
+    en: >-
+      Right. The energy gained per turn, $\pi\mu r^2(1 - r^2/4)$, vanishes at $r = 2$ for every $\mu$: $\mu$ only
+      sets how fast the trajectories approach it.
+    es: >-
+      Correcto. La energía ganada por vuelta, $\pi\mu r^2(1 - r^2/4)$, se anula en $r = 2$ para cualquier $\mu$:
+      $\mu$ solo fija lo rápido que las trayectorias se le acercan.
+  incorrect:
+    en: >-
+      The averaged balance, $\pi\mu r^2(1 - r^2/4)$, has $\mu$ as a common factor, so it vanishes at $r = 2$
+      whatever $\mu$ is. The radius does not depend on $\mu$.
+    es: >-
+      El balance promediado, $\pi\mu r^2(1 - r^2/4)$, tiene a $\mu$ como factor común, así que se anula en $r = 2$
+      sea cual sea $\mu$. El radio no depende de $\mu$.
+
+- id: final-vdp-relax
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: Estimate the period of the limit cycle for $\mu = 8$ with the large-$\mu$ formula.
+    es: Estima el periodo del ciclo límite para $\mu = 8$ con la fórmula para $\mu$ grande.
+  answer: finalRelax
+  correct:
+    en: >-
+      Right. $T \approx (3 - 2\ln 2) \cdot 8 =$ {{finalRelax}}. The measured period is somewhat longer, because the
+      estimate leaves out the knees and the jumps.
+    es: >-
+      Correcto. $T \approx (3 - 2\ln 2) \cdot 8 =$ {{finalRelax}}. El periodo medido es algo más largo, porque la
+      estimación deja fuera las rodillas y los saltos.
+  mistakes:
+    - answer: finalRelaxBranchMistake
+      feedback:
+        en: >-
+          That is one slow branch, $\mu(3/2 - \ln 2)$. A turn has two, one on each side, so the period is twice
+          that.
+        es: >-
+          Esa es una rama lenta, $\mu(3/2 - \ln 2)$. Una vuelta tiene dos, una a cada lado, así que el periodo es
+          el doble.
+    - answer: finalRelaxNoLogMistake
+      feedback:
+        en: >-
+          The $-2\ln 2$ is missing. Each branch takes $\mu(3/2 - \ln 2)$, so the two take $(3 - 2\ln 2)\mu$.
+        es: >-
+          Falta el $-2\ln 2$. Cada rama tarda $\mu(3/2 - \ln 2)$, así que las dos tardan $(3 - 2\ln 2)\mu$.
+  hint:
+    en: For large $\mu$, $T \approx (3 - 2\ln 2)\,\mu$.
+    es: Para $\mu$ grande, $T \approx (3 - 2\ln 2)\,\mu$.
+  solution:
+    en: >-
+      $T \approx (3 - 2\ln 2)\,\mu = (3 - 2\ln 2) \cdot 8 =$ {{finalRelax}}.
+    es: >-
+      $T \approx (3 - 2\ln 2)\,\mu = (3 - 2\ln 2) \cdot 8 =$ {{finalRelax}}.
+
+- id: final-vdp-linear
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: >-
+      A linear system $\dot u = Au$ whose eigenvalues are $\pm i\beta$ has a limit cycle.
+    es: >-
+      Un sistema lineal $\dot u = Au$ cuyos valores propios son $\pm i\beta$ tiene un ciclo límite.
+  answer: false
+  correct:
+    en: >-
+      Right. It is a center: every trajectory is a closed ellipse, and $c\,u(t)$ is a closed orbit whenever
+      $u(t)$ is. The closed orbits come in a family, and none is isolated.
+    es: >-
+      Correcto. Es un centro: cada trayectoria es una elipse cerrada, y $c\,u(t)$ es una órbita cerrada siempre
+      que $u(t)$ lo sea. Las órbitas cerradas vienen en una familia, y ninguna está aislada.
+  incorrect:
+    en: >-
+      It has closed orbits, but they come in a family: if $u(t)$ is one, so is $c\,u(t)$ for every $c$. A limit
+      cycle must be isolated, which takes a nonlinear term.
+    es: >-
+      Tiene órbitas cerradas, pero vienen en una familia: si $u(t)$ es una, también lo es $c\,u(t)$ para cualquier
+      $c$. Un ciclo límite debe estar aislado, y eso requiere un término no lineal.
+
+- id: final-vdp-shape
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      On the limit cycle, the plot of $x$ against time shows long slow drifts broken by sudden jumps between
+      about $+2$ and $-2$. What does that say about $\mu$?
+    es: >-
+      Sobre el ciclo límite, la gráfica de $x$ en función del tiempo muestra largas derivas lentas interrumpidas
+      por saltos bruscos entre cerca de $+2$ y $-2$. ¿Qué dice eso de $\mu$?
+  options:
+    - text:
+        en: $\mu$ is large, a relaxation oscillation.
+        es: $\mu$ es grande, una oscilación de relajación.
+      correct: true
+      feedback:
+        en: >-
+          Right. For large $\mu$ the point creeps along the branches of the cubic and jumps between them: slow
+          drifts, sudden jumps.
+        es: >-
+          Correcto. Para $\mu$ grande el punto avanza despacio por las ramas de la cúbica y salta entre ellas:
+          derivas lentas, saltos bruscos.
+    - text:
+        en: $\mu$ is small, close to 0.
+        es: $\mu$ es pequeño, cercano a 0.
+      feedback:
+        en: >-
+          For small $\mu$ the cycle is nearly a circle, and $x(t)$ is nearly a sine wave, smooth, with no jumps.
+        es: >-
+          Para $\mu$ pequeño el ciclo es casi una circunferencia, y $x(t)$ es casi una sinusoide, suave, sin saltos.
+    - text:
+        en: Nothing; the shape is the same for every $\mu$, only the period changes.
+        es: Nada; la forma es la misma para cualquier $\mu$, solo cambia el periodo.
+      feedback:
+        en: >-
+          The amplitude is about the same for every $\mu$, but the shape is not: a near sine for small $\mu$, slow
+          drifts and jumps for large $\mu$.
+        es: >-
+          La amplitud es casi la misma para cualquier $\mu$, pero la forma no: casi una sinusoide para $\mu$
+          pequeño, derivas lentas y saltos para $\mu$ grande.
+
+- id: final-vdp-double
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      For $\mu = 0.4$, a tiny swing near the origin grows like $e^{\mu t/2}$. How long does it take to double in
+      size?
+    es: >-
+      Para $\mu = 0{,}4$, una oscilación diminuta cerca del origen crece como $e^{\mu t/2}$. ¿Cuánto tarda en
+      duplicar su tamaño?
+  answer: finalDouble
+  correct:
+    en: >-
+      Right. $e^{0.2\,t} = 2$ gives $t = \ln 2/0.2 =$ {{finalDouble}}: about half a turn of the oscillator.
+    es: >-
+      Correcto. $e^{0{,}2\,t} = 2$ da $t = \ln 2/0{,}2 =$ {{finalDouble}}: cerca de media vuelta del oscilador.
+  mistakes:
+    - answer: finalDoubleNoHalfMistake
+      feedback:
+        en: >-
+          You used a rate of $\mu$. The size grows like $e^{\alpha t}$ with $\alpha = \mu/2$, the real part of the
+          eigenvalues, so the rate is 0.2.
+        es: >-
+          Usaste un ritmo de $\mu$. El tamaño crece como $e^{\alpha t}$ con $\alpha = \mu/2$, la parte real de los
+          valores propios, así que el ritmo es 0,2.
+    - answer: finalDoubleEfoldMistake
+      feedback:
+        en: >-
+          That is the time to grow by a factor $e$, $1/0.2$. To double, $e^{0.2\,t} = 2$, so $t = \ln 2/0.2$.
+        es: >-
+          Ese es el tiempo para crecer en un factor $e$, $1/0{,}2$. Para duplicarse, $e^{0{,}2\,t} = 2$, así que
+          $t = \ln 2/0{,}2$.
+  hint:
+    en: Solve $e^{\mu t/2} = 2$ for $t$.
+    es: Despeja $t$ de $e^{\mu t/2} = 2$.
+  solution:
+    en: >-
+      $e^{0.2\,t} = 2$, so $0.2\,t = \ln 2$ and $t = \ln 2/0.2 =$ {{finalDouble}}.
+    es: >-
+      $e^{0{,}2\,t} = 2$, así que $0{,}2\,t = \ln 2$ y $t = \ln 2/0{,}2 =$ {{finalDouble}}.

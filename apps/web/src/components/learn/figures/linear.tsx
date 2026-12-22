@@ -290,7 +290,7 @@ function Head({
 }
 
 /** A head on a screen polyline at fraction `at` of its points, pointing along it. */
-function headOn(
+export function headOn(
   points: readonly Pt[],
   frac: number,
   color: string,
@@ -320,7 +320,7 @@ const inWindow = (p: Plot) => (q: Vec) =>
   q[0] >= p.x[0] && q[0] <= p.x[1] && q[1] >= p.y[0] && q[1] <= p.y[1];
 
 /** A trajectory through the window: its pieces inside it, and a head on each long enough piece. */
-function Trajectory({
+export function Trajectory({
   p,
   points,
   color = C.blue,
@@ -417,7 +417,7 @@ function EigenLine({
   );
 }
 
-function Origin({ p, r = 4 }: { p: Plot; r?: number }) {
+export function Origin({ p, r = 4 }: { p: Plot; r?: number }) {
   return (
     <circle
       cx={f1(p.sx(0))}
@@ -431,7 +431,7 @@ function Origin({ p, r = 4 }: { p: Plot; r?: number }) {
 }
 
 /** Faint axes through the origin. */
-function Cross({ p }: { p: Plot }) {
+export function Cross({ p }: { p: Plot }) {
   return (
     <g stroke={C.border} strokeWidth={1}>
       <line x1={p.m.l} x2={p.w - p.m.r} y1={f1(p.sy(0))} y2={f1(p.sy(0))} />

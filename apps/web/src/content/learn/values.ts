@@ -21,7 +21,13 @@ import {
   taylorTruncationError,
   taylorValue,
   type LorenzParams,
+  largeMuPeriod,
+  measureCycle,
+  smallMuPeriod,
+  vanDerPol,
+  type VdpParams,
 } from "@phasorama/sims";
+import type { RunConfig } from "@phasorama/sim-core";
 
 /**
  * The numbers of each unit (ADR-030), computed from the same models the simulations run: lessons print them
@@ -599,10 +605,177 @@ function linearValues(decimal: "." | ","): UnitValues {
   return { text, numbers };
 }
 
+/** A preset of the Van der Pol laboratory run as the laboratory runs it, with optional changes of μ. */
+export function vdpRun(preset: string, params: Partial<VdpParams> = {}) {
+  const p = vanDerPol.presets[preset]!;
+  const config = parseRunConfig(vanDerPol, {
+    simId: vanDerPol.id,
+    simVersion: vanDerPol.version,
+    seed: 0,
+    ...p,
+    params: { ...vanDerPol.defaults, ...p.params, ...params },
+  });
+  const run = vanDerPol.simulate(config);
+  return { config, run, cycles: run.timeline.map((tl) => measureCycle(tl, config)) };
+}
+
+/**
+ * The settled cycle at any μ, the slider's range or beyond it (μ = 10 for lesson 3): from (2, 0), next to the
+ * cycle, for 100 time units, measured on the last turn. The laboratory never runs μ > 5, so this builds the run
+ * configuration itself rather than through the schema; a test checks every value against SciPy.
+ */
+export function vdpCycle(mu: number) {
+  const config: RunConfig<VdpParams> = {
+    simId: vanDerPol.id,
+    simVersion: vanDerPol.version,
+    seed: 0,
+    params: { mu },
+    initial: [[2, 0]],
+    dt: 0.002,
+    substeps: 10,
+    frames: 5000,
+  };
+  return measureCycle(vanDerPol.simulate(config).timeline[0]!, config);
+}
+
+/**
+ * The Van der Pol unit's numbers. The energy rate E' = μ(1 − x²)y², the eigenvalues (μ ± √(μ² − 4))/2 at the
+ * origin, the averaged amplitude 2 and the period estimates are worked by hand in the lessons; the periods and
+ * amplitudes the laboratory shows are measured on its runs. Wrong answers that common mistakes give are named
+ * *Mistake*.
+ */
+function vdpValues(decimal: "." | ","): UnitValues {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const list = (xs: number[], digits: number) => xs.map((x) => f(x, digits)).join(decimal === "," ? "; " : ", ");
+  const pct = (x: number, digits: number) => `${f(x * 100, digits)}${decimal === "," ? `${NBSP}%` : "%"}`;
+  const rel = (a: number, b: number) => Math.abs(a - b) / b;
+  const energyRate = (mu: number, x: number, y: number) => mu * (1 - x * x) * y * y;
+  const eig = (mu: number) => {
+    const d = mu * mu - 4;
+    return d >= 0 ? [(mu + Math.sqrt(d)) / 2, (mu - Math.sqrt(d)) / 2] : [mu / 2, Math.sqrt(-d) / 2];
+  };
+  const growthPerTurn = (mu: number) => {
+    const [a, b] = eig(mu);
+    return Math.exp((2 * Math.PI * a!) / b!);
+  };
+  const slope = 3 - 2 * Math.LN2;
+
+  // Lesson 1 and experiment 1: the weak preset, one start inside the cycle and one outside.
+  const weak = vdpRun("weak");
+  const [inner, outer] = weak.cycles;
+  // Lesson 2: the portrait preset (μ = 1.5) and the origin at μ = 3.
+  const portrait = vdpRun("portrait");
+  const muP = portrait.config.params.mu;
+  const [eRe, eIm] = eig(muP);
+  // Lesson 3 and experiment 6: the relaxation preset (μ = 4), its estimate, and μ = 5 and 10.
+  const relax = vdpRun("relaxation");
+  const muR = relax.config.params.mu;
+  const relax5 = vdpRun("relaxation", { mu: 5 });
+  const cycle10 = vdpCycle(10);
+  // Experiments 2 to 5.
+  const harmonic = vdpRun("harmonic");
+  const amp3 = vdpRun("portrait", { mu: 3 });
+  const amp5 = vdpRun("portrait", { mu: 5 });
+  const node = vdpRun("portrait", { mu: 2.5 });
+  const weak15 = vdpRun("weak", { mu: 1.5 });
+  const weak3 = vdpRun("weak", { mu: 3 });
+
+  const numbers: Record<string, number> = {
+    // Lesson 1's check: μ = 1 at (1.5, 2).
+    energyRate: energyRate(1, 1.5, 2),
+    energyRateNoSquareMistake: 1 * (1 - 1.5 * 1.5) * 2,
+    energyRateSignMistake: -energyRate(1, 1.5, 2),
+    // Lesson 2's checks: growth per turn of a small swing at μ = 0.5, and the cycle of ẍ − μ(1 − x²/9)ẋ + x = 0.
+    smallGrowth: growthPerTurn(0.5),
+    smallGrowthNoTwoPiMistake: Math.exp(eig(0.5)[0]! / eig(0.5)[1]!),
+    smallGrowthBetaOneMistake: Math.exp(2 * Math.PI * eig(0.5)[0]!),
+    scaledAmplitude: 6,
+    scaledAmplitudeKneeMistake: 3,
+    scaledAmplitudeVdpMistake: 2,
+    // Lesson 3's check: one slow branch at μ = 4.
+    branchTime: 4 * (1.5 - Math.LN2),
+    branchTimeNoLogMistake: 4 * 1.5,
+    branchTimeWholeMistake: 4 * slope,
+    branchTimeLogSignMistake: 4 * (1.5 + Math.LN2),
+    // Final assessment: μ = 2 at (0.5, −2); the relaxation estimate at μ = 8; doubling time at μ = 0.4.
+    finalEnergy: energyRate(2, 0.5, -2),
+    finalEnergyNoSquareMistake: 2 * (1 - 0.25) * -2,
+    finalEnergySignMistake: -energyRate(2, 0.5, -2),
+    finalRelax: largeMuPeriod(8),
+    finalRelaxBranchMistake: largeMuPeriod(8) / 2,
+    finalRelaxNoLogMistake: 3 * 8,
+    finalDouble: Math.LN2 / 0.2,
+    finalDoubleNoHalfMistake: Math.LN2 / 0.4,
+    finalDoubleEfoldMistake: 1 / 0.2,
+  };
+  const text: Record<string, string> = {
+    // Lesson 1.
+    rateIn: f(energyRate(1, 0.5, 1), 2),
+    rateOut: f(energyRate(1, 1.5, 1), 2),
+    energyRate: f(numbers.energyRate!, 0),
+    weakMu: f(weak.config.params.mu, 2),
+    weakOuterStart: f(weak.config.initial[1]![0]!, 1),
+    weakOuterFirst: f(outer!.peaks[0]!, 2),
+    weakInnerFirst: f(inner!.peaks[0]!, 2),
+    weakInnerAmp: f(inner!.amplitude, 3),
+    weakOuterAmp: f(outer!.amplitude, 3),
+    weakDuration: f(frameTime(weak.config, weak.config.frames), 0),
+    // The readout's "change over the last turn" of the inner start: still growing at the end of the run.
+    weakChange: `${inner!.change > 0 ? "+" : "−"}${f(Math.abs(inner!.change), 3)}`,
+    // Lesson 2.
+    portraitMu: f(muP, 1),
+    portraitEig: `${f(eRe!, 2)} ± ${f(eIm!, 2)}i`,
+    eig3: list(eig(3), 2),
+    smallGrowth: f(numbers.smallGrowth!, 2),
+    portraitAmp: f(portrait.cycles[0]!.amplitude, 3),
+    portraitPeriod: f(portrait.cycles[0]!.period, 3),
+    portraitEstimate: f(smallMuPeriod(muP), 3),
+    portraitDiff: pct(rel(smallMuPeriod(muP), portrait.cycles[0]!.period), 1),
+    weakPeriod: f(inner!.period, 3),
+    weakEstimate: f(smallMuPeriod(weak.config.params.mu), 3),
+    // Lesson 3.
+    relaxMu: f(muR, 0),
+    relaxPeriod: f(relax.cycles[0]!.period, 2),
+    relaxEstimate: f(largeMuPeriod(muR), 2),
+    relaxAmp: f(relax.cycles[0]!.amplitude, 3),
+    slope: f(slope, 3),
+    branchFactor: f(1.5 - Math.LN2, 3),
+    branchTime: f(numbers.branchTime!, 2),
+    period5: f(relax5.cycles[0]!.period, 2),
+    estimate5: f(largeMuPeriod(5), 2),
+    excess5: pct(relax5.cycles[0]!.period / largeMuPeriod(5) - 1, 0),
+    period10: f(cycle10.period, 2),
+    estimate10: f(largeMuPeriod(10), 2),
+    excess10: pct(cycle10.period / largeMuPeriod(10) - 1, 0),
+    // Laboratory.
+    harmonicAmps: list(harmonic.cycles.map((c) => c.amplitude), 3),
+    harmonicPeriod: f(harmonic.cycles[0]!.period, 3),
+    twoPi: f(2 * Math.PI, 3),
+    amp3: f(amp3.cycles[0]!.amplitude, 3),
+    amp5: f(amp5.cycles[0]!.amplitude, 3),
+    // Experiment 4 sets μ = 1.5 and then 3 on the weak preset; the differences are the readout's, |estimate − T| / T.
+    weakDiff: formatScientific(rel(smallMuPeriod(weak.config.params.mu), inner!.period), 1, decimal),
+    weakDiff15: pct(rel(smallMuPeriod(1.5), weak15.cycles[0]!.period), 1),
+    weakDiff3: pct(rel(smallMuPeriod(3), weak3.cycles[0]!.period), 0),
+    nodeEig: list(node.run.scene.equilibrium.eigenvalues.map((z) => z.re), 1),
+    nodePeriod: f(node.cycles[0]!.period, 2),
+    relaxDiff: pct(rel(largeMuPeriod(muR), relax.cycles[0]!.period), 0),
+    relaxDiff5: pct(rel(largeMuPeriod(5), relax5.cycles[0]!.period), 0),
+    // Questions.
+    scaledAmplitude: f(numbers.scaledAmplitude!, 0),
+    // Final assessment.
+    finalEnergy: f(numbers.finalEnergy!, 0),
+    finalRelax: f(numbers.finalRelax!, 2),
+    finalDouble: f(numbers.finalDouble!, 2),
+  };
+  return { text, numbers };
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
   "lorenz-attractor": lorenzValues,
   "taylor-polynomials": taylorValues,
   "linear-systems-plane": linearValues,
+  "van-der-pol": vdpValues,
 };

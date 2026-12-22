@@ -64,4 +64,13 @@ export {
   type TaylorParams,
   type TaylorScene,
 } from "./taylor";
-export { vanDerPol, type VdpParams, type VdpScene } from "./van-der-pol";
+export {
+  largeMuPeriod,
+  layout as vdpLayout,
+  measureCycle,
+  smallMuPeriod,
+  vanDerPol,
+  type CycleMeasure,
+  type VdpParams,
+  type VdpScene,
+} from "./van-der-pol";

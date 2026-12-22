@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { ellipticK, formatFixed, formatScientific } from "@phasorama/sim-core";
 import { energy, linearPlane, lorenzDerivative, lorenzJacobian, swingPeriod, taylorCoefficients } from "@phasorama/sims";
 import { createElement } from "react";
@@ -56,6 +57,7 @@ import {
   termSizes,
 } from "../src/components/learn/figures/taylor-data";
 import { at, det, eigenpairs, NODE, nodeSplit, PK_MATRIX, pkPhases, SADDLE, SPRING, springInstants, trace } from "../src/components/learn/figures/linear-data";
+import { cubic as vdpCubic, energyRate as vdpEnergyRate, gainPerTurn, lienard, limitCycle, periodCurve, settledCycle, vdpRun as vdpFigureRun } from "../src/components/learn/figures/vdp-data";
 import { LN_TARGET, UNIT_VALUES } from "../src/content/learn/values";
 import { LOCALES } from "../src/lib/learn/model";
 
@@ -95,6 +97,7 @@ describe("the figure registry", () => {
         ...UNIT_VALUES["lorenz-attractor"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["taylor-polynomials"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["linear-systems-plane"]!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES["van-der-pol"]!(DECIMAL[locale]).numbers,
       };
       for (const id of FIGURE_IDS) {
         const html = renderToStaticMarkup(createElement(FIGURES[id], { locale, numbers }));
@@ -552,5 +555,76 @@ describe("linear-systems figures agree with the lessons' equations", () => {
       expect(u[0]).toBeCloseTo(Math.exp(alpha * Math.PI), 12);
       expect(u[0]).toBeCloseTo(factor, 1);
     }
+  });
+});
+
+describe("Van der Pol figures agree with the lessons' equations", () => {
+  const fixture = JSON.parse(readFileSync(new URL("../../../science/fixtures/van-der-pol-cycle.json", import.meta.url), "utf8")) as {
+    cases: { mu: number; period: number; amplitude: number }[];
+  };
+  const reference = new Map(fixture.cases.map((c) => [c.mu, c]));
+  const { numbers } = UNIT_VALUES["van-der-pol"]!(".");
+
+  it("the drawn cycles and the period curve are SciPy's, to within 10⁻⁶", () => {
+    for (const mu of [0.25, 1, 5]) {
+      const s = settledCycle(mu);
+      const c = reference.get(mu)!;
+      expect(Math.abs(s.period - c.period) / c.period, `period, μ = ${mu}`).toBeLessThan(1e-6);
+      expect(Math.abs(s.amplitude - c.amplitude) / c.amplitude, `amplitude, μ = ${mu}`).toBeLessThan(1e-6);
+      // The drawn turn is closed and reaches the measured amplitude.
+      expect(s.points[0]).toEqual(s.points[s.points.length - 1]);
+      expect(Math.max(...s.points.map((u) => u[0]))).toBeCloseTo(s.amplitude, 3);
+    }
+    const curve = periodCurve();
+    expect(curve[0]!.period).toBeCloseTo(2 * Math.PI, 8);
+    let checked = 0;
+    for (const p of curve) {
+      const c = reference.get(p.mu);
+      if (!c) continue;
+      expect(Math.abs(p.period - c.period) / c.period, `μ = ${p.mu}`).toBeLessThan(1e-6);
+      checked++;
+    }
+    expect(checked).toBe(8);
+    for (let i = 1; i < curve.length; i++) expect(curve[i]!.period).toBeGreaterThan(curve[i - 1]!.period);
+  });
+
+  it("energy-bands: along a run, the energy changes at the rate μ(1 − x²)y²", () => {
+    const run = vdpFigureRun(1, [0.5, 1], 10, 0.001, 1);
+    const h = 0.001;
+    const E = (k: number) => (run.points[k]!.u[0] ** 2 + run.points[k]!.u[1] ** 2) / 2;
+    for (const k of [500, 2500, 7000]) expect((E(k + 1) - E(k - 1)) / (2 * h)).toBeCloseTo(vdpEnergyRate(1, run.points[k]!.u), 4);
+  });
+
+  it("energy-per-turn: the curve πr²(1 − r²/4) is the averaged integral, zero at r = 2", () => {
+    for (const r of [0.5, 1.4, 2, 3]) {
+      const avg = simpson((t) => (1 - r * r * Math.cos(t) ** 2) * r * r * Math.sin(t) ** 2, 0, 2 * Math.PI);
+      expect(gainPerTurn(r)).toBeCloseTo(avg, 10);
+    }
+    expect(gainPerTurn(2)).toBeCloseTo(0, 14);
+    expect(gainPerTurn(1.9)).toBeGreaterThan(0);
+    expect(gainPerTurn(2.1)).toBeLessThan(0);
+  });
+
+  it("lienard-plane: knees at (±1, ∓2/3), jumps that land at x = ∓2, and a μ = 5 cycle that stays close to the cubic", () => {
+    const d = (x: number) => (vdpCubic(x + 1e-6) - vdpCubic(x - 1e-6)) / 2e-6;
+    expect(d(1)).toBeCloseTo(0, 8);
+    expect(d(-1)).toBeCloseTo(0, 8);
+    const { slow, jumps } = limitCycle();
+    for (const [from, to] of jumps) {
+      expect(Math.abs(from[0])).toBe(1);
+      expect(to[1]).toBeCloseTo(from[1], 14);
+      expect(to[0]).toBe(-2 * from[0]);
+    }
+    for (const branch of slow) for (const [x, w] of branch) expect(w).toBeCloseTo(vdpCubic(x), 14);
+    // w = y/μ + F(x): on the simulated cycle w never strays far beyond the knees' ±2/3.
+    const ws = settledCycle(5).points.map((u) => lienard(5, u)[1]);
+    expect(Math.max(...ws)).toBeLessThan(1);
+    expect(Math.min(...ws)).toBeGreaterThan(-1);
+  });
+
+  it("period-growth: one slow branch takes μ(3/2 − ln 2), so the large-μ line is (3 − 2 ln 2)μ, below every measured dot", () => {
+    expect(simpson((x) => (x * x - 1) / x, 1, 2)).toBeCloseTo(1.5 - Math.LN2, 12);
+    expect(numbers.branchTime!).toBeCloseTo(4 * simpson((x) => (x * x - 1) / x, 1, 2), 10);
+    for (const p of periodCurve().filter((q) => q.mu > 0)) expect(p.period).toBeGreaterThan((3 - 2 * Math.LN2) * p.mu);
   });
 });

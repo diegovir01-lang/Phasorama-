@@ -344,11 +344,24 @@ export const CATALOG: readonly DisciplineDef[] = [
         slug: { en: "nonlinear-dynamics", es: "dinamica-no-lineal" },
         title: { en: "Nonlinear dynamical systems", es: "Sistemas dinámicos no lineales" },
         summary: { en: "Behavior no linear system can have: limit cycles, multiple equilibria, relaxation oscillations.", es: "Comportamientos que ningún sistema lineal puede tener: ciclos límite, varios equilibrios, oscilaciones de relajación." },
+        intro: {
+          en: "A linear system can only grow, decay or repeat at any size; a nonlinear one can choose. The course opens with the oscillator that settles on one swing of its own, whatever its start: the Van der Pol oscillator and its limit cycle, worked out by energy, by averaging and, when its friction is strong, by the slow-and-fast picture of relaxation oscillations.",
+          es: "Un sistema lineal solo puede crecer, decaer o repetirse a cualquier tamaño; uno no lineal puede elegir. El curso empieza con el oscilador que se asienta en una oscilación propia, sea cual sea su inicio: el oscilador de Van der Pol y su ciclo límite, resueltos con la energía, con el promedio y, cuando su rozamiento es fuerte, con la imagen lenta y rápida de las oscilaciones de relajación.",
+        },
+        objectives: [
+          { en: "Recognize behavior that only nonlinear systems have, such as an isolated closed orbit.", es: "Reconocer comportamientos que solo tienen los sistemas no lineales, como una órbita cerrada aislada." },
+          { en: "Decide the local picture near an equilibrium from its linearization.", es: "Decidir el dibujo local cerca de un equilibrio a partir de su linealización." },
+          { en: "Estimate amplitudes and periods with energy balance and averaging, and check them against a simulation.", es: "Estimar amplitudes y periodos con el balance de energía y el promedio, y comprobarlos con una simulación." },
+        ],
+        prerequisites: [
+          { en: "The phase plane and linear systems in the plane.", es: "El plano de fase y los sistemas lineales en el plano." },
+          { en: "Derivatives and integrals of elementary functions.", es: "Derivadas e integrales de funciones elementales." },
+        ],
         modules: [
           {
             id: "limit-cycles",
             title: { en: "Limit cycles", es: "Ciclos límite" },
-            units: [{ id: "van-der-pol", title: { en: "Limit cycles: the Van der Pol oscillator", es: "Ciclos límite: el oscilador de Van der Pol" }, status: "soon" }],
+            units: [{ unit: "van-der-pol" }],
           },
         ],
       },

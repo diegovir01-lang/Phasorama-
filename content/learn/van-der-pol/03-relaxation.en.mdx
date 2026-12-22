@@ -1,0 +1,116 @@
+{/* Limit cycles: the Van der Pol oscillator, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Strong friction">
+
+Lesson 2 worked with small $\mu$, where the cycle is nearly a circle. Now make the friction strong.
+
+<Simulation preset="relaxation" />
+
+In <Preset name="relaxation" />, $\mu =$ <Value of="relaxMu" />, and the start is $(0.5, 0)$. After its first turn the trajectory is already on the cycle. The amplitude is still close to 2, <Value of="relaxAmp" />, but the period is <Value of="relaxPeriod" />, far from the $2\pi(1 + \mu^2/16)$ of lesson 2. The shape has changed most of all. In the plot of $x$ against time, $x$ creeps slowly from 2 down to about 1, drops to $-2$ almost at once, creeps up to about $-1$, and jumps back to 2.
+
+<Figure id="two-shapes" caption="x against time on the limit cycle, over two periods. Left, μ = 0.25: a smooth wave between −2 and 2, nearly a sine. Right, μ = 5: long slow drifts broken by sudden jumps. The amplitude is about 2 in both; the shape and the period are not." />
+
+An oscillation that slowly builds up and then suddenly lets go is called a **relaxation oscillation**, a name Van der Pol himself gave it in 1926. To see where the slow drifts and the jumps come from, the plane $(x, y)$ is not the best one: during a jump $y = \dot x$ is huge, and the trajectory shoots off the top or the bottom of the picture.
+
+</ConceptSection>
+
+<ConceptSection title="A better plane">
+
+Liénard found a better pair of variables. Let $F(x) = x^3/3 - x$, so that $\tfrac{d}{dt}F(x) = (x^2 - 1)\,\dot x$. The two friction-and-acceleration terms of the equation are then one derivative, $\ddot x - \mu(1 - x^2)\dot x = \tfrac{d}{dt}\left(\dot x + \mu F(x)\right)$, and the equation says that this derivative equals $-x$. Call $w = \dot x/\mu + F(x)$:
+
+$$
+\begin{aligned}
+\dot x &= \mu\,\bigl(w - F(x)\bigr), \\
+\dot w &= -x/\mu , \qquad F(x) = \frac{x^3}{3} - x .
+\end{aligned}
+$$
+
+It is the same oscillator in new coordinates, and when $\mu$ is large it reads at a glance. $\dot w$ is small, of order $1/\mu$, while $\dot x$ is huge, of order $\mu$, unless $w$ is very close to $F(x)$. So the point either races horizontally, with $w$ almost fixed, or it stays on the cubic $w = F(x)$, where $\dot x$ is small, and creeps along it at the slow pace that $\dot w = -x/\mu$ sets.
+
+<Figure id="lienard-plane" caption="The Liénard plane for μ = 5. The magenta cubic w = x³/3 − x is where ẋ = 0. The orange cycle creeps down the right branch from x = 2 to the knee at (1, −2/3), jumps left at almost constant w, lands on the left branch at x = −2, creeps up to the other knee, (−1, 2/3), and jumps back. The dashed ink path is the limit μ → ∞, which the cycle approaches as μ grows." />
+
+<KnowledgeCheck id="vdp-jump-landing" />
+
+</ConceptSection>
+
+<ConceptSection title="Slow, fast, slow, fast">
+
+<WorkedExample title="One turn, piece by piece">
+
+1. On the right branch $x > 1$, so $\dot w = -x/\mu < 0$: the point creeps down the cubic until the knee at $(1, -2/3)$, where the cubic has its minimum.
+2. Past the knee the cubic turns up again, and the point, still moving down, cannot follow it. It races left at $w = -2/3$ until it meets the cubic again, where $x^3/3 - x + 2/3 = 0$.
+3. That cubic factors as $(x - 1)^2(x + 2)/3$. The double root $x = 1$ is the knee it left, so the jump lands at $x = -2$.
+4. Mirrored, the same happens on the other side: the point creeps up the left branch to $(-1, 2/3)$, races right at $w = 2/3$, and lands at $x = 2$, where the turn began.
+
+</WorkedExample>
+
+So the amplitude is 2 for large $\mu$ too, the same number as for small $\mu$, for an entirely different reason: at small $\mu$ it is where the energy balances over a turn, and at large $\mu$ it is where a jump from a knee lands.
+
+</ConceptSection>
+
+<MathematicalDerivation title="The period for large μ">
+
+<Steps>
+
+<Step n={1} title="Time along a branch">
+
+On a slow branch the point stays on the cubic, $w = F(x)$, so $\dot w = F'(x)\,\dot x = (x^2 - 1)\,\dot x$. The equations also say $\dot w = -x/\mu$. Put the two together and solve for $dt = dx/\dot x$:
+
+$$
+dt = -\mu\,\frac{x^2 - 1}{x}\,dx .
+$$
+
+</Step>
+
+<Step n={2} title="Integrate">
+
+The right branch runs from $x = 2$ down to $x = 1$, so its duration is:
+
+$$
+t_{\text{branch}} = \mu \int_1^2 \frac{x^2 - 1}{x}\,dx = \mu\left[\frac{x^2}{2} - \ln x\right]_1^2 = \mu\left(\frac{3}{2} - \ln 2\right) .
+$$
+
+</Step>
+
+<Step n={3} title="Add the pieces">
+
+The left branch takes the same time, by symmetry. The jumps cover a distance of 3 at a speed of order $\mu$, so they take a time of order $1/\mu$, which vanishes next to the branches when $\mu$ is large. Then:
+
+$$
+\hl{T \approx (3 - 2\ln 2)\,\mu} .
+$$
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<KnowledgeCheck id="vdp-branch-time" />
+
+<ConceptSection title="How good is the estimate?">
+
+Each branch takes <Value of="branchFactor" /> times $\mu$, and the slope of the estimate is $3 - 2\ln 2 =$ <Value of="slope" />: for large $\mu$, the period grows in proportion to $\mu$, not to $\mu^2$ as the small-$\mu$ formula would have it. For $\mu =$ <Value of="relaxMu" />, the estimate gives <Value of="relaxEstimate" />, against the <Value of="relaxPeriod" /> the simulation measures. The estimate is too short, because it leaves out the time the point spends rounding the knees, where it is neither creeping nor racing, and the jumps themselves.
+
+That time shrinks as $\mu$ grows, compared with the branches, but slowly: at $\mu = 5$ the measured period, <Value of="period5" />, still exceeds the estimate, <Value of="estimate5" />, by <Value of="excess5" />; at $\mu = 10$, <Value of="period10" /> against <Value of="estimate10" />, by <Value of="excess10" />.
+
+<Figure id="period-growth" caption="The period of the limit cycle against μ. The dots are measured on the simulation. The blue dashed curve, 2π(1 + μ²/16), is lesson 2's estimate: it holds for small μ and then rises too fast. The orange dotted line, (3 − 2 ln 2)μ, is this lesson's: it stays below every dot, but the dots climb almost parallel to it, and their excess, in proportion, keeps shrinking." />
+
+<KnowledgeCheck id="vdp-relax-scaling" />
+
+</ConceptSection>
+
+<ConceptSection title="Relaxation oscillations elsewhere">
+
+In 1928 Van der Pol and Jan van der Mark built a circuit that produced relaxation oscillations and proposed it as a model of the heartbeat: a slow build-up and a sudden discharge, beat after beat, with a rhythm that returns after a disturbance. In 1961 Richard FitzHugh, and Jin-ichi Nagumo the year after, turned the same picture into a model of a nerve impulse, with a cubic like $F$ and a slow recovery variable like $w$. Wherever something charges slowly and fires suddenly, a cubic and a slow variable are close at hand.
+
+</ConceptSection>
+
+<Summary>
+
+- For large $\mu$ the cycle is a relaxation oscillation: slow drifts broken by sudden jumps. Its amplitude is still about 2.
+- In the Liénard variables, $w = \dot x/\mu + F(x)$ with $F(x) = x^3/3 - x$, the point creeps along the cubic $w = F(x)$ and jumps horizontally from each knee, $(\pm 1, \mp 2/3)$, to the far branch, at $x = \mp 2$.
+- Each slow branch takes $\mu(3/2 - \ln 2)$, so the period for large $\mu$ is $T \approx (3 - 2\ln 2)\mu$: proportional to $\mu$.
+- The estimate leaves out the time spent rounding the knees, so it is too short; in proportion, the error shrinks as $\mu$ grows.
+
+</Summary>
