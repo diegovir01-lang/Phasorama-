@@ -510,10 +510,40 @@ differential equations) and *Van der Pol oscillator* (Complex systems → nonlin
   part of the motion dies fastest (the largest Re λ is most negative at p = 2√q); it is not where the mass settles
   within a tolerance soonest, which happens slightly below it. The lessons, the common mistakes and the graph's
   readout say the first.
+- **The Van der Pol unit** has five lessons, like Lorenz's and Taylor's: a self-sustained oscillation (the
+  energy balance Ė = μ(1 − x²)y² and what a limit cycle is), the limit cycle (the origin's linearization,
+  Liénard's theorem, averaging to the amplitude 2 and the Poincaré–Lindstedt period 2π(1 + μ²/16)), relaxation
+  oscillations (the Liénard plane, the jump that lands at x = −2 and the period (3 − 2 ln 2)μ), the laboratory
+  and the synthesis. It closes with the Poincaré–Bendixson theorem (no chaos in the plane) and the Hopf
+  bifurcation, and points to the Lorenz unit.
+- **Its simulation** goes from 1.0.0 to 1.1.0. `measureCycle` measures the period and the amplitude from the
+  maxima of x(t), interpolated between frames with Hermite cubics (error of order h⁴ in the frame spacing); a
+  `series` layer draws x(t) beside the plane; a `weak` preset (μ = 0.25, one start inside the cycle and one
+  outside) joins the other three; the window covers each start's first turn. With the series layer off it draws
+  exactly what 1.0.0 drew (digests pinned in a test), and the home page's hero turns it off through the Player's
+  new `initialLayers`. The laboratory's readout (`VdpReadout`) gives the eigenvalues and the kind of the origin,
+  the measured period and amplitude, the change of amplitude over the last turn, and both period estimates with
+  their difference from the measurement, |estimate − T| / T.
+- **Its reference.** A new SciPy fixture, `science/fixtures/van-der-pol-cycle.json`, holds the period and the
+  amplitude of the cycle for ten values of μ from 0.1 to 10, found by event detection at a tolerance of 10⁻¹²,
+  confirmed with Radau to 10⁻⁹, and checked against the theory: the averaging for small μ, the amplitude between
+  2 and 2.03, and T/μ falling toward 3 − 2 ln 2 from above. The simulation's measurements match it to 10⁻⁶ for
+  every μ the slider reaches (up to 5).
+- **Its figures** (`figures/vdp.tsx`, numbers from `figures/vdp-data.ts`, runs of the simulation's own
+  integrator): orange for the limit cycle, blue for the other solutions, magenta for the cubic and the map's
+  borders, ink for theory and measurements, and a grey band where the friction feeds energy in. The question
+  figure is in ink and grey; the cover is the μ = 1.5 portrait. Tests check the drawn cycles and the period
+  curve against the fixture to 10⁻⁶, the averaged integral πr²(1 − r²/4), the knees and landings, and the
+  branch time μ(3/2 − ln 2).
+- **What a lesson prints, its simulation loads.** `vdp-lessons.test.ts` checks that the μ each experiment's
+  setup opens with is the one its button loads, and that every start a lesson names beside a preset is that
+  preset's.
 
 **Consequences.**
 - The Lorenz unit's first prerequisite (`linear-systems-plane`) is now a unit that exists, and its page links to it.
 - Pro gains a unit; the free path (pendulum, linear systems, Lorenz) stays whole.
+- No unit is "coming soon" any more. The catalog's "Coming soon" section only renders when it has something
+  to show, so it is hidden; the Lorenz synthesis now names Van der Pol as a unit of its own.
 
 ## Pending decisions (yours)
 

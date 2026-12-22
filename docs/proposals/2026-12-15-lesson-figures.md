@@ -21,6 +21,7 @@ builds up to, on its front page.
 | Lorenz attractor | start A | start B | heat and temperature | equilibria, measurements and fits |
 | Taylor polynomials | the polynomials Tₙ, their error, and where the series converges (interval and disc) | Lagrange's bound | a series that diverges | the function f and its derivatives |
 | Linear systems in the plane | solutions: the followed trajectory and the others | eigen-directions, the straight-line solutions (dashed: a line of equilibria) | the borders of the trace–determinant map | the equilibrium, the field, vectors and measured quantities |
+| Van der Pol oscillator | other solutions, from inside and outside the cycle (in `period-growth`: the small-μ estimate) | the limit cycle (in `period-growth`: the large-μ estimate) | the cubic w = x³/3 − x and the borders of the trace–determinant map | the equilibrium, the limit μ → ∞, measurements; a grey band where the friction feeds energy in |
 
 Question figures use ink and grey only, so that colour never gives the answer away. The simulations keep
 their own colours, chosen per trajectory; they are a known exception, because changing them would change
@@ -116,6 +117,25 @@ checks that each matrix and start a lesson prints next to a simulation is the on
 | 5 Laboratory | What you are looking at | Which panel is which | The simulation labels its panels itself, and lessons 1–4 explain them | — | not needed |
 | 6 Synthesis | Final assessment | A portrait to match to its matrix | `quiz-saddle`, in ink and grey | Question (data) | done |
 | Unit page | — | What the unit leads to | Cover: the trace–determinant map with a small portrait in each region | Cover (data) | done |
+
+## Van der Pol oscillator (done)
+
+Every curve is a run of the simulation's own equations and integrator (`vdp-data.ts`), measured the way the
+laboratory measures it; a test checks the drawn cycles and the period curve against the SciPy fixture to 10⁻⁶,
+and another that each μ and start a lesson prints next to a simulation is the one it loads (`vdp-lessons.test.ts`).
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 A self-sustained oscillation | Where the energy comes in and goes out | That the sign of the friction depends on where the oscillator is | `energy-bands`: the band \|x\| < 1 and the μ = 0.25 cycle crossing it | Diagram (data) | done |
+| 1 | The swing that neither gains nor loses | One orbit attracting from both sides | `cycle-attracts`: μ = 1, one start inside and one outside | Data | done |
+| 2 The limit cycle | The origin pushes out | How the origin changes kind as μ grows | `origin-path`: the origin moving along Δ = 1 on the trace–determinant map | Diagram (data) | done |
+| 2 | Averaging: why the amplitude is 2 | Gains and losses per turn, and where they balance | Step 3 with `energy-per-turn` | Step (data) | done |
+| 3 Relaxation oscillations | Strong friction | How the shape changes between small and large μ | `two-shapes`: x(t) at μ = 0.25 and μ = 5 | Comparison (data) | done |
+| 3 | A better plane | Slow branches and fast jumps | `lienard-plane`: the μ = 5 cycle, the cubic, its knees and landings, and the limit μ → ∞ | Diagram (data) | done |
+| 3 | How good is the estimate? | Two estimates of the period and where each holds | `period-growth`: measured periods for μ from 0 to 5 with both estimates | Data | done |
+| 4 Laboratory | What you are looking at | Which panel is which | The simulation labels its panels itself, and lessons 1–3 explain them | — | not needed |
+| 5 Synthesis | Final assessment | A family of closed orbits against an isolated one | `quiz-cycle`, in ink and grey | Question (data) | done |
+| Unit page | — | What the unit is about | Cover: the μ = 1.5 portrait, starts inside and outside ending on the cycle | Cover (data) | done |
 
 ## Rhythm
 
