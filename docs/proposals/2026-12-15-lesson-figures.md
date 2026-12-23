@@ -141,6 +141,28 @@ next to a simulation is the one it loads.
 | 6 Synthesis | Final assessment | Which portrait is which model | `quiz-portraits`, in ink and grey | Question (data) | done |
 | Unit page | — | What the unit is about | Cover: the example's closed orbits around the equilibrium, with the nullclines | Cover (data) | done |
 
+## Driven oscillator and resonance (done)
+
+Every curve comes from the simulation's own model (`resonance-data.ts`): its exact solution, the steady swing
+plus the transient, and the steady response A(ω), φ(ω) the lessons derive. Colors: blue, the spring's motion and
+how far it swings; grey, the drive; ink (dashed), the theory; orange (dotted), the transient; magenta, power and
+envelopes; ω₀ dotted. Tests check that the drawn motion is the steady swing plus the transient, that each relative
+curve reaches Q at ω₀, that the beats' envelope gives the lesson's numbers and that the undamped maxima touch
+t/4; `resonance-lessons.test.ts` checks each ω₀, γ, F, ω and start a lesson prints next to a simulation.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 A spring pushed in rhythm | A transient and a steady swing | That the motion is a sum of two parts, one of which dies | `drive-sum`: x(t) from rest, its steady swing and its transient | Data | done |
+| 2 How far and how late | Derivation, step 2 | Amplitude and lag as the size and angle of one complex number | Step 2 with `complex-amplitude`: D in the complex plane, with ω above ω₀ in grey | Step (diagram) | done |
+| 2 | Three regimes | Which force wins below, at and above ω₀ | `three-regimes`: A(ω) above, φ(ω) below, with the three regimes named | Data | done |
+| 3 The resonance peak | The quality factor | How damping sets the height and width of the peak | `q-family`: relative amplitude for Q = 1, 2, 5 and 10, each with its own dash | Data | done |
+| 3 | Power and width | That the half-power width is γ | `half-power`: the average power, half its peak and the band between | Data | done |
+| 4 Beats and growth | Derivation "Beats", step 2 | The envelope and the beat period | Step 2 with `beats-envelope`: the beats preset with its envelope and steady swing | Step (data) | done |
+| 4 | Derivation "No damping", step 2 | Growth in a straight line, and how damping caps it | Step 2 with `linear-growth`: x(t) without damping between ±t/4, and the swing's size with γ = 0.2 | Step (data) | done |
+| 5 Laboratory | What you are looking at | Which panel is which | The simulation labels its panels itself, and lessons 1–4 explain them | — | not needed |
+| 6 Synthesis | Final assessment | Which swing is driven above ω₀ | `quiz-lags`: one spring below, at and above ω₀, with the force | Question (data) | done |
+| Unit page | — | What the unit is about | Cover: one spring's resonance curves for five dampings, with the lag | Cover (data) | done |
+
 ## Van der Pol oscillator (done)
 
 Every curve is a run of the simulation's own equations and integrator (`vdp-data.ts`), measured the way the

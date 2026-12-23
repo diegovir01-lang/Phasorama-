@@ -152,4 +152,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/lotka-volterra/06-synthesis.es.mdx"),
     },
   },
+  resonance: {
+    driving: {
+      en: () => import("../../../../../content/learn/resonance/01-driving.en.mdx"),
+      es: () => import("../../../../../content/learn/resonance/01-driving.es.mdx"),
+    },
+    "amplitude-and-lag": {
+      en: () => import("../../../../../content/learn/resonance/02-amplitude-and-lag.en.mdx"),
+      es: () => import("../../../../../content/learn/resonance/02-amplitude-and-lag.es.mdx"),
+    },
+    peak: {
+      en: () => import("../../../../../content/learn/resonance/03-peak.en.mdx"),
+      es: () => import("../../../../../content/learn/resonance/03-peak.es.mdx"),
+    },
+    "beats-and-growth": {
+      en: () => import("../../../../../content/learn/resonance/04-beats-and-growth.en.mdx"),
+      es: () => import("../../../../../content/learn/resonance/04-beats-and-growth.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/resonance/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/resonance/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/resonance/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/resonance/06-synthesis.es.mdx"),
+    },
+  },
 };

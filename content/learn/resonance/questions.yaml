@@ -1,0 +1,1267 @@
+# Driven oscillator and resonance: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. Inputs the question itself chooses (ω₀, γ, F, ω) are not results.
+
+# --- Lesson 1: a spring pushed in rhythm -----------------------------------------------------------------------
+
+- id: res-term-meaning
+  kind: concept
+  type: choice
+  prompt:
+    en: In $\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t$, which quantity is set from outside, by whatever pushes the spring?
+    es: En $\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t$, ¿qué magnitud se fija desde fuera, por lo que sea que empuja el resorte?
+  options:
+    - text:
+        en: $\omega$, the drive's angular frequency.
+        es: $\omega$, la frecuencia angular del forzamiento.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\omega$ and $F$ belong to the drive. The spring brings $\omega_0 = \sqrt{k/m}$ and $\gamma = b/m$,
+          which depend only on its stiffness, its mass and its friction.
+        es: >-
+          Correcto. $\omega$ y $F$ son del forzamiento. El resorte aporta $\omega_0 = \sqrt{k/m}$ y $\gamma = b/m$,
+          que dependen solo de su rigidez, su masa y su fricción.
+    - text:
+        en: $\omega_0$, the natural angular frequency.
+        es: $\omega_0$, la frecuencia angular natural.
+      feedback:
+        en: >-
+          $\omega_0 = \sqrt{k/m}$ belongs to the spring and its mass: it is the frequency it would swing at if left
+          alone, with no damping. The drive sets $\omega$.
+        es: >-
+          $\omega_0 = \sqrt{k/m}$ es del resorte y su masa: es la frecuencia a la que oscilaría solo, sin
+          amortiguamiento. El forzamiento fija $\omega$.
+    - text:
+        en: $\gamma$, the damping rate.
+        es: $\gamma$, la tasa de amortiguamiento.
+      feedback:
+        en: >-
+          $\gamma = b/m$ comes from the friction that slows the spring, a property of the spring and what it moves
+          through. The drive sets $\omega$ and $F$.
+        es: >-
+          $\gamma = b/m$ viene de la fricción que frena el resorte, una propiedad del resorte y de aquello en lo que
+          se mueve. El forzamiento fija $\omega$ y $F$.
+    - text:
+        en: $x$, the position.
+        es: $x$, la posición.
+      feedback:
+        en: >-
+          $x$ is the unknown, what the equation decides. The drive sets its own frequency $\omega$ and its strength
+          $F$, and the spring answers with $x(t)$.
+        es: >-
+          $x$ es la incógnita, lo que decide la ecuación. El forzamiento fija su frecuencia $\omega$ y su intensidad
+          $F$, y el resorte responde con $x(t)$.
+
+- id: res-steady-frequency
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A spring with $\omega_0 = 2$ rad/s is driven at $\omega = 1.5$ rad/s. Once the transient has died, at what
+      angular frequency does it swing?
+    es: >-
+      Un resorte con $\omega_0 = 2$ rad/s se fuerza a $\omega = 1{,}5$ rad/s. Cuando el transitorio se ha apagado, ¿a
+      qué frecuencia angular oscila?
+  options:
+    - text:
+        en: 1.5 rad/s, the drive's.
+        es: 1,5 rad/s, la del forzamiento.
+      correct: true
+      feedback:
+        en: >-
+          Right. The steady swing is $A \cos(\omega t - \varphi)$, at the drive's frequency. The spring's own
+          frequency was in the transient, which is gone.
+        es: >-
+          Correcto. La oscilación estacionaria es $A \cos(\omega t - \varphi)$, a la frecuencia del forzamiento. La
+          frecuencia propia del resorte estaba en el transitorio, que ya se fue.
+    - text:
+        en: 2 rad/s, its own.
+        es: 2 rad/s, la suya.
+      feedback:
+        en: >-
+          Its own frequency is the transient's, which dies as $e^{-\gamma t/2}$. What stays swings at the drive's
+          pace, 1.5 rad/s.
+        es: >-
+          Su propia frecuencia es la del transitorio, que se apaga como $e^{-\gamma t/2}$. Lo que queda oscila al
+          ritmo del forzamiento, 1,5 rad/s.
+    - text:
+        en: Somewhere between the two, about 1.75 rad/s.
+        es: En algún punto entre las dos, unos 1,75 rad/s.
+      feedback:
+        en: >-
+          The two frequencies do not average. While the transient lasts both are present, side by side; once it
+          dies, only the drive's is left.
+        es: >-
+          Las dos frecuencias no se promedian. Mientras dura el transitorio están las dos, una junto a la otra;
+          cuando se apaga, solo queda la del forzamiento.
+    - text:
+        en: It depends on how it was started.
+        es: Depende de cómo se inició.
+      feedback:
+        en: >-
+          The start only shapes the transient. Every start ends on the same steady swing, at the drive's frequency.
+        es: >-
+          El inicio solo da forma al transitorio. Todos los inicios terminan en la misma oscilación estacionaria, a
+          la frecuencia del forzamiento.
+
+- id: res-decay-time
+  kind: problem
+  type: numeric
+  unit: s
+  prompt:
+    en: >-
+      A driven spring has a damping rate $\gamma = 0.5$ s⁻¹ and oscillates when left alone. How long does its
+      transient take to shrink by a factor $e$?
+    es: >-
+      Un resorte forzado tiene una tasa de amortiguamiento $\gamma = 0{,}5$ s⁻¹ y oscila cuando se le deja solo.
+      ¿Cuánto tarda su transitorio en reducirse en un factor $e$?
+  answer: decayCheck
+  correct:
+    en: >-
+      Right. The transient dies as $e^{-\gamma t/2}$, so it shrinks by $e$ when $\gamma t/2 = 1$: $t = 2/\gamma =$
+      {{decayCheck}} s.
+    es: >-
+      Correcto. El transitorio se apaga como $e^{-\gamma t/2}$, así que se reduce en $e$ cuando $\gamma t/2 = 1$:
+      $t = 2/\gamma =$ {{decayCheck}} s.
+  mistakes:
+    - answer: decayCheckInverseMistake
+      feedback:
+        en: >-
+          That is $1/\gamma$. The amplitude of a damped oscillation decays at half the damping rate, $e^{-\gamma
+          t/2}$, so the time is $2/\gamma$.
+        es: >-
+          Eso es $1/\gamma$. La amplitud de una oscilación amortiguada decae a la mitad de la tasa de
+          amortiguamiento, $e^{-\gamma t/2}$, así que el tiempo es $2/\gamma$.
+    - answer: decayCheckRateMistake
+      feedback:
+        en: >-
+          That is the decay rate $\gamma/2$, in s⁻¹. The time to shrink by $e$ is its inverse.
+        es: >-
+          Esa es la tasa de decaimiento $\gamma/2$, en s⁻¹. El tiempo en reducirse en $e$ es su inversa.
+  hint:
+    en: The transient's size goes as $e^{-\gamma t/2}$. When is the exponent $-1$?
+    es: El tamaño del transitorio va como $e^{-\gamma t/2}$. ¿Cuándo vale $-1$ el exponente?
+  solution:
+    en: $\gamma t/2 = 1$ gives $t = 2/\gamma = 2/0.5 =$ {{decayCheck}} s.
+    es: $\gamma t/2 = 1$ da $t = 2/\gamma = 2/0{,}5 =$ {{decayCheck}} s.
+
+- id: res-start-matters
+  kind: interpretation
+  type: truefalse
+  prompt:
+    en: >-
+      Two identical springs under the same drive, one released at rest and one pulled far aside, end up with
+      different steady swings.
+    es: >-
+      Dos resortes iguales bajo el mismo forzamiento, uno soltado en reposo y otro estirado mucho, terminan con
+      oscilaciones estacionarias distintas.
+  answer: false
+  correct:
+    en: >-
+      Right. Their difference is a free, damped oscillation, which dies. Both end on the same swing, with the
+      same amplitude and lag.
+    es: >-
+      Correcto. Su diferencia es una oscilación libre y amortiguada, que se apaga. Las dos terminan en la misma
+      oscilación, con la misma amplitud y el mismo desfase.
+  incorrect:
+    en: >-
+      The start only sets the transient, and the transient dies as $e^{-\gamma t/2}$. The steady swing depends on
+      the spring and the drive alone, so both end on it.
+    es: >-
+      El inicio solo fija el transitorio, y el transitorio se apaga como $e^{-\gamma t/2}$. La oscilación
+      estacionaria depende solo del resorte y del forzamiento, así que los dos terminan en ella.
+
+# --- Lesson 2: how far and how late ---------------------------------------------------------------------------
+
+- id: res-amplitude
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A spring with $\omega_0 = 2$ rad/s and $\gamma = 1$ s⁻¹ is driven with $F = 3$ m/s² at $\omega = 1.5$ rad/s.
+      What is the amplitude of its steady swing?
+    es: >-
+      Un resorte con $\omega_0 = 2$ rad/s y $\gamma = 1$ s⁻¹ se fuerza con $F = 3$ m/s² a $\omega = 1{,}5$ rad/s.
+      ¿Cuál es la amplitud de su oscilación estacionaria?
+  answer: ampCheck
+  correct:
+    en: >-
+      Right. $\omega_0^2 - \omega^2 = 1.75$ and $\gamma\omega = 1.5$, so $A = 3/\sqrt{1.75^2 + 1.5^2} \approx$
+      {{ampCheck}} m.
+    es: >-
+      Correcto. $\omega_0^2 - \omega^2 = 1{,}75$ y $\gamma\omega = 1{,}5$, así que $A = 3/\sqrt{1{,}75^2 + 1{,}5^2}
+      \approx$ {{ampCheck}} m.
+  mistakes:
+    - answer: ampCheckNoDampingMistake
+      feedback:
+        en: >-
+          You left out the damping term. The denominator is $\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}$,
+          and here $\gamma\omega = 1.5$ is not small.
+        es: >-
+          Dejaste fuera el término del amortiguamiento. El denominador es $\sqrt{(\omega_0^2 - \omega^2)^2 +
+          \gamma^2\omega^2}$, y aquí $\gamma\omega = 1{,}5$ no es pequeño.
+    - answer: ampCheckNoRootMistake
+      feedback:
+        en: >-
+          You divided by the sum of the squares. The amplitude is $F$ over its square root, the modulus of $D$.
+        es: >-
+          Dividiste por la suma de los cuadrados. La amplitud es $F$ dividido por su raíz cuadrada, el módulo de
+          $D$.
+    - answer: ampCheckOmegaMistake
+      feedback:
+        en: >-
+          You subtracted $\omega$ instead of $\omega^2$. The real part of $D$ is $\omega_0^2 - \omega^2 = 4 - 2.25$.
+        es: >-
+          Restaste $\omega$ en lugar de $\omega^2$. La parte real de $D$ es $\omega_0^2 - \omega^2 = 4 - 2{,}25$.
+  hint:
+    en: Use $A = F/\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}$.
+    es: Usa $A = F/\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}$.
+  solution:
+    en: >-
+      $\omega_0^2 - \omega^2 = 4 - 2.25 = 1.75$, $\gamma\omega = 1.5$, so $A = 3/\sqrt{3.0625 + 2.25} = 3/\sqrt{5.3125}
+      \approx$ {{ampCheck}} m.
+    es: >-
+      $\omega_0^2 - \omega^2 = 4 - 2{,}25 = 1{,}75$, $\gamma\omega = 1{,}5$, así que $A = 3/\sqrt{3{,}0625 + 2{,}25} =
+      3/\sqrt{5{,}3125} \approx$ {{ampCheck}} m.
+
+- id: res-fast-phase
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      A lightly damped spring is driven at five times its natural frequency. How does its steady swing compare
+      with the force?
+    es: >-
+      Un resorte poco amortiguado se fuerza a cinco veces su frecuencia natural. ¿Cómo es su oscilación
+      estacionaria comparada con la fuerza?
+  options:
+    - text:
+        en: Small, and almost opposite to it.
+        es: Pequeña, y casi al revés que ella.
+      correct: true
+      feedback:
+        en: >-
+          Right. Far above $\omega_0$, $D \approx -\omega^2$: the inertia dominates, $A \approx F/\omega^2$ is small,
+          and the lag is close to $180°$.
+        es: >-
+          Correcto. Muy por encima de $\omega_0$, $D \approx -\omega^2$: domina la inercia, $A \approx F/\omega^2$ es
+          pequeña y el desfase está cerca de $180°$.
+    - text:
+        en: Small, and in step with it.
+        es: Pequeña, y al compás de ella.
+      feedback:
+        en: >-
+          In step is the slow-drive regime, below $\omega_0$, where the spring dominates. Far above it, the
+          inertia makes the mass move against the force.
+        es: >-
+          Al compás es el régimen del forzamiento lento, por debajo de $\omega_0$, donde domina el resorte. Muy por
+          encima, la inercia hace que la masa se mueva en contra de la fuerza.
+    - text:
+        en: Large, a quarter period behind it.
+        es: Grande, un cuarto de periodo detrás de ella.
+      feedback:
+        en: >-
+          That is resonance, at $\omega = \omega_0$. Five times faster, the swing is small, about $F/\omega^2$, and
+          nearly opposite.
+        es: >-
+          Eso es la resonancia, en $\omega = \omega_0$. Cinco veces más rápido, la oscilación es pequeña, unos
+          $F/\omega^2$, y casi al revés.
+    - text:
+        en: There is no steady swing; the spring keeps its own frequency.
+        es: No hay oscilación estacionaria; el resorte mantiene su propia frecuencia.
+      feedback:
+        en: >-
+          With damping, every drive has a steady swing at its own frequency. Far above $\omega_0$ it is small and
+          nearly opposite to the force.
+        es: >-
+          Con amortiguamiento, todo forzamiento tiene una oscilación estacionaria a su propia frecuencia. Muy por
+          encima de $\omega_0$ es pequeña y va casi al revés que la fuerza.
+
+- id: res-resonance-phase
+  kind: concept
+  type: truefalse
+  prompt:
+    en: Driven exactly at its natural frequency, a damped spring swings in step with the force.
+    es: Forzado justo en su frecuencia natural, un resorte amortiguado oscila al compás de la fuerza.
+  answer: false
+  correct:
+    en: >-
+      Right. At $\omega_0$, $D = i\gamma\omega_0$, so the lag is $90°$. What is in step with the force is the
+      velocity, a quarter period ahead of the position.
+    es: >-
+      Correcto. En $\omega_0$, $D = i\gamma\omega_0$, así que el desfase es de $90°$. Lo que va al compás de la
+      fuerza es la velocidad, un cuarto de periodo adelantada respecto a la posición.
+  incorrect:
+    en: >-
+      At $\omega_0$ the spring and the inertia cancel and $D = i\gamma\omega_0$, purely imaginary: the lag is
+      $90°$. The velocity, not the position, is in step with the force.
+    es: >-
+      En $\omega_0$ el resorte y la inercia se cancelan y $D = i\gamma\omega_0$, imaginario puro: el desfase es de
+      $90°$. La velocidad, no la posición, va al compás de la fuerza.
+
+# --- Lesson 3: the resonance peak ------------------------------------------------------------------------------
+
+- id: res-no-peak
+  kind: concept
+  type: truefalse
+  prompt:
+    en: Every damped spring, however strong its damping, has a peak in its amplitude curve somewhere above $\omega = 0$.
+    es: Todo resorte amortiguado, por fuerte que sea su amortiguamiento, tiene un pico en su curva de amplitud en algún punto por encima de $\omega = 0$.
+  answer: false
+  correct:
+    en: >-
+      Right. The peak is at $\sqrt{\omega_0^2 - \gamma^2/2}$, which exists only if $\gamma < \sqrt 2\,\omega_0$. With
+      more damping, the amplitude only falls as $\omega$ grows.
+    es: >-
+      Correcto. El pico está en $\sqrt{\omega_0^2 - \gamma^2/2}$, que solo existe si $\gamma < \sqrt 2\,\omega_0$. Con
+      más amortiguamiento, la amplitud solo baja al crecer $\omega$.
+  incorrect:
+    en: >-
+      The peak is where $\omega^2 = \omega_0^2 - \gamma^2/2$, which needs $\gamma < \sqrt 2\,\omega_0$. A heavily
+      damped spring answers most to a slow push, and less and less as the drive speeds up.
+    es: >-
+      El pico está donde $\omega^2 = \omega_0^2 - \gamma^2/2$, lo que requiere $\gamma < \sqrt 2\,\omega_0$. Un resorte
+      muy amortiguado responde más a un empujón lento, y cada vez menos a medida que el forzamiento se acelera.
+
+- id: res-double-damping
+  kind: interpretation
+  type: choice
+  prompt:
+    en: A spring is driven at its natural frequency $\omega_0$. Its damping is doubled. What happens to its steady swing?
+    es: Un resorte se fuerza en su frecuencia natural $\omega_0$. Su amortiguamiento se duplica. ¿Qué le pasa a su oscilación estacionaria?
+  options:
+    - text:
+        en: It halves.
+        es: Se reduce a la mitad.
+      correct: true
+      feedback:
+        en: >-
+          Right. At $\omega_0$ the amplitude is $F/(\gamma\omega_0)$: twice the damping, half the swing. $Q$ halves
+          too.
+        es: >-
+          Correcto. En $\omega_0$ la amplitud es $F/(\gamma\omega_0)$: el doble de amortiguamiento, la mitad de
+          oscilación. $Q$ también se reduce a la mitad.
+    - text:
+        en: It drops to a quarter.
+        es: Baja a la cuarta parte.
+      feedback:
+        en: >-
+          The amplitude at $\omega_0$ is $F/(\gamma\omega_0)$, inversely proportional to $\gamma$, not to
+          $\gamma^2$: it halves.
+        es: >-
+          La amplitud en $\omega_0$ es $F/(\gamma\omega_0)$, inversamente proporcional a $\gamma$, no a $\gamma^2$:
+          se reduce a la mitad.
+    - text:
+        en: Nothing, because at $\omega_0$ the spring and the inertia cancel.
+        es: Nada, porque en $\omega_0$ el resorte y la inercia se cancelan.
+      feedback:
+        en: >-
+          They cancel, and that is exactly why the damping is all that is left to limit the swing: $A =
+          F/(\gamma\omega_0)$.
+        es: >-
+          Se cancelan, y justo por eso el amortiguamiento es lo único que queda para limitar la oscilación: $A =
+          F/(\gamma\omega_0)$.
+    - text:
+        en: It doubles, because the damping absorbs more energy.
+        es: Se duplica, porque el amortiguamiento absorbe más energía.
+      feedback:
+        en: >-
+          Absorbing more energy means less is left in the swing. The amplitude at $\omega_0$ is $F/(\gamma\omega_0)$,
+          which falls as $\gamma$ grows.
+        es: >-
+          Absorber más energía significa que queda menos en la oscilación. La amplitud en $\omega_0$ es
+          $F/(\gamma\omega_0)$, que baja al crecer $\gamma$.
+
+- id: res-q-width
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      An oscillating circuit resonates at $\omega_0 = 1000$ rad/s, and the power it absorbs is at least half its
+      peak over a band 20 rad/s wide. What is its quality factor?
+    es: >-
+      Un circuito oscilante resuena en $\omega_0 = 1000$ rad/s, y la potencia que absorbe es al menos la mitad de
+      su pico en una banda de 20 rad/s de ancho. ¿Cuál es su factor de calidad?
+  answer: qCheck
+  correct:
+    en: >-
+      Right. The half-power width is $\gamma$, so $Q = \omega_0/\Delta\omega = 1000/20 =$ {{qCheck}}.
+    es: >-
+      Correcto. El ancho a media potencia es $\gamma$, así que $Q = \omega_0/\Delta\omega = 1000/20 =$ {{qCheck}}.
+  mistakes:
+    - answer: qCheckInvertedMistake
+      feedback:
+        en: >-
+          You divided the width by the frequency. $Q$ is large for a narrow peak: $\omega_0/\Delta\omega$.
+        es: >-
+          Dividiste el ancho por la frecuencia. $Q$ es grande para un pico estrecho: $\omega_0/\Delta\omega$.
+    - answer: qCheckHalfWidthMistake
+      feedback:
+        en: >-
+          You used half the band, 10 rad/s. The two half-power points are $\gamma$ apart, so the whole width, 20
+          rad/s, is $\gamma$.
+        es: >-
+          Usaste la mitad de la banda, 10 rad/s. Los dos puntos de media potencia están separados por $\gamma$, así
+          que todo el ancho, 20 rad/s, es $\gamma$.
+  hint:
+    en: The full width at half power equals $\gamma$, and $Q = \omega_0/\gamma$.
+    es: El ancho completo a media potencia es igual a $\gamma$, y $Q = \omega_0/\gamma$.
+  solution:
+    en: $\Delta\omega = \gamma = 20$ rad/s, so $Q = 1000/20 =$ {{qCheck}}.
+    es: $\Delta\omega = \gamma = 20$ rad/s, así que $Q = 1000/20 =$ {{qCheck}}.
+
+- id: res-power-peak
+  kind: concept
+  type: choice
+  prompt:
+    en: At which drive frequency does a damped spring take in the most average power?
+    es: ¿A qué frecuencia del forzamiento absorbe un resorte amortiguado la mayor potencia media?
+  options:
+    - text:
+        en: Exactly at $\omega_0$.
+        es: Exactamente en $\omega_0$.
+      correct: true
+      feedback:
+        en: >-
+          Right. The power, $\frac{F^2}{2}\gamma\omega^2/((\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2)$, is largest
+          when $\omega_0^2 - \omega^2 = 0$. There the velocity is in step with the force.
+        es: >-
+          Correcto. La potencia, $\frac{F^2}{2}\gamma\omega^2/((\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2)$, es
+          máxima cuando $\omega_0^2 - \omega^2 = 0$. Allí la velocidad va al compás de la fuerza.
+    - text:
+        en: At the amplitude's peak, $\sqrt{\omega_0^2 - \gamma^2/2}$.
+        es: En el pico de la amplitud, $\sqrt{\omega_0^2 - \gamma^2/2}$.
+      feedback:
+        en: >-
+          The power goes as $\omega^2 A^2$, the square of the velocity's amplitude, not of the position's. The
+          extra $\omega^2$ moves its peak up, exactly to $\omega_0$.
+        es: >-
+          La potencia va como $\omega^2 A^2$, el cuadrado de la amplitud de la velocidad, no de la posición. El
+          $\omega^2$ de más sube su pico, justo hasta $\omega_0$.
+    - text:
+        en: At a slow drive, where the spring stretches most easily.
+        es: Con un forzamiento lento, donde el resorte se estira con más facilidad.
+      feedback:
+        en: >-
+          A slow push stretches the spring, but barely moves it, so the force does almost no work. The power peaks
+          at $\omega_0$.
+        es: >-
+          Un empujón lento estira el resorte, pero apenas lo mueve, así que la fuerza casi no hace trabajo. La
+          potencia tiene su pico en $\omega_0$.
+    - text:
+        en: At the free frequency $\sqrt{\omega_0^2 - \gamma^2/4}$.
+        es: En la frecuencia libre $\sqrt{\omega_0^2 - \gamma^2/4}$.
+      feedback:
+        en: >-
+          That is how the spring swings on its own, in the transient. The steady power peaks where
+          $\omega_0^2 - \omega^2 = 0$, exactly at $\omega_0$.
+        es: >-
+          Así oscila el resorte solo, en el transitorio. La potencia estacionaria tiene su pico donde
+          $\omega_0^2 - \omega^2 = 0$, exactamente en $\omega_0$.
+
+# --- Lesson 4: beats and growth without limit ------------------------------------------------------------------
+
+- id: res-beat-period
+  kind: problem
+  type: numeric
+  unit: s
+  prompt:
+    en: >-
+      A lightly damped spring with $\omega_0 = 10$ rad/s is driven at $\omega = 9.5$ rad/s from rest. How long is
+      one beat, from one quiet moment to the next?
+    es: >-
+      Un resorte poco amortiguado con $\omega_0 = 10$ rad/s se fuerza a $\omega = 9{,}5$ rad/s desde el reposo.
+      ¿Cuánto dura una pulsación, de un momento de calma al siguiente?
+  answer: beatCheck
+  correct:
+    en: >-
+      Right. $T_{\text{beat}} = 2\pi/|\omega_0 - \omega| = 2\pi/0.5 \approx$ {{beatCheck}} s.
+    es: >-
+      Correcto. $T_{\text{pul}} = 2\pi/|\omega_0 - \omega| = 2\pi/0{,}5 \approx$ {{beatCheck}} s.
+  mistakes:
+    - answer: beatCheckSumMistake
+      feedback:
+        en: >-
+          You used the sum of the frequencies, which gives the fast oscillation inside the envelope. The beats come
+          from the difference, $|\omega_0 - \omega| = 0.5$ rad/s.
+        es: >-
+          Usaste la suma de las frecuencias, que da la oscilación rápida dentro de la envolvente. Las pulsaciones
+          vienen de la diferencia, $|\omega_0 - \omega| = 0{,}5$ rad/s.
+    - answer: beatCheckNoTwoPiMistake
+      feedback:
+        en: >-
+          You divided 1 by the angular frequency. A period is $2\pi$ divided by it.
+        es: >-
+          Dividiste 1 por la frecuencia angular. Un periodo es $2\pi$ dividido por ella.
+    - answer: beatCheckEnvelopeMistake
+      feedback:
+        en: >-
+          That is the period of $\sin((\omega_0 - \omega)t/2)$. But the swing is quiet at each of its zeros, twice
+          per period, so the beats come every $2\pi/|\omega_0 - \omega|$.
+        es: >-
+          Ese es el periodo de $\operatorname{sen}((\omega_0 - \omega)t/2)$. Pero la oscilación está en calma en cada
+          uno de sus ceros, dos veces por periodo, así que las pulsaciones llegan cada $2\pi/|\omega_0 - \omega|$.
+  hint:
+    en: The beats come at the difference of the two angular frequencies.
+    es: Las pulsaciones llegan a la diferencia de las dos frecuencias angulares.
+  solution:
+    en: $|\omega_0 - \omega| = 0.5$ rad/s, so $T_{\text{beat}} = 2\pi/0.5 \approx$ {{beatCheck}} s.
+    es: $|\omega_0 - \omega| = 0{,}5$ rad/s, así que $T_{\text{pul}} = 2\pi/0{,}5 \approx$ {{beatCheck}} s.
+
+- id: res-growth
+  kind: concept
+  type: choice
+  prompt:
+    en: An undamped spring is driven exactly at its natural frequency, from rest. How does its swing grow?
+    es: Un resorte sin amortiguamiento se fuerza justo en su frecuencia natural, desde el reposo. ¿Cómo crece su oscilación?
+  options:
+    - text:
+        en: In proportion to time, the same amount every swing.
+        es: En proporción al tiempo, lo mismo en cada oscilación.
+      correct: true
+      feedback:
+        en: >-
+          Right. $x = (F/2\omega_0)\,t \sin \omega_0 t$: each push arrives in step with the motion and adds the same
+          amount.
+        es: >-
+          Correcto. $x = (F/2\omega_0)\,t \operatorname{sen} \omega_0 t$: cada empujón llega al compás del movimiento y
+          suma lo mismo.
+    - text:
+        en: Exponentially, doubling every few swings.
+        es: Exponencialmente, duplicándose cada pocas oscilaciones.
+      feedback:
+        en: >-
+          Exponential growth would need a push proportional to the swing itself. This push has a fixed size, $F$,
+          so it adds a fixed amount: $x = (F/2\omega_0)\,t \sin \omega_0 t$.
+        es: >-
+          Un crecimiento exponencial necesitaría un empujón proporcional a la propia oscilación. Este empujón tiene
+          un tamaño fijo, $F$, así que suma una cantidad fija: $x = (F/2\omega_0)\,t \operatorname{sen} \omega_0 t$.
+    - text:
+        en: It grows, then levels off at $F/\omega_0^2$.
+        es: Crece y luego se estabiliza en $F/\omega_0^2$.
+      feedback:
+        en: >-
+          Only damping levels it off, at $F/(\gamma\omega_0)$, which is infinite when $\gamma = 0$. Without damping it
+          grows for ever, in a straight line.
+        es: >-
+          Solo el amortiguamiento la estabiliza, en $F/(\gamma\omega_0)$, que es infinito cuando $\gamma = 0$. Sin
+          amortiguamiento crece para siempre, en línea recta.
+    - text:
+        en: It does not grow; it beats.
+        es: No crece; pulsa.
+      feedback:
+        en: >-
+          Beats need two different frequencies. Exactly in tune, the beat period $2\pi/|\omega_0 - \omega|$ is
+          infinite: a single beat that grows for ever.
+        es: >-
+          Las pulsaciones necesitan dos frecuencias distintas. Justo en sintonía, el periodo $2\pi/|\omega_0 - \omega|$
+          es infinito: una sola pulsación que crece para siempre.
+
+- id: res-tacoma
+  kind: interpretation
+  type: truefalse
+  prompt:
+    en: The Tacoma Narrows bridge was destroyed in 1940 because gusts of wind pushed it at its natural frequency.
+    es: El puente de Tacoma Narrows se destruyó en 1940 porque ráfagas de viento lo empujaron a su frecuencia natural.
+  answer: false
+  correct:
+    en: >-
+      Right. The wind was steady. The twisting drew its energy from the wind through its own motion, a
+      self-excited oscillation called flutter, not a drive from outside at a fixed frequency.
+    es: >-
+      Correcto. El viento era constante. La torsión sacaba su energía del viento a través de su propio movimiento,
+      una oscilación autoexcitada llamada flameo, no un forzamiento externo a una frecuencia fija.
+  incorrect:
+    en: >-
+      A steady wind is not a periodic force, and cannot resonate with anything. The bridge's own motion changed how
+      the wind pushed on it, so each twist fed the next: flutter, a self-excited oscillation.
+    es: >-
+      Un viento constante no es una fuerza periódica y no puede entrar en resonancia con nada. El propio
+      movimiento del puente cambiaba cómo lo empujaba el viento, así que cada torsión alimentaba la siguiente:
+      flameo, una oscilación autoexcitada.
+
+# --- Lesson 5: the laboratory ----------------------------------------------------------------------------------
+
+- id: lab-res-starts
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 1: one start at rest, one pulled to 1.5 m. After the 40 s of the run, how do their
+      swings compare?
+    es: >-
+      Antes de hacer el experimento 1: un inicio en reposo y otro estirado hasta 1,5 m. Tras los 40 s de la
+      simulación, ¿cómo son sus oscilaciones?
+  options:
+    - text:
+        en: The same amplitude and the same lag.
+        es: La misma amplitud y el mismo desfase.
+      correct: true
+      feedback:
+        en: >-
+          Right: the table measures {{transMeasuredAmp}} m and {{transMeasuredPhase}}°, the theory's
+          {{exAmp}} m and {{exPhase}}°. The difference between the two starts died with the transient.
+        es: >-
+          Correcto: la tabla mide {{transMeasuredAmp}} m y {{transMeasuredPhase}}°, los {{exAmp}} m y
+          {{exPhase}}° de la teoría. La diferencia entre los dos inicios murió con el transitorio.
+    - text:
+        en: The one pulled aside swings wider.
+        es: El que se estiró oscila más.
+      feedback:
+        en: >-
+          It swings wider at first, while its transient lasts. The transient shrinks by $e$ every 5 s, and after
+          40 s both are on the same swing.
+        es: >-
+          Oscila más al principio, mientras dura su transitorio. El transitorio se reduce en $e$ cada 5 s, y tras
+          40 s los dos están en la misma oscilación.
+    - text:
+        en: The same amplitude, but different lags.
+        es: La misma amplitud, pero desfases distintos.
+      feedback:
+        en: >-
+          The lag, like the amplitude, depends only on $\omega_0$, $\gamma$ and $\omega$. Once the transients die, both
+          starts are on the very same curve.
+        es: >-
+          El desfase, como la amplitud, depende solo de $\omega_0$, $\gamma$ y $\omega$. Cuando los transitorios se
+          apagan, los dos inicios están en la misma curva.
+    - text:
+        en: They never settle; each keeps its own swing.
+        es: Nunca se estabilizan; cada uno conserva su oscilación.
+      feedback:
+        en: >-
+          With damping, the free part of each motion dies as $e^{-\gamma t/2}$. What is left is the steady swing,
+          the same for both.
+        es: >-
+          Con amortiguamiento, la parte libre de cada movimiento se apaga como $e^{-\gamma t/2}$. Lo que queda es la
+          oscilación estacionaria, la misma para los dos.
+
+- id: lab-res-lag
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 2: driven exactly at $\omega_0$, how far behind the force will the swing be once it
+      has built up?
+    es: >-
+      Antes de hacer el experimento 2: forzada justo en $\omega_0$, ¿cuánto irá la oscilación detrás de la fuerza
+      cuando haya crecido?
+  options:
+    - text:
+        en: A quarter of a period, 90°.
+        es: Un cuarto de periodo, 90°.
+      correct: true
+      feedback:
+        en: >-
+          Right: the table measures {{resMeasuredPhase}}°. At $\omega_0$, $D = i\gamma\omega_0$ is purely
+          imaginary, so the lag is exactly a quarter period.
+        es: >-
+          Correcto: la tabla mide {{resMeasuredPhase}}°. En $\omega_0$, $D = i\gamma\omega_0$ es imaginario puro,
+          así que el desfase es exactamente un cuarto de periodo.
+    - text:
+        en: Not at all; it swings in step with the force.
+        es: Nada; oscila al compás de la fuerza.
+      feedback:
+        en: >-
+          In step is the slow-drive regime. At $\omega_0$ the lag is $90°$, and it is the velocity that is in step
+          with the force.
+        es: >-
+          Al compás es el régimen del forzamiento lento. En $\omega_0$ el desfase es de $90°$, y lo que va al compás
+          de la fuerza es la velocidad.
+    - text:
+        en: Half a period, 180°.
+        es: Medio periodo, 180°.
+      feedback:
+        en: >-
+          The lag approaches $180°$ only far above $\omega_0$, where the inertia dominates. At $\omega_0$ it is
+          $90°$.
+        es: >-
+          El desfase se acerca a $180°$ solo muy por encima de $\omega_0$, donde domina la inercia. En $\omega_0$ es
+          de $90°$.
+    - text:
+        en: It depends on the damping.
+        es: Depende del amortiguamiento.
+      feedback:
+        en: >-
+          The amplitude at $\omega_0$ depends on the damping, $F/(\gamma\omega_0)$, but the lag does not: it is
+          $90°$ for any $\gamma > 0$.
+        es: >-
+          La amplitud en $\omega_0$ depende del amortiguamiento, $F/(\gamma\omega_0)$, pero el desfase no: es de
+          $90°$ para cualquier $\gamma > 0$.
+
+- id: lab-res-fast
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 3: driven at twice its natural frequency, how will the swing compare with the
+      static stretch $F/\omega_0^2$, and with the force?
+    es: >-
+      Antes de hacer el experimento 3: forzado al doble de su frecuencia natural, ¿cómo será la oscilación
+      comparada con el estiramiento estático $F/\omega_0^2$, y con la fuerza?
+  options:
+    - text:
+        en: Smaller than the static stretch, and nearly opposite to the force.
+        es: Menor que el estiramiento estático, y casi al revés que la fuerza.
+      correct: true
+      feedback:
+        en: >-
+          Right: the table measures {{fastMeasuredAmp}} m, against {{staticAmp}} m for a slow push, and a lag of
+          {{fastMeasuredPhase}}°. Above $\omega_0$ the inertia dominates.
+        es: >-
+          Correcto: la tabla mide {{fastMeasuredAmp}} m, frente a {{staticAmp}} m con un empujón lento, y un desfase
+          de {{fastMeasuredPhase}}°. Por encima de $\omega_0$ domina la inercia.
+    - text:
+        en: Larger than the static stretch, because the drive is faster.
+        es: Mayor que el estiramiento estático, porque el forzamiento es más rápido.
+      feedback:
+        en: >-
+          A faster push gives the mass less time to move. Above $\omega_0$ the swing falls below the static stretch
+          and keeps falling, about as $F/\omega^2$.
+        es: >-
+          Un empuje más rápido le da a la masa menos tiempo para moverse. Por encima de $\omega_0$ la oscilación
+          queda por debajo del estiramiento estático y sigue bajando, más o menos como $F/\omega^2$.
+    - text:
+        en: About the static stretch, in step with the force.
+        es: Más o menos el estiramiento estático, al compás de la fuerza.
+      feedback:
+        en: >-
+          That is the slow-drive regime, well below $\omega_0$. At twice $\omega_0$ the swing is a third of it, and
+          almost opposite.
+        es: >-
+          Ese es el régimen del forzamiento lento, muy por debajo de $\omega_0$. Al doble de $\omega_0$ la oscilación
+          es un tercio de él, y casi al revés.
+    - text:
+        en: Largest possible, at resonance.
+        es: La mayor posible, en resonancia.
+      feedback:
+        en: >-
+          Resonance is near $\omega_0$, not at twice it. Here the inertia dominates and the swing is small.
+        es: >-
+          La resonancia está cerca de $\omega_0$, no al doble. Aquí domina la inercia y la oscilación es pequeña.
+
+- id: lab-res-beats
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 4: $\omega_0 = 2$ rad/s, $\omega = 1.8$ rad/s, very little damping, from rest. About
+      how long will it take the swing to grow, shrink and come back to its quietest?
+    es: >-
+      Antes de hacer el experimento 4: $\omega_0 = 2$ rad/s, $\omega = 1{,}8$ rad/s, muy poco amortiguamiento, desde
+      el reposo. ¿Cuánto tardará aproximadamente la oscilación en crecer, encogerse y volver a su punto más
+      tranquilo?
+  options:
+    - text:
+        en: About 31 s, $2\pi/0.2$.
+        es: Unos 31 s, $2\pi/0{,}2$.
+      correct: true
+      feedback:
+        en: >-
+          Right: the beat period is {{beatPeriod}} s, from the difference of the two frequencies. The swing grows
+          to {{beatsMax1}} m and is quietest, {{beatsMin1}} m, around {{beatPeriod}} s.
+        es: >-
+          Correcto: el periodo de las pulsaciones es de {{beatPeriod}} s, por la diferencia entre las dos
+          frecuencias. La oscilación crece hasta {{beatsMax1}} m y está más tranquila, {{beatsMin1}} m, hacia los
+          {{beatPeriod}} s.
+    - text:
+        en: About 3.5 s, the drive's period.
+        es: Unos 3,5 s, el periodo del forzamiento.
+      feedback:
+        en: >-
+          That is how often the mass swings back and forth. The swell and fade of the whole swing is much slower,
+          set by the difference $|\omega_0 - \omega| = 0.2$ rad/s.
+        es: >-
+          Eso es cada cuánto va y viene la masa. El crecer y menguar de toda la oscilación es mucho más lento, y lo
+          fija la diferencia $|\omega_0 - \omega| = 0{,}2$ rad/s.
+    - text:
+        en: About 16 s, $\pi/0.2$.
+        es: Unos 16 s, $\pi/0{,}2$.
+      feedback:
+        en: >-
+          That is when the swing is largest, halfway through. It is quietest again after a whole beat period,
+          $2\pi/0.2$.
+        es: >-
+          Ahí es cuando la oscilación es máxima, a mitad de camino. Vuelve a estar en calma tras un periodo
+          completo de pulsación, $2\pi/0{,}2$.
+    - text:
+        en: It never shrinks; it grows steadily.
+        es: Nunca se encoge; crece de manera continua.
+      feedback:
+        en: >-
+          Steady growth needs $\omega = \omega_0$ exactly and no damping. Slightly out of tune, the drive drifts out
+          of step and takes back what it gave: the swing beats.
+        es: >-
+          Un crecimiento continuo necesita $\omega = \omega_0$ exactamente y nada de amortiguamiento. Un poco fuera
+          de sintonía, el forzamiento se desfasa y quita lo que dio: la oscilación pulsa.
+
+- id: lab-res-damping
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 5: the drive stays at $\omega_0$, and the damping doubles from 0.2 to 0.4 s⁻¹. What
+      will the steady swing be?
+    es: >-
+      Antes de hacer el experimento 5: el forzamiento sigue en $\omega_0$, y el amortiguamiento se duplica de 0,2 a
+      0,4 s⁻¹. ¿Cómo será la oscilación estacionaria?
+  options:
+    - text:
+        en: Half as large, and reached sooner.
+        es: La mitad de grande, y se alcanza antes.
+      correct: true
+      feedback:
+        en: >-
+          Right: the table measures {{damp04Amp}} m, half of {{resPresetAmp}} m. $A = F/(\gamma\omega_0)$, and the
+          transient dies twice as fast.
+        es: >-
+          Correcto: la tabla mide {{damp04Amp}} m, la mitad de {{resPresetAmp}} m. $A = F/(\gamma\omega_0)$, y el
+          transitorio se apaga el doble de rápido.
+    - text:
+        en: A quarter as large.
+        es: La cuarta parte.
+      feedback:
+        en: >-
+          The amplitude at $\omega_0$ is $F/(\gamma\omega_0)$, inversely proportional to $\gamma$: twice the damping,
+          half the swing.
+        es: >-
+          La amplitud en $\omega_0$ es $F/(\gamma\omega_0)$, inversamente proporcional a $\gamma$: el doble de
+          amortiguamiento, la mitad de oscilación.
+    - text:
+        en: Just as large, but reached sooner.
+        es: Igual de grande, pero se alcanza antes.
+      feedback:
+        en: >-
+          It is reached sooner, but at $\omega_0$ only the damping limits the swing, so more damping means a
+          smaller one: $F/(\gamma\omega_0)$.
+        es: >-
+          Se alcanza antes, pero en $\omega_0$ solo el amortiguamiento limita la oscilación, así que más
+          amortiguamiento significa una menor: $F/(\gamma\omega_0)$.
+    - text:
+        en: Half as large, and reached later.
+        es: La mitad de grande, y se alcanza después.
+      feedback:
+        en: >-
+          Half as large, yes, but the transient dies as $e^{-\gamma t/2}$: more damping makes it die sooner, not
+          later.
+        es: >-
+          La mitad, sí, pero el transitorio se apaga como $e^{-\gamma t/2}$: más amortiguamiento lo apaga antes, no
+          después.
+
+- id: lab-res-undamped
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 6: no damping at all, driven at $\omega_0$ from rest. What will the swing do over
+      the 60 s of the run?
+    es: >-
+      Antes de hacer el experimento 6: nada de amortiguamiento, forzado en $\omega_0$ desde el reposo. ¿Qué hará la
+      oscilación durante los 60 s de la simulación?
+  options:
+    - text:
+        en: Grow steadily, by the same amount every second.
+        es: Crecer de manera continua, lo mismo cada segundo.
+      correct: true
+      feedback:
+        en: >-
+          Right: its last maximum, at {{undampedLastT}} s, is {{undampedLastMax}} m, on the line $F t/(2\omega_0)$.
+          Without damping nothing stops the growth.
+        es: >-
+          Correcto: su último máximo, a los {{undampedLastT}} s, es de {{undampedLastMax}} m, sobre la recta
+          $F t/(2\omega_0)$. Sin amortiguamiento nada detiene el crecimiento.
+    - text:
+        en: Grow, then level off as in experiment 2.
+        es: Crecer y luego estabilizarse como en el experimento 2.
+      feedback:
+        en: >-
+          In experiment 2 the damping levelled it off at $F/(\gamma\omega_0)$. With $\gamma = 0$ that is infinite,
+          and the swing keeps growing.
+        es: >-
+          En el experimento 2 el amortiguamiento la estabilizaba en $F/(\gamma\omega_0)$. Con $\gamma = 0$ eso es
+          infinito, y la oscilación sigue creciendo.
+    - text:
+        en: Grow faster and faster, exponentially.
+        es: Crecer cada vez más rápido, exponencialmente.
+      feedback:
+        en: >-
+          Each push has the same size, so it adds the same amount: the envelope is a straight line,
+          $F t/(2\omega_0)$, not an exponential.
+        es: >-
+          Cada empujón tiene el mismo tamaño, así que suma lo mismo: la envolvente es una recta, $F t/(2\omega_0)$,
+          no una exponencial.
+    - text:
+        en: Beat, growing and shrinking.
+        es: Pulsar, creciendo y encogiéndose.
+      feedback:
+        en: >-
+          Beats need the drive slightly out of tune. Exactly at $\omega_0$ the beat period is infinite, and the
+          swing only grows. Set $\omega = 1.9$ afterwards to see the beats.
+        es: >-
+          Las pulsaciones necesitan un forzamiento un poco fuera de sintonía. Justo en $\omega_0$ el periodo de las
+          pulsaciones es infinito, y la oscilación solo crece. Pon $\omega = 1{,}9$ después para ver las
+          pulsaciones.
+
+# --- Final assessment ------------------------------------------------------------------------------------------
+
+- id: final-res-lags
+  final: true
+  kind: graph
+  type: choice
+  figure: quiz-lags
+  prompt:
+    en: >-
+      Each panel shows the force (gray) and the steady swing (blue) of the same spring under three drives. Which
+      one is driven well above its natural frequency?
+    es: >-
+      Cada panel muestra la fuerza (gris) y la oscilación estacionaria (azul) del mismo resorte con tres
+      forzamientos. ¿Cuál está forzado muy por encima de su frecuencia natural?
+  options:
+    - text:
+        en: C
+        es: C
+      correct: true
+      feedback:
+        en: >-
+          Right. In C the swing is small and its maxima fall at the force's minima: a lag near $180°$, where the
+          inertia dominates.
+        es: >-
+          Correcto. En C la oscilación es pequeña y sus máximos caen en los mínimos de la fuerza: un desfase cerca de
+          $180°$, donde domina la inercia.
+    - text:
+        en: A
+        es: A
+      feedback:
+        en: >-
+          In A the swing follows the force, maxima on maxima: a lag near zero, a slow drive, below $\omega_0$.
+        es: >-
+          En A la oscilación sigue a la fuerza, máximos sobre máximos: un desfase cercano a cero, un forzamiento
+          lento, por debajo de $\omega_0$.
+    - text:
+        en: B
+        es: B
+      feedback:
+        en: >-
+          In B the swing is largest and a quarter period behind the force: resonance, at $\omega_0$.
+        es: >-
+          En B la oscilación es la mayor y va un cuarto de periodo detrás de la fuerza: la resonancia, en
+          $\omega_0$.
+
+- id: final-res-amplitude
+  final: true
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A spring with $\omega_0 = 4$ rad/s and $\gamma = 0.8$ s⁻¹ is driven at its natural frequency with
+      $F = 2$ m/s². What is its steady amplitude?
+    es: >-
+      Un resorte con $\omega_0 = 4$ rad/s y $\gamma = 0{,}8$ s⁻¹ se fuerza en su frecuencia natural con
+      $F = 2$ m/s². ¿Cuál es su amplitud estacionaria?
+  answer: finalAmp
+  correct:
+    en: >-
+      Right. At $\omega_0$ only the damping is left: $A = F/(\gamma\omega_0) = 2/3.2 =$ {{finalAmp}} m.
+    es: >-
+      Correcto. En $\omega_0$ solo queda el amortiguamiento: $A = F/(\gamma\omega_0) = 2/3{,}2 =$ {{finalAmp}} m.
+  mistakes:
+    - answer: finalAmpStaticMistake
+      feedback:
+        en: >-
+          That is $F/\omega_0^2$, the stretch a slow push gives. At $\omega_0$ the spring and the inertia cancel, and
+          the swing is $Q = \omega_0/\gamma$ times larger.
+        es: >-
+          Eso es $F/\omega_0^2$, el estiramiento que da un empujón lento. En $\omega_0$ el resorte y la inercia se
+          cancelan, y la oscilación es $Q = \omega_0/\gamma$ veces mayor.
+    - answer: finalAmpNoOmegaMistake
+      feedback:
+        en: >-
+          You divided by $\gamma$ alone. At $\omega_0$, $|D| = \gamma\omega_0$, so $A = F/(\gamma\omega_0)$.
+        es: >-
+          Dividiste solo por $\gamma$. En $\omega_0$, $|D| = \gamma\omega_0$, así que $A = F/(\gamma\omega_0)$.
+    - answer: finalAmpSquareMistake
+      feedback:
+        en: >-
+          You divided by $\gamma\omega_0^2$. The damping term of $D$ is $\gamma\omega$, with $\omega$ to the first
+          power.
+        es: >-
+          Dividiste por $\gamma\omega_0^2$. El término de amortiguamiento de $D$ es $\gamma\omega$, con $\omega$ a la
+          primera potencia.
+  hint:
+    en: At $\omega = \omega_0$, $D = i\gamma\omega_0$.
+    es: En $\omega = \omega_0$, $D = i\gamma\omega_0$.
+  solution:
+    en: $A = F/(\gamma\omega_0) = 2/(0.8 \cdot 4) =$ {{finalAmp}} m.
+    es: $A = F/(\gamma\omega_0) = 2/(0{,}8 \cdot 4) =$ {{finalAmp}} m.
+
+- id: final-res-width
+  final: true
+  kind: problem
+  type: numeric
+  unit: rad/s
+  prompt:
+    en: >-
+      An oscillator has $\omega_0 = 10$ rad/s and a quality factor $Q = 20$. How wide is its half-power band?
+    es: >-
+      Un oscilador tiene $\omega_0 = 10$ rad/s y un factor de calidad $Q = 20$. ¿Qué ancho tiene su banda de media
+      potencia?
+  answer: finalWidth
+  correct:
+    en: >-
+      Right. $\Delta\omega = \gamma = \omega_0/Q = 10/20 =$ {{finalWidth}} rad/s.
+    es: >-
+      Correcto. $\Delta\omega = \gamma = \omega_0/Q = 10/20 =$ {{finalWidth}} rad/s.
+  mistakes:
+    - answer: finalWidthInvertedMistake
+      feedback:
+        en: >-
+          You divided $Q$ by $\omega_0$. The width is $\omega_0/Q$: the higher the $Q$, the narrower the band.
+        es: >-
+          Dividiste $Q$ por $\omega_0$. El ancho es $\omega_0/Q$: cuanto más alto el $Q$, más estrecha la banda.
+    - answer: finalWidthProductMistake
+      feedback:
+        en: >-
+          You multiplied. A high $Q$ means a narrow peak, so the width is $\omega_0$ divided by $Q$.
+        es: >-
+          Multiplicaste. Un $Q$ alto significa un pico estrecho, así que el ancho es $\omega_0$ dividido por $Q$.
+    - answer: finalWidthHalfMistake
+      feedback:
+        en: >-
+          That is half the band, from $\omega_0$ to one edge. The two half-power points are $\gamma = \omega_0/Q$
+          apart.
+        es: >-
+          Eso es la mitad de la banda, de $\omega_0$ a un borde. Los dos puntos de media potencia están separados por
+          $\gamma = \omega_0/Q$.
+  hint:
+    en: The half-power width equals $\gamma$, and $Q = \omega_0/\gamma$.
+    es: El ancho a media potencia es igual a $\gamma$, y $Q = \omega_0/\gamma$.
+  solution:
+    en: $\gamma = \omega_0/Q = 10/20 =$ {{finalWidth}} rad/s, and that is the width.
+    es: $\gamma = \omega_0/Q = 10/20 =$ {{finalWidth}} rad/s, y ese es el ancho.
+
+- id: final-res-phase
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: A spring is pushed back and forth very slowly, far below its natural frequency. How does it move?
+    es: Un resorte se empuja hacia un lado y otro muy despacio, muy por debajo de su frecuencia natural. ¿Cómo se mueve?
+  options:
+    - text:
+        en: It follows the force, stretched about $F/\omega_0^2$, in step.
+        es: Sigue a la fuerza, estirado unos $F/\omega_0^2$, al compás.
+      correct: true
+      feedback:
+        en: >-
+          Right. Far below $\omega_0$ the spring dominates: at each moment it holds the stretch the force would hold
+          if it were steady.
+        es: >-
+          Correcto. Muy por debajo de $\omega_0$ domina el resorte: en cada momento sostiene el estiramiento que
+          sostendría la fuerza si fuera constante.
+    - text:
+        en: It swings a quarter period behind the force.
+        es: Oscila un cuarto de periodo detrás de la fuerza.
+      feedback:
+        en: >-
+          A quarter period is the lag at $\omega_0$. Far below it the lag is close to zero.
+        es: >-
+          Un cuarto de periodo es el desfase en $\omega_0$. Muy por debajo, el desfase es casi nulo.
+    - text:
+        en: It moves opposite to the force.
+        es: Se mueve al revés que la fuerza.
+      feedback:
+        en: >-
+          Opposite is the fast-drive regime, where the inertia dominates. A slow push leaves the spring in charge.
+        es: >-
+          Al revés es el régimen del forzamiento rápido, donde domina la inercia. Un empujón lento deja al resorte al
+          mando.
+    - text:
+        en: It barely moves, because the drive is too slow to add energy.
+        es: Apenas se mueve, porque el forzamiento es demasiado lento para añadir energía.
+      feedback:
+        en: >-
+          It moves as far as the force can stretch it, $F/\omega_0^2$. What is small is the power: a slow push does
+          little work per second.
+        es: >-
+          Se mueve tanto como la fuerza puede estirarlo, $F/\omega_0^2$. Lo que es pequeño es la potencia: un empujón
+          lento hace poco trabajo por segundo.
+
+- id: final-res-start
+  final: true
+  kind: interpretation
+  type: truefalse
+  prompt:
+    en: >-
+      With damping, the amplitude a driven spring settles on depends on its natural frequency, its damping and the
+      drive, but not on how it was started.
+    es: >-
+      Con amortiguamiento, la amplitud en la que se estabiliza un resorte forzado depende de su frecuencia natural,
+      su amortiguamiento y el forzamiento, pero no de cómo se inició.
+  answer: true
+  correct:
+    en: >-
+      Right. The start only sets the transient, which dies as $e^{-\gamma t/2}$. The steady amplitude is
+      $F/\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}$, with no trace of the start.
+    es: >-
+      Correcto. El inicio solo fija el transitorio, que se apaga como $e^{-\gamma t/2}$. La amplitud estacionaria
+      es $F/\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}$, sin rastro del inicio.
+  incorrect:
+    en: >-
+      Every start ends on the same steady swing: the difference between two starts is a free, damped oscillation,
+      and it dies. Only $\omega_0$, $\gamma$, $F$ and $\omega$ enter the amplitude.
+    es: >-
+      Todos los inicios terminan en la misma oscilación estacionaria: la diferencia entre dos inicios es una
+      oscilación libre y amortiguada, y se apaga. En la amplitud solo entran $\omega_0$, $\gamma$, $F$ y $\omega$.
+
+- id: final-res-beats
+  final: true
+  kind: problem
+  type: numeric
+  unit: s
+  prompt:
+    en: >-
+      A lightly damped oscillator with $\omega_0 = 6$ rad/s is pushed from rest at $\omega = 6.3$ rad/s. How long does
+      its swing take to grow, fade and come back to its quietest?
+    es: >-
+      Un oscilador poco amortiguado con $\omega_0 = 6$ rad/s se empuja desde el reposo a $\omega = 6{,}3$ rad/s.
+      ¿Cuánto tarda su oscilación en crecer, menguar y volver a su punto más tranquilo?
+  answer: finalBeat
+  correct:
+    en: >-
+      Right. $T_{\text{beat}} = 2\pi/|\omega_0 - \omega| = 2\pi/0.3 \approx$ {{finalBeat}} s.
+    es: >-
+      Correcto. $T_{\text{pul}} = 2\pi/|\omega_0 - \omega| = 2\pi/0{,}3 \approx$ {{finalBeat}} s.
+  mistakes:
+    - answer: finalBeatNoTwoPiMistake
+      feedback:
+        en: >-
+          You divided 1 by the angular frequency difference. A period is $2\pi$ divided by it.
+        es: >-
+          Dividiste 1 por la diferencia de frecuencias angulares. Un periodo es $2\pi$ dividido por ella.
+    - answer: finalBeatSumMistake
+      feedback:
+        en: >-
+          You used the sum, which gives the fast oscillation inside the envelope. The beats come from the
+          difference, 0.3 rad/s.
+        es: >-
+          Usaste la suma, que da la oscilación rápida dentro de la envolvente. Las pulsaciones vienen de la
+          diferencia, 0,3 rad/s.
+    - answer: finalBeatEnvelopeMistake
+      feedback:
+        en: >-
+          That is the period of $\sin((\omega_0 - \omega)t/2)$. The swing is quiet at each of its zeros, twice per
+          period, so one beat lasts $2\pi/|\omega_0 - \omega|$.
+        es: >-
+          Ese es el periodo de $\operatorname{sen}((\omega_0 - \omega)t/2)$. La oscilación está en calma en cada uno
+          de sus ceros, dos veces por periodo, así que una pulsación dura $2\pi/|\omega_0 - \omega|$.
+  hint:
+    en: The beats come at the difference of the two angular frequencies.
+    es: Las pulsaciones llegan a la diferencia de las dos frecuencias angulares.
+  solution:
+    en: $|\omega_0 - \omega| = 0.3$ rad/s, so $T_{\text{beat}} = 2\pi/0.3 \approx$ {{finalBeat}} s.
+    es: $|\omega_0 - \omega| = 0{,}3$ rad/s, así que $T_{\text{pul}} = 2\pi/0{,}3 \approx$ {{finalBeat}} s.
+
+- id: final-res-power
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: In the steady state, where does the energy the drive puts in each period go?
+    es: En el régimen estacionario, ¿adónde va la energía que el forzamiento pone en cada periodo?
+  options:
+    - text:
+        en: All of it into the damping, as heat.
+        es: Toda al amortiguamiento, como calor.
+      correct: true
+      feedback:
+        en: >-
+          Right. The swing's energy is the same at the start and the end of each period, so the work in,
+          $\frac12\gamma\omega^2 A^2$ on average, equals what the damping takes out.
+        es: >-
+          Correcto. La energía de la oscilación es la misma al principio y al final de cada periodo, así que el
+          trabajo que entra, $\frac12\gamma\omega^2 A^2$ en promedio, es igual al que se lleva el amortiguamiento.
+    - text:
+        en: Into the swing, which grows a little every period.
+        es: A la oscilación, que crece un poco en cada periodo.
+      feedback:
+        en: >-
+          In the steady state the swing keeps the same size, so its energy does not grow. The energy in leaves
+          through the damping.
+        es: >-
+          En el régimen estacionario la oscilación mantiene su tamaño, así que su energía no crece. La energía que
+          entra sale por el amortiguamiento.
+    - text:
+        en: Half into the spring and half into the mass.
+        es: La mitad al resorte y la mitad a la masa.
+      feedback:
+        en: >-
+          The spring and the mass trade energy back and forth within each period, but over a whole period they keep
+          the same total. What the drive adds, the damping removes.
+        es: >-
+          El resorte y la masa se pasan la energía de uno a otra dentro de cada periodo, pero en un periodo completo
+          mantienen el mismo total. Lo que añade el forzamiento lo quita el amortiguamiento.
+    - text:
+        en: Nowhere; on average the drive does no work.
+        es: A ningún sitio; en promedio el forzamiento no hace trabajo.
+      feedback:
+        en: >-
+          With damping the lag is never 0 or 180°, so part of the velocity is in step with the force, and the
+          average work, $\frac12\gamma\omega^2 A^2$, is positive. It all goes into the damping.
+        es: >-
+          Con amortiguamiento el desfase nunca es 0 ni 180°, así que parte de la velocidad va al compás de la fuerza,
+          y el trabajo medio, $\frac12\gamma\omega^2 A^2$, es positivo. Todo va al amortiguamiento.
+
+- id: final-res-tacoma
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: What kind of oscillation destroyed the Tacoma Narrows bridge in 1940?
+    es: ¿Qué tipo de oscilación destruyó el puente de Tacoma Narrows en 1940?
+  options:
+    - text:
+        en: A self-excited one, flutter, in which the deck's own motion drew energy from a steady wind.
+        es: Una autoexcitada, el flameo, en la que el propio movimiento del tablero sacaba energía de un viento constante.
+      correct: true
+      feedback:
+        en: >-
+          Right. No periodic force was needed: the twisting changed how the wind pushed on the deck, so each twist
+          fed the next, as in Van der Pol's oscillator.
+        es: >-
+          Correcto. No hacía falta ninguna fuerza periódica: la torsión cambiaba cómo empujaba el viento al tablero,
+          así que cada torsión alimentaba a la siguiente, como en el oscilador de Van der Pol.
+    - text:
+        en: Resonance with gusts of wind that matched its natural frequency.
+        es: Resonancia con ráfagas de viento que coincidían con su frecuencia natural.
+      feedback:
+        en: >-
+          The wind that day was steady, not gusting at the bridge's frequency. The motion fed itself: flutter, a
+          self-excited oscillation.
+        es: >-
+          El viento de aquel día era constante, no soplaba a ráfagas con la frecuencia del puente. El movimiento se
+          alimentaba a sí mismo: flameo, una oscilación autoexcitada.
+    - text:
+        en: Resonance with the footsteps of people crossing it.
+        es: Resonancia con los pasos de la gente que lo cruzaba.
+      feedback:
+        en: >-
+          Footsteps were the story of the Millennium Bridge in 2000, and even there they followed the bridge's
+          motion. Tacoma Narrows was twisted by the wind, through flutter.
+        es: >-
+          Los pasos fueron la historia del Puente del Milenio en 2000, e incluso allí seguían el movimiento del
+          puente. A Tacoma Narrows lo retorció el viento, por flameo.
+    - text:
+        en: An undamped transient left over from its construction.
+        es: Un transitorio sin amortiguar que quedó de su construcción.
+      feedback:
+        en: >-
+          A real bridge has damping, so any transient dies. What grew that day drew energy from the wind through
+          the bridge's own motion: flutter.
+        es: >-
+          Un puente real tiene amortiguamiento, así que cualquier transitorio se apaga. Lo que creció aquel día
+          sacaba energía del viento a través del propio movimiento del puente: flameo.

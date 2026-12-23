@@ -1,0 +1,109 @@
+{/* Oscilador forzado y resonancia, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Dos ritmos a la vez">
+
+Con poco amortiguamiento el transitorio dura mucho, y durante un tiempo el movimiento lleva los dos ritmos: la oscilación estacionaria a la $\omega$ del forzamiento, y el transitorio a la frecuencia propia del resorte, $\omega_d \approx \omega_0$. Desde el reposo, el transitorio empieza siendo exactamente lo contrario de la oscilación estacionaria, de modo que las dos se cancelan en $t = 0$. Con casi nada de amortiguamiento, y un desfase cercano a cero por debajo de $\omega_0$, el movimiento es aproximadamente $x \approx A\,(\cos \omega t - \cos \omega_0 t)$.
+
+</ConceptSection>
+
+<MathematicalDerivation title="Pulsaciones">
+
+<Steps>
+
+<Step n={1} title="Convertir la diferencia en un producto">
+
+Con la identidad $\cos a - \cos b = 2 \operatorname{sen}\frac{b + a}{2} \operatorname{sen}\frac{b - a}{2}$:
+
+$$
+x \approx 2A \operatorname{sen}\!\left(\frac{\omega_0 - \omega}{2}\,t\right) \operatorname{sen}\!\left(\frac{\omega_0 + \omega}{2}\,t\right) .
+$$
+
+El segundo factor es una oscilación rápida al promedio de las dos frecuencias. El primero cambia despacio cuando $\omega$ está cerca de $\omega_0$: es una **envolvente** que crece y se encoge.
+
+</Step>
+
+<Step n={2} title="El periodo de las pulsaciones" figure="beats-envelope" wide>
+
+La oscilación es máxima, $2A$, cuando los dos ritmos van opuestos, y se anula cuando vuelven a ir al compás. Eso ocurre una vez cada
+
+$$
+\hl{T_{\text{pul}} = \frac{2\pi}{|\omega_0 - \omega|}} ,
+$$
+
+el **periodo de las pulsaciones**. Cuanto más cerca están las dos frecuencias, más lentas y más altas son las pulsaciones. Dos cuerdas de guitarra casi afinadas pulsan igual, y quien las afina hace las pulsaciones cada vez más lentas hasta que desaparecen.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Pulsaciones que se apagan">
+
+<Simulation preset="beats" />
+
+En <Preset name="beats" />, $\omega_0 = 2$ rad/s, $\omega = 1{,}8$ rad/s y $\gamma = 0{,}05$ s⁻¹, desde el reposo. El periodo de las pulsaciones es de <Value of="beatPeriod" /> s, y la oscilación estacionaria de <Value of="beatsAmp" /> m, así que la primera pulsación podría llegar a $2A =$ <Value of="beatsTwoA" /> m. Llega a <Value of="beatsMax1" /> m, hacia los <Value of="beatHalf" /> s, baja a <Value of="beatsMin1" /> m hacia los <Value of="beatPeriod" /> s, y la siguiente pulsación solo llega a <Value of="beatsMax2" /> m. El transitorio se apaga como $e^{-\gamma t/2}$, y las pulsaciones se apagan con él. Al final de la simulación, a los 80 s, todavía queda $e^{-2} =$ <Value of="beatsLeft" /> de él, y por eso la tabla mide <Value of="beatsEndAmp" /> m en lugar de los <Value of="beatsAmp" /> m estacionarios.
+
+<KnowledgeCheck id="res-beat-period" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="Sin amortiguamiento, justo en sintonía">
+
+<Steps>
+
+<Step n={1} title="La fórmula falla">
+
+Con $\gamma = 0$ y $\omega = \omega_0$ el denominador $D$ se anula, y $A = F/0$: no hay ninguna oscilación estacionaria. El periodo de las pulsaciones $2\pi/|\omega_0 - \omega|$ también es infinito, como si una sola pulsación creciera para siempre. Así que se prueba una oscilación cuyo tamaño crece con el tiempo, $x = C\,t \operatorname{sen} \omega_0 t$. Derivando dos veces:
+
+$$
+\ddot x = 2C\omega_0 \cos \omega_0 t - C\omega_0^2\, t \operatorname{sen} \omega_0 t ,
+$$
+
+así que $\ddot x + \omega_0^2 x = 2C\omega_0 \cos \omega_0 t$, que es el forzamiento $F \cos \omega_0 t$ cuando $C = F/(2\omega_0)$.
+
+</Step>
+
+<Step n={2} title="Una oscilación que crece en línea recta" figure="linear-growth" wide>
+
+Desde el reposo, el movimiento es
+
+$$
+\hl{x = \frac{F}{2\omega_0}\, t \operatorname{sen} \omega_0 t} .
+$$
+
+Su envolvente crece en proporción al tiempo, no exponencialmente: cada empujón suma lo mismo a la oscilación. Con $F = 1$ m/s² y $\omega_0 = 2$ rad/s crece <Value of="undampedSlope" /> m cada segundo, <Value of="undamped60" /> m al cabo de un minuto.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="El amortiguamiento pone un techo">
+
+Cualquier amortiguamiento detiene el crecimiento. Forzada en $\omega_0$ desde el reposo, la oscilación es aproximadamente $A\,(1 - e^{-\gamma t/2}) \operatorname{sen} \omega_0 t$, con $A = F/(\gamma\omega_0)$. Al principio, mientras $\gamma t$ es pequeño, $1 - e^{-\gamma t/2} \approx \gamma t/2$, y la oscilación crece exactamente como sin amortiguamiento, a $F/(2\omega_0)$ por segundo. Después se estabiliza en $A$. En <Preset name="resonance" />, con $\gamma = 0{,}2$ s⁻¹, queda a menos del 5 % de sus <Value of="resPresetAmp" /> m finales al cabo de $2 \ln 20/\gamma \approx$ <Value of="reach95" /> s; en ese momento la oscilación de la simulación es de <Value of="resAt30" /> m.
+
+<KnowledgeCheck id="res-growth" />
+
+</ConceptSection>
+
+<ConceptSection title="Puentes">
+
+A los soldados se les ordena romper el paso al cruzar un puente, para que sus pisadas no lo empujen a un ritmo fijo que pueda coincidir con una de sus frecuencias naturales. El Puente del Milenio de Londres, inaugurado en 2000, muestra una versión más sutil. Al balancearse un poco de lado a lado, la gente que caminaba sobre él se fue poniendo al paso del balanceo, lo que lo empujaba aún más: la frecuencia del forzamiento se enganchó a la del puente. Se cerró a los pocos días y volvió a abrirse después de instalarle amortiguadores.
+
+El puente de Tacoma Narrows, que se retorció hasta romperse en 1940, suele contarse como un caso de resonancia con el viento. Pero el viento de aquel día era constante, no soplaba a ráfagas con la frecuencia del puente, y una fuerza constante no entra en resonancia con nada. La torsión se alimentaba a sí misma: el movimiento del tablero cambiaba cómo lo empujaba el viento, de modo que cada torsión sacaba energía para la siguiente. Eso es una oscilación autoexcitada, llamada **flameo** (*flutter*), más cercana al oscilador de Van der Pol, que se mantiene solo, que a un resorte forzado desde fuera.
+
+<KnowledgeCheck id="res-tacoma" />
+
+</ConceptSection>
+
+<Summary>
+
+- Con poco amortiguamiento, un inicio desde el reposo lleva dos ritmos, el del forzamiento y el propio del resorte, mientras dura el transitorio.
+- Juntos pulsan: una envolvente $2A\,|\operatorname{sen}((\omega_0 - \omega)t/2)|$ que crece y se encoge una vez cada $2\pi/|\omega_0 - \omega|$, y se apaga a medida que muere el transitorio.
+- Sin amortiguamiento y con $\omega = \omega_0$ no hay oscilación estacionaria: $x = (F/2\omega_0)\,t \operatorname{sen} \omega_0 t$ crece en línea recta.
+- El amortiguamiento pone un techo al crecimiento en $F/(\gamma\omega_0)$, al que se llega tras unas cuantas veces $2/\gamma$.
+- Tacoma Narrows no fue una resonancia con el viento: fue flameo, una oscilación que se alimenta a sí misma.
+
+</Summary>

@@ -81,4 +81,13 @@ export const FIGURE_IDS = [
   "limited-map",
   "limited-spiral",
   "quiz-portraits",
+  // Driven oscillator and resonance
+  "drive-sum",
+  "complex-amplitude",
+  "three-regimes",
+  "q-family",
+  "half-power",
+  "beats-envelope",
+  "linear-growth",
+  "quiz-lags",
 ] as const;

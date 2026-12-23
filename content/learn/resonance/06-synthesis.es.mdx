@@ -1,0 +1,81 @@
+{/* Oscilador forzado y resonancia, lección 6: síntesis y evaluación final (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Un resorte amortiguado empujado por una fuerza $F \cos \omega t$ cumple $\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t$. Toda solución es una oscilación estacionaria más un transitorio, una oscilación libre amortiguada que guarda el inicio y se apaga como $e^{-\gamma t/2}$.
+- La oscilación estacionaria, $x = A \cos(\omega t - \varphi)$, tiene la frecuencia del forzamiento. Una amplitud compleja $X = F/(\omega_0^2 - \omega^2 + i\gamma\omega)$ da su amplitud, $|X|$, y su desfase, $\varphi$, entre $0$ y $180°$.
+- Por debajo de $\omega_0$ domina el resorte y la oscilación sigue a la fuerza; en $\omega_0$ solo el amortiguamiento la limita, $A = F/(\gamma\omega_0)$, un cuarto de periodo detrás; por encima domina la inercia y la oscilación, pequeña, va casi al revés que la fuerza.
+- La amplitud tiene su pico en $\sqrt{\omega_0^2 - \gamma^2/2}$, si $\gamma < \sqrt 2\,\omega_0$. El factor de calidad $Q = \omega_0/\gamma$ es el cociente entre la oscilación en $\omega_0$ y el estiramiento estático.
+- La potencia media, $\frac12\gamma\omega^2 A^2$, es igual a la que se lleva el amortiguamiento, tiene su pico exactamente en $\omega_0$ y baja a la mitad en dos frecuencias separadas por $\gamma$: $Q = \omega_0/\Delta\omega$.
+- Con poco amortiguamiento, un inicio pulsa a $|\omega_0 - \omega|$ hasta que muere el transitorio. Sin ninguno, en $\omega_0$, la oscilación crece en línea recta, $(F/2\omega_0)\,t \operatorname{sen} \omega_0 t$; cualquier amortiguamiento le pone un techo.
+
+</Summary>
+
+<KeyEquations>
+
+La ecuación y su oscilación estacionaria:
+
+$$
+\begin{gathered}
+\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t , \\[6pt]
+x = A \cos(\omega t - \varphi) .
+\end{gathered}
+$$
+
+La amplitud y el desfase:
+
+$$
+\begin{gathered}
+A = \frac{F}{\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}} , \\[6pt]
+\tan \varphi = \frac{\gamma\omega}{\omega_0^2 - \omega^2} .
+\end{gathered}
+$$
+
+El pico, el factor de calidad y el ancho a media potencia:
+
+$$
+\begin{gathered}
+\omega_r = \sqrt{\omega_0^2 - \gamma^2/2} , \qquad A(\omega_0) = \frac{F}{\gamma\omega_0} , \\[6pt]
+Q = \frac{\omega_0}{\gamma} = \frac{\omega_0}{\Delta\omega} .
+\end{gathered}
+$$
+
+Las pulsaciones y la resonancia sin amortiguamiento:
+
+$$
+\begin{gathered}
+T_{\text{pul}} = \frac{2\pi}{|\omega_0 - \omega|} , \\[6pt]
+x = \frac{F}{2\omega_0}\, t \operatorname{sen} \omega_0 t .
+\end{gathered}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **El resorte termina oscilando a su propia frecuencia.** Después del transitorio oscila a la frecuencia del forzamiento. Su propia frecuencia solo fija cuánto y con cuánto retraso.
+- **Cómo se inició el resorte cambia la oscilación estacionaria.** El inicio solo vive en el transitorio, que se apaga; todos los inicios terminan en la misma oscilación.
+- **En resonancia la oscilación va al compás de la fuerza.** En $\omega_0$ va $90°$ retrasada. Lo que va al compás de la fuerza es la velocidad.
+- **El pico de la amplitud está exactamente en $\omega_0$.** Está en $\sqrt{\omega_0^2 - \gamma^2/2}$, un poco por debajo. La potencia tiene su pico exactamente en $\omega_0$, y el desfase allí es de $90°$.
+- **Resonancia siempre significa una oscilación que crece sin límite.** Solo sin amortiguamiento. Con cualquier amortiguamiento la oscilación se estabiliza en $F/(\gamma\omega_0)$.
+- **El puente de Tacoma Narrows cayó por resonancia con el viento.** El viento era constante. La torsión del puente se alimentaba a sí misma, una oscilación autoexcitada llamada flameo.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde sigue">
+
+Dos resortes unidos por un tercero son dos osciladores acoplados: cada uno fuerza al otro, y el par tiene dos frecuencias naturales, dos resonancias y pulsaciones que pasan la energía de uno a otro. Una fila de ellos se convierte en una onda en una cuerda, y sus resonancias son las notas de una guitarra. Un circuito con una bobina, un condensador y una resistencia cumple la ecuación de esta unidad con la carga en lugar de la posición, y así se sintoniza una radio. Y un oscilador que se bombea energía a sí mismo, como el de Van der Pol, no necesita ningún forzamiento: es lo contrario del resorte de esta unidad, y el modelo adecuado para el flameo.
+
+<NextUnits />
+
+</ConceptSection>

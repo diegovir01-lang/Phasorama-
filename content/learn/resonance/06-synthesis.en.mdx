@@ -1,0 +1,81 @@
+{/* Driven oscillator and resonance, lesson 6: synthesis and final assessment (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**The unit on one page.**
+
+- A damped spring pushed by a force $F \cos \omega t$ obeys $\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t$. Every solution is a steady swing plus a transient, a free damped oscillation that carries the start and dies as $e^{-\gamma t/2}$.
+- The steady swing, $x = A \cos(\omega t - \varphi)$, has the drive's frequency. A complex amplitude $X = F/(\omega_0^2 - \omega^2 + i\gamma\omega)$ gives its amplitude, $|X|$, and its lag, $\varphi$, between $0$ and $180°$.
+- Below $\omega_0$ the spring dominates and the swing follows the force; at $\omega_0$ only the damping limits it, $A = F/(\gamma\omega_0)$, a quarter period behind; above, the inertia dominates and the small swing is almost opposite to the force.
+- The amplitude peaks at $\sqrt{\omega_0^2 - \gamma^2/2}$, if $\gamma < \sqrt 2\,\omega_0$. The quality factor $Q = \omega_0/\gamma$ is the ratio of the swing at $\omega_0$ to the static stretch.
+- The average power, $\frac12\gamma\omega^2 A^2$, equals what the damping takes out, peaks exactly at $\omega_0$ and halves at two frequencies $\gamma$ apart: $Q = \omega_0/\Delta\omega$.
+- With little damping, a start beats at $|\omega_0 - \omega|$ until the transient dies. With none, at $\omega_0$, the swing grows in a straight line, $(F/2\omega_0)\,t \sin \omega_0 t$; any damping caps it.
+
+</Summary>
+
+<KeyEquations>
+
+The equation, and its steady swing:
+
+$$
+\begin{gathered}
+\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t , \\[6pt]
+x = A \cos(\omega t - \varphi) .
+\end{gathered}
+$$
+
+The amplitude and the lag:
+
+$$
+\begin{gathered}
+A = \frac{F}{\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}} , \\[6pt]
+\tan \varphi = \frac{\gamma\omega}{\omega_0^2 - \omega^2} .
+\end{gathered}
+$$
+
+The peak, the quality factor and the half-power width:
+
+$$
+\begin{gathered}
+\omega_r = \sqrt{\omega_0^2 - \gamma^2/2} , \qquad A(\omega_0) = \frac{F}{\gamma\omega_0} , \\[6pt]
+Q = \frac{\omega_0}{\gamma} = \frac{\omega_0}{\Delta\omega} .
+\end{gathered}
+$$
+
+Beats, and undamped resonance:
+
+$$
+\begin{gathered}
+T_{\text{beat}} = \frac{2\pi}{|\omega_0 - \omega|} , \\[6pt]
+x = \frac{F}{2\omega_0}\, t \sin \omega_0 t .
+\end{gathered}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **The spring ends up swinging at its own frequency.** After the transient it swings at the drive's frequency. Its own frequency only sets how far and how late.
+- **How the spring was started changes the steady swing.** The start lives only in the transient, which dies; every start ends on the same swing.
+- **At resonance the swing is in step with the force.** At $\omega_0$ it lags by $90°$. What is in step with the force is the velocity.
+- **The amplitude peak is exactly at $\omega_0$.** It is at $\sqrt{\omega_0^2 - \gamma^2/2}$, a little below. The power peaks exactly at $\omega_0$, and the lag is $90°$ there.
+- **Resonance always means a swing that grows without limit.** Only without damping. With any damping the swing levels off at $F/(\gamma\omega_0)$.
+- **The Tacoma Narrows bridge fell from resonance with the wind.** The wind was steady. The bridge's twisting fed itself, a self-excited oscillation called flutter.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+Two springs joined by a third are two coupled oscillators: each drives the other, and the pair has two natural frequencies, two resonances, and beats that pass energy back and forth. A row of them becomes a wave on a string, and its resonances are the notes of a guitar. A circuit of a coil, a capacitor and a resistor obeys this unit's equation with charge in place of position, which is how a radio is tuned. And an oscillator that pumps energy into itself, like Van der Pol's, needs no drive at all: it is the opposite of this unit's spring, and the right model for flutter.
+
+<NextUnits />
+
+</ConceptSection>

@@ -1,0 +1,86 @@
+{/* Oscilador forzado y resonancia, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Un empujón que se repite">
+
+Un niño en un columpio, empujado una vez en cada vaivén, sube más con cada empujón. Una lavadora con la ropa cargada a un lado sacude el suelo una vez en cada vuelta del tambor. En ambos casos, algo que puede oscilar por sí mismo recibe una fuerza que se repite. El modelo más sencillo es una masa $m$ en un resorte de rigidez $k$, frenada por una fuerza de amortiguamiento $-b\dot x$ y empujada por una fuerza $F_0 \cos \omega t$. La segunda ley de Newton, dividida por $m$, da:
+
+$$
+\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t ,
+$$
+
+con $\omega_0 = \sqrt{k/m}$, $\gamma = b/m$ y $F = F_0/m$. Sin el lado derecho es el oscilador amortiguado de las unidades del péndulo y de sistemas lineales.
+
+<Definition term="Oscilador amortiguado forzado">
+
+Un **oscilador amortiguado forzado** cumple $\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t$. Aquí $\omega_0$ es su **frecuencia angular natural**, aquella a la que oscilaría sin amortiguamiento ni forzamiento; $\gamma$ es la **tasa de amortiguamiento**; $F$ es la amplitud del forzamiento por unidad de masa, y $\omega$ es la **frecuencia angular del forzamiento**, fijada desde fuera.
+
+</Definition>
+
+<KnowledgeCheck id="res-term-meaning" />
+
+</ConceptSection>
+
+<ConceptSection title="Dos frecuencias">
+
+El ejemplo de esta unidad es un resorte con $\omega_0 = 2$ rad/s y $\gamma = 0{,}4$ s⁻¹, empujado con $F = 1$ m/s² a $\omega = 1{,}5$ rad/s. Los números se eligieron para que las cuentas sean claras, no se tomaron de ninguna máquina real. Si se le deja solo, el resorte oscila a $\omega_d = \sqrt{\omega_0^2 - \gamma^2/4} =$ <Value of="exOmegaD" /> rad/s, una vez cada <Value of="exFreePeriod" /> s, y la oscilación se apaga. El forzamiento empuja a su propio ritmo, una vez cada $2\pi/1{,}5 \approx 4{,}2$ s. ¿Cuál de los dos ritmos gana?
+
+</ConceptSection>
+
+<ConceptSection title="Un transitorio y una oscilación estacionaria">
+
+La ecuación es lineal. Si $x_p$ es una solución, cualquier otra solución $x$ se diferencia de $x_p$ en una solución de la misma ecuación sin forzamiento, porque el forzamiento se cancela en la diferencia:
+
+$$
+x(t) = x_p(t) + x_h(t) , \qquad \ddot x_h + \gamma \dot x_h + \omega_0^2 x_h = 0 .
+$$
+
+La parte $x_h$ es una oscilación libre y amortiguada, y se apaga como $e^{-\gamma t/2}$. Lo que queda es $x_p$, y hay una $x_p$ que oscila a la frecuencia del forzamiento, $x_p = A \cos(\omega t - \varphi)$, con una amplitud $A$ y un desfase $\varphi$ que deduce la lección 2. La parte que se apaga es el **transitorio**; la que se queda es la **oscilación estacionaria**, o régimen estacionario.
+
+<Figure id="drive-sum" caption="El ejemplo, desde el reposo. El movimiento (continuo) es la suma de la oscilación estacionaria (a trazos), que mantiene para siempre el ritmo del forzamiento, y un transitorio (punteado), una oscilación libre a la frecuencia propia del resorte que se reduce en un factor e cada 5 s. Hacia los 20 s solo queda la oscilación estacionaria." />
+
+<KeyIdea>
+
+Cuando el transitorio se apaga, un oscilador forzado oscila a la frecuencia del forzamiento, no a la suya. Su frecuencia natural sigue importando, pero solo a través de cuánto oscila y con cuánto retraso: la amplitud $A$ y el desfase $\varphi$.
+
+</KeyIdea>
+
+<KnowledgeCheck id="res-steady-frequency" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué tan rápido se olvida el inicio">
+
+Todo lo que tiene que ver con el inicio, dónde se soltó el resorte y con qué velocidad, está en el transitorio. Se reduce en un factor $e$ cada $2/\gamma$, <Value of="decayTime" /> s en el ejemplo, así que después de cinco de esos intervalos, 25 s, queda en $e^{-5} =$ <Value of="fade25" /> de su tamaño. Menos amortiguamiento significa una memoria más larga.
+
+<WorkedExample title="Dos inicios en el ejemplo">
+
+1. Se suelta el ejemplo desde el reposo, y una segunda copia estirada hasta $x = 1{,}5$ m. Las dos solo difieren en sus transitorios, así que su diferencia es una oscilación libre que empieza en 1,5 m.
+2. Esa diferencia se reduce como $e^{-\gamma t/2} = e^{-0{,}2\,t}$: en $t = 20$ s la mayor separación entre las dos copias, a lo largo de una oscilación, es de <Value of="gap20" /> m.
+3. Desde entonces ambas siguen la misma oscilación estacionaria, de amplitud <Value of="exAmp" /> m: ninguna recuerda cómo empezó.
+
+</WorkedExample>
+
+<KnowledgeCheck id="res-decay-time" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La posición $x$ se dibuja en función del tiempo a la izquierda, o arriba en una pantalla estrecha, con una curva para cada inicio. Detrás, el forzamiento $\cos \omega t$ (fino, gris) se dibuja del tamaño de la oscilación estacionaria, y la oscilación estacionaria va a trazos. A la derecha, o debajo, están la curva de resonancia y el desfase, que explican las lecciones 2 y 3.
+
+<Simulation preset="transient" />
+
+En <Preset name="transient" />, los dos inicios siguen caminos distintos durante las primeras oscilaciones y luego quedan uno sobre el otro, sobre la curva a trazos. La tabla de resultados da la amplitud estacionaria que predice la teoría, <Value of="exAmp" /> m, un desfase de <Value of="exPhase" />° tras el forzamiento, y los mismos dos números medidos en la última oscilación de la simulación.
+
+<KnowledgeCheck id="res-start-matters" />
+
+</ConceptSection>
+
+<Summary>
+
+- Un resorte amortiguado empujado por una fuerza $F \cos \omega t$ cumple $\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t$, con dos frecuencias: la suya, $\omega_0$, y la del forzamiento, $\omega$.
+- Como la ecuación es lineal, toda solución es una oscilación estacionaria más una oscilación libre y amortiguada, el transitorio.
+- El transitorio guarda el inicio y se apaga como $e^{-\gamma t/2}$, en un factor $e$ cada $2/\gamma$.
+- Lo que queda oscila a la frecuencia del forzamiento, $x = A \cos(\omega t - \varphi)$, sea cual sea el inicio.
+
+</Summary>

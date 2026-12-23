@@ -3,10 +3,12 @@ import { ellipticK, formatFixed, formatScientific } from "@phasorama/sim-core";
 import { energy, linearPlane, lorenzDerivative, lorenzJacobian, lotkaVolterra, lvEquilibria, lvJacobian, swingPeriod, taylorCoefficients } from "@phasorama/sims";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { response as drivenResponse } from "@phasorama/sims/driven-oscillator";
 import { describe, expect, it } from "vitest";
 import { FIGURE_IDS } from "../src/components/learn/figure-ids";
 import { FIGURES } from "../src/components/learn/figures";
 import { COVER_UNITS, UnitCover } from "../src/components/learn/figures/covers";
+import { curve, motion, peaks, QUIZ_DRIVES } from "../src/components/learn/figures/resonance-data";
 import {
   cycleSnapshots,
   EARTH,
@@ -100,6 +102,7 @@ describe("the figure registry", () => {
         ...UNIT_VALUES["linear-systems-plane"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["van-der-pol"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["lotka-volterra"]!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES.resonance!(DECIMAL[locale]).numbers,
       };
       for (const id of FIGURE_IDS) {
         const html = renderToStaticMarkup(createElement(FIGURES[id], { locale, numbers }));
@@ -678,5 +681,54 @@ describe("predator–prey figures agree with the lessons' equations", () => {
     }
     const K = 2 * (Math.SQRT2 + 1);
     expect((4 / K) ** 2 / 4).toBeCloseTo(1 - 4 / K, 12);
+  });
+});
+
+describe("resonance figures agree with the lessons' equations", () => {
+  const { text: v } = UNIT_VALUES.resonance!(".");
+
+  it("drive-sum: the motion is the steady swing plus the transient, which shrinks by e every 2/γ = 5 s", () => {
+    const m = motion({}, 30);
+    for (const q of m.points) expect(q.x).toBeCloseTo(q.steady + q.transient, 12);
+    // The transient's largest size over one free period around t and around t + 5 s.
+    const size = (t: number) => Math.max(...m.points.filter((q) => Math.abs(q.t - t) < 1.6).map((q) => Math.abs(q.transient)));
+    expect(size(15) / size(10)).toBeCloseTo(Math.exp(-1), 1);
+    expect(m.steady!.amplitude.toFixed(3)).toBe(v.exAmp);
+  });
+
+  it("three-regimes and q-family: the curves are the derived A(ω) and φ(ω); each relative curve reaches Q at ω₀", () => {
+    for (const w of [0.5, 1.5, 2, 3])
+      expect(curve({}, w).amplitude).toBeCloseTo(1 / Math.hypot(4 - w * w, 0.4 * w), 14);
+    expect((curve({}, 2).phase * 180) / Math.PI).toBeCloseTo(90, 12);
+    for (const q of [1, 2, 5, 10]) expect(curve({ omega0: 1, gamma: 1 / q, force: 1 }, 1).amplitude).toBeCloseTo(q, 12);
+    expect(drivenResponse({ omega0: 2, gamma: 0.4, force: 1, omega: 1.5 })!.amplitude).toBe(curve({}, 1.5).amplitude);
+  });
+
+  it("beats-envelope: the envelope's swells and pinches are the lesson's numbers", () => {
+    const m = motion({ gamma: 0.05, omega: 1.8 }, 80, [0, 0], 0.01);
+    const env = peaks(peaks(m.points.map((q) => ({ t: q.t, v: q.x }))).map(([t, x]) => ({ t, v: x })));
+    expect(env[0]![1].toFixed(2)).toBe(v.beatsMax1);
+    expect(env[1]![1].toFixed(2)).toBe(v.beatsMax2);
+    // The swells are one beat period apart, a damped-frequency difference away from 2π/0.2.
+    expect(env[1]![0] - env[0]![0]).toBeCloseTo(Number(v.beatPeriod), 0);
+  });
+
+  it("linear-growth: undamped and in tune, x = (t/4) sin 2t, so its maxima touch the line F t/(2ω₀) = t/4", () => {
+    const m = motion({ gamma: 0, omega: 2 }, 30);
+    for (const q of m.points) expect(q.x).toBeCloseTo((q.t / 4) * Math.sin(2 * q.t), 9);
+    // Each maximum is just below the line, and closer to it the later it comes.
+    for (const [t, x] of peaks(m.points.map((q) => ({ t: q.t, v: q.x })))) {
+      expect(x).toBeLessThanOrEqual(t / 4 + 1e-6);
+      if (t > 5) expect(t / 4 - x).toBeLessThan(0.01);
+    }
+  });
+
+  it("quiz-lags: A is nearly in step, B a quarter period behind, C nearly opposite and the smallest", () => {
+    const [a, b, c] = QUIZ_DRIVES.map((w) => curve({ gamma: 0.8 }, w));
+    expect((a!.phase * 180) / Math.PI).toBeLessThan(15);
+    expect((b!.phase * 180) / Math.PI).toBeCloseTo(90, 12);
+    expect((c!.phase * 180) / Math.PI).toBeGreaterThan(155);
+    expect(b!.amplitude).toBeGreaterThan(a!.amplitude);
+    expect(a!.amplitude).toBeGreaterThan(c!.amplitude);
   });
 });

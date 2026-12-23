@@ -1,0 +1,109 @@
+{/* Driven oscillator and resonance, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Two rhythms at once">
+
+With little damping the transient lasts a long time, and for a while the motion carries both rhythms: the steady swing at the drive's $\omega$, and the transient at the spring's own $\omega_d \approx \omega_0$. Started from rest, the transient begins as the exact opposite of the steady swing, so that the two cancel at $t = 0$. With almost no damping, and a lag near zero below $\omega_0$, the motion is close to $x \approx A\,(\cos \omega t - \cos \omega_0 t)$.
+
+</ConceptSection>
+
+<MathematicalDerivation title="Beats">
+
+<Steps>
+
+<Step n={1} title="Turn the difference into a product">
+
+With the identity $\cos a - \cos b = 2 \sin\frac{b + a}{2} \sin\frac{b - a}{2}$:
+
+$$
+x \approx 2A \sin\!\left(\frac{\omega_0 - \omega}{2}\,t\right) \sin\!\left(\frac{\omega_0 + \omega}{2}\,t\right) .
+$$
+
+The second factor is a fast oscillation at the average of the two frequencies. The first changes slowly when $\omega$ is close to $\omega_0$: it is an **envelope** that swells and shrinks.
+
+</Step>
+
+<Step n={2} title="The beat period" figure="beats-envelope" wide>
+
+The swing is largest, $2A$, when the two rhythms are opposite, and vanishes when they are back in step. That happens once every
+
+$$
+\hl{T_{\text{beat}} = \frac{2\pi}{|\omega_0 - \omega|}} ,
+$$
+
+the **beat period**. The closer the two frequencies, the slower and the taller the beats. Two guitar strings nearly in tune beat the same way, and a musician tunes them by slowing the beats until they stop.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Beats that fade">
+
+<Simulation preset="beats" />
+
+In <Preset name="beats" />, $\omega_0 = 2$ rad/s, $\omega = 1.8$ rad/s and $\gamma = 0.05$ s⁻¹, from rest. The beat period is <Value of="beatPeriod" /> s, and the steady swing <Value of="beatsAmp" /> m, so the first beat could reach $2A =$ <Value of="beatsTwoA" /> m. It reaches <Value of="beatsMax1" /> m, about <Value of="beatHalf" /> s in, falls to <Value of="beatsMin1" /> m around <Value of="beatPeriod" /> s, and the next beat only reaches <Value of="beatsMax2" /> m. The transient fades as $e^{-\gamma t/2}$, and the beats fade with it. At the end of the run, 80 s, there is still $e^{-2} =$ <Value of="beatsLeft" /> of it, which is why the table measures <Value of="beatsEndAmp" /> m rather than the steady <Value of="beatsAmp" /> m.
+
+<KnowledgeCheck id="res-beat-period" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="No damping, exactly in tune">
+
+<Steps>
+
+<Step n={1} title="The formula breaks">
+
+At $\gamma = 0$ and $\omega = \omega_0$ the denominator $D$ vanishes, and $A = F/0$: there is no steady swing at all. The beat period $2\pi/|\omega_0 - \omega|$ is infinite too, as if a single beat grew for ever. So try a swing whose size grows with time, $x = C\,t \sin \omega_0 t$. Differentiating twice:
+
+$$
+\ddot x = 2C\omega_0 \cos \omega_0 t - C\omega_0^2\, t \sin \omega_0 t ,
+$$
+
+so $\ddot x + \omega_0^2 x = 2C\omega_0 \cos \omega_0 t$, which is the drive $F \cos \omega_0 t$ when $C = F/(2\omega_0)$.
+
+</Step>
+
+<Step n={2} title="A swing that grows in a straight line" figure="linear-growth" wide>
+
+From rest, the motion is
+
+$$
+\hl{x = \frac{F}{2\omega_0}\, t \sin \omega_0 t} .
+$$
+
+Its envelope grows in proportion to time, not exponentially: each push adds the same amount to the swing. With $F = 1$ m/s² and $\omega_0 = 2$ rad/s it grows by <Value of="undampedSlope" /> m every second, <Value of="undamped60" /> m after a minute.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="Damping caps the growth">
+
+Any damping stops the growth. Driven at $\omega_0$ from rest, the swing is close to $A\,(1 - e^{-\gamma t/2}) \sin \omega_0 t$, with $A = F/(\gamma\omega_0)$. At first, while $\gamma t$ is small, $1 - e^{-\gamma t/2} \approx \gamma t/2$, and the swing grows exactly as without damping, at $F/(2\omega_0)$ per second. Then it levels off at $A$. In <Preset name="resonance" />, with $\gamma = 0.2$ s⁻¹, it is within 5% of its final <Value of="resPresetAmp" /> m after $2 \ln 20/\gamma \approx$ <Value of="reach95" /> s; at that moment the simulation's swing is <Value of="resAt30" /> m.
+
+<KnowledgeCheck id="res-growth" />
+
+</ConceptSection>
+
+<ConceptSection title="Bridges">
+
+Soldiers are told to break step when they cross a bridge, so that their footfalls do not push it at one steady rhythm that could match one of its natural frequencies. The Millennium Bridge in London, opened in 2000, shows a subtler version. As it swayed slightly sideways, people walking on it fell into step with the sway, which pushed it further: the drive's frequency locked onto the bridge's. It was closed within days and reopened after dampers were fitted.
+
+The Tacoma Narrows bridge, which twisted itself apart in 1940, is often told as a case of resonance with the wind. But the wind that day was steady, not gusting at the bridge's frequency, and a steady force does not resonate with anything. The twisting fed itself: the motion of the deck changed how the wind pushed on it, so that each twist drew energy for the next. That is a self-excited oscillation, called **flutter**, closer to the Van der Pol oscillator, which keeps itself going, than to a spring driven from outside.
+
+<KnowledgeCheck id="res-tacoma" />
+
+</ConceptSection>
+
+<Summary>
+
+- With little damping, a start from rest carries two rhythms, the drive's and the spring's own, for as long as the transient lasts.
+- Together they beat: an envelope $2A\,|\sin((\omega_0 - \omega)t/2)|$ that swells and shrinks once every $2\pi/|\omega_0 - \omega|$, and fades as the transient dies.
+- With no damping and $\omega = \omega_0$ there is no steady swing: $x = (F/2\omega_0)\,t \sin \omega_0 t$ grows in a straight line.
+- Damping caps the growth at $F/(\gamma\omega_0)$, reached after a few times $2/\gamma$.
+- Tacoma Narrows was not resonance with the wind: it was flutter, an oscillation that feeds itself.
+
+</Summary>

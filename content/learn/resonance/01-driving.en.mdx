@@ -1,0 +1,86 @@
+{/* Driven oscillator and resonance, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A push that repeats">
+
+A child on a swing, pushed once every swing, goes higher with each push. A washing machine with its load on one side shakes the floor once every turn of the drum. In both, something that can swing on its own is pushed by a force that repeats. The simplest model of it is a mass $m$ on a spring of stiffness $k$, slowed by a damping force $-b\dot x$ and pushed by a force $F_0 \cos \omega t$. Newton's second law, divided by $m$, gives:
+
+$$
+\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t ,
+$$
+
+with $\omega_0 = \sqrt{k/m}$, $\gamma = b/m$ and $F = F_0/m$. Without the right-hand side it is the damped oscillator of the pendulum and linear-systems units.
+
+<Definition term="Driven damped oscillator">
+
+A **driven damped oscillator** obeys $\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t$. Here $\omega_0$ is its **natural angular frequency**, the one it would swing at with no damping and no drive; $\gamma$ is the **damping rate**; $F$ is the drive's amplitude per unit mass; and $\omega$ is the **drive's angular frequency**, set from outside.
+
+</Definition>
+
+<KnowledgeCheck id="res-term-meaning" />
+
+</ConceptSection>
+
+<ConceptSection title="Two frequencies">
+
+The example of this unit is a spring with $\omega_0 = 2$ rad/s and $\gamma = 0.4$ s⁻¹, pushed with $F = 1$ m/s² at $\omega = 1.5$ rad/s. The numbers are chosen to keep the arithmetic clear, not taken from any real machine. Left alone, the spring swings at $\omega_d = \sqrt{\omega_0^2 - \gamma^2/4} =$ <Value of="exOmegaD" /> rad/s, once every <Value of="exFreePeriod" /> s, and the swing dies away. The drive pushes at its own pace, once every $2\pi/1.5 \approx 4.2$ s. Which of the two rhythms wins?
+
+</ConceptSection>
+
+<ConceptSection title="A transient and a steady swing">
+
+The equation is linear. If $x_p$ is one solution of it, any other solution $x$ differs from $x_p$ by a solution of the same equation without the drive, because the drive cancels in the difference:
+
+$$
+x(t) = x_p(t) + x_h(t) , \qquad \ddot x_h + \gamma \dot x_h + \omega_0^2 x_h = 0 .
+$$
+
+The part $x_h$ is a free, damped oscillation, and it dies away as $e^{-\gamma t/2}$. What is left is $x_p$, and there is one $x_p$ that swings at the drive's frequency, $x_p = A \cos(\omega t - \varphi)$, with an amplitude $A$ and a lag $\varphi$ that lesson 2 derives. The part that dies is the **transient**; the part that stays is the **steady swing**, or steady state.
+
+<Figure id="drive-sum" caption="The example, started at rest. The motion (solid) is the sum of the steady swing (dashed), which keeps the drive's pace for ever, and a transient (dotted), a free oscillation at the spring's own frequency that shrinks by e every 5 s. After about 20 s only the steady swing is left." />
+
+<KeyIdea>
+
+After the transient dies, a driven oscillator swings at the drive's frequency, not at its own. Its natural frequency still matters, but only through how far it swings and how late: the amplitude $A$ and the lag $\varphi$.
+
+</KeyIdea>
+
+<KnowledgeCheck id="res-steady-frequency" />
+
+</ConceptSection>
+
+<ConceptSection title="How fast the start is forgotten">
+
+Everything about the start, where the spring was released and how fast, is in the transient. It shrinks by a factor $e$ every $2/\gamma$, <Value of="decayTime" /> s in the example, so after five of those, 25 s, it is down to $e^{-5} =$ <Value of="fade25" /> of its size. Less damping means a longer memory.
+
+<WorkedExample title="Two starts in the example">
+
+1. Start the example at rest, and a second copy pulled to $x = 1.5$ m and released. The two differ only in their transients, so their difference is a free oscillation that starts at 1.5 m.
+2. That difference shrinks as $e^{-\gamma t/2} = e^{-0.2\,t}$: by $t = 20$ s the largest gap between the two copies, over one swing, is <Value of="gap20" /> m.
+3. Both are then on the same steady swing, with amplitude <Value of="exAmp" /> m: neither remembers how it started.
+
+</WorkedExample>
+
+<KnowledgeCheck id="res-decay-time" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The position $x$ is plotted against time on the left, or on top on a narrow screen, one curve for each start. Behind them, the drive $\cos \omega t$ (thin, gray) is drawn at the size of the steady swing, and the steady swing itself is dashed. On the right, or below, are the resonance curve and the lag, which lessons 2 and 3 explain.
+
+<Simulation preset="transient" />
+
+In <Preset name="transient" />, the two starts follow different paths for the first few swings and then lie on top of each other, on the dashed curve. The results table gives the steady amplitude the theory predicts, <Value of="exAmp" /> m, a lag of <Value of="exPhase" />° behind the drive, and the same two numbers measured on the last swing of the run.
+
+<KnowledgeCheck id="res-start-matters" />
+
+</ConceptSection>
+
+<Summary>
+
+- A damped spring pushed by a force $F \cos \omega t$ obeys $\ddot x + \gamma \dot x + \omega_0^2 x = F \cos \omega t$, with two frequencies: its own, $\omega_0$, and the drive's, $\omega$.
+- Because the equation is linear, every solution is one steady swing plus a free, damped oscillation, the transient.
+- The transient carries the start and dies as $e^{-\gamma t/2}$, by a factor $e$ every $2/\gamma$.
+- What is left swings at the drive's frequency, $x = A \cos(\omega t - \varphi)$, whatever the start.
+
+</Summary>

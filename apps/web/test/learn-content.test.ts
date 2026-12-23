@@ -12,7 +12,7 @@ import { FIGURE_IDS } from "../src/components/learn/figure-ids";
 import { GRAPH_IDS } from "../src/components/learn/graphs/ids";
 import { CATALOG } from "../src/content/learn/catalog";
 import { UNITS } from "../src/content/learn/units";
-import { LN_TARGET, lvRun, UNIT_VALUES, vdpCycle, vdpRun } from "../src/content/learn/values";
+import { LN_TARGET, lvRun, resRun, UNIT_VALUES, vdpCycle, vdpRun } from "../src/content/learn/values";
 import { close, DEFAULT_TOLERANCE } from "../src/lib/learn/grading";
 import { KATEX_FONT_DIR, KATEX_PRELOAD_FONTS } from "../src/lib/learn/katex-fonts";
 import { allListings, findListing, labLesson } from "../src/lib/learn/catalog";
@@ -679,6 +679,122 @@ describe("lotka-volterra: the numbers and answers check out by hand", () => {
     expect(correct("final-lv-portrait")).toBe("B");
     expect(correct("final-lv-lag")).toMatch(/^A, the one that peaks later/);
     expect(correct("final-lv-census")).toMatch(/^4 prey and 2 predators/);
+  });
+});
+
+describe("resonance: the numbers and answers check out by hand", () => {
+  const { numbers: n, text: v } = UNIT_VALUES.resonance!(".");
+  const questions = loadQuestions("resonance");
+  const correct = (id: string) => {
+    const q = questions.find((x) => x.id === id)!;
+    if (q.type !== "choice") throw new Error(`${id} is not a choice`);
+    return q.options.find((o) => o.correct)!.text.en;
+  };
+  const truth = (id: string) => {
+    const q = questions.find((x) => x.id === id)!;
+    if (q.type !== "truefalse") throw new Error(`${id} is not true or false`);
+    return q.answer;
+  };
+  // A(ω) = F/|D| and φ = arg D, with D = ω₀² − ω² + iγω.
+  const A = (w0: number, g: number, F: number, w: number) => F / Math.hypot(w0 * w0 - w * w, g * w);
+  const phi = (w0: number, g: number, w: number) => (Math.atan2(g * w, w0 * w0 - w * w) * 180) / Math.PI;
+
+  it("lesson 1: the example's free motion, its steady swing and the decay check", () => {
+    expect(resRun("transient").config.params).toEqual({ omega0: 2, gamma: 0.4, force: 1, omega: 1.5 });
+    expect(Number(v.exOmegaD)).toBeCloseTo(Math.sqrt(4 - 0.04), 3);
+    expect([v.exAmp, v.exPhase, v.decayTime]).toEqual([A(2, 0.4, 1, 1.5).toFixed(3), phi(2, 0.4, 1.5).toFixed(1), "5"]);
+    // Over the free period around t = 20 s, the starts' 1.5 m gap has shrunk to between e^{−0.2(20 ± T/2)} of itself.
+    const halfT = Math.PI / Math.sqrt(4 - 0.04);
+    expect(Number(v.gap20)).toBeGreaterThan(1.5 * Math.exp(-0.2 * 20));
+    expect(Number(v.gap20)).toBeLessThan(1.5 * Math.exp(-0.2 * (20 - halfT)) * 1.05);
+    expect([n.decayCheck, n.decayCheckInverseMistake, n.decayCheckRateMistake]).toEqual([4, 2, 0.25]);
+    expect(correct("res-steady-frequency")).toBe("1.5 rad/s, the drive's.");
+    expect(correct("res-term-meaning")).toMatch(/^\$\\omega\$, the drive's/);
+    expect(truth("res-start-matters")).toBe(false);
+  });
+
+  it("lesson 2: the complex amplitude, the three regimes and the amplitude check", () => {
+    expect([v.exReal, v.exImag, v.exModulus]).toEqual(["1.75", "0.6", "1.85"]);
+    expect([v.staticAmp, v.resAmp]).toEqual(["0.25", "1.25"]);
+    expect(v.fastAmp).toBe(A(2, 0.4, 1, 4).toFixed(4));
+    expect(Number(v.fastPhase)).toBeCloseTo(phi(2, 0.4, 4), 1);
+    expect(Number(v.fastNoDamp)).toBeCloseTo(1 / 12, 4);
+    expect(n.ampCheck).toBeCloseTo(A(2, 1, 3, 1.5), 14);
+    expect(n.ampCheckNoDampingMistake).toBeCloseTo(3 / 1.75, 14);
+    // Subtracting ω instead of ω² from ω₀².
+    expect(n.ampCheckOmegaMistake).toBeCloseTo(3 / Math.hypot(4 - 1.5, 1.5), 14);
+    expect(correct("res-fast-phase")).toBe("Small, and almost opposite to it.");
+    expect(phi(2, 0.1, 10)).toBeGreaterThan(178);
+    expect(truth("res-resonance-phase")).toBe(false);
+    expect(phi(2, 0.4, 2)).toBeCloseTo(90, 12);
+  });
+
+  it("lesson 3: the peak, Q, the half-power band and its checks", () => {
+    expect(Number(v.peakOmega)).toBeCloseTo(Math.sqrt(4 - 0.08), 3);
+    // The peak is the largest value of A(ω), found by scanning.
+    let best = 0;
+    for (let w = 1.9; w < 2.05; w += 1e-5) best = Math.max(best, A(2, 0.4, 1, w));
+    expect(Number(v.peakAmp)).toBeCloseTo(best, 3);
+    // At the half-power points the power ½γω²A² is half its peak F²/2γ, and their gap is γ.
+    const P = (w: number) => 0.5 * 0.4 * w * w * A(2, 0.4, 1, w) ** 2;
+    expect(P(2)).toBeCloseTo(1.25, 12);
+    for (const w of [Number(v.halfLo), Number(v.halfHi)]) expect(P(w) / P(2)).toBeCloseTo(0.5, 3);
+    expect([v.width, v.qEx, v.powerMax, v.noPeakGamma]).toEqual(["0.4", "5", "1.25", "2.83"]);
+    // A heavier damping than √2 ω₀ leaves A(ω) falling from ω = 0.
+    expect(A(2, 2.9, 1, 0.3)).toBeLessThan(A(2, 2.9, 1, 0));
+    expect(truth("res-no-peak")).toBe(false);
+    expect(A(2, 0.8, 1, 2) / A(2, 0.4, 1, 2)).toBeCloseTo(0.5, 14);
+    expect(correct("res-double-damping")).toBe("It halves.");
+    expect([n.qCheck, n.qCheckInvertedMistake, n.qCheckHalfWidthMistake]).toEqual([50, 0.02, 100]);
+    expect(correct("res-power-peak")).toBe("Exactly at $\\omega_0$.");
+    // The preset: Q = 10, A = 2.5 m, and the measured swing at the end of 60 s within 0.5 % of it, 90° behind.
+    expect([v.resQ, v.resPresetAmp, v.resPresetDecay]).toEqual(["10", "2.5", "10"]);
+    expect(Math.abs(Number(v.resMeasuredAmp) - 2.5) / 2.5).toBeLessThan(0.005);
+    expect(Number(v.resMeasuredPhase)).toBeCloseTo(90, 0);
+  });
+
+  it("lesson 4: beats, linear growth and the beat check", () => {
+    const wd = Math.sqrt(4 - 0.05 ** 2 / 4);
+    expect(Number(v.beatPeriod)).toBeCloseTo((2 * Math.PI) / (wd - 1.8), 1);
+    expect(v.beatsAmp).toBe(A(2, 0.05, 1, 1.8).toFixed(3));
+    // The first beat stays below 2A; the next one, a transient e^{−γT/2} weaker, lower still.
+    expect(Number(v.beatsMax1)).toBeLessThan(Number(v.beatsTwoA));
+    expect(Number(v.beatsMax2)).toBeLessThan(Number(v.beatsMax1));
+    expect(Number(v.beatsMin1)).toBeGreaterThan(0);
+    expect([v.undampedSlope, v.undamped60, v.reach95]).toEqual(["0.25", "15", "30"]);
+    expect(Number(v.resAt30) / 2.5).toBeGreaterThan(0.93);
+    expect([n.beatCheck, n.beatCheckNoTwoPiMistake]).toEqual([(2 * Math.PI) / 0.5, 2]);
+    expect(correct("res-growth")).toMatch(/^In proportion to time/);
+    expect(truth("res-tacoma")).toBe(false);
+    // Undamped and in tune, the simulation's last maximum lies on F t/(2ω₀).
+    expect(Number(v.undampedLastMax)).toBeCloseTo(Number(v.undampedLastT) / 4, 1);
+  });
+
+  it("the laboratory's predictions are the measured outcomes", () => {
+    expect(v.transMeasuredAmp).toBe(v.transNegAmp);
+    expect(Math.abs(Number(v.transMeasuredAmp) - Number(v.exAmp))).toBeLessThanOrEqual(0.002);
+    expect(correct("lab-res-starts")).toBe("The same amplitude and the same lag.");
+    expect(correct("lab-res-lag")).toBe("A quarter of a period, 90°.");
+    expect(Number(v.fastMeasuredAmp)).toBeLessThan(Number(v.staticAmp));
+    expect(Number(v.fastMeasuredPhase)).toBeGreaterThan(170);
+    expect(correct("lab-res-fast")).toMatch(/^Smaller than the static stretch, and nearly opposite/);
+    expect(Math.round(Number(v.beatPeriod))).toBe(31);
+    expect(correct("lab-res-beats")).toMatch(/^About 31 s/);
+    expect(Number(v.damp04Amp) / Number(v.resPresetAmp)).toBeCloseTo(0.5, 2);
+    expect(correct("lab-res-damping")).toMatch(/^Half as large, and reached sooner/);
+    expect(correct("lab-res-undamped")).toMatch(/^Grow steadily/);
+  });
+
+  it("the final assessment", () => {
+    expect(n.finalAmp).toBeCloseTo(A(4, 0.8, 2, 4), 14);
+    expect(n.finalAmpStaticMistake).toBeCloseTo(2 / 16, 14);
+    expect([n.finalWidth, n.finalWidthInvertedMistake, n.finalWidthProductMistake, n.finalWidthHalfMistake]).toEqual([0.5, 2, 200, 0.25]);
+    expect(n.finalBeat).toBeCloseTo((2 * Math.PI) / 0.3, 12);
+    expect(correct("final-res-lags")).toBe("C");
+    expect(correct("final-res-phase")).toMatch(/^It follows the force/);
+    expect(truth("final-res-start")).toBe(true);
+    expect(correct("final-res-power")).toMatch(/^All of it into the damping/);
+    expect(correct("final-res-tacoma")).toMatch(/^A self-excited one, flutter/);
   });
 });
 

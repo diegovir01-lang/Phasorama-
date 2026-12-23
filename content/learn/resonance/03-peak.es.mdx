@@ -1,0 +1,82 @@
+{/* Oscilador forzado y resonancia, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Dónde la oscilación es mayor">
+
+La amplitud $A = F/\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}$ es mayor donde la expresión bajo la raíz es menor. Con $u = \omega^2$ esa expresión es $(\omega_0^2 - u)^2 + \gamma^2 u$, cuya derivada, $-2(\omega_0^2 - u) + \gamma^2$, se anula en $u = \omega_0^2 - \gamma^2/2$. Volviendo a sustituir:
+
+$$
+\omega_r = \sqrt{\omega_0^2 - \frac{\gamma^2}{2}} , \qquad A_{\max} = \frac{F}{\gamma\sqrt{\omega_0^2 - \gamma^2/4}} .
+$$
+
+El pico queda un poco por debajo de $\omega_0$, en <Value of="peakOmega" /> rad/s en el ejemplo, donde la oscilación es de <Value of="peakAmp" /> m, apenas más que los <Value of="resAmp" /> m en $\omega_0$. Solo existe mientras $\gamma < \sqrt 2\,\omega_0$, <Value of="noPeakGamma" /> s⁻¹ para el resorte del ejemplo: con más amortiguamiento, la amplitud solo baja a medida que el forzamiento se acelera. Un forzamiento cerca del pico da una oscilación grande con una fuerza modesta: eso es la **resonancia**.
+
+<KnowledgeCheck id="res-no-peak" />
+
+</ConceptSection>
+
+<ConceptSection title="El factor de calidad">
+
+¿Cuánto más alta es la oscilación en $\omega_0$ que la que daría un empujón lento? El cociente entre $F/(\gamma\omega_0)$ y el estiramiento estático $F/\omega_0^2$ es $\omega_0/\gamma$, y tiene nombre.
+
+<Definition term="Factor de calidad">
+
+El **factor de calidad** de un oscilador amortiguado es $Q = \omega_0/\gamma$. Forzado en su frecuencia natural, oscila $Q$ veces más lejos de lo que lo estiraría una fuerza constante del mismo tamaño.
+
+</Definition>
+
+El ejemplo tiene $Q =$ <Value of="qEx" />: <Value of="resAmp" /> m en $\omega_0$ frente a <Value of="staticAmp" /> m con un empujón lento. Los osciladores poco amortiguados tienen un $Q$ grande y un pico alto y estrecho; los muy amortiguados, una joroba baja y ancha, o ningún pico.
+
+<Figure id="q-family" caption="La amplitud estacionaria, en unidades del estiramiento estático F/ω₀², según ω/ω₀, para cuatro factores de calidad. En ω = ω₀ cada curva llega a Q. Cuanto menos amortiguado está el oscilador, más alto y estrecho es su pico, y más cerca de ω₀ queda." />
+
+<KnowledgeCheck id="res-double-damping" />
+
+</ConceptSection>
+
+<ConceptSection title="La potencia y el ancho del pico">
+
+El forzamiento hace trabajo al ritmo $F \cos \omega t \cdot \dot x$ por unidad de masa. Promediado en un periodo de la oscilación estacionaria, solo cuenta la parte de la velocidad que va al compás de la fuerza, una fracción $\operatorname{sen} \varphi = \gamma\omega A/F$ de ella, y la potencia media es
+
+$$
+\bar P = \frac{1}{2}\,\gamma\omega^2 A^2 = \frac{F^2}{2}\,\frac{\gamma\omega^2}{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2} ,
+$$
+
+que es justo el ritmo al que el amortiguamiento convierte el movimiento en calor. En cada periodo, el forzamiento pone lo que la fricción se lleva.
+
+Se dividen el numerador y el denominador por $\gamma^2\omega^2$: el denominador queda $1 + \left((\omega_0^2 - \omega^2)/\gamma\omega\right)^2$, mínimo exactamente en $\omega = \omega_0$. Así que la potencia tiene su pico en $\omega_0$, en $F^2/(2\gamma)$, <Value of="powerMax" /> W/kg en el ejemplo. Baja a la mitad donde $\omega_0^2 - \omega^2 = \pm\gamma\omega$, en $\omega_\pm = \sqrt{\omega_0^2 + \gamma^2/4} \pm \gamma/2$, dos frecuencias separadas exactamente por $\gamma$:
+
+$$
+\hl{\Delta\omega = \omega_+ - \omega_- = \gamma} , \qquad Q = \frac{\omega_0}{\Delta\omega} .
+$$
+
+<Figure id="half-power" caption="La potencia media que el forzamiento pone en el ejemplo, según la frecuencia del forzamiento. Tiene su pico exactamente en ω₀, en F²/2γ; vale la mitad en dos frecuencias separadas exactamente por γ = 0,4 rad/s, donde el desfase es de 45° y de 135°." />
+
+<WorkedExample title="La banda de media potencia del ejemplo">
+
+1. $\omega_\pm = \sqrt{4 + 0{,}04} \pm 0{,}2$: la potencia vale la mitad de su pico en <Value of="halfLo" /> y en <Value of="halfHi" /> rad/s.
+2. Están separadas por <Value of="width" /> rad/s, la tasa de amortiguamiento, y $Q = \omega_0/\Delta\omega = 2/0{,}4 =$ <Value of="qEx" />.
+3. Allí $\omega_0^2 - \omega^2 = \pm\gamma\omega$, así que $\tan \varphi = \pm 1$: el desfase es de $45°$ en el borde inferior y de $135°$ en el superior.
+
+</WorkedExample>
+
+<KnowledgeCheck id="res-q-width" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+<Simulation preset="resonance" />
+
+En <Preset name="resonance" />, el amortiguamiento se reduce a la mitad, $\gamma = 0{,}2$ s⁻¹, así que $Q =$ <Value of="resQ" />, y el resorte se fuerza en $\omega_0$ desde el reposo. La oscilación estacionaria es $F/(\gamma\omega_0) =$ <Value of="resPresetAmp" /> m, diez veces el estiramiento estático, pero tarda en crecer: el transitorio que la frena se reduce en un factor $e$ cada <Value of="resPresetDecay" /> s. Al final de la simulación la tabla mide <Value of="resMeasuredAmp" /> m y un desfase de <Value of="resMeasuredPhase" />°.
+
+<KnowledgeCheck id="res-power-peak" />
+
+</ConceptSection>
+
+<Summary>
+
+- La amplitud tiene su pico en $\omega_r = \sqrt{\omega_0^2 - \gamma^2/2}$, un poco por debajo de $\omega_0$, y vale allí $F/(\gamma\sqrt{\omega_0^2 - \gamma^2/4})$; con $\gamma \ge \sqrt 2\,\omega_0$ no hay pico.
+- El factor de calidad $Q = \omega_0/\gamma$ es cuántas veces la oscilación en $\omega_0$ supera al estiramiento estático $F/\omega_0^2$.
+- La potencia media, $\frac12\gamma\omega^2 A^2$, es igual a la que se lleva el amortiguamiento, y tiene su pico exactamente en $\omega_0$.
+- Vale la mitad de su pico en dos frecuencias separadas exactamente por $\gamma$, así que $Q = \omega_0/\Delta\omega$: cuanto más estrecho el pico, más alto el $Q$.
+
+</Summary>

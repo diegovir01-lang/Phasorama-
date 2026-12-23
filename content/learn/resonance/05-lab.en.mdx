@@ -1,0 +1,139 @@
+{/* Driven oscillator and resonance, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The position $x$ is plotted against time on the left, or on top on a narrow screen, one curve for each start, with the drive in thin gray, drawn at the size of the steady swing, and the steady swing dashed. On the right, or below, are the resonance curve $A(\omega)$ and the lag $\varphi(\omega)$, with $\omega_0$ dotted, the drive's $\omega$ dashed, the theory's values as hollow circles and the largest swing over the last drive period as a filled dot. The sliders set $\omega_0$, $\gamma$, $F$ and $\omega$, and the first start, $x_0$ and $v_0$. The layers menu hides the drive, the steady swing or the response panel.
+
+Under the controls, the **results** table puts the theory of lessons 1 to 4 beside what the run measures on its first start: the free oscillation's frequency and the time for the transient to shrink by $e$; the quality factor; the steady amplitude and lag, from the formulas of lesson 2 and measured on the last swing of the run; the period between the last two maxima, beside $2\pi/\omega$; the peak of the resonance curve; and the average power the drive puts in.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="Two starts, one swing" preset="transient">
+
+The example, $\omega_0 = 2$ rad/s, $\gamma = 0.4$ s⁻¹ and $\omega = 1.5$ rad/s, started twice: at rest, and pulled to $x = 1.5$ m. Predict first.
+
+<KnowledgeCheck id="lab-res-starts" />
+
+<Reveal after="lab-res-starts">
+
+- **Observe.** For a few swings the two curves differ, then they lie on top of each other, on the dashed steady swing. The table measures an amplitude of <Value of="transMeasuredAmp" /> m and a lag of <Value of="transMeasuredPhase" />°, against <Value of="exAmp" /> m and <Value of="exPhase" />° from the theory.
+- **Then.** Set $x_0 = -1.5$: the first start now begins on the other side, and still ends with an amplitude of <Value of="transNegAmp" /> m.
+- **Explain.** The start lives only in the transient, which shrinks by $e$ every $2/\gamma = 5$ s. What is left, the steady swing, is set by the spring and the drive alone.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Driving at ω₀" preset="resonance">
+
+The damping halved, $\gamma = 0.2$ s⁻¹, and the drive tuned to the natural frequency, $\omega = \omega_0 = 2$ rad/s, from rest. Predict first.
+
+<KnowledgeCheck id="lab-res-lag" />
+
+<Reveal after="lab-res-lag">
+
+- **Observe.** The swing builds up for most of the run. At the end the table measures <Value of="resMeasuredAmp" /> m, close to $F/(\gamma\omega_0) =$ <Value of="resPresetAmp" /> m, and a lag of <Value of="resMeasuredPhase" />°: each maximum of the swing comes a quarter of a period after the maximum of the force.
+- **Then.** Set $\omega = 1.9$: the theory's amplitude drops to <Value of="res19Amp" /> m and the lag to <Value of="res19Phase" />°.
+- **Explain.** At $\omega_0$ the spring and the inertia cancel, and only the damping holds the swing back. The velocity is then in step with the force, which pushes the way the mass moves all the time.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="A fast drive" preset="fast">
+
+The example's spring, driven at twice its natural frequency, $\omega = 4$ rad/s. Predict first.
+
+<KnowledgeCheck id="lab-res-fast" />
+
+<Reveal after="lab-res-fast">
+
+- **Observe.** A small swing, <Value of="fastMeasuredAmp" /> m measured, against <Value of="fastAmp" /> m from the theory and a third of the static <Value of="staticAmp" /> m. Its maxima fall almost where the drive has its minima: the lag is <Value of="fastMeasuredPhase" />°.
+- **Then.** Set $\omega = 6$: the amplitude drops to <Value of="fast6Amp" /> m, and the lag rises to <Value of="fast6Phase" />°.
+- **Explain.** Above $\omega_0$ the inertia dominates: the mass cannot follow a fast push, and moves against it by about $F/\omega^2$. The faster the drive, the smaller the swing and the closer the lag to $180°$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Beats" preset="beats">
+
+Little damping, $\gamma = 0.05$ s⁻¹, and a drive just below the natural frequency, $\omega = 1.8$ rad/s, from rest. Predict first.
+
+<KnowledgeCheck id="lab-res-beats" />
+
+<Reveal after="lab-res-beats">
+
+- **Observe.** The swing grows to <Value of="beatsMax1" /> m, shrinks to <Value of="beatsMin1" /> m around <Value of="beatPeriod" /> s and grows again, less each time. At the end the table measures <Value of="beatsEndAmp" /> m, more than the steady <Value of="beatsAmp" /> m: the transient is not gone yet.
+- **Then.** Set $\omega = 1.9$: the beats slow down, to about <Value of="beatPeriod19" /> s each.
+- **Explain.** The transient swings at the spring's own frequency and the steady swing at the drive's. They drift in and out of step once every $2\pi/|\omega_d - \omega|$, and the beats fade as the transient dies.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Twice the damping" preset="resonance" params={{ gamma: 0.4 }}>
+
+The drive at $\omega_0$ again, now with the example's damping, $\gamma = 0.4$ s⁻¹. Predict first.
+
+<KnowledgeCheck id="lab-res-damping" />
+
+<Reveal after="lab-res-damping">
+
+- **Observe.** The swing settles sooner, and lower: the table measures <Value of="damp04Amp" /> m, against <Value of="resPresetAmp" /> m with half the damping.
+- **Then.** Set $\gamma = 0.1$: the theory's amplitude is <Value of="damp01Theory" /> m, but at the end of the run the table measures only <Value of="damp01Amp" /> m. The swing is still building up.
+- **Explain.** At $\omega_0$ the amplitude is $F/(\gamma\omega_0)$: double the damping, half the swing. The time to get there, a few times $2/\gamma$, also halves. Less damping means a taller swing that takes longer to reach.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="No damping at all" preset="resonance" params={{ gamma: 0 }}>
+
+The drive at $\omega_0$ with no damping, $\gamma = 0$, from rest. Predict first.
+
+<KnowledgeCheck id="lab-res-undamped" />
+
+<Reveal after="lab-res-undamped">
+
+- **Observe.** The swing grows between two straight lines for the whole run. Its last maximum, at <Value of="undampedLastT" /> s, is <Value of="undampedLastMax" /> m, and $F t/(2\omega_0)$ there is <Value of="undampedEnvLast" /> m. The table has no steady amplitude to offer.
+- **Then.** Set $\omega = 1.9$: without damping the transient never dies, and the motion beats for ever, but its swing never passes $2F/(\omega_0^2 - \omega^2) =$ <Value of="undamped19Bound" /> m. The run reaches <Value of="undamped19Max" /> m.
+- **Explain.** Exactly in tune, every push arrives in step with the motion and adds the same amount, $F/(2\omega_0)$ per second. Slightly out of tune, the pushes drift out of step and start taking back what they gave.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+What this laboratory leaves out:
+
+- The spring is linear and the damping proportional to the velocity. A real spring stiffens or softens at large swings, and real friction is rarely that simple; for large swings the frequency of the peak itself can move.
+- The drive is a pure cosine whose amplitude and frequency nothing changes. A real motor slows down when the load swings hard, and on the Millennium Bridge the walkers' steps followed the motion.
+- The example's numbers are chosen to make the arithmetic clear, not measured on any machine. Lengths are in metres and times in seconds, and $F$ is a force per unit mass.
+- The equation is solved in fixed steps of 0.0025 s with the fourth-order Runge–Kutta method. The maxima and minima, and from them the amplitude, the lag and the period, are measured between frames with an interpolation that uses the equation itself.
+
+</Assumptions>
+
+<Checks>
+
+## How we tested this
+
+These checks run automatically on every change to this simulation, and we publish a change only when it passes all of them.
+
+- The simulation matches an independent, high-accuracy solver (SciPy's DOP853 at a tolerance of $10^{-12}$) on the same equation, at resonance and in the beats preset, to within $10^{-9}$.
+- Every preset matches the exact solution, the steady swing plus the transient, to within $10^{-9}$, and with no damping at $\omega_0$ it matches $(F/2\omega_0)\,t \sin \omega_0 t$.
+- In the four presets, the amplitude, the lag and the period measured on the simulation match the ones SciPy locates directly, checked with a second solver (Radau), to within a millionth.
+- For fifteen drives, SciPy runs long enough for the transient to vanish settle on the amplitude and the lag of lesson 2 to within $10^{-9}$, and the power the drive puts in equals the power the damping takes out and $\frac12\gamma\omega^2 A^2$.
+- The half-power points are exactly $\gamma$ apart, with lags of $45°$ and $135°$, and the amplitude peaks at $\sqrt{\omega_0^2 - \gamma^2/2}$, as lesson 3 derives.
+- The same settings always draw the same frames: a fingerprint of every preset is stored and compared.
+
+</Checks>

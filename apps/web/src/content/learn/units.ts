@@ -545,6 +545,102 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["sir", "van-der-pol", "logistic-map"],
   },
+  {
+    id: "resonance",
+    slug: { en: "driven-oscillator-and-resonance", es: "oscilador-forzado-y-resonancia" },
+    title: { en: "Driven oscillator and resonance", es: "Oscilador forzado y resonancia" },
+    summary: {
+      en: "A damped spring pushed in rhythm: why it forgets how it started, how far it swings and how late, why the swing peaks near its own frequency, and what limits it.",
+      es: "Un resorte amortiguado empujado con ritmo: por qué olvida cómo empezó, cuánto oscila y con cuánto retraso, por qué la oscilación tiene un pico cerca de su propia frecuencia y qué la limita.",
+    },
+    intro: {
+      en: "A child on a swing is pushed once per swing, and each push adds a little. A radio picks one station out of many because its circuit answers strongly to one frequency and hardly at all to the rest. Both are driven oscillators: something that can swing on its own, pushed by a force that repeats. This unit solves the equation of a damped spring pushed by a force F cos ωt, separates what the start leaves behind from what the drive keeps up, and finds how far the spring swings and how much it lags as the drive's frequency changes. The answer has a peak, resonance, whose height and width the damping decides. Then it looks at what happens with almost no damping: beats, and a swing that grows without limit.",
+      es: "A un niño en un columpio se le empuja una vez en cada vaivén, y cada empujón suma un poco. Una radio separa una emisora de muchas porque su circuito responde con fuerza a una frecuencia y casi nada a las demás. Ambos son osciladores forzados: algo que puede oscilar por sí mismo, empujado por una fuerza que se repite. Esta unidad resuelve la ecuación de un resorte amortiguado empujado por una fuerza F cos ωt, separa lo que deja el inicio de lo que mantiene el forzamiento y halla cuánto oscila el resorte y cuánto se retrasa según la frecuencia del forzamiento. La respuesta tiene un pico, la resonancia, cuya altura y anchura decide el amortiguamiento. Después mira qué pasa con casi nada de amortiguamiento: pulsaciones, y una oscilación que crece sin límite.",
+    },
+    access: "pro",
+    sim: { id: "driven-oscillator", preset: "transient", presets: ["transient", "resonance", "beats", "fast"] },
+    applications: [
+      {
+        en: "Radio and filters: a circuit of a coil, a capacitor and a resistor obeys the same equation, and tuning a radio moves its natural frequency onto the station's. Its quality factor decides how well it rejects the stations next door.",
+        es: "La radio y los filtros: un circuito con una bobina, un condensador y una resistencia obedece la misma ecuación, y sintonizar una radio mueve su frecuencia natural hasta la de la emisora. Su factor de calidad decide qué tan bien rechaza las emisoras vecinas.",
+      },
+      {
+        en: "Machines and buildings: a motor that is slightly unbalanced pushes its mounting once per turn, and engineers keep the running speed away from the mounting's natural frequency, or add damping so that passing through it does no harm.",
+        es: "Las máquinas y los edificios: un motor un poco desequilibrado empuja su soporte una vez por vuelta, y los ingenieros mantienen la velocidad de trabajo lejos de la frecuencia natural del soporte, o añaden amortiguamiento para que pasar por ella no haga daño.",
+      },
+      {
+        en: "Measuring instruments: a seismometer or an accelerometer is a mass on a spring, and where its drive sits relative to its natural frequency decides whether it reads displacement, velocity or acceleration.",
+        es: "Los instrumentos de medida: un sismómetro o un acelerómetro es una masa en un resorte, y dónde queda el forzamiento respecto a su frecuencia natural decide si mide desplazamiento, velocidad o aceleración.",
+      },
+    ],
+    objectives: [
+      { en: "Write the equation of a damped spring under a periodic force, and say what each of its terms means.", es: "Escribir la ecuación de un resorte amortiguado bajo una fuerza periódica y decir qué significa cada uno de sus términos." },
+      { en: "Split the motion into a transient that dies and a steady swing at the drive's frequency, and say how fast the transient dies.", es: "Separar el movimiento en un transitorio que se apaga y una oscilación estacionaria a la frecuencia del forzamiento, y decir con qué rapidez se apaga el transitorio." },
+      { en: "Derive the amplitude and the lag of the steady swing with a complex amplitude, and explain the three regimes: below, at and above the natural frequency.", es: "Deducir la amplitud y el desfase de la oscilación estacionaria con una amplitud compleja, y explicar los tres regímenes: por debajo, en y por encima de la frecuencia natural." },
+      { en: "Find the resonance peak, the quality factor and the half-power width, and how damping sets them.", es: "Hallar el pico de resonancia, el factor de calidad y el ancho a media potencia, y cómo los fija el amortiguamiento." },
+      { en: "Explain beats and the growth without limit of undamped resonance, and test every prediction in a simulation that measures its own amplitude and lag.", es: "Explicar las pulsaciones y el crecimiento sin límite de la resonancia sin amortiguamiento, y poner a prueba cada predicción en una simulación que mide su propia amplitud y su propio desfase." },
+    ],
+    prerequisites: {
+      units: ["simple-pendulum", "linear-systems-plane"],
+      concepts: [
+        { en: "The damped harmonic oscillator, ẍ + γẋ + ω₀²x = 0, and its underdamped solution (the pendulum and linear-systems units).", es: "El oscilador armónico amortiguado, ẍ + γẋ + ω₀²x = 0, y su solución subamortiguada (las unidades del péndulo y de sistemas lineales)." },
+        { en: "Complex numbers in polar form, e^{iθ} = cos θ + i sin θ, their modulus and argument.", es: "Los números complejos en forma polar, e^{iθ} = cos θ + i sen θ, su módulo y su argumento." },
+        { en: "Derivatives of sines and cosines, and the identity for cos a − cos b.", es: "Las derivadas de senos y cosenos, y la identidad de cos a − cos b." },
+      ],
+    },
+    lessons: [
+      {
+        id: "driving",
+        slug: { en: "a-spring-pushed-in-rhythm", es: "un-resorte-empujado-con-ritmo" },
+        title: { en: "A spring pushed in rhythm", es: "Un resorte empujado con ritmo" },
+        summary: { en: "The equation, a transient that dies and a steady swing that stays, at the drive's frequency.", es: "La ecuación, un transitorio que se apaga y una oscilación estacionaria que se queda, a la frecuencia del forzamiento." },
+        kind: "concepts",
+        minutes: 15,
+        preview: true,
+      },
+      {
+        id: "amplitude-and-lag",
+        slug: { en: "how-far-and-how-late", es: "cuanto-y-con-cuanto-retraso" },
+        title: { en: "How far and how late", es: "Cuánto y con cuánto retraso" },
+        summary: { en: "A complex amplitude gives the steady swing's size and lag, and three regimes: spring, damping and mass.", es: "Una amplitud compleja da el tamaño y el desfase de la oscilación estacionaria, y tres regímenes: resorte, amortiguamiento y masa." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "peak",
+        slug: { en: "the-resonance-peak", es: "el-pico-de-resonancia" },
+        title: { en: "The resonance peak", es: "El pico de resonancia" },
+        summary: { en: "Where the swing is largest, the quality factor, and a power curve whose width is exactly the damping.", es: "Dónde la oscilación es mayor, el factor de calidad y una curva de potencia cuyo ancho es exactamente el amortiguamiento." },
+        kind: "analysis",
+        minutes: 20,
+      },
+      {
+        id: "beats-and-growth",
+        slug: { en: "beats-and-growth-without-limit", es: "pulsaciones-y-crecimiento-sin-limite" },
+        title: { en: "Beats and growth without limit", es: "Pulsaciones y crecimiento sin límite" },
+        summary: { en: "Two nearby frequencies that beat, a swing that grows in a straight line, and what really brought down the Tacoma Narrows bridge.", es: "Dos frecuencias cercanas que pulsan, una oscilación que crece en línea recta y lo que de verdad derribó el puente de Tacoma Narrows." },
+        kind: "derivation",
+        minutes: 20,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: two starts, the drive at ω₀, a fast drive, beats, more damping and none at all.", es: "Seis experimentos: dos inicios, el forzamiento en ω₀, un forzamiento rápido, pulsaciones, más amortiguamiento y ninguno." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["coupled-oscillators", "van-der-pol", "waves-on-a-string"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

@@ -1,0 +1,139 @@
+{/* Oscilador forzado y resonancia, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+La posición $x$ se dibuja en función del tiempo a la izquierda, o arriba en una pantalla estrecha, con una curva para cada inicio, el forzamiento en gris fino, dibujado del tamaño de la oscilación estacionaria, y la oscilación estacionaria a trazos. A la derecha, o debajo, están la curva de resonancia $A(\omega)$ y el desfase $\varphi(\omega)$, con $\omega_0$ punteada, la $\omega$ del forzamiento a trazos, los valores de la teoría como círculos huecos y la mayor oscilación en el último periodo del forzamiento como un punto relleno. Los deslizadores fijan $\omega_0$, $\gamma$, $F$ y $\omega$, y el primer inicio, $x_0$ y $v_0$. El menú de capas oculta el forzamiento, la oscilación estacionaria o el panel de respuesta.
+
+Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 1 a 4 junto a lo que la simulación mide en su primer inicio: la frecuencia de la oscilación libre y el tiempo en que el transitorio se reduce en un factor $e$; el factor de calidad; la amplitud y el desfase estacionarios, con las fórmulas de la lección 2 y medidos en la última oscilación de la simulación; el periodo entre los dos últimos máximos, junto a $2\pi/\omega$; el pico de la curva de resonancia, y la potencia media que pone el forzamiento.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre al responder; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Dos inicios, una oscilación" preset="transient">
+
+El ejemplo, $\omega_0 = 2$ rad/s, $\gamma = 0{,}4$ s⁻¹ y $\omega = 1{,}5$ rad/s, iniciado dos veces: en reposo, y estirado hasta $x = 1{,}5$ m. Predice primero.
+
+<KnowledgeCheck id="lab-res-starts" />
+
+<Reveal after="lab-res-starts">
+
+- **Observa.** Durante unas oscilaciones las dos curvas difieren, luego quedan una sobre la otra, sobre la oscilación estacionaria a trazos. La tabla mide una amplitud de <Value of="transMeasuredAmp" /> m y un desfase de <Value of="transMeasuredPhase" />°, frente a <Value of="exAmp" /> m y <Value of="exPhase" />° de la teoría.
+- **Después.** Pon $x_0 = -1{,}5$: el primer inicio empieza ahora del otro lado, y aun así termina con una amplitud de <Value of="transNegAmp" /> m.
+- **Explica.** El inicio solo vive en el transitorio, que se reduce en un factor $e$ cada $2/\gamma = 5$ s. Lo que queda, la oscilación estacionaria, lo fijan solo el resorte y el forzamiento.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Forzar en ω₀" preset="resonance">
+
+El amortiguamiento a la mitad, $\gamma = 0{,}2$ s⁻¹, y el forzamiento sintonizado con la frecuencia natural, $\omega = \omega_0 = 2$ rad/s, desde el reposo. Predice primero.
+
+<KnowledgeCheck id="lab-res-lag" />
+
+<Reveal after="lab-res-lag">
+
+- **Observa.** La oscilación crece durante casi toda la simulación. Al final la tabla mide <Value of="resMeasuredAmp" /> m, cerca de $F/(\gamma\omega_0) =$ <Value of="resPresetAmp" /> m, y un desfase de <Value of="resMeasuredPhase" />°: cada máximo de la oscilación llega un cuarto de periodo después del máximo de la fuerza.
+- **Después.** Pon $\omega = 1{,}9$: la amplitud de la teoría baja a <Value of="res19Amp" /> m y el desfase a <Value of="res19Phase" />°.
+- **Explica.** En $\omega_0$ el resorte y la inercia se cancelan, y solo el amortiguamiento frena la oscilación. La velocidad va entonces al compás de la fuerza, que empuja todo el tiempo hacia donde se mueve la masa.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Un forzamiento rápido" preset="fast">
+
+El resorte del ejemplo, forzado al doble de su frecuencia natural, $\omega = 4$ rad/s. Predice primero.
+
+<KnowledgeCheck id="lab-res-fast" />
+
+<Reveal after="lab-res-fast">
+
+- **Observa.** Una oscilación pequeña, <Value of="fastMeasuredAmp" /> m medidos, frente a <Value of="fastAmp" /> m de la teoría y un tercio de los <Value of="staticAmp" /> m estáticos. Sus máximos caen casi donde el forzamiento tiene sus mínimos: el desfase es de <Value of="fastMeasuredPhase" />°.
+- **Después.** Pon $\omega = 6$: la amplitud baja a <Value of="fast6Amp" /> m, y el desfase sube a <Value of="fast6Phase" />°.
+- **Explica.** Por encima de $\omega_0$ domina la inercia: la masa no puede seguir un empuje rápido y se mueve en su contra, unos $F/\omega^2$. Cuanto más rápido el forzamiento, menor la oscilación y más cerca de $180°$ el desfase.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Pulsaciones" preset="beats">
+
+Poco amortiguamiento, $\gamma = 0{,}05$ s⁻¹, y un forzamiento justo por debajo de la frecuencia natural, $\omega = 1{,}8$ rad/s, desde el reposo. Predice primero.
+
+<KnowledgeCheck id="lab-res-beats" />
+
+<Reveal after="lab-res-beats">
+
+- **Observa.** La oscilación crece hasta <Value of="beatsMax1" /> m, se encoge hasta <Value of="beatsMin1" /> m hacia los <Value of="beatPeriod" /> s y vuelve a crecer, cada vez menos. Al final la tabla mide <Value of="beatsEndAmp" /> m, más que los <Value of="beatsAmp" /> m estacionarios: el transitorio todavía no se ha ido.
+- **Después.** Pon $\omega = 1{,}9$: las pulsaciones se hacen más lentas, de unos <Value of="beatPeriod19" /> s cada una.
+- **Explica.** El transitorio oscila a la frecuencia propia del resorte y la oscilación estacionaria a la del forzamiento. Entran y salen del compás una vez cada $2\pi/|\omega_d - \omega|$, y las pulsaciones se apagan a medida que muere el transitorio.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="El doble de amortiguamiento" preset="resonance" params={{ gamma: 0.4 }}>
+
+El forzamiento en $\omega_0$ otra vez, ahora con el amortiguamiento del ejemplo, $\gamma = 0{,}4$ s⁻¹. Predice primero.
+
+<KnowledgeCheck id="lab-res-damping" />
+
+<Reveal after="lab-res-damping">
+
+- **Observa.** La oscilación se estabiliza antes, y más abajo: la tabla mide <Value of="damp04Amp" /> m, frente a <Value of="resPresetAmp" /> m con la mitad de amortiguamiento.
+- **Después.** Pon $\gamma = 0{,}1$: la amplitud de la teoría es de <Value of="damp01Theory" /> m, pero al final de la simulación la tabla mide solo <Value of="damp01Amp" /> m. La oscilación todavía está creciendo.
+- **Explica.** En $\omega_0$ la amplitud es $F/(\gamma\omega_0)$: el doble de amortiguamiento, la mitad de oscilación. El tiempo para llegar, unas cuantas veces $2/\gamma$, también se reduce a la mitad. Menos amortiguamiento significa una oscilación más alta que tarda más en alcanzarse.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Sin ningún amortiguamiento" preset="resonance" params={{ gamma: 0 }}>
+
+El forzamiento en $\omega_0$ sin amortiguamiento, $\gamma = 0$, desde el reposo. Predice primero.
+
+<KnowledgeCheck id="lab-res-undamped" />
+
+<Reveal after="lab-res-undamped">
+
+- **Observa.** La oscilación crece entre dos rectas durante toda la simulación. Su último máximo, a los <Value of="undampedLastT" /> s, es de <Value of="undampedLastMax" /> m, y $F t/(2\omega_0)$ vale allí <Value of="undampedEnvLast" /> m. La tabla no tiene ninguna amplitud estacionaria que ofrecer.
+- **Después.** Pon $\omega = 1{,}9$: sin amortiguamiento el transitorio nunca se apaga, y el movimiento pulsa para siempre, pero su oscilación nunca pasa de $2F/(\omega_0^2 - \omega^2) =$ <Value of="undamped19Bound" /> m. La simulación llega a <Value of="undamped19Max" /> m.
+- **Explica.** Justo en sintonía, cada empujón llega al compás del movimiento y suma lo mismo, $F/(2\omega_0)$ por segundo. Un poco fuera de sintonía, los empujones se desfasan y empiezan a quitar lo que dieron.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+Lo que este laboratorio deja fuera:
+
+- El resorte es lineal y el amortiguamiento proporcional a la velocidad. Un resorte real se endurece o se ablanda con oscilaciones grandes, y la fricción real rara vez es tan sencilla; con oscilaciones grandes, la propia frecuencia del pico puede moverse.
+- El forzamiento es un coseno puro cuya amplitud y frecuencia nada cambia. Un motor real se frena cuando la carga oscila con fuerza, y en el Puente del Milenio los pasos de la gente seguían al movimiento.
+- Los números del ejemplo se eligieron para que las cuentas sean claras, no se midieron en ninguna máquina. Las longitudes van en metros y los tiempos en segundos, y $F$ es una fuerza por unidad de masa.
+- La ecuación se resuelve en pasos fijos de 0,0025 s con el método de Runge–Kutta de cuarto orden. Los máximos y los mínimos, y con ellos la amplitud, el desfase y el periodo, se miden entre fotogramas con una interpolación que usa la propia ecuación.
+
+</Assumptions>
+
+<Checks>
+
+## Cómo lo comprobamos
+
+Estas comprobaciones se ejecutan automáticamente con cada cambio de esta simulación, y solo publicamos un cambio cuando las pasa todas.
+
+- La simulación coincide con un resolvedor independiente de alta precisión (DOP853 de SciPy con una tolerancia de $10^{-12}$) en la misma ecuación, en resonancia y en la configuración de pulsaciones, con una diferencia menor que $10^{-9}$.
+- Cada configuración coincide con la solución exacta, la oscilación estacionaria más el transitorio, con una diferencia menor que $10^{-9}$, y sin amortiguamiento en $\omega_0$ coincide con $(F/2\omega_0)\,t \operatorname{sen} \omega_0 t$.
+- En las cuatro configuraciones, la amplitud, el desfase y el periodo medidos en la simulación coinciden con los que SciPy localiza directamente, comprobados con un segundo resolvedor (Radau), con una diferencia menor que una millonésima.
+- Para quince forzamientos, simulaciones de SciPy lo bastante largas para que el transitorio desaparezca llegan a la amplitud y el desfase de la lección 2 con una diferencia menor que $10^{-9}$, y la potencia que pone el forzamiento es igual a la que se lleva el amortiguamiento y a $\frac12\gamma\omega^2 A^2$.
+- Los puntos de media potencia están separados exactamente por $\gamma$, con desfases de $45°$ y $135°$, y la amplitud tiene su pico en $\sqrt{\omega_0^2 - \gamma^2/2}$, como deduce la lección 3.
+- Los mismos ajustes siempre dibujan los mismos fotogramas: se guarda y se compara una huella de cada configuración.
+
+</Checks>

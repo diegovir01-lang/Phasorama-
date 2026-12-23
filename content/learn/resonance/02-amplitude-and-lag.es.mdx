@@ -1,0 +1,95 @@
+{/* Oscilador forzado y resonancia, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Una conjetura con dos incógnitas">
+
+La lección 1 dejó la oscilación estacionaria como $x_p = A \cos(\omega t - \varphi)$, con la frecuencia del forzamiento y dos números todavía desconocidos: cuánto oscila, $A$, y con cuánto retraso, $\varphi$. Se podría poner esta conjetura en la ecuación, desarrollar el coseno de una diferencia e igualar los términos en $\cos \omega t$ y en $\operatorname{sen} \omega t$. Un camino más corto usa números complejos: un coseno es la parte real de una exponencial, $\cos \omega t = \operatorname{Re} e^{i\omega t}$, y las exponenciales se derivan con facilidad. La ecuación tiene coeficientes reales. Así que si una función compleja $z(t)$ la resuelve con el forzamiento $F e^{i\omega t}$, la parte real de $z$ la resuelve con el forzamiento $F \cos \omega t$: la parte real y la imaginaria nunca se mezclan.
+
+</ConceptSection>
+
+<MathematicalDerivation title="La amplitud compleja">
+
+<Steps>
+
+<Step n={1} title="Cambiar el coseno por una exponencial">
+
+Se prueba $z = X e^{i\omega t}$, con una constante compleja $X$. Cada derivada multiplica por $i\omega$, así que $\dot z = i\omega z$ y $\ddot z = -\omega^2 z$. En $\ddot z + \gamma \dot z + \omega_0^2 z = F e^{i\omega t}$ la exponencial se cancela:
+
+$$
+\begin{gathered}
+\left(\omega_0^2 - \omega^2 + i\gamma\omega\right) X = F , \\
+X = \frac{F}{\omega_0^2 - \omega^2 + i\gamma\omega} .
+\end{gathered}
+$$
+
+Un solo número complejo, la **amplitud compleja**, guarda las dos incógnitas.
+
+</Step>
+
+<Step n={2} title="Leer el tamaño y el desfase" figure="complex-amplitude">
+
+Se escribe el denominador $D = (\omega_0^2 - \omega^2) + i\gamma\omega$ en forma polar, $D = |D|\,e^{i\varphi}$. Entonces $X = (F/|D|)\,e^{-i\varphi}$, y la parte real de $X e^{i\omega t}$ es $(F/|D|) \cos(\omega t - \varphi)$:
+
+$$
+\begin{gathered}
+\hl{A = \frac{F}{\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}}} , \\
+\tan \varphi = \frac{\gamma\omega}{\omega_0^2 - \omega^2} .
+\end{gathered}
+$$
+
+La parte imaginaria de $D$, $\gamma\omega$, es positiva, así que $D$ está en la mitad superior del plano y $\varphi$ está entre $0$ y $180°$: la oscilación siempre va retrasada respecto al forzamiento.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="El ejemplo">
+
+<WorkedExample title="La oscilación estacionaria del ejemplo">
+
+1. Con $\omega_0 = 2$, $\gamma = 0{,}4$ y $\omega = 1{,}5$: $D = (4 - 2{,}25) + i\,(0{,}4 \cdot 1{,}5) =$ <Value of="exReal" /> $+$ <Value of="exImag" />$\,i$.
+2. $|D| = \sqrt{1{,}75^2 + 0{,}6^2} =$ <Value of="exModulus" />, así que $A = 1/1{,}85 =$ <Value of="exAmp" /> m.
+3. $\tan \varphi = 0{,}6/1{,}75$, así que $\varphi =$ <Value of="exPhase" />°: cada máximo de la oscilación llega esa fracción de un ciclo del forzamiento después del máximo de la fuerza.
+
+</WorkedExample>
+
+<KnowledgeCheck id="res-amplitude" />
+
+</ConceptSection>
+
+<ConceptSection title="Tres regímenes">
+
+Los tres términos de $D$ vienen de las tres fuerzas sobre la masa. $\omega_0^2$ es el resorte, $-\omega^2$ es la inercia de la masa, el $\ddot x$, e $i\gamma\omega$ es el amortiguamiento. Cuál gana depende de la frecuencia del forzamiento:
+
+1. **Forzamiento lento**, $\omega \ll \omega_0$: $D \approx \omega_0^2$, así que $A \approx F/\omega_0^2$ y $\varphi \approx 0$. Domina el resorte. La masa sigue a la fuerza como si se tirara de ella despacio con la mano, estirada tanto como la sostendría una fuerza constante $F$, <Value of="staticAmp" /> m en el ejemplo.
+2. **En la frecuencia natural**, $\omega = \omega_0$: el resorte y la inercia se cancelan, $D = i\gamma\omega_0$, así que $A = F/(\gamma\omega_0)$, <Value of="resAmp" /> m en el ejemplo, y $\varphi = 90°$. Solo el amortiguamiento frena la oscilación. La velocidad, un cuarto de periodo adelantada respecto a $x$, va al compás de la fuerza, así que la fuerza siempre empuja hacia donde se mueve la masa.
+3. **Forzamiento rápido**, $\omega \gg \omega_0$: $D \approx -\omega^2$, así que $A \approx F/\omega^2$ y $\varphi \to 180°$. Domina la inercia. La masa es demasiado lenta para seguir a la fuerza y se mueve al revés que ella, cada vez menos.
+
+<Figure id="three-regimes" caption="Amplitud (arriba) y desfase (abajo) de la oscilación estacionaria del ejemplo según la frecuencia del forzamiento. Por debajo de ω₀ domina el resorte y la oscilación sigue a la fuerza; en ω₀ el desfase es de 90° y solo el amortiguamiento limita la oscilación; por encima domina la inercia y la oscilación, pequeña, va casi al revés que la fuerza." />
+
+<KnowledgeCheck id="res-fast-phase" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+El panel de la derecha, o el de abajo, dibuja $A(\omega)$ arriba y $\varphi(\omega)$ abajo, con la frecuencia natural $\omega_0$ punteada y la $\omega$ del forzamiento a trazos. Los círculos huecos son la amplitud y el desfase de la teoría en esa $\omega$; el punto relleno es la mayor oscilación en el último periodo del forzamiento hasta el momento, que sube hasta el círculo hueco a medida que se apaga el transitorio.
+
+<Simulation preset="fast" />
+
+En <Preset name="fast" />, $\omega = 4$ rad/s, el doble de $\omega_0$. La teoría da $A =$ <Value of="fastAmp" /> m y $\varphi =$ <Value of="fastPhase" />°, cerca de los $F/(\omega^2 - \omega_0^2) =$ <Value of="fastNoDamp" /> m de un resorte sin amortiguamiento. Compara la oscilación con el forzamiento gris: cuando uno está en lo más alto, el otro está cerca de lo más bajo.
+
+<KnowledgeCheck id="res-resonance-phase" />
+
+</ConceptSection>
+
+<Summary>
+
+- Con $z = X e^{i\omega t}$ la ecuación se vuelve álgebra: $X = F/(\omega_0^2 - \omega^2 + i\gamma\omega)$, la amplitud compleja.
+- Su módulo es la amplitud, $A = F/\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}$; su argumento es menos el desfase, $\tan \varphi = \gamma\omega/(\omega_0^2 - \omega^2)$, con $\varphi$ entre $0$ y $180°$.
+- Forzamiento lento: domina el resorte, $A \approx F/\omega_0^2$, al compás de la fuerza.
+- En $\omega_0$: solo el amortiguamiento limita la oscilación, $A = F/(\gamma\omega_0)$, un cuarto de periodo detrás de la fuerza.
+- Forzamiento rápido: domina la inercia, $A \approx F/\omega^2$, casi al revés que la fuerza.
+
+</Summary>

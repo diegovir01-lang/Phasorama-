@@ -99,7 +99,7 @@ export const CATALOG: readonly DisciplineDef[] = [
           {
             id: "driven",
             title: { en: "Driven oscillations", es: "Oscilaciones forzadas" },
-            units: [{ id: "resonance", title: { en: "Driven oscillator and resonance", es: "Oscilador forzado y resonancia" }, status: "planned" }],
+            units: [{ unit: "resonance" }],
           },
           {
             id: "waves",

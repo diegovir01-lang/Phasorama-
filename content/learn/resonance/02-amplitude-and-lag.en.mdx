@@ -1,0 +1,95 @@
+{/* Driven oscillator and resonance, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A guess with two unknowns">
+
+Lesson 1 left the steady swing as $x_p = A \cos(\omega t - \varphi)$, with the drive's frequency and two numbers still unknown: how far it swings, $A$, and how late, $\varphi$. One could put this guess into the equation, expand the cosine of a difference and match the terms in $\cos \omega t$ and in $\sin \omega t$. A shorter road uses complex numbers: a cosine is the real part of an exponential, $\cos \omega t = \operatorname{Re} e^{i\omega t}$, and exponentials are easy to differentiate. The equation has real coefficients. So if a complex function $z(t)$ solves it with the drive $F e^{i\omega t}$, the real part of $z$ solves it with the drive $F \cos \omega t$: the real and imaginary parts never mix.
+
+</ConceptSection>
+
+<MathematicalDerivation title="The complex amplitude">
+
+<Steps>
+
+<Step n={1} title="Replace the cosine by an exponential">
+
+Try $z = X e^{i\omega t}$, with a complex constant $X$. Each derivative multiplies by $i\omega$, so $\dot z = i\omega z$ and $\ddot z = -\omega^2 z$. In $\ddot z + \gamma \dot z + \omega_0^2 z = F e^{i\omega t}$ the exponential cancels:
+
+$$
+\begin{gathered}
+\left(\omega_0^2 - \omega^2 + i\gamma\omega\right) X = F , \\
+X = \frac{F}{\omega_0^2 - \omega^2 + i\gamma\omega} .
+\end{gathered}
+$$
+
+A single complex number, the **complex amplitude**, holds both unknowns.
+
+</Step>
+
+<Step n={2} title="Read off the size and the lag" figure="complex-amplitude">
+
+Write the denominator $D = (\omega_0^2 - \omega^2) + i\gamma\omega$ in polar form, $D = |D|\,e^{i\varphi}$. Then $X = (F/|D|)\,e^{-i\varphi}$, and the real part of $X e^{i\omega t}$ is $(F/|D|) \cos(\omega t - \varphi)$:
+
+$$
+\begin{gathered}
+\hl{A = \frac{F}{\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}}} , \\
+\tan \varphi = \frac{\gamma\omega}{\omega_0^2 - \omega^2} .
+\end{gathered}
+$$
+
+The imaginary part of $D$, $\gamma\omega$, is positive, so $D$ lies in the upper half of the plane and $\varphi$ is between $0$ and $180°$: the swing always lags the drive.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="The example">
+
+<WorkedExample title="The example's steady swing">
+
+1. With $\omega_0 = 2$, $\gamma = 0.4$ and $\omega = 1.5$: $D = (4 - 2.25) + i\,(0.4 \cdot 1.5) =$ <Value of="exReal" /> $+$ <Value of="exImag" />$\,i$.
+2. $|D| = \sqrt{1.75^2 + 0.6^2} =$ <Value of="exModulus" />, so $A = 1/1.85 =$ <Value of="exAmp" /> m.
+3. $\tan \varphi = 0.6/1.75$, so $\varphi =$ <Value of="exPhase" />°: each maximum of the swing comes that much of a drive cycle after the maximum of the force.
+
+</WorkedExample>
+
+<KnowledgeCheck id="res-amplitude" />
+
+</ConceptSection>
+
+<ConceptSection title="Three regimes">
+
+The three terms of $D$ come from the three forces on the mass. $\omega_0^2$ is the spring, $-\omega^2$ is the mass's inertia, the $\ddot x$, and $i\gamma\omega$ is the damping. Which one wins depends on the drive's frequency:
+
+1. **Slow drive**, $\omega \ll \omega_0$: $D \approx \omega_0^2$, so $A \approx F/\omega_0^2$ and $\varphi \approx 0$. The spring dominates. The mass follows the force as if pulled slowly by hand, stretched as far as a steady force $F$ would hold it, <Value of="staticAmp" /> m in the example.
+2. **At the natural frequency**, $\omega = \omega_0$: the spring and the inertia cancel, $D = i\gamma\omega_0$, so $A = F/(\gamma\omega_0)$, <Value of="resAmp" /> m in the example, and $\varphi = 90°$. Only the damping holds the swing back. The velocity, a quarter period ahead of $x$, is in step with the force, so the force always pushes the way the mass is moving.
+3. **Fast drive**, $\omega \gg \omega_0$: $D \approx -\omega^2$, so $A \approx F/\omega^2$ and $\varphi \to 180°$. The inertia dominates. The mass is too slow to follow, and it moves opposite to the force, by less and less.
+
+<Figure id="three-regimes" caption="Amplitude (above) and lag (below) of the example's steady swing against the drive's frequency. Below ω₀ the spring dominates and the swing follows the force; at ω₀ the lag is 90° and only the damping limits the swing; above it the inertia dominates and the swing, small, is almost opposite to the force." />
+
+<KnowledgeCheck id="res-fast-phase" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The panel on the right, or below, draws $A(\omega)$ above and $\varphi(\omega)$ below, with the natural frequency $\omega_0$ dotted and the drive's $\omega$ dashed. The hollow circles are the theory's amplitude and lag at that $\omega$; the filled dot is the largest swing over the last drive period so far, which climbs to the hollow circle as the transient dies.
+
+<Simulation preset="fast" />
+
+In <Preset name="fast" />, $\omega = 4$ rad/s, twice $\omega_0$. The theory gives $A =$ <Value of="fastAmp" /> m and $\varphi =$ <Value of="fastPhase" />°, close to the $F/(\omega^2 - \omega_0^2) =$ <Value of="fastNoDamp" /> m of a spring without damping. Compare the swing with the gray drive: when one is at its top, the other is near its bottom.
+
+<KnowledgeCheck id="res-resonance-phase" />
+
+</ConceptSection>
+
+<Summary>
+
+- With $z = X e^{i\omega t}$ the equation becomes algebra: $X = F/(\omega_0^2 - \omega^2 + i\gamma\omega)$, the complex amplitude.
+- Its modulus is the amplitude, $A = F/\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}$; its argument is minus the lag, $\tan \varphi = \gamma\omega/(\omega_0^2 - \omega^2)$, with $\varphi$ between $0$ and $180°$.
+- Slow drive: the spring dominates, $A \approx F/\omega_0^2$, in step with the force.
+- At $\omega_0$: only the damping limits the swing, $A = F/(\gamma\omega_0)$, a quarter period behind the force.
+- Fast drive: the inertia dominates, $A \approx F/\omega^2$, almost opposite to the force.
+
+</Summary>

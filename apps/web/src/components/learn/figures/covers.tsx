@@ -4,6 +4,7 @@ import { C, DEG, f1, plot, Text } from "./kit";
 import { LinearCoverDrawing } from "./linear";
 import { LorenzCoverDrawing } from "./lorenz";
 import { LvCoverDrawing } from "./lv";
+import { ResonanceCoverDrawing } from "./resonance";
 import { TaylorCoverDrawing } from "./taylor";
 import { VdpCoverDrawing } from "./vdp";
 import { EARTH, portrait } from "./pendulum-data";
@@ -42,6 +43,10 @@ const TEXT = {
       label: "The phase plane of the unit's predator–prey example, prey across and predators up. Five nested blue closed orbits, one drawn bolder, turn counterclockwise around the equilibrium where both live, marked by an ink dot where two dashed magenta nullclines cross: the horizontal line where the prey stop changing and the vertical line where the predators do. The larger orbits pass close to the axes.",
       caption: "Prey and predators rising and falling in turn, each start on its own closed orbit. By the end of the unit you can say why every orbit closes, why each one averages the same numbers, and what fishing or a limit on the prey does to them.",
     },
+    resonance: {
+      label: "Resonance curves of one spring for five dampings: the steady amplitude against the drive's frequency, which runs across, with the natural frequency ω₀ marked by a dotted vertical line. Each blue curve starts at the same height on the left, rises to a peak just below ω₀ and falls toward zero on the right; the lighter the damping, the taller and narrower the peak, and the most lightly damped curve is drawn boldest. A dashed ink curve, the lag of that spring, stays near zero on the left, climbs steeply across ω₀ and levels off near the top on the right.",
+      caption: "One spring, pushed in rhythm at every frequency, for five dampings: the lighter the damping, the taller and narrower the peak near its natural frequency. By the end of the unit you can say how far it swings and how late, why the peak has the width it has, and what happens with no damping at all.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -70,6 +75,10 @@ const TEXT = {
     "lotka-volterra": {
       label: "El plano de fase del ejemplo de depredador y presa de la unidad, con las presas en horizontal y los depredadores en vertical. Cinco órbitas cerradas azules, una dentro de otra y una más gruesa, giran en sentido antihorario alrededor del equilibrio donde viven las dos especies, marcado con un punto en tinta donde se cortan dos nulclinas magenta a trazos: la recta horizontal donde las presas dejan de cambiar y la vertical donde lo hacen los depredadores. Las órbitas mayores pasan cerca de los ejes.",
       caption: "Presas y depredadores que suben y bajan por turnos, cada inicio en su propia órbita cerrada. Al final de la unidad sabrás decir por qué se cierra cada órbita, por qué todas promedian los mismos números y qué les hacen la pesca o un límite para las presas.",
+    },
+    resonance: {
+      label: "Curvas de resonancia de un resorte con cinco amortiguamientos: la amplitud estacionaria según la frecuencia del forzamiento, en horizontal, con la frecuencia natural ω₀ marcada por una línea vertical punteada. Cada curva azul empieza a la misma altura a la izquierda, sube hasta un pico justo por debajo de ω₀ y baja hacia cero a la derecha; cuanto menor el amortiguamiento, más alto y estrecho el pico, y la curva menos amortiguada va más gruesa. Una curva a trazos en tinta, el desfase de ese resorte, se queda cerca de cero a la izquierda, sube con fuerza al cruzar ω₀ y se estabiliza cerca de arriba a la derecha.",
+      caption: "Un resorte empujado con ritmo a todas las frecuencias, con cinco amortiguamientos: cuanto menor el amortiguamiento, más alto y estrecho el pico cerca de su frecuencia natural. Al final de la unidad sabrás decir cuánto oscila y con cuánto retraso, por qué el pico tiene el ancho que tiene y qué pasa sin ningún amortiguamiento.",
     },
   },
 } as const;
@@ -128,6 +137,11 @@ function VdpCover({ locale }: { locale: Locale }) {
   return <VdpCoverDrawing label={TEXT[locale]["van-der-pol"].label} />;
 }
 
+/** Resonance: one spring's resonance curves for several dampings, with the lag of the lightest (the unit's colours). */
+function ResonanceCover({ locale }: { locale: Locale }) {
+  return <ResonanceCoverDrawing label={TEXT[locale].resonance.label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -135,6 +149,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "linear-systems-plane": LinearCover,
   "van-der-pol": VdpCover,
   "lotka-volterra": LvCover,
+  resonance: ResonanceCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

@@ -1,0 +1,82 @@
+{/* Driven oscillator and resonance, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Where the swing is largest">
+
+The amplitude $A = F/\sqrt{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2}$ is largest where the expression under the root is smallest. With $u = \omega^2$ it is $(\omega_0^2 - u)^2 + \gamma^2 u$, whose derivative, $-2(\omega_0^2 - u) + \gamma^2$, vanishes at $u = \omega_0^2 - \gamma^2/2$. Putting that back in:
+
+$$
+\omega_r = \sqrt{\omega_0^2 - \frac{\gamma^2}{2}} , \qquad A_{\max} = \frac{F}{\gamma\sqrt{\omega_0^2 - \gamma^2/4}} .
+$$
+
+The peak sits a little below $\omega_0$, at <Value of="peakOmega" /> rad/s in the example, where the swing is <Value of="peakAmp" /> m, barely more than the <Value of="resAmp" /> m at $\omega_0$. It exists only while $\gamma < \sqrt 2\,\omega_0$, <Value of="noPeakGamma" /> s⁻¹ for the example's spring: with more damping than that, the amplitude only falls as the drive speeds up. A drive near the peak gives a large swing with a modest force: that is **resonance**.
+
+<KnowledgeCheck id="res-no-peak" />
+
+</ConceptSection>
+
+<ConceptSection title="The quality factor">
+
+How much taller is the swing at $\omega_0$ than a slow push would make it? The ratio of $F/(\gamma\omega_0)$ to the static stretch $F/\omega_0^2$ is $\omega_0/\gamma$, and it has a name.
+
+<Definition term="Quality factor">
+
+The **quality factor** of a damped oscillator is $Q = \omega_0/\gamma$. Driven at its natural frequency, it swings $Q$ times farther than a steady force of the same size would stretch it.
+
+</Definition>
+
+The example has $Q =$ <Value of="qEx" />: <Value of="resAmp" /> m at $\omega_0$ against <Value of="staticAmp" /> m for a slow push. Lightly damped oscillators have a large $Q$ and a tall, narrow peak; heavily damped ones a low, wide hump, or no peak at all.
+
+<Figure id="q-family" caption="The steady amplitude, in units of the static stretch F/ω₀², against ω/ω₀, for four quality factors. At ω = ω₀ each curve reaches Q. The more lightly damped the oscillator, the taller and narrower its peak, and the closer the peak to ω₀." />
+
+<KnowledgeCheck id="res-double-damping" />
+
+</ConceptSection>
+
+<ConceptSection title="Power and the width of the peak">
+
+The drive does work at the rate $F \cos \omega t \cdot \dot x$ per unit mass. Averaged over a period of the steady swing, only the share of the velocity in step with the force counts, a fraction $\sin \varphi = \gamma\omega A/F$ of it, and the average power is
+
+$$
+\bar P = \frac{1}{2}\,\gamma\omega^2 A^2 = \frac{F^2}{2}\,\frac{\gamma\omega^2}{(\omega_0^2 - \omega^2)^2 + \gamma^2\omega^2} ,
+$$
+
+which is exactly the rate at which the damping turns the motion into heat. Each period, the drive puts in what the friction takes out.
+
+Divide the top and the bottom by $\gamma^2\omega^2$: the bottom becomes $1 + \left((\omega_0^2 - \omega^2)/\gamma\omega\right)^2$, smallest at $\omega = \omega_0$ exactly. So the power peaks at $\omega_0$, at $F^2/(2\gamma)$, <Value of="powerMax" /> W/kg in the example. It falls to half where $\omega_0^2 - \omega^2 = \pm\gamma\omega$, at $\omega_\pm = \sqrt{\omega_0^2 + \gamma^2/4} \pm \gamma/2$, two frequencies exactly $\gamma$ apart:
+
+$$
+\hl{\Delta\omega = \omega_+ - \omega_- = \gamma} , \qquad Q = \frac{\omega_0}{\Delta\omega} .
+$$
+
+<Figure id="half-power" caption="The average power the drive puts into the example, against the drive's frequency. It peaks exactly at ω₀, at F²/2γ; it is half as large at two frequencies exactly γ = 0.4 rad/s apart, where the lag is 45° and 135°." />
+
+<WorkedExample title="The example's half-power band">
+
+1. $\omega_\pm = \sqrt{4 + 0.04} \pm 0.2$: the power is half its peak at <Value of="halfLo" /> and <Value of="halfHi" /> rad/s.
+2. They are <Value of="width" /> rad/s apart, the damping rate, and $Q = \omega_0/\Delta\omega = 2/0.4 =$ <Value of="qEx" />.
+3. There $\omega_0^2 - \omega^2 = \pm\gamma\omega$, so $\tan \varphi = \pm 1$: the lag is $45°$ at the lower edge and $135°$ at the upper one.
+
+</WorkedExample>
+
+<KnowledgeCheck id="res-q-width" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+<Simulation preset="resonance" />
+
+In <Preset name="resonance" />, the damping is halved to $\gamma = 0.2$ s⁻¹, so $Q =$ <Value of="resQ" />, and the spring is driven at $\omega_0$ from rest. The steady swing is $F/(\gamma\omega_0) =$ <Value of="resPresetAmp" /> m, ten times the static stretch, but it takes time to build up: the transient that holds it back dies by a factor $e$ every <Value of="resPresetDecay" /> s. At the end of the run the table measures <Value of="resMeasuredAmp" /> m and a lag of <Value of="resMeasuredPhase" />°.
+
+<KnowledgeCheck id="res-power-peak" />
+
+</ConceptSection>
+
+<Summary>
+
+- The amplitude peaks at $\omega_r = \sqrt{\omega_0^2 - \gamma^2/2}$, a little below $\omega_0$, at $F/(\gamma\sqrt{\omega_0^2 - \gamma^2/4})$; with $\gamma \ge \sqrt 2\,\omega_0$ there is no peak.
+- The quality factor $Q = \omega_0/\gamma$ is how many times the swing at $\omega_0$ exceeds the static stretch $F/\omega_0^2$.
+- The average power, $\frac12\gamma\omega^2 A^2$, equals what the damping takes out, and peaks exactly at $\omega_0$.
+- It is half its peak at two frequencies exactly $\gamma$ apart, so $Q = \omega_0/\Delta\omega$: the narrower the peak, the higher the $Q$.
+
+</Summary>

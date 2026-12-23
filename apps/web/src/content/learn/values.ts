@@ -32,6 +32,13 @@ import {
   lvLyapunov,
   lvMeasureCycle,
   type LvParams,
+  drivenOscillator,
+  halfPowerPoints,
+  measureSwing,
+  peakOf,
+  response,
+  swingSoFar,
+  type DrivenParams,
 } from "@phasorama/sims";
 import type { RunConfig } from "@phasorama/sim-core";
 
@@ -959,6 +966,183 @@ function lvValues(decimal: "." | ","): UnitValues {
   return { text, numbers };
 }
 
+/** A preset of the driven oscillator's laboratory run as the laboratory runs it, with optional changes of the parameters or of the first start. */
+export function resRun(preset: string, params: Partial<DrivenParams> = {}, start?: readonly [number, number]) {
+  const p = drivenOscillator.presets[preset]!;
+  const config = parseRunConfig(drivenOscillator, {
+    simId: drivenOscillator.id,
+    simVersion: drivenOscillator.version,
+    seed: 0,
+    ...p,
+    params: { ...drivenOscillator.defaults, ...p.params, ...params },
+    initial: start ? [start, ...p.initial!.slice(1)] : p.initial,
+  });
+  const run = drivenOscillator.simulate(config);
+  return { config, run, swing: measureSwing(run.timeline[0]!, config) };
+}
+
+/**
+ * The resonance unit's numbers. The amplitudes, lags, peaks, widths and beat periods are worked by hand in the
+ * lessons from the formulas they derive; the amplitudes, lags and swings the laboratory shows are measured on its
+ * runs, the way its results table measures them. Wrong answers that common mistakes give are named *Mistake*.
+ */
+function resValues(decimal: "." | ","): UnitValues {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  // Up to `digits` decimals, without trailing zeros: 5, 0.25, 1.75.
+  const g = (x: number, digits: number) => {
+    const s = f(x, digits);
+    return s.includes(decimal) ? s.replace(/0+$/, "").replace(/[.,]$/, "") : s;
+  };
+  const deg = (rad: number) => (rad * 180) / Math.PI;
+  const amp = (p: DrivenParams, w = p.omega) => response(p, w)!.amplitude;
+  const lag = (p: DrivenParams, w = p.omega) => deg(response(p, w)!.phase);
+  const omegaD = (p: DrivenParams) => Math.sqrt(p.omega0 * p.omega0 - (p.gamma * p.gamma) / 4);
+  const xs = (r: ReturnType<typeof resRun>, i = 0) => r.run.timeline[i]!.filter((_, j) => j % 2 === 0);
+  const at = (r: ReturnType<typeof resRun>, t: number) => Math.round(t / (r.config.dt * r.config.substeps));
+
+  // The example: ω₀ = 2 rad/s, γ = 0.4 s⁻¹, F = 1 m/s², ω = 1.5 rad/s, the transient preset.
+  const ex = drivenOscillator.defaults;
+  const wd = omegaD(ex);
+  const trans = resRun("transient");
+  // The gap between the two starts, largest over one free period around t = 20 s.
+  const h = trans.config.dt * trans.config.substeps;
+  const [x0, x1] = [xs(trans, 0), xs(trans, 1)];
+  const half = Math.ceil(Math.PI / wd / h);
+  let gap20 = 0;
+  for (let k = at(trans, 20) - half; k <= at(trans, 20) + half; k++) gap20 = Math.max(gap20, Math.abs(x0[k]! - x1[k]!));
+  const transNeg = resRun("transient", {}, [-1.5, 0]);
+  // Lesson 2: the fast drive, ω = 2ω₀.
+  const fast = resRun("fast");
+  const fast6 = { ...fast.config.params, omega: 6 };
+  // Lesson 3: the peak of the example's curve, its half-power points, and the resonance preset (Q = 10).
+  const peak = peakOf(ex)!;
+  const [lo, hi] = halfPowerPoints(ex);
+  const res = resRun("resonance");
+  const resP = res.config.params;
+  const res19 = { ...resP, omega: 1.9 };
+  const damp04 = resRun("resonance", { gamma: 0.4 });
+  const damp01 = resRun("resonance", { gamma: 0.1 });
+  // Lesson 4: beats from rest at ω = 1.8 with γ = 0.05; the envelope read off the swing's maxima.
+  const beats = resRun("beats");
+  const bP = beats.config.params;
+  const beatPeriod = (2 * Math.PI) / (omegaD(bP) - bP.omega);
+  const maxIn = (t0: number, t1: number) => Math.max(...beats.swing.maxima.filter((_, i) => beats.swing.maxTimes[i]! >= t0 && beats.swing.maxTimes[i]! < t1));
+  const minIn = (t0: number, t1: number) => Math.min(...beats.swing.maxima.filter((_, i) => beats.swing.maxTimes[i]! >= t0 && beats.swing.maxTimes[i]! < t1));
+  const undamped = resRun("resonance", { gamma: 0 });
+  const uLast = undamped.swing.maxTimes.length - 1;
+  const undamped19 = resRun("resonance", { gamma: 0, omega: 1.9 });
+  const end = (r: ReturnType<typeof resRun>) => r.config.frames * r.config.dt * r.config.substeps;
+
+  const numbers: Record<string, number> = {
+    // Lesson 1's check: the transient's time to shrink by e with γ = 0.5 s⁻¹.
+    decayCheck: 2 / 0.5,
+    decayCheckInverseMistake: 1 / 0.5,
+    decayCheckRateMistake: 0.5 / 2,
+    // Lesson 2's check: ω₀ = 2, γ = 1, F = 3, ω = 1.5.
+    ampCheck: 3 / Math.hypot(4 - 2.25, 1.5),
+    ampCheckNoDampingMistake: 3 / (4 - 2.25),
+    ampCheckNoRootMistake: 3 / (Math.pow(4 - 2.25, 2) + Math.pow(1.5, 2)),
+    ampCheckOmegaMistake: 3 / Math.hypot(4 - 1.5, 1.5),
+    // Lesson 3's check: ω₀ = 1000 rad/s, half-power width 20 rad/s.
+    qCheck: 1000 / 20,
+    qCheckInvertedMistake: 20 / 1000,
+    qCheckHalfWidthMistake: 1000 / 10,
+    // Lesson 4's check: ω₀ = 10 rad/s, ω = 9.5 rad/s, light damping.
+    beatCheck: (2 * Math.PI) / 0.5,
+    beatCheckSumMistake: (2 * Math.PI) / 19.5,
+    beatCheckNoTwoPiMistake: 1 / 0.5,
+    beatCheckEnvelopeMistake: (4 * Math.PI) / 0.5,
+    // Final assessment.
+    finalAmp: 2 / (0.8 * 4),
+    finalAmpStaticMistake: 2 / 16,
+    finalAmpNoOmegaMistake: 2 / 0.8,
+    finalAmpSquareMistake: 2 / (0.8 * 16),
+    finalWidth: 10 / 20,
+    finalWidthInvertedMistake: 20 / 10,
+    finalWidthProductMistake: 10 * 20,
+    finalWidthHalfMistake: 10 / 20 / 2,
+    finalBeat: (2 * Math.PI) / 0.3,
+    finalBeatNoTwoPiMistake: 1 / 0.3,
+    finalBeatSumMistake: (2 * Math.PI) / 12.3,
+    finalBeatEnvelopeMistake: (4 * Math.PI) / 0.3,
+  };
+  const text: Record<string, string> = {
+    // Lesson 1.
+    exOmegaD: f(wd, 3),
+    exFreePeriod: f((2 * Math.PI) / wd, 2),
+    decayTime: g(2 / ex.gamma, 2),
+    exAmp: f(amp(ex), 3),
+    exPhase: f(lag(ex), 1),
+    gap20: f(gap20, 3),
+    fade25: f(Math.exp(-5), 4),
+    decayCheck: g(numbers.decayCheck!, 2),
+    // Lesson 2.
+    exReal: g(ex.omega0 ** 2 - ex.omega ** 2, 2),
+    exImag: g(ex.gamma * ex.omega, 2),
+    exModulus: f(Math.hypot(ex.omega0 ** 2 - ex.omega ** 2, ex.gamma * ex.omega), 2),
+    staticAmp: g(ex.force / ex.omega0 ** 2, 3),
+    resAmp: g(amp(ex, ex.omega0), 3),
+    fastAmp: f(amp(fast.config.params), 4),
+    fastPhase: f(lag(fast.config.params), 1),
+    fastNoDamp: f(ex.force / (fast.config.params.omega ** 2 - ex.omega0 ** 2), 4),
+    ampCheck: f(numbers.ampCheck!, 3),
+    // Lesson 3.
+    peakOmega: f(peak.omega, 3),
+    peakAmp: f(peak.amplitude, 3),
+    qEx: g(ex.omega0 / ex.gamma, 2),
+    halfLo: f(lo, 3),
+    halfHi: f(hi, 3),
+    width: g(hi - lo, 3),
+    powerMax: g((ex.force * ex.force) / (2 * ex.gamma), 3),
+    noPeakGamma: f(Math.SQRT2 * ex.omega0, 2),
+    resQ: g(resP.omega0 / resP.gamma, 2),
+    resPresetAmp: g(amp(resP), 3),
+    resPresetDecay: g(2 / resP.gamma, 2),
+    resMeasuredAmp: f(res.swing.amplitude, 3),
+    resMeasuredPhase: f(deg(res.swing.phase), 1),
+    qCheck: g(numbers.qCheck!, 2),
+    // Lesson 4.
+    beatsAmp: f(amp(bP), 3),
+    beatsTwoA: f(2 * amp(bP), 3),
+    beatPeriod: f(beatPeriod, 1),
+    beatHalf: f(beatPeriod / 2, 1),
+    beatsMax1: f(maxIn(0, beatPeriod), 2),
+    beatsMin1: f(minIn(0.5 * beatPeriod, 1.5 * beatPeriod), 2),
+    beatsMax2: f(maxIn(beatPeriod, 2 * beatPeriod), 2),
+    beatsEndAmp: f(beats.swing.amplitude, 3),
+    beatsLeft: f(Math.exp((-bP.gamma * end(beats)) / 2), 2),
+    undampedSlope: g(resP.force / (2 * resP.omega0), 3),
+    undamped60: g((resP.force * end(undamped)) / (2 * resP.omega0), 2),
+    reach95: f((2 * Math.log(20)) / resP.gamma, 0),
+    resAt30: f(swingSoFar(res.run, at(res, 30)), 2),
+    beatCheck: f(numbers.beatCheck!, 2),
+    // Laboratory.
+    transMeasuredAmp: f(trans.swing.amplitude, 3),
+    transMeasuredPhase: f(deg(trans.swing.phase), 1),
+    transNegAmp: f(transNeg.swing.amplitude, 3),
+    res19Amp: f(amp(res19), 3),
+    res19Phase: f(lag(res19), 1),
+    fastMeasuredAmp: f(fast.swing.amplitude, 4),
+    fastMeasuredPhase: f(deg(fast.swing.phase), 1),
+    fast6Amp: f(amp(fast6), 4),
+    fast6Phase: f(lag(fast6), 1),
+    beatPeriod19: f((2 * Math.PI) / (omegaD(bP) - 1.9), 0),
+    damp04Amp: f(damp04.swing.amplitude, 3),
+    damp01Theory: g(amp({ ...resP, gamma: 0.1 }), 2),
+    damp01Amp: f(damp01.swing.amplitude, 2),
+    undampedLastMax: f(undamped.swing.maxima[uLast]!, 2),
+    undampedLastT: f(undamped.swing.maxTimes[uLast]!, 1),
+    undampedEnvLast: f((resP.force * undamped.swing.maxTimes[uLast]!) / (2 * resP.omega0), 2),
+    undamped19Bound: f((2 * resP.force) / (resP.omega0 ** 2 - 1.9 ** 2), 2),
+    undamped19Max: f(Math.max(...xs(undamped19).map(Math.abs)), 2),
+    // Final assessment.
+    finalAmp: g(numbers.finalAmp!, 3),
+    finalWidth: g(numbers.finalWidth!, 2),
+    finalBeat: f(numbers.finalBeat!, 1),
+  };
+  return { text, numbers };
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -967,4 +1151,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "linear-systems-plane": linearValues,
   "van-der-pol": vdpValues,
   "lotka-volterra": lvValues,
+  resonance: resValues,
 };

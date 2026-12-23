@@ -602,6 +602,63 @@ map) and Van der Pol (a closed orbit that is not a limit cycle).
 - Pro gains a unit; the free path is unchanged.
 - The unit points ahead to SIR epidemics, Van der Pol and the logistic map; the planned ones show as planned.
 
+## ADR-036 · A new unit: the driven oscillator and resonance (Pro, first lesson free) · accepted (your instruction) · 2026-12-23
+
+**Context.** Your instruction (2026-12-23): "Otro", another module. The choice was mine again. I chose the driven
+oscillator and resonance: it is the next simulation in the roadmap (Sim 6, week 18) and in `SIMULATIONS.md`; it
+opens *Oscillations and waves*, a physics course that had no unit; and it builds directly on two free units, the
+pendulum (small oscillations, ω₀) and linear systems in the plane (the damped spring as a stable spiral).
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as Taylor polynomials, Van der Pol and
+  predator and prey. As `BILLING` sets it: nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: a spring pushed in rhythm (the equation term by term, two frequencies, the motion
+  as a transient plus a steady swing, and how fast the start is forgotten, 2/γ); how far and how late (the complex
+  amplitude, A = F/|D| and the lag φ = arg D with D = ω₀² − ω² + iγω, and the three regimes: spring, damping,
+  inertia); the resonance peak (where it is, √(ω₀² − γ²/2), and when there is none, γ ≥ √2 ω₀; the quality factor
+  Q = ω₀/γ; the average power, which peaks exactly at ω₀, and its half-power width, exactly γ); beats and growth
+  without limit (the beat period 2π/|ω₀ − ω|, beats that fade with the transient, (F/2ω₀) t sin ω₀t with no
+  damping, and how any damping caps it); the laboratory (six experiments, each with a prediction before the
+  explanation); and the synthesis. The bridges are told without invented figures: the Millennium Bridge (2000),
+  where footsteps fell into step with the bridge's sway, and the Tacoma Narrows bridge (1940), which is flutter, a
+  self-excited oscillation, and not textbook resonance; a question asks exactly that.
+- **Its simulation** (`packages/sims/src/driven-oscillator`, version 1.0.0) integrates x'' + γx' + ω₀²x = F cos ωt
+  with RK4 like the others. The time panel draws each start's x(t), the drive (scaled to the steady swing) and the
+  steady swing dashed; the response panel draws A(ω) and φ(ω) with ω₀ dotted, the drive's ω dashed, the theory's
+  values as hollow circles and the swing measured over the last drive period as a filled dot. It sits beside the
+  time panel on a wide canvas and under it on a tall one. `measureSwing` reads the period, the amplitude and the lag
+  from the last maxima and minima of a run, with Hermite interpolation. Presets: `transient`, `resonance`, `beats`,
+  `fast`; the first start can be moved (`initialControls` x₀, v₀). The laboratory's readout (`DrivenReadout`)
+  gives the free motion, its decay time, Q, the theory's amplitude and lag beside the measured ones, the measured
+  period beside 2π/ω, the peak and the average power.
+- **Its references.** `driven-oscillator.json` and `driven-oscillator-beats.json` are the `resonance` and `beats`
+  presets solved by SciPy (DOP853, 10⁻¹²); the simulation matches its own exact solution (steady swing plus
+  transient, and (F/2ω₀) t sin ω₀t with no damping) within 10⁻⁹. `driven-oscillator-response.json` holds fifteen
+  drives (the four presets, eight drives of the example including both half-power points, and three near the
+  peak at Q = 10), each measured twice by event location: over the preset's own run, as the laboratory measures
+  it, and after 60/γ, with the power in and out over one period; confirmed with Radau. The simulation's
+  measurements match the first within 10⁻⁶, and its theory the second within 10⁻⁷. The Python tests check the theory itself:
+  the amplitude and lag formulas, power in equals power out, the half-power points exactly γ apart, and the peak.
+- **Its figures** (`figures/resonance.tsx`, numbers from `figures/resonance-data.ts`, which uses the simulation's
+  own exact solution and response): blue for the spring's motion and how far it swings, grey for the drive, ink
+  (dashed) for the theory, orange (dotted) for the transient, magenta for power and the envelopes that contain a
+  swing; ω₀ is a dotted line. Curves of one figure are told apart by their dash as well as by color. The question
+  figure shows the same spring below, at and above ω₀; the cover is one spring's resonance curves for five
+  dampings. Tests check that the drawn motion is the steady swing plus the transient, that each relative curve
+  reaches Q at ω₀, that the beats' envelope is the lesson's numbers, and that the undamped maxima touch t/4.
+- **What a lesson prints, its simulation loads.** `resonance-lessons.test.ts` checks that every ω₀, γ, F, ω and
+  start a lesson prints beside a simulation, or an experiment's setup prints, is the one its button loads.
+  `learn-content.test.ts` recomputes the unit's typed numbers and answers by hand.
+- **Claims corrected while writing.** A draft of the final assessment had two tuning forks at 6 rad/s, a
+  frequency no tuning fork has; it became a lightly damped oscillator pushed from rest.
+
+**Consequences.**
+- *Oscillations and waves* has its first unit, and its page lists it; coupled oscillators and waves on a string
+  stay planned.
+- Pro gains a unit; the free path is unchanged.
+- The unit points ahead to coupled oscillators, Van der Pol and waves on a string; the planned ones show as
+  planned.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |
