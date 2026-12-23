@@ -40,6 +40,64 @@
     "show": "Show"
   },
   "sims": {
+    "driven-oscillator": {
+      "title": "Driven oscillator and resonance",
+      "describe": "Displacement x of a damped spring pushed by a force F cos ωt, against time, beside its resonance curve. Its natural angular frequency is ω₀ = {omega0} rad/s and the drive's is ω = {omega} rad/s. {steady, select, yes {Once the start is forgotten it swings with amplitude {amplitude} m, {phase}° behind the drive.} other {Without damping and driven exactly at ω₀, the swing grows without limit.}} The run lasts {duration} s.",
+      "params": {
+        "omega0": "ω₀, natural angular frequency",
+        "gamma": "γ, damping rate",
+        "force": "F, drive amplitude per unit mass",
+        "omega": "ω, drive angular frequency"
+      },
+      "initial": {
+        "x0": "x₀, displacement at the first start",
+        "v0": "v₀, velocity at the first start"
+      },
+      "canvas": {
+        "amplitude": "amplitude",
+        "phase": "lag"
+      },
+      "presets": {
+        "transient": "Transient, then steady",
+        "resonance": "At resonance (ω = ω₀)",
+        "beats": "Beats (ω near ω₀)",
+        "fast": "Fast drive (ω = 2ω₀)"
+      },
+      "layers": {
+        "drive": "The drive, scaled to the swing",
+        "steady": "The steady swing",
+        "response": "Resonance curve and lag beside the plot"
+      },
+      "readout": {
+        "title": "Results: the theory beside the simulation",
+        "free": "Free oscillation, √(ω₀² − γ²/4)",
+        "freeNote": "how the spring swings without the drive",
+        "critical": "none: critical damping",
+        "overdamped": "none: overdamped",
+        "decay": "Time for the transient to shrink by e",
+        "decayNote": "2/γ while the free motion oscillates",
+        "noDamping": "never: there is no damping",
+        "quality": "Quality factor Q = ω₀/γ",
+        "amplitude": "Steady amplitude, theory",
+        "amplitudeNote": "F/√((ω₀² − ω²)² + (γω)²)",
+        "grows": "none: the swing grows without limit",
+        "measured": "Amplitude measured",
+        "measuredNote": "half of last maximum minus last minimum, first start",
+        "phase": "Lag behind the drive, theory",
+        "phaseNote": "tan φ = γω/(ω₀² − ω²)",
+        "phaseMeasured": "Lag measured",
+        "phaseMeasuredNote": "ωt at the last maximum of x, modulo 360°",
+        "period": "Period measured",
+        "periodNote": "the drive's, 2π/ω: {value} s",
+        "peak": "Peak of the curve, √(ω₀² − γ²/2)",
+        "peakNote": "amplitude there: {value} m",
+        "peakInfinite": "infinite there without damping",
+        "noPeak": "none: with γ ≥ √2 ω₀ the amplitude only falls",
+        "power": "Average power in, ½γω²A²",
+        "powerNote": "equal to what the damping takes out",
+        "tooShort": "the run ({duration} s) is too short for two maxima"
+      }
+    },
     "linear-plane": {
       "title": "Linear systems in the plane",
       "describe": "Phase portrait of x′ = {a} x + {b} y, y′ = {c} x + {d} y, with the followed solution starting at ({x0}, {y0}). {kind, select, saddle {The origin is a saddle: the eigenvalues {l1} and {l2} have opposite signs, so solutions come in along one straight line and leave along the other.} stable_node {The origin is a stable node: both eigenvalues, {l1} and {l2}, are negative, and every solution goes into it without turning around it.} unstable_node {The origin is an unstable node: both eigenvalues, {l1} and {l2}, are positive, and every solution leaves it without turning around it.} stable_spiral {The origin is a stable spiral: the eigenvalues {re} ± {im}i have a negative real part, so solutions turn around it while closing in.} unstable_spiral {The origin is an unstable spiral: the eigenvalues {re} ± {im}i have a positive real part, so solutions turn around it while moving away.} center {The origin is a center: the eigenvalues ±{im}i are purely imaginary, and every solution goes around a closed ellipse.} other {The determinant is zero: a whole line of points is at rest.}} The run lasts {duration} time units.",

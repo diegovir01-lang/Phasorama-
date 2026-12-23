@@ -30,6 +30,27 @@ export {
   type LorenzScene,
 } from "./lorenz";
 export {
+  averagePower,
+  drivenOscillator,
+  exact as drivenExact,
+  freeMotion,
+  halfPowerPoints,
+  layout as drivenLayout,
+  measureSwing,
+  peakOf,
+  quality,
+  response,
+  swingSoFar,
+  transient as drivenTransient,
+  type DrivenParams,
+  type DrivenScene,
+  type DrivenSwing,
+  type FreeMotion,
+  type Peak,
+  type Regime,
+  type Steady,
+} from "./driven-oscillator";
+export {
   equilibria as lvEquilibria,
   jacobian as lvJacobian,
   layout as lvLayout,

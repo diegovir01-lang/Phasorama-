@@ -103,6 +103,16 @@ def lotka_volterra(alpha: float, beta: float, gamma: float, delta: float, fishin
     return f
 
 
+def driven_oscillator(omega0: float, gamma: float, force: float, omega: float) -> RHS:
+    """x'' + gamma x' + omega0^2 x = F cos(omega t), state [x, v]. Same as packages/sims/src/driven-oscillator/model.ts."""
+    k = omega0 * omega0
+
+    def f(t: float, u: np.ndarray) -> np.ndarray:
+        return np.array([u[1], force * np.cos(omega * t) - gamma * u[1] - k * u[0]])
+
+    return f
+
+
 SYSTEMS: dict[str, System] = {
     "damped-oscillator": System(
         id="damped-oscillator",
@@ -174,6 +184,30 @@ SYSTEMS: dict[str, System] = {
         substeps=10,
         frames=125,
         rhs=linear_plane(1.0, 1.0, 4.0, 1.0),
+    ),
+    # The driven oscillator's resonance preset: driven at omega = omega0, Q = 10, from rest; the swing builds up.
+    "driven-oscillator": System(
+        id="driven-oscillator",
+        description="x'' + gamma x' + omega0^2 x = F cos(omega t), omega0 = 2, gamma = 0.2, F = 1, omega = 2, state [x, v]",
+        params={"omega0": 2.0, "gamma": 0.2, "force": 1.0, "omega": 2.0},
+        initial=(0.0, 0.0),
+        t0=0.0,
+        dt=0.0025,
+        substeps=8,
+        frames=3000,
+        rhs=driven_oscillator(2.0, 0.2, 1.0, 2.0),
+    ),
+    # The beats preset: light damping, omega close to omega0; the transient and the steady swing beat.
+    "driven-oscillator-beats": System(
+        id="driven-oscillator-beats",
+        description="as driven-oscillator with gamma = 0.05 and omega = 1.8",
+        params={"omega0": 2.0, "gamma": 0.05, "force": 1.0, "omega": 1.8},
+        initial=(0.0, 0.0),
+        t0=0.0,
+        dt=0.0025,
+        substeps=8,
+        frames=4000,
+        rhs=driven_oscillator(2.0, 0.05, 1.0, 1.8),
     ),
     # The laboratory's cycles preset, first start: a closed orbit around (4, 2) through the prey maximum (10, 2).
     "lotka-volterra": System(

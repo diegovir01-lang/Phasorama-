@@ -177,6 +177,23 @@ def write_lv(check: bool) -> int:
     return 0
 
 
+def write_driven(check: bool) -> int:
+    from .driven import build as build_driven
+
+    data = build_driven()
+    path = path_for("driven-oscillator-response")
+    rows = lambda d: np.array([[c[part][k] for part in ("run", "long") for k in ("period", "amplitude", "phase")] for c in d["cases"]])
+    if check:
+        stored = json.loads(path.read_text())
+        a, b = rows(data), rows(stored)
+        ok = a.shape == b.shape and float(np.max(np.abs(a - b) / np.maximum(np.abs(b), 1e-3))) <= 1e-9
+        print(f"driven-oscillator-response: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"wrote {path.relative_to(FIXTURES.parent)} ({len(data['cases'])} drives)")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     FIXTURES.mkdir(exist_ok=True)
@@ -186,6 +203,7 @@ def main(argv: list[str]) -> int:
     status |= write_taylor(check)
     status |= write_vdp(check)
     status |= write_lv(check)
+    status |= write_driven(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

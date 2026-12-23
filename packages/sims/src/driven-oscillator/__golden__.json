@@ -1,0 +1,38 @@
+{
+  "id": "driven-oscillator",
+  "version": "1.0.0",
+  "presets": {
+    "beats": {
+      "timeline": "4c903c6996e893ce234d02d7a7ce8e0e495bd60634e70a6a1b6147ab62ec9ae3",
+      "draw": {
+        "0": "ed86aec1202fbeed50d367054ed95b5face6d2ca7aebfc0da89bca7f05b0c9f3",
+        "2000": "67be6dde0c79768b096a9b92102486e8ce811303feb90bb24d860624f59d5b2b",
+        "4000": "08ab335cb25d0cacca305e792eaa902742305ba931a9d312294a7ace541244ce"
+      }
+    },
+    "fast": {
+      "timeline": "13b233f47cf9f246f4fa13a4ef31550f2f6bc15f155c8f891f05217fe35b68fa",
+      "draw": {
+        "0": "02d8b5176b5a7616fd38dba0e7b49d2863fb910f4717708abda584ce9e965faa",
+        "750": "000c1805dcfe50f6333de0ddf011ead11d5cec62a55a61078ae9e477e11422e0",
+        "1500": "a4d454a9ff21d2d3e1bf81fe9cb4b20b1b1bba0e1d78b57711f77123ca6cdc50"
+      }
+    },
+    "resonance": {
+      "timeline": "54f8d188d936dde88f3f1285dc233e3598efa097cb323a62926ff1f6636690fa",
+      "draw": {
+        "0": "b598294adf64bbf0d35b9e306eadee10205e0638a35830ed21e397a6f3670b09",
+        "1500": "3f57880be70500a5d0c5fdc72a72715320f425769fad451243ae7c611cff7732",
+        "3000": "d8fb44ff9b3d1f361b620c00a2fbd53c2e78b48710f61748035190824cb93977"
+      }
+    },
+    "transient": {
+      "timeline": "8d8d6554a859b2fe02b7054a68aa79ec524c396d37b7e68f39218e6c993edbaf",
+      "draw": {
+        "0": "f0f736fc95c17df64f60fb173d7120518259422e35f89b3b6eae71a4fd763790",
+        "1000": "39c6d2e2728d8a01c72a8525f28c6b27be7c013e057b600645e3b0f1c042c743",
+        "2000": "2f84d00e65281e7a938f8940a59e6c4fcb9583e7201a980405f311773df0adfe"
+      }
+    }
+  }
+}

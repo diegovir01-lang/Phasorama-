@@ -40,6 +40,64 @@
     "show": "Mostrar"
   },
   "sims": {
+    "driven-oscillator": {
+      "title": "Oscilador forzado y resonancia",
+      "describe": "Desplazamiento x de un resorte amortiguado empujado por una fuerza F cos ωt, en función del tiempo, junto a su curva de resonancia. Su frecuencia angular natural es ω₀ = {omega0} rad/s y la del forzamiento es ω = {omega} rad/s. {steady, select, yes {Cuando olvida el inicio, oscila con amplitud {amplitude} m, {phase}° por detrás del forzamiento.} other {Sin amortiguamiento y forzado justo en ω₀, la oscilación crece sin límite.}} La simulación dura {duration} s.",
+      "params": {
+        "omega0": "ω₀, frecuencia angular natural",
+        "gamma": "γ, tasa de amortiguamiento",
+        "force": "F, amplitud del forzamiento por unidad de masa",
+        "omega": "ω, frecuencia angular del forzamiento"
+      },
+      "initial": {
+        "x0": "x₀, desplazamiento del primer inicio",
+        "v0": "v₀, velocidad del primer inicio"
+      },
+      "canvas": {
+        "amplitude": "amplitud",
+        "phase": "desfase"
+      },
+      "presets": {
+        "transient": "Transitorio y régimen",
+        "resonance": "En resonancia (ω = ω₀)",
+        "beats": "Pulsaciones (ω cerca de ω₀)",
+        "fast": "Forzamiento rápido (ω = 2ω₀)"
+      },
+      "layers": {
+        "drive": "El forzamiento, a escala de la oscilación",
+        "steady": "La oscilación estacionaria",
+        "response": "Curva de resonancia y desfase al lado"
+      },
+      "readout": {
+        "title": "Resultados: la teoría junto a la simulación",
+        "free": "Oscilación libre, √(ω₀² − γ²/4)",
+        "freeNote": "cómo oscila el resorte sin forzamiento",
+        "critical": "ninguna: amortiguamiento crítico",
+        "overdamped": "ninguna: sobreamortiguado",
+        "decay": "Tiempo en que el transitorio se reduce en e",
+        "decayNote": "2/γ mientras el movimiento libre oscila",
+        "noDamping": "nunca: no hay amortiguamiento",
+        "quality": "Factor de calidad Q = ω₀/γ",
+        "amplitude": "Amplitud estacionaria, teoría",
+        "amplitudeNote": "F/√((ω₀² − ω²)² + (γω)²)",
+        "grows": "ninguna: la oscilación crece sin límite",
+        "measured": "Amplitud medida",
+        "measuredNote": "mitad del último máximo menos el último mínimo, primer inicio",
+        "phase": "Desfase tras el forzamiento, teoría",
+        "phaseNote": "tan φ = γω/(ω₀² − ω²)",
+        "phaseMeasured": "Desfase medido",
+        "phaseMeasuredNote": "ωt en el último máximo de x, módulo 360°",
+        "period": "Periodo medido",
+        "periodNote": "el del forzamiento, 2π/ω: {value} s",
+        "peak": "Pico de la curva, √(ω₀² − γ²/2)",
+        "peakNote": "amplitud allí: {value} m",
+        "peakInfinite": "infinita allí sin amortiguamiento",
+        "noPeak": "ninguno: con γ ≥ √2 ω₀ la amplitud solo baja",
+        "power": "Potencia media que entra, ½γω²A²",
+        "powerNote": "igual a la que se lleva el amortiguamiento",
+        "tooShort": "la simulación ({duration} s) es demasiado corta para dos máximos"
+      }
+    },
     "linear-plane": {
       "title": "Sistemas lineales en el plano",
       "describe": "Retrato de fase de x′ = {a} x + {b} y, y′ = {c} x + {d} y, con la solución seguida empezando en ({x0}; {y0}). {kind, select, saddle {El origen es un punto de silla: los valores propios {l1} y {l2} tienen signos opuestos, así que las soluciones llegan por una recta y se van por la otra.} stable_node {El origen es un nodo estable: los dos valores propios, {l1} y {l2}, son negativos, y toda solución entra en él sin girar a su alrededor.} unstable_node {El origen es un nodo inestable: los dos valores propios, {l1} y {l2}, son positivos, y toda solución sale de él sin girar a su alrededor.} stable_spiral {El origen es una espiral estable: los valores propios {re} ± {im}i tienen parte real negativa, así que las soluciones giran a su alrededor mientras se acercan.} unstable_spiral {El origen es una espiral inestable: los valores propios {re} ± {im}i tienen parte real positiva, así que las soluciones giran a su alrededor mientras se alejan.} center {El origen es un centro: los valores propios ±{im}i son imaginarios puros, y toda solución recorre una elipse cerrada.} other {El determinante es cero: toda una recta de puntos está en reposo.}} La simulación dura {duration} unidades de tiempo.",
