@@ -194,6 +194,23 @@ def write_driven(check: bool) -> int:
     return 0
 
 
+def write_sir(check: bool) -> int:
+    from .sir import build as build_sir
+
+    data = build_sir()
+    path = path_for("sir-outbreak")
+    rows = lambda d: np.array([[c[k] if c[k] is not None else 0.0 for k in ("peakTime", "peakI", "sEnd")] for c in d["cases"]])
+    if check:
+        stored = json.loads(path.read_text())
+        a, b = rows(data), rows(stored)
+        ok = a.shape == b.shape and float(np.max(np.abs(a - b) / np.maximum(np.abs(b), 1e-3))) <= 1e-9
+        print(f"sir-outbreak: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"wrote {path.relative_to(FIXTURES.parent)} ({len(data['cases'])} outbreaks)")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     FIXTURES.mkdir(exist_ok=True)
@@ -204,6 +221,7 @@ def main(argv: list[str]) -> int:
     status |= write_vdp(check)
     status |= write_lv(check)
     status |= write_driven(check)
+    status |= write_sir(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

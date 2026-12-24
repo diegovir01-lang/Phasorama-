@@ -113,6 +113,17 @@ def driven_oscillator(omega0: float, gamma: float, force: float, omega: float) -
     return f
 
 
+def sir(beta: float, gamma: float) -> RHS:
+    """s' = -beta s i, i' = beta s i - gamma i, state [s, i] as fractions of the population, time in days.
+    Same as packages/sims/src/sir/model.ts."""
+
+    def f(_t: float, u: np.ndarray) -> np.ndarray:
+        infections = beta * u[0] * u[1]
+        return np.array([-infections, infections - gamma * u[1]])
+
+    return f
+
+
 SYSTEMS: dict[str, System] = {
     "damped-oscillator": System(
         id="damped-oscillator",
@@ -232,6 +243,18 @@ SYSTEMS: dict[str, System] = {
         substeps=5,
         frames=1600,
         rhs=lotka_volterra(1.0, 0.5, 1.0, 0.25, 0.0, 10.0),
+    ),
+    # The laboratory's outbreak preset: R0 = 2.5, five days infectious, one in a thousand infectious at the start.
+    "sir": System(
+        id="sir",
+        description="SIR model, beta = 0.5/day, gamma = 0.2/day (R0 = 2.5), state [s, i] as fractions, 120 days",
+        params={"beta": 0.5, "gamma": 0.2},
+        initial=(0.999, 0.001),
+        t0=0.0,
+        dt=0.05,
+        substeps=4,
+        frames=600,
+        rhs=sir(0.5, 0.2),
     ),
     # Chaotic: errors grow about e^(0.9 t), so only a short horizon (5 s) is compared, at 1e-8.
     "lorenz": System(

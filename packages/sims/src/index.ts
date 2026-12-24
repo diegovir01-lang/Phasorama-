@@ -82,6 +82,23 @@ export {
 } from "./pendulum";
 export { catalogue, isSimId, registry, type SimId } from "./registry";
 export {
+  attackRate,
+  conserved as sirConserved,
+  finalSusceptible,
+  growthRate as sirGrowthRate,
+  herdThreshold,
+  layout as sirLayout,
+  measureOutbreak,
+  peak as sirPeak,
+  reproductionNumber,
+  sir,
+  trajectory as sirTrajectory,
+  vectorField as sirVectorField,
+  type SirOutbreak,
+  type SirParams,
+  type SirScene,
+} from "./sir";
+export {
   coefficients as taylorCoefficients,
   evaluate as taylorEvaluate,
   FUNCTIONS as TAYLOR_FUNCTIONS,

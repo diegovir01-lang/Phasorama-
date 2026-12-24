@@ -1,0 +1,46 @@
+{
+  "id": "sir",
+  "version": "1.0.0",
+  "presets": {
+    "distancing": {
+      "timeline": "19135502398f6e6d20f5b013ff8635e68673e1b5bd4fd6742f91d5bce0ab6719",
+      "draw": {
+        "0": "75322db0a02cc5e51d104af96d50fa27e0ee05deb097ae941ec2dfc8d79565be",
+        "500": "878227d9ae29959b46005c04d2811c60e47f741d7d40f9cd913e492e7e1d49e3",
+        "1000": "d4005a05c897113c04098284b1aaea2690f16f4c670b297b1112f5b3c8f86fd3"
+      }
+    },
+    "outbreak": {
+      "timeline": "bcfd7bea2e62c78b58b81794bca1c7cb7260b27f9d14a10b91ec8ac34e872aa6",
+      "draw": {
+        "0": "4cb533b8fa924e0f5b1d07c66706724bea927070bb915ef5199771ffbc493810",
+        "300": "9759951a089e3ab5aca2b3f2feb589adafa7af8dde49da3b8b8df0db585620bb",
+        "600": "5d02231a2a859b18eb7f0bfc10f6acc570e49bc8f83509fb8338d21732426120"
+      }
+    },
+    "peaks": {
+      "timeline": "778b0829870226db5da988c8d6276e9dad41cb1ca4965c6dd2c96403ca849e4d",
+      "draw": {
+        "0": "a2b165cd2e52e5ec5743cd3b25ddc4eee73937fb273a55dc9565fe4a17af5f66",
+        "300": "bdd71f175305113a7ac59a190f49e8cd9c221b50044f96150f1eb5a0aac88ecc",
+        "600": "34947e7e92652731a447eea98979bf0919b48a037159745994df4372324737c2"
+      }
+    },
+    "slow": {
+      "timeline": "6e3c5513ea804eeb44198150dae45700a32e94dc8b4fc59df2518d018bde4e4a",
+      "draw": {
+        "0": "740d0e3df482b3a48e6cca2d635469bce661639cd247628f4d3a2ca524426f77",
+        "600": "e9a8911798e6f50a95aadab48599558ad57ee6f04884194abb026a94072f6b06",
+        "1200": "cd3624752a85b669ae59bb7659fa4778a08d02c46ba4a9b83b87544264a26ed5"
+      }
+    },
+    "vaccination": {
+      "timeline": "68b2bfd05e984ed3f6a4712a60561be0f2f8208be6b0d7ac9629afb2ac39848e",
+      "draw": {
+        "0": "aeee1cec235b9877af3686c0833738daa6717879202fba03d6fa36ca064a5df3",
+        "500": "1265beee5779f9a0f3c2c404c1a05038802ba181de3333509138814e24951ef7",
+        "1000": "5b2cce4f084c9a7469157106becc84bb9eb25f6a2d261496874ceb8e39871b1a"
+      }
+    }
+  }
+}

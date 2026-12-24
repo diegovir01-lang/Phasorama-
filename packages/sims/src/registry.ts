@@ -4,6 +4,7 @@ import { linearPlane } from "./linear-plane";
 import { lorenz } from "./lorenz";
 import { lotkaVolterra } from "./lotka-volterra";
 import { pendulum } from "./pendulum";
+import { sir } from "./sir";
 import { taylor } from "./taylor";
 import { vanDerPol } from "./van-der-pol";
 
@@ -17,6 +18,7 @@ export const registry = {
   lorenz,
   "lotka-volterra": lotkaVolterra,
   pendulum,
+  sir,
   taylor,
   "van-der-pol": vanDerPol,
 } as const satisfies Record<string, AnySimModule>;
