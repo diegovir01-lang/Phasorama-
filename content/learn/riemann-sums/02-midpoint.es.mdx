@@ -1,0 +1,91 @@
+{/* Sumas de Riemann e integración numérica, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Leer la altura en el medio">
+
+Las sumas por la izquierda y por la derecha leen cada altura en un extremo de su franja, donde una curva creciente está en su punto más bajo o más alto. El medio es una mejor apuesta. La **regla del punto medio** lee la altura en $m_i = (x_i + x_{i+1})/2$:
+
+$$
+M_n = h\,\big[f(m_0) + f(m_1) + \dots + f(m_{n-1})\big] .
+$$
+
+<WorkedExample title="La regla del punto medio para x²">
+
+En $[0, 2]$ con $n = 4$ franjas de ancho $h = 0{,}5$, los puntos medios son $0{,}25$, $0{,}75$, $1{,}25$ y $1{,}75$.
+
+1. Las alturas son $0{,}0625$, $0{,}5625$, $1{,}5625$ y $3{,}0625$, que suman $5{,}25$.
+2. $M_4 = 0{,}5 \times 5{,}25 =$ <Value of="mid4" />, un error $I - M_4$ de <Value of="mid4Error" />.
+3. La suma por la izquierda con las mismas cuatro franjas tenía un error de <Value of="left4Error" />: leer el medio lo hace más de veinte veces menor, con el mismo número de alturas.
+
+</WorkedExample>
+
+<Figure id="riemann-midpoint" caption="Una franja de una curva que se curva hacia arriba. El rectángulo azul tiene la altura de la curva en el medio de la franja; la recta discontinua es la tangente ahí. La tangente sube por encima del rectángulo en la mitad derecha tanto como baja por debajo de él en la izquierda, así que los dos triángulos sombreados son iguales y el rectángulo tiene la misma área que el trapecio bajo la tangente. La cuerda magenta une los dos extremos de la franja: el techo de la regla del trapecio." />
+
+¿Por qué le va tan bien al medio? En una franja, el rectángulo de altura $f(m_i)$ tiene la misma área que el trapecio bajo la recta tangente en $m_i$: la tangente sube por encima de $f(m_i)$ en una mitad exactamente tanto como baja por debajo en la otra. Así que la regla del punto medio integra exactamente toda recta, y su error viene solo de cómo se aparta la curva de su tangente.
+
+<KnowledgeCheck id="riemann-mid-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Unir los extremos: la regla del trapecio">
+
+En lugar de un techo horizontal, se unen los dos extremos de cada franja con una recta. Cada franja se vuelve un trapecio de área $h\,[f(x_i) + f(x_{i+1})]/2$, y en el total cada nodo interior lo comparten dos franjas:
+
+$$
+\begin{aligned}
+T_n &= h\,\Big[\tfrac{1}{2} f(x_0) + f(x_1) + \dots \\
+&\qquad + f(x_{n-1}) + \tfrac{1}{2} f(x_n)\Big] \\
+&= \frac{L_n + R_n}{2} .
+\end{aligned}
+$$
+
+Para $x^2$ con cuatro franjas, $T_4 = (1{,}75 + 3{,}75)/2 =$ <Value of="trap4" />, un error de <Value of="trap4Error" />: el doble del del punto medio, y hacia el otro lado. Los dos errores vienen de cómo se aparta la curva de una recta, y una sola franja muestra cuánto.
+
+<WorkedExample title="El error en una franja">
+
+Escribe $u = x - m_i$ para la distancia al medio de la franja, que va de $u = -h/2$ a $u = h/2$. Cerca de $m_i$ la curva se parece a una parábola:
+
+$$
+f(x) \approx f(m_i) + f'(m_i)\,u + \tfrac{1}{2} f''(m_i)\,u^2 .
+$$
+
+1. El término en $u$ no suma nada en la franja: es tan negativo en la mitad izquierda como positivo en la derecha.
+2. El cálculo de la lección 1, con 2 reemplazado por $c$, da el área bajo $u^2$ de 0 a $c$ como $c^3/3$, así que de $-h/2$ a $h/2$ es $h^3/12$. El área bajo la curva es entonces cerca de $h\,f(m_i) + \tfrac{1}{24} f''(m_i)\,h^3$.
+3. El rectángulo del punto medio tiene área exactamente $h\,f(m_i)$: pierde $\tfrac{1}{24} f''(m_i)\,h^3$.
+4. En los extremos, $u^2 = h^2/4$, así que las dos alturas del trapecio promedian $f(m_i) + \tfrac{1}{8} f''(m_i)\,h^2$ y su área es $h\,f(m_i) + \tfrac{1}{8} f''(m_i)\,h^3$: se pasa de la curva por $\big(\tfrac{1}{8} - \tfrac{1}{24}\big) f''(m_i)\,h^3 = \tfrac{1}{12} f''(m_i)\,h^3$.
+
+</WorkedExample>
+
+<KeyIdea>
+
+En cada franja la regla del punto medio pierde $\frac{1}{24} f'' h^3$ y la del trapecio se pasa por $\frac{1}{12} f'' h^3$, el doble y hacia el otro lado. Donde la curva se curva hacia arriba, $f'' > 0$, la regla del punto medio se queda corta y la del trapecio se pasa; donde se curva hacia abajo, al revés. La integral queda entre las dos.
+
+</KeyIdea>
+
+<KnowledgeCheck id="riemann-concave" />
+
+</ConceptSection>
+
+<ConceptSection title="Errores que se achican como 1/n²">
+
+Se suman los errores de las franjas. Hay $n = (b - a)/h$ de ellas, cada una con un error de tamaño cercano a $f'' h^3/24$, así que el error total de la regla del punto medio es cerca de $(b - a)\,h^2/24$ por un promedio de $f''$. Se achica como $h^2$, es decir, como $1/n^2$: duplicar $n$ lo divide entre 4, mientras que los errores de las sumas por la izquierda y por la derecha solo se reducían a la mitad. Lo mismo vale para la regla del trapecio, con el doble de tamaño. Para $x^2$, $f'' = 2$ en todas partes y la estimación es exacta:
+
+$$
+I - M_n = \frac{2}{3n^2} , \qquad I - T_n = -\frac{4}{3n^2} .
+$$
+
+<Simulation preset="midpoint" />
+
+En <Preset name="midpoint" />, las sumas del punto medio de $x^2$ llegan hasta 16 franjas. El error es <Value of="midError8" /> con 8 franjas y <Value of="midError16" /> con 16, <Value of="midRatio" /> veces menor, y la línea azul de la gráfica inferior cae con el doble de pendiente que las líneas grises de las sumas por la izquierda y por la derecha.
+
+<KnowledgeCheck id="riemann-mid-predict" />
+
+</ConceptSection>
+
+<Summary>
+
+- La regla del punto medio lee cada altura en el medio de su franja: $M_n = h\,\sum f(m_i)$. Integra exactamente las rectas.
+- La regla del trapecio une los extremos de cada franja: $T_n = h\,[\tfrac12 f(x_0) + f(x_1) + \dots + \tfrac12 f(x_n)] = (L_n + R_n)/2$.
+- En una franja, la regla del punto medio pierde $\frac{1}{24} f'' h^3$ y la del trapecio se pasa por $\frac{1}{12} f'' h^3$. Donde $f'' > 0$ la suma del punto medio se queda corta y la del trapecio se pasa; donde $f'' < 0$, al revés.
+- Los dos errores se achican como $h^2$, es decir, como $1/n^2$: duplicar $n$ los divide entre 4.
+
+</Summary>

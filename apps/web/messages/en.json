@@ -405,6 +405,89 @@
         "overdamped": "critical damping or more: it does not oscillate"
       }
     },
+    "riemann": {
+      "title": "Riemann sums and numerical integration",
+      "describe": "The integral of {fn, select, square {x² on [0, 2]} sine {sin x on [0, π]} cubic {x³ − 3x on [0, 2]} gauss {e^(−x²) on [0, 2]} force {the force 4/x² from 1 to 4} other {√x on [0, 1]}}, computed with {rule, select, left {left sums} right {right sums} midpoint {the midpoint rule} trapezoid {the trapezoid rule} other {Simpson's rule}} as the number of strips doubles up to n = {n}. With {n} strips the sum is {sum} and the exact integral {exact}: {sign, select, exact {they agree to the computer's rounding.} under {the error I − Sₙ is {error}, so the sum falls short.} other {the error I − Sₙ is {error}, so the sum overshoots.}}{measured, select, yes { Doubling n divides the error by about 2 to the power {order}, the rule's measured order.} other {}} The lower plot shows every rule's error against n on logarithmic scales.",
+      "params": {
+        "fn": "f, the function",
+        "rule": "Rule, the height of each strip",
+        "n": "n, the largest number of strips"
+      },
+      "options": {
+        "fn": {
+          "square": "x² on [0, 2]",
+          "sine": "sin x on [0, π]",
+          "cubic": "x³ − 3x on [0, 2]",
+          "gauss": "e^(−x²) on [0, 2]",
+          "force": "4/x² on [1, 4]",
+          "sqrt": "√x on [0, 1]"
+        },
+        "rule": {
+          "left": "Left sum",
+          "right": "Right sum",
+          "midpoint": "Midpoint rule",
+          "trapezoid": "Trapezoid rule",
+          "simpson": "Simpson's rule"
+        }
+      },
+      "canvas": {
+        "fn_square": "x²",
+        "fn_sine": "sin x",
+        "fn_cubic": "x³ − 3x",
+        "fn_gauss": "e^(−x²)",
+        "fn_force": "4/x²",
+        "fn_sqrt": "√x",
+        "rule_left": "left sum",
+        "rule_right": "right sum",
+        "rule_midpoint": "midpoint rule",
+        "rule_trapezoid": "trapezoid rule",
+        "rule_simpson": "Simpson's rule",
+        "adds": "adds",
+        "subtracts": "subtracts",
+        "error": "|error|",
+        "exact": "exact",
+        "slope": "slope"
+      },
+      "presets": {
+        "left": "Left sums of x²",
+        "signed": "Below the axis: x³ − 3x",
+        "midpoint": "Midpoints of x²",
+        "trapezoid": "Trapezoids on e^(−x²)",
+        "work": "The work of the force 4/x²",
+        "simpson": "Simpson's rule on e^(−x²)",
+        "cubic": "Simpson's rule on a cubic",
+        "sine": "Equal ends: sin x",
+        "sqrt": "An infinite slope: √x"
+      },
+      "equationNote": "The rule sets each strip's height Hᵢ, in the order of the last three lines: the left sum, the right sum, the midpoint rule, the trapezoid rule and Simpson's rule.",
+      "readout": {
+        "title": "Results: the theory beside the simulation",
+        "exact": "Exact integral I",
+        "exactNote": "the limit of every rule's sums",
+        "sum": "Sₙ, the rule's sum with n strips",
+        "sumNote": "h = {h}; f evaluated {count} times",
+        "error": "Error I − Sₙ",
+        "under": "positive: the sum falls short",
+        "over": "negative: the sum overshoots",
+        "exactError": "zero: the sum is exact, to the computer's rounding",
+        "lead": "Leading term of the error (lesson 3)",
+        "leadNote": "its prediction for I − Sₙ",
+        "leadZero": "zero: the next term takes over",
+        "leadNone": "none: it needs a derivative that is infinite at an end",
+        "double": "Error with 2n strips",
+        "doubleNote": "{ratio} times smaller",
+        "doubleExact": "zero, to rounding",
+        "order": "Measured order p = log₂(Eₙ/E₂ₙ)",
+        "orderNote": "the rule's order for a smooth f: {p}",
+        "orderNone": "cannot be measured: an error is at rounding, or the two have opposite signs",
+        "left": "Error of the left sum",
+        "right": "Error of the right sum",
+        "midpoint": "Error of the midpoint rule",
+        "trapezoid": "Error of the trapezoid rule",
+        "simpson": "Error of Simpson's rule",
+        "same": "same n; f evaluated {count} times"
+      }
+    },
     "sir": {
       "title": "The SIR model of an epidemic",
       "describe": "Phase plane of an epidemic in the SIR model: the share still susceptible, s, across, and the share infectious, i, up. R₀ is {r0}. {grows, select, yes {From the first start the infections grow, peak where s falls to 1/R₀, and die out; about {final} % of the population is infected in all.} other {From the first start the infections only fall: there are too few susceptible people for each case to cause another. About {final} % of the population is infected in all.}} The run lasts {duration} days.",

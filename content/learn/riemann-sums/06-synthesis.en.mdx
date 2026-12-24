@@ -1,0 +1,80 @@
+{/* Riemann sums and numerical integration, lesson 6: synthesis and final assessment (English). */}
+
+<Summary>
+
+**The unit on one page.**
+
+- To add up a quantity that changes across $[a, b]$, cut the interval into $n$ strips of width $h = (b - a)/n$, give each strip a height, and add: $S_n = h \sum (\text{heights})$.
+- The definite integral $\int_a^b f(x)\,dx$ is the limit of those sums as $n \to \infty$. It is a signed area: strips below the axis subtract.
+- The rules differ only in the heights: an end of the strip for the left and right sums, its middle for the midpoint rule, the average of its ends for the trapezoid rule, and $\frac{1}{6}$, $\frac{4}{6}$, $\frac{1}{6}$ of the ends and middle for Simpson's rule.
+- Each error has a leading term that needs only the ends: order 1 for the left and right sums, order 2 for the midpoint and trapezoid rules, order 4 for Simpson's rule. Doubling $n$ divides an error of order $p$ by $2^p$.
+- Where the curve bends upward, $f'' > 0$, the midpoint rule falls short and the trapezoid rule overshoots by about twice as much; where it bends downward, the reverse. Simpson's rule is the blend $(2M_n + T_n)/3$ that cancels both, and it is exact for cubics.
+- On a log-log plot the error falls along a line of slope $-p$, and $p \approx \log_2 (E_n/E_{2n})$. The orders hold for smooth functions; equal ends can raise the left sum's order, and an infinite slope lowers everyone's.
+
+</Summary>
+
+<KeyEquations>
+
+The sums, with $h = (b - a)/n$, nodes $x_i = a + i\,h$ and middles $m_i = x_i + h/2$:
+
+$$
+\begin{gathered}
+L_n = h \sum_{i=0}^{n-1} f(x_i) , \qquad R_n = h \sum_{i=1}^{n} f(x_i) , \\[6pt]
+M_n = h \sum_{i=0}^{n-1} f(m_i) , \\[6pt]
+T_n = \frac{L_n + R_n}{2} , \qquad S_n = \frac{2\,M_n + T_n}{3} .
+\end{gathered}
+$$
+
+The integral:
+
+$$
+\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=0}^{n-1} f(x_i^*)\,h .
+$$
+
+The leading terms of the errors $E_n = I - S_n$:
+
+$$
+\begin{aligned}
+E^L &\approx \frac{h}{2}\big[f(b) - f(a)\big] , \\
+E^R &\approx -\frac{h}{2}\big[f(b) - f(a)\big] , \\[4pt]
+E^M &\approx \frac{h^2}{24}\big[f'(b) - f'(a)\big] , \\
+E^T &\approx -\frac{h^2}{12}\big[f'(b) - f'(a)\big] , \\[4pt]
+E^S &\approx -\frac{h^4}{2880}\big[f'''(b) - f'''(a)\big] .
+\end{aligned}
+$$
+
+The measured order:
+
+$$
+p \approx \log_2 \frac{E_n}{E_{2n}} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Forgetting the width.** A Riemann sum adds heights times $h$, not heights. With $h = 0.5$, forgetting it doubles the answer.
+- **Using all $n + 1$ nodes in a left or right sum.** The left sum stops at $x_{n-1}$ and the right sum starts at $x_1$: each uses $n$ heights.
+- **Giving the trapezoid's ends full weight.** In $T_n$ the first and last heights count half, because each belongs to only one strip.
+- **Counting area below the axis as positive.** The integral is a signed area; the total area between the curve and the axis is a different number.
+- **Expecting the midpoint and trapezoid rules to err the same way.** They err in opposite directions, and the trapezoid's error is about twice the midpoint's.
+- **Confusing the order with the error.** A higher-order rule wins for thin strips, but its error can be larger for wide ones; the order says how fast the error falls, not how small it starts.
+- **Trusting the order of a rule on any function.** The orders assume $f$ smooth on the whole interval. An infinite slope at an end, as for $\sqrt{x}$ at 0, slows every rule.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+The fundamental theorem of calculus connects these sums with derivatives: if $F' = f$, then $\int_a^b f(x)\,dx = F(b) - F(a)$, the same telescoping that gave the leading terms of lesson 3. Where no antiderivative is known, as for $e^{-x^2}$, the rules of this unit are how the integral is computed; software goes further, with Gaussian quadrature, which chooses the points themselves, and with adaptive rules, which spend thin strips only where the curve bends. The same idea, one step at a time, solves differential equations: Euler's method is a left sum, and the Runge–Kutta method that runs the simulations of this site becomes Simpson's rule when the rate depends on time alone.
+
+<NextUnits />
+
+</ConceptSection>

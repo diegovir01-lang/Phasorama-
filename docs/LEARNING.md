@@ -205,5 +205,6 @@ every unit today. When a lesson prints a matrix or a start beside a simulation, 
 loads, as `linear-lessons.test.ts` does for the linear-systems unit, `vdp-lessons.test.ts` for the Van der Pol
 unit (its μ and its starts), `lv-lessons.test.ts` for the predator–prey unit (its starts, fishing rate and
 capacity), `resonance-lessons.test.ts` for the resonance unit (its ω₀, γ, F, ω and starts),
-`sir-lessons.test.ts` for the epidemic unit (its β, γ, s₀, i₀ and starts) and `maps-lessons.test.ts` for the matrix
-unit (its matrices and vectors).
+`sir-lessons.test.ts` for the epidemic unit (its β, γ, s₀, i₀ and starts), `maps-lessons.test.ts` for the matrix
+unit (its matrices and vectors) and `riemann-lessons.test.ts` for the integration unit (its function, rule and n,
+and the comparisons its lessons state in words).

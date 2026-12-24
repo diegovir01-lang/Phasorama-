@@ -405,6 +405,89 @@
         "overdamped": "amortiguamiento crítico o mayor: no oscila"
       }
     },
+    "riemann": {
+      "title": "Sumas de Riemann e integración numérica",
+      "describe": "La integral de {fn, select, square {x² en [0, 2]} sine {sen x en [0, π]} cubic {x³ − 3x en [0, 2]} gauss {e^(−x²) en [0, 2]} force {la fuerza 4/x² de 1 a 4} other {√x en [0, 1]}}, calculada con {rule, select, left {sumas por la izquierda} right {sumas por la derecha} midpoint {la regla del punto medio} trapezoid {la regla del trapecio} other {la regla de Simpson}} mientras el número de franjas se duplica hasta n = {n}. Con {n} franjas la suma es {sum} y la integral exacta {exact}: {sign, select, exact {coinciden hasta el redondeo de la computadora.} under {el error I − Sₙ es {error}, así que la suma se queda corta.} other {el error I − Sₙ es {error}, así que la suma se pasa.}}{measured, select, yes { Duplicar n divide el error entre cerca de 2 elevado a {order}, el orden medido de la regla.} other {}} La gráfica inferior muestra el error de cada regla contra n en escalas logarítmicas.",
+      "params": {
+        "fn": "f, la función",
+        "rule": "Regla, la altura de cada franja",
+        "n": "n, el mayor número de franjas"
+      },
+      "options": {
+        "fn": {
+          "square": "x² en [0, 2]",
+          "sine": "sen x en [0, π]",
+          "cubic": "x³ − 3x en [0, 2]",
+          "gauss": "e^(−x²) en [0, 2]",
+          "force": "4/x² en [1, 4]",
+          "sqrt": "√x en [0, 1]"
+        },
+        "rule": {
+          "left": "Suma por la izquierda",
+          "right": "Suma por la derecha",
+          "midpoint": "Regla del punto medio",
+          "trapezoid": "Regla del trapecio",
+          "simpson": "Regla de Simpson"
+        }
+      },
+      "canvas": {
+        "fn_square": "x²",
+        "fn_sine": "sen x",
+        "fn_cubic": "x³ − 3x",
+        "fn_gauss": "e^(−x²)",
+        "fn_force": "4/x²",
+        "fn_sqrt": "√x",
+        "rule_left": "suma por la izquierda",
+        "rule_right": "suma por la derecha",
+        "rule_midpoint": "regla del punto medio",
+        "rule_trapezoid": "regla del trapecio",
+        "rule_simpson": "regla de Simpson",
+        "adds": "suma",
+        "subtracts": "resta",
+        "error": "|error|",
+        "exact": "exacto",
+        "slope": "pendiente"
+      },
+      "presets": {
+        "left": "Sumas por la izquierda de x²",
+        "signed": "Bajo el eje: x³ − 3x",
+        "midpoint": "Puntos medios de x²",
+        "trapezoid": "Trapecios sobre e^(−x²)",
+        "work": "El trabajo de la fuerza 4/x²",
+        "simpson": "Regla de Simpson sobre e^(−x²)",
+        "cubic": "Regla de Simpson sobre una cúbica",
+        "sine": "Extremos iguales: sen x",
+        "sqrt": "Una pendiente infinita: √x"
+      },
+      "equationNote": "La regla fija la altura Hᵢ de cada franja, en el orden de las tres últimas líneas: la suma por la izquierda, la suma por la derecha, la regla del punto medio, la del trapecio y la de Simpson.",
+      "readout": {
+        "title": "Resultados: la teoría junto a la simulación",
+        "exact": "Integral exacta I",
+        "exactNote": "el límite de las sumas de toda regla",
+        "sum": "Sₙ, la suma de la regla con n franjas",
+        "sumNote": "h = {h}; f evaluada {count} veces",
+        "error": "Error I − Sₙ",
+        "under": "positivo: la suma se queda corta",
+        "over": "negativo: la suma se pasa",
+        "exactError": "cero: la suma es exacta hasta el redondeo de la computadora",
+        "lead": "Término principal del error (lección 3)",
+        "leadNote": "su predicción para I − Sₙ",
+        "leadZero": "cero: toma el mando el término siguiente",
+        "leadNone": "no hay: necesita una derivada que es infinita en un extremo",
+        "double": "Error con 2n franjas",
+        "doubleNote": "{ratio} veces menor",
+        "doubleExact": "cero, hasta el redondeo",
+        "order": "Orden medido p = log₂(Eₙ/E₂ₙ)",
+        "orderNote": "el orden de la regla para una f suave: {p}",
+        "orderNone": "no se puede medir: un error está en el redondeo, o los dos tienen signos opuestos",
+        "left": "Error de la suma por la izquierda",
+        "right": "Error de la suma por la derecha",
+        "midpoint": "Error de la regla del punto medio",
+        "trapezoid": "Error de la regla del trapecio",
+        "simpson": "Error de la regla de Simpson",
+        "same": "el mismo n; f evaluada {count} veces"
+      }
+    },
     "sir": {
       "title": "El modelo SIR de una epidemia",
       "describe": "Plano de fase de una epidemia en el modelo SIR: la fracción aún susceptible, s, en horizontal, y la fracción infecciosa, i, en vertical. R₀ vale {r0}. {grows, select, yes {Desde el primer inicio los contagios crecen, llegan a su pico cuando s baja a 1/R₀ y se extinguen; en total se infecta cerca del {final} % de la población.} other {Desde el primer inicio los contagios solo bajan: hay muy pocos susceptibles para que cada caso cause otro. En total se infecta cerca del {final} % de la población.}} La simulación dura {duration} días.",

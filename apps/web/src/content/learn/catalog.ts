@@ -244,7 +244,7 @@ export const CATALOG: readonly DisciplineDef[] = [
           {
             id: "definite-integral",
             title: { en: "The definite integral", es: "La integral definida" },
-            units: [{ id: "riemann-sums", title: { en: "Riemann sums and numerical integration", es: "Sumas de Riemann e integración numérica" }, status: "planned" }],
+            units: [{ unit: "riemann-sums" }],
           },
         ],
       },

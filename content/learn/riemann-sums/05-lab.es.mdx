@@ -1,0 +1,113 @@
+{/* Sumas de Riemann e integración numérica, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+La gráfica superior es la curva $f$ en $[a, b]$, en negro, con las franjas de la regla elegida sobre ella: azules donde suman, naranjas donde restan. Sus techos son horizontales para las sumas por la izquierda, por la derecha y del punto medio, cuerdas para la regla del trapecio y parábolas para la de Simpson, y los puntos marcan dónde lee $f$ la regla. Mientras avanza la ejecución, $n$ se duplica desde 1 hasta el valor que fija el control; la franja superior da $n$, la suma $S_n$ y la integral exacta. La gráfica inferior es el error $|I - S_n|$ contra $n$ en escalas logarítmicas, para cada regla: la elegida en azul, con sus puntos, y las otras en gris. Los controles eligen la función, la regla y el mayor $n$.
+
+Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 1 a 4 junto a lo que calcula la ejecución: la integral exacta y la suma, con el ancho $h$ y el número de veces que se evaluó $f$; el error, y la predicción de su término principal de la lección 3; el error con el doble de franjas, y el orden $p = \log_2 (E_n / E_{2n})$ que da, junto al orden que debería tener la regla; y el error de cada regla con el mismo $n$.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela; después carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Izquierda contra derecha" preset="left">
+
+La suma por la izquierda de $x^2$ en $[0, 2]$ con hasta 16 franjas. Predice primero.
+
+<KnowledgeCheck id="lab-riemann-leftright" />
+
+<Reveal after="lab-riemann-leftright">
+
+- **Observa.** Con 16 franjas, $S_{16} =$ <Value of="leftSum16" />, por debajo de $\frac{8}{3}$ por <Value of="leftError16" />; el término principal predijo <Value of="leftLead16" />.
+- **Después.** Cambia la regla a la suma por la derecha: $S_{16} =$ <Value of="rightSum16" />, un error de <Value of="rightError16" />, de más o menos el mismo tamaño hacia el otro lado. Cambia a la regla del trapecio, su promedio: <Value of="trapSum16" />, un error de solo <Value of="trapError16" />.
+- **Explica.** $R_n - L_n = h\,[f(b) - f(a)]$, aquí $\frac{2}{16} \times 4 = 0{,}5$. Los dos términos principales son iguales y opuestos, $\pm\frac{h}{2}[f(b) - f(a)]$, así que promediar las sumas los cancela y deja un error de orden $h^2$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Punto medio contra trapecio" preset="trapezoid">
+
+La regla del trapecio sobre $e^{-x^2}$ de 0 a 2, con hasta 8 franjas. Predice primero.
+
+<KnowledgeCheck id="lab-riemann-midtrap" />
+
+<Reveal after="lab-riemann-midtrap">
+
+- **Observa.** Con 8 franjas el error de la regla del trapecio es <Value of="gaussTrapError8" />: positivo, así que la suma se queda corta.
+- **Después.** Cambia la regla a la del punto medio: su error es <Value of="gaussMidError8" />. La razón entre los dos es <Value of="gaussMidTrapRatio" />. En la gráfica inferior sus líneas van paralelas, la del punto medio por debajo en un factor de 2.
+- **Explica.** La lección 3 dio $E^T \approx -\frac{h^2}{12}[f'(b) - f'(a)]$ y $E^M \approx \frac{h^2}{24}[f'(b) - f'(a)]$, así que $E^T \approx -2\,E^M$ sea cual sea la función. Aquí $f'(2) - f'(0) < 0$: en el balance la curva se curva hacia abajo, así que las cuerdas quedan bajo ella y los rectángulos del punto medio por encima.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Duplicar las franjas" preset="work">
+
+Las sumas por la izquierda de la fuerza $4/x^2$ de 1 a 4, hasta 64 franjas. Predice primero.
+
+<KnowledgeCheck id="lab-riemann-doubling" />
+
+<Reveal after="lab-riemann-doubling">
+
+- **Observa.** El error es <Value of="workError32" /> con 32 franjas y <Value of="workError64" /> con 64: <Value of="workRatio" /> veces menor. Pon el control en 32: la tabla da el orden medido, <Value of="workOrder" />.
+- **Después.** Todavía con $n = 32$, cambia la regla a la del punto medio: ahora duplicar divide el error entre <Value of="workMidRatio" />. Cambia a la regla de Simpson: entre <Value of="workSimpsonRatio" />.
+- **Explica.** Una regla de orden $p$ tiene $E_n \approx C/n^p$, así que $E_n / E_{2n} \approx 2^p$: 2, 4 y 16 para los órdenes 1, 2 y 4. El orden de la tabla es el logaritmo en base 2 de esa razón.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Una cúbica, exacta" preset="cubic">
+
+La regla de Simpson sobre $x^3 - 3x$ de 0 a 2, con hasta 2 franjas. Predice primero.
+
+<KnowledgeCheck id="lab-riemann-cubic" />
+
+<Reveal after="lab-riemann-cubic">
+
+- **Observa.** Con 1 franja y con 2, la suma es $-2$, la integral exacta; la gráfica inferior marca el error como exacto, y la tabla lo da como 0.
+- **Después.** Cambia la regla a la del punto medio: con 2 franjas la suma es <Value of="cubicMid2" />, un error de <Value of="cubicMid2Error" />. Pon el control en 64 y vuelve a la regla de Simpson: cada etapa es exacta.
+- **Explica.** Una cúbica es su parábola en cada franja más un múltiplo de $u^3 - u\,h^2/4$, que es impar respecto al medio de la franja y no suma nada a su área. Así que la regla de Simpson la integra exactamente, sea cual sea $n$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Extremos iguales" preset="sine">
+
+Las sumas por la izquierda de $\operatorname{sen} x$ en $[0, \pi]$, hasta 16 franjas. La suma por la izquierda es una regla de primer orden; pero aquí $f(a) = f(b) = 0$. Predice primero.
+
+<KnowledgeCheck id="lab-riemann-ends" />
+
+<Reveal after="lab-riemann-ends">
+
+- **Observa.** $S_{16} =$ <Value of="sineSum16" />, un error de <Value of="sineError16" />, y el orden medido en la tabla es <Value of="sineOrder" />, no 1. En la gráfica inferior la línea azul tapa la del trapecio.
+- **Después.** Cambia la regla a la suma por la derecha y luego a la regla del trapecio: las tres dan las mismas sumas.
+- **Explica.** El término principal de la suma por la izquierda, $\frac{h}{2}[f(b) - f(a)]$, es cero. De hecho $R_n - L_n = h\,[f(b) - f(a)] = 0$, así que $L_n = R_n = T_n$: la suma por la izquierda es la regla del trapecio disfrazada, y hereda su orden 2.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Una pendiente infinita" preset="sqrt">
+
+La regla de Simpson sobre $\sqrt{x}$ de 0 a 1, hasta 64 franjas. En $x = 0$ la curva sube en vertical: $f'(0)$ es infinita. Predice primero.
+
+<KnowledgeCheck id="lab-riemann-sqrt" />
+
+<Reveal after="lab-riemann-sqrt">
+
+- **Observa.** Con 64 franjas el error es <Value of="sqrtError64" />, y reducir las franjas de 64 a 32 lo hace solo <Value of="sqrtRatio" /> veces mayor: pon el control en 32 y el orden de la tabla es <Value of="sqrtOrder" />, lejos de 4. La tabla no puede dar un término principal: necesita $f'''$ en 0.
+- **Después.** Cambia a las reglas del punto medio y del trapecio: las dos miden también orden 1,5. Cambia a la suma por la izquierda: <Value of="sqrtLeftOrder" />, su orden 1 de siempre.
+- **Explica.** El error viene de las primeras franjas, donde $\sqrt{x}$ no se parece en nada a una parábola. El área de la primera es $\frac{2}{3}h^{3/2}$, y cada regla pierde una fracción fija de ella: un error de orden $h^{1{,}5}$. Los términos principales de la lección 3 necesitan una $f$ suave; donde no lo es, una regla solo es tan buena como la función se lo permite.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

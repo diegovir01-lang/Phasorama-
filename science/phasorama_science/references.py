@@ -229,6 +229,20 @@ def write_linear_maps(check: bool) -> int:
     return 0
 
 
+def write_riemann(check: bool) -> int:
+    from .riemann import build as build_riemann
+
+    data = build_riemann()
+    path = path_for("riemann")
+    if check:
+        ok = json.loads(path.read_text()) == data
+        print(f"riemann: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"riemann: wrote {path.name} ({len(data['sums'])} sums)")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     FIXTURES.mkdir(exist_ok=True)
@@ -241,6 +255,7 @@ def main(argv: list[str]) -> int:
     status |= write_driven(check)
     status |= write_sir(check)
     status |= write_linear_maps(check)
+    status |= write_riemann(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

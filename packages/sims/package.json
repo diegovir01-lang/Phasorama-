@@ -12,6 +12,7 @@
     "./driven-oscillator": "./src/driven-oscillator/index.ts",
     "./lotka-volterra": "./src/lotka-volterra/index.ts",
     "./pendulum": "./src/pendulum/index.ts",
+    "./riemann": "./src/riemann/index.ts",
     "./sir": "./src/sir/index.ts",
     "./taylor": "./src/taylor/index.ts",
     "./van-der-pol": "./src/van-der-pol/index.ts"

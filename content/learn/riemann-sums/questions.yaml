@@ -1,0 +1,1200 @@
+# Riemann sums and numerical integration: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The functions, intervals and strip counts a question chooses are inputs, not results.
+
+# --- Lesson 1: area as a limit of sums ----------------------------------------------------------------------
+
+- id: riemann-area-which
+  kind: concept
+  type: choice
+  prompt:
+    en: A car's speed changes during ten minutes. What is the area under its graph of speed against time?
+    es: La rapidez de un auto cambia durante diez minutos. ¿Qué es el área bajo su gráfica de rapidez contra tiempo?
+  options:
+    - text:
+        en: The distance it covered
+        es: La distancia que recorrió
+      correct: true
+      feedback:
+        en: >-
+          Right. Over a short time $\Delta t$ the speed hardly changes, so the car covers about $v\,\Delta t$, the area
+          of a thin strip. Adding the strips gives the distance.
+        es: >-
+          Correcto. En un intervalo corto $\Delta t$ la rapidez casi no cambia, así que el auto recorre cerca de
+          $v\,\Delta t$, el área de una franja delgada. Al sumar las franjas se obtiene la distancia.
+    - text:
+        en: Its acceleration
+        es: Su aceleración
+      feedback:
+        en: >-
+          The acceleration is how fast the speed changes, the slope of the graph, not the area under it. The area
+          adds speed times time, which is a distance.
+        es: >-
+          La aceleración es qué tan rápido cambia la rapidez, la pendiente de la gráfica, no el área bajo ella. El área
+          suma rapidez por tiempo, que es una distancia.
+    - text:
+        en: Its average speed
+        es: Su rapidez media
+      feedback:
+        en: >-
+          The average speed is the area divided by the ten minutes. The area itself, speed times time, is a distance.
+        es: >-
+          La rapidez media es el área dividida entre los diez minutos. El área misma, rapidez por tiempo, es una
+          distancia.
+    - text:
+        en: Its speed at the end
+        es: Su rapidez al final
+      feedback:
+        en: >-
+          The speed at the end is one height of the graph, read at its right edge. The area adds every height times
+          the time it lasted.
+        es: >-
+          La rapidez al final es una sola altura de la gráfica, leída en su borde derecho. El área suma cada altura por
+          el tiempo que duró.
+
+- id: riemann-left-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the left sum of $f(x) = x^2 + 1$ on $[0, 2]$ with $n = 4$ strips?
+    es: ¿Cuál es la suma por la izquierda de $f(x) = x^2 + 1$ en $[0, 2]$ con $n = 4$ franjas?
+  answer: checkLeft
+  correct:
+    en: >-
+      Right. With $h = 0.5$ the heights are $f(0) = 1$, $f(0.5) = 1.25$, $f(1) = 2$ and $f(1.5) = 3.25$, which add up to
+      $7.5$, and $L_4 = 0.5 \times 7.5 =$ {{checkLeft}}. It is the left sum of $x^2$ plus the area $2$ of the strip under
+      the constant 1.
+    es: >-
+      Correcto. Con $h = 0{,}5$ las alturas son $f(0) = 1$, $f(0{,}5) = 1{,}25$, $f(1) = 2$ y $f(1{,}5) = 3{,}25$, que
+      suman $7{,}5$, y $L_4 = 0{,}5 \times 7{,}5 =$ {{checkLeft}}. Es la suma por la izquierda de $x^2$ más el área $2$
+      de la franja bajo la constante 1.
+  mistakes:
+    - answer: checkLeftRightMistake
+      feedback:
+        en: >-
+          That is the right sum: it uses $f(2) = 5$ and drops $f(0) = 1$. The left sum reads each height at the left
+          end of its strip, from $x_0 = 0$ to $x_3 = 1.5$.
+        es: >-
+          Esa es la suma por la derecha: usa $f(2) = 5$ y deja fuera $f(0) = 1$. La suma por la izquierda lee cada
+          altura en el extremo izquierdo de su franja, de $x_0 = 0$ a $x_3 = 1{,}5$.
+    - answer: checkLeftNoWidthMistake
+      feedback:
+        en: >-
+          That adds the four heights but forgets to multiply by the width $h = 0.5$. Each strip's area is its height
+          times its width.
+        es: >-
+          Eso suma las cuatro alturas pero olvida multiplicar por el ancho $h = 0{,}5$. El área de cada franja es su
+          altura por su ancho.
+  hint:
+    en: The width is $h = 2/4 = 0.5$, and the left ends are $0$, $0.5$, $1$ and $1.5$.
+    es: El ancho es $h = 2/4 = 0{,}5$, y los extremos izquierdos son $0$, $0{,}5$, $1$ y $1{,}5$.
+  solution:
+    en: $L_4 = 0.5\,[f(0) + f(0.5) + f(1) + f(1.5)] = 0.5\,(1 + 1.25 + 2 + 3.25) =$ {{checkLeft}}.
+    es: $L_4 = 0{,}5\,[f(0) + f(0{,}5) + f(1) + f(1{,}5)] = 0{,}5\,(1 + 1{,}25 + 2 + 3{,}25) =$ {{checkLeft}}.
+
+- id: riemann-signed-which
+  kind: concept
+  type: choice
+  prompt:
+    en: The integral of $\sin x$ from $0$ to $2\pi$ is $0$. What does that say about the curve?
+    es: La integral de $\operatorname{sen} x$ de $0$ a $2\pi$ es $0$. ¿Qué dice eso de la curva?
+  options:
+    - text:
+        en: It encloses as much area above the axis as below it
+        es: Encierra tanta área sobre el eje como bajo él
+      correct: true
+      feedback:
+        en: >-
+          Right. From $0$ to $\pi$ the curve is above the axis and encloses an area of 2; from $\pi$ to $2\pi$ it is
+          below and encloses 2 more, which counts as $-2$. The signed areas cancel.
+        es: >-
+          Correcto. De $0$ a $\pi$ la curva está sobre el eje y encierra un área de 2; de $\pi$ a $2\pi$ está debajo y
+          encierra otros 2, que cuentan como $-2$. Las áreas con signo se cancelan.
+    - text:
+        en: It encloses no area at all
+        es: No encierra ninguna área
+      feedback:
+        en: >-
+          It encloses an area of 4 between itself and the axis. The integral counts the part below the axis as
+          negative, so the two halves cancel; the total area is a different number.
+        es: >-
+          Encierra un área de 4 entre ella y el eje. La integral cuenta como negativa la parte bajo el eje, así que las
+          dos mitades se cancelan; el área total es otro número.
+    - text:
+        en: It is zero everywhere on the interval
+        es: Vale cero en todo el intervalo
+      feedback:
+        en: >-
+          A function that is zero everywhere has integral zero, but so does any function whose positive and negative
+          parts balance. $\sin x$ reaches 1 and $-1$.
+        es: >-
+          Una función que vale cero en todas partes tiene integral cero, pero también la tiene cualquier función cuyas
+          partes positiva y negativa se equilibran. $\operatorname{sen} x$ llega a 1 y a $-1$.
+    - text:
+        en: Its Riemann sums do not converge
+        es: Sus sumas de Riemann no convergen
+      feedback:
+        en: >-
+          They converge: $\sin x$ is continuous, so every choice of heights tends to the same number. That number
+          simply happens to be 0.
+        es: >-
+          Sí convergen: $\operatorname{sen} x$ es continua, así que cualquier elección de alturas tiende al mismo
+          número. Ese número resulta ser 0.
+
+- id: riemann-left-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The left sum of $x^2$ on $[0, 2]$ falls short by $\frac{4}{n} - \frac{4}{3n^2}$. When $n$ is large and doubles,
+      what happens to the error?
+    es: >-
+      La suma por la izquierda de $x^2$ en $[0, 2]$ se queda corta por $\frac{4}{n} - \frac{4}{3n^2}$. Cuando $n$ es
+      grande y se duplica, ¿qué le pasa al error?
+  options:
+    - text:
+        en: It is about halved
+        es: Se reduce más o menos a la mitad
+      correct: true
+      feedback:
+        en: >-
+          Right. For large $n$ the term $\frac{4}{n}$ is in charge, and it halves when $n$ doubles. In the simulation the
+          error goes from {{leftError8}} with 8 strips to {{leftError16}} with 16.
+        es: >-
+          Correcto. Para $n$ grande manda el término $\frac{4}{n}$, que se reduce a la mitad cuando $n$ se duplica. En la
+          simulación el error pasa de {{leftError8}} con 8 franjas a {{leftError16}} con 16.
+    - text:
+        en: It is divided by about 4
+        es: Se divide más o menos entre 4
+      feedback:
+        en: >-
+          Only the small term $\frac{4}{3n^2}$ is divided by 4. The main term is $\frac{4}{n}$, which is only halved:
+          from {{leftError8}} with 8 strips to {{leftError16}} with 16.
+        es: >-
+          Solo el término pequeño $\frac{4}{3n^2}$ se divide entre 4. El término principal es $\frac{4}{n}$, que solo se
+          reduce a la mitad: de {{leftError8}} con 8 franjas a {{leftError16}} con 16.
+    - text:
+        en: It stays about the same
+        es: Queda más o menos igual
+      feedback:
+        en: >-
+          Thinner strips hug the curve better: the error falls, from {{leftError8}} with 8 strips to {{leftError16}}
+          with 16.
+        es: >-
+          Las franjas más delgadas se ajustan mejor a la curva: el error baja, de {{leftError8}} con 8 franjas a
+          {{leftError16}} con 16.
+    - text:
+        en: It becomes zero
+        es: Se vuelve cero
+      feedback:
+        en: >-
+          No finite $n$ makes it zero: the left rectangles always stay under a rising curve. The error only approaches
+          zero, from {{leftError8}} with 8 strips to {{leftError16}} with 16.
+        es: >-
+          Ningún $n$ finito lo vuelve cero: los rectángulos de la izquierda siempre quedan bajo una curva creciente. El
+          error solo se acerca a cero, de {{leftError8}} con 8 franjas a {{leftError16}} con 16.
+
+# --- Lesson 2: midpoints and trapezoids ---------------------------------------------------------------------
+
+- id: riemann-mid-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the midpoint sum of $f(x) = x^3$ on $[0, 2]$ with $n = 2$ strips?
+    es: ¿Cuál es la suma del punto medio de $f(x) = x^3$ en $[0, 2]$ con $n = 2$ franjas?
+  answer: midCheck
+  correct:
+    en: >-
+      Right. The strips are $[0, 1]$ and $[1, 2]$, with middles $0.5$ and $1.5$: $M_2 = 1 \times (0.125 + 3.375) =$
+      {{midCheck}}. The exact integral is 4, and the midpoint rule falls short because $x^3$ bends upward there.
+    es: >-
+      Correcto. Las franjas son $[0, 1]$ y $[1, 2]$, con puntos medios $0{,}5$ y $1{,}5$:
+      $M_2 = 1 \times (0{,}125 + 3{,}375) =$ {{midCheck}}. La integral exacta es 4, y la regla del punto medio se queda
+      corta porque ahí $x^3$ se curva hacia arriba.
+  mistakes:
+    - answer: midCheckLeftMistake
+      feedback:
+        en: >-
+          That reads the heights at the left ends, $f(0) = 0$ and $f(1) = 1$. The midpoint rule reads them at the
+          middles, $0.5$ and $1.5$.
+        es: >-
+          Eso lee las alturas en los extremos izquierdos, $f(0) = 0$ y $f(1) = 1$. La regla del punto medio las lee en
+          los puntos medios, $0{,}5$ y $1{,}5$.
+    - answer: midCheckTrapMistake
+      feedback:
+        en: >-
+          That is the trapezoid rule, $1 \times (\tfrac12 \cdot 0 + 1 + \tfrac12 \cdot 8)$. The midpoint rule uses one
+          height per strip, at its middle.
+        es: >-
+          Esa es la regla del trapecio, $1 \times (\tfrac12 \cdot 0 + 1 + \tfrac12 \cdot 8)$. La regla del punto medio
+          usa una altura por franja, en su punto medio.
+  hint:
+    en: Each strip has width 1. Evaluate $x^3$ at $0.5$ and at $1.5$.
+    es: Cada franja tiene ancho 1. Evalúa $x^3$ en $0{,}5$ y en $1{,}5$.
+  solution:
+    en: $M_2 = 1 \times [f(0.5) + f(1.5)] = 0.125 + 3.375 =$ {{midCheck}}.
+    es: $M_2 = 1 \times [f(0{,}5) + f(1{,}5)] = 0{,}125 + 3{,}375 =$ {{midCheck}}.
+
+- id: riemann-concave
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      $f(x) = \sqrt{x}$ bends downward on $[1, 4]$: $f''(x) < 0$. Which is true of its midpoint sum $M_n$ and its
+      trapezoid sum $T_n$, for any $n$?
+    es: >-
+      $f(x) = \sqrt{x}$ se curva hacia abajo en $[1, 4]$: $f''(x) < 0$. ¿Qué es cierto de su suma del punto medio $M_n$
+      y su suma del trapecio $T_n$, para cualquier $n$?
+  options:
+    - text:
+        en: $T_n < I < M_n$
+        es: $T_n < I < M_n$
+      correct: true
+      feedback:
+        en: >-
+          Right. Under a curve that bends downward, each chord lies below the curve, so the trapezoids fall short; the
+          tangent at the middle lies above it, so the midpoint rectangle, which has the tangent's area, overshoots.
+        es: >-
+          Correcto. Bajo una curva que se curva hacia abajo, cada cuerda queda por debajo de la curva, así que los
+          trapecios se quedan cortos; la tangente en el punto medio queda por encima, así que el rectángulo del punto
+          medio, que tiene el área de la tangente, se pasa.
+    - text:
+        en: $M_n < I < T_n$
+        es: $M_n < I < T_n$
+      feedback:
+        en: >-
+          That is the order for a curve that bends upward, like $x^2$. When $f'' < 0$ every error changes sign: the
+          chords fall under the curve and the tangents rise above it.
+        es: >-
+          Ese es el orden para una curva que se curva hacia arriba, como $x^2$. Cuando $f'' < 0$ cada error cambia de
+          signo: las cuerdas quedan bajo la curva y las tangentes por encima.
+    - text:
+        en: Both sums overshoot
+        es: Las dos sumas se pasan
+      feedback:
+        en: >-
+          The two errors always have opposite signs, the trapezoid's about twice the midpoint's: one of the sums falls
+          short. Here it is the trapezoid, whose chords lie under the curve.
+        es: >-
+          Los dos errores siempre tienen signos opuestos, el del trapecio cerca del doble del del punto medio: una de las
+          sumas se queda corta. Aquí es la del trapecio, cuyas cuerdas quedan bajo la curva.
+    - text:
+        en: Both sums are exact, because $\sqrt{x}$ is smooth there
+        es: Las dos sumas son exactas, porque $\sqrt{x}$ es suave ahí
+      feedback:
+        en: >-
+          Being smooth makes the errors fall as $1/n^2$, not vanish. Only straight lines are integrated exactly by the
+          midpoint and trapezoid rules.
+        es: >-
+          Ser suave hace que los errores caigan como $1/n^2$, no que desaparezcan. Las reglas del punto medio y del
+          trapecio solo integran exactamente las rectas.
+
+- id: riemann-mid-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      With the midpoint rule on $x^2$, the error with 16 strips is {{midError16}}. What will it be with 32 strips?
+    es: >-
+      Con la regla del punto medio sobre $x^2$, el error con 16 franjas es {{midError16}}. ¿Cuál será con 32 franjas?
+  options:
+    - text:
+        en: About a quarter of it
+        es: Más o menos la cuarta parte
+      correct: true
+      feedback:
+        en: >-
+          Right. The error is $\frac{2}{3n^2}$, so doubling $n$ divides it by 4. The simulation shows the same ratio from
+          8 strips to 16: {{midRatio}}.
+        es: >-
+          Correcto. El error es $\frac{2}{3n^2}$, así que duplicar $n$ lo divide entre 4. La simulación muestra la misma
+          razón de 8 franjas a 16: {{midRatio}}.
+    - text:
+        en: About half of it
+        es: Más o menos la mitad
+      feedback:
+        en: >-
+          Halving is what happens to the left and right sums, whose errors go as $1/n$. The midpoint rule's goes as
+          $1/n^2$: doubling $n$ divides it by 4, as from 8 strips to 16, by {{midRatio}}.
+        es: >-
+          Reducirse a la mitad es lo que les pasa a las sumas por la izquierda y por la derecha, cuyos errores van como
+          $1/n$. El de la regla del punto medio va como $1/n^2$: duplicar $n$ lo divide entre 4, como de 8 franjas a
+          16, entre {{midRatio}}.
+    - text:
+        en: About an eighth of it
+        es: Más o menos la octava parte
+      feedback:
+        en: >-
+          Each strip's error does go as $h^3$, but there are twice as many strips: the total goes as $h^2$, and
+          doubling $n$ divides it by 4.
+        es: >-
+          El error de cada franja sí va como $h^3$, pero hay el doble de franjas: el total va como $h^2$, y duplicar $n$
+          lo divide entre 4.
+    - text:
+        en: Zero, because the midpoint rule is exact for $x^2$
+        es: Cero, porque la regla del punto medio es exacta para $x^2$
+      feedback:
+        en: >-
+          The midpoint rule is exact for straight lines, not for parabolas: on every strip it misses
+          $\frac{1}{24} f'' h^3$, with $f'' = 2$. Doubling $n$ divides the total by 4.
+        es: >-
+          La regla del punto medio es exacta para las rectas, no para las parábolas: en cada franja pierde
+          $\frac{1}{24} f'' h^3$, con $f'' = 2$. Duplicar $n$ divide el total entre 4.
+
+# --- Lesson 3: how fast the error falls ---------------------------------------------------------------------
+
+- id: riemann-lead-check
+  kind: problem
+  type: numeric
+  tolerance: 0.02
+  prompt:
+    en: >-
+      Use the leading term to estimate the error $I - L_n$ of the left sum of $f(x) = e^x$ on $[0, 1]$ with
+      $h = 0.01$.
+    es: >-
+      Usa el término principal para estimar el error $I - L_n$ de la suma por la izquierda de $f(x) = e^x$ en $[0, 1]$
+      con $h = 0{,}01$.
+  answer: leadCheck
+  correct:
+    en: >-
+      Right. $E \approx \frac{h}{2}\,[f(1) - f(0)] = 0.005 \times (e - 1) =$ {{leadCheck}}. It is positive: on a rising
+      curve the left sum falls short.
+    es: >-
+      Correcto. $E \approx \frac{h}{2}\,[f(1) - f(0)] = 0{,}005 \times (e - 1) =$ {{leadCheck}}. Es positivo: en una
+      curva creciente la suma por la izquierda se queda corta.
+  mistakes:
+    - answer: leadCheckNoHalfMistake
+      feedback:
+        en: >-
+          That is $h\,[f(b) - f(a)]$, the gap between the right and left sums. The left sum's error is half of it, the
+          area of the little triangles: $\frac{h}{2}\,[f(b) - f(a)]$.
+        es: >-
+          Eso es $h\,[f(b) - f(a)]$, la diferencia entre las sumas por la derecha y por la izquierda. El error de la suma
+          por la izquierda es la mitad, el área de los triangulitos: $\frac{h}{2}\,[f(b) - f(a)]$.
+    - answer: leadCheckEndMistake
+      feedback:
+        en: >-
+          That uses $f(1) = e$ alone. The term needs the change of $f$ across the interval, $f(1) - f(0) = e - 1$.
+        es: >-
+          Eso usa solo $f(1) = e$. El término necesita el cambio de $f$ a lo largo del intervalo,
+          $f(1) - f(0) = e - 1$.
+  hint:
+    en: The leading term of the left sum is $\frac{h}{2}\,[f(b) - f(a)]$.
+    es: El término principal de la suma por la izquierda es $\frac{h}{2}\,[f(b) - f(a)]$.
+  solution:
+    en: $E \approx \frac{0.01}{2}\,(e^1 - e^0) = 0.005 \times 1.71828 =$ {{leadCheck}}.
+    es: $E \approx \frac{0{,}01}{2}\,(e^1 - e^0) = 0{,}005 \times 1{,}71828 =$ {{leadCheck}}.
+
+- id: riemann-order-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A second-order rule makes an error of $0.012$ with some number of strips $n$. About what error will it make
+      with $4n$ strips?
+    es: >-
+      Una regla de segundo orden comete un error de $0{,}012$ con cierto número de franjas $n$. ¿Qué error cometerá,
+      aproximadamente, con $4n$ franjas?
+  answer: orderCheck
+  correct:
+    en: >-
+      Right. Multiplying $n$ by 4 divides $h$ by 4 and an error of order 2 by $4^2 = 16$: $0.012 / 16 =$
+      {{orderCheck}}.
+    es: >-
+      Correcto. Multiplicar $n$ por 4 divide $h$ entre 4, y un error de orden 2 entre $4^2 = 16$:
+      $0{,}012 / 16 =$ {{orderCheck}}.
+  mistakes:
+    - answer: orderCheckFirstMistake
+      feedback:
+        en: >-
+          That divides by 4, as a first-order rule would. For order 2 the error goes as $h^2$: a quarter of the width
+          gives a sixteenth of the error.
+        es: >-
+          Eso divide entre 4, como lo haría una regla de primer orden. Para orden 2 el error va como $h^2$: un cuarto
+          del ancho da un dieciseisavo del error.
+    - answer: orderCheckOnceMistake
+      feedback:
+        en: >-
+          That divides by 2, one doubling of a first-order rule. Here $n$ is multiplied by 4, two doublings, and each
+          divides a second-order error by 4.
+        es: >-
+          Eso divide entre 2, una duplicación de una regla de primer orden. Aquí $n$ se multiplica por 4, dos
+          duplicaciones, y cada una divide un error de segundo orden entre 4.
+  hint:
+    en: An error of order $p$ goes as $C/n^p$.
+    es: Un error de orden $p$ va como $C/n^p$.
+  solution:
+    en: $E_{4n} \approx E_n / 4^2 = 0.012 / 16 =$ {{orderCheck}}.
+    es: $E_{4n} \approx E_n / 4^2 = 0{,}012 / 16 =$ {{orderCheck}}.
+
+- id: riemann-work-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      In the simulation, the left sum's error falls along a line of slope close to $-1$. Switch the rule to the
+      trapezoid rule: what slope will its line have?
+    es: >-
+      En la simulación, el error de la suma por la izquierda cae a lo largo de una recta de pendiente cercana a $-1$.
+      Cambia la regla a la del trapecio: ¿qué pendiente tendrá su recta?
+  options:
+    - text:
+        en: About $-2$
+        es: Cerca de $-2$
+      correct: true
+      feedback:
+        en: >-
+          Right. The trapezoid rule has order 2, so its error goes as $1/n^2$ and its log-log line has slope $-2$, twice
+          as steep.
+        es: >-
+          Correcto. La regla del trapecio es de orden 2, así que su error va como $1/n^2$ y su recta log-log tiene
+          pendiente $-2$, el doble de empinada.
+    - text:
+        en: About $-1$, like the left sum
+        es: Cerca de $-1$, como la suma por la izquierda
+      feedback:
+        en: >-
+          The trapezoid rule averages the left and right sums, and their first-order terms cancel in the average. What
+          is left goes as $h^2$: slope $-2$.
+        es: >-
+          La regla del trapecio promedia las sumas por la izquierda y por la derecha, y sus términos de primer orden se
+          cancelan en el promedio. Lo que queda va como $h^2$: pendiente $-2$.
+    - text:
+        en: About $-4$
+        es: Cerca de $-4$
+      feedback:
+        en: >-
+          Slope $-4$ belongs to Simpson's rule, of lesson 4. The trapezoid rule has order 2, so its slope is $-2$.
+        es: >-
+          La pendiente $-4$ es la de la regla de Simpson, de la lección 4. La regla del trapecio es de orden 2, así que
+          su pendiente es $-2$.
+    - text:
+        en: About $-\tfrac{1}{2}$
+        es: Cerca de $-\tfrac{1}{2}$
+      feedback:
+        en: >-
+          A gentler slope would mean a slower rule than the left sum. The trapezoid rule is faster: its error goes as
+          $1/n^2$, slope $-2$.
+        es: >-
+          Una pendiente más suave significaría una regla más lenta que la suma por la izquierda. La regla del trapecio
+          es más rápida: su error va como $1/n^2$, pendiente $-2$.
+
+# --- Lesson 4: Simpson's rule -------------------------------------------------------------------------------
+
+- id: riemann-simpson-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: What does Simpson's rule give for $f(x) = x^3$ on $[0, 2]$ with a single strip?
+    es: ¿Qué da la regla de Simpson para $f(x) = x^3$ en $[0, 2]$ con una sola franja?
+  answer: simpsonCheck
+  correct:
+    en: >-
+      Right. With $h = 2$ the heights are $f(0) = 0$, $f(1) = 1$ and $f(2) = 8$: $S_1 = \frac{2}{6}\,(0 + 4 + 8) =$
+      {{simpsonCheck}}, which is the exact integral, since Simpson's rule is exact for cubics.
+    es: >-
+      Correcto. Con $h = 2$ las alturas son $f(0) = 0$, $f(1) = 1$ y $f(2) = 8$: $S_1 = \frac{2}{6}\,(0 + 4 + 8) =$
+      {{simpsonCheck}}, que es la integral exacta, porque la regla de Simpson es exacta para las cúbicas.
+  mistakes:
+    - answer: simpsonCheckTrapMistake
+      feedback:
+        en: >-
+          That is the trapezoid rule, $\frac{2}{2}\,(0 + 8)$: it ignores the middle. Simpson's rule gives the middle
+          weight 4 out of 6.
+        es: >-
+          Esa es la regla del trapecio, $\frac{2}{2}\,(0 + 8)$: ignora el punto medio. La regla de Simpson le da al punto
+          medio un peso de 4 sobre 6.
+    - answer: simpsonCheckWeightsMistake
+      feedback:
+        en: >-
+          That gives the three heights equal weights. The weights are 1, 4 and 1, over 6: the middle counts four times
+          as much as each end.
+        es: >-
+          Eso les da a las tres alturas el mismo peso. Los pesos son 1, 4 y 1, sobre 6: el punto medio cuenta cuatro
+          veces más que cada extremo.
+  hint:
+    en: $S_1 = \frac{h}{6}\,[f(a) + 4 f(m) + f(b)]$, with $h = 2$ and $m = 1$.
+    es: $S_1 = \frac{h}{6}\,[f(a) + 4 f(m) + f(b)]$, con $h = 2$ y $m = 1$.
+  solution:
+    en: $S_1 = \frac{2}{6}\,[0 + 4 \cdot 1 + 8] = \frac{12}{3} =$ {{simpsonCheck}}.
+    es: $S_1 = \frac{2}{6}\,[0 + 4 \cdot 1 + 8] = \frac{12}{3} =$ {{simpsonCheck}}.
+
+- id: riemann-simpson-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Simpson's rule on $e^{-x^2}$ from 0 to 2 makes an error of {{gaussSimpson8Error}} with 8 strips. With 16 strips
+      the error will be about:
+    es: >-
+      La regla de Simpson sobre $e^{-x^2}$ de 0 a 2 comete un error de {{gaussSimpson8Error}} con 8 franjas. Con 16
+      franjas el error será, aproximadamente:
+  options:
+    - text:
+        en: 16 times smaller
+        es: 16 veces menor
+      correct: true
+      feedback:
+        en: >-
+          Right. Simpson's rule has order 4, so doubling $n$ divides the error by $2^4 = 16$, as from 4 strips to 8, by
+          {{gaussSimpsonRatio}}.
+        es: >-
+          Correcto. La regla de Simpson es de orden 4, así que duplicar $n$ divide el error entre $2^4 = 16$, como de 4
+          franjas a 8, entre {{gaussSimpsonRatio}}.
+    - text:
+        en: 4 times smaller
+        es: 4 veces menor
+      feedback:
+        en: >-
+          That is the midpoint and trapezoid rules' factor. Simpson's blend cancels their $h^2$ terms, and what is left
+          goes as $h^4$: a factor of 16.
+        es: >-
+          Ese es el factor de las reglas del punto medio y del trapecio. La mezcla de Simpson cancela sus términos en
+          $h^2$, y lo que queda va como $h^4$: un factor de 16.
+    - text:
+        en: 2 times smaller
+        es: 2 veces menor
+      feedback:
+        en: >-
+          A factor of 2 is for first-order rules. Simpson's rule is fourth order: doubling $n$ divides its error by 16.
+        es: >-
+          Un factor de 2 es para las reglas de primer orden. La de Simpson es de cuarto orden: duplicar $n$ divide su
+          error entre 16.
+    - text:
+        en: 256 times smaller
+        es: 256 veces menor
+      feedback:
+        en: >-
+          That would be order 8. The parabolas cancel the $h^2$ term but not the $h^4$ one: doubling $n$ divides the
+          error by $2^4 = 16$.
+        es: >-
+          Eso sería orden 8. Las parábolas cancelan el término en $h^2$, pero no el de $h^4$: duplicar $n$ divide el
+          error entre $2^4 = 16$.
+
+- id: riemann-simpson-cubic
+  kind: concept
+  type: truefalse
+  prompt:
+    en: With enough strips, four say, Simpson's rule gives the exact integral of $x^4$ on $[0, 1]$.
+    es: Con suficientes franjas, cuatro por ejemplo, la regla de Simpson da la integral exacta de $x^4$ en $[0, 1]$.
+  answer: false
+  correct:
+    en: >-
+      Right. For $x^4$, $f'''(x) = 24x$, so $f'''(1) - f'''(0) = 24$ and the error is about $-\frac{h^4}{2880} \cdot 24$:
+      tiny for small $h$, but never zero. Simpson's rule is exact only up to degree 3.
+    es: >-
+      Correcto. Para $x^4$, $f'''(x) = 24x$, así que $f'''(1) - f'''(0) = 24$ y el error es cerca de
+      $-\frac{h^4}{2880} \cdot 24$: diminuto para $h$ pequeño, pero nunca cero. La regla de Simpson es exacta solo hasta
+      grado 3.
+  incorrect:
+    en: >-
+      The leftover after the parabola is no longer odd about the middle of a strip: for $x^4$, $f'''(1) - f'''(0) = 24$,
+      and the error is about $-\frac{h^4}{2880} \cdot 24$. It shrinks fast, but no number of strips makes it zero.
+    es: >-
+      Lo que sobra después de la parábola ya no es impar respecto al punto medio de la franja: para $x^4$,
+      $f'''(1) - f'''(0) = 24$, y el error es cerca de $-\frac{h^4}{2880} \cdot 24$. Se achica rápido, pero ningún
+      número de franjas lo vuelve cero.
+
+# --- Lesson 5: the laboratory -------------------------------------------------------------------------------
+
+- id: lab-riemann-leftright
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 1: with 16 strips, the left sum of $x^2$ falls short of $\frac{8}{3}$. What will the
+      right sum with 16 strips do?
+    es: >-
+      Antes de hacer el experimento 1: con 16 franjas, la suma por la izquierda de $x^2$ se queda corta respecto a
+      $\frac{8}{3}$. ¿Qué hará la suma por la derecha con 16 franjas?
+  options:
+    - text:
+        en: Overshoot by about the same amount
+        es: Pasarse por más o menos la misma cantidad
+      correct: true
+      feedback:
+        en: >-
+          Right. Their leading terms are $\pm\frac{h}{2}[f(b) - f(a)]$, equal and opposite. Run it to see how close
+          they are, and what their average gives.
+        es: >-
+          Correcto. Sus términos principales son $\pm\frac{h}{2}[f(b) - f(a)]$, iguales y opuestos. Ejecútalo para ver
+          qué tan cerca están y qué da su promedio.
+    - text:
+        en: Fall short by about the same amount
+        es: Quedarse corta por más o menos la misma cantidad
+      feedback:
+        en: >-
+          On a rising curve the right end of each strip is its highest point, so every right rectangle pokes above the
+          curve. Run it and compare the signs of the two errors.
+        es: >-
+          En una curva creciente el extremo derecho de cada franja es su punto más alto, así que cada rectángulo de la
+          derecha sobresale de la curva. Ejecútalo y compara los signos de los dos errores.
+    - text:
+        en: Give $\frac{8}{3}$ exactly
+        es: Dar $\frac{8}{3}$ exactamente
+      feedback:
+        en: >-
+          The right sum is no better than the left one; it errs the other way. Run it and look at the table's error.
+        es: >-
+          La suma por la derecha no es mejor que la de la izquierda; se equivoca hacia el otro lado. Ejecútalo y mira
+          el error en la tabla.
+    - text:
+        en: Overshoot by about twice as much
+        es: Pasarse por más o menos el doble
+      feedback:
+        en: >-
+          A factor of 2 relates the trapezoid and midpoint rules. The left and right sums' leading terms have the same
+          size: run it and compare.
+        es: >-
+          Un factor de 2 relaciona las reglas del trapecio y del punto medio. Los términos principales de las sumas por
+          la izquierda y por la derecha tienen el mismo tamaño: ejecútalo y compara.
+
+- id: lab-riemann-midtrap
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 2: on $e^{-x^2}$ with 8 strips, how will the midpoint rule's error compare with the
+      trapezoid rule's?
+    es: >-
+      Antes de hacer el experimento 2: sobre $e^{-x^2}$ con 8 franjas, ¿cómo se comparará el error de la regla del punto
+      medio con el de la regla del trapecio?
+  options:
+    - text:
+        en: About half the size, with the opposite sign
+        es: Cerca de la mitad de grande, con el signo opuesto
+      correct: true
+      feedback:
+        en: >-
+          Right. $E^T \approx -2\,E^M$ whatever the function, as long as it is smooth. Run it and divide the two errors
+          in the table.
+        es: >-
+          Correcto. $E^T \approx -2\,E^M$ sea cual sea la función, mientras sea suave. Ejecútalo y divide los dos
+          errores de la tabla.
+    - text:
+        en: About the same size and sign
+        es: Cerca del mismo tamaño y el mismo signo
+      feedback:
+        en: >-
+          On each strip the chord and the midpoint tangent lie on opposite sides of the curve, so the two errors have
+          opposite signs. Run it and compare.
+        es: >-
+          En cada franja la cuerda y la tangente del punto medio quedan a lados opuestos de la curva, así que los dos
+          errores tienen signos opuestos. Ejecútalo y compara.
+    - text:
+        en: About twice the size, with the opposite sign
+        es: Cerca del doble de grande, con el signo opuesto
+      feedback:
+        en: >-
+          The signs are right, the sizes the other way round: the trapezoid misses by $\frac{1}{12} f'' h^3$ per strip
+          and the midpoint by $\frac{1}{24} f'' h^3$. Run it and compare.
+        es: >-
+          Los signos están bien; los tamaños, al revés: el trapecio pierde $\frac{1}{12} f'' h^3$ por franja y el punto
+          medio $\frac{1}{24} f'' h^3$. Ejecútalo y compara.
+    - text:
+        en: Zero, because the curve bends both ways and the errors cancel
+        es: Cero, porque la curva se dobla en los dos sentidos y los errores se cancelan
+      feedback:
+        en: >-
+          The errors of the strips partly cancel, but not exactly. What is left is set by $f'(2) - f'(0)$, which is not
+          zero. Run it and look at the table.
+        es: >-
+          Los errores de las franjas se cancelan en parte, pero no del todo. Lo que queda lo fija $f'(2) - f'(0)$, que
+          no es cero. Ejecútalo y mira la tabla.
+
+- id: lab-riemann-doubling
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 3: the left sum is a first-order rule. From 32 strips to 64, its error will be divided
+      by about:
+    es: >-
+      Antes de hacer el experimento 3: la suma por la izquierda es una regla de primer orden. De 32 franjas a 64, su
+      error se dividirá aproximadamente entre:
+  options:
+    - text:
+        en: '2'
+        es: '2'
+      correct: true
+      feedback:
+        en: >-
+          Right. Order 1 means $E \approx C/n$: doubling $n$ halves it. Run it and read the two errors, then try the
+          other rules.
+        es: >-
+          Correcto. Orden 1 significa $E \approx C/n$: duplicar $n$ lo reduce a la mitad. Ejecútalo y lee los dos
+          errores; luego prueba las otras reglas.
+    - text:
+        en: '4'
+        es: '4'
+      feedback:
+        en: >-
+          A factor of 4 is for second-order rules, like the midpoint rule. The left sum's error goes as $1/n$. Run it
+          and compare.
+        es: >-
+          Un factor de 4 es para las reglas de segundo orden, como la del punto medio. El error de la suma por la
+          izquierda va como $1/n$. Ejecútalo y compara.
+    - text:
+        en: '16'
+        es: '16'
+      feedback:
+        en: >-
+          A factor of 16 is for fourth-order rules, like Simpson's. The left sum is first order: run it and compare.
+        es: >-
+          Un factor de 16 es para las reglas de cuarto orden, como la de Simpson. La suma por la izquierda es de primer
+          orden: ejecútalo y compara.
+    - text:
+        en: '1: it will not change'
+        es: '1: no cambiará'
+      feedback:
+        en: >-
+          Thinner strips always help a rule that converges. The question is how much: for order 1, by a factor of 2.
+          Run it and see.
+        es: >-
+          Las franjas más delgadas siempre ayudan a una regla que converge. La pregunta es cuánto: para orden 1, un
+          factor de 2. Ejecútalo y míralo.
+
+- id: lab-riemann-cubic
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 4: what error will Simpson's rule make on $x^3 - 3x$ from 0 to 2, with 2 strips?
+    es: >-
+      Antes de hacer el experimento 4: ¿qué error cometerá la regla de Simpson sobre $x^3 - 3x$ de 0 a 2, con 2
+      franjas?
+  options:
+    - text:
+        en: None
+        es: Ninguno
+      correct: true
+      feedback:
+        en: >-
+          Right. Simpson's rule is exact for every cubic, with any number of strips. Run it, then switch to the midpoint
+          rule to see what two strips cost without parabolas.
+        es: >-
+          Correcto. La regla de Simpson es exacta para toda cúbica, con cualquier número de franjas. Ejecútalo y luego
+          cambia a la regla del punto medio para ver lo que cuestan dos franjas sin parábolas.
+    - text:
+        en: A large one, because 2 strips are too few
+        es: Uno grande, porque 2 franjas son muy pocas
+      feedback:
+        en: >-
+          Few strips are a problem for most functions, but not for a cubic under Simpson's rule: the part a parabola
+          misses adds nothing to the area. Run it and see.
+        es: >-
+          Pocas franjas son un problema para la mayoría de las funciones, pero no para una cúbica con la regla de
+          Simpson: la parte que la parábola no capta no suma nada al área. Ejecútalo y míralo.
+    - text:
+        en: A sixteenth of the midpoint rule's
+        es: Un dieciseisavo del de la regla del punto medio
+      feedback:
+        en: >-
+          The factor 16 relates Simpson's errors at $n$ and $2n$, not Simpson's to the midpoint's. For a cubic the
+          error is not small but zero. Run it and see.
+        es: >-
+          El factor 16 relaciona los errores de Simpson con $n$ y $2n$, no el de Simpson con el del punto medio. Para
+          una cúbica el error no es pequeño: es cero. Ejecútalo y míralo.
+    - text:
+        en: The same as the trapezoid rule's
+        es: El mismo que el de la regla del trapecio
+      feedback:
+        en: >-
+          Simpson's rule blends the midpoint and trapezoid rules so that their errors cancel. For a cubic they cancel
+          completely. Run it and see.
+        es: >-
+          La regla de Simpson mezcla las del punto medio y del trapecio para que sus errores se cancelen. Para una
+          cúbica se cancelan por completo. Ejecútalo y míralo.
+
+- id: lab-riemann-ends
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 5: for $\sin x$ on $[0, \pi]$, from 8 strips to 16, the left sum's error will be
+      divided by about:
+    es: >-
+      Antes de hacer el experimento 5: para $\operatorname{sen} x$ en $[0, \pi]$, de 8 franjas a 16, el error de la
+      suma por la izquierda se dividirá aproximadamente entre:
+  options:
+    - text:
+        en: 4, because $f(a) = f(b)$
+        es: 4, porque $f(a) = f(b)$
+      correct: true
+      feedback:
+        en: >-
+          Right. The first-order term $\frac{h}{2}[f(b) - f(a)]$ is zero, and the next term goes as $h^2$. Run it and
+          read the measured order.
+        es: >-
+          Correcto. El término de primer orden $\frac{h}{2}[f(b) - f(a)]$ es cero, y el siguiente va como $h^2$.
+          Ejecútalo y lee el orden medido.
+    - text:
+        en: 2, as for any left sum
+        es: 2, como para cualquier suma por la izquierda
+      feedback:
+        en: >-
+          That is what the first-order term would give. Here it is $\frac{h}{2}[\sin \pi - \sin 0] = 0$. Run it and read
+          the measured order.
+        es: >-
+          Eso es lo que daría el término de primer orden. Aquí vale $\frac{h}{2}[\operatorname{sen} \pi -
+          \operatorname{sen} 0] = 0$. Ejecútalo y lee el orden medido.
+    - text:
+        en: '16'
+        es: '16'
+      feedback:
+        en: >-
+          A factor of 16 would need the $h^2$ term to vanish too. It does not: the left sum equals the trapezoid rule
+          here, of order 2. Run it and see.
+        es: >-
+          Un factor de 16 requeriría que también se anulara el término en $h^2$. No se anula: aquí la suma por la
+          izquierda es igual a la regla del trapecio, de orden 2. Ejecútalo y míralo.
+    - text:
+        en: It will not fall, since the leading term is zero
+        es: No bajará, porque el término principal es cero
+      feedback:
+        en: >-
+          A zero leading term does not stop the error; the next term takes over, and it still falls, faster. Run it
+          and see.
+        es: >-
+          Que el término principal sea cero no detiene el error; toma el mando el término siguiente, que también baja,
+          y más rápido. Ejecútalo y míralo.
+
+- id: lab-riemann-sqrt
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 6: $\sqrt{x}$ rises vertically at $x = 0$. From 32 strips to 64, Simpson's error on it
+      from 0 to 1 will be divided by about:
+    es: >-
+      Antes de hacer el experimento 6: $\sqrt{x}$ sube en vertical en $x = 0$. De 32 franjas a 64, el error de Simpson
+      sobre ella de 0 a 1 se dividirá aproximadamente entre:
+  options:
+    - text:
+        en: Much less than 16
+        es: Mucho menos que 16
+      correct: true
+      feedback:
+        en: >-
+          Right. The order 4 of Simpson's rule assumes a smooth function, and $\sqrt{x}$ is not smooth at 0. Run it and
+          read the measured order.
+        es: >-
+          Correcto. El orden 4 de la regla de Simpson supone una función suave, y $\sqrt{x}$ no es suave en 0. Ejecútalo
+          y lee el orden medido.
+    - text:
+        en: '16, as always for Simpson'
+        es: '16, como siempre con Simpson'
+      feedback:
+        en: >-
+          The factor 16 comes from a leading term that needs $f'''$ at the ends, and at 0 it is infinite. Run it and
+          read the measured order.
+        es: >-
+          El factor 16 sale de un término principal que necesita $f'''$ en los extremos, y en 0 es infinito. Ejecútalo
+          y lee el orden medido.
+    - text:
+        en: More than 16
+        es: Más que 16
+      feedback:
+        en: >-
+          An infinite slope makes the curve harder to follow, not easier. Run it and read the measured order.
+        es: >-
+          Una pendiente infinita hace la curva más difícil de seguir, no más fácil. Ejecútalo y lee el orden medido.
+    - text:
+        en: 1, because the rule fails completely
+        es: 1, porque la regla falla por completo
+      feedback:
+        en: >-
+          The sums still converge: $\sqrt{x}$ is continuous, so the error still falls. Only its rate changes. Run it and
+          see.
+        es: >-
+          Las sumas siguen convergiendo: $\sqrt{x}$ es continua, así que el error sigue bajando. Solo cambia su
+          rapidez. Ejecútalo y míralo.
+
+# --- Final assessment ---------------------------------------------------------------------------------------
+
+- id: riemann-final-left
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the left sum of $f(x) = 1/x$ on $[1, 3]$ with $n = 4$ strips? Give four decimals.
+    es: ¿Cuál es la suma por la izquierda de $f(x) = 1/x$ en $[1, 3]$ con $n = 4$ franjas? Da cuatro decimales.
+  answer: finalLeft
+  correct:
+    en: >-
+      Right. $h = 0.5$ and the left ends are $1$, $1.5$, $2$ and $2.5$:
+      $L_4 = 0.5\,(1 + \tfrac{2}{3} + \tfrac{1}{2} + \tfrac{2}{5}) =$ {{finalLeft}}. Since $1/x$ falls, the left sum
+      overshoots $\ln 3 \approx 1.0986$.
+    es: >-
+      Correcto. $h = 0{,}5$ y los extremos izquierdos son $1$, $1{,}5$, $2$ y $2{,}5$:
+      $L_4 = 0{,}5\,(1 + \tfrac{2}{3} + \tfrac{1}{2} + \tfrac{2}{5}) =$ {{finalLeft}}. Como $1/x$ decrece, la suma por
+      la izquierda se pasa de $\ln 3 \approx 1{,}0986$.
+  mistakes:
+    - answer: finalLeftRightMistake
+      feedback:
+        en: >-
+          That is the right sum, from $x = 1.5$ to $x = 3$. The left sum starts at $x_0 = 1$ and stops at
+          $x_3 = 2.5$.
+        es: >-
+          Esa es la suma por la derecha, de $x = 1{,}5$ a $x = 3$. La suma por la izquierda empieza en $x_0 = 1$ y
+          termina en $x_3 = 2{,}5$.
+    - answer: finalLeftNoWidthMistake
+      feedback:
+        en: That adds the heights without multiplying by the width $h = 0.5$.
+        es: Eso suma las alturas sin multiplicar por el ancho $h = 0{,}5$.
+  hint:
+    en: The width is $h = (3 - 1)/4 = 0.5$.
+    es: El ancho es $h = (3 - 1)/4 = 0{,}5$.
+  solution:
+    en: $L_4 = 0.5\,[f(1) + f(1.5) + f(2) + f(2.5)] = 0.5\,(1 + 0.6667 + 0.5 + 0.4) =$ {{finalLeft}}.
+    es: $L_4 = 0{,}5\,[f(1) + f(1{,}5) + f(2) + f(2{,}5)] = 0{,}5\,(1 + 0{,}6667 + 0{,}5 + 0{,}4) =$ {{finalLeft}}.
+
+- id: riemann-final-trap
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: What does the trapezoid rule give for $\int_0^3 x^2\,dx$ with $n = 3$ strips?
+    es: ¿Qué da la regla del trapecio para $\int_0^3 x^2\,dx$ con $n = 3$ franjas?
+  answer: finalTrap
+  correct:
+    en: >-
+      Right. $h = 1$ and the nodes are $0$, $1$, $2$ and $3$: $T_3 = 1 \times (\tfrac12 \cdot 0 + 1 + 4 + \tfrac12 \cdot 9) =$
+      {{finalTrap}}. The exact integral is 9; the trapezoid rule overshoots, as it does on every curve that bends
+      upward.
+    es: >-
+      Correcto. $h = 1$ y los nodos son $0$, $1$, $2$ y $3$:
+      $T_3 = 1 \times (\tfrac12 \cdot 0 + 1 + 4 + \tfrac12 \cdot 9) =$ {{finalTrap}}. La integral exacta es 9; la regla
+      del trapecio se pasa, como en toda curva que se curva hacia arriba.
+  mistakes:
+    - answer: finalTrapNoHalvesMistake
+      feedback:
+        en: >-
+          That gives the two end heights full weight. Each end belongs to one strip only, so it counts half:
+          $\tfrac12 f(x_0)$ and $\tfrac12 f(x_n)$.
+        es: >-
+          Eso les da peso completo a las dos alturas de los extremos. Cada extremo pertenece a una sola franja, así que
+          cuenta la mitad: $\tfrac12 f(x_0)$ y $\tfrac12 f(x_n)$.
+    - answer: finalTrapLeftMistake
+      feedback:
+        en: >-
+          That is the left sum, $0 + 1 + 4$. The trapezoid rule averages the left and right sums, $(5 + 14)/2$.
+        es: >-
+          Esa es la suma por la izquierda, $0 + 1 + 4$. La regla del trapecio promedia las sumas por la izquierda y por
+          la derecha, $(5 + 14)/2$.
+  hint:
+    en: $T_n = h\,[\tfrac12 f(x_0) + f(x_1) + \dots + \tfrac12 f(x_n)]$, with $h = 1$.
+    es: $T_n = h\,[\tfrac12 f(x_0) + f(x_1) + \dots + \tfrac12 f(x_n)]$, con $h = 1$.
+  solution:
+    en: $T_3 = \tfrac12 \cdot 0 + 1 + 4 + \tfrac12 \cdot 9 =$ {{finalTrap}}.
+    es: $T_3 = \tfrac12 \cdot 0 + 1 + 4 + \tfrac12 \cdot 9 =$ {{finalTrap}}.
+
+- id: riemann-final-convex
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: For $f(x) = e^x$ on $[0, 1]$, with the same $n$, which ordering is right?
+    es: Para $f(x) = e^x$ en $[0, 1]$, con el mismo $n$, ¿qué orden es el correcto?
+  options:
+    - text:
+        en: $M_n < I < T_n$
+        es: $M_n < I < T_n$
+      correct: true
+      feedback:
+        en: >-
+          Right. $e^x$ bends upward, $f'' > 0$: its chords lie above it, so the trapezoids overshoot, and its tangents
+          below it, so the midpoint rectangles fall short.
+        es: >-
+          Correcto. $e^x$ se curva hacia arriba, $f'' > 0$: sus cuerdas quedan por encima, así que los trapecios se
+          pasan, y sus tangentes por debajo, así que los rectángulos del punto medio se quedan cortos.
+    - text:
+        en: $T_n < I < M_n$
+        es: $T_n < I < M_n$
+      feedback:
+        en: >-
+          That is the order for a curve that bends downward. $e^x$ bends upward: every chord lies above the curve.
+        es: >-
+          Ese es el orden para una curva que se curva hacia abajo. $e^x$ se curva hacia arriba: cada cuerda queda por
+          encima de la curva.
+    - text:
+        en: $I < M_n < T_n$
+        es: $I < M_n < T_n$
+      feedback:
+        en: >-
+          The two rules err in opposite directions, so the integral lies between them. Here the midpoint sum falls
+          short.
+        es: >-
+          Las dos reglas se equivocan en sentidos opuestos, así que la integral queda entre ellas. Aquí la suma del
+          punto medio se queda corta.
+    - text:
+        en: $M_n = I = T_n$, for $n$ large enough
+        es: $M_n = I = T_n$, para $n$ suficientemente grande
+      feedback:
+        en: >-
+          Their errors shrink as $1/n^2$ but never vanish for a curve that bends: no finite $n$ makes them exact.
+        es: >-
+          Sus errores se achican como $1/n^2$ pero nunca desaparecen para una curva que se dobla: ningún $n$ finito las
+          vuelve exactas.
+
+- id: riemann-final-order
+  final: true
+  kind: problem
+  type: choice
+  prompt:
+    en: >-
+      A rule makes an error of $1.6 \times 10^{-3}$ with 10 strips and $1.0 \times 10^{-4}$ with 20. What is its order?
+    es: >-
+      Una regla comete un error de $1{,}6 \times 10^{-3}$ con 10 franjas y de $1{,}0 \times 10^{-4}$ con 20. ¿Cuál es
+      su orden?
+  options:
+    - text:
+        en: '4'
+        es: '4'
+      correct: true
+      feedback:
+        en: >-
+          Right. The ratio is 16, so $p = \log_2 16 = 4$: the order of Simpson's rule. On a log-log plot its line has
+          slope $-4$.
+        es: >-
+          Correcto. La razón es 16, así que $p = \log_2 16 = 4$: el orden de la regla de Simpson. En una gráfica log-log
+          su recta tiene pendiente $-4$.
+    - text:
+        en: '16'
+        es: '16'
+      feedback:
+        en: >-
+          16 is the ratio of the errors, $2^p$. The order is its logarithm in base 2: $p = 4$.
+        es: >-
+          16 es la razón de los errores, $2^p$. El orden es su logaritmo en base 2: $p = 4$.
+    - text:
+        en: '2'
+        es: '2'
+      feedback:
+        en: >-
+          Order 2 would divide the error by 4 when $n$ doubles. Here it is divided by 16, so $p = 4$.
+        es: >-
+          Orden 2 dividiría el error entre 4 al duplicar $n$. Aquí se divide entre 16, así que $p = 4$.
+    - text:
+        en: '8'
+        es: '8'
+      feedback:
+        en: >-
+          $\log_2 16$ is 4, not 8: $2^4 = 16$. The rule is fourth order.
+        es: >-
+          $\log_2 16$ es 4, no 8: $2^4 = 16$. La regla es de cuarto orden.
+
+- id: riemann-final-cost
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A second-order rule makes an error of $4 \times 10^{-4}$ with 50 strips. About how many strips does it need for
+      an error of $10^{-6}$?
+    es: >-
+      Una regla de segundo orden comete un error de $4 \times 10^{-4}$ con 50 franjas. ¿Cuántas franjas necesita,
+      aproximadamente, para un error de $10^{-6}$?
+  answer: finalCost
+  correct:
+    en: >-
+      Right. The error must fall by a factor of 400, and it goes as $1/n^2$, so $n$ must grow by $\sqrt{400} = 20$:
+      $50 \times 20 =$ {{finalCost}} strips.
+    es: >-
+      Correcto. El error debe bajar en un factor de 400, y va como $1/n^2$, así que $n$ debe crecer en
+      $\sqrt{400} = 20$: $50 \times 20 =$ {{finalCost}} franjas.
+  mistakes:
+    - answer: finalCostFirstMistake
+      feedback:
+        en: >-
+          That multiplies $n$ by 400, as a first-order rule would need. For order 2, a factor of 20 in $n$ gives a factor
+          of $20^2 = 400$ in the error.
+        es: >-
+          Eso multiplica $n$ por 400, como lo necesitaría una regla de primer orden. Para orden 2, un factor de 20 en
+          $n$ da un factor de $20^2 = 400$ en el error.
+    - answer: finalCostFourthMistake
+      feedback:
+        en: >-
+          That takes the fourth root of 400, as for a fourth-order rule. For order 2 take the square root:
+          $\sqrt{400} = 20$.
+        es: >-
+          Eso toma la raíz cuarta de 400, como para una regla de cuarto orden. Para orden 2 se toma la raíz cuadrada:
+          $\sqrt{400} = 20$.
+  hint:
+    en: The error goes as $C/n^2$. By what factor must it fall?
+    es: El error va como $C/n^2$. ¿En qué factor debe bajar?
+  solution:
+    en: $(n/50)^2 = 4 \times 10^{-4} / 10^{-6} = 400$, so $n = 50\sqrt{400} =$ {{finalCost}}.
+    es: $(n/50)^2 = 4 \times 10^{-4} / 10^{-6} = 400$, así que $n = 50\sqrt{400} =$ {{finalCost}}.
+
+- id: riemann-final-work
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A force is measured every meter along a 4 m path: $F = 2$, $3$, $4$, $3$ and $1$ N at $x = 0$, $1$, $2$, $3$ and
+      $4$ m. Estimate the work it does, in joules, with the trapezoid rule.
+    es: >-
+      Se mide una fuerza cada metro a lo largo de un camino de 4 m: $F = 2$, $3$, $4$, $3$ y $1$ N en $x = 0$, $1$, $2$,
+      $3$ y $4$ m. Estima con la regla del trapecio el trabajo que realiza, en julios.
+  answer: finalWork
+  unit: J
+  correct:
+    en: >-
+      Right. $h = 1$ m, and the two end readings count half: $W \approx 1 \times (\tfrac12 \cdot 2 + 3 + 4 + 3 + \tfrac12 \cdot 1) =$
+      {{finalWork}} J. Measured data are integrated this way, strip by strip.
+    es: >-
+      Correcto. $h = 1$ m, y las dos lecturas de los extremos cuentan la mitad:
+      $W \approx 1 \times (\tfrac12 \cdot 2 + 3 + 4 + 3 + \tfrac12 \cdot 1) =$ {{finalWork}} J. Los datos medidos se
+      integran así, franja por franja.
+  mistakes:
+    - answer: finalWorkNoHalvesMistake
+      feedback:
+        en: >-
+          That adds all five readings with full weight. In the trapezoid rule the first and last count half, since each
+          belongs to one strip only.
+        es: >-
+          Eso suma las cinco lecturas con peso completo. En la regla del trapecio la primera y la última cuentan la
+          mitad, porque cada una pertenece a una sola franja.
+    - answer: finalWorkLeftMistake
+      feedback:
+        en: >-
+          That is the left sum, $2 + 3 + 4 + 3$, which ignores the last reading. The trapezoid rule uses all five, the
+          two ends at half weight.
+        es: >-
+          Esa es la suma por la izquierda, $2 + 3 + 4 + 3$, que ignora la última lectura. La regla del trapecio usa las
+          cinco, las dos de los extremos con la mitad del peso.
+  hint:
+    en: $W \approx h\,[\tfrac12 F_0 + F_1 + F_2 + F_3 + \tfrac12 F_4]$, with $h = 1$ m.
+    es: $W \approx h\,[\tfrac12 F_0 + F_1 + F_2 + F_3 + \tfrac12 F_4]$, con $h = 1$ m.
+  solution:
+    en: $W \approx 1 + 3 + 4 + 3 + 0.5 =$ {{finalWork}} J.
+    es: $W \approx 1 + 3 + 4 + 3 + 0{,}5 =$ {{finalWork}} J.
+
+- id: riemann-final-doubling
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: Doubling the number of strips always halves the error of a numerical integration rule.
+    es: Duplicar el número de franjas siempre reduce a la mitad el error de una regla de integración numérica.
+  answer: false
+  correct:
+    en: >-
+      Right. It divides the error by $2^p$, where $p$ is the rule's order: by 2 for the left and right sums, by 4 for
+      the midpoint and trapezoid rules, by 16 for Simpson's rule, and by less when $f$ is not smooth.
+    es: >-
+      Correcto. Divide el error entre $2^p$, donde $p$ es el orden de la regla: entre 2 para las sumas por la izquierda
+      y por la derecha, entre 4 para las reglas del punto medio y del trapecio, entre 16 para la de Simpson, y entre
+      menos cuando $f$ no es suave.
+  incorrect:
+    en: >-
+      Halving is only for first-order rules. Doubling $n$ divides an error of order $p$ by $2^p$: by 4 for the midpoint
+      and trapezoid rules and by 16 for Simpson's rule.
+    es: >-
+      Reducirse a la mitad es solo para las reglas de primer orden. Duplicar $n$ divide un error de orden $p$ entre
+      $2^p$: entre 4 para las reglas del punto medio y del trapecio, y entre 16 para la de Simpson.

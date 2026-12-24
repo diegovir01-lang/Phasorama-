@@ -104,6 +104,29 @@ export {
 } from "./pendulum";
 export { catalogue, isSimId, registry, type SimId } from "./registry";
 export {
+  DEFS as RIEMANN_DEFS,
+  evaluate as riemannEvaluate,
+  evaluations as riemannEvaluations,
+  FUNCTIONS as RIEMANN_FUNCTIONS,
+  isRounding as riemannIsRounding,
+  leadingError as riemannLeadingError,
+  measuredOrder as riemannMeasuredOrder,
+  middle as riemannMiddle,
+  node as riemannNode,
+  ORDER as RIEMANN_ORDER,
+  riemann,
+  riemannLayout,
+  ruleSum as riemannSum,
+  RULES as RIEMANN_RULES,
+  stagesFor as riemannStages,
+  stripHeight as riemannStripHeight,
+  TABLE_N as RIEMANN_TABLE_N,
+  type RiemannFunction,
+  type RiemannParams,
+  type RiemannScene,
+  type Rule as RiemannRule,
+} from "./riemann";
+export {
   attackRate,
   conserved as sirConserved,
   finalSusceptible,

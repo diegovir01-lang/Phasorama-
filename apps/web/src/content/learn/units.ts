@@ -832,6 +832,102 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["linear-systems-plane", "coupled-oscillators"],
   },
+  {
+    id: "riemann-sums",
+    slug: { en: "riemann-sums", es: "sumas-de-riemann" },
+    title: { en: "Riemann sums and numerical integration", es: "Sumas de Riemann e integración numérica" },
+    summary: {
+      en: "The area under a curve as a limit of sums of strips, the definite integral it defines, and the rules that compute it: left and right sums, the midpoint and trapezoid rules, and Simpson's rule, with how fast each one's error falls.",
+      es: "El área bajo una curva como límite de sumas de franjas, la integral definida que ese límite define y las reglas que la calculan: sumas por la izquierda y por la derecha, las reglas del punto medio y del trapecio, y la regla de Simpson, con la rapidez con que cae el error de cada una.",
+    },
+    intro: {
+      en: "A force that changes as it pushes, a speed that changes along the way, a density that changes through a body: to add up such a quantity, cut the interval into thin strips, treat it as constant on each, and add. The sum is an area made of rectangles, and as the strips get thinner it closes in on a single number, the definite integral. That limit is the definition; it is also an algorithm. Most integrals have no formula, and every computer that integrates does what this unit does: it chooses a height for each strip. How it chooses decides how fast the error falls, as 1/n, 1/n² or 1/n⁴, and so whether a thousand strips are needed or eight. The unit derives each rule and its error, and checks every prediction on a simulation that splits the strips and plots the error on logarithmic scales.",
+      es: "Una fuerza que cambia mientras empuja, una rapidez que cambia en el camino, una densidad que cambia dentro de un cuerpo: para sumar una magnitud así, se corta el intervalo en franjas delgadas, se la trata como constante en cada una y se suma. La suma es un área hecha de rectángulos y, a medida que las franjas se adelgazan, se acerca a un único número, la integral definida. Ese límite es la definición; también es un algoritmo. La mayoría de las integrales no tiene fórmula, y toda computadora que integra hace lo que hace esta unidad: elige una altura para cada franja. Cómo la elige decide la rapidez con que cae el error, como 1/n, 1/n² o 1/n⁴, y por lo tanto si hacen falta mil franjas u ocho. La unidad deduce cada regla y su error, y comprueba cada predicción en una simulación que divide las franjas y grafica el error en escalas logarítmicas.",
+    },
+    access: "pro",
+    sim: { id: "riemann", preset: "left", presets: ["left", "signed", "midpoint", "trapezoid", "work", "simpson", "cubic", "sine", "sqrt"] },
+    applications: [
+      {
+        en: "Physics and engineering: the work of a force measured at a few positions, the distance from a recorded speed, the charge from a measured current; data come as samples, and the trapezoid and Simpson rules turn them into totals.",
+        es: "La física y la ingeniería: el trabajo de una fuerza medida en unas pocas posiciones, la distancia a partir de una rapidez registrada, la carga a partir de una corriente medida; los datos llegan como muestras, y las reglas del trapecio y de Simpson los convierten en totales.",
+      },
+      {
+        en: "Probability and statistics: the area under the bell curve e^(−x²), which has no formula, is computed this way, and so are the tables and software that give normal probabilities.",
+        es: "La probabilidad y la estadística: el área bajo la campana e^(−x²), que no tiene fórmula, se calcula así, y así se calculan las tablas y los programas que dan probabilidades normales.",
+      },
+      {
+        en: "Medicine and pharmacology: the area under a drug's concentration curve, from blood samples at a few times, measures how much of the dose reached the body; it is computed with the trapezoid rule.",
+        es: "La medicina y la farmacología: el área bajo la curva de concentración de un fármaco, a partir de muestras de sangre en unos pocos instantes, mide cuánto de la dosis llegó al organismo; se calcula con la regla del trapecio.",
+      },
+    ],
+    objectives: [
+      { en: "Build left and right sums, and define the definite integral as their common limit, with area below the axis counted as negative.", es: "Construir sumas por la izquierda y por la derecha, y definir la integral definida como su límite común, con el área bajo el eje contada como negativa." },
+      { en: "Use the midpoint and trapezoid rules, and say from the shape of the curve whether each falls short or overshoots.", es: "Usar las reglas del punto medio y del trapecio, y decir por la forma de la curva si cada una se queda corta o se pasa." },
+      { en: "Predict how the error falls as n grows from its leading term, and measure a rule's order on a log-log plot.", es: "Predecir cómo cae el error a medida que crece n a partir de su término principal, y medir el orden de una regla en una gráfica log-log." },
+      { en: "Derive Simpson's rule from a parabola, see why it cancels the error of order h² and why it is exact for cubics.", es: "Deducir la regla de Simpson a partir de una parábola, ver por qué cancela el error de orden h² y por qué es exacta para las cúbicas." },
+      { en: "Test every prediction in a simulation that doubles the strips and plots each rule's error.", es: "Poner a prueba cada predicción en una simulación que duplica las franjas y grafica el error de cada regla." },
+    ],
+    prerequisites: {
+      units: ["derivative"],
+      concepts: [
+        { en: "Functions and their graphs, and sums written with Σ.", es: "Las funciones y sus gráficas, y las sumas escritas con Σ." },
+        { en: "Derivatives of polynomials, of sin x and of eˣ, for lessons 3 and 4.", es: "Las derivadas de los polinomios, de sen x y de eˣ, para las lecciones 3 y 4." },
+        { en: "Work as force times distance, for one example.", es: "El trabajo como fuerza por distancia, para un ejemplo." },
+      ],
+    },
+    lessons: [
+      {
+        id: "sums",
+        slug: { en: "area-as-a-limit-of-sums", es: "el-area-como-limite-de-sumas" },
+        title: { en: "Area as a limit of sums", es: "El área como límite de sumas" },
+        summary: { en: "Why add up strips, left and right sums, the definite integral as their limit, and area below the axis.", es: "Por qué sumar franjas, las sumas por la izquierda y por la derecha, la integral definida como su límite y el área bajo el eje." },
+        kind: "concepts",
+        minutes: 20,
+        preview: true,
+      },
+      {
+        id: "midpoint",
+        slug: { en: "midpoints-and-trapezoids", es: "puntos-medios-y-trapecios" },
+        title: { en: "Midpoints and trapezoids", es: "Puntos medios y trapecios" },
+        summary: { en: "Two better heights for each strip, why both errors shrink as 1/n², and which one falls short for a given curve.", es: "Dos alturas mejores para cada franja, por qué ambos errores se achican como 1/n² y cuál se queda corta para una curva dada." },
+        kind: "derivation",
+        minutes: 20,
+      },
+      {
+        id: "errors",
+        slug: { en: "how-fast-the-error-falls", es: "que-tan-rapido-cae-el-error" },
+        title: { en: "How fast the error falls", es: "Qué tan rápido cae el error" },
+        summary: { en: "The leading term of each rule's error, the order of a rule, and how to read and measure it on a log-log plot.", es: "El término principal del error de cada regla, el orden de una regla y cómo leerlo y medirlo en una gráfica log-log." },
+        kind: "analysis",
+        minutes: 20,
+      },
+      {
+        id: "simpson",
+        slug: { en: "simpsons-rule", es: "la-regla-de-simpson" },
+        title: { en: "Simpson's rule", es: "La regla de Simpson" },
+        summary: { en: "A parabola on each strip, the weights 1, 4, 1, an error that falls as 1/n⁴, and why cubics come out exact.", es: "Una parábola en cada franja, los pesos 1, 4, 1, un error que cae como 1/n⁴ y por qué las cúbicas salen exactas." },
+        kind: "derivation",
+        minutes: 20,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: left against right, midpoint against trapezoid, doubling n, a cubic, equal ends and an infinite slope.", es: "Seis experimentos: izquierda contra derecha, punto medio contra trapecio, duplicar n, una cúbica, extremos iguales y una pendiente infinita." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["work", "simple-pendulum", "taylor-polynomials"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

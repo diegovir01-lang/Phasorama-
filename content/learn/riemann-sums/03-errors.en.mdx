@@ -1,0 +1,81 @@
+{/* Riemann sums and numerical integration, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The leading term of each error">
+
+Lesson 2 found what each rule misses on one strip. Adding those misses over the whole interval turns them into a formula for the total error, written $E_n = I - S_n$: positive when the sum falls short, negative when it overshoots. Start with the left sum. On the strip from $x_i$ to $x_{i+1}$ the curve is close to its tangent line, $f(x) \approx f(x_i) + f'(x_i)\,(x - x_i)$, and the triangle between that line and the level top has area $\tfrac{1}{2} f'(x_i)\,h^2$:
+
+$$
+E_n \approx \frac{h}{2} \sum_{i=0}^{n-1} f'(x_i)\,h .
+$$
+
+The sum on the right is itself a left sum, for $f'$, and it is close to the area under $f'$. That area is the total change of $f$: each strip adds $f'(x_i)\,h \approx f(x_{i+1}) - f(x_i)$, and in the total every inner value cancels, leaving $f(b) - f(a)$. The same steps work for every rule, and give each error's **leading term**:
+
+$$
+\begin{aligned}
+E_n^{L} &\approx \frac{h}{2}\,\big[f(b) - f(a)\big] , \\
+E_n^{R} &\approx -\frac{h}{2}\,\big[f(b) - f(a)\big] , \\[4pt]
+E_n^{M} &\approx \frac{h^2}{24}\,\big[f'(b) - f'(a)\big] , \\
+E_n^{T} &\approx -\frac{h^2}{12}\,\big[f'(b) - f'(a)\big] .
+\end{aligned}
+$$
+
+For $x^2$ on $[0, 2]$, with $h = 2/n$, the left sum's term is $\frac{h}{2} \cdot 4 = \frac{4}{n}$, the main part of the exact $\frac{4}{n} - \frac{4}{3n^2}$ of lesson 1; the midpoint's is $\frac{h^2}{24} \cdot 4 = \frac{2}{3n^2}$, which is exact. The terms are worth knowing because they need only the values of $f$ and $f'$ at the two ends, not the integral, and they are good once the strips are thin.
+
+<KnowledgeCheck id="riemann-lead-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Order: how many strips it takes">
+
+<WorkedExample title="The work of a force that weakens">
+
+A force $F(x) = 4/x^2$, in newtons, pushes an object from $x = 1$ to $x = 4$ meters. The work is $W = \int_1^4 4/x^2\,dx = 3$ joules. Take $n = 30$ strips, so $h = 0.1$.
+
+1. The force falls, from $F(1) = 4$ to $F(4) = 0.25$, so the left sum overshoots. Its leading term predicts $E \approx 0.05 \times (0.25 - 4) =$ <Value of="workLead30" />; the true error is <Value of="workError30" />.
+2. $F'(x) = -8/x^3$, so $F'(1) = -8$ and $F'(4) = -0.125$. The midpoint rule's term predicts $E \approx \frac{0.01}{24} \times 7.875 =$ <Value of="workMidLead30" />, and its true error is <Value of="workMidError30" />.
+3. With the same 30 strips, the midpoint rule is about sixty times closer, and its prediction is right to the first two digits.
+
+</WorkedExample>
+
+Every leading term has the form $E_n \approx C\,h^p$, with a constant $C$ that depends on $f$ and a power $p$ that depends only on the rule: $p = 1$ for the left and right sums, $p = 2$ for the midpoint and trapezoid rules. That power is the rule's **order**. Since $h = (b - a)/n$, the error is also $C'/n^p$, and doubling $n$ divides it by $2^p$: by 2 for a first-order rule, by 4 for a second-order one.
+
+<KnowledgeCheck id="riemann-order-check" />
+
+The order decides the cost. To bring the error on $\int_0^2 e^{-x^2}\,dx$ below $10^{-6}$, the left sum needs about <Value of="nLeft" /> strips, the midpoint rule <Value of="nMid" /> and the trapezoid rule <Value of="nTrap" />. Halving $h$ halves the error of a first-order rule but quarters that of a second-order one, and the gap widens with every halving.
+
+</ConceptSection>
+
+<ConceptSection title="Reading the order on a log-log plot">
+
+Take logarithms of $E_n \approx C'/n^p$:
+
+$$
+\log |E_n| \approx \log |C'| - p \,\log n .
+$$
+
+Plotted against $\log n$, $\log |E_n|$ falls along a straight line of slope $-p$. That is what the lower plot of the simulation shows: its axes are $n$ and $|E_n|$ on logarithmic scales, so each rule's points line up, and the steeper the line, the higher the order. Two runs are enough to measure it. From $n$ strips and from $2n$,
+
+$$
+p \approx \log_2 \frac{E_n}{E_{2n}} = \frac{\ln (E_n / E_{2n})}{\ln 2} .
+$$
+
+<Figure id="riemann-loglog" caption="The errors of the left sum, the midpoint rule and Simpson's rule for the force 4/x² from 1 to 4, against n from 1 to 256, both on logarithmic scales. Each rule's points fall on a line, of slope −1 for the left sum, −2 for the midpoint rule and −4 for Simpson's rule, which lesson 4 derives: with 256 strips, Simpson's error is below 10⁻⁹." />
+
+The formula assumes the leading term is in charge, which needs thin enough strips; for wide ones the points curve before they settle on their line. It also needs $f$ to be smooth: the derivation used $f'$, and for the midpoint and trapezoid rules $f''$, at every point of the interval. Two experiments of the laboratory test what happens when those conditions fail: one where $f(b) = f(a)$, so the left sum's leading term vanishes, and one where $f'$ is infinite at an end.
+
+<Simulation preset="work" />
+
+In <Preset name="work" />, the left sums of the force $4/x^2$ run up to 64 strips. The blue line falls with slope close to $-1$; the gray line just below it is the right sum, and the steeper ones are the midpoint, trapezoid and Simpson rules.
+
+<KnowledgeCheck id="riemann-work-predict" />
+
+</ConceptSection>
+
+<Summary>
+
+- The error $E_n = I - S_n$ has a leading term that needs only $f$ or $f'$ at the ends: $\pm\frac{h}{2}[f(b) - f(a)]$ for the left and right sums, $\frac{h^2}{24}[f'(b) - f'(a)]$ for the midpoint rule and $-\frac{h^2}{12}[f'(b) - f'(a)]$ for the trapezoid rule.
+- The terms come from adding the strips' errors; the sum telescopes to the change of $f$ or $f'$ across the interval.
+- A rule of order $p$ has $E_n \approx C/n^p$: doubling $n$ divides the error by $2^p$. The left and right sums have order 1, the midpoint and trapezoid rules order 2.
+- On a log-log plot the error falls along a line of slope $-p$, and $p \approx \log_2 (E_n / E_{2n})$ measures it from two runs.
+
+</Summary>

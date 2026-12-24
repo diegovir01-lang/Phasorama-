@@ -1,0 +1,124 @@
+{/* Riemann sums and numerical integration, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Adding up something that changes">
+
+A constant force $F$ that pushes an object a distance $d$ along its line does work $W = F\,d$. On a graph of force against position, that product is the area of a rectangle, of height $F$ and width $d$. Most forces change as they push, though: a spring pulls harder the more it is stretched, and the attraction between two charges weakens with distance. Then no single height will do.
+
+The way out is to cut the path into $n$ short pieces of width $h$. On each piece the force hardly changes, so treat it as constant there, take $F(x_i)\,h$ as the work done on piece $i$, and add up:
+
+$$
+W \approx \sum_{i=0}^{n-1} F(x_i)\,h .
+$$
+
+The sum is the area of $n$ rectangles that follow the graph of $F$. The same recipe gives the distance covered at a changing speed, the charge carried by a changing current or the mass of a rod of changing density: each time, a rate times a width, added up. As the pieces get thinner, the rectangles hug the curve, and the sum closes in on the area under it.
+
+<KnowledgeCheck id="riemann-area-which" />
+
+</ConceptSection>
+
+<ConceptSection title="Left and right sums">
+
+Take $f(x) = x^2$ on $[0, 2]$ and cut the interval into $n$ strips of width $h = 2/n$. The nodes are $x_i = i\,h$, from $x_0 = 0$ to $x_n = 2$. Each strip needs a height, and the two simplest choices use the value of $f$ at one end of the strip:
+
+$$
+\begin{gathered}
+L_n = h\,\big[f(x_0) + f(x_1) + \dots + f(x_{n-1})\big] , \\[4pt]
+R_n = h\,\big[f(x_1) + f(x_2) + \dots + f(x_n)\big] .
+\end{gathered}
+$$
+
+<WorkedExample title="Four strips under x²">
+
+With $n = 4$, the width is $h = 0.5$ and the nodes are $0$, $0.5$, $1$, $1.5$ and $2$.
+
+1. The left sum takes the heights $f(0) = 0$, $f(0.5) = 0.25$, $f(1) = 1$ and $f(1.5) = 2.25$: $L_4 = 0.5 \times 3.5 =$ <Value of="left4" />.
+2. The right sum takes $f(0.5)$, $f(1)$, $f(1.5)$ and $f(2) = 4$: $R_4 = 0.5 \times 7.5 =$ <Value of="right4" />.
+3. Because $x^2$ grows on $[0, 2]$, every left rectangle lies under the curve and every right one pokes above it. The area lies between the two sums: $L_4 < A < R_4$.
+
+</WorkedExample>
+
+<Figure id="riemann-leftright" caption="The left sum (left panel) and the right sum (right panel) of x² on [0, 2] with four strips. The dots mark where each rule reads the height of a strip. On a rising curve the left rectangles stay under it and the right ones poke above it, so the area lies between the two sums." />
+
+The right sum repeats every height of the left one, shifted by one strip, except that it drops $f(x_0)$ and adds $f(x_n)$. So the gap between them is
+
+$$
+R_n - L_n = h\,\big[f(b) - f(a)\big] = \frac{2}{n}\,(4 - 0) = \frac{8}{n} ,
+$$
+
+which goes to 0 as $n$ grows: the two sums squeeze the area between them. For $x^2$ they can even be added in closed form. With $\sum_{i=0}^{n-1} i^2 = \frac{(n-1)\,n\,(2n-1)}{6}$,
+
+$$
+\begin{aligned}
+L_n &= h \sum_{i=0}^{n-1} (i h)^2 = \frac{8}{n^3} \cdot \frac{(n-1)\,n\,(2n-1)}{6} \\
+&= \frac{8}{3} - \frac{4}{n} + \frac{4}{3n^2} ,
+\end{aligned}
+$$
+
+and in the same way $R_n = \frac{8}{3} + \frac{4}{n} + \frac{4}{3n^2}$. Both tend to $\frac{8}{3}$, so that is the area under $x^2$ from 0 to 2.
+
+<KnowledgeCheck id="riemann-left-check" />
+
+<Definition term="Definite integral">
+
+Cut $[a, b]$ into $n$ strips of width $h = (b - a)/n$ and choose any point $x_i^*$ in each strip. If the sums
+
+$$
+S_n = \sum_{i=0}^{n-1} f(x_i^*)\,h
+$$
+
+approach the same number however the points are chosen, that number is the **definite integral** of $f$ from $a$ to $b$:
+
+$$
+\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=0}^{n-1} f(x_i^*)\,h .
+$$
+
+The sums are called **Riemann sums**. Every function that is continuous on $[a, b]$ has an integral.
+
+</Definition>
+
+The sign $\int$ is a stretched S, for sum, and $dx$ stands for the width $h$ once it has become infinitely thin; $a$ and $b$ are the limits of integration. For $x^2$ on $[0, 2]$ the closed forms give $\int_0^2 x^2\,dx = \frac{8}{3}$. If you know the fundamental theorem of calculus, it gives the same number from an antiderivative; in this unit such exact values serve to check the sums against.
+
+</ConceptSection>
+
+<ConceptSection title="Area below the axis counts as negative">
+
+<Figure id="riemann-signed" caption="The function x³ − 3x on [0, 2]. From 0 to √3 it lies below the axis and encloses an area of 9/4, shaded orange: that part counts as negative. From √3 to 2 it lies above and encloses 1/4, shaded blue. The integral adds the two with their signs: 1/4 − 9/4 = −2." />
+
+Where $f$ is negative, $f(x_i^*)\,h$ is negative too: a strip below the axis subtracts from the sum. So the integral is a **signed area**, the area above the axis minus the area below. For $f(x) = x^3 - 3x$ on $[0, 2]$, the curve stays below the axis until $x = \sqrt 3$ and rises above it after; the area below is $\frac{9}{4}$, the area above $\frac{1}{4}$, and
+
+$$
+\int_0^2 (x^3 - 3x)\,dx = \frac{1}{4} - \frac{9}{4} = -2 .
+$$
+
+In physics the sign carries meaning: a force that points against the motion does negative work, and a velocity that turns negative brings the object back.
+
+<KnowledgeCheck id="riemann-signed-which" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The simulation draws $f$ in black and the strips of a rule on it, blue where they add and orange where they subtract. The dots mark where the rule reads $f$. As the run plays, $n$ doubles, from 1 to 2, 4, 8 and so on up to the value the slider sets, and the strip at the top gives $n$ and the sum $S_n$ beside the exact integral.
+
+The lower plot shows how far each sum is from the integral, its **error** $|I - S_n|$, against $n$, both on logarithmic scales. The blue line is the chosen rule and the ringed point the $n$ on show; the gray lines are the other rules of this unit, which lessons 2 to 4 explain. On such scales a quantity that is halved each time $n$ doubles falls along a straight line.
+
+<Simulation preset="left" />
+
+In <Preset name="left" />, the left sums of $x^2$ on $[0, 2]$ run up to $n = 16$. Each one falls short of $\frac{8}{3}$ by $\frac{4}{n} - \frac{4}{3n^2}$: by <Value of="leftError8" /> with 8 strips and by <Value of="leftError16" /> with 16.
+
+<KnowledgeCheck id="riemann-left-predict" />
+
+<Simulation preset="signed" />
+
+In <Preset name="signed" />, the left sums of $x^3 - 3x$ on $[0, 2]$: the orange strips subtract, and with 16 strips the sum is <Value of="signedSum" />, close to $-2$. With 2 strips the sum is exactly $-2$, by coincidence, $h\,[f(0) + f(1)] = 1 \cdot (0 - 2)$: the lower plot dips to its floor there and climbs back with 4 strips.
+
+</ConceptSection>
+
+<Summary>
+
+- A quantity that changes across an interval is added up by cutting the interval into strips, treating it as constant on each, and adding: the sum is an area made of rectangles.
+- The left sum $L_n$ reads each height at the left end of its strip, the right sum $R_n$ at the right end. On a rising curve $L_n$ falls short and $R_n$ overshoots, and $R_n - L_n = h\,[f(b) - f(a)]$.
+- The definite integral $\int_a^b f(x)\,dx$ is the limit of the Riemann sums as the strips get thinner. For $x^2$ on $[0, 2]$ it is $\frac{8}{3}$.
+- Area below the axis counts as negative: the integral is a signed area.
+
+</Summary>

@@ -837,6 +837,62 @@ the gap before the unit that uses eigenvalues most.
 - The player's clock still reads t, as in every laboratory; the strip's s is the morph's own parameter. If readers
   find the two confusing, the player can show s instead.
 
+## ADR-041 · A new unit: Riemann sums and numerical integration (Pro, first lesson free) · accepted (your instruction) · 2026-12-24
+
+**Context.** After ADR-040 you answered "Si" to continuing with the next module, under your earlier instruction
+"No tienes que pedirme autorización". I chose Riemann sums and numerical integration: it is simulation 8 of
+`SIMULATIONS.md`, the last one of Phase 2's list; *Integral calculus* had no unit; and it gives the integral a
+physical meaning (the work of a variable force) that the mechanics units can use.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: the area as a limit of sums (left and right sums of x², h = (b − a)/n, the signed
+  area below the axis, the Riemann sum as the definition of the integral); midpoints and trapezoids (the midpoint
+  rule, T = (L + R)/2, the error of one strip from Taylor's theorem, why the trapezoid errs by about −2 times the
+  midpoint rule and which side each falls on for a curve that bends upward); how fast the error falls (the leading
+  terms (h/2)[f], (h²/24)[f′] and −(h²/12)[f′], orders 1, 2 and 2, the measured order p = log₂(Eₙ/E₂ₙ), and the
+  work of the force 4/x² from 1 to 4 as the running example); Simpson's rule ((2M + T)/3, a parabola on each strip,
+  exact for cubics, order 4, the S₂ₙ convention of some books); the laboratory (six experiments, each with a
+  prediction before the explanation); and the synthesis. It points ahead to work, the simple pendulum (whose period
+  is an integral) and Taylor polynomials, and closes with RK4, which becomes Simpson's rule when the rate depends on
+  time alone.
+- **Its simulation** (`packages/sims/src/riemann`, version 1.0.0) has no differential equation: it computes the
+  sums of six functions (x² on [0, 2], sin x on [0, π], x³ − 3x on [0, 2], e^(−x²) on [0, 2], 4/x² on [1, 4] and
+  √x on [0, 1]) with five rules (left, right, midpoint, trapezoid, Simpson), n doubling from 1 to the largest n the
+  slider sets (up to 64). The upper plot shows the curve with the chosen rule's strips (blue where they add, orange
+  where they subtract; level tops, chords or parabolas) and dots where f is read; the lower plot the error |I − Sₙ|
+  against n = 1 … 256 on log-log scales for every rule, the chosen one in blue with its measured slope, the others
+  in grey. Presets: `left`, `signed`, `midpoint`, `trapezoid`, `work`, `simpson`, `cubic`, `sine`, `sqrt`. The
+  readout (`RiemannReadout`) gives the exact integral, the sum with h and the number of evaluations of f, the error
+  and its side, the leading term from lesson 3, the error with 2n strips and the ratio, the measured order beside
+  the rule's own, and every rule's error for the same n.
+- **Its references.** `riemann.json` holds the exact integrals from SymPy (the Gaussian's as √π/2 erf 2), 510 sums
+  (six functions, five rules, 17 values of n from 1 to 256) in 40-digit mpmath arithmetic, so the TypeScript tests
+  measure only the rounding of the shipped code, and the jumps [f], [f′] and [f‴] the leading terms need. The
+  Python tests check what the lessons derive: the closed forms of the sums of x², T = (L + R)/2, S = (2M + T)/3,
+  Simpson exact on cubics, the leading terms, and the orders 1, 2, 2, 4 (2 for the left sum of sin x on [0, π],
+  whose ends are equal, and 1.5 for the last three rules on √x, whose derivative is infinite at 0).
+- **Its figures** (`figures/riemann.tsx`, numbers from `figures/riemann-data.ts`): blue, strips and areas that add;
+  orange, what lies below the axis and subtracts; magenta, the chord, the trapezoid rule's top; ink for curves, the
+  points where a rule reads f and the tangent. The log-log figure draws its three rules in ink, told apart by dash
+  and marker and named at their ends. Four figures: the left and right sums of x² side by side, the signed area of
+  x³ − 3x, one strip with its midpoint rectangle, the tangent and the chord, and the errors of three rules for the
+  force on log-log scales. Tests check each figure's numbers against the lessons: the rectangles add up to L₄ and
+  R₄, the areas −9/4 and +1/4, the two triangles by the tangent are equal, the slopes are −1, −2 and −4.
+- **What a lesson describes, its simulation loads.** `riemann-lessons.test.ts` checks that every simulation and
+  experiment names the function, the rule and the n its button loads, and that the comparisons in words hold
+  ("more than forty times smaller", "about the same size the other way"). `learn-content.test.ts` recomputes the
+  unit's numbers and answers.
+- **Its laboratory equation** is ∫f dx ≈ Sₙ = h Σ Hᵢ with h, mᵢ and the five heights Hᵢ, with f, n and Hᵢ marked
+  (ADR-039).
+
+**Consequences.**
+- *Integral calculus* has its first unit, and mathematics has three units. Phase 2's list of simulations is done.
+- Pro gains a unit; the free path is unchanged.
+- The player's clock still reads t, as in every laboratory, while what advances is n. If readers find it confusing,
+  the player can show n instead.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

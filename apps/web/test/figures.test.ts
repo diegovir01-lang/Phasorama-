@@ -11,6 +11,7 @@ import { COVER_UNITS, UnitCover } from "../src/components/learn/figures/covers";
 import { curve, motion, peaks, QUIZ_DRIVES } from "../src/components/learn/figures/resonance-data";
 import { apply, AREA, areaPieces, COLUMNS, COLUMNS_V, COVER, det as mapsDet, eigen, ellipse, MIRROR, mul, polygonArea, QUIZ, semiAxes, SHEAR, square, SYMMETRIC, TURN, TURNED } from "../src/components/learn/figures/maps-data";
 import { exampleH, fieldAt, finalSizeSides, LEVEL_STARTS, QUIZ_R0, sirRun, START, VACCINATED } from "../src/components/learn/figures/sir-data";
+import { BEND, COVER_STRIPS, levelStrips, LOGLOG_RULES, loglogErrors, loglogSlope, SIGNED_ABOVE, SIGNED_BELOW, SIGNED_ROOT } from "../src/components/learn/figures/riemann-data";
 import {
   cycleSnapshots,
   EARTH,
@@ -107,6 +108,7 @@ describe("the figure registry", () => {
         ...UNIT_VALUES.resonance!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES.sir!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["linear-maps"]!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES["riemann-sums"]!(DECIMAL[locale]).numbers,
       };
       for (const id of FIGURE_IDS) {
         const html = renderToStaticMarkup(createElement(FIGURES[id], { locale, numbers }));
@@ -903,5 +905,70 @@ describe("matrix figures agree with the lessons' computations", () => {
   it("the cover's map has two real eigen-directions, as its caption says", () => {
     expect(eigen(COVER)).toHaveLength(2);
     expect(mapsDet(COVER)).toBeGreaterThan(0);
+  });
+});
+
+describe("integration figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES["riemann-sums"]!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["riemann-sums"]!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+  const area = (strips: ReturnType<typeof levelStrips>) => strips.reduce((s, q) => s + q.height * (q.x1 - q.x0), 0);
+
+  it("riemann-leftright: the left rectangles lie under x², the right ones above it, and they add up to L₄ and R₄", () => {
+    const left = levelStrips("square", "left", 4);
+    const right = levelStrips("square", "right", 4);
+    for (const s of left) expect(s.height).toBeLessThanOrEqual(s.x0 * s.x0 + 1e-12);
+    for (const s of right) expect(s.height).toBeGreaterThanOrEqual(s.x1 * s.x1 - 1e-12);
+    expect(area(left)).toBeCloseTo(n.left4!, 14);
+    expect(area(right)).toBeCloseTo(n.right4!, 14);
+    expect(label("riemann-leftright", "en")).toContain("the left sum, 1.75");
+    expect(label("riemann-leftright", "es")).toContain("la suma por la derecha, 3,75");
+  });
+
+  it("riemann-signed: x³ − 3x is below the axis up to √3, with areas −9/4 and +1/4 adding up to −2", () => {
+    const f = (x: number) => x * x * x - 3 * x;
+    expect(f(SIGNED_ROOT)).toBeCloseTo(0, 14);
+    for (const x of [0.1, 1, 1.7]) expect(f(x)).toBeLessThan(0);
+    expect(f(1.8)).toBeGreaterThan(0);
+    expect(simpson(f, 0, SIGNED_ROOT, 200)).toBeCloseTo(SIGNED_BELOW, 10);
+    expect(simpson(f, SIGNED_ROOT, 2, 200)).toBeCloseTo(SIGNED_ABOVE, 10);
+    expect(SIGNED_ABOVE + SIGNED_BELOW).toBe(-2);
+  });
+
+  it("riemann-midpoint: the two triangles by the tangent are equal, and the chord lies above the curve", () => {
+    const { f, slope, x0, x1 } = BEND;
+    const m = (x0 + x1) / 2;
+    const tangent = (x: number) => f(m) + slope(m) * (x - m);
+    const half = (x1 - x0) / 2;
+    expect(f(m) - tangent(x0)).toBeCloseTo(tangent(x1) - f(m), 14);
+    expect((half * (f(m) - tangent(x0))) / 2).toBeGreaterThan(0);
+    for (let k = 1; k < 20; k++) {
+      const x = x0 + ((x1 - x0) * k) / 20;
+      const chord = f(x0) + ((f(x1) - f(x0)) * (x - x0)) / (x1 - x0);
+      expect(chord).toBeGreaterThan(f(x));
+      expect(tangent(x)).toBeLessThanOrEqual(f(x) + 1e-12);
+    }
+  });
+
+  it("riemann-loglog: slopes −1, −2 and −4, inside the drawn range, with Simpson below 10⁻⁹ at n = 256", () => {
+    expect(loglogSlope("left")).toBeCloseTo(-1, 1);
+    expect(loglogSlope("midpoint")).toBeCloseTo(-2, 1);
+    expect(loglogSlope("simpson")).toBeCloseTo(-4, 1);
+    for (const rule of LOGLOG_RULES) {
+      for (const { error } of loglogErrors(rule)) {
+        expect(Math.log10(error)).toBeGreaterThan(-10.3);
+        expect(Math.log10(error)).toBeLessThan(1.3);
+      }
+    }
+    expect(loglogErrors("simpson").at(-1)!.error).toBeLessThan(1e-9);
+    expect(label("riemann-loglog", "en")).toContain(`slope −${(-loglogSlope("left")).toFixed(2)}`);
+    expect(label("riemann-loglog", "es")).toContain(`pendiente −${(-loglogSlope("midpoint")).toFixed(2).replace(".", ",")}`);
+  });
+
+  it("the cover's strips hang below the axis up to √3 and stand above it after", () => {
+    expect(COVER_STRIPS).toHaveLength(16);
+    for (const s of COVER_STRIPS) expect(s.height < 0).toBe(s.at < SIGNED_ROOT);
   });
 });

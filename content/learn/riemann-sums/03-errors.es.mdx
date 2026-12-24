@@ -1,0 +1,81 @@
+{/* Sumas de Riemann e integración numérica, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="El término principal de cada error">
+
+La lección 2 encontró lo que cada regla pierde en una franja. Al sumar esas pérdidas sobre todo el intervalo se obtiene una fórmula para el error total, que se escribe $E_n = I - S_n$: positivo cuando la suma se queda corta, negativo cuando se pasa. Empieza por la suma por la izquierda. En la franja de $x_i$ a $x_{i+1}$ la curva se parece a su recta tangente, $f(x) \approx f(x_i) + f'(x_i)\,(x - x_i)$, y el triángulo entre esa recta y el techo horizontal tiene área $\tfrac{1}{2} f'(x_i)\,h^2$:
+
+$$
+E_n \approx \frac{h}{2} \sum_{i=0}^{n-1} f'(x_i)\,h .
+$$
+
+La suma de la derecha es a su vez una suma por la izquierda, para $f'$, y se parece al área bajo $f'$. Esa área es el cambio total de $f$: cada franja aporta $f'(x_i)\,h \approx f(x_{i+1}) - f(x_i)$, y en el total cada valor interior se cancela, y queda $f(b) - f(a)$. Los mismos pasos sirven para cada regla y dan el **término principal** de cada error:
+
+$$
+\begin{aligned}
+E_n^{L} &\approx \frac{h}{2}\,\big[f(b) - f(a)\big] , \\
+E_n^{R} &\approx -\frac{h}{2}\,\big[f(b) - f(a)\big] , \\[4pt]
+E_n^{M} &\approx \frac{h^2}{24}\,\big[f'(b) - f'(a)\big] , \\
+E_n^{T} &\approx -\frac{h^2}{12}\,\big[f'(b) - f'(a)\big] .
+\end{aligned}
+$$
+
+Para $x^2$ en $[0, 2]$, con $h = 2/n$, el término de la suma por la izquierda es $\frac{h}{2} \cdot 4 = \frac{4}{n}$, la parte principal del valor exacto $\frac{4}{n} - \frac{4}{3n^2}$ de la lección 1; el del punto medio es $\frac{h^2}{24} \cdot 4 = \frac{2}{3n^2}$, que es exacto. Vale la pena conocer estos términos porque solo necesitan los valores de $f$ y $f'$ en los dos extremos, no la integral, y son buenos en cuanto las franjas son delgadas.
+
+<KnowledgeCheck id="riemann-lead-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El orden: cuántas franjas hacen falta">
+
+<WorkedExample title="El trabajo de una fuerza que se debilita">
+
+Una fuerza $F(x) = 4/x^2$, en newtons, empuja un objeto de $x = 1$ a $x = 4$ metros. El trabajo es $W = \int_1^4 4/x^2\,dx = 3$ julios. Toma $n = 30$ franjas, así que $h = 0{,}1$.
+
+1. La fuerza decrece, de $F(1) = 4$ a $F(4) = 0{,}25$, así que la suma por la izquierda se pasa. Su término principal predice $E \approx 0{,}05 \times (0{,}25 - 4) =$ <Value of="workLead30" />; el error verdadero es <Value of="workError30" />.
+2. $F'(x) = -8/x^3$, así que $F'(1) = -8$ y $F'(4) = -0{,}125$. El término de la regla del punto medio predice $E \approx \frac{0{,}01}{24} \times 7{,}875 =$ <Value of="workMidLead30" />, y su error verdadero es <Value of="workMidError30" />.
+3. Con las mismas 30 franjas, la regla del punto medio queda unas sesenta veces más cerca, y su predicción acierta en las dos primeras cifras.
+
+</WorkedExample>
+
+Todo término principal tiene la forma $E_n \approx C\,h^p$, con una constante $C$ que depende de $f$ y una potencia $p$ que depende solo de la regla: $p = 1$ para las sumas por la izquierda y por la derecha, $p = 2$ para las reglas del punto medio y del trapecio. Esa potencia es el **orden** de la regla. Como $h = (b - a)/n$, el error también es $C'/n^p$, y duplicar $n$ lo divide entre $2^p$: entre 2 para una regla de primer orden, entre 4 para una de segundo orden.
+
+<KnowledgeCheck id="riemann-order-check" />
+
+El orden decide el costo. Para bajar el error en $\int_0^2 e^{-x^2}\,dx$ por debajo de $10^{-6}$, la suma por la izquierda necesita unas <Value of="nLeft" /> franjas, la regla del punto medio <Value of="nMid" /> y la del trapecio <Value of="nTrap" />. Reducir $h$ a la mitad reduce a la mitad el error de una regla de primer orden, pero a la cuarta parte el de una de segundo orden, y la brecha crece con cada reducción.
+
+</ConceptSection>
+
+<ConceptSection title="Leer el orden en una gráfica log-log">
+
+Toma logaritmos de $E_n \approx C'/n^p$:
+
+$$
+\log |E_n| \approx \log |C'| - p \,\log n .
+$$
+
+Graficado contra $\log n$, $\log |E_n|$ cae a lo largo de una recta de pendiente $-p$. Eso es lo que muestra la gráfica inferior de la simulación: sus ejes son $n$ y $|E_n|$ en escalas logarítmicas, así que los puntos de cada regla se alinean, y cuanto más empinada la recta, mayor el orden. Bastan dos ejecuciones para medirlo. A partir de $n$ franjas y de $2n$,
+
+$$
+p \approx \log_2 \frac{E_n}{E_{2n}} = \frac{\ln (E_n / E_{2n})}{\ln 2} .
+$$
+
+<Figure id="riemann-loglog" caption="Los errores de la suma por la izquierda, de la regla del punto medio y de la regla de Simpson para la fuerza 4/x² de 1 a 4, contra n de 1 a 256, ambos en escalas logarítmicas. Los puntos de cada regla caen sobre una recta, de pendiente −1 para la suma por la izquierda, −2 para la regla del punto medio y −4 para la regla de Simpson, que deduce la lección 4: con 256 franjas, el error de Simpson está por debajo de 10⁻⁹." />
+
+La fórmula supone que manda el término principal, lo que requiere franjas suficientemente delgadas; con franjas anchas los puntos se curvan antes de asentarse en su recta. También requiere que $f$ sea suave: la deducción usó $f'$, y para las reglas del punto medio y del trapecio $f''$, en cada punto del intervalo. Dos experimentos del laboratorio ponen a prueba qué pasa cuando esas condiciones fallan: uno donde $f(b) = f(a)$, así que el término principal de la suma por la izquierda se anula, y otro donde $f'$ es infinita en un extremo.
+
+<Simulation preset="work" />
+
+En <Preset name="work" />, las sumas por la izquierda de la fuerza $4/x^2$ llegan hasta 64 franjas. La línea azul cae con pendiente cercana a $-1$; la línea gris justo debajo es la suma por la derecha, y las más empinadas son las reglas del punto medio, del trapecio y de Simpson.
+
+<KnowledgeCheck id="riemann-work-predict" />
+
+</ConceptSection>
+
+<Summary>
+
+- El error $E_n = I - S_n$ tiene un término principal que solo necesita $f$ o $f'$ en los extremos: $\pm\frac{h}{2}[f(b) - f(a)]$ para las sumas por la izquierda y por la derecha, $\frac{h^2}{24}[f'(b) - f'(a)]$ para la regla del punto medio y $-\frac{h^2}{12}[f'(b) - f'(a)]$ para la del trapecio.
+- Los términos salen de sumar los errores de las franjas; la suma es telescópica y se reduce al cambio de $f$ o de $f'$ a lo largo del intervalo.
+- Una regla de orden $p$ tiene $E_n \approx C/n^p$: duplicar $n$ divide el error entre $2^p$. Las sumas por la izquierda y por la derecha son de orden 1; las reglas del punto medio y del trapecio, de orden 2.
+- En una gráfica log-log el error cae a lo largo de una recta de pendiente $-p$, y $p \approx \log_2 (E_n / E_{2n})$ lo mide a partir de dos ejecuciones.
+
+</Summary>

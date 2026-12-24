@@ -1,0 +1,89 @@
+{/* Sumas de Riemann e integración numérica, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Una parábola en cada franja">
+
+Las reglas del punto medio y del trapecio le dan a cada franja un techo recto: horizontal en la primera, una cuerda en la segunda. Una curva se dobla, y una parábola puede doblarse con ella. Por los tres puntos de una franja, sus dos extremos $x_i$ y $x_{i+1}$ y su punto medio $m_i$, pasa exactamente una parábola, y el área bajo ella es
+
+$$
+\frac{h}{6}\,\Big[f(x_i) + 4\,f(m_i) + f(x_{i+1})\Big] .
+$$
+
+<WorkedExample title="El área bajo la parábola">
+
+Mide otra vez $u = x - m_i$ desde el medio, y escribe la parábola como $p(u) = \alpha + \beta u + \gamma u^2$.
+
+1. En el medio, $p(0) = \alpha = f(m_i)$. En los dos extremos, $p(\pm h/2) = \alpha \pm \beta h/2 + \gamma h^2/4$, así que $f(x_i) + f(x_{i+1}) = 2\alpha + \gamma h^2/2$.
+2. En la franja, el término en $u$ no suma nada y el de $u^2$ suma $\gamma h^3/12$, como en la lección 2: el área es $\alpha h + \gamma h^3/12$.
+3. Del paso 1, $\gamma h^2/12 = [f(x_i) + f(x_{i+1}) - 2 f(m_i)]/6$. Al sustituir, el área es $h\,f(m_i) + h\,[f(x_i) + f(x_{i+1}) - 2 f(m_i)]/6$, que es la fórmula de arriba.
+
+</WorkedExample>
+
+Al sumar las franjas se obtiene la **regla de Simpson**:
+
+$$
+S_n = \frac{h}{6} \sum_{i=0}^{n-1} \Big[f(x_i) + 4\,f(m_i) + f(x_{i+1})\Big] .
+$$
+
+Para $x^2$ en $[0, 2]$ con una sola franja, $h = 2$ y las tres alturas son $0$, $1$ y $4$: $S_1 = \frac{2}{6}\,(0 + 4 + 4) =$ <Value of="simpsonSquare1" />, que es $\frac{8}{3}$, el área exacta. No es suerte: $x^2$ es una parábola, y la parábola de la regla es la curva misma.
+
+<KnowledgeCheck id="riemann-simpson-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Por qué es mucho mejor">
+
+Agrupa los pesos de otro modo. De los seis sextos, cuatro van al medio y uno a cada extremo, así que el término de cada franja es $\tfrac{2}{3}$ del rectángulo del punto medio más $\tfrac{1}{3}$ del trapecio:
+
+$$
+S_n = \frac{2\,M_n + T_n}{3} .
+$$
+
+Esa es exactamente la mezcla que cancela los errores de la lección 2. La regla del punto medio pierde $\frac{h^2}{24}[f'(b) - f'(a)]$ y la del trapecio se pasa por el doble, así que $2 \cdot \frac{1}{24} - \frac{1}{12} = 0$, y todo el término en $h^2$ desaparece. Lo que queda empieza dos potencias después. Llevado más lejos, con los términos del desarrollo de Taylor hasta $u^4$, el mismo cálculo da
+
+$$
+E_n^{S} \approx -\frac{h^4}{2880}\,\big[f'''(b) - f'''(a)\big] .
+$$
+
+<WorkedExample title="La campana con cuatro franjas">
+
+El área bajo $e^{-x^2}$ de 0 a 2 no tiene fórmula, pero se conoce con muchas cifras: <Value of="gaussExact" />.
+
+1. Con $n = 4$, $h = 0{,}5$, la regla del punto medio da <Value of="gaussMid4" />, un error de <Value of="gaussMid4Error" />, y la del trapecio <Value of="gaussTrap4" />, un error de <Value of="gaussTrap4Error" />.
+2. Su mezcla, $(2M_4 + T_4)/3$, es <Value of="gaussBlend4" />, que es $S_4$: un error de <Value of="gaussSimpson4Error" />, más de cuarenta veces menor que el del punto medio.
+3. Con $n = 8$, el error de Simpson es <Value of="gaussSimpson8Error" />: <Value of="gaussSimpsonRatio" /> veces menor, así que $2^p = 16$ y $p = 4$.
+
+</WorkedExample>
+
+La regla de Simpson evalúa $f$ dos veces por franja y una más, $2n + 1$ veces en total, contra $n$ para la regla del punto medio y $n + 1$ para la del trapecio. Una comparación justa gasta el mismo esfuerzo. Con 17 evaluaciones de $e^{-x^2}$, el error de la regla del punto medio es <Value of="fairMid" />, el del trapecio <Value of="fairTrap" /> y el de Simpson <Value of="fairSimpson" />. Para bajar el error por debajo de $10^{-6}$, la regla de Simpson necesita <Value of="nSimpson" /> franjas, <Value of="nSimpsonEvaluations" /> evaluaciones, donde la lección 3 contó <Value of="nMid" /> para la regla del punto medio.
+
+<Simulation preset="simpson" />
+
+En <Preset name="simpson" />, la regla de Simpson trabaja sobre $e^{-x^2}$ hasta 8 franjas, cuyas parábolas no se distinguen de la curva. En la gráfica inferior, la línea azul cae con pendiente $-4$, el doble de empinada que las grises de las reglas del punto medio y del trapecio.
+
+<KnowledgeCheck id="riemann-simpson-predict" />
+
+</ConceptSection>
+
+<ConceptSection title="Exacta para las cúbicas">
+
+El término principal del error contiene $f'''$, que es constante para una cúbica, así que $f'''(b) - f'''(a) = 0$. De hecho todos los términos se anulan, y la regla de Simpson es exacta para todo polinomio de grado 3 o menor, con cualquier número de franjas. En una franja, escribe la cúbica como su parábola por los tres puntos más lo que sobra: un múltiplo de $u^3 - u\,h^2/4$, que vale cero en el medio y en los dos extremos. Lo que sobra es impar en $u$, tan negativo en una mitad de la franja como positivo en la otra, así que no suma nada al área. Una regla hecha de parábolas gana un grado gratis.
+
+<Simulation preset="cubic" />
+
+En <Preset name="cubic" />, la regla de Simpson sobre $x^3 - 3x$ de 0 a 2: con 1 franja o con 2, la suma es $-2$, y la gráfica inferior marca el error como exacto.
+
+<KnowledgeCheck id="riemann-simpson-cubic" />
+
+Muchos libros cuentan las medias franjas. Cortan $[a, b]$ en un número par $2n$ de trozos de ancho $h/2$ y escriben la misma regla con los pesos $1, 4, 2, 4, \dots, 2, 4, 1$ y el factor $\frac{h/2}{3}$; los extremos que comparten franjas vecinas reciben peso 2. Los números son idénticos: lo que aquí es $S_n$ con $n$ franjas, allá es la regla de Simpson con $2n$ subintervalos.
+
+</ConceptSection>
+
+<Summary>
+
+- La regla de Simpson pone una parábola por los extremos y el medio de cada franja: $S_n = \frac{h}{6} \sum [f(x_i) + 4 f(m_i) + f(x_{i+1})]$.
+- Es la mezcla $S_n = (2M_n + T_n)/3$, que cancela los errores en $h^2$ de las reglas del punto medio y del trapecio.
+- Su error es $E_n^S \approx -\frac{h^4}{2880}[f'''(b) - f'''(a)]$: orden 4, así que duplicar $n$ lo divide entre 16.
+- Es exacta para todo polinomio de grado 3 o menor.
+- Cuesta $2n + 1$ evaluaciones; con el mismo número, es mucho más precisa que la regla del punto medio o la del trapecio sobre una función suave.
+
+</Summary>

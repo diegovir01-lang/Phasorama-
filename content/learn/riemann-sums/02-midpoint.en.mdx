@@ -1,0 +1,91 @@
+{/* Riemann sums and numerical integration, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Read the height in the middle">
+
+The left and right sums read each height at an end of its strip, where a rising curve is at its lowest or its highest. The middle is a better guess. The **midpoint rule** reads the height at $m_i = (x_i + x_{i+1})/2$:
+
+$$
+M_n = h\,\big[f(m_0) + f(m_1) + \dots + f(m_{n-1})\big] .
+$$
+
+<WorkedExample title="The midpoint rule for x²">
+
+On $[0, 2]$ with $n = 4$ strips of width $h = 0.5$, the middles are $0.25$, $0.75$, $1.25$ and $1.75$.
+
+1. The heights are $0.0625$, $0.5625$, $1.5625$ and $3.0625$, which add up to $5.25$.
+2. $M_4 = 0.5 \times 5.25 =$ <Value of="mid4" />, an error $I - M_4$ of <Value of="mid4Error" />.
+3. The left sum with the same four strips had an error of <Value of="left4Error" />: reading the middle makes it more than twenty times smaller, for the same number of heights.
+
+</WorkedExample>
+
+<Figure id="riemann-midpoint" caption="One strip of a curve that bends upward. The blue rectangle has the height of the curve at the middle of the strip; the dashed line is the tangent there. The tangent rises above the rectangle on the right half as much as it falls below it on the left, so the two shaded triangles are equal and the rectangle has the same area as the trapezoid under the tangent. The magenta chord joins the strip's two ends: the trapezoid rule's top." />
+
+Why does the middle do so well? On one strip, the rectangle of height $f(m_i)$ has the same area as the trapezoid under the tangent line at $m_i$: the tangent climbs above $f(m_i)$ on one half exactly as much as it drops below it on the other. So the midpoint rule integrates every straight line exactly, and its error comes only from how the curve bends away from its tangent.
+
+<KnowledgeCheck id="riemann-mid-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Join the ends: the trapezoid rule">
+
+Instead of a level top, join the two ends of each strip with a straight line. Each strip becomes a trapezoid of area $h\,[f(x_i) + f(x_{i+1})]/2$, and in the total every inner node is shared by two strips:
+
+$$
+\begin{aligned}
+T_n &= h\,\Big[\tfrac{1}{2} f(x_0) + f(x_1) + \dots \\
+&\qquad + f(x_{n-1}) + \tfrac{1}{2} f(x_n)\Big] \\
+&= \frac{L_n + R_n}{2} .
+\end{aligned}
+$$
+
+For $x^2$ with four strips, $T_4 = (1.75 + 3.75)/2 =$ <Value of="trap4" />, an error of <Value of="trap4Error" />: twice as large as the midpoint's, and the other way. Both errors come from how the curve bends away from a straight line, and a single strip shows by how much.
+
+<WorkedExample title="The error on one strip">
+
+Write $u = x - m_i$ for the distance from the middle of the strip, which runs from $u = -h/2$ to $u = h/2$. Near $m_i$ the curve is close to a parabola:
+
+$$
+f(x) \approx f(m_i) + f'(m_i)\,u + \tfrac{1}{2} f''(m_i)\,u^2 .
+$$
+
+1. The term in $u$ adds nothing over the strip: it is as negative on the left half as it is positive on the right.
+2. The computation of lesson 1, with 2 replaced by $c$, gives the area under $u^2$ from 0 to $c$ as $c^3/3$, so from $-h/2$ to $h/2$ it is $h^3/12$. The area under the curve is then about $h\,f(m_i) + \tfrac{1}{24} f''(m_i)\,h^3$.
+3. The midpoint rectangle has area exactly $h\,f(m_i)$: it misses $\tfrac{1}{24} f''(m_i)\,h^3$.
+4. At the ends, $u^2 = h^2/4$, so the trapezoid's two heights average $f(m_i) + \tfrac{1}{8} f''(m_i)\,h^2$ and its area is $h\,f(m_i) + \tfrac{1}{8} f''(m_i)\,h^3$: it overshoots the curve by $\big(\tfrac{1}{8} - \tfrac{1}{24}\big) f''(m_i)\,h^3 = \tfrac{1}{12} f''(m_i)\,h^3$.
+
+</WorkedExample>
+
+<KeyIdea>
+
+On each strip the midpoint rule misses $\frac{1}{24} f'' h^3$ and the trapezoid rule overshoots by $\frac{1}{12} f'' h^3$, twice as much and on the other side. Where the curve bends upward, $f'' > 0$, the midpoint rule falls short and the trapezoid rule overshoots; where it bends downward, the reverse. The integral lies between the two.
+
+</KeyIdea>
+
+<KnowledgeCheck id="riemann-concave" />
+
+</ConceptSection>
+
+<ConceptSection title="Errors that shrink as 1/n²">
+
+Add the strips' errors. There are $n = (b - a)/h$ of them, each of size about $f'' h^3/24$, so the midpoint rule's total error is about $(b - a)\,h^2/24$ times an average of $f''$. It shrinks as $h^2$, that is as $1/n^2$: doubling $n$ divides it by 4, where the left and right sums' errors were only halved. The same holds for the trapezoid rule, with twice the size. For $x^2$, $f'' = 2$ everywhere and the estimate is exact:
+
+$$
+I - M_n = \frac{2}{3n^2} , \qquad I - T_n = -\frac{4}{3n^2} .
+$$
+
+<Simulation preset="midpoint" />
+
+In <Preset name="midpoint" />, the midpoint sums of $x^2$ run up to 16 strips. The error is <Value of="midError8" /> with 8 strips and <Value of="midError16" /> with 16, <Value of="midRatio" /> times smaller, and the blue line in the lower plot falls twice as steeply as the gray lines of the left and right sums.
+
+<KnowledgeCheck id="riemann-mid-predict" />
+
+</ConceptSection>
+
+<Summary>
+
+- The midpoint rule reads each height at the middle of its strip: $M_n = h\,\sum f(m_i)$. It integrates straight lines exactly.
+- The trapezoid rule joins the ends of each strip: $T_n = h\,[\tfrac12 f(x_0) + f(x_1) + \dots + \tfrac12 f(x_n)] = (L_n + R_n)/2$.
+- On a strip, the midpoint rule misses $\frac{1}{24} f'' h^3$ and the trapezoid rule overshoots by $\frac{1}{12} f'' h^3$. Where $f'' > 0$ the midpoint sum falls short and the trapezoid sum overshoots; where $f'' < 0$, the reverse.
+- Both errors shrink as $h^2$, that is as $1/n^2$: doubling $n$ divides them by 4.
+
+</Summary>

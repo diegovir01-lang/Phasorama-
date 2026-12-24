@@ -1,0 +1,80 @@
+{/* Sumas de Riemann e integración numérica, lección 6: síntesis y evaluación final (español). */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Para sumar una magnitud que cambia a lo largo de $[a, b]$, se corta el intervalo en $n$ franjas de ancho $h = (b - a)/n$, se le da una altura a cada franja y se suma: $S_n = h \sum (\text{alturas})$.
+- La integral definida $\int_a^b f(x)\,dx$ es el límite de esas sumas cuando $n \to \infty$. Es un área con signo: las franjas bajo el eje restan.
+- Las reglas solo difieren en las alturas: un extremo de la franja para las sumas por la izquierda y por la derecha, su punto medio para la regla del punto medio, el promedio de sus extremos para la del trapecio, y $\frac{1}{6}$, $\frac{4}{6}$, $\frac{1}{6}$ de los extremos y el medio para la de Simpson.
+- Cada error tiene un término principal que solo necesita los extremos: orden 1 para las sumas por la izquierda y por la derecha, orden 2 para las reglas del punto medio y del trapecio, orden 4 para la de Simpson. Duplicar $n$ divide un error de orden $p$ entre $2^p$.
+- Donde la curva se curva hacia arriba, $f'' > 0$, la regla del punto medio se queda corta y la del trapecio se pasa por cerca del doble; donde se curva hacia abajo, al revés. La regla de Simpson es la mezcla $(2M_n + T_n)/3$ que cancela ambos errores, y es exacta para las cúbicas.
+- En una gráfica log-log el error cae a lo largo de una recta de pendiente $-p$, y $p \approx \log_2 (E_n/E_{2n})$. Los órdenes valen para funciones suaves; unos extremos iguales pueden subir el orden de la suma por la izquierda, y una pendiente infinita baja el de todas.
+
+</Summary>
+
+<KeyEquations>
+
+Las sumas, con $h = (b - a)/n$, nodos $x_i = a + i\,h$ y puntos medios $m_i = x_i + h/2$:
+
+$$
+\begin{gathered}
+L_n = h \sum_{i=0}^{n-1} f(x_i) , \qquad R_n = h \sum_{i=1}^{n} f(x_i) , \\[6pt]
+M_n = h \sum_{i=0}^{n-1} f(m_i) , \\[6pt]
+T_n = \frac{L_n + R_n}{2} , \qquad S_n = \frac{2\,M_n + T_n}{3} .
+\end{gathered}
+$$
+
+La integral:
+
+$$
+\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=0}^{n-1} f(x_i^*)\,h .
+$$
+
+Los términos principales de los errores $E_n = I - S_n$:
+
+$$
+\begin{aligned}
+E^L &\approx \frac{h}{2}\big[f(b) - f(a)\big] , \\
+E^R &\approx -\frac{h}{2}\big[f(b) - f(a)\big] , \\[4pt]
+E^M &\approx \frac{h^2}{24}\big[f'(b) - f'(a)\big] , \\
+E^T &\approx -\frac{h^2}{12}\big[f'(b) - f'(a)\big] , \\[4pt]
+E^S &\approx -\frac{h^4}{2880}\big[f'''(b) - f'''(a)\big] .
+\end{aligned}
+$$
+
+El orden medido:
+
+$$
+p \approx \log_2 \frac{E_n}{E_{2n}} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Olvidar el ancho.** Una suma de Riemann suma alturas por $h$, no alturas. Con $h = 0{,}5$, olvidarlo duplica la respuesta.
+- **Usar los $n + 1$ nodos en una suma por la izquierda o por la derecha.** La suma por la izquierda termina en $x_{n-1}$ y la de la derecha empieza en $x_1$: cada una usa $n$ alturas.
+- **Dar peso completo a los extremos del trapecio.** En $T_n$ la primera y la última altura cuentan la mitad, porque cada una pertenece a una sola franja.
+- **Contar como positiva el área bajo el eje.** La integral es un área con signo; el área total entre la curva y el eje es otro número.
+- **Esperar que las reglas del punto medio y del trapecio se equivoquen hacia el mismo lado.** Se equivocan en sentidos opuestos, y el error del trapecio es cerca del doble del del punto medio.
+- **Confundir el orden con el error.** Una regla de orden mayor gana con franjas delgadas, pero su error puede ser mayor con franjas anchas; el orden dice qué tan rápido cae el error, no qué tan pequeño empieza.
+- **Confiar en el orden de una regla para cualquier función.** Los órdenes suponen $f$ suave en todo el intervalo. Una pendiente infinita en un extremo, como la de $\sqrt{x}$ en 0, frena a todas las reglas.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, sea correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva esto">
+
+El teorema fundamental del cálculo conecta estas sumas con las derivadas: si $F' = f$, entonces $\int_a^b f(x)\,dx = F(b) - F(a)$, la misma suma telescópica que dio los términos principales de la lección 3. Donde no se conoce una antiderivada, como para $e^{-x^2}$, las reglas de esta unidad son la forma de calcular la integral; los programas van más lejos, con la cuadratura de Gauss, que elige los propios puntos, y con reglas adaptativas, que gastan franjas delgadas solo donde la curva se dobla. La misma idea, un paso a la vez, resuelve ecuaciones diferenciales: el método de Euler es una suma por la izquierda, y el método de Runge–Kutta con el que corren las simulaciones de este sitio se vuelve la regla de Simpson cuando la tasa depende solo del tiempo.
+
+<NextUnits />
+
+</ConceptSection>

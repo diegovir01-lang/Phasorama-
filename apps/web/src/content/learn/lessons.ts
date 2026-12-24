@@ -204,6 +204,32 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/linear-maps/06-synthesis.es.mdx"),
     },
   },
+  "riemann-sums": {
+    sums: {
+      en: () => import("../../../../../content/learn/riemann-sums/01-sums.en.mdx"),
+      es: () => import("../../../../../content/learn/riemann-sums/01-sums.es.mdx"),
+    },
+    midpoint: {
+      en: () => import("../../../../../content/learn/riemann-sums/02-midpoint.en.mdx"),
+      es: () => import("../../../../../content/learn/riemann-sums/02-midpoint.es.mdx"),
+    },
+    errors: {
+      en: () => import("../../../../../content/learn/riemann-sums/03-errors.en.mdx"),
+      es: () => import("../../../../../content/learn/riemann-sums/03-errors.es.mdx"),
+    },
+    simpson: {
+      en: () => import("../../../../../content/learn/riemann-sums/04-simpson.en.mdx"),
+      es: () => import("../../../../../content/learn/riemann-sums/04-simpson.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/riemann-sums/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/riemann-sums/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/riemann-sums/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/riemann-sums/06-synthesis.es.mdx"),
+    },
+  },
   sir: {
     model: {
       en: () => import("../../../../../content/learn/sir/01-model.en.mdx"),

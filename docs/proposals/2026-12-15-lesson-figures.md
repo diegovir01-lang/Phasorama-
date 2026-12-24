@@ -183,6 +183,25 @@ and vector a lesson prints next to a simulation is the one it loads.
 | 6 Synthesis | Final assessment | Reading a matrix off a picture | `quiz-maps`: the unit square's image on a grid, the arrows unlabeled by coordinates | Question (data) | done |
 | Unit page | — | What the unit is about | Cover: one matrix moving the grid, the circle and the square, with its eigen-directions | Cover (data) | done |
 
+## Riemann sums and numerical integration (done)
+
+Every figure is drawn from the unit's own functions and rules (`riemann-data.ts`, which calls the simulation's
+`ruleSum`). Colors, as in the simulation: blue, strips and areas that add; orange, what lies below the axis and
+subtracts; magenta, the chord, the trapezoid rule's top; ink, curves, the points where a rule reads f and the
+tangent. The log-log figure draws its three rules in ink, told apart by dash and marker and named at their ends.
+Tests check each figure's numbers against the lesson; `riemann-lessons.test.ts` checks that each simulation's
+description names the function, rule and n it loads.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 The area as a limit of sums | Strips under a curve | Why the left sum falls short and the right one overshoots | `riemann-leftright`: the left and right sums of x² with four strips, side by side | Comparison (data) | done |
+| 1 | Area below the axis | That the integral counts it as negative | `riemann-signed`: x³ − 3x on [0, 2], −9/4 in orange and +1/4 in blue | Diagram (data) | done |
+| 2 Midpoints and trapezoids | The error on one strip | Why the midpoint rectangle beats the chord | `riemann-midpoint`: one strip with its rectangle, the tangent at the middle and the chord | Diagram (data) | done |
+| 3 How fast the error falls | Straight lines on log-log scales | That the order is a slope | `riemann-loglog`: the errors of the left sum, the midpoint rule and Simpson's rule for the force, slopes −1, −2, −4 | Data | done |
+| 4 Simpson's rule | — | The parabola on each strip | The simulation draws them (`simpson` and `cubic` presets) | — | not needed |
+| 5 Laboratory | What you are looking at | Which plot is which | The simulation labels its plots itself, and lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: x³ − 3x with sixteen midpoint strips, blue above the axis and orange below | Cover (data) | done |
+
 ## The SIR model of an epidemic (done)
 
 Every curve is a run of the simulation's own equations and integrator (`sir-data.ts`), measured the way the

@@ -1,0 +1,124 @@
+{/* Sumas de Riemann e integración numérica, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Sumar algo que cambia">
+
+Una fuerza constante $F$ que empuja un objeto una distancia $d$ a lo largo de su línea realiza un trabajo $W = F\,d$. En una gráfica de fuerza contra posición, ese producto es el área de un rectángulo de altura $F$ y ancho $d$. Pero la mayoría de las fuerzas cambian mientras empujan: un resorte tira más fuerte cuanto más se estira, y la atracción entre dos cargas se debilita con la distancia. Entonces ninguna altura única sirve.
+
+La salida es cortar el camino en $n$ tramos cortos de ancho $h$. En cada tramo la fuerza casi no cambia, así que se la trata como constante ahí, se toma $F(x_i)\,h$ como el trabajo hecho en el tramo $i$ y se suma:
+
+$$
+W \approx \sum_{i=0}^{n-1} F(x_i)\,h .
+$$
+
+La suma es el área de $n$ rectángulos que siguen la gráfica de $F$. La misma receta da la distancia recorrida con una rapidez que cambia, la carga que transporta una corriente que cambia o la masa de una varilla de densidad variable: cada vez, una tasa por un ancho, sumada. A medida que los tramos se adelgazan, los rectángulos se ciñen a la curva y la suma se acerca al área bajo ella.
+
+<KnowledgeCheck id="riemann-area-which" />
+
+</ConceptSection>
+
+<ConceptSection title="Sumas por la izquierda y por la derecha">
+
+Toma $f(x) = x^2$ en $[0, 2]$ y corta el intervalo en $n$ franjas de ancho $h = 2/n$. Los nodos son $x_i = i\,h$, de $x_0 = 0$ a $x_n = 2$. Cada franja necesita una altura, y las dos elecciones más simples usan el valor de $f$ en un extremo de la franja:
+
+$$
+\begin{gathered}
+L_n = h\,\big[f(x_0) + f(x_1) + \dots + f(x_{n-1})\big] , \\[4pt]
+R_n = h\,\big[f(x_1) + f(x_2) + \dots + f(x_n)\big] .
+\end{gathered}
+$$
+
+<WorkedExample title="Cuatro franjas bajo x²">
+
+Con $n = 4$, el ancho es $h = 0{,}5$ y los nodos son $0$, $0{,}5$, $1$, $1{,}5$ y $2$.
+
+1. La suma por la izquierda toma las alturas $f(0) = 0$, $f(0{,}5) = 0{,}25$, $f(1) = 1$ y $f(1{,}5) = 2{,}25$: $L_4 = 0{,}5 \times 3{,}5 =$ <Value of="left4" />.
+2. La suma por la derecha toma $f(0{,}5)$, $f(1)$, $f(1{,}5)$ y $f(2) = 4$: $R_4 = 0{,}5 \times 7{,}5 =$ <Value of="right4" />.
+3. Como $x^2$ crece en $[0, 2]$, cada rectángulo de la izquierda queda bajo la curva y cada uno de la derecha sobresale de ella. El área queda entre las dos sumas: $L_4 < A < R_4$.
+
+</WorkedExample>
+
+<Figure id="riemann-leftright" caption="La suma por la izquierda (panel izquierdo) y la suma por la derecha (panel derecho) de x² en [0, 2] con cuatro franjas. Los puntos marcan dónde lee cada regla la altura de una franja. En una curva creciente los rectángulos de la izquierda quedan bajo ella y los de la derecha sobresalen, así que el área queda entre las dos sumas." />
+
+La suma por la derecha repite cada altura de la suma por la izquierda, corrida una franja, salvo que deja fuera $f(x_0)$ y agrega $f(x_n)$. Así que la diferencia entre ellas es
+
+$$
+R_n - L_n = h\,\big[f(b) - f(a)\big] = \frac{2}{n}\,(4 - 0) = \frac{8}{n} ,
+$$
+
+que tiende a 0 a medida que crece $n$: las dos sumas encierran el área entre ellas. Para $x^2$ incluso se pueden sumar en forma cerrada. Con $\sum_{i=0}^{n-1} i^2 = \frac{(n-1)\,n\,(2n-1)}{6}$,
+
+$$
+\begin{aligned}
+L_n &= h \sum_{i=0}^{n-1} (i h)^2 = \frac{8}{n^3} \cdot \frac{(n-1)\,n\,(2n-1)}{6} \\
+&= \frac{8}{3} - \frac{4}{n} + \frac{4}{3n^2} ,
+\end{aligned}
+$$
+
+y del mismo modo $R_n = \frac{8}{3} + \frac{4}{n} + \frac{4}{3n^2}$. Las dos tienden a $\frac{8}{3}$, así que esa es el área bajo $x^2$ de 0 a 2.
+
+<KnowledgeCheck id="riemann-left-check" />
+
+<Definition term="Integral definida">
+
+Corta $[a, b]$ en $n$ franjas de ancho $h = (b - a)/n$ y elige un punto cualquiera $x_i^*$ en cada franja. Si las sumas
+
+$$
+S_n = \sum_{i=0}^{n-1} f(x_i^*)\,h
+$$
+
+se acercan al mismo número sin importar cómo se eligen los puntos, ese número es la **integral definida** de $f$ de $a$ a $b$:
+
+$$
+\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=0}^{n-1} f(x_i^*)\,h .
+$$
+
+Las sumas se llaman **sumas de Riemann**. Toda función continua en $[a, b]$ tiene integral.
+
+</Definition>
+
+El signo $\int$ es una S estirada, de suma, y $dx$ representa el ancho $h$ cuando se ha vuelto infinitamente delgado; $a$ y $b$ son los límites de integración. Para $x^2$ en $[0, 2]$ las formas cerradas dan $\int_0^2 x^2\,dx = \frac{8}{3}$. Si conoces el teorema fundamental del cálculo, este da el mismo número a partir de una antiderivada; en esta unidad esos valores exactos sirven para comprobar las sumas.
+
+</ConceptSection>
+
+<ConceptSection title="El área bajo el eje cuenta como negativa">
+
+<Figure id="riemann-signed" caption="La función x³ − 3x en [0, 2]. De 0 a √3 queda bajo el eje y encierra un área de 9/4, sombreada en naranja: esa parte cuenta como negativa. De √3 a 2 queda por encima y encierra 1/4, sombreada en azul. La integral suma las dos con sus signos: 1/4 − 9/4 = −2." />
+
+Donde $f$ es negativa, $f(x_i^*)\,h$ también lo es: una franja bajo el eje resta de la suma. Así que la integral es un **área con signo**, el área sobre el eje menos el área bajo él. Para $f(x) = x^3 - 3x$ en $[0, 2]$, la curva queda bajo el eje hasta $x = \sqrt 3$ y sube por encima después; el área de abajo es $\frac{9}{4}$, la de arriba $\frac{1}{4}$, y
+
+$$
+\int_0^2 (x^3 - 3x)\,dx = \frac{1}{4} - \frac{9}{4} = -2 .
+$$
+
+En física el signo tiene significado: una fuerza que apunta contra el movimiento hace un trabajo negativo, y una velocidad que se vuelve negativa hace regresar al objeto.
+
+<KnowledgeCheck id="riemann-signed-which" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La simulación dibuja $f$ en negro y sobre ella las franjas de una regla, azules donde suman y naranjas donde restan. Los puntos marcan dónde lee $f$ la regla. Mientras avanza la ejecución, $n$ se duplica, de 1 a 2, 4, 8 y así hasta el valor que fija el control, y la franja superior da $n$ y la suma $S_n$ junto a la integral exacta.
+
+La gráfica inferior muestra qué tan lejos está cada suma de la integral, su **error** $|I - S_n|$, contra $n$, ambos en escalas logarítmicas. La línea azul es la regla elegida y el punto con un anillo el $n$ que se muestra; las líneas grises son las otras reglas de esta unidad, que explican las lecciones 2 a 4. En esas escalas, una cantidad que se reduce a la mitad cada vez que $n$ se duplica cae a lo largo de una recta.
+
+<Simulation preset="left" />
+
+En <Preset name="left" />, las sumas por la izquierda de $x^2$ en $[0, 2]$ llegan hasta $n = 16$. Cada una se queda corta respecto a $\frac{8}{3}$ por $\frac{4}{n} - \frac{4}{3n^2}$: por <Value of="leftError8" /> con 8 franjas y por <Value of="leftError16" /> con 16.
+
+<KnowledgeCheck id="riemann-left-predict" />
+
+<Simulation preset="signed" />
+
+En <Preset name="signed" />, las sumas por la izquierda de $x^3 - 3x$ en $[0, 2]$: las franjas naranjas restan, y con 16 franjas la suma es <Value of="signedSum" />, cerca de $-2$. Con 2 franjas la suma da exactamente $-2$, por coincidencia, $h\,[f(0) + f(1)] = 1 \cdot (0 - 2)$: la gráfica inferior cae hasta su piso ahí y vuelve a subir con 4 franjas.
+
+</ConceptSection>
+
+<Summary>
+
+- Una magnitud que cambia a lo largo de un intervalo se suma cortando el intervalo en franjas, tratándola como constante en cada una y sumando: la suma es un área hecha de rectángulos.
+- La suma por la izquierda $L_n$ lee cada altura en el extremo izquierdo de su franja; la suma por la derecha $R_n$, en el derecho. En una curva creciente $L_n$ se queda corta y $R_n$ se pasa, y $R_n - L_n = h\,[f(b) - f(a)]$.
+- La integral definida $\int_a^b f(x)\,dx$ es el límite de las sumas de Riemann cuando las franjas se adelgazan. Para $x^2$ en $[0, 2]$ vale $\frac{8}{3}$.
+- El área bajo el eje cuenta como negativa: la integral es un área con signo.
+
+</Summary>

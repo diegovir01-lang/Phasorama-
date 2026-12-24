@@ -50,6 +50,7 @@ import {
 } from "@phasorama/sims";
 import type { RunConfig } from "@phasorama/sim-core";
 import { linearMaps, mapsApply, mapsEllipseArea, mapsMeasureVector, type MapParams } from "@phasorama/sims";
+import { RIEMANN_DEFS, riemannLeadingError, riemannMeasuredOrder, riemannSum, type RiemannFunction, type RiemannRule } from "@phasorama/sims";
 
 /**
  * The numbers of each unit (ADR-030), computed from the same models the simulations run: lessons print them
@@ -1478,6 +1479,185 @@ function mapsValues(decimal: "." | ","): UnitValues {
   return { text, numbers };
 }
 
+/** A rule's sum with n strips for any f on [a, b]: the questions' own functions, worked as a learner would. */
+export function stripSum(f: (x: number) => number, a: number, b: number, n: number, rule: RiemannRule): number {
+  const h = (b - a) / n;
+  let total = 0;
+  for (let i = 0; i < n; i++) {
+    const x0 = a + i * h;
+    const x1 = a + (i + 1) * h;
+    const xm = (x0 + x1) / 2;
+    total +=
+      rule === "left"
+        ? f(x0)
+        : rule === "right"
+          ? f(x1)
+          : rule === "midpoint"
+            ? f(xm)
+            : rule === "trapezoid"
+              ? (f(x0) + f(x1)) / 2
+              : (f(x0) + 4 * f(xm) + f(x1)) / 6;
+  }
+  return h * total;
+}
+
+/** The smallest n whose error is at most `target`, searched upward from 1. */
+function stripsFor(fn: RiemannFunction, rule: RiemannRule, target: number): number {
+  const exact = RIEMANN_DEFS[fn].exact;
+  let n = 1;
+  while (Math.abs(exact - riemannSum(fn, rule, n)) > target) n++;
+  return n;
+}
+
+/**
+ * The Riemann unit's numbers. Sums of the six functions of the laboratory come from the module that runs it;
+ * sums of the questions' own functions are worked here strip by strip. Errors are I − Sₙ: positive when the sum
+ * falls short. Wrong answers that common mistakes give are named *Mistake*.
+ */
+function riemannValues(decimal: "." | ","): UnitValues {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const sci = (x: number, digits = 2) => formatScientific(x, digits, decimal);
+  // An error as the lessons print it: four decimals while that shows it, scientific notation below 10⁻³.
+  const err = (x: number) => (Math.abs(x) >= 1e-3 ? f(x, 4) : sci(x));
+  const grouped = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+  const sum = riemannSum;
+  const E = (fn: RiemannFunction, rule: RiemannRule, n: number) => RIEMANN_DEFS[fn].exact - sum(fn, rule, n);
+  const target = 1e-6;
+  const gaussJump = Math.abs(1 - Math.exp(-4));
+
+  const numbers: Record<string, number> = {
+    // Lesson 1: x² on [0, 2] with four strips; the force 4/x² from 1 to 4 with three; the check, x² + 1 on [0, 2].
+    left4: sum("square", "left", 4),
+    right4: sum("square", "right", 4),
+    workLeft3: stripSum((x) => 4 / (x * x), 1, 4, 3, "left"),
+    workRight3: stripSum((x) => 4 / (x * x), 1, 4, 3, "right"),
+    checkLeft: stripSum((x) => x * x + 1, 0, 2, 4, "left"),
+    checkLeftRightMistake: stripSum((x) => x * x + 1, 0, 2, 4, "right"),
+    checkLeftNoWidthMistake: stripSum((x) => x * x + 1, 0, 2, 4, "left") / 0.5,
+    leftError8: E("square", "left", 8),
+    leftError16: E("square", "left", 16),
+    signedSum: sum("cubic", "left", 16),
+    // Lesson 2: the midpoint and trapezoid sums of x² with four strips; the check, x³ on [0, 2] with two.
+    mid4: sum("square", "midpoint", 4),
+    trap4: sum("square", "trapezoid", 4),
+    midCheck: stripSum((x) => x * x * x, 0, 2, 2, "midpoint"),
+    midCheckLeftMistake: stripSum((x) => x * x * x, 0, 2, 2, "left"),
+    midCheckTrapMistake: stripSum((x) => x * x * x, 0, 2, 2, "trapezoid"),
+    midError8: E("square", "midpoint", 8),
+    midError16: E("square", "midpoint", 16),
+    // Lesson 3: the force with 30 strips, predicted and true; the checks.
+    workLead30: riemannLeadingError("force", "left", 30),
+    workError30: E("force", "left", 30),
+    workMidLead30: riemannLeadingError("force", "midpoint", 30),
+    workMidError30: E("force", "midpoint", 30),
+    orderCheck: 0.012 / 16,
+    orderCheckFirstMistake: 0.012 / 4,
+    orderCheckOnceMistake: 0.012 / 2,
+    leadCheck: (0.01 / 2) * (Math.E - 1),
+    leadCheckNoHalfMistake: 0.01 * (Math.E - 1),
+    leadCheckEndMistake: (0.01 / 2) * Math.E,
+    // Lesson 4: x² with one parabola; e^(−x²) with four strips; the check, x³ on [0, 2] with one parabola.
+    simpsonSquare1: sum("square", "simpson", 1),
+    gaussMid4: sum("gauss", "midpoint", 4),
+    gaussTrap4: sum("gauss", "trapezoid", 4),
+    gaussSimpson4: sum("gauss", "simpson", 4),
+    simpsonCheck: stripSum((x) => x * x * x, 0, 2, 1, "simpson"),
+    simpsonCheckTrapMistake: stripSum((x) => x * x * x, 0, 2, 1, "trapezoid"),
+    simpsonCheckWeightsMistake: (2 / 6) * (0 + 1 + 8),
+    // The final assessment.
+    finalLeft: stripSum((x) => 1 / x, 1, 3, 4, "left"),
+    finalLeftRightMistake: stripSum((x) => 1 / x, 1, 3, 4, "right"),
+    finalLeftNoWidthMistake: stripSum((x) => 1 / x, 1, 3, 4, "left") / 0.5,
+    finalTrap: stripSum((x) => x * x, 0, 3, 3, "trapezoid"),
+    finalTrapNoHalvesMistake: 0 + 1 + 4 + 9,
+    finalTrapLeftMistake: stripSum((x) => x * x, 0, 3, 3, "left"),
+    finalCost: 50 * Math.sqrt(4e-4 / 1e-6),
+    finalCostFirstMistake: 50 * (4e-4 / 1e-6),
+    finalCostFourthMistake: 50 * Math.sqrt(Math.sqrt(4e-4 / 1e-6)),
+    finalWork: 1 * (2 / 2 + 3 + 4 + 3 + 1 / 2),
+    finalWorkNoHalvesMistake: 2 + 3 + 4 + 3 + 1,
+    finalWorkLeftMistake: 2 + 3 + 4 + 3,
+  };
+  const text: Record<string, string> = {
+    left4: f(numbers.left4!, 2),
+    right4: f(numbers.right4!, 2),
+    workLeft3: f(numbers.workLeft3!, 2),
+    workRight3: f(numbers.workRight3!, 2),
+    checkLeft: f(numbers.checkLeft!, 2),
+    leftError8: err(numbers.leftError8!),
+    leftError16: err(numbers.leftError16!),
+    leftRatio: f(numbers.leftError8! / numbers.leftError16!, 2),
+    signedSum: f(numbers.signedSum!, 5),
+    signedError: err(E("cubic", "left", 16)),
+    mid4: f(numbers.mid4!, 3),
+    trap4: f(numbers.trap4!, 2),
+    mid4Error: err(E("square", "midpoint", 4)),
+    trap4Error: err(E("square", "trapezoid", 4)),
+    left4Error: err(E("square", "left", 4)),
+    midCheck: f(numbers.midCheck!, 1),
+    midError8: err(numbers.midError8!),
+    midError16: err(numbers.midError16!),
+    midRatio: f(numbers.midError8! / numbers.midError16!, 2),
+    workLead30: err(numbers.workLead30!),
+    workError30: err(numbers.workError30!),
+    workMidLead30: err(numbers.workMidLead30!),
+    workMidError30: err(numbers.workMidError30!),
+    orderCheck: f(numbers.orderCheck!, 5),
+    leadCheck: f(numbers.leadCheck!, 5),
+    nLeft: grouped(Math.ceil(gaussJump / target)),
+    nMid: String(stripsFor("gauss", "midpoint", target)),
+    nTrap: String(stripsFor("gauss", "trapezoid", target)),
+    nSimpson: String(stripsFor("gauss", "simpson", target)),
+    nSimpsonEvaluations: String(2 * stripsFor("gauss", "simpson", target) + 1),
+    simpsonSquare1: f(numbers.simpsonSquare1!, 5),
+    gaussExact: f(RIEMANN_DEFS.gauss.exact, 6),
+    gaussMid4: f(numbers.gaussMid4!, 6),
+    gaussTrap4: f(numbers.gaussTrap4!, 6),
+    gaussSimpson4: f(numbers.gaussSimpson4!, 6),
+    gaussBlend4: f((2 * numbers.gaussMid4! + numbers.gaussTrap4!) / 3, 6),
+    gaussMid4Error: err(E("gauss", "midpoint", 4)),
+    gaussTrap4Error: err(E("gauss", "trapezoid", 4)),
+    gaussSimpson4Error: err(E("gauss", "simpson", 4)),
+    gaussSimpson8Error: err(E("gauss", "simpson", 8)),
+    gaussSimpsonRatio: f(E("gauss", "simpson", 4) / E("gauss", "simpson", 8), 1),
+    // Seventeen evaluations of f each: the midpoint rule with 17 strips, the trapezoid rule with 16, Simpson's with 8.
+    fairMid: err(E("gauss", "midpoint", 17)),
+    fairTrap: err(E("gauss", "trapezoid", 16)),
+    fairSimpson: err(E("gauss", "simpson", 8)),
+    simpsonCheck: f(numbers.simpsonCheck!, 0),
+    // The laboratory, as its runs and results table give it.
+    leftSum16: f(sum("square", "left", 16), 5),
+    rightSum16: f(sum("square", "right", 16), 5),
+    rightError16: err(E("square", "right", 16)),
+    trapSum16: f(sum("square", "trapezoid", 16), 5),
+    trapError16: err(E("square", "trapezoid", 16)),
+    leftLead16: err(riemannLeadingError("square", "left", 16)),
+    gaussTrapError8: err(E("gauss", "trapezoid", 8)),
+    gaussMidError8: err(E("gauss", "midpoint", 8)),
+    gaussMidTrapRatio: f(E("gauss", "trapezoid", 8) / E("gauss", "midpoint", 8), 2),
+    workError32: err(E("force", "left", 32)),
+    workError64: err(E("force", "left", 64)),
+    workOrder: f(riemannMeasuredOrder("force", "left", 32), 2),
+    workRatio: f(E("force", "left", 32) / E("force", "left", 64), 2),
+    workMidRatio: f(E("force", "midpoint", 32) / E("force", "midpoint", 64), 2),
+    workSimpsonRatio: f(E("force", "simpson", 32) / E("force", "simpson", 64), 2),
+    cubicMid2: f(sum("cubic", "midpoint", 2), 2),
+    cubicMid2Error: err(E("cubic", "midpoint", 2)),
+    sineSum16: f(sum("sine", "left", 16), 5),
+    sineError16: err(E("sine", "left", 16)),
+    sineOrder: f(riemannMeasuredOrder("sine", "left", 16), 2),
+    sqrtError64: err(E("sqrt", "simpson", 64)),
+    sqrtRatio: f(E("sqrt", "simpson", 32) / E("sqrt", "simpson", 64), 2),
+    sqrtOrder: f(riemannMeasuredOrder("sqrt", "simpson", 32), 2),
+    sqrtLeftOrder: f(riemannMeasuredOrder("sqrt", "left", 32), 2),
+    finalLeft: f(numbers.finalLeft!, 4),
+    finalTrap: f(numbers.finalTrap!, 1),
+    finalCost: f(numbers.finalCost!, 0),
+    finalWork: f(numbers.finalWork!, 1),
+  };
+  return { text, numbers };
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -1489,4 +1669,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   resonance: resValues,
   sir: sirValues,
   "linear-maps": mapsValues,
+  "riemann-sums": riemannValues,
 };

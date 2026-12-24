@@ -107,4 +107,9 @@ export const FIGURE_IDS = [
   "maps-eigen",
   "maps-composition",
   "quiz-maps",
+  // Riemann sums and numerical integration
+  "riemann-leftright",
+  "riemann-signed",
+  "riemann-midpoint",
+  "riemann-loglog",
 ] as const;

@@ -6,6 +6,7 @@ import { LorenzCoverDrawing } from "./lorenz";
 import { LvCoverDrawing } from "./lv";
 import { MapsCoverDrawing } from "./maps";
 import { ResonanceCoverDrawing } from "./resonance";
+import { RiemannCoverDrawing } from "./riemann";
 import { SirCoverDrawing } from "./sir";
 import { TaylorCoverDrawing } from "./taylor";
 import { VdpCoverDrawing } from "./vdp";
@@ -57,6 +58,10 @@ const TEXT = {
       label: "One matrix moving the whole plane. Gray lines show where the square grid goes: a grid of identical slanted parallelograms, with the image of the unit square shaded. A blue arrow and an orange arrow from the origin are the images of the two basis vectors. The dashed unit circle becomes a magenta ellipse, and two dashed gray lines through the origin mark the two directions the map does not turn.",
       caption: "One matrix moves the whole plane: the square grid becomes a grid of parallelograms, the circle an ellipse, and two directions stay on their lines. By the end of the unit you can read the matrix from the picture, say how it changes every area, and find the directions it does not turn.",
     },
+    "riemann-sums": {
+      label: "The curve y = x³ − 3x from 0 to 2, drawn in ink over sixteen thin rectangles that reach from the axis to the curve at the middle of each. From 0 to about 1.7 the curve is below the axis and its rectangles hang down, in orange; after that it rises above the axis, and the last few rectangles stand up, in blue.",
+      caption: "Thin strips under a curve, blue where they add and orange where they subtract: together they close in on the integral. By the end of the unit you can build the sums, say how fast each rule's error falls, and choose the rule that needs the fewest strips.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -97,6 +102,10 @@ const TEXT = {
     "linear-maps": {
       label: "Una matriz que mueve todo el plano. Líneas grises muestran a dónde va la cuadrícula cuadrada: una cuadrícula de paralelogramos inclinados idénticos, con la imagen del cuadrado unidad sombreada. Una flecha azul y una naranja desde el origen son las imágenes de los dos vectores de la base. El círculo unidad a trazos se convierte en una elipse magenta, y dos rectas grises a trazos por el origen marcan las dos direcciones que la transformación no gira.",
       caption: "Una matriz mueve todo el plano: la cuadrícula cuadrada se convierte en una de paralelogramos, el círculo en una elipse, y dos direcciones se quedan en sus rectas. Al final de la unidad sabrás leer la matriz en la imagen, decir cómo cambia cada área y hallar las direcciones que no gira.",
+    },
+    "riemann-sums": {
+      label: "La curva y = x³ − 3x de 0 a 2, dibujada en tinta sobre dieciséis rectángulos delgados que van del eje a la curva en el medio de cada uno. De 0 a cerca de 1,7 la curva está bajo el eje y sus rectángulos cuelgan hacia abajo, en naranja; después sube por encima del eje, y los últimos rectángulos se levantan, en azul.",
+      caption: "Franjas delgadas bajo una curva, azules donde suman y naranjas donde restan: juntas se acercan a la integral. Al final de la unidad sabrás construir las sumas, decir qué tan rápido cae el error de cada regla y elegir la regla que necesita menos franjas.",
     },
   },
 } as const;
@@ -170,6 +179,11 @@ function MapsCover({ locale }: { locale: Locale }) {
   return <MapsCoverDrawing label={TEXT[locale]["linear-maps"].label} />;
 }
 
+/** Riemann sums: midpoint strips under x³ − 3x, adding above the axis and subtracting below (the unit's colours). */
+function RiemannCover({ locale }: { locale: Locale }) {
+  return <RiemannCoverDrawing label={TEXT[locale]["riemann-sums"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -180,6 +194,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   resonance: ResonanceCover,
   sir: SirCover,
   "linear-maps": MapsCover,
+  "riemann-sums": RiemannCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

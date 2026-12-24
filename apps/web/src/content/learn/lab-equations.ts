@@ -56,6 +56,11 @@ export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
     params: { omega0: String.raw`\omega_0`, gamma: String.raw`\gamma`, force: "F", omega: String.raw`\omega` },
     initial: { x0: "x_0", v0: "v_0" },
   },
+  riemann: {
+    tex: String.raw`\begin{gathered} \int_a^b \p{f}(x)\,dx \approx S_{\p{n}} = h \sum_{i=0}^{\p{n}-1} \p{H_i} , \\ h = \frac{b - a}{\p{n}} , \qquad m_i = x_i + \frac{h}{2} , \\[6pt] \p{H_i} = f(x_i) ,\quad f(x_{i+1}) ,\quad f(m_i) , \\ \tfrac{1}{2}\big[f(x_i) + f(x_{i+1})\big] , \\ \tfrac{1}{6}\big[f(x_i) + 4 f(m_i) + f(x_{i+1})\big] \end{gathered}`,
+    params: { fn: "f", rule: "H_i", n: "n" },
+    initial: {},
+  },
   sir: {
     tex: String.raw`\begin{gathered} \dot s = -\p{\beta}\, s\, i, \qquad \dot i = \p{\beta}\, s\, i - \p{\gamma}\, i \\ r = 1 - s - i \\ s(0) = \p{s_0}, \qquad i(0) = \p{i_0} \end{gathered}`,
     params: { beta: String.raw`\beta`, gamma: String.raw`\gamma` },
