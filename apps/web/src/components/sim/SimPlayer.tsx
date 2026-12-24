@@ -11,6 +11,7 @@ type LoadedProps = Omit<PlayerProps, "mod">;
 // full because Next.js preloads a dynamic import rendered on the server only when it can read the path here.
 const PLAYERS: Record<SimId, ComponentType<LoadedProps>> = {
   "driven-oscillator": dynamic(() => import("./players/driven-oscillator")),
+  "linear-maps": dynamic(() => import("./players/linear-maps")),
   "linear-plane": dynamic(() => import("./players/linear-plane")),
   lorenz: dynamic(() => import("./players/lorenz")),
   "lotka-volterra": dynamic(() => import("./players/lotka-volterra")),

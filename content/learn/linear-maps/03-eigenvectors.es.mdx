@@ -1,0 +1,108 @@
+{/* Matrices como transformaciones, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="La mayoría de los vectores giran, algunos no">
+
+Con una transformación lineal la mayoría de los vectores cambian de dirección. En la transformación de las lecciones 1 y 2, $\mathbf v = (2;\ 1)$ llega a $(3;\ 3)$, sobre otra recta que pasa por el origen. Pero en muchas matrices unas pocas direcciones son especiales: un vector sobre ellas cae en su propia recta, solo estirado, encogido o invertido. Sobre esa recta la transformación es simplemente multiplicar por un número.
+
+<Definition term="Vector propio y valor propio">
+
+Un vector $\mathbf v \neq \mathbf 0$ es un **vector propio** de $A$, con **valor propio** $\lambda$, cuando
+
+$$
+A\mathbf v = \lambda \mathbf v .
+$$
+
+Todo múltiplo de $\mathbf v$ también lo es, así que en realidad es una dirección, una recta por el origen que la transformación envía sobre sí misma. $\lambda > 1$ la estira, $0 < \lambda < 1$ la encoge, $\lambda < 0$ la invierte y $\lambda = 0$ la envía al origen.
+
+</Definition>
+
+<Figure id="maps-eigen" caption="La transformación de filas (2; 1) y (1; 2). Los vectores sobre las rectas discontinuas caen en su propia recta: (1; 1) va a (3; 3), tres veces más lejos, y (1; −1) se queda donde está. Todo otro vector gira: (1; 0) va a (2; 1), y (0; 1) a (1; 2), hacia la recta del mayor estiramiento." />
+
+<KnowledgeCheck id="maps-eigen-check" />
+
+</ConceptSection>
+
+<ConceptSection title="La ecuación característica">
+
+$A\mathbf v = \lambda \mathbf v$ dice que $(A - \lambda I)\,\mathbf v = \mathbf 0$ para un vector $\mathbf v \neq \mathbf 0$. La matriz $A - \lambda I$ envía un vector no nulo al origen, y la lección 2 mostró cuándo pasa eso: justo cuando aplasta el plano, cuando su determinante es cero.
+
+$$
+\begin{aligned}
+\det \begin{pmatrix} a - \lambda & b \\ c & d - \lambda \end{pmatrix} &= (a - \lambda)(d - \lambda) - b c \\
+&= \lambda^2 - \tau \lambda + \Delta = 0 ,
+\end{aligned}
+$$
+
+donde $\tau = a + d$ es la **traza** de $A$ y $\Delta = ad - bc$ su determinante. Esta ecuación de segundo grado es la **ecuación característica**. Sus raíces son los valores propios:
+
+$$
+\begin{gathered}
+\lambda = \frac{\tau}{2} \pm \sqrt{\frac{\tau^2}{4} - \Delta} , \\[6pt]
+\lambda_1 + \lambda_2 = \tau , \qquad \lambda_1 \lambda_2 = \Delta .
+\end{gathered}
+$$
+
+<WorkedExample title="Los vectores propios de la transformación de la figura">
+
+Para $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$:
+
+1. $\tau = 4$ y $\Delta = 4 - 1 = 3$, así que $\lambda^2 - 4\lambda + 3 = (\lambda - 3)(\lambda - 1) = 0$: $\lambda_1 = 3$ y $\lambda_2 = 1$.
+2. Para $\lambda_1 = 3$: $A - 3I = \begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix}$, cuyas dos filas dicen $-x + y = 0$. Así que $\mathbf v_1 = (1;\ 1)$.
+3. Para $\lambda_2 = 1$: $A - I = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, así que $x + y = 0$ y $\mathbf v_2 = (1;\ -1)$.
+4. Comprobación: $3 + 1 = 4 = \tau$ y $3 \cdot 1 = 3 = \Delta$.
+
+</WorkedExample>
+
+<KnowledgeCheck id="maps-eigen-value" />
+
+</ConceptSection>
+
+<ConceptSection title="Por qué las rectas discontinuas nunca se mueven">
+
+La simulación mueve el plano pasando por $M(s) = (1 - s)\,I + s\,A$. Si $A\mathbf v = \lambda \mathbf v$, entonces
+
+$$
+M(s)\,\mathbf v = (1 - s)\,\mathbf v + s\lambda\,\mathbf v = (1 - s + s\lambda)\,\mathbf v .
+$$
+
+En cada etapa, un vector propio de $A$ es vector propio de $M(s)$, con un valor propio que va de 1 a $\lambda$. Los puntos sobre una dirección propia se deslizan por ella y nunca la dejan, así que las rectas discontinuas se quedan quietas mientras el resto del plano gira.
+
+<Simulation preset="eigen" />
+
+En <Preset name="eigen" />, la transformación de la figura: el vector negro $(1;\ 1)$ se desliza por su recta hasta <Value of="eigenImage" />, tres veces más lejos. El gris $(1;\ -1)$ no se mueve en absoluto, <Value of="eigenStill" />: su valor propio es 1. El otro vector gris, $(1;\ 0)$, no está en ninguna de las dos rectas. Termina en <Value of="eigenOffImage" />, girado <Value of="eigenOffAngle" />.
+
+</ConceptSection>
+
+<ConceptSection title="Dos direcciones, una, todas o ninguna">
+
+El signo de $\tau^2/4 - \Delta$, el número bajo la raíz, clasifica toda matriz $2 \times 2$:
+
+- **Positivo:** dos valores propios reales distintos, cada uno con su recta, como en el ejemplo.
+- **Cero:** un solo valor propio, repetido. O bien $A = \lambda I$, que multiplica todo vector por $\lambda$, de modo que toda dirección es propia, o bien hay una sola recta. La cizalla de la lección 1, de filas $(1;\ 1)$ y $(0;\ 1)$, tiene $\tau = 2$ y $\Delta = 1$, así que $\lambda = 1$ repetido, y solo el eje $x$ conserva su dirección.
+- **Negativo:** dos valores propios complejos $\alpha \pm \beta i$ y ningún vector propio real: toda dirección gira.
+
+<KnowledgeCheck id="maps-eigen-kind" />
+
+La transformación de filas $(1;\ -1)$ y $(1;\ 1)$ tiene $\tau = 2$ y $\Delta = 2$, así que $\lambda = 1 \pm i$. Gira todo vector 45° y lo estira por $\sqrt 2$, y esos son el ángulo y el módulo de $1 + i$. Una rotación de ángulo $\theta$, de filas $(\cos\theta, -\sin\theta)$ y $(\sin\theta, \cos\theta)$, tiene $\lambda = \cos\theta \pm i \sin\theta$.
+
+<Simulation preset="rotation" />
+
+En <Preset name="rotation" />, ninguna recta se queda quieta y no se dibuja ninguna recta discontinua. La tabla bajo los controles del laboratorio, en la lección 5, muestra el mismo giro de 45° para cualquier vector inicial.
+
+<KeyIdea>
+
+La traza y el determinante deciden los valores propios, y los valores propios deciden qué hace una transformación a lo largo de sus direcciones especiales. En la unidad de sistemas lineales, los mismos números deciden si las soluciones de $\dot{\mathbf u} = A\mathbf u$ crecen, decaen o giran en espiral, y las direcciones propias son sus soluciones en línea recta.
+
+</KeyIdea>
+
+</ConceptSection>
+
+<Summary>
+
+- Un vector propio es una dirección que la transformación no gira: $A\mathbf v = \lambda \mathbf v$, con $\mathbf v \neq \mathbf 0$.
+- Los valores propios resuelven $\lambda^2 - \tau\lambda + \Delta = 0$, con $\tau = a + d$ y $\Delta = ad - bc$, porque $A - \lambda I$ debe aplastar el plano. Suman $\tau$ y su producto es $\Delta$.
+- Cada vector propio resuelve $(A - \lambda I)\,\mathbf v = \mathbf 0$.
+- Dos valores propios reales dan dos direcciones propias; uno repetido da una, o todas cuando $A = \lambda I$; los complejos no dan ninguna.
+- La transformación gradual $M(s) = (1 - s)I + sA$ mantiene cada vector propio de $A$ sobre su recta.
+
+</Summary>

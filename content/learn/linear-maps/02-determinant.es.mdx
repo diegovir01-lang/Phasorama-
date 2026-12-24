@@ -1,0 +1,93 @@
+{/* Matrices como transformaciones, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="El cuadrado unidad se convierte en un paralelogramo">
+
+El cuadrado unidad tiene vértices $\mathbf 0$, $\mathbf e_1$, $\mathbf e_1 + \mathbf e_2$ y $\mathbf e_2$. Una transformación lineal los envía a $\mathbf 0$, $A\mathbf e_1$, $A\mathbf e_1 + A\mathbf e_2$ y $A\mathbf e_2$: el cuadrado se convierte en el paralelogramo sobre las dos columnas, $(a, c)$ y $(b, d)$. ¿Qué tan grande es?
+
+Tomemos el caso de la figura, con las cuatro entradas positivas y la primera columna por debajo de la segunda. El paralelogramo está dentro de un rectángulo de ancho $a + b$ y altura $c + d$. El resto del rectángulo son dos triángulos de catetos $a$ y $c$, dos de catetos $b$ y $d$, y dos rectángulos pequeños de $b$ por $c$. Al quitarlos:
+
+$$
+\begin{aligned}
+&(a + b)(c + d) - 2 \cdot \tfrac12\, a c - 2 \cdot \tfrac12\, b d - 2\, b c \\
+&\qquad = a d - b c .
+\end{aligned}
+$$
+
+<Figure id="maps-area" caption="El paralelogramo sobre las columnas (3; 1) y (1; 2), dentro del rectángulo de ancho 4 y altura 3. Las piezas sombreadas son lo que el rectángulo tiene de más: dos triángulos de catetos 3 y 1, dos de catetos 1 y 2, y dos rectángulos de 1 por 1. Al quitarlas de 12 quedan 3 · 2 − 1 · 1 = 5." />
+
+Cada cuadrado de la cuadrícula se convierte en una copia de ese paralelogramo, así que toda área se multiplica por el mismo número. Una región de cualquier forma puede llenarse con cuadrados pequeños, así que su área también se multiplica por ese número.
+
+<Definition term="Determinante">
+
+El **determinante** de $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ es $\det A = ad - bc$. Su valor absoluto, $|\det A|$, es el factor por el que la transformación multiplica toda área, empezando por la del cuadrado unidad; su signo dice si la transformación conserva la orientación del plano o la invierte.
+
+</Definition>
+
+<WorkedExample title="El área del cuadrado del ejemplo">
+
+Para $A = \begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix}$, la transformación de la lección 1:
+
+1. $\det A = 2 \cdot 1 - (-1) \cdot 1 =$ <Value of="columnsDet" />.
+2. Así que el cuadrado unidad se convierte en un paralelogramo de área 3, y lo mismo cada cuadrado de la cuadrícula.
+3. El disco unidad, de área $\pi$, se convierte en una región de área $3\pi \approx$ <Value of="columnsEllipse" />.
+
+</WorkedExample>
+
+<KnowledgeCheck id="maps-det-value" />
+
+</ConceptSection>
+
+<ConceptSection title="Un determinante negativo es un espejo">
+
+Girar de $\mathbf e_1$ a $\mathbf e_2$ por el camino corto es girar en sentido antihorario. Una transformación **conserva la orientación** cuando girar de $A\mathbf e_1$ a $A\mathbf e_2$ por el camino corto sigue siendo antihorario, y la **invierte** cuando ese giro es horario, como hace un espejo cuando convierte una mano izquierda en una derecha. La fórmula $ad - bc$ registra la diferencia: es positiva en el primer caso y negativa en el segundo, con el mismo valor absoluto, el área.
+
+El ejemplo más simple intercambia las dos coordenadas, $(x, y) \mapsto (y, x)$: es el espejo en la recta $y = x$, de matriz $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Envía $\mathbf e_1$ a $\mathbf e_2$ y $\mathbf e_2$ a $\mathbf e_1$, y $\det = 0 \cdot 0 - 1 \cdot 1 = -1$: las áreas se conservan y la orientación se invierte.
+
+<Figure id="maps-orientation" caption="Una bandera y sus imágenes. A la izquierda, con una transformación de det > 0, el giro de Ae₁ (azul) a Ae₂ (naranja) sigue siendo antihorario y la bandera conserva su sentido. A la derecha, con el espejo en y = x, det = −1: el giro es horario y la bandera queda dada vuelta." />
+
+<Simulation preset="reflection" />
+
+En <Preset name="reflection" />, $\mathbf v = (1;\ 0{,}5)$ termina en <Value of="reflectionImage" />. Observa el área en la franja: baja desde 1, pasa por 0 a mitad de camino y termina en $-1$. En el camino, $\det M(s) = (1 - s)^2 - s^2 = 1 - 2s$. Un determinante que cambia de forma continua no puede pasar de positivo a negativo sin pasar por cero, así que para dar vuelta el plano la transformación gradual debe aplastarlo por un instante.
+
+<KnowledgeCheck id="maps-det-sign" />
+
+</ConceptSection>
+
+<ConceptSection title="Un determinante cero aplasta el plano">
+
+Cuando las dos columnas están sobre una misma recta, el paralelogramo no tiene área y $\det A = 0$. Entonces todo vector, que es una combinación de las columnas, cae sobre esa recta: todo el plano se aplasta sobre ella, o sobre el origen si las dos columnas son cero. Puntos distintos caen en el mismo punto. Si $A\mathbf w = \mathbf 0$ para algún $\mathbf w \neq \mathbf 0$, entonces $\mathbf v$ y $\mathbf v + \mathbf w$ siempre caen juntos, y a partir de dónde cae un punto no hay forma de saber de dónde salió. La lección 4 muestra que ese es justo el caso en que una transformación no puede deshacerse.
+
+<Simulation preset="singular" />
+
+En <Preset name="singular" />, $A = \begin{pmatrix} 1 & 2 \\ 0{,}5 & 1 \end{pmatrix}$: la segunda columna, $(2;\ 1)$, es el doble de la primera, $(1;\ 0{,}5)$, y $\det A = 1 - 2 \cdot 0{,}5 = 0$. La cuadrícula se aplasta sobre la recta que pasa por $(2;\ 1)$. El vector negro $(1;\ 1)$ cae sobre ella, en <Value of="singularImage" />, y el vector gris $(2;\ -1)$ cae en el origen, <Value of="kernelImage" />.
+
+<KnowledgeCheck id="maps-singular-which" />
+
+</ConceptSection>
+
+<ConceptSection title="Los círculos se convierten en elipses">
+
+El círculo unidad se convierte en una elipse, o en un segmento cuando $\det A = 0$. Su área es la del disco, $\pi$, por $|\det A|$. Sus semiejes mayor y menor, $\sigma_1 \ge \sigma_2$, son lo más y lo menos que puede estirarse un vector de longitud 1, y como el área de una elipse es $\pi$ por sus dos semiejes,
+
+$$
+\sigma_1\, \sigma_2 = |\det A| .
+$$
+
+<Figure id="maps-ellipse" caption="El círculo unidad, discontinuo, y su imagen por la matriz de filas (2; 1) y (1; 2), la elipse magenta. Sus semiejes están sobre las diagonales: 3 sobre y = x y 1 sobre y = −x. Su área es π · 3 · 1 = 3π, y det A = 4 − 1 = 3." />
+
+En <Preset name="stretch" />, $A = \begin{pmatrix} 2 & 0 \\ 0 & 0{,}5 \end{pmatrix}$ duplica los anchos y reduce las alturas a la mitad. El círculo se convierte en una elipse de semiejes 2 y 0,5, una forma muy distinta, pero $\det A = 1$: su área es la del círculo, <Value of="stretchEllipse" />.
+
+<Simulation preset="stretch" />
+
+<KnowledgeCheck id="maps-area-scale" />
+
+</ConceptSection>
+
+<Summary>
+
+- Una transformación lineal envía el cuadrado unidad al paralelogramo sobre sus columnas, de área $|ad - bc|$, y multiplica toda área por el mismo factor.
+- $\det A = ad - bc$. Positivo: la orientación se conserva. Negativo: la orientación se invierte, como con un espejo.
+- $\det A = 0$ justo cuando las columnas están sobre una misma recta: el plano se aplasta, puntos distintos caen juntos y la transformación no puede deshacerse.
+- El círculo unidad se convierte en una elipse de área $\pi |\det A|$, con semiejes $\sigma_1 \ge \sigma_2$ tales que $\sigma_1 \sigma_2 = |\det A|$.
+
+</Summary>

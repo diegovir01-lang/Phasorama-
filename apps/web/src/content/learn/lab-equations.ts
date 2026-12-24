@@ -31,6 +31,11 @@ export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
     params: { fn: "f", center: "a", order: "n" },
     initial: {},
   },
+  "linear-maps": {
+    tex: String.raw`\begin{gathered} A = \begin{pmatrix} \p{a} & \p{b} \\ \p{c} & \p{d} \end{pmatrix}, \qquad \mathbf v = \begin{pmatrix} \p{x_0} \\ \p{y_0} \end{pmatrix} \\ A\mathbf v = \p{x_0} \begin{pmatrix} \p{a} \\ \p{c} \end{pmatrix} + \p{y_0} \begin{pmatrix} \p{b} \\ \p{d} \end{pmatrix} \\ M(s) = (1 - s)\, I + s A, \qquad 0 \le s \le 1 \end{gathered}`,
+    params: { a: "a", b: "b", c: "c", d: "d" },
+    initial: { x0: "x_0", y0: "y_0" },
+  },
   "linear-plane": {
     tex: String.raw`\begin{gathered} \begin{pmatrix} \dot x \\ \dot y \end{pmatrix} = \begin{pmatrix} \p{a} & \p{b} \\ \p{c} & \p{d} \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} \\ (x(0),\ y(0)) = (\p{x_0},\ \p{y_0}) \end{gathered}`,
     params: { a: "a", b: "b", c: "c", d: "d" },

@@ -1,0 +1,108 @@
+{/* Matrices as transformations, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Most vectors turn, some do not">
+
+Under a linear map most vectors change direction. In the map of lessons 1 and 2, $\mathbf v = (2, 1)$ lands at $(3, 3)$, on a different line through the origin. But for many matrices a few directions are special: a vector along them lands on its own line, only stretched, shrunk or flipped. On that line the map is just multiplication by a number.
+
+<Definition term="Eigenvector and eigenvalue">
+
+A vector $\mathbf v \neq \mathbf 0$ is an **eigenvector** of $A$, with **eigenvalue** $\lambda$, when
+
+$$
+A\mathbf v = \lambda \mathbf v .
+$$
+
+Every multiple of $\mathbf v$ is one too, so it is really a direction, a line through the origin that the map sends onto itself. $\lambda > 1$ stretches it, $0 < \lambda < 1$ shrinks it, $\lambda < 0$ flips it, and $\lambda = 0$ sends it to the origin.
+
+</Definition>
+
+<Figure id="maps-eigen" caption="The map with rows (2, 1) and (1, 2). Vectors on the dashed lines land on their own line: (1, 1) goes to (3, 3), three times as far, and (1, −1) stays where it is. Every other vector turns: (1, 0) goes to (2, 1), and (0, 1) to (1, 2), toward the line of the larger stretch." />
+
+<KnowledgeCheck id="maps-eigen-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The characteristic equation">
+
+$A\mathbf v = \lambda \mathbf v$ says $(A - \lambda I)\,\mathbf v = \mathbf 0$ for a vector $\mathbf v \neq \mathbf 0$. The matrix $A - \lambda I$ sends a nonzero vector to the origin, and lesson 2 showed when that happens: exactly when it flattens the plane, when its determinant is zero.
+
+$$
+\begin{aligned}
+\det \begin{pmatrix} a - \lambda & b \\ c & d - \lambda \end{pmatrix} &= (a - \lambda)(d - \lambda) - b c \\
+&= \lambda^2 - \tau \lambda + \Delta = 0 ,
+\end{aligned}
+$$
+
+where $\tau = a + d$ is the **trace** of $A$ and $\Delta = ad - bc$ its determinant. This quadratic is the **characteristic equation**. Its roots are the eigenvalues:
+
+$$
+\begin{gathered}
+\lambda = \frac{\tau}{2} \pm \sqrt{\frac{\tau^2}{4} - \Delta} , \\[6pt]
+\lambda_1 + \lambda_2 = \tau , \qquad \lambda_1 \lambda_2 = \Delta .
+\end{gathered}
+$$
+
+<WorkedExample title="The eigenvectors of the figure's map">
+
+For $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$:
+
+1. $\tau = 4$ and $\Delta = 4 - 1 = 3$, so $\lambda^2 - 4\lambda + 3 = (\lambda - 3)(\lambda - 1) = 0$: $\lambda_1 = 3$ and $\lambda_2 = 1$.
+2. For $\lambda_1 = 3$: $A - 3I = \begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix}$, whose rows both say $-x + y = 0$. So $\mathbf v_1 = (1, 1)$.
+3. For $\lambda_2 = 1$: $A - I = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, so $x + y = 0$ and $\mathbf v_2 = (1, -1)$.
+4. Check: $3 + 1 = 4 = \tau$ and $3 \cdot 1 = 3 = \Delta$.
+
+</WorkedExample>
+
+<KnowledgeCheck id="maps-eigen-value" />
+
+</ConceptSection>
+
+<ConceptSection title="Why the dashed lines never move">
+
+The simulation moves the plane through $M(s) = (1 - s)\,I + s\,A$. If $A\mathbf v = \lambda \mathbf v$, then
+
+$$
+M(s)\,\mathbf v = (1 - s)\,\mathbf v + s\lambda\,\mathbf v = (1 - s + s\lambda)\,\mathbf v .
+$$
+
+At every stage, an eigenvector of $A$ is an eigenvector of $M(s)$, with an eigenvalue that runs from 1 to $\lambda$. Points on an eigen-direction slide along it and never leave it, so the dashed lines stay still while the rest of the plane turns.
+
+<Simulation preset="eigen" />
+
+In <Preset name="eigen" />, the map of the figure: the black vector $(1, 1)$ slides out along its line to <Value of="eigenImage" />, three times as far. The gray $(1, -1)$ does not move at all, <Value of="eigenStill" />: its eigenvalue is 1. The other gray vector, $(1, 0)$, is on neither line. It ends at <Value of="eigenOffImage" />, turned by <Value of="eigenOffAngle" />.
+
+</ConceptSection>
+
+<ConceptSection title="Two directions, one, every one, or none">
+
+The sign of $\tau^2/4 - \Delta$, the number under the square root, sorts every $2 \times 2$ matrix:
+
+- **Positive:** two different real eigenvalues, each with its own line, as in the example.
+- **Zero:** one eigenvalue, twice. Either $A = \lambda I$, which multiplies every vector by $\lambda$ so that every direction is an eigen-direction, or there is only one line. The shear of lesson 1, with rows $(1, 1)$ and $(0, 1)$, has $\tau = 2$ and $\Delta = 1$, so $\lambda = 1$ twice, and only the $x$-axis keeps its direction.
+- **Negative:** two complex eigenvalues $\alpha \pm \beta i$ and no real eigenvector: every direction turns.
+
+<KnowledgeCheck id="maps-eigen-kind" />
+
+The map with rows $(1, -1)$ and $(1, 1)$ has $\tau = 2$ and $\Delta = 2$, so $\lambda = 1 \pm i$. It turns every vector by 45° and stretches it by $\sqrt 2$, and those are the angle and the size of $1 + i$. A rotation by an angle $\theta$, with rows $(\cos\theta, -\sin\theta)$ and $(\sin\theta, \cos\theta)$, has $\lambda = \cos\theta \pm i \sin\theta$.
+
+<Simulation preset="rotation" />
+
+In <Preset name="rotation" />, no line stays still and no dashed line is drawn. The table under the laboratory's controls, in lesson 5, shows the same turn of 45° for every starting vector.
+
+<KeyIdea>
+
+The trace and the determinant decide the eigenvalues, and the eigenvalues decide what a map does along its special directions. In the unit on linear systems, the same numbers decide whether the solutions of $\dot{\mathbf u} = A\mathbf u$ grow, decay or spiral, and the eigen-directions are its straight-line solutions.
+
+</KeyIdea>
+
+</ConceptSection>
+
+<Summary>
+
+- An eigenvector is a direction the map does not turn: $A\mathbf v = \lambda \mathbf v$, with $\mathbf v \neq \mathbf 0$.
+- The eigenvalues solve $\lambda^2 - \tau\lambda + \Delta = 0$, with $\tau = a + d$ and $\Delta = ad - bc$, because $A - \lambda I$ must flatten the plane. They add up to $\tau$ and multiply to $\Delta$.
+- Each eigenvector solves $(A - \lambda I)\,\mathbf v = \mathbf 0$.
+- Two real eigenvalues give two eigen-directions; a repeated one gives one, or every direction when $A = \lambda I$; complex ones give none.
+- The morph $M(s) = (1 - s)I + sA$ keeps every eigenvector of $A$ on its line.
+
+</Summary>

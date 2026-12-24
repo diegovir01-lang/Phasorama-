@@ -163,6 +163,26 @@ t/4; `resonance-lessons.test.ts` checks each ω₀, γ, F, ω and start a lesson
 | 6 Synthesis | Final assessment | Which swing is driven above ω₀ | `quiz-lags`: one spring below, at and above ω₀, with the force | Question (data) | done |
 | Unit page | — | What the unit is about | Cover: one spring's resonance curves for five dampings, with the lag | Cover (data) | done |
 
+## Matrices as transformations (done)
+
+Every figure is drawn from the matrices of its lesson (`maps-data.ts`), worked from their entries. Colors, as in the
+simulation: blue, the image of e₁; orange, the image of e₂; magenta, the image of the unit circle; ink, the followed
+vector and the image of the unit square; grey, the moving grid and, dashed, the eigen-directions. Every arrow is also
+named at its tip. Tests check each figure's numbers against the lesson; `maps-lessons.test.ts` checks each matrix
+and vector a lesson prints next to a simulation is the one it loads.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 Where the basis vectors go | Two vectors decide everything | That Av is built from the columns, with v's own recipe | `maps-columns`: the moving grid, the columns, and Av = 2Ae₁ + Ae₂ | Diagram (data) | done |
+| 2 The determinant measures area | The unit square becomes a parallelogram | Where ad − bc comes from | `maps-area`: the parallelogram inside its rectangle, and the six pieces around it | Diagram (data) | done |
+| 2 | A negative determinant is a mirror | What reversing the orientation looks like | `maps-orientation`: a flag under a turn and under the mirror in y = x | Comparison | done |
+| 2 | Circles become ellipses | The semi-axes, and the area π\|det A\| | `maps-ellipse`: the circle and its image under (2, 1; 1, 2), semi-axes 3 and 1 | Diagram (data) | done |
+| 3 Directions that stay on their line | Most vectors turn, some do not | Which vectors keep their line | `maps-eigen`: four vectors and their images, two on the eigen-directions | Diagram (data) | done |
+| 4 Composing maps and undoing them | One map after another | That the order changes the map | `maps-composition`: the unit square under RS and under SR | Comparison | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The simulation labels its arrows itself, and lessons 1–4 explain them | — | not needed |
+| 6 Synthesis | Final assessment | Reading a matrix off a picture | `quiz-maps`: the unit square's image on a grid, the arrows unlabeled by coordinates | Question (data) | done |
+| Unit page | — | What the unit is about | Cover: one matrix moving the grid, the circle and the square, with its eigen-directions | Cover (data) | done |
+
 ## The SIR model of an epidemic (done)
 
 Every curve is a run of the simulation's own equations and integrator (`sir-data.ts`), measured the way the

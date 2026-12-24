@@ -783,6 +783,60 @@ equation they enter lived only in the lessons.
 **Consequences.** The laboratory is readable on its own: the reader sees which equation runs and which of its
 symbols each control moves. Adding a simulation now also means writing its equation, which the tests require.
 
+## ADR-040 · A new unit: matrices as transformations (Pro, first lesson free) · accepted (your instruction) · 2026-12-24
+
+**Context.** Your instruction (2026-12-24): "Después de eso continúa con el siguiente módulo. No tienes que pedirme
+autorización." The choice was mine. I chose matrices as transformations: it is simulation 7 of `SIMULATIONS.md`;
+*Linear algebra* had no unit at all; and the linear-systems unit already lists it as a prerequisite, so it fills
+the gap before the unit that uses eigenvalues most.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: where the basis vectors go (linearity, and the columns of a matrix as the images of
+  e₁ and e₂); the determinant measures area (the parallelogram on the columns, ad − bc derived from a rectangle,
+  orientation and the sign, det = 0 flattening the plane, circles becoming ellipses of area π|det A|); directions
+  that stay on their line (Av = λv, the characteristic equation from det(A − λI) = 0, two directions, one, every
+  one or none); composing maps and undoing them (AB as "first B, then A", AB ≠ BA, det(AB) = det A det B, and the
+  inverse exactly when det A ≠ 0); the laboratory (six experiments, each with a prediction before the explanation);
+  and the synthesis. It points ahead to linear systems in the plane, already published, and to coupled
+  oscillators.
+- **Its simulation** (`packages/sims/src/linear-maps`, version 1.0.0) has no differential equation: it moves the
+  plane from the identity to A through M(s) = (1 − s)I + sA, so every point travels in a straight line from v to Av.
+  s holds at 0 for the first 10 % of the run, eases to 1 by 65 % (smoothstep, exactly 0 and 1 at its ends) and holds
+  there, so the reader sees the start, the motion and the result. The canvas draws the moving grid, the image of
+  the unit square and of the unit circle, the images of e₁ (blue) and e₂ (orange), up to four vectors with their
+  paths, and the eigen-directions of A dashed; the strip gives s, the signed area of the moving square
+  (det M(s)), det A and the eigenvalues. The window fits A's columns and the vectors' images. Because M(s) is
+  linear in s, every eigenvector of A stays on its line at every stage, which lesson 3 proves and the laboratory
+  shows. Presets: `columns`, `shear`, `stretch`, `reflection`, `singular`, `eigen`, `rotation`, `shearturn`,
+  `turnshear`. The readout (`LinearMapsReadout`) gives the columns, Av from them beside where v ended on the run,
+  the angle and the stretch, the determinant with what its sign means, the trace, the eigenvalues and directions,
+  and the ellipse's area from π|det A| beside the area measured on the drawn curve.
+- **Its references.** `linear-maps.json` holds 215 matrices (the presets, six special cases and 200 random ones)
+  with NumPy's determinant, trace, eigenvalues, eigenvectors and singular values, the images of seven vectors and
+  the morph's frames. The simulation's closed forms match within 10⁻¹² (10⁻⁷ for a repeated eigenvalue). The
+  Python tests check the theory: λ₁ + λ₂ = τ, λ₁λ₂ = Δ, σ₁σ₂ = |Δ|, the unit square's image of area det A, and the
+  morph keeping each eigenvector on its line.
+- **Its figures** (`figures/maps.tsx`, numbers from `figures/maps-data.ts`): blue, the image of e₁; orange, the
+  image of e₂; magenta, the image of the unit circle, as in the simulation; ink for the followed vector and the
+  image of the unit square; grey for the moving grid and, dashed, the eigen-directions. Every arrow is also named at
+  its tip. Seven figures: the columns rule, the area derivation, orientation with a flag, the ellipse's semi-axes,
+  the eigen-directions, the two orders of a shear and a quarter turn, and the final assessment's matrix to read off
+  a picture (which names no coordinates). Tests check each figure's numbers against the lessons: the pieces of the
+  area figure add up to the rectangle, the ellipse's semi-axes are 3 and 1, the two products, and so on.
+- **What a lesson prints, its simulation loads.** `maps-lessons.test.ts` checks that every matrix and vector a
+  lesson prints beside a simulation, or an experiment's setup prints, is the one its button loads, and that the
+  presets are the products the lessons build. `learn-content.test.ts` recomputes the unit's numbers and answers.
+- **Its laboratory equation** is A, v, Av = x₀(a, c) + y₀(b, d) and M(s), with a, b, c, d, x₀ and y₀ marked
+  (ADR-039).
+
+**Consequences.**
+- *Linear algebra* has its first unit, and mathematics has two units.
+- Pro gains a unit; the free path is unchanged.
+- The player's clock still reads t, as in every laboratory; the strip's s is the morph's own parameter. If readers
+  find the two confusing, the player can show s instead.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

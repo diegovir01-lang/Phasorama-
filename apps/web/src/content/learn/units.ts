@@ -736,6 +736,102 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["logistic-map", "equilibria-and-linearization"],
   },
+  {
+    id: "linear-maps",
+    slug: { en: "matrices-as-transformations", es: "matrices-como-transformaciones" },
+    title: { en: "Matrices as transformations", es: "Matrices como transformaciones" },
+    summary: {
+      en: "A 2×2 matrix moves the whole plane: where its columns send e₁ and e₂, how the determinant scales areas and flips orientation, which directions stay on their line, and how maps compose and undo.",
+      es: "Una matriz 2×2 mueve todo el plano: a dónde envían sus columnas a e₁ y e₂, cómo el determinante escala las áreas e invierte la orientación, qué direcciones no salen de su recta y cómo se componen y se deshacen las transformaciones.",
+    },
+    intro: {
+      en: "A table of four numbers can be read as an instruction to move the plane: every point goes somewhere new, straight lines stay straight, and the origin stays put. Seen that way, the rules of matrix algebra stop being arbitrary. The product of a matrix and a vector is where the vector lands; the determinant is the factor by which every area grows or shrinks, negative when the plane is flipped over; an eigenvector is a direction the map does not turn; and multiplying two matrices is doing one map after the other. This unit builds each of these ideas from one fact, that a linear map is decided by where it sends the two basis vectors, and checks each one on a simulation that moves the plane from where it is to where the matrix sends it.",
+      es: "Una tabla de cuatro números puede leerse como una instrucción para mover el plano: cada punto va a un lugar nuevo, las rectas siguen siendo rectas y el origen no se mueve. Vistas así, las reglas del álgebra de matrices dejan de ser arbitrarias. El producto de una matriz por un vector es el lugar adonde llega el vector; el determinante es el factor por el que crece o se encoge toda área, negativo cuando el plano se da vuelta; un vector propio es una dirección que la transformación no gira; y multiplicar dos matrices es aplicar una transformación después de la otra. Esta unidad construye cada una de estas ideas a partir de un solo hecho, que una transformación lineal queda decidida por a dónde envía los dos vectores de la base, y comprueba cada una en una simulación que lleva el plano de donde está a donde lo envía la matriz.",
+    },
+    access: "pro",
+    sim: { id: "linear-maps", preset: "columns", presets: ["columns", "shear", "stretch", "reflection", "singular", "eigen", "rotation", "shearturn", "turnshear"] },
+    applications: [
+      {
+        en: "Computer graphics: every rotation, scaling and shear of an image or a 3D model is a matrix, and a chain of them is one product, computed once.",
+        es: "Los gráficos por computadora: toda rotación, escalado y cizalla de una imagen o de un modelo 3D es una matriz, y una cadena de ellas es un solo producto, calculado una vez.",
+      },
+      {
+        en: "Mechanics and materials: how a solid deforms near a point is a linear map, and its eigenvectors are the directions that are only stretched, not turned.",
+        es: "La mecánica y los materiales: cómo se deforma un sólido cerca de un punto es una transformación lineal, y sus vectores propios son las direcciones que solo se estiran, sin girar.",
+      },
+      {
+        en: "Differential equations and data: the eigenvectors of a matrix give the straight-line solutions of u̇ = Au, the normal modes of coupled oscillators and the main directions of a cloud of data.",
+        es: "Las ecuaciones diferenciales y los datos: los vectores propios de una matriz dan las soluciones en línea recta de u̇ = Au, los modos normales de osciladores acoplados y las direcciones principales de una nube de datos.",
+      },
+    ],
+    objectives: [
+      { en: "Read a matrix as a map of the plane: its columns are where e₁ and e₂ land, and Av = x Ae₁ + y Ae₂.", es: "Leer una matriz como una transformación del plano: sus columnas son a donde llegan e₁ y e₂, y Av = x Ae₁ + y Ae₂." },
+      { en: "Derive det A = ad − bc as the signed area of the image of the unit square, and say what its sign and its zero mean.", es: "Deducir det A = ad − bc como el área con signo de la imagen del cuadrado unidad, y decir qué significan su signo y su cero." },
+      { en: "Find eigenvalues from λ² − τλ + Δ = 0 and their eigenvectors, and tell two directions, one direction, every direction and none apart.", es: "Hallar los valores propios con λ² − τλ + Δ = 0 y sus vectores propios, y distinguir dos direcciones, una, todas y ninguna." },
+      { en: "Compose maps as products, see why the order matters and why det(AB) = det A det B, and invert a 2×2 matrix.", es: "Componer transformaciones como productos, ver por qué importa el orden y por qué det(AB) = det A det B, e invertir una matriz 2×2." },
+      { en: "Test every prediction in a simulation that moves the plane and measures where each vector lands.", es: "Poner a prueba cada predicción en una simulación que mueve el plano y mide a dónde llega cada vector." },
+    ],
+    prerequisites: {
+      units: [],
+      concepts: [
+        { en: "Vectors in the plane: components, adding them and multiplying them by a number.", es: "Los vectores del plano: sus componentes, cómo se suman y cómo se multiplican por un número." },
+        { en: "The quadratic formula.", es: "La fórmula de la ecuación de segundo grado." },
+        { en: "Complex numbers a ± bi, for one section of lesson 3.", es: "Los números complejos a ± bi, para una sección de la lección 3." },
+      ],
+    },
+    lessons: [
+      {
+        id: "columns",
+        slug: { en: "where-the-basis-vectors-go", es: "a-donde-van-los-vectores-de-la-base" },
+        title: { en: "Where the basis vectors go", es: "A dónde van los vectores de la base" },
+        summary: { en: "What makes a map linear, why two vectors decide it, and the matrix whose columns they are.", es: "Qué hace lineal a una transformación, por qué dos vectores la deciden y la matriz cuyas columnas son." },
+        kind: "concepts",
+        minutes: 15,
+        preview: true,
+      },
+      {
+        id: "determinant",
+        slug: { en: "the-determinant-measures-area", es: "el-determinante-mide-areas" },
+        title: { en: "The determinant measures area", es: "El determinante mide áreas" },
+        summary: { en: "The unit square's image, the formula ad − bc, a sign that tells a mirror, and a zero that flattens the plane.", es: "La imagen del cuadrado unidad, la fórmula ad − bc, un signo que delata un espejo y un cero que aplasta el plano." },
+        kind: "derivation",
+        minutes: 20,
+      },
+      {
+        id: "eigenvectors",
+        slug: { en: "directions-that-stay-on-their-line", es: "direcciones-que-no-salen-de-su-recta" },
+        title: { en: "Directions that stay on their line", es: "Direcciones que no salen de su recta" },
+        summary: { en: "Eigenvectors and eigenvalues, the characteristic equation, and matrices with one direction, every direction or none.", es: "Vectores y valores propios, la ecuación característica y matrices con una dirección, con todas o con ninguna." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "composition",
+        slug: { en: "composing-maps-and-undoing-them", es: "componer-transformaciones-y-deshacerlas" },
+        title: { en: "Composing maps and undoing them", es: "Componer transformaciones y deshacerlas" },
+        summary: { en: "One map after another is a product, the order matters, determinants multiply, and the inverse undoes a map when det A ≠ 0.", es: "Una transformación después de otra es un producto, el orden importa, los determinantes se multiplican y la inversa deshace una transformación cuando det A ≠ 0." },
+        kind: "derivation",
+        minutes: 20,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: the columns rule, a new shape with the same area, a mirror, a flattened plane, eigen-directions and the order of two maps.", es: "Seis experimentos: la regla de las columnas, otra forma con la misma área, un espejo, un plano aplastado, direcciones propias y el orden de dos transformaciones." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["linear-systems-plane", "coupled-oscillators"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

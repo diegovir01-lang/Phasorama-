@@ -99,4 +99,12 @@ export const FIGURE_IDS = [
   "vaccination-curves",
   "fewer-contacts",
   "quiz-epidemics",
+  // Matrices as transformations
+  "maps-columns",
+  "maps-area",
+  "maps-orientation",
+  "maps-ellipse",
+  "maps-eigen",
+  "maps-composition",
+  "quiz-maps",
 ] as const;

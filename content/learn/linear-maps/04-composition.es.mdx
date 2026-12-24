@@ -1,0 +1,86 @@
+{/* Matrices como transformaciones, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Una transformación después de otra">
+
+Se aplica una transformación $B$ y después una transformación $A$: cada vector va $\mathbf v \mapsto B\mathbf v \mapsto A(B\mathbf v)$. Hacer una transformación lineal después de otra vuelve a ser lineal, así que tiene una matriz, y la lección 1 dice cómo hallarla: sus columnas son a donde terminan $\mathbf e_1$ y $\mathbf e_2$. $\mathbf e_1$ va primero a $B\mathbf e_1$, la primera columna de $B$, y luego a $A$ aplicada a esa columna. La matriz del recorrido completo se escribe $AB$, con la transformación que actúa primero a la derecha, junto al vector.
+
+<Definition term="Producto de dos matrices">
+
+El **producto** $AB$ es la matriz de «primero $B$, después $A$»: $(AB)\,\mathbf v = A(B\mathbf v)$. Sus columnas son $A$ aplicada a las columnas de $B$:
+
+$$
+\begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} e & f \\ g & h \end{pmatrix} = \begin{pmatrix} a e + b g & a f + b h \\ c e + d g & c f + d h \end{pmatrix} .
+$$
+
+</Definition>
+
+<WorkedExample title="Una cizalla y un cuarto de vuelta">
+
+Sean $S = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ la cizalla de la lección 1 y $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ el cuarto de vuelta antihorario, que envía $(x, y)$ a $(-y, x)$.
+
+1. Primero la cizalla, después el giro: las columnas de $S$ son $(1;\ 0)$ y $(1;\ 1)$, y $R$ las envía a $(0;\ 1)$ y $(-1;\ 1)$. Así que $RS = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}$.
+2. Primero el giro, después la cizalla: las columnas de $R$ son $(0;\ 1)$ y $(-1;\ 0)$, y $S$ las envía a $(1;\ 1)$ y $(-1;\ 0)$. Así que $SR = \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix}$.
+3. La fórmula de las entradas da lo mismo: la entrada de arriba a la izquierda de $RS$ es $0 \cdot 1 + (-1) \cdot 0 = 0$, y la de $SR$ es $1 \cdot 0 + 1 \cdot 1 = 1$.
+
+</WorkedExample>
+
+<Figure id="maps-composition" caption="El cuadrado unidad en los dos órdenes. A la izquierda, primero la cizalla y después un cuarto de vuelta, RS: el cuadrado se inclina y luego se para sobre un costado. A la derecha, primero un cuarto de vuelta y después la cizalla, SR: otro paralelogramo. Los dos tienen área 1." />
+
+<KnowledgeCheck id="maps-compose-order" />
+
+</ConceptSection>
+
+<ConceptSection title="El orden importa, las áreas no">
+
+$RS$ y $SR$ son matrices distintas, y envían los vectores a lugares distintos. Los productos de matrices, a diferencia de los de números, dependen del orden: en general $AB \neq BA$. El orden que hay que leer es el de las transformaciones, de derecha a izquierda.
+
+<Simulation preset="shearturn" />
+
+En <Preset name="shearturn" />, el plano va directo a donde lo envía $RS$, y $\mathbf v = (1;\ 1)$ termina en <Value of="shearturnImage" />. En <Preset name="turnshear" />, $SR$ envía el mismo vector a <Value of="turnshearImage" />.
+
+Lo que no depende del orden es el área. $B$ multiplica toda área por $\det B$, y luego $A$ multiplica el resultado por $\det A$, así que
+
+$$
+\det(AB) = \det A \cdot \det B = \det(BA) .
+$$
+
+Tanto $R$ como $S$ tienen determinante 1, así que $RS$ y $SR$ conservan toda área, como muestra la figura, aunque sean transformaciones distintas.
+
+<KnowledgeCheck id="maps-compose-det" />
+
+</ConceptSection>
+
+<ConceptSection title="Deshacer una transformación">
+
+La **inversa** de $A$, que se escribe $A^{-1}$, es la transformación que la deshace: $A^{-1}(A\mathbf v) = \mathbf v$ para todo $\mathbf v$, así que $A^{-1}A = AA^{-1} = I$. No puede existir cuando $\det A = 0$: entonces puntos distintos caen juntos, como mostró la lección 2, y ninguna transformación puede devolver un punto de llegada a dos puntos de partida. Cuando $\det A \neq 0$ existe, y para una matriz $2 \times 2$ tiene una fórmula corta: se intercambian las entradas de la diagonal, se cambia el signo de las otras dos y se divide por el determinante.
+
+$$
+A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} .
+$$
+
+Multiplicar lo comprueba: $\begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} = \begin{pmatrix} ad - bc & 0 \\ 0 & ad - bc \end{pmatrix}$, que es $(ad - bc)\,I$. Y como $\det(A^{-1}) \det A = \det I = 1$, la inversa divide las áreas por lo mismo que $A$ las multiplicó.
+
+<WorkedExample title="Devolver (3; 3)">
+
+La transformación de la lección 1, $A = \begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix}$, envió $(2;\ 1)$ a $(3;\ 3)$.
+
+1. $\det A = 3$, así que $A^{-1} = \dfrac{1}{3} \begin{pmatrix} 1 & 1 \\ -1 & 2 \end{pmatrix}$.
+2. $A^{-1}(3;\ 3) = \tfrac13\,(3 + 3;\ -3 + 6) = \tfrac13\,(6;\ 3) = (2;\ 1)$: de vuelta donde empezó.
+3. $\det(A^{-1}) = \tfrac13 \cdot \tfrac13 \cdot (1 \cdot 2 - 1 \cdot (-1)) = \tfrac13$, uno sobre $\det A$.
+
+</WorkedExample>
+
+<KnowledgeCheck id="maps-inverse" />
+
+<KnowledgeCheck id="maps-inverse-exists" />
+
+</ConceptSection>
+
+<Summary>
+
+- Hacer $B$ y después $A$ es la transformación $AB$, cuyas columnas son $A$ aplicada a las columnas de $B$. Se escribe de derecha a izquierda: la transformación que actúa primero está junto al vector.
+- El orden importa: en general $AB \neq BA$, como muestran la cizalla y el cuarto de vuelta.
+- A las áreas no les importa el orden: $\det(AB) = \det A \det B$.
+- $A$ puede deshacerse justo cuando $\det A \neq 0$, y entonces $A^{-1} = \dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$, con $\det(A^{-1}) = 1/\det A$.
+
+</Summary>

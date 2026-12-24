@@ -98,6 +98,74 @@
         "tooShort": "the run ({duration} s) is too short for two maxima"
       }
     },
+    "linear-maps": {
+      "title": "Matrices as transformations",
+      "describe": "The plane moved by the matrix A with rows ({a}, {b}) and ({c}, {d}): the grid, the unit square, the unit circle and the vector v = ({x0}, {y0}) go from where they are to where A sends them, each point on a straight line. v lands at ({ax}, {ay}). The determinant is {det}: {orientation, select, kept {areas are multiplied by it, and orientation is kept.} reversed {areas are multiplied by its size, and orientation is reversed, as in a mirror.} other {the plane is flattened onto a line or a point.}} {kind, select, distinct {Two directions stay on their own lines, with eigenvalues {l1} and {l2}.} repeated {Only one direction stays on its own line, with eigenvalue {l1}.} scalar {Every direction stays on its own line: A multiplies every vector by {l1}.} other {No direction stays on its own line: the eigenvalues are {re} ± {im}i.}}",
+      "params": {
+        "a": "a, row 1, column 1",
+        "b": "b, row 1, column 2",
+        "c": "c, row 2, column 1",
+        "d": "d, row 2, column 2"
+      },
+      "initial": {
+        "x0": "x₀, first component of v",
+        "y0": "y₀, second component of v"
+      },
+      "canvas": {
+        "area": "area"
+      },
+      "presets": {
+        "columns": "The columns rule (det = 3)",
+        "shear": "A shear (det = 1)",
+        "stretch": "Stretch and squeeze (det = 1)",
+        "reflection": "A mirror in y = x (det = −1)",
+        "singular": "Parallel columns (det = 0)",
+        "eigen": "Two eigen-directions (λ = 3 and 1)",
+        "rotation": "Turn by 45° and stretch by √2",
+        "shearturn": "Shear, then quarter turn (RS)",
+        "turnshear": "Quarter turn, then shear (SR)"
+      },
+      "layers": {
+        "circle": "The unit circle and its image",
+        "eigenvectors": "Eigen-directions of A"
+      },
+      "readout": {
+        "title": "Results: the theory beside the simulation",
+        "e1": "Ae₁, the first column (a, c)",
+        "e2": "Ae₂, the second column (b, d)",
+        "image": "Av = x₀ Ae₁ + y₀ Ae₂",
+        "imageNote": "from the columns",
+        "imageMeasured": "Where v ended in the simulation",
+        "imageMeasuredNote": "after the morph from I to A",
+        "angle": "Angle from v to Av",
+        "angleEigen": "v is on an eigen-direction: it only stretches",
+        "angleFlip": "v is on an eigen-direction with λ < 0: it flips",
+        "angleTurn": "counterclockwise if positive",
+        "angleNone": "v or Av is the zero vector",
+        "ratio": "Stretch |Av| / |v|",
+        "ratioNote": "how many times longer v became",
+        "det": "Determinant det A = ad − bc",
+        "detKept": "areas are multiplied by det A; orientation kept",
+        "detReversed": "areas are multiplied by |det A|; orientation reversed",
+        "detFlat": "the plane falls onto a line or a point: no inverse",
+        "trace": "Trace a + d",
+        "traceNote": "the sum of the eigenvalues",
+        "eigenvalues": "Eigenvalues",
+        "distinct": "two eigen-directions; their product is det A",
+        "repeated": "repeated, with only one eigen-direction",
+        "scalar": "A = λI: every direction is an eigen-direction",
+        "complex": "complex: every direction turns",
+        "directions": "Eigen-directions",
+        "noDirections": "none: no vector keeps its direction",
+        "everyDirection": "every direction",
+        "ellipse": "Area of the image of the unit circle, π|det A|",
+        "ellipseNote": "an ellipse with semi-axes σ₁ = {s1} and σ₂ = {s2}",
+        "ellipseMeasured": "Area measured on the drawn curve",
+        "ellipseMeasuredNote": "a polygon of 360 sides",
+        "and": "and",
+        "twice": "twice"
+      }
+    },
     "linear-plane": {
       "title": "Linear systems in the plane",
       "describe": "Phase portrait of x′ = {a} x + {b} y, y′ = {c} x + {d} y, with the followed solution starting at ({x0}, {y0}). {kind, select, saddle {The origin is a saddle: the eigenvalues {l1} and {l2} have opposite signs, so solutions come in along one straight line and leave along the other.} stable_node {The origin is a stable node: both eigenvalues, {l1} and {l2}, are negative, and every solution goes into it without turning around it.} unstable_node {The origin is an unstable node: both eigenvalues, {l1} and {l2}, are positive, and every solution leaves it without turning around it.} stable_spiral {The origin is a stable spiral: the eigenvalues {re} ± {im}i have a negative real part, so solutions turn around it while closing in.} unstable_spiral {The origin is an unstable spiral: the eigenvalues {re} ± {im}i have a positive real part, so solutions turn around it while moving away.} center {The origin is a center: the eigenvalues ±{im}i are purely imaginary, and every solution goes around a closed ellipse.} other {The determinant is zero: a whole line of points is at rest.}} The run lasts {duration} time units.",

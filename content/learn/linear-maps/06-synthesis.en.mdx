@@ -1,0 +1,76 @@
+{/* Matrices as transformations, lesson 6: synthesis and final assessment (English). */}
+
+<Summary>
+
+**The unit on one page.**
+
+- A linear map keeps sums and multiples, $T(\mathbf u + \mathbf w) = T(\mathbf u) + T(\mathbf w)$ and $T(c\,\mathbf v) = c\,T(\mathbf v)$, so it fixes the origin and turns the square grid into a grid of identical parallelograms.
+- It is decided by where it sends $\mathbf e_1$ and $\mathbf e_2$. Those are the columns of its matrix, and $A\mathbf v = x\,(a, c) + y\,(b, d)$.
+- $\det A = ad - bc$ is the signed area of the parallelogram on the columns. Every area is multiplied by $|\det A|$; a negative sign reverses the orientation, and $\det A = 0$ flattens the plane onto a line or a point.
+- The unit circle becomes an ellipse of area $\pi|\det A|$, whose semi-axes multiply to $|\det A|$.
+- An eigenvector keeps its line: $A\mathbf v = \lambda\mathbf v$. The eigenvalues solve $\lambda^2 - \tau\lambda + \Delta = 0$; they can be two real numbers, one repeated, or a complex pair with no real direction at all.
+- Doing $B$ and then $A$ is the product $AB$. The order matters, but determinants multiply in either order. $A$ can be undone exactly when $\det A \neq 0$.
+
+</Summary>
+
+<KeyEquations>
+
+The matrix and where it sends a vector:
+
+$$
+\begin{gathered}
+A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} , \\[6pt]
+A\mathbf v = x \begin{pmatrix} a \\ c \end{pmatrix} + y \begin{pmatrix} b \\ d \end{pmatrix} .
+\end{gathered}
+$$
+
+Areas, and the eigenvalues:
+
+$$
+\begin{gathered}
+\det A = ad - bc , \\
+\text{area of the image} = |\det A| \times \text{area} , \\[6pt]
+\lambda^2 - \tau\lambda + \Delta = 0 , \\
+\tau = a + d , \qquad \Delta = \det A .
+\end{gathered}
+$$
+
+Products and inverses:
+
+$$
+\begin{gathered}
+(AB)\,\mathbf v = A(B\mathbf v) , \\
+\det(AB) = \det A \det B , \\[6pt]
+A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} .
+\end{gathered}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Reading a column as a row.** The first column of $A$, $(a, c)$, is where $\mathbf e_1$ goes. The first row, $(a, b)$, gives only the first coordinate of every image.
+- **Adding the diagonal products.** $\det A$ subtracts them: $ad - bc$, not $ad + bc$. The sum has no meaning as an area.
+- **Dropping the sign of the determinant.** Its size is the area factor; its sign says whether the plane was flipped over. An area is $|\det A|$ times the old one, never a negative number.
+- **Expecting every matrix to have eigenvectors.** A rotation turns every direction: its eigenvalues are complex, and no real line stays put.
+- **Thinking the diagonal entries are the eigenvalues.** They are only for a triangular matrix, with $b = 0$ or $c = 0$. In general they come from $\lambda^2 - \tau\lambda + \Delta = 0$.
+- **Reading a product left to right.** $AB$ means $B$ first. The map next to the vector acts first, and swapping the two usually changes the result.
+- **Inverting entry by entry.** The inverse of a matrix is not the matrix of the reciprocals of its entries: it swaps the diagonal, changes the other signs and divides by $\det A$.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+The same ideas, in three dimensions, use $3 \times 3$ matrices: the determinant becomes the volume of a parallelepiped, and the characteristic equation is a cubic, so every real $3 \times 3$ matrix has at least one real eigenvalue. In the unit on linear systems, the matrix stops being a single move and becomes a rate: $\dot{\mathbf u} = A\mathbf u$, whose solutions along an eigenvector grow or decay as $e^{\lambda t}$, and whose trace and determinant sort every phase portrait. And for a symmetric matrix, with $b = c$, the eigenvectors are perpendicular and the ellipse's axes lie along them, the start of the singular value decomposition, of normal modes and of principal components.
+
+<NextUnits />
+
+</ConceptSection>

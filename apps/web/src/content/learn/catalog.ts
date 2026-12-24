@@ -303,7 +303,7 @@ export const CATALOG: readonly DisciplineDef[] = [
           {
             id: "matrices",
             title: { en: "Matrices", es: "Matrices" },
-            units: [{ id: "linear-maps", title: { en: "Matrices as transformations", es: "Matrices como transformaciones" }, status: "planned" }],
+            units: [{ unit: "linear-maps" }],
           },
         ],
       },

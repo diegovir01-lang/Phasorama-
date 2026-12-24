@@ -211,6 +211,24 @@ def write_sir(check: bool) -> int:
     return 0
 
 
+def write_linear_maps(check: bool) -> int:
+    from .linear_maps import build as build_maps
+
+    data = build_maps()
+    path = path_for("linear-maps")
+    rows = lambda d: np.array([[c["det"], c["trace"], *c["sigma"], *(x for im in c["images"] for x in im)] for c in d["cases"]])
+    if check:
+        stored = json.loads(path.read_text())
+        a, b = rows(data), rows(stored)
+        ok = a.shape == b.shape and [c["m"] for c in data["cases"]] == [c["m"] for c in stored["cases"]]
+        ok = ok and float(np.max(np.abs(a - b))) <= 1e-12
+        print(f"linear-maps: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"wrote {path.relative_to(FIXTURES.parent)} ({len(data['cases'])} matrices)")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     FIXTURES.mkdir(exist_ok=True)
@@ -222,6 +240,7 @@ def main(argv: list[str]) -> int:
     status |= write_lv(check)
     status |= write_driven(check)
     status |= write_sir(check)
+    status |= write_linear_maps(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

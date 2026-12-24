@@ -35,6 +35,9 @@ describe("search engines", () => {
     expect(urls).toContain("https://www.phasorama.site/en/learn/biophysics-and-mathematical-biology/species-interactions");
     expect(urls).toContain("https://www.phasorama.site/en/learn/biophysics-and-mathematical-biology/species-interactions/predator-and-prey-the-lotka-volterra-model");
     expect(urls).toContain("https://www.phasorama.site/en/learn/biophysics-and-mathematical-biology/epidemiological-models/the-sir-model-of-an-epidemic");
+    expect(urls).toContain("https://www.phasorama.site/en/learn/mathematics/linear-algebra/matrices-as-transformations");
+    expect(urls).toContain("https://www.phasorama.site/es/aprender/matematicas/algebra-lineal/matrices-como-transformaciones/a-donde-van-los-vectores-de-la-base");
+    expect(urls).not.toContain("https://www.phasorama.site/en/learn/mathematics/linear-algebra/matrices-as-transformations/laboratory");
     expect(urls.some((u) => u.includes("/learn/biophysics-and-mathematical-biology/mathematical-ecology"))).toBe(false);
     for (const e of entries) {
       const langs = e.alternates!.languages!;

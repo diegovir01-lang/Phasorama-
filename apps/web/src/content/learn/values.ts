@@ -49,6 +49,7 @@ import {
   type SirParams,
 } from "@phasorama/sims";
 import type { RunConfig } from "@phasorama/sim-core";
+import { linearMaps, mapsApply, mapsEllipseArea, mapsMeasureVector, type MapParams } from "@phasorama/sims";
 
 /**
  * The numbers of each unit (ADR-030), computed from the same models the simulations run: lessons print them
@@ -1352,6 +1353,131 @@ function sirValues(decimal: "." | ","): UnitValues {
   return { text, numbers };
 }
 
+/** A run of the matrix laboratory: a preset, with entries or the first vector changed if asked. */
+export function mapsRun(preset: string, params: Partial<MapParams> = {}, start?: readonly [number, number]) {
+  const p = linearMaps.presets[preset]!;
+  const initial = start === undefined ? p.initial! : [[...start], ...p.initial!.slice(1)];
+  const config = parseRunConfig(linearMaps, {
+    simId: linearMaps.id,
+    simVersion: linearMaps.version,
+    seed: 0,
+    ...p,
+    params: { ...linearMaps.defaults, ...p.params, ...params },
+    initial,
+  });
+  const run = linearMaps.simulate(config);
+  return { config, run, vectors: run.timeline.map((tl) => mapsMeasureVector(tl, config.frames)) };
+}
+
+/**
+ * The matrix unit's numbers. Points print as (3, 3), or (3; 3) in Spanish, with as few decimals as they need.
+ * Hand computations of the lessons (images, determinants, eigenvalues, products, inverses) are worked here from
+ * their entries; where a vector lands, how far it turned and the ellipse's area are measured on the laboratory's
+ * runs, as its results table measures them. Wrong answers that common mistakes give are named *Mistake*.
+ */
+function mapsValues(decimal: "." | ","): UnitValues {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const short = (x: number) => f(x, Number.isInteger(Math.round(x * 1e9) / 1e9) ? 0 : Math.abs(x * 10 - Math.round(x * 10)) < 1e-9 ? 1 : 2);
+  const point = (x: number, y: number) => `(${short(x)}${decimal === "," ? ";" : ","} ${short(y)})`;
+  const deg = (x: number) => `${f(x, 1)}°`;
+  const det = ([a, b, c, d]: readonly number[]) => a! * d! - b! * c!;
+
+  const columns = mapsRun("columns");
+  const [cx, cy] = columns.vectors[0]!.end;
+  const shear = mapsRun("shear").vectors[0]!.end;
+  const stretched = mapsRun("stretch", { d: 1 });
+  const singular = mapsRun("singular");
+  const kernel = mapsRun("singular", {}, [2, -1]).vectors[0]!.end;
+  const eigen = mapsRun("eigen").vectors;
+  const swapped = mapsRun("eigen", { b: -1, c: -1 }).vectors;
+  const rs = mapsRun("shearturn").vectors[0]!.end;
+  const sr = mapsRun("turnshear").vectors[0]!.end;
+  const reflection = mapsRun("reflection").vectors[0]!.end;
+  const reflectionX = mapsRun("reflection", { a: 1, b: 0, c: 0, d: -1 }).vectors[0]!.end;
+  // Lesson 3's check: A = (4, 1; 2, 3), τ = 7, Δ = 10, λ² − 7λ + 10 = 0.
+  const tau = 7;
+  const delta = 10;
+  const root = Math.sqrt((tau * tau) / 4 - delta);
+
+  const numbers: Record<string, number> = {
+    // Lesson 1: A = (2, −1; 1, 1) and v = (2, 1); the check's A = (3, 1; −2, 4) and v = (1, 2).
+    columnsImageX: cx,
+    columnsImageY: cy,
+    imageCheck: mapsApply([3, 1, -2, 4], 1, 2)[1],
+    imageCheckTransposeMistake: mapsApply([3, -2, 1, 4], 1, 2)[1],
+    imageCheckFirstMistake: mapsApply([3, 1, -2, 4], 1, 2)[0],
+    // Lesson 2: the example's determinant and ellipse, and the checks.
+    columnsDet: det([2, -1, 1, 1]),
+    columnsEllipse: Math.PI * Math.abs(det([2, -1, 1, 1])),
+    detCheck: det([3, 1, -2, 4]),
+    detCheckSumMistake: 3 * 4 + 1 * -2,
+    detCheckDiagonalMistake: 3 * 4,
+    areaCheck: 5 * 3,
+    areaCheckSignedMistake: 5 * -3,
+    areaCheckDivideMistake: 5 / 3,
+    stretchEllipse: mapsEllipseArea([2, 0, 0, 0.5]),
+    // Lesson 3: the check's larger eigenvalue, and the mistakes.
+    eigenCheck: tau / 2 + root,
+    eigenCheckTraceMistake: tau,
+    eigenCheckSignMistake: -tau / 2 + root,
+    eigenOffAngle: eigen[2]!.angle,
+    // Lesson 4: determinants multiply; the check's inverse of (3, 1; 5, 2), whose determinant is 1.
+    composeDet: 2 * -3,
+    composeDetSumMistake: 2 + -3,
+    composeDetAbsMistake: Math.abs(2 * -3),
+    inverseCheck: -5 / det([3, 1, 5, 2]),
+    inverseCheckSignMistake: 5 / det([3, 1, 5, 2]),
+    inverseCheckDetMistake: -5 / (3 * 2 + 1 * 5),
+    // The laboratory, measured on its runs.
+    columnsAngle: columns.vectors[0]!.angle,
+    columnsRatio: columns.vectors[0]!.ratio,
+    stretchArea: mapsEllipseArea([2, 0, 0, 0.5]),
+    stretchDoubleArea: mapsEllipseArea([2, 0, 0, 1]),
+    eigenStretch: eigen[0]!.ratio,
+    // The final assessment: a triangle of area 2 under (1, 2; 3, −1), and the eigenvalues of (1, 2; 2, 1).
+    finalArea: 2 * Math.abs(det([1, 2, 3, -1])),
+    finalAreaSignedMistake: 2 * det([1, 2, 3, -1]),
+    finalAreaSumMistake: 2 * (1 * -1 + 2 * 3),
+    finalEigen: 1 - 2,
+    finalEigenDiagonalMistake: 1,
+    finalEigenSignMistake: -3,
+  };
+  const text: Record<string, string> = {
+    columnsImage: point(cx, cy),
+    shearImage: point(shear[0], shear[1]),
+    imageCheck: short(numbers.imageCheck!),
+    columnsDet: short(numbers.columnsDet!),
+    columnsEllipse: f(numbers.columnsEllipse!, 2),
+    detCheck: short(numbers.detCheck!),
+    areaCheck: short(numbers.areaCheck!),
+    stretchEllipse: f(numbers.stretchEllipse!, 2),
+    eigenCheck: short(numbers.eigenCheck!),
+    eigenOffAngle: deg(numbers.eigenOffAngle!),
+    eigenOffImage: point(eigen[2]!.end[0], eigen[2]!.end[1]),
+    eigenImage: point(eigen[0]!.end[0], eigen[0]!.end[1]),
+    eigenStill: point(eigen[1]!.end[0], eigen[1]!.end[1]),
+    swappedFirst: point(swapped[0]!.end[0], swapped[0]!.end[1]),
+    swappedSecond: point(swapped[1]!.end[0], swapped[1]!.end[1]),
+    composeDet: short(numbers.composeDet!),
+    inverseCheck: short(numbers.inverseCheck!),
+    shearturnImage: point(rs[0], rs[1]),
+    turnshearImage: point(sr[0], sr[1]),
+    reflectionImage: point(reflection[0], reflection[1]),
+    reflectionXImage: point(reflectionX[0], reflectionX[1]),
+    columnsAngle: deg(numbers.columnsAngle!),
+    columnsRatio: f(numbers.columnsRatio!, 2),
+    stretchArea: f(numbers.stretchArea!, 2),
+    stretchDoubleArea: f(numbers.stretchDoubleArea!, 2),
+    singularImage: point(singular.vectors[0]!.end[0], singular.vectors[0]!.end[1]),
+    kernelImage: point(kernel[0], kernel[1]),
+    eigenStretch: f(numbers.eigenStretch!, 2),
+    finalArea: short(numbers.finalArea!),
+    finalEigen: short(numbers.finalEigen!),
+    stretchedDet: short(stretched.run.scene.det),
+  };
+  return { text, numbers };
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -1362,4 +1488,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "lotka-volterra": lvValues,
   resonance: resValues,
   sir: sirValues,
+  "linear-maps": mapsValues,
 };

@@ -1,0 +1,93 @@
+{/* Matrices as transformations, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The unit square becomes a parallelogram">
+
+The unit square has corners $\mathbf 0$, $\mathbf e_1$, $\mathbf e_1 + \mathbf e_2$ and $\mathbf e_2$. A linear map sends them to $\mathbf 0$, $A\mathbf e_1$, $A\mathbf e_1 + A\mathbf e_2$ and $A\mathbf e_2$: the square becomes the parallelogram on the two columns, $(a, c)$ and $(b, d)$. How big is it?
+
+Take the case of the figure, with all four entries positive and the first column below the second. The parallelogram sits inside a rectangle $a + b$ wide and $c + d$ tall. The rest of the rectangle is two triangles with legs $a$ and $c$, two with legs $b$ and $d$, and two small rectangles $b$ by $c$. Taking them away:
+
+$$
+\begin{aligned}
+&(a + b)(c + d) - 2 \cdot \tfrac12\, a c - 2 \cdot \tfrac12\, b d - 2\, b c \\
+&\qquad = a d - b c .
+\end{aligned}
+$$
+
+<Figure id="maps-area" caption="The parallelogram on the columns (3, 1) and (1, 2), inside the rectangle 4 wide and 3 tall. The shaded pieces are what the rectangle has beyond it: two triangles with legs 3 and 1, two with legs 1 and 2, and two rectangles 1 by 1. Taking them from 12 leaves 3 · 2 − 1 · 1 = 5." />
+
+Every square of the grid becomes a copy of that parallelogram, so every area is multiplied by the same number. A region of any shape can be filled with small squares, so its area is multiplied by that number too.
+
+<Definition term="Determinant">
+
+The **determinant** of $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ is $\det A = ad - bc$. Its size, $|\det A|$, is the factor by which the map multiplies every area, starting with the unit square's; its sign says whether the map keeps the orientation of the plane or reverses it.
+
+</Definition>
+
+<WorkedExample title="The area of the example's square">
+
+For $A = \begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix}$, the map of lesson 1:
+
+1. $\det A = 2 \cdot 1 - (-1) \cdot 1 =$ <Value of="columnsDet" />.
+2. So the unit square becomes a parallelogram of area 3, and every grid square does too.
+3. The unit disc, of area $\pi$, becomes a region of area $3\pi \approx$ <Value of="columnsEllipse" />.
+
+</WorkedExample>
+
+<KnowledgeCheck id="maps-det-value" />
+
+</ConceptSection>
+
+<ConceptSection title="A negative determinant is a mirror">
+
+Turning from $\mathbf e_1$ to $\mathbf e_2$ the short way is turning counterclockwise. A map **keeps the orientation** when turning from $A\mathbf e_1$ to $A\mathbf e_2$ the short way is still counterclockwise, and **reverses** it when that turn is clockwise, as a mirror does when it turns a left hand into a right hand. The formula $ad - bc$ keeps track of the difference: it is positive in the first case and negative in the second, with the same size, the area.
+
+The simplest example swaps the two coordinates, $(x, y) \mapsto (y, x)$: it is the mirror in the line $y = x$, with matrix $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. It sends $\mathbf e_1$ to $\mathbf e_2$ and $\mathbf e_2$ to $\mathbf e_1$, and $\det = 0 \cdot 0 - 1 \cdot 1 = -1$: areas are kept, orientation reversed.
+
+<Figure id="maps-orientation" caption="A flag and its images. On the left, under a map with det > 0, the turn from Ae₁ (blue) to Ae₂ (orange) is still counterclockwise and the flag still points the same way around. On the right, under the mirror in y = x, det = −1: the turn is clockwise and the flag is flipped over." />
+
+<Simulation preset="reflection" />
+
+In <Preset name="reflection" />, $\mathbf v = (1, 0.5)$ ends at <Value of="reflectionImage" />. Watch the area in the strip: it falls from 1, passes through 0 halfway, and ends at $-1$. On the way, $\det M(s) = (1 - s)^2 - s^2 = 1 - 2s$. A determinant that changes continuously cannot go from positive to negative without passing through zero, so to flip the plane over, the morph must flatten it for an instant.
+
+<KnowledgeCheck id="maps-det-sign" />
+
+</ConceptSection>
+
+<ConceptSection title="A zero determinant flattens the plane">
+
+When the two columns lie on one line, the parallelogram has no area, and $\det A = 0$. Then every vector, a combination of the columns, lands on that line: the whole plane is flattened onto it, or onto the origin if both columns are zero. Different points land on the same point. If $A\mathbf w = \mathbf 0$ for some $\mathbf w \neq \mathbf 0$, then $\mathbf v$ and $\mathbf v + \mathbf w$ always land together, and from where a point lands there is no telling where it started. Lesson 4 shows that this is exactly when a map cannot be undone.
+
+<Simulation preset="singular" />
+
+In <Preset name="singular" />, $A = \begin{pmatrix} 1 & 2 \\ 0.5 & 1 \end{pmatrix}$: the second column, $(2, 1)$, is twice the first, $(1, 0.5)$, and $\det A = 1 - 2 \cdot 0.5 = 0$. The grid collapses onto the line through $(2, 1)$. The black vector $(1, 1)$ lands on it, at <Value of="singularImage" />, and the gray vector $(2, -1)$ lands on the origin, <Value of="kernelImage" />.
+
+<KnowledgeCheck id="maps-singular-which" />
+
+</ConceptSection>
+
+<ConceptSection title="Circles become ellipses">
+
+The unit circle becomes an ellipse, or a segment when $\det A = 0$. Its area is the disc's, $\pi$, times $|\det A|$. Its longest and shortest semi-axes, $\sigma_1 \ge \sigma_2$, are the most and the least that a vector of length 1 can be stretched, and since the area of an ellipse is $\pi$ times its two semi-axes,
+
+$$
+\sigma_1\, \sigma_2 = |\det A| .
+$$
+
+<Figure id="maps-ellipse" caption="The unit circle, dashed, and its image under the matrix with rows (2, 1) and (1, 2), the magenta ellipse. Its semi-axes lie along the diagonals: 3 along y = x and 1 along y = −x. Its area is π · 3 · 1 = 3π, and det A = 4 − 1 = 3." />
+
+In <Preset name="stretch" />, $A = \begin{pmatrix} 2 & 0 \\ 0 & 0.5 \end{pmatrix}$ doubles widths and halves heights. The circle becomes an ellipse with semi-axes 2 and 0.5, a very different shape, but $\det A = 1$: its area is the circle's, <Value of="stretchEllipse" />.
+
+<Simulation preset="stretch" />
+
+<KnowledgeCheck id="maps-area-scale" />
+
+</ConceptSection>
+
+<Summary>
+
+- A linear map sends the unit square to the parallelogram on its columns, of area $|ad - bc|$, and multiplies every area by the same factor.
+- $\det A = ad - bc$. Positive: orientation kept. Negative: orientation reversed, as by a mirror.
+- $\det A = 0$ exactly when the columns lie on one line: the plane is flattened, different points land together, and the map cannot be undone.
+- The unit circle becomes an ellipse of area $\pi |\det A|$, with semi-axes $\sigma_1 \ge \sigma_2$ such that $\sigma_1 \sigma_2 = |\det A|$.
+
+</Summary>

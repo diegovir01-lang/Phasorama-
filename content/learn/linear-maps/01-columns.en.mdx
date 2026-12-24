@@ -1,0 +1,91 @@
+{/* Matrices as transformations, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A rule that moves every point">
+
+A transformation of the plane is a rule $T$ that sends every point, or every vector $\mathbf v$ from the origin to that point, to a new one, $T(\mathbf v)$. Most rules bend the plane in complicated ways. The ones this unit studies keep its structure: they are **linear**. A map $T$ is linear when, for every pair of vectors $\mathbf u$, $\mathbf w$ and every number $c$,
+
+$$
+\begin{gathered}
+T(\mathbf u + \mathbf w) = T(\mathbf u) + T(\mathbf w) , \\[4pt]
+T(c\,\mathbf v) = c\,T(\mathbf v) .
+\end{gathered}
+$$
+
+Adding first and then moving gives the same as moving first and then adding, and the same holds for stretching. Four consequences follow, and they are what a linear map looks like:
+
+- The origin stays put: $T(\mathbf 0) = T(0\,\mathbf v) = 0\,T(\mathbf v) = \mathbf 0$.
+- Straight lines go to straight lines, or are squashed to a single point.
+- Parallel lines stay parallel, and points evenly spaced along a line stay evenly spaced.
+- So a square grid becomes a grid of identical parallelograms, or collapses onto a line.
+
+<KnowledgeCheck id="maps-linear-which" />
+
+</ConceptSection>
+
+<ConceptSection title="Two vectors decide everything">
+
+Every vector of the plane is a combination of the two basis vectors $\mathbf e_1 = (1, 0)$ and $\mathbf e_2 = (0, 1)$: $\mathbf v = (x, y) = x\,\mathbf e_1 + y\,\mathbf e_2$. Apply a linear map and use its two rules:
+
+$$
+T(\mathbf v) = x\,T(\mathbf e_1) + y\,T(\mathbf e_2) .
+$$
+
+Once you know where $\mathbf e_1$ and $\mathbf e_2$ land, you know where every vector lands: $\mathbf v$ is built from the images of the basis vectors with the same recipe, $x$ of one and $y$ of the other. So four numbers decide the map. Write the image of $\mathbf e_1$ as the first column of a table and the image of $\mathbf e_2$ as the second:
+
+$$
+\begin{gathered}
+A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} , \\[6pt]
+A\mathbf e_1 = \begin{pmatrix} a \\ c \end{pmatrix} , \qquad A\mathbf e_2 = \begin{pmatrix} b \\ d \end{pmatrix} .
+\end{gathered}
+$$
+
+<Definition term="Matrix of a linear map">
+
+The **matrix** of a linear map of the plane has the image of $\mathbf e_1$ as its first column and the image of $\mathbf e_2$ as its second. Its product with $\mathbf v = (x, y)$ is where the map sends $\mathbf v$:
+
+$$
+A\mathbf v = x \begin{pmatrix} a \\ c \end{pmatrix} + y \begin{pmatrix} b \\ d \end{pmatrix} = \begin{pmatrix} a x + b y \\ c x + d y \end{pmatrix} .
+$$
+
+</Definition>
+
+<WorkedExample title="Where one vector lands">
+
+Take $A = \begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix}$ and $\mathbf v = (2, 1)$.
+
+1. The columns: $\mathbf e_1$ lands at $(2, 1)$ and $\mathbf e_2$ at $(-1, 1)$.
+2. $\mathbf v = 2\,\mathbf e_1 + \mathbf e_2$, so $A\mathbf v = 2\,(2, 1) + (-1, 1)$.
+3. That is $(4 - 1,\ 2 + 1) =$ <Value of="columnsImage" />. Row by column gives the same: $2 \cdot 2 + (-1) \cdot 1 = 3$ and $1 \cdot 2 + 1 \cdot 1 = 3$.
+
+</WorkedExample>
+
+<Figure id="maps-columns" caption="The map of the worked example. The gray grid is where the square grid lands: each square becomes the same parallelogram. The blue and orange arrows are the images of e₁ and e₂, the columns (2, 1) and (−1, 1). The black arrow is A v, reached by two steps along the blue arrow and one along the orange one, as v = (2, 1) is two steps along e₁ and one along e₂." />
+
+<KnowledgeCheck id="maps-columns-read" />
+
+<KnowledgeCheck id="maps-image" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The simulation moves the plane from where it is to where a matrix sends it. It does so gradually, through the matrices $M(s) = (1 - s)\,I + s\,A$, where $I$ is the identity, which leaves every vector where it is. The fraction $s$ goes from 0 to 1 as the run plays: at $s = 0$ nothing has moved, and at $s = 1$ every point is at its image under $A$. Each point travels on a straight line, from $\mathbf v$ to $A\mathbf v$.
+
+The gray lines are the moving grid, with the images of the axes darker. The shaded parallelogram is the image of the unit square, the magenta curve the image of the unit circle, and the blue and orange arrows the images of $\mathbf e_1$ and $\mathbf e_2$. The black arrow is the vector $\mathbf v$ the sliders set, with a dotted trail from where it started. The strip at the top gives $s$ and the area of the moving square, which lesson 2 explains, and the determinant and eigenvalues of $A$, which lessons 2 and 3 explain. The dashed lines are the directions $A$ does not turn, the subject of lesson 3.
+
+<Simulation preset="shear" />
+
+In <Preset name="shear" />, $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$. The first column says $\mathbf e_1$ stays where it is; the second, that $\mathbf e_2$ leans over to $(1, 1)$. Each horizontal line slides sideways by its height, $(x, y) \mapsto (x + y, y)$, so $\mathbf v = (1, 1)$ ends at <Value of="shearImage" />. A map like this is called a **shear**.
+
+<KnowledgeCheck id="maps-shear-predict" />
+
+</ConceptSection>
+
+<Summary>
+
+- A map $T$ of the plane is linear when $T(\mathbf u + \mathbf w) = T(\mathbf u) + T(\mathbf w)$ and $T(c\,\mathbf v) = c\,T(\mathbf v)$. It keeps the origin, straight lines, parallels and even spacing, so a grid becomes a grid of identical parallelograms.
+- A linear map is decided by where it sends $\mathbf e_1$ and $\mathbf e_2$: $T(x, y) = x\,T(\mathbf e_1) + y\,T(\mathbf e_2)$.
+- Its matrix has those two images as columns, and $A\mathbf v = x\,(a, c) + y\,(b, d) = (ax + by,\ cx + dy)$.
+- Rows and columns are not interchangeable: the columns are where the basis vectors go.
+
+</Summary>

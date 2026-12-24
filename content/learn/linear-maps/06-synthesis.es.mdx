@@ -1,0 +1,76 @@
+{/* Matrices como transformaciones, lección 6: síntesis y evaluación final (español). */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Una transformación lineal conserva sumas y múltiplos, $T(\mathbf u + \mathbf w) = T(\mathbf u) + T(\mathbf w)$ y $T(c\,\mathbf v) = c\,T(\mathbf v)$, así que deja fijo el origen y convierte la cuadrícula cuadrada en una cuadrícula de paralelogramos idénticos.
+- Queda decidida por a dónde envía $\mathbf e_1$ y $\mathbf e_2$. Esas son las columnas de su matriz, y $A\mathbf v = x\,(a, c) + y\,(b, d)$.
+- $\det A = ad - bc$ es el área con signo del paralelogramo sobre las columnas. Toda área se multiplica por $|\det A|$; un signo negativo invierte la orientación, y $\det A = 0$ aplasta el plano sobre una recta o un punto.
+- El círculo unidad se convierte en una elipse de área $\pi|\det A|$, cuyos semiejes multiplicados dan $|\det A|$.
+- Un vector propio conserva su recta: $A\mathbf v = \lambda\mathbf v$. Los valores propios resuelven $\lambda^2 - \tau\lambda + \Delta = 0$; pueden ser dos números reales, uno repetido, o un par complejo sin ninguna dirección real.
+- Hacer $B$ y después $A$ es el producto $AB$. El orden importa, pero los determinantes se multiplican en cualquier orden. $A$ puede deshacerse justo cuando $\det A \neq 0$.
+
+</Summary>
+
+<KeyEquations>
+
+La matriz y a dónde envía un vector:
+
+$$
+\begin{gathered}
+A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} , \\[6pt]
+A\mathbf v = x \begin{pmatrix} a \\ c \end{pmatrix} + y \begin{pmatrix} b \\ d \end{pmatrix} .
+\end{gathered}
+$$
+
+Las áreas y los valores propios:
+
+$$
+\begin{gathered}
+\det A = ad - bc , \\
+\text{área de la imagen} = |\det A| \times \text{área} , \\[6pt]
+\lambda^2 - \tau\lambda + \Delta = 0 , \\
+\tau = a + d , \qquad \Delta = \det A .
+\end{gathered}
+$$
+
+Productos e inversas:
+
+$$
+\begin{gathered}
+(AB)\,\mathbf v = A(B\mathbf v) , \\
+\det(AB) = \det A \det B , \\[6pt]
+A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} .
+\end{gathered}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Leer una columna como fila.** La primera columna de $A$, $(a, c)$, es a donde va $\mathbf e_1$. La primera fila, $(a, b)$, da solo la primera coordenada de cada imagen.
+- **Sumar los productos de las diagonales.** $\det A$ los resta: $ad - bc$, no $ad + bc$. La suma no tiene sentido como área.
+- **Olvidar el signo del determinante.** Su valor absoluto es el factor de área; su signo dice si el plano se dio vuelta. Un área es $|\det A|$ veces la anterior, nunca un número negativo.
+- **Esperar que toda matriz tenga vectores propios.** Una rotación gira toda dirección: sus valores propios son complejos, y ninguna recta real se queda en su lugar.
+- **Creer que las entradas de la diagonal son los valores propios.** Solo lo son en una matriz triangular, con $b = 0$ o $c = 0$. En general salen de $\lambda^2 - \tau\lambda + \Delta = 0$.
+- **Leer un producto de izquierda a derecha.** $AB$ significa $B$ primero. La transformación junto al vector actúa primero, e intercambiar las dos suele cambiar el resultado.
+- **Invertir entrada por entrada.** La inversa de una matriz no es la matriz de los recíprocos de sus entradas: intercambia la diagonal, cambia los otros signos y divide por $\det A$.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva">
+
+Las mismas ideas, en tres dimensiones, usan matrices $3 \times 3$: el determinante pasa a ser el volumen de un paralelepípedo, y la ecuación característica es cúbica, así que toda matriz real $3 \times 3$ tiene al menos un valor propio real. En la unidad de sistemas lineales, la matriz deja de ser un solo movimiento y pasa a ser una tasa: $\dot{\mathbf u} = A\mathbf u$, cuyas soluciones sobre un vector propio crecen o decaen como $e^{\lambda t}$, y cuya traza y determinante clasifican todo retrato de fase. Y en una matriz simétrica, con $b = c$, los vectores propios son perpendiculares y los ejes de la elipse están sobre ellos: el comienzo de la descomposición en valores singulares, de los modos normales y de las componentes principales.
+
+<NextUnits />
+
+</ConceptSection>

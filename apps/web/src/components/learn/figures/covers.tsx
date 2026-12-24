@@ -4,6 +4,7 @@ import { C, DEG, f1, plot, Text } from "./kit";
 import { LinearCoverDrawing } from "./linear";
 import { LorenzCoverDrawing } from "./lorenz";
 import { LvCoverDrawing } from "./lv";
+import { MapsCoverDrawing } from "./maps";
 import { ResonanceCoverDrawing } from "./resonance";
 import { SirCoverDrawing } from "./sir";
 import { TaylorCoverDrawing } from "./taylor";
@@ -52,6 +53,10 @@ const TEXT = {
       label: "The triangle of possible states of an epidemic, the susceptible share across and the infectious share up, bounded by an ink line where the two add up to the whole population. Six blue trajectories start on or near that line and the bottom edge; each rises, turns over on a dashed magenta vertical line and comes down to the bottom edge at a hollow marker, to the left of the line. The highest is drawn boldest.",
       caption: "Epidemics from six starts, one disease: each peaks on the same line and ends at a point the theory predicts, with some people never infected. By the end of the unit you can say where that line is, how high each peak goes and how many are infected in the end.",
     },
+    "linear-maps": {
+      label: "One matrix moving the whole plane. Gray lines show where the square grid goes: a grid of identical slanted parallelograms, with the image of the unit square shaded. A blue arrow and an orange arrow from the origin are the images of the two basis vectors. The dashed unit circle becomes a magenta ellipse, and two dashed gray lines through the origin mark the two directions the map does not turn.",
+      caption: "One matrix moves the whole plane: the square grid becomes a grid of parallelograms, the circle an ellipse, and two directions stay on their lines. By the end of the unit you can read the matrix from the picture, say how it changes every area, and find the directions it does not turn.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -88,6 +93,10 @@ const TEXT = {
     sir: {
       label: "El triángulo de los estados posibles de una epidemia, la fracción susceptible en horizontal y la infecciosa en vertical, limitado por una recta de tinta donde las dos suman toda la población. Seis trayectorias azules empiezan sobre esa recta o cerca del borde inferior; cada una sube, da la vuelta sobre una recta vertical magenta a trazos y baja al borde inferior en un marcador hueco, a la izquierda de la recta. La más alta va más gruesa.",
       caption: "Epidemias desde seis inicios, una sola enfermedad: cada una llega a su pico sobre la misma recta y termina en un punto que la teoría predice, con algunas personas que nunca se infectan. Al final de la unidad sabrás decir dónde está esa recta, qué tan alto llega cada pico y cuántos se infectan al final.",
+    },
+    "linear-maps": {
+      label: "Una matriz que mueve todo el plano. Líneas grises muestran a dónde va la cuadrícula cuadrada: una cuadrícula de paralelogramos inclinados idénticos, con la imagen del cuadrado unidad sombreada. Una flecha azul y una naranja desde el origen son las imágenes de los dos vectores de la base. El círculo unidad a trazos se convierte en una elipse magenta, y dos rectas grises a trazos por el origen marcan las dos direcciones que la transformación no gira.",
+      caption: "Una matriz mueve todo el plano: la cuadrícula cuadrada se convierte en una de paralelogramos, el círculo en una elipse, y dos direcciones se quedan en sus rectas. Al final de la unidad sabrás leer la matriz en la imagen, decir cómo cambia cada área y hallar las direcciones que no gira.",
     },
   },
 } as const;
@@ -156,6 +165,11 @@ function SirCover({ locale }: { locale: Locale }) {
   return <SirCoverDrawing label={TEXT[locale].sir.label} />;
 }
 
+/** Matrices: one map moving the grid, the circle and the square, with its eigen-directions (the unit's colours). */
+function MapsCover({ locale }: { locale: Locale }) {
+  return <MapsCoverDrawing label={TEXT[locale]["linear-maps"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -165,6 +179,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "lotka-volterra": LvCover,
   resonance: ResonanceCover,
   sir: SirCover,
+  "linear-maps": MapsCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

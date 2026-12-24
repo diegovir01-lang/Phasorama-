@@ -1,0 +1,91 @@
+{/* Matrices como transformaciones, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Una regla que mueve cada punto">
+
+Una transformación del plano es una regla $T$ que envía cada punto, o cada vector $\mathbf v$ que va del origen a ese punto, a uno nuevo, $T(\mathbf v)$. La mayoría de las reglas doblan el plano de maneras complicadas. Las que estudia esta unidad conservan su estructura: son **lineales**. Una transformación $T$ es lineal cuando, para todo par de vectores $\mathbf u$, $\mathbf w$ y todo número $c$,
+
+$$
+\begin{gathered}
+T(\mathbf u + \mathbf w) = T(\mathbf u) + T(\mathbf w) , \\[4pt]
+T(c\,\mathbf v) = c\,T(\mathbf v) .
+\end{gathered}
+$$
+
+Sumar primero y mover después da lo mismo que mover primero y sumar después, y lo mismo vale para estirar. De ahí salen cuatro consecuencias, que son el aspecto de una transformación lineal:
+
+- El origen no se mueve: $T(\mathbf 0) = T(0\,\mathbf v) = 0\,T(\mathbf v) = \mathbf 0$.
+- Las rectas van a rectas, o se aplastan en un solo punto.
+- Las rectas paralelas siguen paralelas, y los puntos igualmente espaciados en una recta siguen igualmente espaciados.
+- Así, una cuadrícula se convierte en una cuadrícula de paralelogramos idénticos, o se aplasta sobre una recta.
+
+<KnowledgeCheck id="maps-linear-which" />
+
+</ConceptSection>
+
+<ConceptSection title="Dos vectores lo deciden todo">
+
+Todo vector del plano es una combinación de los dos vectores de la base, $\mathbf e_1 = (1;\ 0)$ y $\mathbf e_2 = (0;\ 1)$: $\mathbf v = (x, y) = x\,\mathbf e_1 + y\,\mathbf e_2$. Al aplicar una transformación lineal y usar sus dos reglas:
+
+$$
+T(\mathbf v) = x\,T(\mathbf e_1) + y\,T(\mathbf e_2) .
+$$
+
+Si se sabe a dónde llegan $\mathbf e_1$ y $\mathbf e_2$, se sabe a dónde llega todo vector: $\mathbf v$ se arma con las imágenes de los vectores de la base siguiendo la misma receta, $x$ de uno e $y$ del otro. Así que cuatro números deciden la transformación. Se escribe la imagen de $\mathbf e_1$ como primera columna de una tabla y la imagen de $\mathbf e_2$ como segunda:
+
+$$
+\begin{gathered}
+A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} , \\[6pt]
+A\mathbf e_1 = \begin{pmatrix} a \\ c \end{pmatrix} , \qquad A\mathbf e_2 = \begin{pmatrix} b \\ d \end{pmatrix} .
+\end{gathered}
+$$
+
+<Definition term="Matriz de una transformación lineal">
+
+La **matriz** de una transformación lineal del plano tiene la imagen de $\mathbf e_1$ como primera columna y la imagen de $\mathbf e_2$ como segunda. Su producto por $\mathbf v = (x, y)$ es el lugar adonde la transformación envía a $\mathbf v$:
+
+$$
+A\mathbf v = x \begin{pmatrix} a \\ c \end{pmatrix} + y \begin{pmatrix} b \\ d \end{pmatrix} = \begin{pmatrix} a x + b y \\ c x + d y \end{pmatrix} .
+$$
+
+</Definition>
+
+<WorkedExample title="A dónde llega un vector">
+
+Sean $A = \begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix}$ y $\mathbf v = (2;\ 1)$.
+
+1. Las columnas: $\mathbf e_1$ llega a $(2;\ 1)$ y $\mathbf e_2$ a $(-1;\ 1)$.
+2. $\mathbf v = 2\,\mathbf e_1 + \mathbf e_2$, así que $A\mathbf v = 2\,(2;\ 1) + (-1;\ 1)$.
+3. Eso es $(4 - 1;\ 2 + 1) =$ <Value of="columnsImage" />. Fila por columna da lo mismo: $2 \cdot 2 + (-1) \cdot 1 = 3$ y $1 \cdot 2 + 1 \cdot 1 = 3$.
+
+</WorkedExample>
+
+<Figure id="maps-columns" caption="La transformación del ejemplo resuelto. La cuadrícula gris es adonde llega la cuadrícula cuadrada: cada cuadrado se convierte en el mismo paralelogramo. Las flechas azul y naranja son las imágenes de e₁ y e₂, las columnas (2; 1) y (−1; 1). La flecha negra es A v, a la que se llega con dos pasos por la flecha azul y uno por la naranja, igual que v = (2; 1) son dos pasos por e₁ y uno por e₂." />
+
+<KnowledgeCheck id="maps-columns-read" />
+
+<KnowledgeCheck id="maps-image" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La simulación lleva el plano de donde está a donde lo envía una matriz. Lo hace poco a poco, pasando por las matrices $M(s) = (1 - s)\,I + s\,A$, donde $I$ es la identidad, que deja cada vector donde está. La fracción $s$ va de 0 a 1 mientras avanza la simulación: con $s = 0$ nada se ha movido, y con $s = 1$ cada punto está en su imagen por $A$. Cada punto viaja en línea recta, de $\mathbf v$ a $A\mathbf v$.
+
+Las líneas grises son la cuadrícula en movimiento, con las imágenes de los ejes más oscuras. El paralelogramo sombreado es la imagen del cuadrado unidad, la curva magenta la imagen del círculo unidad, y las flechas azul y naranja las imágenes de $\mathbf e_1$ y $\mathbf e_2$. La flecha negra es el vector $\mathbf v$ que fijan los controles, con una estela punteada desde donde empezó. La franja superior da $s$ y el área del cuadrado en movimiento, que explica la lección 2, y el determinante y los valores propios de $A$, que explican las lecciones 2 y 3. Las rectas discontinuas son las direcciones que $A$ no gira, el tema de la lección 3.
+
+<Simulation preset="shear" />
+
+En <Preset name="shear" />, $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$. La primera columna dice que $\mathbf e_1$ se queda donde está; la segunda, que $\mathbf e_2$ se inclina hasta $(1;\ 1)$. Cada recta horizontal se desliza de lado tanto como su altura, $(x, y) \mapsto (x + y, y)$, así que $\mathbf v = (1;\ 1)$ termina en <Value of="shearImage" />. Una transformación así se llama **cizalla**.
+
+<KnowledgeCheck id="maps-shear-predict" />
+
+</ConceptSection>
+
+<Summary>
+
+- Una transformación $T$ del plano es lineal cuando $T(\mathbf u + \mathbf w) = T(\mathbf u) + T(\mathbf w)$ y $T(c\,\mathbf v) = c\,T(\mathbf v)$. Conserva el origen, las rectas, las paralelas y el espaciado uniforme, así que una cuadrícula se convierte en una cuadrícula de paralelogramos idénticos.
+- Una transformación lineal queda decidida por a dónde envía a $\mathbf e_1$ y $\mathbf e_2$: $T(x, y) = x\,T(\mathbf e_1) + y\,T(\mathbf e_2)$.
+- Su matriz tiene esas dos imágenes como columnas, y $A\mathbf v = x\,(a, c) + y\,(b, d) = (ax + by,\ cx + dy)$.
+- Filas y columnas no son intercambiables: las columnas son a donde van los vectores de la base.
+
+</Summary>

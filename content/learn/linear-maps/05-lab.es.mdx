@@ -1,0 +1,113 @@
+{/* Matrices como transformaciones, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El plano va de donde está a donde lo envía la matriz $A$, pasando por $M(s) = (1 - s)\,I + s\,A$, mientras $s$ va de 0 a 1. Las líneas grises son la cuadrícula en movimiento, con las imágenes de los ejes más oscuras; el paralelogramo sombreado es la imagen del cuadrado unidad, la curva magenta la del círculo unidad, y las flechas azul y naranja las imágenes de $\mathbf e_1$ y $\mathbf e_2$, las columnas de $M(s)$. La flecha negra es el vector $\mathbf v$, con una estela punteada desde donde empezó; algunos ejemplos agregan vectores grises. Las rectas discontinuas son las direcciones propias de $A$. La franja superior da $s$ y el área con signo del cuadrado en movimiento, $\det M(s)$, y el determinante y los valores propios de $A$. Los controles fijan las cuatro entradas de $A$ y el vector $\mathbf v$; el menú de capas oculta el círculo o las direcciones propias.
+
+Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 1 a 3 junto a lo que muestra la simulación: las columnas, y $A\mathbf v$ calculado con ellas junto a dónde terminó $\mathbf v$ en la simulación; el ángulo que giró $\mathbf v$ y cuánto se estiró; el determinante, la traza, los valores propios y las direcciones propias; y el área de la elipse según $\pi|\det A|$ junto al área medida en la curva que dibuja el lienzo.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela; después carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="La regla de las columnas" preset="columns">
+
+La transformación de la lección 1, de filas $(2;\ -1)$ y $(1;\ 1)$, con $\mathbf v = (2;\ 1)$. Predice primero.
+
+<KnowledgeCheck id="lab-maps-columns" />
+
+<Reveal after="lab-maps-columns">
+
+- **Observa.** $\mathbf v$ termina en <Value of="columnsImage" />: las dos filas de la tabla para $A\mathbf v$, calculada con las columnas y medida en la simulación, coinciden. Giró <Value of="columnsAngle" /> y quedó <Value of="columnsRatio" /> veces más largo.
+- **Después.** Pon $x_0 = 1$ e $y_0 = 0$: ahora $\mathbf v = \mathbf e_1$, y cae en la primera columna, $(2;\ 1)$. Con $x_0 = 0$ e $y_0 = 1$ cae en la segunda, $(-1;\ 1)$.
+- **Explica.** $\mathbf v = 2\,\mathbf e_1 + \mathbf e_2$, así que $A\mathbf v = 2\,A\mathbf e_1 + A\mathbf e_2 = 2\,(2;\ 1) + (-1;\ 1)$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Otra forma, la misma área" preset="stretch">
+
+$A$ de filas $(2;\ 0)$ y $(0;\ 0{,}5)$: los anchos se duplican y las alturas se reducen a la mitad. Predice primero.
+
+<KnowledgeCheck id="lab-maps-stretch" />
+
+<Reveal after="lab-maps-stretch">
+
+- **Observa.** El círculo se convierte en una elipse larga y delgada, de semiejes 2 y 0,5, pero la tabla da su área como <Value of="stretchArea" />, la del círculo, tanto según $\pi|\det A|$ como medida en la curva.
+- **Después.** Pon $d = 1$: las alturas ya no se reducen a la mitad, $\det A = 2$, y el área se duplica, a <Value of="stretchDoubleArea" />.
+- **Explica.** Toda área se multiplica por $\det A = 2 \cdot 0{,}5 = 1$, sea cual sea la forma: el estiramiento en $x$ lo compensa el aplastamiento en $y$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="A través del espejo" preset="reflection">
+
+El espejo en la recta $y = x$, de filas $(0;\ 1)$ y $(1;\ 0)$, con $\mathbf v = (1;\ 0{,}5)$. Predice primero.
+
+<KnowledgeCheck id="lab-maps-mirror" />
+
+<Reveal after="lab-maps-mirror">
+
+- **Observa.** El área en la franja baja desde 1, llega a 0 con $s = 0{,}5$, cuando el cuadrado es un segmento sobre la recta $y = x$, y termina en $-1$. Las flechas azul y naranja intercambian lugares, y $\mathbf v$ termina en <Value of="reflectionImage" />.
+- **Después.** Pon $a = 1$, $b = 0$, $c = 0$ y $d = -1$, el espejo en el eje $x$: de nuevo $\det A = -1$, y $\mathbf v$ termina en <Value of="reflectionXImage" />. A mitad de camino, el plano se aplasta sobre el eje $x$.
+- **Explica.** En el camino, $\det M(s) = (1 - s)^2 - s^2 = 1 - 2s$ cambia de forma continua, así que debe pasar por 0 para ir de 1 a $-1$. Dar vuelta el plano exige un instante en que no tiene área.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Un plano aplastado" preset="singular" start={{ x0: 2, y0: -1 }}>
+
+Columnas $(1;\ 0{,}5)$ y $(2;\ 1)$, así que $\det A = 0$, con $\mathbf v = (2;\ -1)$. Predice primero.
+
+<KnowledgeCheck id="lab-maps-kernel" />
+
+<Reveal after="lab-maps-kernel">
+
+- **Observa.** $\mathbf v$ termina en el origen, <Value of="kernelImage" />. Toda la cuadrícula se aplasta sobre la recta que pasa por $(2;\ 1)$, y la tabla da $\det A = 0$ y los valores propios 2 y 0.
+- **Después.** Pon $\mathbf v = (1;\ 1)$: cae sobre esa recta, en <Value of="singularImage" />. Lo mismo $\mathbf v = (3;\ 0)$: dos vectores distintos, un solo punto de llegada.
+- **Explica.** $A(2;\ -1) = 2\,(1;\ 0{,}5) - (2;\ 1) = (0;\ 0)$: la dirección $(2;\ -1)$ es una dirección propia con $\lambda = 0$. Sumarle a un vector cualquier múltiplo de ella no cambia dónde cae, así que la transformación no puede deshacerse.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Direcciones que se quedan" preset="eigen">
+
+Filas $(2;\ 1)$ y $(1;\ 2)$, con tres vectores: $(1;\ 1)$ en negro, y $(1;\ -1)$ y $(1;\ 0)$ en gris. Predice primero.
+
+<KnowledgeCheck id="lab-maps-eigen" />
+
+<Reveal after="lab-maps-eigen">
+
+- **Observa.** $(1;\ 1)$ se desliza por su recta discontinua hasta <Value of="eigenImage" />: la tabla da un ángulo de 0° y un estiramiento de <Value of="eigenStretch" />. $(1;\ -1)$ no se mueve, <Value of="eigenStill" />. $(1;\ 0)$ deja su recta y termina en <Value of="eigenOffImage" />.
+- **Después.** Pon $b = -1$ y $c = -1$. Los valores propios siguen siendo 3 y 1, pero intercambian rectas: ahora $(1;\ 1)$ se queda en <Value of="swappedFirst" /> y $(1;\ -1)$ va a <Value of="swappedSecond" />.
+- **Explica.** Sobre una dirección propia la transformación es multiplicar por $\lambda$, y lo mismo cada etapa de la transformación gradual, $1 - s + s\lambda$. Fuera de ellas, los vectores giran hacia la recta del mayor valor propio.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="El orden de dos transformaciones" preset="shearturn">
+
+$RS$: la cizalla $S$ y después el cuarto de vuelta $R$, con $\mathbf v = (1;\ 1)$. Predice primero.
+
+<KnowledgeCheck id="lab-maps-order" />
+
+<Reveal after="lab-maps-order">
+
+- **Observa.** $RS$ envía $(1;\ 1)$ a <Value of="shearturnImage" />, con $\det = 1$.
+- **Después.** Carga <Preset name="turnshear" /> desde los ejemplos: el mismo vector termina en <Value of="turnshearImage" />, y de nuevo $\det = 1$.
+- **Explica.** En general $AB \neq BA$: las columnas del producto son la segunda transformación aplicada a las columnas de la primera, y al intercambiar las transformaciones cambian. A las áreas no les importa, porque $\det(AB) = \det A \det B = \det(BA)$.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

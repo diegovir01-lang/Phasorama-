@@ -1,0 +1,113 @@
+{/* Matrices as transformations, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The plane moves from where it is to where the matrix $A$ sends it, through $M(s) = (1 - s)\,I + s\,A$, while $s$ goes from 0 to 1. The gray lines are the moving grid, with the images of the axes darker; the shaded parallelogram is the image of the unit square, the magenta curve that of the unit circle, and the blue and orange arrows the images of $\mathbf e_1$ and $\mathbf e_2$, the columns of $M(s)$. The black arrow is the vector $\mathbf v$, with a dotted trail from where it started; some presets add gray vectors. The dashed lines are the eigen-directions of $A$. The strip at the top gives $s$ and the signed area of the moving square, $\det M(s)$, and the determinant and eigenvalues of $A$. The sliders set the four entries of $A$ and the vector $\mathbf v$; the layers menu hides the circle or the eigen-directions.
+
+Under the controls, the **results** table puts the theory of lessons 1 to 3 beside what the run shows: the columns, and $A\mathbf v$ from them beside where $\mathbf v$ ended in the simulation; the angle by which $\mathbf v$ turned and how much it stretched; the determinant, the trace, the eigenvalues and the eigen-directions; and the area of the ellipse from $\pi|\det A|$ beside the area measured on the curve the canvas draws.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="The columns rule" preset="columns">
+
+The map of lesson 1, with rows $(2, -1)$ and $(1, 1)$, and $\mathbf v = (2, 1)$. Predict first.
+
+<KnowledgeCheck id="lab-maps-columns" />
+
+<Reveal after="lab-maps-columns">
+
+- **Observe.** $\mathbf v$ ends at <Value of="columnsImage" />: the table's two rows for $A\mathbf v$, from the columns and measured on the run, agree. It turned by <Value of="columnsAngle" /> and became <Value of="columnsRatio" /> times longer.
+- **Then.** Set $x_0 = 1$ and $y_0 = 0$: now $\mathbf v = \mathbf e_1$, and it lands on the first column, $(2, 1)$. With $x_0 = 0$ and $y_0 = 1$ it lands on the second, $(-1, 1)$.
+- **Explain.** $\mathbf v = 2\,\mathbf e_1 + \mathbf e_2$, so $A\mathbf v = 2\,A\mathbf e_1 + A\mathbf e_2 = 2\,(2, 1) + (-1, 1)$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="A new shape, the same area" preset="stretch">
+
+$A$ with rows $(2, 0)$ and $(0, 0.5)$: widths doubled and heights halved. Predict first.
+
+<KnowledgeCheck id="lab-maps-stretch" />
+
+<Reveal after="lab-maps-stretch">
+
+- **Observe.** The circle becomes a long, thin ellipse with semi-axes 2 and 0.5, yet the table gives its area as <Value of="stretchArea" />, the circle's, both from $\pi|\det A|$ and measured on the curve.
+- **Then.** Set $d = 1$: the heights are no longer halved, $\det A = 2$, and the area doubles, to <Value of="stretchDoubleArea" />.
+- **Explain.** Every area is multiplied by $\det A = 2 \cdot 0.5 = 1$, whatever the shape: the stretch along $x$ is undone by the squeeze along $y$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Through the mirror" preset="reflection">
+
+The mirror in the line $y = x$, with rows $(0, 1)$ and $(1, 0)$, and $\mathbf v = (1, 0.5)$. Predict first.
+
+<KnowledgeCheck id="lab-maps-mirror" />
+
+<Reveal after="lab-maps-mirror">
+
+- **Observe.** The area in the strip falls from 1, reaches 0 at $s = 0.5$, when the square is a segment on the line $y = x$, and ends at $-1$. The blue and orange arrows trade places, and $\mathbf v$ ends at <Value of="reflectionImage" />.
+- **Then.** Set $a = 1$, $b = 0$, $c = 0$ and $d = -1$, the mirror in the $x$-axis: $\det A = -1$ again, and $\mathbf v$ ends at <Value of="reflectionXImage" />. Halfway, the plane is flattened onto the $x$-axis.
+- **Explain.** On the way, $\det M(s) = (1 - s)^2 - s^2 = 1 - 2s$ changes continuously, so it must pass through 0 to get from 1 to $-1$. Flipping the plane over takes a moment when it has no area.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="A flattened plane" preset="singular" start={{ x0: 2, y0: -1 }}>
+
+Columns $(1, 0.5)$ and $(2, 1)$, so $\det A = 0$, with $\mathbf v = (2, -1)$. Predict first.
+
+<KnowledgeCheck id="lab-maps-kernel" />
+
+<Reveal after="lab-maps-kernel">
+
+- **Observe.** $\mathbf v$ ends at the origin, <Value of="kernelImage" />. The whole grid collapses onto the line through $(2, 1)$, and the table gives $\det A = 0$ and the eigenvalues 2 and 0.
+- **Then.** Set $\mathbf v = (1, 1)$: it lands on that line, at <Value of="singularImage" />. So does $\mathbf v = (3, 0)$: two different vectors, one landing point.
+- **Explain.** $A(2, -1) = 2\,(1, 0.5) - (2, 1) = (0, 0)$: the direction $(2, -1)$ is an eigen-direction with $\lambda = 0$. Adding any multiple of it to a vector does not change where it lands, so the map cannot be undone.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Directions that stay" preset="eigen">
+
+Rows $(2, 1)$ and $(1, 2)$, with three vectors: $(1, 1)$ in black, and $(1, -1)$ and $(1, 0)$ in gray. Predict first.
+
+<KnowledgeCheck id="lab-maps-eigen" />
+
+<Reveal after="lab-maps-eigen">
+
+- **Observe.** $(1, 1)$ slides out along its dashed line to <Value of="eigenImage" />: the table gives an angle of 0° and a stretch of <Value of="eigenStretch" />. $(1, -1)$ does not move, <Value of="eigenStill" />. $(1, 0)$ leaves its line and ends at <Value of="eigenOffImage" />.
+- **Then.** Set $b = -1$ and $c = -1$. The eigenvalues are still 3 and 1, but they trade lines: now $(1, 1)$ stays at <Value of="swappedFirst" /> and $(1, -1)$ goes to <Value of="swappedSecond" />.
+- **Explain.** On an eigen-direction the map is multiplication by $\lambda$, and so is every stage of the morph, $1 - s + s\lambda$. Off them, vectors turn toward the line with the larger eigenvalue.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="The order of two maps" preset="shearturn">
+
+$RS$: the shear $S$ and then the quarter turn $R$, with $\mathbf v = (1, 1)$. Predict first.
+
+<KnowledgeCheck id="lab-maps-order" />
+
+<Reveal after="lab-maps-order">
+
+- **Observe.** $RS$ sends $(1, 1)$ to <Value of="shearturnImage" />, with $\det = 1$.
+- **Then.** Load <Preset name="turnshear" /> from the presets: the same vector ends at <Value of="turnshearImage" />, and $\det = 1$ again.
+- **Explain.** In general $AB \neq BA$: the product's columns are the second map applied to the first one's columns, and swapping the maps changes them. The areas do not care, since $\det(AB) = \det A \det B = \det(BA)$.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

@@ -98,6 +98,74 @@
         "tooShort": "la simulación ({duration} s) es demasiado corta para dos máximos"
       }
     },
+    "linear-maps": {
+      "title": "Matrices como transformaciones",
+      "describe": "El plano movido por la matriz A de filas ({a}; {b}) y ({c}; {d}): la cuadrícula, el cuadrado unidad, el círculo unidad y el vector v = ({x0}; {y0}) van de donde están a donde los envía A, cada punto en línea recta. v llega a ({ax}; {ay}). El determinante es {det}: {orientation, select, kept {las áreas se multiplican por él y la orientación se conserva.} reversed {las áreas se multiplican por su valor absoluto y la orientación se invierte, como en un espejo.} other {el plano se aplasta sobre una recta o un punto.}} {kind, select, distinct {Dos direcciones se quedan en su propia recta, con valores propios {l1} y {l2}.} repeated {Solo una dirección se queda en su propia recta, con valor propio {l1}.} scalar {Toda dirección se queda en su propia recta: A multiplica todo vector por {l1}.} other {Ninguna dirección se queda en su propia recta: los valores propios son {re} ± {im}i.}}",
+      "params": {
+        "a": "a, fila 1, columna 1",
+        "b": "b, fila 1, columna 2",
+        "c": "c, fila 2, columna 1",
+        "d": "d, fila 2, columna 2"
+      },
+      "initial": {
+        "x0": "x₀, primera componente de v",
+        "y0": "y₀, segunda componente de v"
+      },
+      "canvas": {
+        "area": "área"
+      },
+      "presets": {
+        "columns": "La regla de las columnas (det = 3)",
+        "shear": "Una cizalla (det = 1)",
+        "stretch": "Estirar y aplastar (det = 1)",
+        "reflection": "Un espejo en y = x (det = −1)",
+        "singular": "Columnas paralelas (det = 0)",
+        "eigen": "Dos direcciones propias (λ = 3 y 1)",
+        "rotation": "Girar 45° y estirar por √2",
+        "shearturn": "Cizalla y luego cuarto de vuelta (RS)",
+        "turnshear": "Cuarto de vuelta y luego cizalla (SR)"
+      },
+      "layers": {
+        "circle": "El círculo unidad y su imagen",
+        "eigenvectors": "Direcciones propias de A"
+      },
+      "readout": {
+        "title": "Resultados: la teoría junto a la simulación",
+        "e1": "Ae₁, la primera columna (a; c)",
+        "e2": "Ae₂, la segunda columna (b; d)",
+        "image": "Av = x₀ Ae₁ + y₀ Ae₂",
+        "imageNote": "a partir de las columnas",
+        "imageMeasured": "Dónde terminó v en la simulación",
+        "imageMeasuredNote": "tras la transformación gradual de I a A",
+        "angle": "Ángulo de v a Av",
+        "angleEigen": "v está en una dirección propia: solo se estira",
+        "angleFlip": "v está en una dirección propia con λ < 0: se invierte",
+        "angleTurn": "antihorario si es positivo",
+        "angleNone": "v o Av es el vector cero",
+        "ratio": "Estiramiento |Av| / |v|",
+        "ratioNote": "cuántas veces más largo quedó v",
+        "det": "Determinante det A = ad − bc",
+        "detKept": "las áreas se multiplican por det A; la orientación se conserva",
+        "detReversed": "las áreas se multiplican por |det A|; la orientación se invierte",
+        "detFlat": "el plano cae sobre una recta o un punto: no hay inversa",
+        "trace": "Traza a + d",
+        "traceNote": "la suma de los valores propios",
+        "eigenvalues": "Valores propios",
+        "distinct": "dos direcciones propias; su producto es det A",
+        "repeated": "repetido, con una sola dirección propia",
+        "scalar": "A = λI: toda dirección es propia",
+        "complex": "complejos: toda dirección gira",
+        "directions": "Direcciones propias",
+        "noDirections": "ninguna: ningún vector conserva su dirección",
+        "everyDirection": "todas las direcciones",
+        "ellipse": "Área de la imagen del círculo unidad, π|det A|",
+        "ellipseNote": "una elipse de semiejes σ₁ = {s1} y σ₂ = {s2}",
+        "ellipseMeasured": "Área medida en la curva dibujada",
+        "ellipseMeasuredNote": "un polígono de 360 lados",
+        "and": "y",
+        "twice": "doble"
+      }
+    },
     "linear-plane": {
       "title": "Sistemas lineales en el plano",
       "describe": "Retrato de fase de x′ = {a} x + {b} y, y′ = {c} x + {d} y, con la solución seguida empezando en ({x0}; {y0}). {kind, select, saddle {El origen es un punto de silla: los valores propios {l1} y {l2} tienen signos opuestos, así que las soluciones llegan por una recta y se van por la otra.} stable_node {El origen es un nodo estable: los dos valores propios, {l1} y {l2}, son negativos, y toda solución entra en él sin girar a su alrededor.} unstable_node {El origen es un nodo inestable: los dos valores propios, {l1} y {l2}, son positivos, y toda solución sale de él sin girar a su alrededor.} stable_spiral {El origen es una espiral estable: los valores propios {re} ± {im}i tienen parte real negativa, así que las soluciones giran a su alrededor mientras se acercan.} unstable_spiral {El origen es una espiral inestable: los valores propios {re} ± {im}i tienen parte real positiva, así que las soluciones giran a su alrededor mientras se alejan.} center {El origen es un centro: los valores propios ±{im}i son imaginarios puros, y toda solución recorre una elipse cerrada.} other {El determinante es cero: toda una recta de puntos está en reposo.}} La simulación dura {duration} unidades de tiempo.",

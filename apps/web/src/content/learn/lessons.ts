@@ -178,6 +178,32 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/resonance/06-synthesis.es.mdx"),
     },
   },
+  "linear-maps": {
+    columns: {
+      en: () => import("../../../../../content/learn/linear-maps/01-columns.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-maps/01-columns.es.mdx"),
+    },
+    determinant: {
+      en: () => import("../../../../../content/learn/linear-maps/02-determinant.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-maps/02-determinant.es.mdx"),
+    },
+    eigenvectors: {
+      en: () => import("../../../../../content/learn/linear-maps/03-eigenvectors.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-maps/03-eigenvectors.es.mdx"),
+    },
+    composition: {
+      en: () => import("../../../../../content/learn/linear-maps/04-composition.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-maps/04-composition.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/linear-maps/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-maps/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/linear-maps/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/linear-maps/06-synthesis.es.mdx"),
+    },
+  },
   sir: {
     model: {
       en: () => import("../../../../../content/learn/sir/01-model.en.mdx"),

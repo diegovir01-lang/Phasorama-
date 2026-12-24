@@ -1,0 +1,1183 @@
+# Matrices as transformations: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The matrices and vectors a question chooses are inputs, not results.
+
+# --- Lesson 1: where the basis vectors go -------------------------------------------------------------------
+
+- id: maps-linear-which
+  kind: concept
+  type: choice
+  prompt:
+    en: Which of these maps of the plane is linear?
+    es: ¿Cuál de estas transformaciones del plano es lineal?
+  options:
+    - text:
+        en: $(x, y) \mapsto (2x - y,\ x + 3y)$
+        es: $(x, y) \mapsto (2x - y;\ x + 3y)$
+      correct: true
+      feedback:
+        en: >-
+          Right. Each new coordinate is a fixed combination of $x$ and $y$, so sums go to sums and multiples to
+          multiples. Its matrix has columns $(2, 1)$ and $(-1, 3)$.
+        es: >-
+          Correcto. Cada coordenada nueva es una combinación fija de $x$ e $y$, así que las sumas van a sumas y los
+          múltiplos a múltiplos. Su matriz tiene columnas $(2;\ 1)$ y $(-1;\ 3)$.
+    - text:
+        en: $(x, y) \mapsto (x + 1,\ y)$
+        es: $(x, y) \mapsto (x + 1;\ y)$
+      feedback:
+        en: >-
+          This slides the plane one unit to the right. It moves the origin to $(1, 0)$, and a linear map never moves
+          the origin: $T(\mathbf 0) = T(0\,\mathbf v) = 0\,T(\mathbf v) = \mathbf 0$.
+        es: >-
+          Esta desliza el plano una unidad hacia la derecha. Mueve el origen a $(1;\ 0)$, y una transformación lineal
+          nunca mueve el origen: $T(\mathbf 0) = T(0\,\mathbf v) = 0\,T(\mathbf v) = \mathbf 0$.
+    - text:
+        en: $(x, y) \mapsto (x^2,\ y)$
+        es: $(x, y) \mapsto (x^2;\ y)$
+      feedback:
+        en: >-
+          Doubling $\mathbf v$ should double its image, but here it multiplies the first coordinate by 4. It also bends
+          the vertical grid lines' spacing: they are no longer evenly spaced.
+        es: >-
+          Duplicar $\mathbf v$ debería duplicar su imagen, pero aquí multiplica la primera coordenada por 4. También
+          deforma la separación de las rectas verticales de la cuadrícula: dejan de estar igualmente espaciadas.
+    - text:
+        en: $(x, y) \mapsto (x y,\ y)$
+        es: $(x, y) \mapsto (x y;\ y)$
+      feedback:
+        en: >-
+          Doubling $\mathbf v$ multiplies the first coordinate by 4 here too, because $x$ and $y$ are multiplied
+          together. A linear map only multiplies each coordinate by fixed numbers and adds.
+        es: >-
+          Duplicar $\mathbf v$ también multiplica aquí la primera coordenada por 4, porque $x$ e $y$ se multiplican
+          entre sí. Una transformación lineal solo multiplica cada coordenada por números fijos y suma.
+
+- id: maps-columns-read
+  kind: concept
+  type: choice
+  prompt:
+    en: Where does $A = \begin{pmatrix} 1 & 3 \\ 2 & -1 \end{pmatrix}$ send $\mathbf e_2 = (0, 1)$?
+    es: ¿A dónde envía $A = \begin{pmatrix} 1 & 3 \\ 2 & -1 \end{pmatrix}$ a $\mathbf e_2 = (0;\ 1)$?
+  options:
+    - text:
+        en: $(3, -1)$
+        es: $(3;\ -1)$
+      correct: true
+      feedback:
+        en: >-
+          Right. The image of $\mathbf e_2$ is the second column. Fill in the rule to check it:
+          $(1 \cdot 0 + 3 \cdot 1,\ 2 \cdot 0 - 1 \cdot 1) = (3, -1)$.
+        es: >-
+          Correcto. La imagen de $\mathbf e_2$ es la segunda columna. Se comprueba con la regla:
+          $(1 \cdot 0 + 3 \cdot 1;\ 2 \cdot 0 - 1 \cdot 1) = (3;\ -1)$.
+    - text:
+        en: $(2, -1)$
+        es: $(2;\ -1)$
+      feedback:
+        en: >-
+          That is the second row. The rows give the coordinates of the images, one each; the columns are the images
+          of the basis vectors.
+        es: >-
+          Esa es la segunda fila. Las filas dan las coordenadas de las imágenes, una cada una; las columnas son las
+          imágenes de los vectores de la base.
+    - text:
+        en: $(1, 2)$
+        es: $(1;\ 2)$
+      feedback:
+        en: That is the first column, where $\mathbf e_1 = (1, 0)$ goes.
+        es: Esa es la primera columna, a donde va $\mathbf e_1 = (1;\ 0)$.
+    - text:
+        en: $(1, 3)$
+        es: $(1;\ 3)$
+      feedback:
+        en: >-
+          That is the first row. The image of $\mathbf e_2$ is read down the second column, not across a row.
+        es: >-
+          Esa es la primera fila. La imagen de $\mathbf e_2$ se lee hacia abajo en la segunda columna, no a lo largo
+          de una fila.
+
+- id: maps-image
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      Let $A = \begin{pmatrix} 3 & 1 \\ -2 & 4 \end{pmatrix}$ and $\mathbf v = (1, 2)$. What is the second coordinate
+      of $A\mathbf v$?
+    es: >-
+      Sean $A = \begin{pmatrix} 3 & 1 \\ -2 & 4 \end{pmatrix}$ y $\mathbf v = (1;\ 2)$. ¿Cuál es la segunda coordenada
+      de $A\mathbf v$?
+  answer: imageCheck
+  correct:
+    en: >-
+      Right. $A\mathbf v = 1\,(3, -2) + 2\,(1, 4) = (5, 6)$: one of the first column and two of the second. Its
+      second coordinate is {{imageCheck}}.
+    es: >-
+      Correcto. $A\mathbf v = 1\,(3;\ -2) + 2\,(1;\ 4) = (5;\ 6)$: una vez la primera columna y dos veces la segunda.
+      Su segunda coordenada es {{imageCheck}}.
+  mistakes:
+    - answer: imageCheckTransposeMistake
+      feedback:
+        en: >-
+          That uses the rows as columns: $1\,(3, 1) + 2\,(-2, 4)$. The columns of $A$ are $(3, -2)$ and $(1, 4)$.
+        es: >-
+          Eso usa las filas como columnas: $1\,(3;\ 1) + 2\,(-2;\ 4)$. Las columnas de $A$ son $(3;\ -2)$ y $(1;\ 4)$.
+    - answer: imageCheckFirstMistake
+      feedback:
+        en: That is the first coordinate, $3 \cdot 1 + 1 \cdot 2$. The second comes from the second row.
+        es: Esa es la primera coordenada, $3 \cdot 1 + 1 \cdot 2$. La segunda sale de la segunda fila.
+  hint:
+    en: Take $x = 1$ of the first column and $y = 2$ of the second, and add them.
+    es: Toma $x = 1$ veces la primera columna e $y = 2$ veces la segunda, y súmalas.
+  solution:
+    en: $A\mathbf v = 1\,(3, -2) + 2\,(1, 4) = (3 + 2,\ -2 + 8)$, whose second coordinate is {{imageCheck}}.
+    es: $A\mathbf v = 1\,(3;\ -2) + 2\,(1;\ 4) = (3 + 2;\ -2 + 8)$, cuya segunda coordenada es {{imageCheck}}.
+
+- id: maps-shear-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: Under the shear $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, where does the point $(0, 2)$ end up?
+    es: Con la cizalla $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, ¿a dónde llega el punto $(0;\ 2)$?
+  options:
+    - text:
+        en: $(2, 2)$
+        es: $(2;\ 2)$
+      correct: true
+      feedback:
+        en: >-
+          Right. The shear slides each horizontal line sideways by its height: $(x, y) \mapsto (x + y, y)$. At
+          height 2, the point moves 2 to the right.
+        es: >-
+          Correcto. La cizalla desliza cada recta horizontal de lado tanto como su altura: $(x, y) \mapsto (x + y, y)$.
+          A altura 2, el punto se mueve 2 hacia la derecha.
+    - text:
+        en: $(0, 2)$, since points on the $y$-axis stay put.
+        es: $(0;\ 2)$, porque los puntos del eje $y$ no se mueven.
+      feedback:
+        en: >-
+          The points that stay put are on the $x$-axis, the shear's only eigen-direction. The $y$-axis leans over:
+          $\mathbf e_2$ goes to $(1, 1)$, so $(0, 2) = 2\,\mathbf e_2$ goes to $(2, 2)$.
+        es: >-
+          Los puntos que no se mueven están en el eje $x$, la única dirección propia de la cizalla. El eje $y$ se
+          inclina: $\mathbf e_2$ va a $(1;\ 1)$, así que $(0;\ 2) = 2\,\mathbf e_2$ va a $(2;\ 2)$.
+    - text:
+        en: $(2, 0)$
+        es: $(2;\ 0)$
+      feedback:
+        en: >-
+          The shear keeps every height: the second coordinate of $(x + y, y)$ is still $y = 2$. Only the first
+          coordinate changes.
+        es: >-
+          La cizalla conserva cada altura: la segunda coordenada de $(x + y, y)$ sigue siendo $y = 2$. Solo cambia la
+          primera coordenada.
+    - text:
+        en: $(1, 2)$
+        es: $(1;\ 2)$
+      feedback:
+        en: >-
+          Each line slides by its height, not by one unit: $(0, 2) = 2\,\mathbf e_2$ goes to twice the second
+          column, $2\,(1, 1) = (2, 2)$.
+        es: >-
+          Cada recta se desliza tanto como su altura, no una unidad: $(0;\ 2) = 2\,\mathbf e_2$ va al doble de la
+          segunda columna, $2\,(1;\ 1) = (2;\ 2)$.
+
+# --- Lesson 2: the determinant measures area -----------------------------------------------------------------
+
+- id: maps-det-value
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the determinant of $A = \begin{pmatrix} 3 & 1 \\ -2 & 4 \end{pmatrix}$?
+    es: ¿Cuál es el determinante de $A = \begin{pmatrix} 3 & 1 \\ -2 & 4 \end{pmatrix}$?
+  answer: detCheck
+  correct:
+    en: >-
+      Right. $\det A = 3 \cdot 4 - 1 \cdot (-2) = 12 + 2 =$ {{detCheck}}: the map multiplies every area by
+      {{detCheck}}, and keeps the orientation.
+    es: >-
+      Correcto. $\det A = 3 \cdot 4 - 1 \cdot (-2) = 12 + 2 =$ {{detCheck}}: la transformación multiplica toda área
+      por {{detCheck}} y conserva la orientación.
+  mistakes:
+    - answer: detCheckSumMistake
+      feedback:
+        en: >-
+          That adds the two products, $12 + (-2)$. The determinant subtracts the second: $ad - bc$, and here
+          $bc = -2$.
+        es: >-
+          Eso suma los dos productos, $12 + (-2)$. El determinante resta el segundo: $ad - bc$, y aquí $bc = -2$.
+    - answer: detCheckDiagonalMistake
+      feedback:
+        en: That is only $ad$. The determinant also subtracts the product of the other two entries, $bc$.
+        es: Eso es solo $ad$. El determinante también resta el producto de las otras dos entradas, $bc$.
+  hint:
+    en: Multiply the diagonal entries, then subtract the product of the other two, minding the sign.
+    es: Multiplica las entradas de la diagonal y resta el producto de las otras dos, con cuidado con el signo.
+  solution:
+    en: $\det A = ad - bc = 3 \cdot 4 - 1 \cdot (-2) =$ {{detCheck}}.
+    es: $\det A = ad - bc = 3 \cdot 4 - 1 \cdot (-2) =$ {{detCheck}}.
+
+- id: maps-det-sign
+  kind: concept
+  type: truefalse
+  prompt:
+    en: The half-turn $(x, y) \mapsto (-x, -y)$ reverses the orientation of the plane, as a mirror does.
+    es: La media vuelta $(x, y) \mapsto (-x, -y)$ invierte la orientación del plano, como un espejo.
+  answer: false
+  correct:
+    en: >-
+      Right. Its matrix is $\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}$, with determinant $(-1)(-1) - 0 = 1$. It is
+      a rotation by 180°: a flag turned upside down still points the same way around.
+    es: >-
+      Correcto. Su matriz es $\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}$, de determinante $(-1)(-1) - 0 = 1$. Es
+      una rotación de 180°: una bandera puesta cabeza abajo conserva su sentido.
+  incorrect:
+    en: >-
+      It flips both coordinates, and two flips cancel: the determinant is $(-1)(-1) - 0 = 1 > 0$. It is a rotation by
+      180°, which keeps the orientation. A mirror flips only one direction.
+    es: >-
+      Da vuelta las dos coordenadas, y dos vueltas se cancelan: el determinante es $(-1)(-1) - 0 = 1 > 0$. Es una
+      rotación de 180°, que conserva la orientación. Un espejo da vuelta una sola dirección.
+
+- id: maps-singular-which
+  kind: concept
+  type: choice
+  prompt:
+    en: Which matrix flattens the whole plane onto a line?
+    es: ¿Qué matriz aplasta todo el plano sobre una recta?
+  options:
+    - text:
+        en: $\begin{pmatrix} 2 & -1 \\ -4 & 2 \end{pmatrix}$
+        es: $\begin{pmatrix} 2 & -1 \\ -4 & 2 \end{pmatrix}$
+      correct: true
+      feedback:
+        en: >-
+          Right. Its determinant is $2 \cdot 2 - (-1)(-4) = 0$: the first column, $(2, -4)$, is $-2$ times the
+          second, $(-1, 2)$, so every image lies on the line through $(-1, 2)$.
+        es: >-
+          Correcto. Su determinante es $2 \cdot 2 - (-1)(-4) = 0$: la primera columna, $(2;\ -4)$, es $-2$ veces la
+          segunda, $(-1;\ 2)$, así que toda imagen cae en la recta que pasa por $(-1;\ 2)$.
+    - text:
+        en: $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$
+        es: $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$
+      feedback:
+        en: >-
+          Its determinant is $4 - 6 = -2$: it doubles areas and reverses the orientation, but it flattens nothing.
+          Its columns, $(1, 3)$ and $(2, 4)$, point in different directions.
+        es: >-
+          Su determinante es $4 - 6 = -2$: duplica las áreas e invierte la orientación, pero no aplasta nada. Sus
+          columnas, $(1;\ 3)$ y $(2;\ 4)$, apuntan en direcciones distintas.
+    - text:
+        en: $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+        es: $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+      feedback:
+        en: >-
+          This is the mirror in $y = x$, with determinant $-1$. Its morph from the identity passes through a flat
+          moment, halfway, but the mirror itself keeps every area.
+        es: >-
+          Este es el espejo en $y = x$, de determinante $-1$. Su transformación gradual desde la identidad pasa por un
+          instante plano, a mitad de camino, pero el espejo mismo conserva toda área.
+    - text:
+        en: $\begin{pmatrix} 3 & 0 \\ 0 & 0.1 \end{pmatrix}$
+        es: $\begin{pmatrix} 3 & 0 \\ 0 & 0{,}1 \end{pmatrix}$
+      feedback:
+        en: >-
+          It squashes heights to a tenth, which looks nearly flat, but its determinant is $0.3$, not 0. Every
+          region keeps some area, and the map can be undone.
+        es: >-
+          Reduce las alturas a la décima parte, lo que parece casi plano, pero su determinante es $0{,}3$, no 0. Toda
+          región conserva algo de área, y la transformación puede deshacerse.
+
+- id: maps-area-scale
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A region of area 5 is sent through a linear map whose determinant is $-3$. What is the area of its image?
+    es: >-
+      Una región de área 5 pasa por una transformación lineal cuyo determinante es $-3$. ¿Cuál es el área de su
+      imagen?
+  answer: areaCheck
+  correct:
+    en: >-
+      Right. Every area is multiplied by $|\det A| = 3$, so the image has area {{areaCheck}}. The minus sign says the
+      region was also flipped over.
+    es: >-
+      Correcto. Toda área se multiplica por $|\det A| = 3$, así que la imagen tiene área {{areaCheck}}. El signo
+      menos dice que la región además quedó dada vuelta.
+  mistakes:
+    - answer: areaCheckSignedMistake
+      feedback:
+        en: >-
+          An area is never negative. The sign of the determinant tells the orientation; the area factor is its size,
+          $|\det A| = 3$.
+        es: >-
+          Un área nunca es negativa. El signo del determinante indica la orientación; el factor de área es su valor
+          absoluto, $|\det A| = 3$.
+    - answer: areaCheckDivideMistake
+      feedback:
+        en: That divides by the factor. The map multiplies every area by $|\det A|$.
+        es: Eso divide por el factor. La transformación multiplica toda área por $|\det A|$.
+  hint:
+    en: The map multiplies every area by the same number. Which one, and does its sign matter for an area?
+    es: La transformación multiplica toda área por el mismo número. ¿Cuál, y su signo importa para un área?
+  solution:
+    en: The image has area $|\det A| \times 5 = 3 \times 5 =$ {{areaCheck}}.
+    es: La imagen tiene área $|\det A| \times 5 = 3 \times 5 =$ {{areaCheck}}.
+
+# --- Lesson 3: directions that stay on their line -----------------------------------------------------------
+
+- id: maps-eigen-check
+  kind: concept
+  type: choice
+  prompt:
+    en: Which of these vectors is an eigenvector of $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$?
+    es: ¿Cuál de estos vectores es un vector propio de $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$?
+  options:
+    - text:
+        en: $(2, 2)$
+        es: $(2;\ 2)$
+      correct: true
+      feedback:
+        en: >-
+          Right. $A\,(2, 2) = (6, 6) = 3\,(2, 2)$. It is a multiple of $(1, 1)$, and every multiple of an eigenvector
+          is an eigenvector, with the same eigenvalue.
+        es: >-
+          Correcto. $A\,(2;\ 2) = (6;\ 6) = 3\,(2;\ 2)$. Es un múltiplo de $(1;\ 1)$, y todo múltiplo de un vector
+          propio es vector propio, con el mismo valor propio.
+    - text:
+        en: $(1, 0)$
+        es: $(1;\ 0)$
+      feedback:
+        en: >-
+          $A\,(1, 0)$ is the first column, $(2, 1)$, which is not on the line of $(1, 0)$. A basis vector is an
+          eigenvector only when its column has a zero off the diagonal.
+        es: >-
+          $A\,(1;\ 0)$ es la primera columna, $(2;\ 1)$, que no está en la recta de $(1;\ 0)$. Un vector de la base es
+          propio solo cuando su columna tiene un cero fuera de la diagonal.
+    - text:
+        en: $(1, 2)$
+        es: $(1;\ 2)$
+      feedback:
+        en: >-
+          $A\,(1, 2) = (4, 5)$. For it to be a multiple of $(1, 2)$, the second coordinate would have to be twice the
+          first, and $5 \neq 8$.
+        es: >-
+          $A\,(1;\ 2) = (4;\ 5)$. Para que fuera un múltiplo de $(1;\ 2)$, la segunda coordenada tendría que ser el
+          doble de la primera, y $5 \neq 8$.
+    - text:
+        en: $(2, 1)$
+        es: $(2;\ 1)$
+      feedback:
+        en: >-
+          $A\,(2, 1) = (5, 4)$, which turned toward the diagonal: not a multiple of $(2, 1)$.
+        es: >-
+          $A\,(2;\ 1) = (5;\ 4)$, que giró hacia la diagonal: no es múltiplo de $(2;\ 1)$.
+
+- id: maps-eigen-value
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the larger eigenvalue of $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$?
+    es: ¿Cuál es el mayor valor propio de $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$?
+  answer: eigenCheck
+  correct:
+    en: >-
+      Right. $\tau = 7$ and $\Delta = 12 - 2 = 10$, so $\lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2) = 0$.
+      The larger root is {{eigenCheck}}, along $(1, 1)$.
+    es: >-
+      Correcto. $\tau = 7$ y $\Delta = 12 - 2 = 10$, así que $\lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2) = 0$.
+      La raíz mayor es {{eigenCheck}}, sobre $(1;\ 1)$.
+  mistakes:
+    - answer: eigenCheckTraceMistake
+      feedback:
+        en: >-
+          That is the trace, the sum of the two eigenvalues. Each one is a root of $\lambda^2 - \tau\lambda + \Delta = 0$.
+        es: >-
+          Esa es la traza, la suma de los dos valores propios. Cada uno es una raíz de
+          $\lambda^2 - \tau\lambda + \Delta = 0$.
+    - answer: eigenCheckSignMistake
+      feedback:
+        en: >-
+          That root has the wrong sign of $\tau/2$. The formula is $\lambda = \tau/2 \pm \sqrt{\tau^2/4 - \Delta}$,
+          with $+\tau/2$.
+        es: >-
+          Esa raíz tiene mal el signo de $\tau/2$. La fórmula es $\lambda = \tau/2 \pm \sqrt{\tau^2/4 - \Delta}$, con
+          $+\tau/2$.
+  hint:
+    en: Find the trace and the determinant, then solve $\lambda^2 - \tau\lambda + \Delta = 0$.
+    es: Halla la traza y el determinante, y resuelve $\lambda^2 - \tau\lambda + \Delta = 0$.
+  solution:
+    en: >-
+      $\tau = 4 + 3 = 7$ and $\Delta = 4 \cdot 3 - 1 \cdot 2 = 10$. Then $\lambda = 3.5 \pm \sqrt{12.25 - 10} = 3.5 \pm 1.5$,
+      and the larger is {{eigenCheck}}.
+    es: >-
+      $\tau = 4 + 3 = 7$ y $\Delta = 4 \cdot 3 - 1 \cdot 2 = 10$. Entonces
+      $\lambda = 3{,}5 \pm \sqrt{12{,}25 - 10} = 3{,}5 \pm 1{,}5$, y el mayor es {{eigenCheck}}.
+
+- id: maps-eigen-kind
+  kind: concept
+  type: choice
+  prompt:
+    en: Which of these matrices has no real eigenvector?
+    es: ¿Cuál de estas matrices no tiene ningún vector propio real?
+  options:
+    - text:
+        en: $\begin{pmatrix} 0 & -2 \\ 2 & 0 \end{pmatrix}$
+        es: $\begin{pmatrix} 0 & -2 \\ 2 & 0 \end{pmatrix}$
+      correct: true
+      feedback:
+        en: >-
+          Right. $\tau = 0$ and $\Delta = 4$, so $\tau^2/4 - \Delta = -4 < 0$ and $\lambda = \pm 2i$. It turns every
+          vector a quarter turn and doubles it: no direction stays on its line.
+        es: >-
+          Correcto. $\tau = 0$ y $\Delta = 4$, así que $\tau^2/4 - \Delta = -4 < 0$ y $\lambda = \pm 2i$. Gira todo
+          vector un cuarto de vuelta y lo duplica: ninguna dirección se queda en su recta.
+    - text:
+        en: $\begin{pmatrix} 2 & 0 \\ 0 & -1 \end{pmatrix}$
+        es: $\begin{pmatrix} 2 & 0 \\ 0 & -1 \end{pmatrix}$
+      feedback:
+        en: >-
+          Both axes are eigen-directions: $\mathbf e_1$ is doubled, $\lambda = 2$, and $\mathbf e_2$ is flipped,
+          $\lambda = -1$. A flipped vector is still on its line.
+        es: >-
+          Los dos ejes son direcciones propias: $\mathbf e_1$ se duplica, $\lambda = 2$, y $\mathbf e_2$ se invierte,
+          $\lambda = -1$. Un vector invertido sigue en su recta.
+    - text:
+        en: $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+        es: $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+      feedback:
+        en: >-
+          The shear has one eigen-direction, the $x$-axis, with $\lambda = 1$ repeated. One is enough to have a real
+          eigenvector.
+        es: >-
+          La cizalla tiene una dirección propia, el eje $x$, con $\lambda = 1$ repetido. Con una basta para tener un
+          vector propio real.
+    - text:
+        en: $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+        es: $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+      feedback:
+        en: >-
+          The mirror in $y = x$ keeps that line, $\lambda = 1$ along $(1, 1)$, and flips the perpendicular one,
+          $\lambda = -1$ along $(1, -1)$.
+        es: >-
+          El espejo en $y = x$ conserva esa recta, $\lambda = 1$ sobre $(1;\ 1)$, e invierte la perpendicular,
+          $\lambda = -1$ sobre $(1;\ -1)$.
+
+# --- Lesson 4: composing maps and undoing them --------------------------------------------------------------
+
+- id: maps-compose-order
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A map first turns the plane with a rotation $R$ and then applies $A$. Which matrix sends each vector where
+      the whole trip does?
+    es: >-
+      Una transformación primero gira el plano con una rotación $R$ y después aplica $A$. ¿Qué matriz envía cada
+      vector a donde lo lleva el recorrido completo?
+  options:
+    - text:
+        en: $AR$
+        es: $AR$
+      correct: true
+      feedback:
+        en: >-
+          Right. $R$ acts first, so it sits next to the vector: $A(R\mathbf v) = (AR)\,\mathbf v$.
+        es: >-
+          Correcto. $R$ actúa primero, así que va junto al vector: $A(R\mathbf v) = (AR)\,\mathbf v$.
+    - text:
+        en: $RA$
+        es: $RA$
+      feedback:
+        en: >-
+          $RA\,\mathbf v = R(A\mathbf v)$ applies $A$ first. Products are read right to left: the map next to the vector
+          acts first.
+        es: >-
+          $RA\,\mathbf v = R(A\mathbf v)$ aplica $A$ primero. Los productos se leen de derecha a izquierda: la
+          transformación junto al vector actúa primero.
+    - text:
+        en: $A + R$
+        es: $A + R$
+      feedback:
+        en: >-
+          $(A + R)\,\mathbf v = A\mathbf v + R\mathbf v$ adds two images of the same vector. Doing one map after
+          another is a product.
+        es: >-
+          $(A + R)\,\mathbf v = A\mathbf v + R\mathbf v$ suma dos imágenes del mismo vector. Hacer una transformación
+          después de otra es un producto.
+    - text:
+        en: Either $AR$ or $RA$, since they are equal.
+        es: $AR$ o $RA$, que son iguales.
+      feedback:
+        en: >-
+          In general they are not: the shear and the quarter turn of the lesson give $RS \neq SR$. The order of the
+          maps must be kept.
+        es: >-
+          En general no lo son: la cizalla y el cuarto de vuelta de la lección dan $RS \neq SR$. Hay que respetar el
+          orden de las transformaciones.
+
+- id: maps-compose-det
+  kind: problem
+  type: numeric
+  prompt:
+    en: $\det A = 2$ and $\det B = -3$. What is $\det(AB)$?
+    es: $\det A = 2$ y $\det B = -3$. ¿Cuánto vale $\det(AB)$?
+  answer: composeDet
+  correct:
+    en: >-
+      Right. $B$ multiplies areas by 3 and flips the plane; $A$ multiplies them by 2 and keeps the orientation. In all,
+      $\det(AB) = 2 \cdot (-3) =$ {{composeDet}}.
+    es: >-
+      Correcto. $B$ multiplica las áreas por 3 y da vuelta el plano; $A$ las multiplica por 2 y conserva la
+      orientación. En total, $\det(AB) = 2 \cdot (-3) =$ {{composeDet}}.
+  mistakes:
+    - answer: composeDetSumMistake
+      feedback:
+        en: >-
+          That adds the determinants. Area factors multiply: doubling and then tripling an area multiplies it by 6.
+        es: >-
+          Eso suma los determinantes. Los factores de área se multiplican: duplicar y luego triplicar un área la
+          multiplica por 6.
+    - answer: composeDetAbsMistake
+      feedback:
+        en: >-
+          That is the area factor, but the product keeps the sign: one map flips the plane and the other does not,
+          so the trip flips it.
+        es: >-
+          Ese es el factor de área, pero el producto conserva el signo: una transformación da vuelta el plano y la otra
+          no, así que el recorrido lo da vuelta.
+  hint:
+    en: Each map multiplies areas by its determinant, sign included. What happens when one follows the other?
+    es: Cada transformación multiplica las áreas por su determinante, con signo. ¿Qué pasa cuando una sigue a la otra?
+  solution:
+    en: $\det(AB) = \det A \cdot \det B = 2 \cdot (-3) =$ {{composeDet}}.
+    es: $\det(AB) = \det A \cdot \det B = 2 \cdot (-3) =$ {{composeDet}}.
+
+- id: maps-inverse
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      Let $A = \begin{pmatrix} 3 & 1 \\ 5 & 2 \end{pmatrix}$. What is the entry of $A^{-1}$ in the second row and
+      the first column?
+    es: >-
+      Sea $A = \begin{pmatrix} 3 & 1 \\ 5 & 2 \end{pmatrix}$. ¿Cuál es la entrada de $A^{-1}$ en la segunda fila y la
+      primera columna?
+  answer: inverseCheck
+  correct:
+    en: >-
+      Right. $\det A = 6 - 5 = 1$, so $A^{-1} = \begin{pmatrix} 2 & -1 \\ -5 & 3 \end{pmatrix}$, and the entry is
+      {{inverseCheck}}. Check: $A^{-1}A = I$.
+    es: >-
+      Correcto. $\det A = 6 - 5 = 1$, así que $A^{-1} = \begin{pmatrix} 2 & -1 \\ -5 & 3 \end{pmatrix}$, y la entrada
+      es {{inverseCheck}}. Comprobación: $A^{-1}A = I$.
+  mistakes:
+    - answer: inverseCheckSignMistake
+      feedback:
+        en: >-
+          The entries off the diagonal change sign: the bottom left entry of the inverse is $-c/\det A$.
+        es: >-
+          Las entradas fuera de la diagonal cambian de signo: la entrada de abajo a la izquierda de la inversa es
+          $-c/\det A$.
+    - answer: inverseCheckDetMistake
+      feedback:
+        en: >-
+          That divides by $ad + bc$. The determinant subtracts: $ad - bc = 6 - 5 = 1$.
+        es: >-
+          Eso divide por $ad + bc$. El determinante resta: $ad - bc = 6 - 5 = 1$.
+  hint:
+    en: Swap the diagonal entries, change the sign of the other two, and divide by $ad - bc$.
+    es: Intercambia las entradas de la diagonal, cambia el signo de las otras dos y divide por $ad - bc$.
+  solution:
+    en: >-
+      $A^{-1} = \dfrac{1}{3 \cdot 2 - 1 \cdot 5} \begin{pmatrix} 2 & -1 \\ -5 & 3 \end{pmatrix}$, whose bottom left
+      entry is {{inverseCheck}}.
+    es: >-
+      $A^{-1} = \dfrac{1}{3 \cdot 2 - 1 \cdot 5} \begin{pmatrix} 2 & -1 \\ -5 & 3 \end{pmatrix}$, cuya entrada de abajo a
+      la izquierda es {{inverseCheck}}.
+
+- id: maps-inverse-exists
+  kind: concept
+  type: truefalse
+  prompt:
+    en: The matrix $\begin{pmatrix} 2 & 4 \\ 1 & 2 \end{pmatrix}$ has an inverse.
+    es: La matriz $\begin{pmatrix} 2 & 4 \\ 1 & 2 \end{pmatrix}$ tiene inversa.
+  answer: false
+  correct:
+    en: >-
+      Right. Its determinant is $4 - 4 = 0$: the second column is twice the first, the plane is flattened onto a line,
+      and points that land together cannot be told apart again.
+    es: >-
+      Correcto. Su determinante es $4 - 4 = 0$: la segunda columna es el doble de la primera, el plano se aplasta
+      sobre una recta, y los puntos que caen juntos ya no pueden distinguirse.
+  incorrect:
+    en: >-
+      Its determinant is $2 \cdot 2 - 4 \cdot 1 = 0$, and the formula would divide by it. The map flattens the plane:
+      $(2, -1)$ lands on the origin, as $\mathbf 0$ does, so no map can send both back.
+    es: >-
+      Su determinante es $2 \cdot 2 - 4 \cdot 1 = 0$, y la fórmula dividiría por él. La transformación aplasta el
+      plano: $(2;\ -1)$ cae en el origen, igual que $\mathbf 0$, así que ninguna transformación puede devolver a los
+      dos.
+
+# --- Lesson 5: the laboratory's predictions ----------------------------------------------------------------
+
+- id: lab-maps-columns
+  kind: prediction
+  type: choice
+  prompt:
+    en: 'Before you run experiment 1: where will $\mathbf v = (2, 1)$ end up?'
+    es: 'Antes de hacer el experimento 1: ¿a dónde llegará $\mathbf v = (2;\ 1)$?'
+  options:
+    - text:
+        en: $(3, 3)$
+        es: $(3;\ 3)$
+      correct: true
+      feedback:
+        en: >-
+          Right. Two of the first column and one of the second: $2\,(2, 1) + (-1, 1) = (3, 3)$. Run it to see the two
+          rows of the table agree.
+        es: >-
+          Correcto. Dos veces la primera columna y una la segunda: $2\,(2;\ 1) + (-1;\ 1) = (3;\ 3)$. Ejecútalo para ver
+          que las dos filas de la tabla coinciden.
+    - text:
+        en: $(5, -1)$
+        es: $(5;\ -1)$
+      feedback:
+        en: >-
+          That uses the rows, $(2, -1)$ and $(1, 1)$, as if they were the columns. The columns are $(2, 1)$ and
+          $(-1, 1)$. Run it and watch where the blue and orange arrows go.
+        es: >-
+          Eso usa las filas, $(2;\ -1)$ y $(1;\ 1)$, como si fueran las columnas. Las columnas son $(2;\ 1)$ y
+          $(-1;\ 1)$. Ejecútalo y observa a dónde van las flechas azul y naranja.
+    - text:
+        en: $(4, 1)$
+        es: $(4;\ 1)$
+      feedback:
+        en: >-
+          That multiplies each coordinate by its diagonal entry, as if $b$ and $c$ were zero. The other two entries
+          move the vector too: run it and compare.
+        es: >-
+          Eso multiplica cada coordenada por su entrada de la diagonal, como si $b$ y $c$ fueran cero. Las otras dos
+          entradas también mueven el vector: ejecútalo y compara.
+
+- id: lab-maps-stretch
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 2: the circle will become an ellipse with semi-axes 2 and 0.5. How will its area
+      compare with the circle's?
+    es: >-
+      Antes de hacer el experimento 2: el círculo se convertirá en una elipse de semiejes 2 y 0,5. ¿Cómo será su área
+      comparada con la del círculo?
+  options:
+    - text:
+        en: The same.
+        es: Igual.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\det A = 2 \cdot 0.5 = 1$, so every area is kept, whatever happens to the shape. Run it and read the
+          two ellipse rows of the table.
+        es: >-
+          Correcto. $\det A = 2 \cdot 0{,}5 = 1$, así que toda área se conserva, pase lo que pase con la forma.
+          Ejecútalo y lee las dos filas de la elipse en la tabla.
+    - text:
+        en: Larger, since it reaches out to 2.
+        es: Mayor, porque llega hasta 2.
+      feedback:
+        en: >-
+          It is longer, but also thinner. Its area is $\pi \cdot 2 \cdot 0.5$: the stretch and the squeeze cancel.
+          Run it and read the table.
+        es: >-
+          Es más larga, pero también más delgada. Su área es $\pi \cdot 2 \cdot 0{,}5$: el estiramiento y el
+          aplastamiento se compensan. Ejecútalo y lee la tabla.
+    - text:
+        en: Smaller, since it is only 0.5 high.
+        es: Menor, porque solo mide 0,5 de alto.
+      feedback:
+        en: >-
+          It is thinner, but also longer. Its area is $\pi \cdot 2 \cdot 0.5$, the circle's. Run it and read the
+          table.
+        es: >-
+          Es más delgada, pero también más larga. Su área es $\pi \cdot 2 \cdot 0{,}5$, la del círculo. Ejecútalo y lee
+          la tabla.
+
+- id: lab-maps-mirror
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 3: what will the signed area of the moving square do on the way from the identity to
+      the mirror?
+    es: >-
+      Antes de hacer el experimento 3: ¿qué hará el área con signo del cuadrado en movimiento en el camino de la
+      identidad al espejo?
+  options:
+    - text:
+        en: Fall from 1, pass through 0 halfway, and end at $-1$.
+        es: Bajar desde 1, pasar por 0 a mitad de camino y terminar en $-1$.
+      correct: true
+      feedback:
+        en: >-
+          Right. $\det M(s) = 1 - 2s$: to reach the mirror's $-1$ from the identity's 1, it must pass through 0. Run it
+          and watch the strip.
+        es: >-
+          Correcto. $\det M(s) = 1 - 2s$: para llegar al $-1$ del espejo desde el 1 de la identidad, debe pasar por 0.
+          Ejecútalo y observa la franja.
+    - text:
+        en: Stay at 1 all the way, since a mirror keeps areas.
+        es: Quedarse en 1 todo el camino, porque un espejo conserva las áreas.
+      feedback:
+        en: >-
+          The mirror keeps the size of areas, but its determinant is $-1$, not 1, and the stages in between are not
+          mirrors. Run it and watch the strip.
+        es: >-
+          El espejo conserva el tamaño de las áreas, pero su determinante es $-1$, no 1, y las etapas intermedias no
+          son espejos. Ejecútalo y observa la franja.
+    - text:
+        en: Fall steadily from 1 to 0, where the plane is flat.
+        es: Bajar sin pausa de 1 a 0, donde el plano queda plano.
+      feedback:
+        en: >-
+          It does reach 0, but halfway. At the end the plane is whole again, flipped over: the signed area is $-1$. Run
+          it and watch the strip.
+        es: >-
+          Sí llega a 0, pero a mitad de camino. Al final el plano vuelve a estar entero, dado vuelta: el área con signo
+          es $-1$. Ejecútalo y observa la franja.
+
+- id: lab-maps-kernel
+  kind: prediction
+  type: choice
+  prompt:
+    en: 'Before you run experiment 4: where will $\mathbf v = (2, -1)$ end up?'
+    es: 'Antes de hacer el experimento 4: ¿a dónde llegará $\mathbf v = (2;\ -1)$?'
+  options:
+    - text:
+        en: At the origin.
+        es: Al origen.
+      correct: true
+      feedback:
+        en: >-
+          Right. $A\,(2, -1) = 2\,(1, 0.5) - (2, 1) = (0, 0)$. Run it to see the vector shrink to nothing.
+        es: >-
+          Correcto. $A\,(2;\ -1) = 2\,(1;\ 0{,}5) - (2;\ 1) = (0;\ 0)$. Ejecútalo para ver el vector encogerse hasta
+          desaparecer.
+    - text:
+        en: Somewhere else on the line through $(2, 1)$.
+        es: En otro punto de la recta que pasa por $(2;\ 1)$.
+      feedback:
+        en: >-
+          Every image is on that line, and the origin is on it too. Work out $2\,(1, 0.5) - (2, 1)$, then run it.
+        es: >-
+          Toda imagen está en esa recta, y el origen también. Calcula $2\,(1;\ 0{,}5) - (2;\ 1)$ y luego ejecútalo.
+    - text:
+        en: Where it started, since $\det A = 0$.
+        es: Donde empezó, porque $\det A = 0$.
+      feedback:
+        en: >-
+          A zero determinant does not mean nothing moves: it means the plane is flattened. The vector that stays put is
+          the identity's, whose determinant is 1. Run it and compare.
+        es: >-
+          Un determinante cero no significa que nada se mueve: significa que el plano se aplasta. La que deja todo en su
+          lugar es la identidad, de determinante 1. Ejecútalo y compara.
+
+- id: lab-maps-eigen
+  kind: prediction
+  type: choice
+  prompt:
+    en: 'Before you run experiment 5: which of the three vectors will end on the line they started on?'
+    es: 'Antes de hacer el experimento 5: ¿cuáles de los tres vectores terminarán en la recta en la que empezaron?'
+  options:
+    - text:
+        en: $(1, 1)$ and $(1, -1)$.
+        es: $(1;\ 1)$ y $(1;\ -1)$.
+      correct: true
+      feedback:
+        en: >-
+          Right. They are the eigen-directions, with $\lambda = 3$ and $\lambda = 1$. Run it and watch them slide
+          along the dashed lines.
+        es: >-
+          Correcto. Son las direcciones propias, con $\lambda = 3$ y $\lambda = 1$. Ejecútalo y obsérvalos deslizarse
+          por las rectas discontinuas.
+    - text:
+        en: All three.
+        es: Los tres.
+      feedback:
+        en: >-
+          $(1, 0)$ goes to the first column, $(2, 1)$, which is on another line. Run it and read its angle in the
+          table.
+        es: >-
+          $(1;\ 0)$ va a la primera columna, $(2;\ 1)$, que está en otra recta. Ejecútalo y lee su ángulo en la tabla.
+    - text:
+        en: Only $(1, 0)$, the basis vector.
+        es: Solo $(1;\ 0)$, el vector de la base.
+      feedback:
+        en: >-
+          A basis vector lands on its column, here $(2, 1)$: it turns. The diagonals are the special lines for this
+          matrix. Run it and compare.
+        es: >-
+          Un vector de la base cae en su columna, aquí $(2;\ 1)$: gira. Las diagonales son las rectas especiales de
+          esta matriz. Ejecútalo y compara.
+    - text:
+        en: None of them.
+        es: Ninguno.
+      feedback:
+        en: >-
+          $A\,(1, 1) = (3, 3)$ and $A\,(1, -1) = (1, -1)$: both stay on their lines. Run it and watch them.
+        es: >-
+          $A\,(1;\ 1) = (3;\ 3)$ y $A\,(1;\ -1) = (1;\ -1)$: los dos se quedan en sus rectas. Ejecútalo y obsérvalos.
+
+- id: lab-maps-order
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 6: will $RS$, the shear then the quarter turn, and $SR$, the other order, send
+      $(1, 1)$ to the same place?
+    es: >-
+      Antes de hacer el experimento 6: ¿enviarán $RS$, la cizalla y después el cuarto de vuelta, y $SR$, el otro
+      orden, a $(1;\ 1)$ al mismo lugar?
+  options:
+    - text:
+        en: No, the order changes where it lands.
+        es: No, el orden cambia dónde cae.
+      correct: true
+      feedback:
+        en: >-
+          Right. $RS = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}$ and $SR = \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix}$
+          are different matrices. Run both and compare.
+        es: >-
+          Correcto. $RS = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}$ y $SR = \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix}$
+          son matrices distintas. Ejecuta las dos y compara.
+    - text:
+        en: Yes, since both are made of the same two maps.
+        es: Sí, porque las dos están hechas de las mismas dos transformaciones.
+      feedback:
+        en: >-
+          The same maps in a different order give, in general, a different map. Work out the columns of $RS$ and $SR$,
+          then run both.
+        es: >-
+          Las mismas transformaciones en otro orden dan, en general, otra transformación. Calcula las columnas de $RS$ y
+          $SR$, y luego ejecuta las dos.
+    - text:
+        en: Yes, since both have determinant 1.
+        es: Sí, porque las dos tienen determinante 1.
+      feedback:
+        en: >-
+          Equal determinants mean equal area factors, not equal maps: every rotation has determinant 1, and they do not
+          all send $(1, 1)$ to the same place. Run both and compare.
+        es: >-
+          Determinantes iguales significan factores de área iguales, no transformaciones iguales: toda rotación tiene
+          determinante 1, y no todas envían $(1;\ 1)$ al mismo lugar. Ejecuta las dos y compara.
+
+# --- Final assessment -------------------------------------------------------------------------------------
+
+- id: maps-final-columns
+  final: true
+  kind: problem
+  type: choice
+  prompt:
+    en: >-
+      A linear map sends $\mathbf e_1$ to $(1, 2)$ and $\mathbf e_2$ to $(3, 3)$. Where does it send $\mathbf v = (1, 1)$?
+    es: >-
+      Una transformación lineal envía $\mathbf e_1$ a $(1;\ 2)$ y $\mathbf e_2$ a $(3;\ 3)$. ¿A dónde envía
+      $\mathbf v = (1;\ 1)$?
+  options:
+    - text:
+        en: $(4, 5)$
+        es: $(4;\ 5)$
+      correct: true
+      feedback:
+        en: >-
+          Right. $\mathbf v = \mathbf e_1 + \mathbf e_2$, so its image is $(1, 2) + (3, 3) = (4, 5)$. Two vectors decide
+          the whole map.
+        es: >-
+          Correcto. $\mathbf v = \mathbf e_1 + \mathbf e_2$, así que su imagen es $(1;\ 2) + (3;\ 3) = (4;\ 5)$. Dos
+          vectores deciden toda la transformación.
+    - text:
+        en: $(3, 6)$
+        es: $(3;\ 6)$
+      feedback:
+        en: >-
+          That puts the images in the rows of the matrix. They are its columns: $A = \begin{pmatrix} 1 & 3 \\ 2 & 3 \end{pmatrix}$,
+          and $A\mathbf v = (1, 2) + (3, 3)$.
+        es: >-
+          Eso pone las imágenes en las filas de la matriz. Son sus columnas: $A = \begin{pmatrix} 1 & 3 \\ 2 & 3 \end{pmatrix}$,
+          y $A\mathbf v = (1;\ 2) + (3;\ 3)$.
+    - text:
+        en: It cannot be found without the map's formula.
+        es: No puede hallarse sin la fórmula de la transformación.
+      feedback:
+        en: >-
+          The images of $\mathbf e_1$ and $\mathbf e_2$ are the formula: by linearity,
+          $T(x, y) = x\,T(\mathbf e_1) + y\,T(\mathbf e_2)$.
+        es: >-
+          Las imágenes de $\mathbf e_1$ y $\mathbf e_2$ son la fórmula: por linealidad,
+          $T(x, y) = x\,T(\mathbf e_1) + y\,T(\mathbf e_2)$.
+
+- id: maps-final-det
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A triangle of area 2 is sent through $A = \begin{pmatrix} 1 & 2 \\ 3 & -1 \end{pmatrix}$. What is the area of its
+      image?
+    es: >-
+      Un triángulo de área 2 pasa por $A = \begin{pmatrix} 1 & 2 \\ 3 & -1 \end{pmatrix}$. ¿Cuál es el área de su
+      imagen?
+  answer: finalArea
+  correct:
+    en: >-
+      Right. $\det A = -1 - 6 = -7$: areas are multiplied by 7, and the triangle is flipped over. Its image has area
+      {{finalArea}}.
+    es: >-
+      Correcto. $\det A = -1 - 6 = -7$: las áreas se multiplican por 7 y el triángulo queda dado vuelta. Su imagen
+      tiene área {{finalArea}}.
+  mistakes:
+    - answer: finalAreaSignedMistake
+      feedback:
+        en: >-
+          An area is never negative: the factor is $|\det A|$. The minus sign only says the triangle was flipped over.
+        es: >-
+          Un área nunca es negativa: el factor es $|\det A|$. El signo menos solo dice que el triángulo quedó dado
+          vuelta.
+    - answer: finalAreaSumMistake
+      feedback:
+        en: >-
+          That uses $ad + bc$. The determinant subtracts: $ad - bc = (1)(-1) - (2)(3)$.
+        es: >-
+          Eso usa $ad + bc$. El determinante resta: $ad - bc = (1)(-1) - (2)(3)$.
+  hint:
+    en: Find $\det A$; every area is multiplied by its size.
+    es: Halla $\det A$; toda área se multiplica por su valor absoluto.
+  solution:
+    en: $\det A = 1 \cdot (-1) - 2 \cdot 3 = -7$, so the image has area $7 \times 2 =$ {{finalArea}}.
+    es: $\det A = 1 \cdot (-1) - 2 \cdot 3 = -7$, así que la imagen tiene área $7 \times 2 =$ {{finalArea}}.
+
+- id: maps-final-eigen
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the smaller eigenvalue of $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$?
+    es: ¿Cuál es el menor valor propio de $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$?
+  answer: finalEigen
+  correct:
+    en: >-
+      Right. $\tau = 2$ and $\Delta = 1 - 4 = -3$, so $\lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1) = 0$. The
+      smaller is {{finalEigen}}, along $(1, -1)$: that direction is flipped.
+    es: >-
+      Correcto. $\tau = 2$ y $\Delta = 1 - 4 = -3$, así que $\lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1) = 0$.
+      El menor es {{finalEigen}}, sobre $(1;\ -1)$: esa dirección se invierte.
+  mistakes:
+    - answer: finalEigenDiagonalMistake
+      feedback:
+        en: >-
+          That is a diagonal entry. The diagonal entries are the eigenvalues only when $b$ or $c$ is zero; here they come
+          from $\lambda^2 - \tau\lambda + \Delta = 0$.
+        es: >-
+          Esa es una entrada de la diagonal. Las entradas de la diagonal son los valores propios solo cuando $b$ o $c$
+          es cero; aquí salen de $\lambda^2 - \tau\lambda + \Delta = 0$.
+    - answer: finalEigenSignMistake
+      feedback:
+        en: >-
+          That solves $\lambda^2 + 2\lambda - 3 = 0$, with the wrong sign of the trace. The equation is
+          $\lambda^2 - \tau\lambda + \Delta = 0$.
+        es: >-
+          Eso resuelve $\lambda^2 + 2\lambda - 3 = 0$, con el signo de la traza al revés. La ecuación es
+          $\lambda^2 - \tau\lambda + \Delta = 0$.
+  hint:
+    en: Find $\tau$ and $\Delta$, and solve $\lambda^2 - \tau\lambda + \Delta = 0$.
+    es: Halla $\tau$ y $\Delta$, y resuelve $\lambda^2 - \tau\lambda + \Delta = 0$.
+  solution:
+    en: >-
+      $\tau = 2$ and $\Delta = 1 \cdot 1 - 2 \cdot 2 = -3$, so $\lambda = 1 \pm \sqrt{1 + 3} = 1 \pm 2$, and the
+      smaller is {{finalEigen}}.
+    es: >-
+      $\tau = 2$ y $\Delta = 1 \cdot 1 - 2 \cdot 2 = -3$, así que $\lambda = 1 \pm \sqrt{1 + 3} = 1 \pm 2$, y el menor
+      es {{finalEigen}}.
+
+- id: maps-final-truefalse
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: If $\det A = 0$, some vector other than $\mathbf 0$ is sent to the origin.
+    es: Si $\det A = 0$, algún vector distinto de $\mathbf 0$ se envía al origen.
+  answer: true
+  correct:
+    en: >-
+      Right. With $\det A = 0$ the columns lie on one line, so some combination of them, not both zero, adds up to
+      $\mathbf 0$: those weights form the vector. It is an eigenvector with $\lambda = 0$.
+    es: >-
+      Correcto. Con $\det A = 0$ las columnas están en una misma recta, así que alguna combinación de ellas, sin ser
+      las dos cero, suma $\mathbf 0$: esos pesos forman el vector. Es un vector propio con $\lambda = 0$.
+  incorrect:
+    en: >-
+      $\det A = 0$ means the columns lie on one line: one is a multiple of the other, say $(b, d) = k\,(a, c)$. Then
+      $A\,(k, -1) = k\,(a, c) - (b, d) = \mathbf 0$. In the lesson, $(2, -1)$ landed on the origin.
+    es: >-
+      $\det A = 0$ significa que las columnas están en una misma recta: una es múltiplo de la otra, digamos
+      $(b, d) = k\,(a, c)$. Entonces $A\,(k, -1) = k\,(a, c) - (b, d) = \mathbf 0$. En la lección, $(2;\ -1)$ cayó en
+      el origen.
+
+- id: maps-final-order
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ turns the plane a quarter turn and
+      $D = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ doubles widths. Are $DR$, turning and then stretching, and
+      $RD$, stretching and then turning, the same map?
+    es: >-
+      $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ gira el plano un cuarto de vuelta y
+      $D = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ duplica los anchos. ¿Son $DR$, girar y después estirar, y
+      $RD$, estirar y después girar, la misma transformación?
+  options:
+    - text:
+        en: No. $DR$ sends $\mathbf e_1$ to $(0, 1)$, and $RD$ sends it to $(0, 2)$.
+        es: No. $DR$ envía $\mathbf e_1$ a $(0;\ 1)$, y $RD$ lo envía a $(0;\ 2)$.
+      correct: true
+      feedback:
+        en: >-
+          Right. Turned first, $\mathbf e_1$ becomes vertical, and widening does not touch it. Widened first, it doubles,
+          and then turns.
+        es: >-
+          Correcto. Si se gira primero, $\mathbf e_1$ queda vertical, y ensanchar no lo afecta. Si se ensancha primero,
+          se duplica, y luego gira.
+    - text:
+        en: Yes, since both turn a quarter turn and double one direction.
+        es: Sí, porque las dos giran un cuarto de vuelta y duplican una dirección.
+      feedback:
+        en: >-
+          They double different directions of the original plane. Follow $\mathbf e_1$: $DR\,\mathbf e_1 = D\,(0, 1) = (0, 1)$,
+          but $RD\,\mathbf e_1 = R\,(2, 0) = (0, 2)$.
+        es: >-
+          Duplican direcciones distintas del plano original. Sigue a $\mathbf e_1$:
+          $DR\,\mathbf e_1 = D\,(0;\ 1) = (0;\ 1)$, pero $RD\,\mathbf e_1 = R\,(2;\ 0) = (0;\ 2)$.
+    - text:
+        en: Yes, since $\det(DR) = \det(RD) = 2$.
+        es: Sí, porque $\det(DR) = \det(RD) = 2$.
+      feedback:
+        en: >-
+          Equal determinants say both double every area; they do not say the maps agree. Follow $\mathbf e_1$ through
+          each.
+        es: >-
+          Determinantes iguales dicen que las dos duplican toda área; no dicen que las transformaciones coincidan.
+          Sigue a $\mathbf e_1$ por cada una.
+    - text:
+        en: No, and one of them reverses the orientation.
+        es: No, y una de ellas invierte la orientación.
+      feedback:
+        en: >-
+          They differ, but both have determinant $\det D \det R = 2 \cdot 1 = 2 > 0$: neither flips the plane.
+        es: >-
+          Son distintas, pero las dos tienen determinante $\det D \det R = 2 \cdot 1 = 2 > 0$: ninguna da vuelta el
+          plano.
+
+- id: maps-final-graph
+  final: true
+  kind: graph
+  type: choice
+  figure: quiz-maps
+  prompt:
+    en: >-
+      The figure shows the unit square, dashed, and where a linear map sends it, with $A\mathbf e_1$ in blue and
+      $A\mathbf e_2$ in orange. Which is the map's matrix?
+    es: >-
+      La figura muestra el cuadrado unidad, discontinuo, y a dónde lo envía una transformación lineal, con $A\mathbf e_1$
+      en azul y $A\mathbf e_2$ en naranja. ¿Cuál es la matriz de la transformación?
+  options:
+    - text:
+        en: $\begin{pmatrix} 3 & -1 \\ 1 & 2 \end{pmatrix}$
+        es: $\begin{pmatrix} 3 & -1 \\ 1 & 2 \end{pmatrix}$
+      correct: true
+      feedback:
+        en: >-
+          Right. The blue arrow ends at $(3, 1)$, the first column, and the orange one at $(-1, 2)$, the second.
+        es: >-
+          Correcto. La flecha azul termina en $(3;\ 1)$, la primera columna, y la naranja en $(-1;\ 2)$, la segunda.
+    - text:
+        en: $\begin{pmatrix} 3 & 1 \\ -1 & 2 \end{pmatrix}$
+        es: $\begin{pmatrix} 3 & 1 \\ -1 & 2 \end{pmatrix}$
+      feedback:
+        en: >-
+          This puts the arrows' ends in the rows. Its columns, $(3, -1)$ and $(1, 2)$, are not where the arrows end.
+        es: >-
+          Esta pone los extremos de las flechas en las filas. Sus columnas, $(3;\ -1)$ y $(1;\ 2)$, no son donde
+          terminan las flechas.
+    - text:
+        en: $\begin{pmatrix} -1 & 3 \\ 2 & 1 \end{pmatrix}$
+        es: $\begin{pmatrix} -1 & 3 \\ 2 & 1 \end{pmatrix}$
+      feedback:
+        en: >-
+          This swaps the columns: it sends $\mathbf e_1$ to the orange arrow's end. The first column is where the blue
+          arrow, $A\mathbf e_1$, ends.
+        es: >-
+          Esta intercambia las columnas: envía $\mathbf e_1$ al extremo de la flecha naranja. La primera columna es
+          donde termina la flecha azul, $A\mathbf e_1$.
+    - text:
+        en: $\begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix}$
+        es: $\begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix}$
+      feedback:
+        en: >-
+          Its second column, $(1, 2)$, points to the right. The orange arrow points up and to the left, to $(-1, 2)$.
+        es: >-
+          Su segunda columna, $(1;\ 2)$, apunta hacia la derecha. La flecha naranja apunta hacia arriba y a la
+          izquierda, a $(-1;\ 2)$.
+
+- id: maps-final-inverse
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: What is the inverse of $A = \begin{pmatrix} 2 & 0 \\ 0 & 4 \end{pmatrix}$?
+    es: ¿Cuál es la inversa de $A = \begin{pmatrix} 2 & 0 \\ 0 & 4 \end{pmatrix}$?
+  options:
+    - text:
+        en: $\begin{pmatrix} 0.5 & 0 \\ 0 & 0.25 \end{pmatrix}$
+        es: $\begin{pmatrix} 0{,}5 & 0 \\ 0 & 0{,}25 \end{pmatrix}$
+      correct: true
+      feedback:
+        en: >-
+          Right. $A$ doubles widths and multiplies heights by 4; undoing it halves widths and divides heights by 4. The
+          formula agrees: $\frac{1}{8}\begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}$.
+        es: >-
+          Correcto. $A$ duplica los anchos y multiplica las alturas por 4; deshacerla reduce los anchos a la mitad y
+          divide las alturas por 4. La fórmula coincide: $\frac{1}{8}\begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}$.
+    - text:
+        en: $\begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}$
+        es: $\begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}$
+      feedback:
+        en: >-
+          That swaps the diagonal but forgets to divide by $\det A = 8$. It stretches even more instead of undoing the
+          stretch.
+        es: >-
+          Eso intercambia la diagonal pero olvida dividir por $\det A = 8$. Estira aún más en lugar de deshacer el
+          estiramiento.
+    - text:
+        en: $\begin{pmatrix} -2 & 0 \\ 0 & -4 \end{pmatrix}$
+        es: $\begin{pmatrix} -2 & 0 \\ 0 & -4 \end{pmatrix}$
+      feedback:
+        en: >-
+          Changing signs gives the opposite matrix, which also turns the plane by 180°. The inverse must send
+          $A\mathbf v$ back to $\mathbf v$: $(2, 0)$ back to $(1, 0)$.
+        es: >-
+          Cambiar los signos da la matriz opuesta, que además gira el plano 180°. La inversa debe devolver $A\mathbf v$ a
+          $\mathbf v$: $(2;\ 0)$ a $(1;\ 0)$.
+    - text:
+        en: It has none, since two of its entries are zero.
+        es: No tiene, porque dos de sus entradas son cero.
+      feedback:
+        en: >-
+          Zero entries do not matter; a zero determinant does. Here $\det A = 8$, so the map can be undone.
+        es: >-
+          Las entradas cero no importan; un determinante cero sí. Aquí $\det A = 8$, así que la transformación puede
+          deshacerse.

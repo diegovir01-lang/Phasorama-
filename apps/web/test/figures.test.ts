@@ -9,6 +9,7 @@ import { FIGURE_IDS } from "../src/components/learn/figure-ids";
 import { FIGURES } from "../src/components/learn/figures";
 import { COVER_UNITS, UnitCover } from "../src/components/learn/figures/covers";
 import { curve, motion, peaks, QUIZ_DRIVES } from "../src/components/learn/figures/resonance-data";
+import { apply, AREA, areaPieces, COLUMNS, COLUMNS_V, COVER, det as mapsDet, eigen, ellipse, MIRROR, mul, polygonArea, QUIZ, semiAxes, SHEAR, square, SYMMETRIC, TURN, TURNED } from "../src/components/learn/figures/maps-data";
 import { exampleH, fieldAt, finalSizeSides, LEVEL_STARTS, QUIZ_R0, sirRun, START, VACCINATED } from "../src/components/learn/figures/sir-data";
 import {
   cycleSnapshots,
@@ -105,6 +106,7 @@ describe("the figure registry", () => {
         ...UNIT_VALUES["lotka-volterra"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES.resonance!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES.sir!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES["linear-maps"]!(DECIMAL[locale]).numbers,
       };
       for (const id of FIGURE_IDS) {
         const html = renderToStaticMarkup(createElement(FIGURES[id], { locale, numbers }));
@@ -817,5 +819,89 @@ describe("epidemic figures agree with the lessons' equations", () => {
     expect(a.peakTime).toBeLessThan(c.peakTime);
     expect([a, b, c].map((o) => Math.round(100 * o.peakI))).toEqual([23, 40, 6]);
     expect([a, b, c].map((o) => Math.round(o.peakTime))).toEqual([24, 14, 57]);
+  });
+});
+
+describe("matrix figures agree with the lessons' computations", () => {
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["linear-maps"]!(DECIMAL[locale]).numbers }));
+    return [...html.matchAll(/aria-label="([^"]*)"/g)].map((m) => m[1]!).join(" ");
+  };
+  const { numbers: n } = UNIT_VALUES["linear-maps"]!(".");
+
+  it("maps-columns: the columns (2, 1) and (−1, 1), and v = (2, 1) landing at (3, 3) = 2·Ae₁ + Ae₂", () => {
+    expect(apply(COLUMNS, [1, 0])).toEqual([2, 1]);
+    expect(apply(COLUMNS, [0, 1])).toEqual([-1, 1]);
+    expect(apply(COLUMNS, COLUMNS_V)).toEqual([n.columnsImageX, n.columnsImageY]);
+    expect(apply(COLUMNS, COLUMNS_V)).toEqual([2 * 2 - 1, 2 * 1 + 1]);
+    expect(label("maps-columns", "en")).toContain("ends at (3, 3), the image of v = (2, 1)");
+    expect(label("maps-columns", "es")).toContain("termina en (3; 3), la imagen de v = (2; 1)");
+  });
+
+  it("maps-area: the pieces and the parallelogram fill the 4 × 3 rectangle, and the parallelogram's area is ad − bc = 5", () => {
+    const pieces = areaPieces(AREA);
+    expect(pieces.rectangle).toEqual([4, 3]);
+    const parallelogram = polygonArea(square(AREA));
+    expect(parallelogram).toBeCloseTo(mapsDet(AREA), 12);
+    expect(mapsDet(AREA)).toBe(5);
+    const rest = [...pieces.triangles, ...pieces.rectangles].reduce((sum, piece) => sum + Math.abs(polygonArea(piece)), 0);
+    expect(parallelogram + rest).toBeCloseTo(12, 12);
+    expect(pieces.triangles.map((t) => Math.abs(polygonArea(t)))).toEqual([1.5, 1.5, 1, 1]);
+    expect(pieces.rectangles.map((r) => Math.abs(polygonArea(r)))).toEqual([1, 1]);
+  });
+
+  it("maps-orientation: the turn keeps the orientation (det > 0, a counterclockwise turn from Ae₁ to Ae₂); the mirror reverses it", () => {
+    const cross = (m: readonly [number, number, number, number]) => {
+      const [e1, e2] = [apply(m, [1, 0]), apply(m, [0, 1])];
+      return e1[0] * e2[1] - e1[1] * e2[0];
+    };
+    expect(mapsDet(TURNED)).toBeGreaterThan(0);
+    expect(cross(TURNED)).toBeGreaterThan(0);
+    expect(mapsDet(MIRROR)).toBe(-1);
+    expect(cross(MIRROR)).toBeLessThan(0);
+    expect(polygonArea(square(MIRROR))).toBeCloseTo(-1, 12);
+  });
+
+  it("maps-ellipse: the circle's image has semi-axes 3 along y = x and 1 along y = −x, and area 3π", () => {
+    expect(semiAxes(SYMMETRIC)).toEqual([3, 1]);
+    const [l1, l2] = eigen(SYMMETRIC);
+    expect(l1!.vector[0]).toBeCloseTo(Math.SQRT1_2, 12);
+    expect(l1!.vector[1]).toBeCloseTo(Math.SQRT1_2, 12);
+    expect(l2!.vector[1]).toBeCloseTo(-Math.SQRT1_2, 12);
+    expect(polygonArea(ellipse(SYMMETRIC, 2000))).toBeCloseTo(3 * Math.PI, 3);
+    expect(mapsDet(SYMMETRIC)).toBe(3);
+    // The stretch preset's ellipse, 2 by 0.5, keeps the circle's area, as the lesson and the laboratory say.
+    expect(semiAxes([2, 0, 0, 0.5])).toEqual([2, 0.5]);
+    expect(n.stretchEllipse).toBeCloseTo(Math.PI, 2);
+  });
+
+  it("maps-eigen: (1, 1) goes to (3, 3), (1, −1) stays, and e₁, e₂ turn to (2, 1) and (1, 2)", () => {
+    expect(eigen(SYMMETRIC).map((e) => e.value)).toEqual([3, 1]);
+    expect(apply(SYMMETRIC, [1, 1])).toEqual([3, 3]);
+    expect(apply(SYMMETRIC, [1, -1])).toEqual([1, -1]);
+    expect(apply(SYMMETRIC, [1, 0])).toEqual([2, 1]);
+    expect(apply(SYMMETRIC, [0, 1])).toEqual([1, 2]);
+    expect(label("maps-eigen", "en")).toContain("(1, 1) slides out along its line to (3, 3)");
+  });
+
+  it("maps-composition: RS = (0, −1; 1, 1) and SR = (1, −1; 1, 0), both of determinant 1", () => {
+    expect(mul(TURN, SHEAR)).toEqual([0, -1, 1, 1]);
+    expect(mul(SHEAR, TURN)).toEqual([1, -1, 1, 0]);
+    expect(mapsDet(mul(TURN, SHEAR))).toBe(1);
+    expect(mapsDet(mul(SHEAR, TURN))).toBe(1);
+    expect(square(mul(TURN, SHEAR))).toEqual([[0, 0], [0, 1], [-1, 2], [-1, 1]]);
+    expect(square(mul(SHEAR, TURN))).toEqual([[0, 0], [1, 1], [0, 1], [-1, 0]]);
+  });
+
+  it("quiz-maps: the arrows end at the columns of the right answer, and the figure names no coordinates", () => {
+    expect(apply(QUIZ, [1, 0])).toEqual([3, 1]);
+    expect(apply(QUIZ, [0, 1])).toEqual([-1, 2]);
+    const html = renderToStaticMarkup(createElement(FIGURES["quiz-maps"], { locale: "en", numbers: {} }));
+    expect(html).not.toMatch(/\(3, 1\)|\(−1, 2\)/);
+  });
+
+  it("the cover's map has two real eigen-directions, as its caption says", () => {
+    expect(eigen(COVER)).toHaveLength(2);
+    expect(mapsDet(COVER)).toBeGreaterThan(0);
   });
 });
