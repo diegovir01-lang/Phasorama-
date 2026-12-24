@@ -469,7 +469,7 @@ export const CATALOG: readonly DisciplineDef[] = [
           {
             id: "compartments",
             title: { en: "Compartmental models", es: "Modelos de compartimentos" },
-            units: [{ id: "sir", title: { en: "The SIR model", es: "El modelo SIR" }, status: "planned" }],
+            units: [{ unit: "sir" }],
           },
         ],
       },

@@ -1,0 +1,139 @@
+{/* El modelo SIR de una epidemia, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Dos preguntas">
+
+La lección 1 dejó dos preguntas abiertas: ¿hasta dónde sube un brote, y en qué punto del borde inferior termina? Las dos tienen respuesta exacta porque, como en el modelo de depredador y presa, el modelo SIR conserva una cantidad a lo largo de sus trayectorias.
+
+</ConceptSection>
+
+<MathematicalDerivation title="Una cantidad que no cambia">
+
+<Steps>
+
+<Step n={1} title="Dividir una ecuación entre la otra">
+
+A lo largo de una trayectoria, la fracción infecciosa cambia con la fracción susceptible a la tasa
+
+$$
+\frac{di}{ds} = \frac{\dot i}{\dot s} = \frac{\beta s i - \gamma i}{-\beta s i} = -1 + \frac{\gamma}{\beta s} = -1 + \frac{1}{R_0\, s} .
+$$
+
+El tiempo desapareció, y también $i$: la pendiente de una trayectoria depende solo de $s$, y de $\beta$ y $\gamma$ solo a través de $R_0$.
+
+</Step>
+
+<Step n={2} title="Integrar">
+
+Integrando los dos lados en $s$:
+
+$$
+i = -s + \frac{\ln s}{R_0} + C .
+$$
+
+</Step>
+
+<Step n={3} title="La cantidad conservada" figure="h-levels">
+
+Reuniendo los términos en un lado:
+
+$$
+\hl{H(s, i) = s + i - \frac{\ln s}{R_0}}
+$$
+
+toma el mismo valor $C$ en cada punto de una trayectoria, así que las trayectorias son las curvas de nivel de $H$. Su derivada a lo largo de cualquier solución lo confirma:
+
+$$
+\dot H = \dot s + \dot i - \frac{\dot s}{R_0\, s} = -\gamma i + \frac{\beta s i}{R_0\, s} = -\gamma i + \gamma i = 0 .
+$$
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="La altura del pico">
+
+Como en $H$ solo aparece $R_0$, dos epidemias con el mismo $R_0$ recorren las mismas curvas en el plano, sin importar qué tan rápido vayan. El pico está donde $s = 1/R_0$, y $H$ vale ahí lo mismo que al inicio:
+
+$$
+\frac{1}{R_0} + i_{\max} - \frac{\ln(1/R_0)}{R_0} = s_0 + i_0 - \frac{\ln s_0}{R_0} .
+$$
+
+Despejando el pico, con $\ln(1/R_0) = -\ln R_0$:
+
+$$
+i_{\max} = s_0 + i_0 - \frac{1 + \ln(R_0\, s_0)}{R_0} .
+$$
+
+<WorkedExample title="El pico del ejemplo">
+
+1. Con $R_0 = 2{,}5$, $s_0 = 0{,}999$ e $i_0 = 0{,}001$: $i_{\max} = 1 - \dfrac{1 + \ln(2{,}5 \cdot 0{,}999)}{2{,}5} =$ <Value of="peakFormula" />, el pico que midió la simulación en la lección 1.
+2. En ese momento $s = 1/R_0 = 0{,}4$, así que $i + r = 1 - s =$ <Value of="herd" /> de la población se ha infectado: <Value of="peakFormula" /> sigue siendo infeccioso y <Value of="peakRecovered" /> ya se recuperó.
+
+</WorkedExample>
+
+<KnowledgeCheck id="sir-peak-height" />
+
+</ConceptSection>
+
+<ConceptSection title="El tamaño final">
+
+Con el tiempo los contagios se extinguen, $i \to 0$, y $s$ se asienta en un valor final $s_\infty$. $H$ al final es $H$ al inicio:
+
+$$
+s_\infty - \frac{\ln s_\infty}{R_0} = s_0 + i_0 - \frac{\ln s_0}{R_0} ,
+$$
+
+o, con los logaritmos juntos:
+
+$$
+\hl{\ln\frac{s_\infty}{s_0} = -R_0\,(s_0 + i_0 - s_\infty)} .
+$$
+
+Esta es la **ecuación del tamaño final**. La fracción infectada en total es $s_0 + i_0 - s_\infty$. La ecuación no tiene solución en forma cerrada, pero sus dos lados se cruzan exactamente una vez por debajo de $1/R_0$. Ahí el lado izquierdo, cuya pendiente es $1/s_\infty$, sube desde $-\infty$ más rápido que el lado derecho, una recta de pendiente $R_0$. Y la trayectoria, que pasó el pico en $s = 1/R_0$, tiene que terminar por debajo.
+
+<Figure id="final-size-root" caption="Los dos lados de la ecuación del tamaño final del ejemplo en función de s∞: ln(s∞/s₀), la curva naranja, y −R₀(s₀ + i₀ − s∞), la recta discontinua de tinta. Se cruzan en s∞ ≈ 0,107, por debajo de la recta punteada en 1/R₀ = 0,4: cerca del 10,7 % de la población nunca se infecta. Cerca de s∞ = 1 casi vuelven a encontrarse, pero solo más allá de s₀, adonde la trayectoria, que siempre va hacia la izquierda, nunca llega." />
+
+La raíz nunca es 0. Cuando $s_\infty \to 0$, el lado izquierdo tiende a $-\infty$ mientras el derecho sigue finito, así que siempre hay personas que escapan. La epidemia termina porque se acaban los infecciosos, no los susceptibles.
+
+<WorkedExample title="Resolver la ecuación repitiéndola">
+
+Escribe la ecuación como $s_\infty = s_0\, e^{-R_0 (s_0 + i_0 - s_\infty)}$ y repítela, empezando por $x = 0$: pon la estimación actual a la derecha y lee la siguiente a la izquierda.
+
+1. $x_1 = 0{,}999\, e^{-2{,}5 \cdot 1} =$ <Value of="iterate1" />.
+2. $x_2 = 0{,}999\, e^{-2{,}5\,(1 - x_1)} =$ <Value of="iterate2" />, después $x_3 =$ <Value of="iterate3" /> y $x_4 =$ <Value of="iterate4" />.
+3. Las estimaciones se acercan a $s_\infty =$ <Value of="sEndDigits" />. Cada paso reduce el error en un factor de cerca de $R_0 s_\infty$, que es menor que 1 porque $s_\infty < 1/R_0$. Así que se infecta en total el <Value of="outbreakInfected" /> de la población.
+
+</WorkedExample>
+
+<KnowledgeCheck id="sir-final-size" />
+
+<KnowledgeCheck id="sir-everyone" />
+
+</ConceptSection>
+
+<ConceptSection title="El exceso">
+
+En el pico, una fracción $1 - 1/R_0$ de la población ya se infectó: desde ese momento, cada caso causa menos de un caso nuevo. Aun así la epidemia no se detiene ahí. En el pico, el <Value of="peakFormula" /> de la población es infeccioso a la vez, y aunque cada una de esas personas contagie a menos de una más, eso es una cadena larga que se va apagando.
+
+Del pico al final, $s$ baja de $1/R_0 = 0{,}4$ a $s_\infty$: el <Value of="overshoot" /> de la población se infecta después del punto en que el crecimiento se detuvo. Este es el **exceso** de la epidemia: sigue de largo más allá de la fracción que necesitaba para dejar de crecer.
+
+<KeyIdea>
+
+Una epidemia que sigue su curso infecta a más personas de las que necesita para dejar de crecer. Deja de crecer en $s = 1/R_0$, pero termina en $s_\infty < 1/R_0$, dado por la ecuación del tamaño final.
+
+</KeyIdea>
+
+<KnowledgeCheck id="sir-overshoot" />
+
+</ConceptSection>
+
+<Summary>
+
+- $H(s, i) = s + i - \ln(s)/R_0$ es constante a lo largo de cada trayectoria. En ella solo aparece $R_0$, así que las epidemias con el mismo $R_0$ recorren las mismas curvas en el plano.
+- El pico, en $s = 1/R_0$, es $i_{\max} = s_0 + i_0 - (1 + \ln(R_0 s_0))/R_0$.
+- La epidemia termina en $s_\infty$, la raíz por debajo de $1/R_0$ de $\ln(s_\infty/s_0) = -R_0(s_0 + i_0 - s_\infty)$. Nunca es 0: siempre hay personas que escapan.
+- La epidemia se pasa de largo: termina mucho más allá de la fracción $1 - 1/R_0$ en la que dejó de crecer.
+
+</Summary>

@@ -336,6 +336,61 @@
         "overdamped": "amortiguamiento crítico o mayor: no oscila"
       }
     },
+    "sir": {
+      "title": "El modelo SIR de una epidemia",
+      "describe": "Plano de fase de una epidemia en el modelo SIR: la fracción aún susceptible, s, en horizontal, y la fracción infecciosa, i, en vertical. R₀ vale {r0}. {grows, select, yes {Desde el primer inicio los contagios crecen, llegan a su pico cuando s baja a 1/R₀ y se extinguen; en total se infecta cerca del {final} % de la población.} other {Desde el primer inicio los contagios solo bajan: hay muy pocos susceptibles para que cada caso cause otro. En total se infecta cerca del {final} % de la población.}} La simulación dura {duration} días.",
+      "params": {
+        "beta": "β, tasa de transmisión (por día)",
+        "gamma": "γ, tasa de recuperación (por día)"
+      },
+      "initial": {
+        "s0": "s₀, susceptibles en el primer inicio",
+        "i0": "i₀, infecciosos en el primer inicio"
+      },
+      "presets": {
+        "outbreak": "Un brote (R₀ = 2,5)",
+        "vaccination": "0 %, 40 % y 65 % vacunados",
+        "distancing": "Menos contactos (R₀ = 1,5)",
+        "slow": "Diez días infeccioso (R₀ = 2,5)",
+        "peaks": "Tres inicios, una línea de picos"
+      },
+      "layers": {
+        "field": "Campo de direcciones",
+        "threshold": "Umbral s = 1/R₀ y dónde termina cada inicio",
+        "series": "s(t), i(t) y r(t) junto al plano"
+      },
+      "readout": {
+        "title": "Resultados: la teoría junto a la simulación",
+        "r0": "R₀ = β/γ",
+        "r0Note": "casos que causa un caso cuando todos son susceptibles",
+        "period": "Días infeccioso, 1/γ",
+        "periodNote": "en promedio",
+        "effective": "R₀ s₀ al inicio",
+        "grows": "mayor que 1: los contagios crecen",
+        "fades": "1 o menos: los contagios solo bajan",
+        "doubling": "Tiempo de duplicación al inicio (días)",
+        "doublingNote": "ln 2/(βs₀ − γ), con βs₀ − γ = {rate} por día",
+        "noGrowth": "no crecen: βs₀ ≤ γ",
+        "peak": "Pico de infecciosos, fórmula",
+        "peakNote": "s₀ + i₀ − (1 + ln(R₀s₀))/R₀, donde s = 1/R₀",
+        "peakAtStart": "el propio inicio: los contagios solo bajan",
+        "peakMeasured": "Pico medido en la simulación",
+        "peakDay": "el día {day}",
+        "noPeak": "no hay pico después del inicio",
+        "tooShort": "la simulación ({duration} días) termina antes del pico",
+        "final": "Infectados en total, ecuación del tamaño final",
+        "finalNote": "s₀ + i₀ − s∞, con ln(s∞/s₀) = −R₀(s₀ + i₀ − s∞)",
+        "finalMeasured": "Infectados hasta el final de la simulación",
+        "stillGoing": "aún {infectious} infecciosos: no ha terminado",
+        "over": "la epidemia terminó",
+        "herd": "Umbral de inmunidad de rebaño, 1 − 1/R₀",
+        "herdNote": "fracción inmune por encima de la cual un caso causa menos de uno más",
+        "immune": "Inmunes al inicio, 1 − s₀ − i₀",
+        "immuneEnough": "en el umbral o por encima: no hay epidemia",
+        "immuneShort": "por debajo del umbral",
+        "overfull": "s₀ + i₀ supera a toda la población: baja uno de los dos"
+      }
+    },
     "taylor": {
       "title": "Polinomios de Taylor",
       "describe": "El polinomio de Taylor de orden {order} de {fn, select, sin {sen x} cos {cos x} exp {eˣ} ln1p {ln(1 + x)} geometric {1/(1 − x)} atan {arctan x} other {√(1 + x)}} alrededor de a = {center}, dibujado sobre la función mientras se agregan sus términos uno a uno. {finite, select, yes {Su serie converge solo para {from} < x < {to}, a distancia menor que R = {radius} del centro: más allá, los polinomios de orden mayor se alejan de la función.} other {Su serie converge para todo x.}} En x = {point} el polinomio difiere de la función en {error}.",

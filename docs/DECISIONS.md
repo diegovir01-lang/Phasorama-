@@ -701,6 +701,62 @@ before the first paint and nothing waits.
   shows the body when they load, when one fails and at the limit, and waits only for faces the pages preload.
 - If a font takes longer than 2 s, the body is shown in the fallback and can still move once, as before.
 
+## ADR-038 · A new unit: the SIR model of an epidemic (Pro, first lesson free) · accepted (your instruction) · 2026-12-24
+
+**Context.** Your instruction (2026-12-24): "cuando lo hagas también inicia a trabajar en otro módulo", together
+with publishing ADR-037. The choice was mine. I chose the SIR model: it is the stretch simulation of
+`SIMULATIONS.md`; *Epidemiological models* had only a planned unit; and it follows directly from predator and prey
+(a nonlinear system in the plane with a conserved quantity), which already pointed to it.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: an epidemic in three compartments (four assumptions, the equations term by term,
+  rates per day, the triangle of possible states and where an outbreak peaks); R₀ and the threshold (the early
+  growth rate βs₀ − γ and the doubling time, R₀ = β/γ as the cases one case causes, the threshold R₀s₀ > 1, and the
+  reproduction number as the epidemic goes on); the peak and the final size (the conserved H = s + i − ln(s)/R₀,
+  the peak s₀ + i₀ − (1 + ln(R₀s₀))/R₀, the final-size equation solved by iteration, and the overshoot past the
+  herd threshold); vaccination and fewer contacts (the threshold 1 − 1/R₀, vaccinating below it, a lower β, and the
+  same R₀ run twice as slowly); the laboratory (six experiments, each with a prediction before the explanation);
+  and the synthesis. No real disease's R₀ is quoted: the example, β = 0.5 and γ = 0.2 per day, is chosen for clear
+  arithmetic, and lesson 1 says it is not fitted to any real disease.
+- **Its simulation** (`packages/sims/src/sir`, version 1.0.0) integrates s' = −βsi, i' = βsi − γi with RK4, as
+  shares of the population and in days. The phase plane (s, i) draws the field only inside the triangle of
+  possible states, the threshold s = 1/R₀ dashed and, for each start, a marker where it will end (from the
+  final-size equation); s(t), i(t) and r(t) of the first start sit beside it on a wide canvas and under it on a
+  tall one. `measureOutbreak` reads the peak (Hermite interpolation inside a frame) and the end of a run. Presets:
+  `outbreak`, `peaks`, `vaccination`, `distancing`, `slow`; the first start can be moved (s₀ from 5 to 99.9 %, i₀
+  from 0.1 to 1 %). The readout (`SirReadout`) gives R₀, the days infectious, R₀s₀, the doubling time, the peak and
+  the final size from the formulas beside those measured on the run, and the herd threshold beside the share immune
+  at the start (and says so when the controls set s₀ + i₀ above the whole population).
+- **Its references.** `sir.json` is the outbreak preset solved by SciPy (DOP853, 10⁻¹²), matched within 10⁻⁹.
+  `sir-outbreak.json` holds eleven outbreaks (the presets and others with R₀ from 1.2 to 8, two of them below the
+  threshold), each solved until the infections are gone, with the peak located by event detection and confirmed
+  with Radau. The simulation's formulas match their peaks within 10⁻¹⁰ and final sizes within 10⁻⁸, and its
+  measured peaks match within 10⁻⁷. The Python tests check the theory itself: the peak height, the final-size
+  equation solved by Brent's method, H conserved and the peak time scaling as 1/γ when R₀ is held fixed.
+- **Its figures** (`figures/sir.tsx`, numbers from `figures/sir-data.ts`, which runs the simulation's own
+  equations and integrator): blue for the infectious share and the paths in the (s, i) plane, orange for what is
+  computed from the susceptible share alone, magenta for the threshold s = 1/R₀; ink for peaks, end points, the
+  theory's lines and the triangle's edge; grey for the field. Curves of one figure are told apart by their dash as
+  well. The question figure, three outbreaks, is drawn in ink and grey; the cover is outbreaks from six starts,
+  each peaking on the same line. Tests check the field's signs on both sides of the threshold, that H is constant
+  along every drawn run, that the final-size figure's crossing is the measured end, and that each figure's text
+  matches its numbers.
+- **What a lesson prints, its simulation loads.** `sir-lessons.test.ts` checks that every β, γ, s₀, i₀ and start
+  a lesson prints beside a simulation, or an experiment's setup prints, is the one its button loads.
+  `learn-content.test.ts` recomputes the unit's numbers and answers by hand.
+- **Corrected while checking.** The laboratory's phase plane cut off its tick labels (0.25 read as 25): it now
+  leaves room for them. The s₀ control showed the presets' 0.999 as 100 %; it now moves in steps of 0.1 %. Three
+  figure descriptions were measured and corrected: the early growth follows the exponential for about ten days,
+  not two weeks; with β = 0.3 the curve is above 1 % until day 90, not 100; and the steepest outbreak of the
+  question figure peaks near day 14, not 12.
+
+**Consequences.**
+- *Epidemiological models* has its first unit, and *Biophysics and mathematical biology* has two.
+- Pro gains a unit; the free path is unchanged.
+- The unit points ahead to the logistic map and to equilibria and linearization, both still planned.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

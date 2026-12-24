@@ -1,0 +1,120 @@
+{/* El modelo SIR de una epidemia, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="El inicio de un brote">
+
+Al inicio de un brote casi todos son susceptibles, $s \approx s_0$, y $s$ apenas cambia mientras $i$ es pequeña, porque $\dot s = -\beta si$ también es pequeña. Dejando $s$ fija en $s_0$, la ecuación de $i$ se vuelve lineal:
+
+$$
+\dot i \approx (\beta s_0 - \gamma)\, i = \lambda i , \qquad \lambda = \beta s_0 - \gamma .
+$$
+
+Su solución es $i(t) = i_0\, e^{\lambda t}$. La fracción infecciosa crece exponencialmente si $\lambda > 0$ y se extingue exponencialmente si $\lambda < 0$. Mientras crece, se duplica en el mismo tiempo una y otra vez, el tiempo $t_2$ en que $e^{\lambda t_2} = 2$:
+
+$$
+t_2 = \frac{\ln 2}{\lambda} .
+$$
+
+Esta es la linealización de las ecuaciones de la lección 1 en el equilibrio $(s_0, 0)$. Su jacobiano tiene el valor propio $0$, a lo largo del borde inferior, donde cada punto es un equilibrio, y el valor propio $\lambda$, que decide si unas pocas personas infecciosas se multiplican o desaparecen.
+
+<WorkedExample title="La duplicación en el ejemplo">
+
+1. Con $\beta = 0{,}5$, $\gamma = 0{,}2$ y $s_0 = 0{,}999$: $\lambda = 0{,}5 \cdot 0{,}999 - 0{,}2 =$ <Value of="growth" /> por día.
+2. El tiempo de duplicación es $t_2 = \ln 2/\lambda =$ <Value of="doubling" /> días.
+3. En la simulación, la fracción infecciosa del primer inicio llega al doble de su inicio, $i = 0{,}002$, el día <Value of="doublingMeasured" />. La pequeña diferencia viene de la fracción susceptible, que ya está bajando un poco.
+
+</WorkedExample>
+
+<Figure id="early-growth" caption="La fracción infecciosa del ejemplo durante sus primeros 30 días, en escala logarítmica, para que el crecimiento exponencial sea una recta. La curva azul, medida en la simulación, sigue la recta discontinua de tinta i₀ exp(λt) durante unos diez días, duplicándose cada 2,3 días, y después se aparta de ella a medida que se agotan los susceptibles y el crecimiento se frena." />
+
+<KnowledgeCheck id="sir-doubling" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="R₀, los casos que causa cada caso">
+
+<Steps>
+
+<Step n={1} title="Una persona infecciosa, un día">
+
+Entre susceptibles, una persona infecciosa contagia a $\beta$ personas por día. Si solo una fracción $s_0$ de la población es susceptible, los mismos contactos contagian a $\beta s_0$ por día: el resto llegan a personas que ya son infecciosas o inmunes.
+
+</Step>
+
+<Step n={2} title="A lo largo de toda una infección">
+
+A lo largo de una infección, que dura en promedio $1/\gamma$ días, una persona infecciosa contagia a $\beta s_0 / \gamma$ personas:
+
+$$
+\frac{\beta s_0}{\gamma} = R_0\, s_0 , \qquad R_0 = \frac{\beta}{\gamma} .
+$$
+
+</Step>
+
+<Step n={3} title="El umbral">
+
+Escrita con $R_0$, la tasa de crecimiento es $\lambda = \beta s_0 - \gamma = \gamma\,(R_0 s_0 - 1)$, lo que da el umbral:
+
+$$
+\hl{\lambda > 0 \iff R_0\, s_0 > 1} .
+$$
+
+Un brote solo crece si cada caso causa más de un caso nuevo. En el ejemplo, $R_0 = 0{,}5/0{,}2 = 2{,}5$.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="El número reproductivo básico">
+
+<Definition term="Número reproductivo básico">
+
+El **número reproductivo básico** $R_0 = \beta/\gamma$ es el número promedio de personas que contagia una persona infecciosa a lo largo de toda su infección, cuando todos los demás son susceptibles. Es una tasa por un tiempo: contagios por día, por días de ser infeccioso.
+
+</Definition>
+
+<KnowledgeCheck id="sir-r0" />
+
+$R_0$ no tiene unidades, y no dice qué tan rápido crece un brote: eso lo dice $\lambda$, que también depende de cuánto dura una infección. Dos enfermedades con el mismo $R_0$, una infecciosa el doble de tiempo que la otra, crecen a velocidades distintas, y la lección 4 muestra qué más comparten.
+
+</ConceptSection>
+
+<ConceptSection title="Por debajo del umbral">
+
+Si $R_0 s_0 < 1$, cada caso causa en promedio menos de un caso nuevo, y la cadena de contagios se extingue. No se extingue de golpe: cada caso aún contagia a algunas personas, y cada generación de casos es menor que la anterior. La lección 4 suma cuántos casos da eso.
+
+Supón que el 65 % de la población es inmune, por un brote anterior, de modo que el 35 % es susceptible: $R_0 s_0 = 2{,}5 \cdot 0{,}35 =$ <Value of="lowEffective" />. Lleguen cuantas personas infecciosas lleguen, no hay brote.
+
+<KnowledgeCheck id="sir-threshold" />
+
+</ConceptSection>
+
+<ConceptSection title="El número reproductivo a medida que avanza la epidemia">
+
+El mismo argumento vale en cualquier momento, con la fracción susceptible $s(t)$ en lugar de $s_0$. Un caso causa entonces $R_0\, s(t)$ casos nuevos, el **número reproductivo efectivo**, y
+
+$$
+\dot i = \gamma\,\big(R_0\, s(t) - 1\big)\, i .
+$$
+
+Los contagios crecen mientras el número reproductivo efectivo es mayor que 1 y bajan en cuanto es menor que 1. Solo puede bajar, porque $s$ solo baja. El pico de la lección 1, en $s = \gamma/\beta = 1/R_0$, es el momento en que cruza 1.
+
+<KeyIdea>
+
+$R_0 s$ es el número de casos que causa cada caso ahora. El brote crece mientras es mayor que 1, llega a su pico cuando vale 1 y se apaga en cuanto los susceptibles son muy pocos para mantenerlo por encima de 1.
+
+</KeyIdea>
+
+<KnowledgeCheck id="sir-effective" />
+
+</ConceptSection>
+
+<Summary>
+
+- Al inicio, con $s \approx s_0$, la fracción infecciosa crece como $i_0 e^{\lambda t}$, con $\lambda = \beta s_0 - \gamma$, y se duplica cada $\ln 2/\lambda$.
+- $R_0 = \beta/\gamma$ es el número de casos que causa un caso cuando todos son susceptibles; con una fracción $s_0$ de susceptibles, cada caso causa $R_0 s_0$.
+- Un brote solo crece si $R_0 s_0 > 1$. Por debajo, la cadena de contagios se extingue.
+- A medida que avanza la epidemia, cada caso causa $R_0 s(t)$ casos nuevos. El pico está donde $R_0 s = 1$.
+
+</Summary>

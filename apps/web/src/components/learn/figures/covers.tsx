@@ -5,6 +5,7 @@ import { LinearCoverDrawing } from "./linear";
 import { LorenzCoverDrawing } from "./lorenz";
 import { LvCoverDrawing } from "./lv";
 import { ResonanceCoverDrawing } from "./resonance";
+import { SirCoverDrawing } from "./sir";
 import { TaylorCoverDrawing } from "./taylor";
 import { VdpCoverDrawing } from "./vdp";
 import { EARTH, portrait } from "./pendulum-data";
@@ -47,6 +48,10 @@ const TEXT = {
       label: "Resonance curves of one spring for five dampings: the steady amplitude against the drive's frequency, which runs across, with the natural frequency ω₀ marked by a dotted vertical line. Each blue curve starts at the same height on the left, rises to a peak just below ω₀ and falls toward zero on the right; the lighter the damping, the taller and narrower the peak, and the most lightly damped curve is drawn boldest. A dashed ink curve, the lag of that spring, stays near zero on the left, climbs steeply across ω₀ and levels off near the top on the right.",
       caption: "One spring, pushed in rhythm at every frequency, for five dampings: the lighter the damping, the taller and narrower the peak near its natural frequency. By the end of the unit you can say how far it swings and how late, why the peak has the width it has, and what happens with no damping at all.",
     },
+    sir: {
+      label: "The triangle of possible states of an epidemic, the susceptible share across and the infectious share up, bounded by an ink line where the two add up to the whole population. Six blue trajectories start on or near that line and the bottom edge; each rises, turns over on a dashed magenta vertical line and comes down to the bottom edge at a hollow marker, to the left of the line. The highest is drawn boldest.",
+      caption: "Epidemics from six starts, one disease: each peaks on the same line and ends at a point the theory predicts, with some people never infected. By the end of the unit you can say where that line is, how high each peak goes and how many are infected in the end.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -79,6 +84,10 @@ const TEXT = {
     resonance: {
       label: "Curvas de resonancia de un resorte con cinco amortiguamientos: la amplitud estacionaria según la frecuencia del forzamiento, en horizontal, con la frecuencia natural ω₀ marcada por una línea vertical punteada. Cada curva azul empieza a la misma altura a la izquierda, sube hasta un pico justo por debajo de ω₀ y baja hacia cero a la derecha; cuanto menor el amortiguamiento, más alto y estrecho el pico, y la curva menos amortiguada va más gruesa. Una curva a trazos en tinta, el desfase de ese resorte, se queda cerca de cero a la izquierda, sube con fuerza al cruzar ω₀ y se estabiliza cerca de arriba a la derecha.",
       caption: "Un resorte empujado con ritmo a todas las frecuencias, con cinco amortiguamientos: cuanto menor el amortiguamiento, más alto y estrecho el pico cerca de su frecuencia natural. Al final de la unidad sabrás decir cuánto oscila y con cuánto retraso, por qué el pico tiene el ancho que tiene y qué pasa sin ningún amortiguamiento.",
+    },
+    sir: {
+      label: "El triángulo de los estados posibles de una epidemia, la fracción susceptible en horizontal y la infecciosa en vertical, limitado por una recta de tinta donde las dos suman toda la población. Seis trayectorias azules empiezan sobre esa recta o cerca del borde inferior; cada una sube, da la vuelta sobre una recta vertical magenta a trazos y baja al borde inferior en un marcador hueco, a la izquierda de la recta. La más alta va más gruesa.",
+      caption: "Epidemias desde seis inicios, una sola enfermedad: cada una llega a su pico sobre la misma recta y termina en un punto que la teoría predice, con algunas personas que nunca se infectan. Al final de la unidad sabrás decir dónde está esa recta, qué tan alto llega cada pico y cuántos se infectan al final.",
     },
   },
 } as const;
@@ -142,6 +151,11 @@ function ResonanceCover({ locale }: { locale: Locale }) {
   return <ResonanceCoverDrawing label={TEXT[locale].resonance.label} />;
 }
 
+/** SIR: epidemics from several starts, each peaking on the line s = 1/R₀ and ending where the theory says (the unit's colours). */
+function SirCover({ locale }: { locale: Locale }) {
+  return <SirCoverDrawing label={TEXT[locale].sir.label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -150,6 +164,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "van-der-pol": VdpCover,
   "lotka-volterra": LvCover,
   resonance: ResonanceCover,
+  sir: SirCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

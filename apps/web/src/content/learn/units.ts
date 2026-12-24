@@ -640,6 +640,101 @@ export const UNITS: readonly UnitDef[] = [
       },
     ],
     next: ["coupled-oscillators", "van-der-pol", "waves-on-a-string"],
+  },  {
+    id: "sir",
+    slug: { en: "the-sir-model-of-an-epidemic", es: "el-modelo-sir-de-una-epidemia" },
+    title: { en: "The SIR model of an epidemic", es: "El modelo SIR de una epidemia" },
+    summary: {
+      en: "Susceptible, infectious, recovered: why an epidemic grows only above a threshold, where it peaks, how many it reaches in the end, and what vaccination and fewer contacts change.",
+      es: "Susceptibles, infecciosos, recuperados: por qué una epidemia solo crece por encima de un umbral, dónde llega a su pico, a cuántos alcanza al final y qué cambian la vacunación y los menos contactos.",
+    },
+    intro: {
+      en: "In 1927 William Kermack and Anderson McKendrick asked why an epidemic ends. One answer was that it runs out of people to infect; another, that the germ grows weaker. Their model showed a third: an epidemic stops while many people have never been infected, because each case can no longer find enough susceptible people to pass the infection on. This unit builds their model from a few assumptions, splitting a population into the susceptible, the infectious and the recovered. It finds the threshold, R₀, above which an outbreak grows, and the quantity the model conserves. That gives, in closed form, the height of the peak and an equation for how many are infected in the end. Then it uses the same formulas to see what vaccinating part of the population and cutting contacts do.",
+      es: "En 1927 William Kermack y Anderson McKendrick se preguntaron por qué termina una epidemia. Una respuesta era que se queda sin personas a quienes contagiar; otra, que el germen se debilita. Su modelo mostró una tercera: una epidemia se detiene cuando aún hay muchas personas que nunca se infectaron, porque cada caso ya no encuentra suficientes susceptibles para transmitir el contagio. Esta unidad construye su modelo a partir de unos pocos supuestos, dividiendo una población en susceptibles, infecciosos y recuperados. Halla el umbral, R₀, por encima del cual un brote crece, y la cantidad que el modelo conserva. Con ella obtiene, en forma cerrada, la altura del pico y una ecuación para cuántos se infectan al final. Después usa las mismas fórmulas para ver qué hacen vacunar a parte de la población y reducir los contactos.",
+    },
+    access: "pro",
+    sim: { id: "sir", preset: "outbreak", presets: ["outbreak", "peaks", "vaccination", "distancing", "slow"] },
+    applications: [
+      {
+        en: "Vaccination targets: the share of a population that must be immune so that each case causes less than one more, 1 − 1/R₀, is the first estimate public health makes of how many to vaccinate.",
+        es: "Las metas de vacunación: la fracción de una población que debe ser inmune para que cada caso cause menos de uno más, 1 − 1/R₀, es la primera estimación que hace la salud pública de a cuántos vacunar.",
+      },
+      {
+        en: "Flattening the curve: fewer contacts lower R₀, so the peak comes later and lower, and fewer people need a hospital at the same time.",
+        es: "Aplanar la curva: menos contactos bajan R₀, así que el pico llega más tarde y más bajo, y menos personas necesitan un hospital al mismo tiempo.",
+      },
+      {
+        en: "Beyond disease: rumors, fashions and computer worms spread by contact between those who have something and those who do not yet, and the same equations describe how far they reach.",
+        es: "Más allá de las enfermedades: los rumores, las modas y los gusanos informáticos se propagan por contacto entre quienes ya tienen algo y quienes aún no, y las mismas ecuaciones describen hasta dónde llegan.",
+      },
+    ],
+    objectives: [
+      { en: "Build the SIR model from its assumptions, and say what each term means and what the model leaves out.", es: "Construir el modelo SIR a partir de sus supuestos, y decir qué significa cada término y qué deja fuera el modelo." },
+      { en: "Find R₀ and the threshold R₀s₀ > 1 from the early growth, and compute the doubling time at the start.", es: "Hallar R₀ y el umbral R₀s₀ > 1 a partir del crecimiento inicial, y calcular el tiempo de duplicación al inicio." },
+      { en: "Derive the quantity the model conserves, and from it the height of the peak and the final-size equation.", es: "Deducir la cantidad que el modelo conserva y, a partir de ella, la altura del pico y la ecuación del tamaño final." },
+      { en: "Compute the herd immunity threshold, and predict what vaccination and fewer contacts do to the peak and the final size.", es: "Calcular el umbral de inmunidad de rebaño, y predecir lo que hacen la vacunación y los menos contactos con el pico y el tamaño final." },
+      { en: "Test every prediction in a simulation that measures its own peaks and final sizes.", es: "Poner a prueba cada predicción en una simulación que mide sus propios picos y tamaños finales." },
+    ],
+    prerequisites: {
+      units: ["lotka-volterra"],
+      concepts: [
+        { en: "The phase plane, and a quantity conserved along trajectories (the predator–prey unit).", es: "El plano de fase y una cantidad que se conserva a lo largo de las trayectorias (la unidad de depredador y presa)." },
+        { en: "Exponential growth, ẋ = λx, its doubling time ln 2/λ, and the natural logarithm with its derivative 1/x.", es: "El crecimiento exponencial, ẋ = λx, su tiempo de duplicación ln 2/λ, y el logaritmo natural con su derivada 1/x." },
+        { en: "Separating variables in a first-order differential equation.", es: "Separar variables en una ecuación diferencial de primer orden." },
+      ],
+    },
+    lessons: [
+      {
+        id: "model",
+        slug: { en: "an-epidemic-in-three-compartments", es: "una-epidemia-en-tres-compartimentos" },
+        title: { en: "An epidemic in three compartments", es: "Una epidemia en tres compartimentos" },
+        summary: { en: "Four assumptions, two equations, the triangle of possible states, and the line where every outbreak peaks.", es: "Cuatro supuestos, dos ecuaciones, el triángulo de los estados posibles y la línea donde todo brote llega a su pico." },
+        kind: "concepts",
+        minutes: 15,
+        preview: true,
+      },
+      {
+        id: "threshold",
+        slug: { en: "r0-and-the-threshold", es: "r0-y-el-umbral" },
+        title: { en: "R₀ and the threshold", es: "R₀ y el umbral" },
+        summary: { en: "The early growth, the number of cases each case causes, and why an outbreak needs R₀s₀ > 1.", es: "El crecimiento inicial, el número de casos que causa cada caso y por qué un brote necesita R₀s₀ > 1." },
+        kind: "derivation",
+        minutes: 20,
+      },
+      {
+        id: "final-size",
+        slug: { en: "the-peak-and-the-final-size", es: "el-pico-y-el-tamano-final" },
+        title: { en: "The peak and the final size", es: "El pico y el tamaño final" },
+        summary: { en: "A quantity the model conserves, the height of the peak, the final-size equation, and why an epidemic overshoots.", es: "Una cantidad que el modelo conserva, la altura del pico, la ecuación del tamaño final y por qué una epidemia se pasa de largo." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "control",
+        slug: { en: "vaccination-and-fewer-contacts", es: "vacunacion-y-menos-contactos" },
+        title: { en: "Vaccination and fewer contacts", es: "Vacunación y menos contactos" },
+        summary: { en: "The herd immunity threshold, what vaccinating below it still does, and how fewer contacts flatten the curve.", es: "El umbral de inmunidad de rebaño, lo que aún logra vacunar por debajo de él y cómo los menos contactos aplanan la curva." },
+        kind: "analysis",
+        minutes: 20,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: an outbreak, three starts, below the threshold, vaccination, fewer contacts and a longer infection.", es: "Seis experimentos: un brote, tres inicios, por debajo del umbral, la vacunación, menos contactos y una infección más larga." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["logistic-map", "equilibria-and-linearization"],
   },
 ];
 

@@ -9,6 +9,7 @@ import { FIGURE_IDS } from "../src/components/learn/figure-ids";
 import { FIGURES } from "../src/components/learn/figures";
 import { COVER_UNITS, UnitCover } from "../src/components/learn/figures/covers";
 import { curve, motion, peaks, QUIZ_DRIVES } from "../src/components/learn/figures/resonance-data";
+import { exampleH, fieldAt, finalSizeSides, LEVEL_STARTS, QUIZ_R0, sirRun, START, VACCINATED } from "../src/components/learn/figures/sir-data";
 import {
   cycleSnapshots,
   EARTH,
@@ -103,6 +104,7 @@ describe("the figure registry", () => {
         ...UNIT_VALUES["van-der-pol"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["lotka-volterra"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES.resonance!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES.sir!(DECIMAL[locale]).numbers,
       };
       for (const id of FIGURE_IDS) {
         const html = renderToStaticMarkup(createElement(FIGURES[id], { locale, numbers }));
@@ -730,5 +732,90 @@ describe("resonance figures agree with the lessons' equations", () => {
     expect((c!.phase * 180) / Math.PI).toBeGreaterThan(155);
     expect(b!.amplitude).toBeGreaterThan(a!.amplitude);
     expect(a!.amplitude).toBeGreaterThan(c!.amplitude);
+  });
+});
+
+describe("epidemic figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES.sir!(".");
+  const at = (r: ReturnType<typeof sirRun>, t: number) => r.points.find((q) => Math.abs(q.t - t) < 1e-9)!.u[1];
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES.sir!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+
+  it("sir-plane: the field points up to the right of s = 0.4 and down to its left; the run peaks there and ends at the root", () => {
+    for (const i of [0.05, 0.2, 0.4]) {
+      expect(fieldAt(0.45, i)[1]).toBeGreaterThan(0);
+      expect(fieldAt(0.35, i)[1]).toBeLessThan(0);
+      expect(fieldAt(0.35, i)[0]).toBeLessThan(0);
+    }
+    const run = sirRun(START, 160);
+    expect(run.outbreak.peakI).toBeCloseTo(n.outbreakPeak!, 10);
+    expect(run.points.at(-1)!.u[0]).toBeCloseTo(run.sEnd, 6);
+    expect(run.sEnd).toBeCloseTo(n.outbreakSEnd!, 14);
+    expect(label("sir-plane", "en")).toContain("a peak of 23.4% on the dashed line");
+    expect(label("sir-plane", "es")).toContain("un pico de 23,4\u00a0% sobre la recta discontinua");
+  });
+
+  it("early-growth: the run follows i₀e^{λt} within 5% for ten days, then falls below it", () => {
+    const run = sirRun(START, 30);
+    const lambda = 0.5 * 0.999 - 0.2;
+    for (const t of [2, 5, 8, 10]) expect(Math.abs(at(run, t) / (0.001 * Math.exp(lambda * t)) - 1)).toBeLessThan(0.05);
+    expect(at(run, 16) / (0.001 * Math.exp(lambda * 16))).toBeLessThan(0.8);
+    expect(label("early-growth", "en")).toContain("doubles every 2.3 days");
+  });
+
+  it("h-levels: H is constant along every run; each peaks at s = 1/R₀ and the higher it peaks, the farther left it ends", () => {
+    const runs = LEVEL_STARTS.map((u) => sirRun(u, 320));
+    for (const r of runs) {
+      const h0 = exampleH(r.points[0]!.u[0], r.points[0]!.u[1]);
+      for (const q of r.points.filter((_, k) => k % 40 === 0)) expect(exampleH(q.u[0], q.u[1])).toBeCloseTo(h0, 8);
+      expect(r.sEnd).toBeLessThan(0.4);
+    }
+    const ordered = [...runs].sort((a, b) => a.outbreak.peakI - b.outbreak.peakI);
+    for (let k = 1; k < ordered.length; k++) expect(ordered[k]!.sEnd).toBeLessThan(ordered[k - 1]!.sEnd);
+  });
+
+  it("final-size-root: the two sides cross once below 1/R₀, at the root the iteration reaches", () => {
+    const eq = finalSizeSides();
+    expect(eq.left(eq.root)).toBeCloseTo(eq.right(eq.root), 10);
+    expect(eq.root).toBeLessThan(eq.threshold);
+    expect(eq.root).toBeCloseTo(n.outbreakSEnd!, 14);
+    // Between the root and s₀ the curve lies above the line; the second crossing is beyond s₀.
+    for (const x of [0.2, 0.4, 0.7, 0.99]) expect(eq.left(x)).toBeGreaterThan(eq.right(x));
+    expect(label("final-size-root", "en")).toContain("at s∞ = 0.107");
+  });
+
+  it("vaccination-curves: the three runs are the lesson's, and 65% vaccinated only falls", () => {
+    const runs = VACCINATED.map((v) => sirRun(v.start, 150));
+    expect(runs[0]!.outbreak.peakI).toBeCloseTo(n.outbreakPeak!, 10);
+    expect(runs[1]!.outbreak.peakI).toBeCloseTo(n.vacc40Peak!, 10);
+    expect(runs[1]!.outbreak.peakTime).toBeCloseTo(n.vacc40PeakDay!, 10);
+    expect(Number.isNaN(runs[2]!.outbreak.peakI)).toBe(true);
+    for (let k = 1; k < runs[2]!.points.length; k++) expect(runs[2]!.points[k]!.u[1]).toBeLessThan(runs[2]!.points[k - 1]!.u[1]);
+    // The caption: by day 60 and day 120 the first two have fallen back near zero.
+    expect(at(runs[0]!, 60)).toBeLessThan(0.005);
+    expect(at(runs[1]!, 120)).toBeLessThan(0.002);
+    expect(label("vaccination-curves", "en")).toContain("rises slowly to 3.8% on day 52");
+  });
+
+  it("fewer-contacts: β = 0.3 peaks a quarter as high, more than a month later, and is above 1% on day 90", () => {
+    const fewer = sirRun(START, 200, { beta: 0.3 });
+    expect(fewer.outbreak.peakI).toBeCloseTo(n.distPeak!, 10);
+    expect(fewer.outbreak.peakTime).toBeCloseTo(n.distPeakDay!, 10);
+    expect(at(fewer, 90)).toBeGreaterThan(0.01);
+    expect(label("fewer-contacts", "en")).toContain("peaks at 23.4% on day 24");
+    expect(label("fewer-contacts", "es")).toContain("hasta 6,4\u00a0% el día 57");
+  });
+
+  it("quiz-epidemics: B (R₀ = 4) peaks highest and earliest, C (1.5) lowest and latest, as described", () => {
+    const run = (r0: number) => sirRun(START, 120, { beta: r0 * 0.2 }).outbreak;
+    const [a, b, c] = [run(QUIZ_R0.a), run(QUIZ_R0.b), run(QUIZ_R0.c)];
+    expect(b.peakI).toBeGreaterThan(a.peakI);
+    expect(a.peakI).toBeGreaterThan(c.peakI);
+    expect(b.peakTime).toBeLessThan(a.peakTime);
+    expect(a.peakTime).toBeLessThan(c.peakTime);
+    expect([a, b, c].map((o) => Math.round(100 * o.peakI))).toEqual([23, 40, 6]);
+    expect([a, b, c].map((o) => Math.round(o.peakTime))).toEqual([24, 14, 57]);
   });
 });

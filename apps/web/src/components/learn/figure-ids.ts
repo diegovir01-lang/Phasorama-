@@ -90,4 +90,13 @@ export const FIGURE_IDS = [
   "beats-envelope",
   "linear-growth",
   "quiz-lags",
+  // The SIR model of an epidemic
+  "sir-compartments",
+  "sir-plane",
+  "early-growth",
+  "h-levels",
+  "final-size-root",
+  "vaccination-curves",
+  "fewer-contacts",
+  "quiz-epidemics",
 ] as const;

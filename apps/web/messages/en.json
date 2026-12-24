@@ -336,6 +336,61 @@
         "overdamped": "critical damping or more: it does not oscillate"
       }
     },
+    "sir": {
+      "title": "The SIR model of an epidemic",
+      "describe": "Phase plane of an epidemic in the SIR model: the share still susceptible, s, across, and the share infectious, i, up. R₀ is {r0}. {grows, select, yes {From the first start the infections grow, peak where s falls to 1/R₀, and die out; about {final} % of the population is infected in all.} other {From the first start the infections only fall: there are too few susceptible people for each case to cause another. About {final} % of the population is infected in all.}} The run lasts {duration} days.",
+      "params": {
+        "beta": "β, transmission rate (per day)",
+        "gamma": "γ, recovery rate (per day)"
+      },
+      "initial": {
+        "s0": "s₀, susceptible at the first start",
+        "i0": "i₀, infectious at the first start"
+      },
+      "presets": {
+        "outbreak": "An outbreak (R₀ = 2.5)",
+        "vaccination": "0 %, 40 % and 65 % vaccinated",
+        "distancing": "Fewer contacts (R₀ = 1.5)",
+        "slow": "Ten days infectious (R₀ = 2.5)",
+        "peaks": "Three starts, one peak line"
+      },
+      "layers": {
+        "field": "Direction field",
+        "threshold": "Threshold s = 1/R₀ and where each start ends",
+        "series": "s(t), i(t) and r(t) beside the plane"
+      },
+      "readout": {
+        "title": "Results: the theory beside the simulation",
+        "r0": "R₀ = β/γ",
+        "r0Note": "cases one case causes when everyone is susceptible",
+        "period": "Days infectious, 1/γ",
+        "periodNote": "on average",
+        "effective": "R₀ s₀ at the start",
+        "grows": "above 1: the infections grow",
+        "fades": "1 or below: the infections only fall",
+        "doubling": "Doubling time at the start (days)",
+        "doublingNote": "ln 2/(βs₀ − γ), with βs₀ − γ = {rate} per day",
+        "noGrowth": "no growth: βs₀ ≤ γ",
+        "peak": "Peak share infectious, formula",
+        "peakNote": "s₀ + i₀ − (1 + ln(R₀s₀))/R₀, where s = 1/R₀",
+        "peakAtStart": "the start itself: the infections only fall",
+        "peakMeasured": "Peak measured on the run",
+        "peakDay": "on day {day}",
+        "noPeak": "no peak after the start",
+        "tooShort": "the run ({duration} days) ends before the peak",
+        "final": "Infected in all, final-size equation",
+        "finalNote": "s₀ + i₀ − s∞, with ln(s∞/s₀) = −R₀(s₀ + i₀ − s∞)",
+        "finalMeasured": "Infected so far, at the end of the run",
+        "stillGoing": "still {infectious} infectious: not over yet",
+        "over": "the epidemic is over",
+        "herd": "Herd immunity threshold, 1 − 1/R₀",
+        "herdNote": "the immune share above which a case causes less than one more",
+        "immune": "Immune at the start, 1 − s₀ − i₀",
+        "immuneEnough": "at or above the threshold: no epidemic",
+        "immuneShort": "below the threshold",
+        "overfull": "s₀ + i₀ is more than the whole population: lower one of them"
+      }
+    },
     "taylor": {
       "title": "Taylor polynomials",
       "describe": "The Taylor polynomial of order {order} of {fn, select, sin {sin x} cos {cos x} exp {eˣ} ln1p {ln(1 + x)} geometric {1/(1 − x)} atan {arctan x} other {√(1 + x)}} about a = {center}, drawn over the function as its terms are added one at a time. {finite, select, yes {Its series converges only for {from} < x < {to}, at distance less than R = {radius} from the center: beyond, the polynomials of higher order move away from the function.} other {Its series converges for every x.}} At x = {point} the polynomial differs from the function by {error}.",

@@ -12,7 +12,7 @@ import { FIGURE_IDS } from "../src/components/learn/figure-ids";
 import { GRAPH_IDS } from "../src/components/learn/graphs/ids";
 import { CATALOG } from "../src/content/learn/catalog";
 import { UNITS } from "../src/content/learn/units";
-import { LN_TARGET, lvRun, resRun, UNIT_VALUES, vdpCycle, vdpRun } from "../src/content/learn/values";
+import { LN_TARGET, lvRun, resRun, sirRun, UNIT_VALUES, vdpCycle, vdpRun } from "../src/content/learn/values";
 import { close, DEFAULT_TOLERANCE } from "../src/lib/learn/grading";
 import { KATEX_FONT_DIR, KATEX_PRELOAD_FONTS } from "../src/lib/learn/katex-fonts";
 import { allListings, findListing, labLesson } from "../src/lib/learn/catalog";
@@ -795,6 +795,146 @@ describe("resonance: the numbers and answers check out by hand", () => {
     expect(truth("final-res-start")).toBe(true);
     expect(correct("final-res-power")).toMatch(/^All of it into the damping/);
     expect(correct("final-res-tacoma")).toMatch(/^A self-excited one, flutter/);
+  });
+});
+
+describe("sir: the numbers and answers check out by hand", () => {
+  const { numbers: n, text: v } = UNIT_VALUES.sir!(".");
+  const { text: ves } = UNIT_VALUES.sir!(",");
+  const questions = loadQuestions("sir");
+  const correct = (id: string) => {
+    const q = questions.find((x) => x.id === id)!;
+    if (q.type !== "choice") throw new Error(`${id} is not a choice`);
+    return q.options.find((o) => o.correct)!.text.en;
+  };
+  const truth = (id: string) => {
+    const q = questions.find((x) => x.id === id)!;
+    if (q.type !== "truefalse") throw new Error(`${id} is not true or false`);
+    return q.answer;
+  };
+  // The peak and the final size for nearly everyone susceptible, by hand: i_max = 1 − (1 + ln R₀)/R₀, and
+  // s∞ = exp(−R₀(1 − s∞)) solved by bisection below 1/R₀.
+  const peak = (r0: number) => 1 - (1 + Math.log(r0)) / r0;
+  const sInf = (r0: number, s0 = 1, i0 = 0) => {
+    let [a, b] = [1e-15, Math.min(s0, 1 / r0)];
+    const g = (x: number) => Math.log(x / s0) + r0 * (s0 + i0 - x);
+    for (let k = 0; k < 200; k++) {
+      const m = (a + b) / 2;
+      if (g(a) * g(m) <= 0) b = m;
+      else a = m;
+    }
+    return (a + b) / 2;
+  };
+
+  it("lesson 1: the rates of the worked example and of the check, and the outbreak's peak and end", () => {
+    expect(sirRun("outbreak").config.params).toEqual({ beta: 0.5, gamma: 0.2 });
+    expect([v.rateNew, v.rateRecover, v.rateI, v.rateCheck]).toEqual(["0.0225", "0.01", "0.0125", "0.01"]);
+    expect([n.rateCheckNoRecoveryMistake, n.rateCheckPerCaseMistake]).toEqual([expect.closeTo(0.03, 14), expect.closeTo(0.1, 14)]);
+    // sir-region: at (0.3, 0.2), βs − γ = −0.05 < 0, and s always falls.
+    expect(0.5 * 0.3 - 0.2).toBeLessThan(0);
+    expect(correct("sir-region")).toBe("Both shares are falling.");
+    expect(correct("sir-term-meaning")).toMatch(/^New infections/);
+    expect(correct("sir-peak-where")).toBe("40%, which is $\\gamma/\\beta$.");
+    // The measured peak is the formula's, and the measured end is the final-size root.
+    const s0 = 0.999;
+    const i0 = 0.001;
+    expect(n.outbreakPeak).toBeCloseTo(s0 + i0 - (1 + Math.log(2.5 * s0)) / 2.5, 6);
+    expect(n.outbreakSEnd).toBeCloseTo(sInf(2.5, s0, i0), 10);
+    expect(n.outbreakInfected).toBeCloseTo(1 - n.outbreakSEnd!, 3);
+    expect([v.outbreakPeak, v.outbreakInfected, v.outbreakPeakDay]).toEqual(["23.4%", "89.3%", "24.4"]);
+    expect([ves.outbreakPeak, ves.outbreakSEnd]).toEqual(["23,4\u00a0%", "10,7\u00a0%"]);
+  });
+
+  it("lesson 2: the growth rate, the doubling times, R₀ and the threshold", () => {
+    expect(n.growth).toBeCloseTo(0.5 * 0.999 - 0.2, 14);
+    expect(n.doubling).toBeCloseTo(Math.LN2 / 0.2995, 12);
+    // Read off the simulation's frames, the doubling is a little slower than the start's rate predicts.
+    expect(n.doublingMeasured! - n.doubling!).toBeGreaterThan(0);
+    expect(n.doublingMeasured! - n.doubling!).toBeLessThan(0.05);
+    expect([n.r0Check, n.r0CheckInvertedMistake, n.r0CheckDifferenceMistake]).toEqual([expect.closeTo(3, 14), expect.closeTo(1 / 3, 14), expect.closeTo(0.2, 14)]);
+    expect(v.doublingCheck).toBe("1.98");
+    expect(n.doublingCheckEFoldMistake).toBeCloseTo(1 / 0.35, 12);
+    expect(n.lowEffective).toBeCloseTo(0.875, 14);
+    expect(correct("sir-threshold")).toMatch(/^There is no outbreak/);
+    expect(truth("sir-effective")).toBe(false);
+  });
+
+  it("lesson 3: the peak, the iteration to the final size, the overshoot and the checks at R₀ = 2", () => {
+    expect(n.peakFormula).toBeCloseTo(1 - (1 + Math.log(2.5 * 0.999)) / 2.5, 12);
+    // At the peak s = 1/R₀, so recovered = 1 − 0.4 − i_max.
+    expect(n.peakRecovered).toBeCloseTo(0.6 - n.peakFormula!, 12);
+    // The iteration x ← s₀ e^{−R₀(s₀ + i₀ − x)} from 0 climbs to the root.
+    const its = [n.iterate1!, n.iterate2!, n.iterate3!, n.iterate4!];
+    for (let k = 1; k < 4; k++) expect(its[k]!).toBeGreaterThan(its[k - 1]!);
+    expect(n.iterate4!).toBeLessThan(n.outbreakSEnd!);
+    expect(n.outbreakSEnd! - n.iterate4!).toBeLessThan(0.001);
+    expect(v.sEndDigits).toBe("0.1072");
+    expect(n.overshoot).toBeCloseTo(0.4 - n.outbreakSEnd!, 12);
+    expect(n.peakCheck).toBeCloseTo(100 * peak(2), 8);
+    expect(v.peakCheck).toBe("15.3%");
+    expect([n.peakCheckHerdMistake, n.peakCheckNoOneMistake]).toEqual([50, expect.closeTo(100 * (1 - Math.LN2 / 2), 12)]);
+    expect(n.finalCheck).toBeCloseTo(1 - sInf(2), 8);
+    expect([v.finalCheck, v.finalCheckS]).toEqual(["80%", "0.203"]);
+    expect(correct("sir-final-size")).toBe("About {{finalCheck}}.");
+    expect(truth("sir-everyone")).toBe(false);
+    expect(correct("sir-overshoot")).toMatch(/^At the peak many people are infectious at once/);
+  });
+
+  it("lesson 4: the herd threshold, vaccination, fewer contacts and a longer infection", () => {
+    expect(n.herd).toBeCloseTo(0.6, 14);
+    expect(v.herd).toBe("60%");
+    expect([n.herdCheck, n.herdCheckInvertedMistake]).toEqual([75, 25]);
+    // 40 % vaccinated: lower and later; the share infected falls by far more than 40 %.
+    expect(n.vacc40Peak! / n.outbreakPeak!).toBeLessThan(0.2);
+    expect(n.vacc40PeakDay! - n.outbreakPeakDay!).toBeGreaterThan(21);
+    expect(n.vacc40Infected!).toBeLessThan(0.6 * n.vacc0Infected!);
+    expect(n.vacc40Infected).toBeCloseTo(1 - sInf(2.5, 0.599, 0.001) - 0.4, 3);
+    // 65 %: R₀s₀ < 1, and the chain i₀/(1 − R₀s₀) is close to what the run measures.
+    expect(n.vacc65Effective).toBeCloseTo(2.5 * 0.349, 14);
+    expect(Math.abs(n.vacc65Infected! - n.vacc65Chain!) / n.vacc65Chain!).toBeLessThan(0.1);
+    expect(correct("sir-vaccinate")).toMatch(/^It lowers and delays the peak/);
+    // β = 0.3: R₀ = 1.5, a peak about a quarter as high, more than a month later.
+    expect(n.distR0).toBeCloseTo(1.5, 14);
+    expect(n.distPeak! / n.outbreakPeak!).toBeGreaterThan(0.2);
+    expect(n.distPeak! / n.outbreakPeak!).toBeLessThan(0.33);
+    expect(n.distPeakDay! - n.outbreakPeakDay!).toBeGreaterThan(30);
+    expect(n.distSEnd).toBeCloseTo(sInf(1.5, 0.999, 0.001), 10);
+    expect(correct("sir-flatten")).toBe("It comes later and is lower.");
+    // Both rates halved: the same peak, twice as late.
+    expect(n.slowPeak).toBeCloseTo(n.outbreakPeak!, 6);
+    expect(n.slowPeakDay).toBeCloseTo(2 * n.outbreakPeakDay!, 3);
+    expect(truth("sir-same-r0")).toBe(true);
+  });
+
+  it("the laboratory", () => {
+    expect(correct("lab-sir-peak")).toBe("40%, on the dashed line.");
+    expect(n.beta06Peak).toBeCloseTo(0.999 + 0.001 - (1 + Math.log(3 * 0.999)) / 3, 6);
+    // From the edge s + i = 1, the peak grows as s₀ falls toward 1/R₀.
+    expect(n.peaks3Peak!).toBeGreaterThan(n.peaks2Peak!);
+    expect(n.peaks2Peak!).toBeGreaterThan(n.outbreakPeak!);
+    expect(n.peaks2Peak).toBeCloseTo(1 - (1 + Math.log(2.5 * 0.9)) / 2.5, 6);
+    expect(correct("lab-sir-starts")).toMatch(/^\$\(0\.7, 0\.3\)\$/);
+    expect(n.s35Infected!).toBeLessThan(0.01);
+    expect(correct("lab-sir-below")).toMatch(/^Fall from the start/);
+    expect(correct("lab-sir-vaccination")).toBe("By far more than 40%.");
+    expect(correct("lab-sir-contacts")).toBe("Lower and later.");
+    expect(correct("lab-sir-slow")).toBe("As high, but twice as late.");
+    // s₀ = 0.5 peaks low and late and is still going at the end of the run.
+    expect(n.s50Peak).toBeCloseTo(0.5 + 0.001 - (1 + Math.log(1.25)) / 2.5, 5);
+    expect(n.s50EndI!).toBeGreaterThan(1e-3);
+  });
+
+  it("the final assessment", () => {
+    expect([n.finalR0, n.finalR0InvertedMistake]).toEqual([expect.closeTo(3, 14), expect.closeTo(1 / 3, 14)]);
+    expect(n.finalHerd).toBeCloseTo(200 / 3, 12);
+    expect(n.finalPeak).toBeCloseTo(100 * peak(3), 8);
+    expect(v.finalPeak).toBe("30.0%");
+    expect(n.finalInfected3).toBeCloseTo(1 - sInf(3), 8);
+    expect(v.finalInfected3).toBe("94%");
+    expect(n.halvedInfected).toBeCloseTo(1 - sInf(1.25), 8);
+    expect(correct("final-sir-curves")).toBe("B, which peaks highest and earliest.");
+    expect(correct("final-sir-size")).toBe("About {{finalInfected3}}.");
+    expect(truth("final-sir-slow")).toBe(false);
   });
 });
 

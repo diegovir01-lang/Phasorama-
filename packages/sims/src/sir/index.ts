@@ -42,7 +42,7 @@ export const sir: SimModule<SirParams, SirScene> = {
   defaults: { beta: 0.5, gamma: 0.2 },
   // The first start, the one the time plot and the readout follow, in percent of the population.
   initialControls: [
-    { key: "s0", traj: 0, index: 0, min: 5, max: 99, step: 1, scale: 0.01, unit: "%" },
+    { key: "s0", traj: 0, index: 0, min: 5, max: 99.9, step: 0.1, scale: 0.01, unit: "%" },
     { key: "i0", traj: 0, index: 1, min: 0.1, max: 1, step: 0.1, scale: 0.01, unit: "%" },
   ],
   layers: ["field", "threshold", "series"],

@@ -1,0 +1,139 @@
+{/* The SIR model of an epidemic, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Two questions">
+
+Lesson 1 left two questions open: how high does an outbreak rise, and where on the bottom edge does it land? Both have exact answers, because, as in the predator–prey model, the SIR model conserves a quantity along its trajectories.
+
+</ConceptSection>
+
+<MathematicalDerivation title="A quantity that does not change">
+
+<Steps>
+
+<Step n={1} title="Divide one equation by the other">
+
+Along a trajectory, the infectious share changes with the susceptible share at the rate
+
+$$
+\frac{di}{ds} = \frac{\dot i}{\dot s} = \frac{\beta s i - \gamma i}{-\beta s i} = -1 + \frac{\gamma}{\beta s} = -1 + \frac{1}{R_0\, s} .
+$$
+
+Time has dropped out, and so has $i$: the slope of a trajectory depends only on $s$, and on $\beta$ and $\gamma$ only through $R_0$.
+
+</Step>
+
+<Step n={2} title="Integrate">
+
+Integrating both sides in $s$:
+
+$$
+i = -s + \frac{\ln s}{R_0} + C .
+$$
+
+</Step>
+
+<Step n={3} title="The conserved quantity" figure="h-levels">
+
+Collecting the terms on one side:
+
+$$
+\hl{H(s, i) = s + i - \frac{\ln s}{R_0}}
+$$
+
+takes the same value $C$ at every point of a trajectory, so the trajectories are the level curves of $H$. Its derivative along any solution confirms it:
+
+$$
+\dot H = \dot s + \dot i - \frac{\dot s}{R_0\, s} = -\gamma i + \frac{\beta s i}{R_0\, s} = -\gamma i + \gamma i = 0 .
+$$
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="The height of the peak">
+
+Since only $R_0$ appears in $H$, two epidemics with the same $R_0$ trace the same curves in the plane, however fast they go. The peak is where $s = 1/R_0$, and $H$ there has the same value as at the start:
+
+$$
+\frac{1}{R_0} + i_{\max} - \frac{\ln(1/R_0)}{R_0} = s_0 + i_0 - \frac{\ln s_0}{R_0} .
+$$
+
+Solving for the peak, with $\ln(1/R_0) = -\ln R_0$:
+
+$$
+i_{\max} = s_0 + i_0 - \frac{1 + \ln(R_0\, s_0)}{R_0} .
+$$
+
+<WorkedExample title="The peak of the example">
+
+1. With $R_0 = 2.5$, $s_0 = 0.999$ and $i_0 = 0.001$: $i_{\max} = 1 - \dfrac{1 + \ln(2.5 \cdot 0.999)}{2.5} =$ <Value of="peakFormula" />, the peak the simulation measured in lesson 1.
+2. At that moment $s = 1/R_0 = 0.4$, so $i + r = 1 - s =$ <Value of="herd" /> of the population has been infected: <Value of="peakFormula" /> is still infectious and <Value of="peakRecovered" /> has recovered.
+
+</WorkedExample>
+
+<KnowledgeCheck id="sir-peak-height" />
+
+</ConceptSection>
+
+<ConceptSection title="The final size">
+
+As time goes on the infections die out, $i \to 0$, and $s$ settles at a final value $s_\infty$. $H$ at the end is $H$ at the start:
+
+$$
+s_\infty - \frac{\ln s_\infty}{R_0} = s_0 + i_0 - \frac{\ln s_0}{R_0} ,
+$$
+
+or, with the logarithms together:
+
+$$
+\hl{\ln\frac{s_\infty}{s_0} = -R_0\,(s_0 + i_0 - s_\infty)} .
+$$
+
+This is the **final-size equation**. The share infected in all is $s_0 + i_0 - s_\infty$. The equation has no solution in closed form, but its two sides cross exactly once below $1/R_0$. There the left side, whose slope is $1/s_\infty$, climbs from $-\infty$ faster than the right side, a straight line of slope $R_0$. And the trajectory, which passed the peak at $s = 1/R_0$, must end below it.
+
+<Figure id="final-size-root" caption="The two sides of the example's final-size equation against s∞: ln(s∞/s₀), the orange curve, and −R₀(s₀ + i₀ − s∞), the dashed ink line. They cross at s∞ ≈ 0.107, below the dotted line at 1/R₀ = 0.4: about 10.7% of the population is never infected. Near s∞ = 1 the two almost meet again, but only beyond s₀, where the trajectory, always moving left, never goes." />
+
+The root is never 0. As $s_\infty \to 0$, the left side goes to $-\infty$ while the right side stays finite, so some people always escape. The epidemic ends because the infectious people run out, not the susceptible ones.
+
+<WorkedExample title="Solving the equation by repetition">
+
+Write the equation as $s_\infty = s_0\, e^{-R_0 (s_0 + i_0 - s_\infty)}$ and repeat it, starting from $x = 0$: put the current guess on the right and read the next one on the left.
+
+1. $x_1 = 0.999\, e^{-2.5 \cdot 1} =$ <Value of="iterate1" />.
+2. $x_2 = 0.999\, e^{-2.5\,(1 - x_1)} =$ <Value of="iterate2" />, then $x_3 =$ <Value of="iterate3" /> and $x_4 =$ <Value of="iterate4" />.
+3. The guesses close in on $s_\infty =$ <Value of="sEndDigits" />. Each step shrinks the error by about $R_0 s_\infty$, which is less than 1 because $s_\infty < 1/R_0$. So <Value of="outbreakInfected" /> of the population is infected in all.
+
+</WorkedExample>
+
+<KnowledgeCheck id="sir-final-size" />
+
+<KnowledgeCheck id="sir-everyone" />
+
+</ConceptSection>
+
+<ConceptSection title="The overshoot">
+
+At the peak, a share $1 - 1/R_0$ of the population has already been infected: from then on, each case causes less than one new case. Yet the epidemic does not stop there. At the peak, <Value of="peakFormula" /> of the population is infectious at once, and even with each of them infecting fewer than one other, that is a long, fading chain.
+
+From the peak to the end, $s$ falls from $1/R_0 = 0.4$ to $s_\infty$: <Value of="overshoot" /> of the population is infected after the point where the growth stopped. This is the **overshoot**: the epidemic carries on past the share it needed to stop growing.
+
+<KeyIdea>
+
+An epidemic left to run infects more people than it needs to stop growing. It stops growing at $s = 1/R_0$, but it ends at $s_\infty < 1/R_0$, given by the final-size equation.
+
+</KeyIdea>
+
+<KnowledgeCheck id="sir-overshoot" />
+
+</ConceptSection>
+
+<Summary>
+
+- $H(s, i) = s + i - \ln(s)/R_0$ is constant along every trajectory. Only $R_0$ appears in it, so epidemics with the same $R_0$ trace the same curves in the plane.
+- The peak, at $s = 1/R_0$, is $i_{\max} = s_0 + i_0 - (1 + \ln(R_0 s_0))/R_0$.
+- The epidemic ends at $s_\infty$, the root below $1/R_0$ of $\ln(s_\infty/s_0) = -R_0(s_0 + i_0 - s_\infty)$. It is never 0: some people always escape.
+- The epidemic overshoots: it ends well past the share $1 - 1/R_0$ at which it stopped growing.
+
+</Summary>

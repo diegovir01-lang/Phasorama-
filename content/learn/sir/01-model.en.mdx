@@ -1,0 +1,102 @@
+{/* The SIR model of an epidemic, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Four assumptions">
+
+In 1927 William Kermack and Anderson McKendrick wrote down a model of an epidemic that is still where the subject starts. It splits a population into three compartments: the **susceptible**, who can catch the infection; the **infectious**, who have it and pass it on; and the **recovered**, who had it and can neither catch it again nor pass it on. Their shares of the population are $s$, $i$ and $r$, with $s + i + r = 1$. The model rests on four assumptions:
+
+1. The population is fixed. An epidemic lasts weeks or months, too short for births and for deaths from other causes to matter.
+2. People mix at random, so the contacts of an infectious person reach susceptible people in proportion to their share $s$. Among susceptible people only, one infectious person would infect others at a rate $\beta$ per day; with a share $s$ susceptible, the population gains new infections at a total rate $\beta s i$.
+3. The infectious recover at a constant rate $\gamma$ per day, so an infection lasts $1/\gamma$ days on average.
+4. Recovery gives immunity for good: nobody leaves the recovered compartment.
+
+<Figure id="sir-compartments" caption="The three compartments and the two flows between them. Susceptible people become infectious at the rate βsi, which needs both a susceptible and an infectious person; infectious people recover at the rate γi. Nothing flows back, and nobody enters or leaves the population." />
+
+Put together, in shares of the population per day:
+
+$$
+\begin{aligned}
+\dot s &= -\beta s i , \\
+\dot i &= \beta s i - \gamma i , \\
+\dot r &= \gamma i .
+\end{aligned}
+$$
+
+The three rates add up to zero, as they must when nobody enters or leaves. So $r = 1 - s - i$ follows from the other two, and the state of the epidemic is the pair $(s, i)$. The term $\beta s i$ is the meeting term of the predator–prey model: a rate proportional to how often two groups meet.
+
+Each assumption is a simplification. Real people do not mix at random, an infection does not end at a constant rate, and immunity can fade. The model keeps only what every epidemic of this kind shares, and lesson 6 looks at what changes when the assumptions are relaxed.
+
+<Definition term="SIR model">
+
+The **SIR model** is $\dot s = -\beta si$, $\dot i = \beta si - \gamma i$, with $r = 1 - s - i$. The transmission rate $\beta$ is how many people one infectious person infects per day among susceptible people, and the recovery rate $\gamma$ is one over the average number of days a person stays infectious.
+
+</Definition>
+
+<KnowledgeCheck id="sir-term-meaning" />
+
+</ConceptSection>
+
+<ConceptSection title="Rates per day">
+
+The example of this unit takes $\beta = 0.5$ and $\gamma = 0.2$ per day: an infection lasts 5 days on average, and an infectious person among susceptible people infects someone every 2 days. The numbers are chosen to keep the arithmetic clear, not fitted to any real disease.
+
+<WorkedExample title="One moment of an outbreak">
+
+Suppose 90% of the population is susceptible and 5% infectious: $(s, i) = (0.9, 0.05)$.
+
+1. New infections: $\beta s i = 0.5 \cdot 0.9 \cdot 0.05 =$ <Value of="rateNew" /> per day, as a share of the population.
+2. Recoveries: $\gamma i = 0.2 \cdot 0.05 =$ <Value of="rateRecover" /> per day.
+3. So $\dot i = \beta si - \gamma i =$ <Value of="rateI" /> per day: infections outpace recoveries, and the infectious share grows. The susceptible share falls by the new infections, <Value of="rateNew" /> per day.
+
+</WorkedExample>
+
+<KnowledgeCheck id="sir-rate" />
+
+</ConceptSection>
+
+<ConceptSection title="The triangle of possible states">
+
+Shares cannot be negative or add up to more than 1, so every state of the epidemic lies in the triangle $s \ge 0$, $i \ge 0$, $s + i \le 1$ of the $(s, i)$ plane. Two facts about the equations decide how trajectories move in it:
+
+- $\dot s = -\beta si \le 0$: the susceptible share only falls. Trajectories move to the left, or stay put where $i = 0$.
+- $\dot i = i\,(\beta s - \gamma)$: the infectious share grows while $\beta s > \gamma$ and shrinks once $s < \gamma/\beta$.
+
+So the vertical line $s = \gamma/\beta$, at $s = 0.4$ in the example, splits the triangle in two. To its right the infections grow; to its left they fall. Every point of the bottom edge, $i = 0$, is an equilibrium: without infectious people nothing happens.
+
+<Figure id="sir-plane" caption="The triangle of possible states of the example, with the direction field in gray. To the right of the dashed line s = γ/β = 0.4 the arrows point up and left: infections grow while the susceptible share falls. To its left they point down and left. The blue trajectory starts near the bottom right corner, peaks on the dashed line and ends on the bottom edge, at the hollow marker." />
+
+<KnowledgeCheck id="sir-region" />
+
+</ConceptSection>
+
+<ConceptSection title="Where an outbreak peaks">
+
+Follow a trajectory from near the bottom right corner, with nearly everyone susceptible and a few people infectious. It rises and moves left: the infections grow while susceptible people are used up. When $s$ reaches $\gamma/\beta$, $\dot i = 0$ and the infectious share is at its peak. From there the trajectory falls back toward the bottom edge, still moving left, and stops where $i = 0$. Lesson 3 shows that it stops before $s = 0$.
+
+<KeyIdea>
+
+An outbreak peaks when the susceptible share has fallen to $\gamma/\beta$, not when everyone has been infected. After the peak the infections fall, but people keep being infected until the trajectory reaches the bottom edge, and some never are.
+
+</KeyIdea>
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The phase plane is on the left, or on top on a narrow screen: the susceptible share $s$ across, the infectious share $i$ up, the direction field in gray inside the triangle, the dashed line $s = \gamma/\beta$ and one curve for each start. A hollow marker on the bottom edge shows where each start will end, from the formula of lesson 3. Beside the plane, or below it, the shares of the first start are plotted against time: $s$ solid, $i$ dashed and $r$ dotted. The strip at the top gives the time in days.
+
+<Simulation preset="outbreak" />
+
+In <Preset name="outbreak" />, the epidemic starts with 0.1% of the population infectious: $s_0 = 0.999$ and $i_0 = 0.001$. The infectious share peaks on day <Value of="outbreakPeakDay" />, at <Value of="outbreakPeak" /> of the population, where $s$ crosses the dashed line. In the end <Value of="outbreakInfected" /> of the population has been infected, and <Value of="outbreakSEnd" /> never is.
+
+<KnowledgeCheck id="sir-peak-where" />
+
+</ConceptSection>
+
+<Summary>
+
+- The SIR model splits a fixed, well-mixed population into susceptible, infectious and recovered shares, with $s + i + r = 1$.
+- New infections happen at the rate $\beta si$ and recoveries at the rate $\gamma i$: $\dot s = -\beta si$ and $\dot i = \beta si - \gamma i$.
+- Every state lies in the triangle $s, i \ge 0$, $s + i \le 1$. The susceptible share only falls; the infectious share grows to the right of $s = \gamma/\beta$ and falls to the left of it.
+- An outbreak peaks where $s = \gamma/\beta$, and ends on the bottom edge with some people never infected.
+
+</Summary>

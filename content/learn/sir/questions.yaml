@@ -1,0 +1,1250 @@
+# The SIR model of an epidemic: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. Inputs the question itself chooses (the rates, the point (0.6, 0.1)) are not results.
+# - Shares asked for in percent are graded in percent.
+
+# --- Lesson 1: an epidemic in three compartments --------------------------------------------------------------
+
+- id: sir-term-meaning
+  kind: concept
+  type: choice
+  prompt:
+    en: In $\dot i = \beta s i - \gamma i$, what does the term $\beta s i$ describe?
+    es: En $\dot i = \beta s i - \gamma i$, ¿qué describe el término $\beta s i$?
+  options:
+    - text:
+        en: New infections, of susceptible people by contact with infectious people.
+        es: Los contagios nuevos, de personas susceptibles por contacto con personas infecciosas.
+      correct: true
+      feedback:
+        en: >-
+          Right. It needs both: no infectious people, $i = 0$, or no susceptible people, $s = 0$, and it vanishes.
+          The same term, with a minus sign, takes those people out of the susceptible share.
+        es: >-
+          Correcto. Necesita las dos cosas: sin personas infecciosas, $i = 0$, o sin susceptibles, $s = 0$, se anula.
+          El mismo término, con signo menos, saca a esas personas de la fracción susceptible.
+    - text:
+        en: Recoveries, which take people out of the infectious compartment.
+        es: Las recuperaciones, que sacan a las personas del compartimento infeccioso.
+      feedback:
+        en: >-
+          Recoveries are the other term, $-\gamma i$: they depend only on how many are infectious. The term
+          $\beta s i$ adds people to the infectious share.
+        es: >-
+          Las recuperaciones son el otro término, $-\gamma i$: dependen solo de cuántos son infecciosos. El término
+          $\beta s i$ suma personas a la fracción infecciosa.
+    - text:
+        en: Infectious people dying of the disease.
+        es: Las personas infecciosas que mueren por la enfermedad.
+      feedback:
+        en: >-
+          The model has no deaths: everyone who leaves the infectious share does so through $-\gamma i$, into the
+          recovered. And $\beta s i$ comes with a plus sign: it adds infectious people.
+        es: >-
+          El modelo no tiene muertes: todos los que salen de la fracción infecciosa lo hacen por $-\gamma i$, hacia
+          los recuperados. Y $\beta s i$ lleva signo más: suma personas infecciosas.
+    - text:
+        en: All the contacts infectious people make, whoever they meet.
+        es: Todos los contactos que hacen las personas infecciosas, con quien sea.
+      feedback:
+        en: >-
+          All their contacts would be $\beta i$. Only the share $s$ of them that reach susceptible people can infect
+          anyone, which is why the term has the factor $s$.
+        es: >-
+          Todos sus contactos serían $\beta i$. Solo la fracción $s$ de ellos que llega a personas susceptibles
+          puede contagiar a alguien, y por eso el término tiene el factor $s$.
+
+- id: sir-rate
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      In the example ($\beta = 0.5$ and $\gamma = 0.2$ per day), 60% of the population is susceptible and 10%
+      infectious: $(s, i) = (0.6, 0.1)$. At what rate, per day, is the infectious share changing, $\dot i$?
+    es: >-
+      En el ejemplo ($\beta = 0{,}5$ y $\gamma = 0{,}2$ por día), el 60 % de la población es susceptible y el 10 %
+      infeccioso: $(s, i) = (0{,}6;\ 0{,}1)$. ¿A qué tasa por día cambia la fracción infecciosa, $\dot i$?
+  answer: rateCheck
+  correct:
+    en: >-
+      Right. $\dot i = \beta s i - \gamma i = 0.03 - 0.02 =$ {{rateCheck}} per day. The infections still grow,
+      because $s = 0.6$ is to the right of $\gamma/\beta = 0.4$.
+    es: >-
+      Correcto. $\dot i = \beta s i - \gamma i = 0{,}03 - 0{,}02 =$ {{rateCheck}} por día. Los contagios aún
+      crecen, porque $s = 0{,}6$ está a la derecha de $\gamma/\beta = 0{,}4$.
+  mistakes:
+    - answer: rateCheckNoRecoveryMistake
+      feedback:
+        en: >-
+          That is the new infections alone, $\beta s i$. Recoveries, $\gamma i$, take people out of the infectious
+          share at the same time.
+        es: >-
+          Eso son solo los contagios nuevos, $\beta s i$. Las recuperaciones, $\gamma i$, sacan personas de la
+          fracción infecciosa al mismo tiempo.
+    - answer: rateCheckPerCaseMistake
+      feedback:
+        en: >-
+          That is the rate per infectious person, $\beta s - \gamma$. The rate of the whole share multiplies it by
+          $i = 0.1$.
+        es: >-
+          Esa es la tasa por persona infecciosa, $\beta s - \gamma$. La tasa de toda la fracción la multiplica por
+          $i = 0{,}1$.
+  hint:
+    en: Subtract the recoveries, $\gamma i$, from the new infections, $\beta s i$.
+    es: Resta las recuperaciones, $\gamma i$, a los contagios nuevos, $\beta s i$.
+  solution:
+    en: $\dot i = \beta s i - \gamma i = 0.5 \cdot 0.6 \cdot 0.1 - 0.2 \cdot 0.1 =$ {{rateCheck}} per day.
+    es: $\dot i = \beta s i - \gamma i = 0{,}5 \cdot 0{,}6 \cdot 0{,}1 - 0{,}2 \cdot 0{,}1 =$ {{rateCheck}} por día.
+
+- id: sir-region
+  kind: interpretation
+  type: choice
+  prompt:
+    en: In the example, the epidemic is at $(s, i) = (0.3, 0.2)$. Which way is it moving?
+    es: En el ejemplo, la epidemia está en $(s, i) = (0{,}3;\ 0{,}2)$. ¿Hacia dónde se mueve?
+  options:
+    - text:
+        en: Both shares are falling.
+        es: Las dos fracciones bajan.
+      correct: true
+      feedback:
+        en: >-
+          Right. The susceptible share always falls while anyone is infectious, and $s = 0.3$ is left of
+          $\gamma/\beta = 0.4$, so each infectious person infects fewer than one other: $i$ falls too.
+        es: >-
+          Correcto. La fracción susceptible siempre baja mientras haya alguien infeccioso, y $s = 0{,}3$ está a la
+          izquierda de $\gamma/\beta = 0{,}4$, así que cada persona infecciosa contagia a menos de una más: $i$
+          también baja.
+    - text:
+        en: The infectious share grows and the susceptible share falls.
+        es: La fracción infecciosa crece y la susceptible baja.
+      feedback:
+        en: >-
+          The infections grow only to the right of $s = \gamma/\beta = 0.4$. Here
+          $\dot i = i\,(\beta s - \gamma) = 0.2\,(0.15 - 0.2) < 0$.
+        es: >-
+          Los contagios solo crecen a la derecha de $s = \gamma/\beta = 0{,}4$. Aquí
+          $\dot i = i\,(\beta s - \gamma) = 0{,}2\,(0{,}15 - 0{,}2) < 0$.
+    - text:
+        en: Both shares are growing.
+        es: Las dos fracciones crecen.
+      feedback:
+        en: >-
+          The susceptible share can never grow: $\dot s = -\beta s i$ is never positive, because nobody becomes
+          susceptible again in this model.
+        es: >-
+          La fracción susceptible nunca puede crecer: $\dot s = -\beta s i$ nunca es positiva, porque en este
+          modelo nadie vuelve a ser susceptible.
+    - text:
+        en: The infectious share falls and the susceptible share grows.
+        es: La fracción infecciosa baja y la susceptible crece.
+      feedback:
+        en: >-
+          The infections do fall here, but the recovered stay immune: they do not return to the susceptible share,
+          which keeps falling, $\dot s = -\beta s i < 0$.
+        es: >-
+          Es cierto que los contagios bajan aquí, pero los recuperados siguen inmunes: no vuelven a la fracción
+          susceptible, que sigue bajando, $\dot s = -\beta s i < 0$.
+
+- id: sir-peak-where
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      In the outbreak of the simulation ($\beta = 0.5$, $\gamma = 0.2$), what share of the population is still
+      susceptible at the moment the infectious share peaks?
+    es: >-
+      En el brote de la simulación ($\beta = 0{,}5$, $\gamma = 0{,}2$), ¿qué fracción de la población sigue siendo
+      susceptible en el momento en que la fracción infecciosa llega a su pico?
+  options:
+    - text:
+        en: 40%, which is $\gamma/\beta$.
+        es: El 40 %, que es $\gamma/\beta$.
+      correct: true
+      feedback:
+        en: >-
+          Right. The infections stop growing when $\dot i = i\,(\beta s - \gamma) = 0$, that is at
+          $s = \gamma/\beta = 0.4$, the dashed line.
+        es: >-
+          Correcto. Los contagios dejan de crecer cuando $\dot i = i\,(\beta s - \gamma) = 0$, es decir en
+          $s = \gamma/\beta = 0{,}4$, la recta discontinua.
+    - text:
+        en: 0%, because by then everyone has been infected.
+        es: El 0 %, porque para entonces todos se han infectado.
+      feedback:
+        en: >-
+          The peak comes much earlier: the infections start to fall as soon as each case infects fewer than one
+          other, at $s = \gamma/\beta = 0.4$. And even at the end some people are never infected.
+        es: >-
+          El pico llega mucho antes: los contagios empiezan a bajar en cuanto cada caso contagia a menos de una
+          persona, en $s = \gamma/\beta = 0{,}4$. E incluso al final hay personas que nunca se infectan.
+    - text:
+        en: 50%, when half the population has been infected.
+        es: El 50 %, cuando se ha infectado la mitad de la población.
+      feedback:
+        en: >-
+          Nothing in the equations singles out one half. The peak is where $\beta s = \gamma$, at
+          $s = \gamma/\beta = 0.4$ in the example.
+        es: >-
+          Nada en las ecuaciones distingue la mitad. El pico está donde $\beta s = \gamma$, en
+          $s = \gamma/\beta = 0{,}4$ en el ejemplo.
+    - text:
+        en: '{{outbreakSEnd}}, the share that is never infected.'
+        es: 'El {{outbreakSEnd}}, la fracción que nunca se infecta.'
+      feedback:
+        en: >-
+          That is where the outbreak ends, on the bottom edge. It peaks earlier, at $s = \gamma/\beta = 0.4$, and
+          keeps infecting people on its way down.
+        es: >-
+          Ahí es donde termina el brote, en el borde inferior. Llega a su pico antes, en $s = \gamma/\beta = 0{,}4$,
+          y sigue contagiando a personas mientras baja.
+
+# --- Lesson 2: R₀ and the threshold -------------------------------------------------------------------------
+
+- id: sir-doubling
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A disease spreads at $\beta = 0.6$ per day and people recover at $\gamma = 0.25$ per day. It arrives in a
+      population where nearly everyone is susceptible. In how many days does the infectious share double at the
+      start?
+    es: >-
+      Una enfermedad se transmite a $\beta = 0{,}6$ por día y las personas se recuperan a $\gamma = 0{,}25$ por
+      día. Llega a una población donde casi todos son susceptibles. ¿En cuántos días se duplica la fracción
+      infecciosa al inicio?
+  answer: doublingCheck
+  correct:
+    en: >-
+      Right. $\lambda = \beta s_0 - \gamma \approx 0.6 - 0.25 = 0.35$ per day, and $t_2 = \ln 2/\lambda =$
+      {{doublingCheck}} days.
+    es: >-
+      Correcto. $\lambda = \beta s_0 - \gamma \approx 0{,}6 - 0{,}25 = 0{,}35$ por día, y $t_2 = \ln 2/\lambda =$
+      {{doublingCheck}} días.
+  mistakes:
+    - answer: doublingCheckEFoldMistake
+      feedback:
+        en: >-
+          That is $1/\lambda$, the time to grow by a factor $e \approx 2.7$. Doubling takes $\ln 2 \approx 0.69$ of
+          it.
+        es: >-
+          Eso es $1/\lambda$, el tiempo para crecer por un factor $e \approx 2{,}7$. Duplicarse toma
+          $\ln 2 \approx 0{,}69$ de ese tiempo.
+    - answer: doublingCheckNoRecoveryMistake
+      feedback:
+        en: >-
+          That uses $\beta$ alone as the growth rate. Recoveries take people out of the infectious share all the
+          time, so the growth rate is $\beta s_0 - \gamma$.
+        es: >-
+          Eso usa solo $\beta$ como tasa de crecimiento. Las recuperaciones sacan personas de la fracción
+          infecciosa todo el tiempo, así que la tasa de crecimiento es $\beta s_0 - \gamma$.
+  hint:
+    en: Find the early growth rate $\lambda = \beta s_0 - \gamma$ with $s_0 \approx 1$, then use $t_2 = \ln 2/\lambda$.
+    es: Halla la tasa de crecimiento inicial $\lambda = \beta s_0 - \gamma$ con $s_0 \approx 1$, y usa $t_2 = \ln 2/\lambda$.
+  solution:
+    en: $\lambda = 0.6 - 0.25 = 0.35$ per day, so $t_2 = \ln 2/0.35 =$ {{doublingCheck}} days.
+    es: $\lambda = 0{,}6 - 0{,}25 = 0{,}35$ por día, así que $t_2 = \ln 2/0{,}35 =$ {{doublingCheck}} días.
+
+- id: sir-r0
+  kind: problem
+  type: numeric
+  prompt:
+    en: A disease spreads at $\beta = 0.3$ per day and people recover at $\gamma = 0.1$ per day. What is its $R_0$?
+    es: Una enfermedad se transmite a $\beta = 0{,}3$ por día y las personas se recuperan a $\gamma = 0{,}1$ por día. ¿Cuánto vale su $R_0$?
+  answer: r0Check
+  correct:
+    en: >-
+      Right. $R_0 = \beta/\gamma = 0.3/0.1 =$ {{r0Check}}: an infection lasts 10 days on average, and each day
+      it infects 0.3 people among susceptible people.
+    es: >-
+      Correcto. $R_0 = \beta/\gamma = 0{,}3/0{,}1 =$ {{r0Check}}: una infección dura 10 días en promedio, y cada
+      día contagia a 0,3 personas entre susceptibles.
+  mistakes:
+    - answer: r0CheckInvertedMistake
+      feedback:
+        en: >-
+          That is $\gamma/\beta$, the share of susceptible people at which the infections peak. $R_0$ is the
+          other way up: infections per day, $\beta$, times days infectious, $1/\gamma$.
+        es: >-
+          Eso es $\gamma/\beta$, la fracción de susceptibles en la que los contagios llegan a su pico. $R_0$ es al
+          revés: contagios por día, $\beta$, por días infeccioso, $1/\gamma$.
+    - answer: r0CheckDifferenceMistake
+      feedback:
+        en: >-
+          That is $\beta - \gamma$, the early growth rate per day when everyone is susceptible. $R_0$ counts cases
+          per case: $\beta$ times the $1/\gamma$ days an infection lasts.
+        es: >-
+          Eso es $\beta - \gamma$, la tasa de crecimiento inicial por día cuando todos son susceptibles. $R_0$
+          cuenta casos por caso: $\beta$ por los $1/\gamma$ días que dura una infección.
+  hint:
+    en: $R_0$ is the infections one case causes per day, times the days it stays infectious.
+    es: $R_0$ son los contagios que causa un caso por día, por los días que sigue siendo infeccioso.
+  solution:
+    en: $R_0 = \beta \cdot (1/\gamma) = 0.3 \cdot 10 =$ {{r0Check}}.
+    es: $R_0 = \beta \cdot (1/\gamma) = 0{,}3 \cdot 10 =$ {{r0Check}}.
+
+- id: sir-threshold
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      The example's disease, $R_0 = 2.5$, reaches a town where 65% of the people are immune from an earlier
+      outbreak. A few infectious visitors arrive. What happens?
+    es: >-
+      La enfermedad del ejemplo, $R_0 = 2{,}5$, llega a un pueblo donde el 65 % de las personas son inmunes por un
+      brote anterior. Llegan unos pocos visitantes infecciosos. ¿Qué pasa?
+  options:
+    - text:
+        en: There is no outbreak. The few cases cause a short chain that dies out.
+        es: No hay brote. Los pocos casos causan una cadena corta que se extingue.
+      correct: true
+      feedback:
+        en: >-
+          Right. With 35% susceptible, each case causes $R_0 s_0 =$ {{lowEffective}} new cases on average, less
+          than one, so every generation of cases is smaller than the last.
+        es: >-
+          Correcto. Con el 35 % susceptible, cada caso causa en promedio $R_0 s_0 =$ {{lowEffective}} casos nuevos,
+          menos de uno, así que cada generación de casos es menor que la anterior.
+    - text:
+        en: A smaller outbreak, with a lower peak.
+        es: Un brote más pequeño, con un pico más bajo.
+      feedback:
+        en: >-
+          An outbreak needs $R_0 s_0 > 1$ to grow at all. Here $R_0 s_0 =$ {{lowEffective}}: the infections fall
+          from the start.
+        es: >-
+          Un brote necesita $R_0 s_0 > 1$ para crecer siquiera. Aquí $R_0 s_0 =$ {{lowEffective}}: los contagios
+          bajan desde el inicio.
+    - text:
+        en: An outbreak among the 35% who are susceptible, which infects most of them.
+        es: Un brote entre el 35 % que es susceptible, que infecta a la mayoría de ellos.
+      feedback:
+        en: >-
+          The immune people still take up contacts that would otherwise spread the infection. Each case meets few
+          enough susceptible people that it causes less than one new case: $R_0 s_0 =$ {{lowEffective}}.
+        es: >-
+          Las personas inmunes siguen ocupando contactos que, si no, propagarían la infección. Cada caso encuentra
+          tan pocos susceptibles que causa menos de un caso nuevo: $R_0 s_0 =$ {{lowEffective}}.
+    - text:
+        en: The same outbreak as in a town with no immunity, since $R_0$ is the same.
+        es: El mismo brote que en un pueblo sin inmunidad, porque $R_0$ es el mismo.
+      feedback:
+        en: >-
+          $R_0$ counts cases per case when everyone is susceptible. What decides the growth is $R_0 s_0$, the cases
+          per case in this town: {{lowEffective}}.
+        es: >-
+          $R_0$ cuenta casos por caso cuando todos son susceptibles. Lo que decide el crecimiento es $R_0 s_0$, los
+          casos por caso en este pueblo: {{lowEffective}}.
+
+- id: sir-effective
+  kind: concept
+  type: truefalse
+  prompt:
+    en: At the peak of an outbreak, each infectious person still infects, on average, more than one other person.
+    es: En el pico de un brote, cada persona infecciosa aún contagia, en promedio, a más de una persona.
+  answer: false
+  correct:
+    en: >-
+      Right. At the peak $\dot i = 0$: new infections exactly balance recoveries, so each case causes exactly one
+      new case, $R_0 s = 1$. After the peak it is fewer than one.
+    es: >-
+      Correcto. En el pico $\dot i = 0$: los contagios nuevos equilibran justo las recuperaciones, así que cada
+      caso causa exactamente un caso nuevo, $R_0 s = 1$. Después del pico es menos de uno.
+  incorrect:
+    en: >-
+      While each case causes more than one new case, the infections are still growing. The peak is the moment they
+      stop growing, $\dot i = \gamma\,(R_0 s - 1)\, i = 0$, so there each case causes exactly one.
+    es: >-
+      Mientras cada caso causa más de un caso nuevo, los contagios siguen creciendo. El pico es el momento en que
+      dejan de crecer, $\dot i = \gamma\,(R_0 s - 1)\, i = 0$, así que ahí cada caso causa exactamente uno.
+
+# --- Lesson 3: the peak and the final size ------------------------------------------------------------------
+
+- id: sir-peak-height
+  kind: problem
+  type: numeric
+  unit: "%"
+  prompt:
+    en: >-
+      A disease with $R_0 = 2$ arrives in a population where nearly everyone is susceptible, $s_0 \approx 1$ and
+      $i_0 \approx 0$. What share of the population is infectious at the peak, in percent?
+    es: >-
+      Una enfermedad con $R_0 = 2$ llega a una población donde casi todos son susceptibles, $s_0 \approx 1$ e
+      $i_0 \approx 0$. ¿Qué fracción de la población es infecciosa en el pico, en porcentaje?
+  answer: peakCheck
+  correct:
+    en: >-
+      Right. $i_{\max} = 1 - (1 + \ln 2)/2 =$ {{peakCheck}}, at the moment half the population is still
+      susceptible.
+    es: >-
+      Correcto. $i_{\max} = 1 - (1 + \ln 2)/2 =$ {{peakCheck}}, en el momento en que la mitad de la población
+      sigue siendo susceptible.
+  mistakes:
+    - answer: peakCheckHerdMistake
+      feedback:
+        en: >-
+          That is $1 - 1/R_0$, the share infected so far at the peak, $i + r$. Most of them have already
+          recovered; the infectious share alone is $s_0 + i_0 - (1 + \ln(R_0 s_0))/R_0$.
+        es: >-
+          Eso es $1 - 1/R_0$, la fracción infectada hasta el pico, $i + r$. La mayoría ya se recuperó; la fracción
+          infecciosa sola es $s_0 + i_0 - (1 + \ln(R_0 s_0))/R_0$.
+    - answer: peakCheckNoOneMistake
+      feedback:
+        en: >-
+          The formula has $1 + \ln(R_0 s_0)$ on top: the 1 comes from the $s = 1/R_0$ where the peak is. Without it
+          you get $1 - \ln 2/2$.
+        es: >-
+          La fórmula tiene $1 + \ln(R_0 s_0)$ arriba: el 1 viene del $s = 1/R_0$ donde está el pico. Sin él sale
+          $1 - \ln 2/2$.
+  hint:
+    en: Use $i_{\max} = s_0 + i_0 - (1 + \ln(R_0 s_0))/R_0$ with $s_0 = 1$ and $i_0 = 0$.
+    es: Usa $i_{\max} = s_0 + i_0 - (1 + \ln(R_0 s_0))/R_0$ con $s_0 = 1$ e $i_0 = 0$.
+  solution:
+    en: $i_{\max} = 1 - \dfrac{1 + \ln 2}{2} =$ {{peakCheck}}.
+    es: $i_{\max} = 1 - \dfrac{1 + \ln 2}{2} =$ {{peakCheck}}.
+
+- id: sir-final-size
+  kind: problem
+  type: choice
+  prompt:
+    en: >-
+      For the same disease, $R_0 = 2$ with nearly everyone susceptible, about what share of the population is
+      infected in all?
+    es: >-
+      Para la misma enfermedad, $R_0 = 2$ con casi todos susceptibles, ¿más o menos qué fracción de la población
+      se infecta en total?
+  options:
+    - text:
+        en: About {{finalCheck}}.
+        es: Cerca del {{finalCheck}}.
+      correct: true
+      feedback:
+        en: >-
+          Right. The root of $\ln s_\infty = -2\,(1 - s_\infty)$ below $1/R_0 = 0.5$ is $s_\infty \approx$
+          {{finalCheckS}}, so about {{finalCheck}} is infected.
+        es: >-
+          Correcto. La raíz de $\ln s_\infty = -2\,(1 - s_\infty)$ por debajo de $1/R_0 = 0{,}5$ es
+          $s_\infty \approx$ {{finalCheckS}}, así que se infecta cerca del {{finalCheck}}.
+    - text:
+        en: 50%, the herd immunity threshold.
+        es: El 50 %, el umbral de inmunidad de rebaño.
+      feedback:
+        en: >-
+          That is the share infected by the peak, where the growth stops. The infectious people at the peak keep
+          infecting others: the epidemic overshoots, to about {{finalCheck}}.
+        es: >-
+          Esa es la fracción infectada hasta el pico, donde el crecimiento se detiene. Las personas infecciosas en
+          el pico siguen contagiando: la epidemia se pasa de largo, hasta cerca del {{finalCheck}}.
+    - text:
+        en: 100%, since in the end everyone catches it.
+        es: El 100 %, porque al final todos se contagian.
+      feedback:
+        en: >-
+          The final-size equation has no root at $s_\infty = 0$: as $s_\infty \to 0$ its left side goes to
+          $-\infty$. The infectious people run out first, leaving about {{finalCheckS}} of the population
+          uninfected.
+        es: >-
+          La ecuación del tamaño final no tiene raíz en $s_\infty = 0$: cuando $s_\infty \to 0$ su lado izquierdo
+          tiende a $-\infty$. Los infecciosos se acaban antes, y dejan sin infectar cerca de {{finalCheckS}} de la
+          población.
+    - text:
+        en: About {{peakCheck}}.
+        es: Cerca del {{peakCheck}}.
+      feedback:
+        en: >-
+          That is the share infectious at the peak, all at once. Many more are infected before and after it: about
+          {{finalCheck}} in all.
+        es: >-
+          Esa es la fracción infecciosa en el pico, toda a la vez. Muchas más personas se infectan antes y después:
+          cerca del {{finalCheck}} en total.
+
+- id: sir-everyone
+  kind: concept
+  type: truefalse
+  prompt:
+    en: If an epidemic runs its course with no measures at all, everyone who is susceptible is eventually infected.
+    es: Si una epidemia sigue su curso sin ninguna medida, todas las personas susceptibles terminan infectándose.
+  answer: false
+  correct:
+    en: >-
+      Right. The final-size equation always has a root $s_\infty > 0$. The epidemic ends because the infectious
+      people run out: near the end each case causes far fewer than one new case.
+    es: >-
+      Correcto. La ecuación del tamaño final siempre tiene una raíz $s_\infty > 0$. La epidemia termina porque se
+      acaban los infecciosos: cerca del final cada caso causa mucho menos de un caso nuevo.
+  incorrect:
+    en: >-
+      As $s$ falls, each case causes $R_0 s$ new cases, fewer and fewer, so the infectious people run out before
+      the susceptible ones. In the final-size equation, $s_\infty = 0$ would need $\ln 0$, which is $-\infty$.
+    es: >-
+      A medida que $s$ baja, cada caso causa $R_0 s$ casos nuevos, cada vez menos, así que los infecciosos se
+      acaban antes que los susceptibles. En la ecuación del tamaño final, $s_\infty = 0$ necesitaría $\ln 0$, que
+      es $-\infty$.
+
+- id: sir-overshoot
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      In the example, {{herd}} of the population has been infected by the time the outbreak peaks, the herd
+      immunity threshold. Why does the share infected in all reach {{outbreakInfected}}?
+    es: >-
+      En el ejemplo, el {{herd}} de la población se ha infectado cuando el brote llega a su pico, el umbral de
+      inmunidad de rebaño. ¿Por qué la fracción infectada en total llega al {{outbreakInfected}}?
+  options:
+    - text:
+        en: >-
+          At the peak many people are infectious at once, and they keep infecting others while their chains die
+          out.
+        es: >-
+          En el pico muchas personas son infecciosas a la vez, y siguen contagiando a otras mientras sus cadenas se
+          apagan.
+      correct: true
+      feedback:
+        en: >-
+          Right. At the peak {{peakFormula}} of the population is infectious. Each of them infects fewer than one
+          other, but that fading chain still reaches {{overshoot}} of the population.
+        es: >-
+          Correcto. En el pico, el {{peakFormula}} de la población es infeccioso. Cada una de esas personas contagia
+          a menos de una más, pero esa cadena que se apaga aún alcanza al {{overshoot}} de la población.
+    - text:
+        en: Because the infections grow faster after the peak.
+        es: Porque los contagios crecen más rápido después del pico.
+      feedback:
+        en: >-
+          After the peak the infectious share falls. New infections continue, but fewer than recoveries; they add up
+          because so many people are infectious when the fall begins.
+        es: >-
+          Después del pico la fracción infecciosa baja. Siguen los contagios nuevos, pero son menos que las
+          recuperaciones; suman mucho porque hay muchas personas infecciosas cuando empieza la bajada.
+    - text:
+        en: Because recovered people lose their immunity and are infected again.
+        es: Porque los recuperados pierden su inmunidad y se vuelven a infectar.
+      feedback:
+        en: >-
+          In this model immunity lasts for good: nobody leaves the recovered compartment. The extra infections come
+          from the people still infectious at the peak.
+        es: >-
+          En este modelo la inmunidad dura para siempre: nadie sale del compartimento de los recuperados. Los
+          contagios de más vienen de las personas que siguen siendo infecciosas en el pico.
+    - text:
+        en: Because the herd immunity threshold does not apply to this disease.
+        es: Porque el umbral de inmunidad de rebaño no se aplica a esta enfermedad.
+      feedback:
+        en: >-
+          It does apply: from the peak on, each case causes less than one new case. The threshold stops the growth,
+          not the infections already under way.
+        es: >-
+          Sí se aplica: desde el pico, cada caso causa menos de un caso nuevo. El umbral detiene el crecimiento, no
+          los contagios que ya están en marcha.
+
+# --- Lesson 4: vaccination and fewer contacts ---------------------------------------------------------------
+
+- id: sir-herd
+  kind: problem
+  type: numeric
+  unit: "%"
+  prompt:
+    en: >-
+      A disease has $R_0 = 4$. What share of the population must be immune, in percent, for an outbreak to be
+      impossible?
+    es: >-
+      Una enfermedad tiene $R_0 = 4$. ¿Qué fracción de la población debe ser inmune, en porcentaje, para que un
+      brote sea imposible?
+  answer: herdCheck
+  correct:
+    en: >-
+      Right. $p_c = 1 - 1/R_0 = 1 - 1/4 =$ {{herdCheck}}. Then $R_0 s_0 = 4 \cdot 0.25 = 1$, and each case causes at
+      most one new case.
+    es: >-
+      Correcto. $p_c = 1 - 1/R_0 = 1 - 1/4 =$ {{herdCheck}}. Entonces $R_0 s_0 = 4 \cdot 0{,}25 = 1$, y cada caso
+      causa como mucho un caso nuevo.
+  mistakes:
+    - answer: herdCheckInvertedMistake
+      feedback:
+        en: >-
+          That is $1/R_0$, the share that may stay susceptible. The immune share is the rest: $1 - 1/R_0$.
+        es: >-
+          Eso es $1/R_0$, la fracción que puede seguir siendo susceptible. La fracción inmune es el resto:
+          $1 - 1/R_0$.
+  hint:
+    en: An outbreak needs $R_0 s_0 > 1$. Find the largest $s_0$ that avoids it; the rest must be immune.
+    es: Un brote necesita $R_0 s_0 > 1$. Halla la mayor $s_0$ que lo evita; el resto debe ser inmune.
+  solution:
+    en: $s_0 \le 1/R_0 = 0.25$, so the immune share must be at least $1 - 0.25 =$ {{herdCheck}}.
+    es: $s_0 \le 1/R_0 = 0{,}25$, así que la fracción inmune debe ser al menos $1 - 0{,}25 =$ {{herdCheck}}.
+
+- id: sir-vaccinate
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      For the example's disease, $R_0 = 2.5$, there are vaccines for 40% of the population, below the threshold of
+      {{herd}}. What does vaccinating them before an outbreak do?
+    es: >-
+      Para la enfermedad del ejemplo, $R_0 = 2{,}5$, hay vacunas para el 40 % de la población, por debajo del
+      umbral del {{herd}}. ¿Qué logra vacunarlos antes de un brote?
+  options:
+    - text:
+        en: It lowers and delays the peak, and cuts the share infected in all by much more than 40%.
+        es: Baja y retrasa el pico, y reduce la fracción infectada en total en mucho más que un 40 %.
+      correct: true
+      feedback:
+        en: >-
+          Right. With $R_0 s_0 \approx 1.5$ instead of 2.5, the outbreak still happens but is much smaller: about
+          {{vacc40Infected}} of the population infected in all, against {{vacc0Infected}}.
+        es: >-
+          Correcto. Con $R_0 s_0 \approx 1{,}5$ en lugar de 2,5, el brote aún ocurre pero es mucho menor: cerca del
+          {{vacc40Infected}} de la población se infecta en total, frente al {{vacc0Infected}}.
+    - text:
+        en: Nothing. Below the threshold, the outbreak is the same.
+        es: Nada. Por debajo del umbral, el brote es el mismo.
+      feedback:
+        en: >-
+          Below the threshold the outbreak still grows, but each case causes $R_0 s_0 \approx 1.5$ new cases
+          instead of 2.5: it grows more slowly, peaks lower and ends sooner.
+        es: >-
+          Por debajo del umbral el brote aún crece, pero cada caso causa $R_0 s_0 \approx 1{,}5$ casos nuevos en
+          lugar de 2,5: crece más despacio, llega a un pico más bajo y termina antes.
+    - text:
+        en: It cuts the share infected in all by exactly 40%.
+        es: Reduce la fracción infectada en total exactamente en un 40 %.
+      feedback:
+        en: >-
+          The effect is not in proportion: each vaccinated person also breaks the chains that would have passed
+          through them. The share infected falls from {{vacc0Infected}} to {{vacc40Infected}}.
+        es: >-
+          El efecto no es proporcional: cada persona vacunada también corta las cadenas que habrían pasado por
+          ella. La fracción infectada baja del {{vacc0Infected}} al {{vacc40Infected}}.
+    - text:
+        en: It prevents the outbreak, because it covers most of the threshold.
+        es: Impide el brote, porque cubre la mayor parte del umbral.
+      feedback:
+        en: >-
+          Preventing it needs $R_0 s_0 \le 1$. With 40% vaccinated, $R_0 s_0 \approx 1.5$: each case still causes
+          more than one new case, so the infections grow.
+        es: >-
+          Impedirlo necesita $R_0 s_0 \le 1$. Con el 40 % vacunado, $R_0 s_0 \approx 1{,}5$: cada caso aún causa
+          más de un caso nuevo, así que los contagios crecen.
+
+- id: sir-flatten
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      Contacts are cut, so that $\beta$ falls while $\gamma$ stays the same. What happens to the peak of an
+      outbreak that starts with nearly everyone susceptible?
+    es: >-
+      Se reducen los contactos, de modo que $\beta$ baja mientras $\gamma$ sigue igual. ¿Qué le pasa al pico de un
+      brote que empieza con casi todos susceptibles?
+  options:
+    - text:
+        en: It comes later and is lower.
+        es: Llega más tarde y es más bajo.
+      correct: true
+      feedback:
+        en: >-
+          Right. A smaller $\beta$ lowers the early growth rate $\beta - \gamma$, so the peak comes later, and lowers
+          $R_0$, so the peak, $1 - (1 + \ln R_0)/R_0$, is lower.
+        es: >-
+          Correcto. Una $\beta$ menor baja la tasa de crecimiento inicial $\beta - \gamma$, así que el pico llega más
+          tarde, y baja $R_0$, así que el pico, $1 - (1 + \ln R_0)/R_0$, es más bajo.
+    - text:
+        en: It comes at the same time and is lower.
+        es: Llega al mismo tiempo y es más bajo.
+      feedback:
+        en: >-
+          The early growth rate is $\beta - \gamma$: with a smaller $\beta$ the infections double more slowly, so the
+          peak comes later as well as lower.
+        es: >-
+          La tasa de crecimiento inicial es $\beta - \gamma$: con una $\beta$ menor los contagios se duplican más
+          despacio, así que el pico llega más tarde además de más bajo.
+    - text:
+        en: It is as high as before, only later.
+        es: Es igual de alto que antes, solo que más tarde.
+      feedback:
+        en: >-
+          Only the same $R_0$ gives the same peak. Cutting $\beta$ with $\gamma$ unchanged lowers $R_0$, and with it
+          the peak.
+        es: >-
+          Solo el mismo $R_0$ da el mismo pico. Bajar $\beta$ con $\gamma$ igual baja $R_0$, y con él el pico.
+    - text:
+        en: It comes earlier and is lower.
+        es: Llega antes y es más bajo.
+      feedback:
+        en: >-
+          A lower peak is reached later, not sooner: the infections grow at $\beta - \gamma$ at the start, more
+          slowly than before.
+        es: >-
+          Un pico más bajo se alcanza más tarde, no antes: los contagios crecen a $\beta - \gamma$ al inicio, más
+          despacio que antes.
+
+- id: sir-same-r0
+  kind: concept
+  type: truefalse
+  prompt:
+    en: >-
+      Two diseases have the same $R_0$, but people stay infectious twice as long with the second, which spreads at
+      half the rate per day. Started the same way, the second peaks at the same height, twice as late.
+    es: >-
+      Dos enfermedades tienen el mismo $R_0$, pero con la segunda las personas siguen siendo infecciosas el doble
+      de tiempo, y se transmite a la mitad de la tasa por día. Empezando igual, la segunda llega a un pico de la
+      misma altura, el doble de tarde.
+  answer: true
+  correct:
+    en: >-
+      Right. Halving $\beta$ and $\gamma$ is the first disease with its clock running at half speed: the same curve
+      in the plane, the same peak and final size, everything twice as late.
+    es: >-
+      Correcto. Reducir $\beta$ y $\gamma$ a la mitad es la primera enfermedad con su reloj a la mitad de
+      velocidad: la misma curva en el plano, el mismo pico y el mismo tamaño final, todo el doble de tarde.
+  incorrect:
+    en: >-
+      The curves in the plane depend only on $R_0$, through $H = s + i - \ln(s)/R_0$, so the peak height is the
+      same. With both rates halved, the equations are the same in a time $\tau = t/2$: everything happens twice as
+      late.
+    es: >-
+      Las curvas en el plano dependen solo de $R_0$, a través de $H = s + i - \ln(s)/R_0$, así que la altura del
+      pico es la misma. Con las dos tasas a la mitad, las ecuaciones son las mismas en un tiempo $\tau = t/2$: todo
+      pasa el doble de tarde.
+
+# --- Lesson 5: the laboratory -------------------------------------------------------------------------------
+
+- id: lab-sir-peak
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 1: what share of the population will still be susceptible when the infectious
+      share peaks?
+    es: >-
+      Antes de hacer el experimento 1: ¿qué fracción de la población seguirá siendo susceptible cuando la fracción
+      infecciosa llegue a su pico?
+  options:
+    - text:
+        en: 40%, on the dashed line.
+        es: El 40 %, sobre la recta discontinua.
+      correct: true
+      feedback:
+        en: >-
+          Right: the peak comes on day {{outbreakPeakDay}}, as the curve crosses $s = \gamma/\beta = 0.4$, where
+          $\dot i$ changes sign.
+        es: >-
+          Correcto: el pico llega el día {{outbreakPeakDay}}, cuando la curva cruza $s = \gamma/\beta = 0{,}4$,
+          donde $\dot i$ cambia de signo.
+    - text:
+        en: '{{herd}}, the herd immunity threshold.'
+        es: El {{herd}}, el umbral de inmunidad de rebaño.
+      feedback:
+        en: >-
+          {{herd}} is the share infected so far at the peak, not the share still susceptible. The curve peaks at
+          $s = 1/R_0 = 0.4$.
+        es: >-
+          El {{herd}} es la fracción infectada hasta el pico, no la que sigue siendo susceptible. La curva llega a
+          su pico en $s = 1/R_0 = 0{,}4$.
+    - text:
+        en: 0%, once everyone has been infected.
+        es: El 0 %, cuando todos se han infectado.
+      feedback:
+        en: >-
+          The infections start falling long before: as soon as each case causes fewer than one new case, at
+          $s = 0.4$. And the curve never reaches $s = 0$.
+        es: >-
+          Los contagios empiezan a bajar mucho antes: en cuanto cada caso causa menos de un caso nuevo, en
+          $s = 0{,}4$. Y la curva nunca llega a $s = 0$.
+    - text:
+        en: 50%, halfway through.
+        es: El 50 %, a mitad de camino.
+      feedback:
+        en: >-
+          The peak is where $\beta s = \gamma$, at $s = 0.4$ for these rates. Half the population plays no special
+          part.
+        es: >-
+          El pico está donde $\beta s = \gamma$, en $s = 0{,}4$ con estas tasas. La mitad de la población no tiene
+          ningún papel especial.
+
+- id: lab-sir-starts
+  kind: prediction
+  type: choice
+  prompt:
+    en: 'Before you run experiment 2: which of the three starts will peak highest?'
+    es: 'Antes de hacer el experimento 2: ¿cuál de los tres inicios llegará al pico más alto?'
+  options:
+    - text:
+        en: $(0.7, 0.3)$, the one with the most infectious people at the start.
+        es: $(0{,}7;\ 0{,}3)$, el que tiene más personas infecciosas al inicio.
+      correct: true
+      feedback:
+        en: >-
+          Right: it peaks at {{peaks3Peak}}, against {{outbreakPeak}} for $(0.999, 0.001)$. All three start with
+          $s_0 + i_0 = 1$, and the closer $s_0$ is to the line $s = 0.4$, the less $H$ lets the curve fall before
+          it.
+        es: >-
+          Correcto: llega a {{peaks3Peak}}, frente a {{outbreakPeak}} para $(0{,}999;\ 0{,}001)$. Los tres empiezan
+          con $s_0 + i_0 = 1$, y cuanto más cerca está $s_0$ de la recta $s = 0{,}4$, menos deja $H$ que la curva
+          baje antes de llegar a ella.
+    - text:
+        en: $(0.999, 0.001)$, the one with the most susceptible people to infect.
+        es: $(0{,}999;\ 0{,}001)$, el que tiene más susceptibles por infectar.
+      feedback:
+        en: >-
+          It infects the most people in all, but it peaks lowest, at {{outbreakPeak}}: by the time it reaches the
+          line $s = 0.4$, many of its infections have already recovered.
+        es: >-
+          Es el que más personas infecta en total, pero llega al pico más bajo, {{outbreakPeak}}: cuando alcanza la
+          recta $s = 0{,}4$, muchos de sus infectados ya se recuperaron.
+    - text:
+        en: All three at the same height, since they peak on the same line.
+        es: Los tres a la misma altura, porque llegan al pico sobre la misma recta.
+      feedback:
+        en: >-
+          They do peak on the same line, $s = 0.4$, but at different heights: each follows its own level curve of
+          $H$, and $(0.7, 0.3)$ is on the highest.
+        es: >-
+          Sí llegan al pico sobre la misma recta, $s = 0{,}4$, pero a alturas distintas: cada uno sigue su propia
+          curva de nivel de $H$, y $(0{,}7;\ 0{,}3)$ está en la más alta.
+    - text:
+        en: $(0.9, 0.1)$, in between.
+        es: $(0{,}9;\ 0{,}1)$, el del medio.
+      feedback:
+        en: >-
+          It peaks at {{peaks2Peak}}, in between, as its start is. With $s_0 + i_0 = 1$ the peak only grows as $s_0$
+          shrinks, so $(0.7, 0.3)$ peaks highest.
+        es: >-
+          Llega a {{peaks2Peak}}, en medio, igual que su inicio. Con $s_0 + i_0 = 1$ el pico solo crece a medida que
+          $s_0$ baja, así que $(0{,}7;\ 0{,}3)$ llega al más alto.
+
+- id: lab-sir-below
+  kind: prediction
+  type: choice
+  prompt:
+    en: 'Before you run experiment 3: with only 35% susceptible, what will the infectious share do?'
+    es: 'Antes de hacer el experimento 3: con solo el 35 % susceptible, ¿qué hará la fracción infecciosa?'
+  options:
+    - text:
+        en: Fall from the start, and the outbreak dies out.
+        es: Bajar desde el inicio, y el brote se extingue.
+      correct: true
+      feedback:
+        en: >-
+          Right: $R_0 s_0 =$ {{lowEffective}}, less than 1, so each case causes fewer than one new case. Only {{s35Infected}} of the
+          population is infected in all.
+        es: >-
+          Correcto: $R_0 s_0 =$ {{lowEffective}}, menor que 1, así que cada caso causa menos de un caso nuevo. Solo se infecta en
+          total el {{s35Infected}} de la población.
+    - text:
+        en: Grow more slowly than in experiment 1, and peak lower.
+        es: Crecer más despacio que en el experimento 1, y llegar a un pico más bajo.
+      feedback:
+        en: >-
+          To grow at all it needs $R_0 s_0 > 1$. Here $R_0 s_0 =$ {{lowEffective}}: the start is already left of the line
+          $s = 0.4$, where the infections fall.
+        es: >-
+          Para crecer siquiera necesita $R_0 s_0 > 1$. Aquí $R_0 s_0 =$ {{lowEffective}}: el inicio ya está a la izquierda de
+          la recta $s = 0{,}4$, donde los contagios bajan.
+    - text:
+        en: Stay at 0.1%, neither growing nor falling.
+        es: Quedarse en el 0,1 %, sin crecer ni bajar.
+      feedback:
+        en: >-
+          It would stay put only if $R_0 s_0 = 1$ exactly. At {{lowEffective}}, recoveries outpace new infections from the
+          start.
+        es: >-
+          Solo se quedaría quieta si $R_0 s_0 = 1$ exactamente. Con {{lowEffective}}, las recuperaciones superan a los
+          contagios nuevos desde el inicio.
+    - text:
+        en: Grow until most of the 35% susceptible are infected.
+        es: Crecer hasta que se infecte la mayoría del 35 % susceptible.
+      feedback:
+        en: >-
+          The immune 65% still take up contacts. Each case meets so few susceptible people that it causes fewer than
+          one new case, and the chain dies out after infecting only {{s35Infected}} of the population.
+        es: >-
+          El 65 % inmune sigue ocupando contactos. Cada caso encuentra tan pocos susceptibles que causa menos de un
+          caso nuevo, y la cadena se extingue tras infectar solo al {{s35Infected}} de la población.
+
+- id: lab-sir-vaccination
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 4: compared with nobody vaccinated, how much does vaccinating 40% cut the share of
+      the population infected in all?
+    es: >-
+      Antes de hacer el experimento 4: comparado con nadie vacunado, ¿cuánto reduce vacunar al 40 % la fracción de
+      la población infectada en total?
+  options:
+    - text:
+        en: By far more than 40%.
+        es: En mucho más que un 40 %.
+      correct: true
+      feedback:
+        en: >-
+          Right: from {{vacc0Infected}} to {{vacc40Infected}} of the population. Each vaccinated person also breaks
+          the chains of infection that would have passed through them.
+        es: >-
+          Correcto: del {{vacc0Infected}} al {{vacc40Infected}} de la población. Cada persona vacunada también corta
+          las cadenas de contagio que habrían pasado por ella.
+    - text:
+        en: By 40%, one infection fewer for each person vaccinated.
+        es: En un 40 %, un contagio menos por cada persona vacunada.
+      feedback:
+        en: >-
+          That would be in proportion, but the final size depends on $R_0 s_0$ through the final-size equation. It
+          falls from {{vacc0Infected}} to {{vacc40Infected}}.
+        es: >-
+          Eso sería proporcional, pero el tamaño final depende de $R_0 s_0$ a través de la ecuación del tamaño
+          final. Baja del {{vacc0Infected}} al {{vacc40Infected}}.
+    - text:
+        en: Not at all, since 40% is below the threshold of 60%.
+        es: Nada, porque el 40 % está por debajo del umbral del 60 %.
+      feedback:
+        en: >-
+          Below the threshold the outbreak still happens, but it is much smaller: the start moves left, closer to
+          the line $s = 0.4$ where the growth stops.
+        es: >-
+          Por debajo del umbral el brote aún ocurre, pero es mucho menor: el inicio se mueve a la izquierda, más
+          cerca de la recta $s = 0{,}4$ donde el crecimiento se detiene.
+    - text:
+        en: Completely, since there is no outbreak.
+        es: Por completo, porque no hay brote.
+      feedback:
+        en: >-
+          With 40% vaccinated, $R_0 s_0 \approx 1.5$, still above 1: the infections grow, to a peak of
+          {{vacc40Peak}}.
+        es: >-
+          Con el 40 % vacunado, $R_0 s_0 \approx 1{,}5$, aún mayor que 1: los contagios crecen, hasta un pico de
+          {{vacc40Peak}}.
+
+- id: lab-sir-contacts
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 5: with $\beta = 0.3$ instead of 0.5, how will the peak compare with the
+      example's?
+    es: >-
+      Antes de hacer el experimento 5: con $\beta = 0{,}3$ en lugar de 0,5, ¿cómo será el pico comparado con el del
+      ejemplo?
+  options:
+    - text:
+        en: Lower and later.
+        es: Más bajo y más tardío.
+      correct: true
+      feedback:
+        en: >-
+          Right: {{distPeak}} on day {{distPeakDay}}, against {{outbreakPeak}} on day {{outbreakPeakDay}}. The
+          growth is slower, $\beta s_0 - \gamma \approx 0.1$ per day instead of 0.3, and $R_0$ is lower.
+        es: >-
+          Correcto: {{distPeak}} el día {{distPeakDay}}, frente a {{outbreakPeak}} el día {{outbreakPeakDay}}. El
+          crecimiento es más lento, $\beta s_0 - \gamma \approx 0{,}1$ por día en lugar de 0,3, y $R_0$ es menor.
+    - text:
+        en: Lower, on the same day.
+        es: Más bajo, el mismo día.
+      feedback:
+        en: >-
+          The early growth rate also falls, from about 0.3 to about 0.1 per day, so the infections take much longer
+          to build up: the peak comes later.
+        es: >-
+          La tasa de crecimiento inicial también baja, de cerca de 0,3 a cerca de 0,1 por día, así que los
+          contagios tardan mucho más en acumularse: el pico llega más tarde.
+    - text:
+        en: As high, but later.
+        es: Igual de alto, pero más tarde.
+      feedback:
+        en: >-
+          The same height would need the same $R_0$. Here $R_0$ drops from 2.5 to 1.5, so the peak is lower too.
+        es: >-
+          La misma altura necesitaría el mismo $R_0$. Aquí $R_0$ baja de 2,5 a 1,5, así que el pico también es más
+          bajo.
+    - text:
+        en: Lower and earlier.
+        es: Más bajo y más temprano.
+      feedback:
+        en: >-
+          With fewer contacts the infections grow more slowly, so they peak later, not earlier, as well as lower.
+        es: >-
+          Con menos contactos los contagios crecen más despacio, así que llegan a su pico más tarde, no antes,
+          además de más bajo.
+
+- id: lab-sir-slow
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 6: with both rates halved, $R_0$ is still 2.5. How will the peak compare with the
+      example's?
+    es: >-
+      Antes de hacer el experimento 6: con las dos tasas a la mitad, $R_0$ sigue siendo 2,5. ¿Cómo será el pico
+      comparado con el del ejemplo?
+  options:
+    - text:
+        en: As high, but twice as late.
+        es: Igual de alto, pero el doble de tarde.
+      correct: true
+      feedback:
+        en: >-
+          Right: {{slowPeak}} on day {{slowPeakDay}}, against day {{outbreakPeakDay}}. The same $R_0$ gives the same
+          curve in the plane; halving both rates follows it at half speed.
+        es: >-
+          Correcto: {{slowPeak}} el día {{slowPeakDay}}, frente al día {{outbreakPeakDay}}. El mismo $R_0$ da la
+          misma curva en el plano; reducir las dos tasas a la mitad la recorre a la mitad de velocidad.
+    - text:
+        en: Twice as high, because each case is infectious for twice as long.
+        es: El doble de alto, porque cada caso es infeccioso el doble de tiempo.
+      feedback:
+        en: >-
+          Each case is infectious twice as long, but infects at half the rate per day, so it causes the same
+          $R_0 = 2.5$ cases. The peak depends only on $R_0$ and the start.
+        es: >-
+          Cada caso es infeccioso el doble de tiempo, pero contagia a la mitad de la tasa por día, así que causa los
+          mismos $R_0 = 2{,}5$ casos. El pico depende solo de $R_0$ y del inicio.
+    - text:
+        en: Half as high, and twice as late.
+        es: La mitad de alto, y el doble de tarde.
+      feedback:
+        en: >-
+          The timing is right, but not the height: the curve in the plane depends only on $R_0$, so the peak is as
+          high as the example's.
+        es: >-
+          El tiempo es correcto, pero no la altura: la curva en el plano depende solo de $R_0$, así que el pico es
+          igual de alto que el del ejemplo.
+    - text:
+        en: The same height on the same day.
+        es: La misma altura el mismo día.
+      feedback:
+        en: >-
+          The early growth rate $\beta s_0 - \gamma$ is halved, so every stage of the outbreak takes twice as long.
+        es: >-
+          La tasa de crecimiento inicial $\beta s_0 - \gamma$ se reduce a la mitad, así que cada etapa del brote
+          tarda el doble.
+
+# --- Lesson 6: final assessment -----------------------------------------------------------------------------
+
+- id: final-sir-curves
+  final: true
+  kind: graph
+  type: choice
+  figure: quiz-epidemics
+  prompt:
+    en: >-
+      The infectious share over time in three outbreaks with the same recovery rate $\gamma$, each starting with
+      nearly everyone susceptible. Which has the largest $R_0$?
+    es: >-
+      La fracción infecciosa en el tiempo en tres brotes con la misma tasa de recuperación $\gamma$, cada uno
+      empezando con casi todos susceptibles. ¿Cuál tiene el mayor $R_0$?
+  options:
+    - text:
+        en: B, which peaks highest and earliest.
+        es: B, que llega al pico más alto y más temprano.
+      correct: true
+      feedback:
+        en: >-
+          Right. With $\gamma$ fixed, a larger $R_0$ means a larger $\beta$: faster early growth, $\beta - \gamma$,
+          so an earlier peak, and a higher one, $1 - (1 + \ln R_0)/R_0$.
+        es: >-
+          Correcto. Con $\gamma$ fija, un $R_0$ mayor significa una $\beta$ mayor: crecimiento inicial más rápido,
+          $\beta - \gamma$, así que un pico más temprano, y más alto, $1 - (1 + \ln R_0)/R_0$.
+    - text:
+        en: C, which lasts longest.
+        es: C, que dura más.
+      feedback:
+        en: >-
+          A long, low outbreak is the sign of a small $R_0$: it grows slowly, at $\beta - \gamma$, and peaks low.
+        es: >-
+          Un brote largo y bajo es la señal de un $R_0$ pequeño: crece despacio, a $\beta - \gamma$, y llega a un
+          pico bajo.
+    - text:
+        en: A, in between.
+        es: A, la del medio.
+      feedback:
+        en: >-
+          The peak height grows with $R_0$, and with $\gamma$ fixed so does the speed. B is both higher and earlier
+          than A.
+        es: >-
+          La altura del pico crece con $R_0$, y con $\gamma$ fija también la velocidad. B es más alta y más temprana
+          que A.
+    - text:
+        en: All three have the same $R_0$; only their timing differs.
+        es: Las tres tienen el mismo $R_0$; solo cambia su ritmo.
+      feedback:
+        en: >-
+          The same $R_0$ would give the same peak height. These peaks differ in height, so their $R_0$ differ.
+        es: >-
+          El mismo $R_0$ daría la misma altura de pico. Estos picos tienen alturas distintas, así que sus $R_0$ son
+          distintos.
+
+- id: final-sir-r0
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A disease spreads at $\beta = 0.45$ per day and people recover at $\gamma = 0.15$ per day. What is its
+      $R_0$?
+    es: >-
+      Una enfermedad se transmite a $\beta = 0{,}45$ por día y las personas se recuperan a $\gamma = 0{,}15$ por
+      día. ¿Cuánto vale su $R_0$?
+  answer: finalR0
+  correct:
+    en: Right. $R_0 = \beta/\gamma = 0.45/0.15 =$ {{finalR0}}.
+    es: Correcto. $R_0 = \beta/\gamma = 0{,}45/0{,}15 =$ {{finalR0}}.
+  mistakes:
+    - answer: finalR0InvertedMistake
+      feedback:
+        en: >-
+          That is $\gamma/\beta$. $R_0$ is infections per day, $\beta$, times days infectious, $1/\gamma$.
+        es: >-
+          Eso es $\gamma/\beta$. $R_0$ son contagios por día, $\beta$, por días infeccioso, $1/\gamma$.
+  hint:
+    en: Multiply the infections per day by the average number of days infectious.
+    es: Multiplica los contagios por día por el número promedio de días infeccioso.
+  solution:
+    en: $R_0 = 0.45 \cdot (1/0.15) =$ {{finalR0}}.
+    es: $R_0 = 0{,}45 \cdot (1/0{,}15) =$ {{finalR0}}.
+
+- id: final-sir-herd
+  final: true
+  kind: problem
+  type: numeric
+  unit: "%"
+  prompt:
+    en: >-
+      For that disease, $R_0 = 3$, what share of the population must be immune to rule out an outbreak, in
+      percent?
+    es: >-
+      Para esa enfermedad, $R_0 = 3$, ¿qué fracción de la población debe ser inmune para descartar un brote, en
+      porcentaje?
+  answer: finalHerd
+  correct:
+    en: Right. $p_c = 1 - 1/3 =$ {{finalHerd}}.
+    es: Correcto. $p_c = 1 - 1/3 =$ {{finalHerd}}.
+  mistakes:
+    - answer: finalHerdInvertedMistake
+      feedback:
+        en: >-
+          That is $1/R_0$, the most that may stay susceptible. The immune share must be the rest, $1 - 1/R_0$.
+        es: >-
+          Eso es $1/R_0$, lo más que puede seguir siendo susceptible. La fracción inmune debe ser el resto,
+          $1 - 1/R_0$.
+  hint:
+    en: Each case must cause at most one new case, $R_0 s_0 \le 1$.
+    es: Cada caso debe causar como mucho un caso nuevo, $R_0 s_0 \le 1$.
+  solution:
+    en: $s_0 \le 1/3$, so the immune share is at least $1 - 1/3 =$ {{finalHerd}}.
+    es: $s_0 \le 1/3$, así que la fracción inmune es al menos $1 - 1/3 =$ {{finalHerd}}.
+
+- id: final-sir-peak
+  final: true
+  kind: problem
+  type: numeric
+  unit: "%"
+  prompt:
+    en: >-
+      With $R_0 = 3$ and nearly everyone susceptible, what share of the population is infectious at the peak, in
+      percent?
+    es: >-
+      Con $R_0 = 3$ y casi todos susceptibles, ¿qué fracción de la población es infecciosa en el pico, en
+      porcentaje?
+  answer: finalPeak
+  correct:
+    en: Right. $i_{\max} = 1 - (1 + \ln 3)/3 =$ {{finalPeak}}.
+    es: Correcto. $i_{\max} = 1 - (1 + \ln 3)/3 =$ {{finalPeak}}.
+  mistakes:
+    - answer: finalPeakHerdMistake
+      feedback:
+        en: >-
+          That is $1 - 1/R_0$, the share infected so far at the peak, most of whom have recovered. The infectious
+          share is $s_0 + i_0 - (1 + \ln(R_0 s_0))/R_0$.
+        es: >-
+          Eso es $1 - 1/R_0$, la fracción infectada hasta el pico, la mayoría ya recuperada. La fracción infecciosa
+          es $s_0 + i_0 - (1 + \ln(R_0 s_0))/R_0$.
+  hint:
+    en: Use $i_{\max} = s_0 + i_0 - (1 + \ln(R_0 s_0))/R_0$ with $s_0 = 1$ and $i_0 = 0$.
+    es: Usa $i_{\max} = s_0 + i_0 - (1 + \ln(R_0 s_0))/R_0$ con $s_0 = 1$ e $i_0 = 0$.
+  solution:
+    en: $i_{\max} = 1 - \dfrac{1 + \ln 3}{3} =$ {{finalPeak}}.
+    es: $i_{\max} = 1 - \dfrac{1 + \ln 3}{3} =$ {{finalPeak}}.
+
+- id: final-sir-size
+  final: true
+  kind: problem
+  type: choice
+  prompt:
+    en: >-
+      With $R_0 = 3$ and nearly everyone susceptible, about what share of the population is infected in all, if
+      nothing is done?
+    es: >-
+      Con $R_0 = 3$ y casi todos susceptibles, ¿más o menos qué fracción de la población se infecta en total, si no
+      se hace nada?
+  options:
+    - text:
+        en: About {{finalInfected3}}.
+        es: Cerca del {{finalInfected3}}.
+      correct: true
+      feedback:
+        en: >-
+          Right. The root of $\ln s_\infty = -3\,(1 - s_\infty)$ below $1/3$ leaves only a few percent uninfected.
+        es: >-
+          Correcto. La raíz de $\ln s_\infty = -3\,(1 - s_\infty)$ por debajo de $1/3$ deja sin infectar solo a unos
+          pocos por ciento.
+    - text:
+        en: About {{finalHerd}}, the herd immunity threshold.
+        es: Cerca del {{finalHerd}}, el umbral de inmunidad de rebaño.
+      feedback:
+        en: >-
+          That is where the growth stops, at the peak. The epidemic overshoots, to about {{finalInfected3}}.
+        es: >-
+          Ahí es donde se detiene el crecimiento, en el pico. La epidemia se pasa de largo, hasta cerca del
+          {{finalInfected3}}.
+    - text:
+        en: 100%.
+        es: El 100 %.
+      feedback:
+        en: >-
+          Some people always escape: the final-size equation has no root at $s_\infty = 0$. With $R_0 = 3$ the
+          share infected is about {{finalInfected3}}.
+        es: >-
+          Siempre hay personas que escapan: la ecuación del tamaño final no tiene raíz en $s_\infty = 0$. Con
+          $R_0 = 3$ la fracción infectada es cerca del {{finalInfected3}}.
+    - text:
+        en: About {{finalPeak}}, the peak.
+        es: Cerca del {{finalPeak}}, el pico.
+      feedback:
+        en: >-
+          That is the share infectious at one moment, the peak. Over the whole epidemic about {{finalInfected3}}
+          are infected.
+        es: >-
+          Esa es la fracción infecciosa en un momento, el pico. A lo largo de toda la epidemia se infecta cerca del
+          {{finalInfected3}}.
+
+- id: final-sir-slow
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: >-
+      Two diseases have the same $R_0$, but people stay infectious twice as long with the second. With no measures,
+      the second infects a larger share of the population in the end.
+    es: >-
+      Dos enfermedades tienen el mismo $R_0$, pero con la segunda las personas siguen siendo infecciosas el doble de
+      tiempo. Sin medidas, la segunda infecta al final a una fracción mayor de la población.
+  answer: false
+  correct:
+    en: >-
+      Right. The final-size equation involves only $R_0$ and the start, so both infect the same share. The second
+      simply takes longer to do it.
+    es: >-
+      Correcto. La ecuación del tamaño final solo involucra a $R_0$ y al inicio, así que las dos infectan la misma
+      fracción. La segunda simplemente tarda más.
+  incorrect:
+    en: >-
+      With the same $R_0$, each case causes the same number of new cases: the longer infection is offset by fewer
+      infections per day. The final-size equation involves only $R_0$ and the start, so the share is the same.
+    es: >-
+      Con el mismo $R_0$, cada caso causa el mismo número de casos nuevos: la infección más larga se compensa con
+      menos contagios por día. La ecuación del tamaño final solo involucra a $R_0$ y al inicio, así que la fracción
+      es la misma.

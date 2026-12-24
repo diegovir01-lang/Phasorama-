@@ -1,0 +1,72 @@
+{/* El modelo SIR de una epidemia, lección 6: síntesis y evaluación final (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Cuatro supuestos, una población fija, mezcla al azar, recuperación a una tasa constante e inmunidad para siempre, dan $\dot s = -\beta si$ y $\dot i = \beta si - \gamma i$, con $r = 1 - s - i$.
+- Todo estado está en el triángulo $s, i \ge 0$, $s + i \le 1$. La fracción susceptible solo baja; la fracción infecciosa crece a la derecha de $s = 1/R_0$ y baja a su izquierda.
+- Al inicio, $i$ crece como $e^{\lambda t}$, con $\lambda = \beta s_0 - \gamma = \gamma(R_0 s_0 - 1)$. Un brote solo crece si $R_0 s_0 > 1$: cada caso debe causar más de un caso nuevo.
+- $H = s + i - \ln(s)/R_0$ es constante a lo largo de cada trayectoria, así que las curvas en el plano dependen solo de $R_0$. De ella salen el pico, en $s = 1/R_0$, y la ecuación del tamaño final.
+- Una epidemia siempre deja a algunas personas sin infectar, y se pasa de largo: termina mucho más allá de la fracción $1 - 1/R_0$ en la que dejó de crecer.
+- Vacunar de antemano al menos a $1 - 1/R_0$ impide un brote; vacunar a menos aún lo achica en más que la fracción vacunada. Menos contactos bajan $R_0$ y aplanan la curva mientras duran.
+
+</Summary>
+
+<KeyEquations>
+
+El modelo y el número reproductivo:
+
+$$
+\begin{gathered}
+\dot s = -\beta s i , \qquad \dot i = \beta s i - \gamma i , \\[6pt]
+R_0 = \frac{\beta}{\gamma} , \qquad \lambda = \beta s_0 - \gamma = \gamma\,(R_0 s_0 - 1) .
+\end{gathered}
+$$
+
+La cantidad conservada y el pico que se deduce de ella:
+
+$$
+\begin{gathered}
+H = s + i - \frac{\ln s}{R_0} , \\[6pt]
+i_{\max} = s_0 + i_0 - \frac{1 + \ln(R_0 s_0)}{R_0} .
+\end{gathered}
+$$
+
+La ecuación del tamaño final y el umbral de inmunidad de rebaño:
+
+$$
+\begin{gathered}
+\ln\frac{s_\infty}{s_0} = -R_0\,(s_0 + i_0 - s_\infty) , \\[6pt]
+p_c = 1 - \frac{1}{R_0} .
+\end{gathered}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Una epidemia llega a su pico cuando la mayoría ya se infectó.** Llega a su pico cuando la fracción susceptible baja a $1/R_0$; en el ejemplo, con el <Value of="herd" /> infectado hasta ese momento y muchos contagios aún por venir.
+- **Una epidemia termina cuando todos se han infectado.** Termina cuando se acaban los infecciosos. Siempre hay personas que escapan: $s_\infty > 0$.
+- **Alcanzar el umbral de inmunidad de rebaño detiene los contagios.** Alcanzarlo por contagio solo detiene el crecimiento. Las personas infecciosas en ese momento siguen contagiando, y la epidemia se pasa de largo.
+- **$R_0$ dice qué tan rápido crece un brote.** Dice cuántos casos causa cada caso. La velocidad es $\lambda = \gamma(R_0 s_0 - 1)$, que también depende de cuánto dura una infección.
+- **Vacunar por debajo del umbral es inútil.** Aún baja y retrasa el pico y reduce la fracción infectada en total, en más que la fracción vacunada.
+- **Reducir los contactos a la mitad reduce a la mitad los infectados.** El tamaño final depende de $R_0$ a través de la ecuación del tamaño final, no en proporción. Reducir $\beta$ a la mitad en el ejemplo lleva la fracción infectada en total de cerca del <Value of="vacc0Infected" /> a cerca del <Value of="halvedInfected" />.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva">
+
+Añadir un compartimento para las personas infectadas que aún no son infecciosas da el modelo SEIR, con el mismo umbral y un inicio más lento. Añadir nacimientos y pérdida de inmunidad da un nivel estable de infección en lugar de una sola ola: un equilibrio dentro del triángulo, a menudo una espiral estable, como puede mostrar la linealización de la unidad de equilibrios, con olas que se amortiguan a su alrededor. En una población pequeña, el azar decide si unos pocos casos llegan a crecer, y eso necesita un modelo con eventos aleatorios. Y el término $\beta s i$, una tasa proporcional a lo a menudo que se encuentran dos grupos, es el mismo del que partió la unidad de depredador y presa.
+
+<NextUnits />
+
+</ConceptSection>

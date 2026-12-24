@@ -163,6 +163,29 @@ t/4; `resonance-lessons.test.ts` checks each ω₀, γ, F, ω and start a lesson
 | 6 Synthesis | Final assessment | Which swing is driven above ω₀ | `quiz-lags`: one spring below, at and above ω₀, with the force | Question (data) | done |
 | Unit page | — | What the unit is about | Cover: one spring's resonance curves for five dampings, with the lag | Cover (data) | done |
 
+## The SIR model of an epidemic (done)
+
+Every curve is a run of the simulation's own equations and integrator (`sir-data.ts`), measured the way the
+laboratory measures it. Colors: blue, the infectious share and the paths in the (s, i) plane; orange, what is
+computed from the susceptible share alone; magenta, the threshold s = 1/R₀; ink, peaks, end points, the theory's
+lines and the triangle's edge; grey, the field. Tests check the field's signs on both sides of the threshold, that
+H is constant along every drawn run, that the final-size crossing is the measured end, and that each figure's text
+matches its numbers; `sir-lessons.test.ts` checks each β, γ, s₀, i₀ and start a lesson prints next to a
+simulation is the one it loads.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 Three compartments | Four assumptions | Who moves where, and what drives each flow | `sir-compartments`: S, I and R with the flows βsi and γi | Diagram | done |
+| 1 | The triangle of possible states | Which way an epidemic moves on each side of s = γ/β | `sir-plane`: the field in the triangle, the threshold and the outbreak's path | Data | done |
+| 2 R₀ and the threshold | The start of an outbreak | That the start is exponential, and when it stops being so | `early-growth`: i(t) on a log scale beside i₀ exp(λt) | Data | done |
+| 3 The peak and the final size | Derivation, step 3 | That the paths are the level curves of H, all peaking on one line | Step 3 with `h-levels`: six paths, their peaks and ends | Step (data) | done |
+| 3 | The final size | Where the final-size equation has its root | `final-size-root`: both sides against s∞, crossing below 1/R₀ | Data | done |
+| 4 Vaccination and fewer contacts | Below the threshold | What vaccinating 40 % and 65 % does to the curve | `vaccination-curves`: i(t) with 0 %, 40 % and 65 % vaccinated | Comparison (data) | done |
+| 4 | Fewer contacts | Flattening the curve | `fewer-contacts`: i(t) with β = 0.5 and 0.3, peaks marked | Comparison (data) | done |
+| 5 Laboratory | What you are looking at | Which panel is which | The simulation labels its panels itself, and lessons 1–4 explain them | — | not needed |
+| 6 Synthesis | Final assessment | Which outbreak has the largest R₀ | `quiz-epidemics`: three outbreaks in ink and grey | Question (data) | done |
+| Unit page | — | What the unit is about | Cover: outbreaks from six starts, each peaking on the line s = 1/R₀ | Cover (data) | done |
+
 ## Van der Pol oscillator (done)
 
 Every curve is a run of the simulation's own equations and integrator (`vdp-data.ts`), measured the way the

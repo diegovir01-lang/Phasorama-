@@ -161,7 +161,8 @@ export function draw(ctx: Ctx2D, run: SirRun, k: number, view: View, theme: Them
   const p = run.config.params;
   const window = view.window ?? run.scene.window;
   const lay = layout(view.width, view.height, view.layers?.["series"] !== false);
-  const rect = insetRect(lay.phase, { left: 6, bottom: 4 });
+  // Room on the left for tick labels such as 0.25: the shares are fractions, and the axis sits at s = 0.
+  const rect = insetRect(lay.phase, { left: 34, bottom: 4 });
   const vp = createViewport(window, rect);
   const threshold = view.layers?.["threshold"] !== false;
 

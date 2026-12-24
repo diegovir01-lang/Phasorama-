@@ -199,5 +199,6 @@ For every unit and language, the content tests check:
 When a unit states a number, add a test that recomputes it independently, as `learn-content.test.ts` does for
 every unit today. When a lesson prints a matrix or a start beside a simulation, check it is the one the simulation
 loads, as `linear-lessons.test.ts` does for the linear-systems unit, `vdp-lessons.test.ts` for the Van der Pol
-unit (its μ and its starts) `lv-lessons.test.ts` for the predator–prey unit (its starts, fishing rate and
-capacity) and `resonance-lessons.test.ts` for the resonance unit (its ω₀, γ, F, ω and starts).
+unit (its μ and its starts), `lv-lessons.test.ts` for the predator–prey unit (its starts, fishing rate and
+capacity), `resonance-lessons.test.ts` for the resonance unit (its ω₀, γ, F, ω and starts) and
+`sir-lessons.test.ts` for the epidemic unit (its β, γ, s₀, i₀ and starts).

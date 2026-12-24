@@ -1,0 +1,102 @@
+{/* El modelo SIR de una epidemia, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Cuatro supuestos">
+
+En 1927 William Kermack y Anderson McKendrick escribieron un modelo de epidemia que sigue siendo el punto de partida del tema. Divide una población en tres compartimentos: los **susceptibles**, que pueden contagiarse; los **infecciosos**, que tienen la infección y la transmiten; y los **recuperados**, que ya la tuvieron y no pueden contagiarse de nuevo ni transmitirla. Sus fracciones de la población son $s$, $i$ y $r$, con $s + i + r = 1$. El modelo se apoya en cuatro supuestos:
+
+1. La población es fija. Una epidemia dura semanas o meses, demasiado poco para que importen los nacimientos y las muertes por otras causas.
+2. Las personas se mezclan al azar, así que los contactos de una persona infecciosa alcanzan a los susceptibles en proporción a su fracción $s$. Entre puros susceptibles, una persona infecciosa contagiaría a otras a una tasa $\beta$ por día; con una fracción $s$ de susceptibles, la población suma contagios nuevos a una tasa total $\beta s i$.
+3. Los infecciosos se recuperan a una tasa constante $\gamma$ por día, así que una infección dura en promedio $1/\gamma$ días.
+4. Recuperarse da inmunidad para siempre: nadie sale del compartimento de los recuperados.
+
+<Figure id="sir-compartments" caption="Los tres compartimentos y los dos flujos entre ellos. Los susceptibles se vuelven infecciosos a la tasa βsi, que necesita a la vez una persona susceptible y una infecciosa; los infecciosos se recuperan a la tasa γi. Nada fluye de regreso, y nadie entra ni sale de la población." />
+
+Juntándolo todo, en fracciones de la población por día:
+
+$$
+\begin{aligned}
+\dot s &= -\beta s i , \\
+\dot i &= \beta s i - \gamma i , \\
+\dot r &= \gamma i .
+\end{aligned}
+$$
+
+Las tres tasas suman cero, como debe ser cuando nadie entra ni sale. Así que $r = 1 - s - i$ se deduce de las otras dos, y el estado de la epidemia es el par $(s, i)$. El término $\beta s i$ es el término de los encuentros del modelo de depredador y presa: una tasa proporcional a lo a menudo que se encuentran dos grupos.
+
+Cada supuesto es una simplificación. Las personas reales no se mezclan al azar, una infección no termina a una tasa constante y la inmunidad puede perderse. El modelo conserva solo lo que comparten todas las epidemias de este tipo, y la lección 6 mira qué cambia cuando se relajan los supuestos.
+
+<Definition term="Modelo SIR">
+
+El **modelo SIR** es $\dot s = -\beta si$, $\dot i = \beta si - \gamma i$, con $r = 1 - s - i$. La tasa de transmisión $\beta$ es a cuántas personas contagia por día una persona infecciosa entre susceptibles, y la tasa de recuperación $\gamma$ es uno sobre el número promedio de días que una persona sigue siendo infecciosa.
+
+</Definition>
+
+<KnowledgeCheck id="sir-term-meaning" />
+
+</ConceptSection>
+
+<ConceptSection title="Tasas por día">
+
+El ejemplo de esta unidad toma $\beta = 0{,}5$ y $\gamma = 0{,}2$ por día: una infección dura 5 días en promedio, y una persona infecciosa entre susceptibles contagia a alguien cada 2 días. Los números están elegidos para que las cuentas sean claras, no ajustados a ninguna enfermedad real.
+
+<WorkedExample title="Un momento de un brote">
+
+Supón que el 90 % de la población es susceptible y el 5 % infeccioso: $(s, i) = (0{,}9;\ 0{,}05)$.
+
+1. Contagios nuevos: $\beta s i = 0{,}5 \cdot 0{,}9 \cdot 0{,}05 =$ <Value of="rateNew" /> por día, como fracción de la población.
+2. Recuperaciones: $\gamma i = 0{,}2 \cdot 0{,}05 =$ <Value of="rateRecover" /> por día.
+3. Así que $\dot i = \beta si - \gamma i =$ <Value of="rateI" /> por día: los contagios superan a las recuperaciones, y la fracción infecciosa crece. La fracción susceptible baja lo que suman los contagios nuevos, <Value of="rateNew" /> por día.
+
+</WorkedExample>
+
+<KnowledgeCheck id="sir-rate" />
+
+</ConceptSection>
+
+<ConceptSection title="El triángulo de los estados posibles">
+
+Las fracciones no pueden ser negativas ni sumar más de 1, así que todo estado de la epidemia está en el triángulo $s \ge 0$, $i \ge 0$, $s + i \le 1$ del plano $(s, i)$. Dos hechos de las ecuaciones deciden cómo se mueven las trayectorias en él:
+
+- $\dot s = -\beta si \le 0$: la fracción susceptible solo baja. Las trayectorias se mueven hacia la izquierda, o se quedan quietas donde $i = 0$.
+- $\dot i = i\,(\beta s - \gamma)$: la fracción infecciosa crece mientras $\beta s > \gamma$ y baja en cuanto $s < \gamma/\beta$.
+
+Así que la recta vertical $s = \gamma/\beta$, en $s = 0{,}4$ en el ejemplo, parte el triángulo en dos. A su derecha los contagios crecen; a su izquierda bajan. Cada punto del borde inferior, $i = 0$, es un equilibrio: sin personas infecciosas no pasa nada.
+
+<Figure id="sir-plane" caption="El triángulo de los estados posibles del ejemplo, con el campo de direcciones en gris. A la derecha de la recta discontinua s = γ/β = 0,4 las flechas apuntan hacia arriba y a la izquierda: los contagios crecen mientras la fracción susceptible baja. A su izquierda apuntan hacia abajo y a la izquierda. La trayectoria azul empieza cerca de la esquina inferior derecha, llega a su pico sobre la recta discontinua y termina en el borde inferior, en el marcador hueco." />
+
+<KnowledgeCheck id="sir-region" />
+
+</ConceptSection>
+
+<ConceptSection title="Dónde llega un brote a su pico">
+
+Sigue una trayectoria desde cerca de la esquina inferior derecha, con casi todos susceptibles y unas pocas personas infecciosas. Sube y se mueve hacia la izquierda: los contagios crecen mientras se gastan los susceptibles. Cuando $s$ llega a $\gamma/\beta$, $\dot i = 0$ y la fracción infecciosa está en su pico. Desde ahí la trayectoria baja hacia el borde inferior, siempre hacia la izquierda, y se detiene donde $i = 0$. La lección 3 muestra que se detiene antes de $s = 0$.
+
+<KeyIdea>
+
+Un brote llega a su pico cuando la fracción susceptible ha bajado a $\gamma/\beta$, no cuando todos se han infectado. Después del pico los contagios bajan, pero siguen infectándose personas hasta que la trayectoria llega al borde inferior, y algunas nunca se infectan.
+
+</KeyIdea>
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+El plano de fase está a la izquierda, o arriba en una pantalla angosta: la fracción susceptible $s$ en horizontal, la fracción infecciosa $i$ en vertical, el campo de direcciones en gris dentro del triángulo, la recta discontinua $s = \gamma/\beta$ y una curva por cada inicio. Un marcador hueco en el borde inferior muestra dónde terminará cada inicio, según la fórmula de la lección 3. Junto al plano, o debajo, las fracciones del primer inicio aparecen en función del tiempo: $s$ continua, $i$ discontinua y $r$ punteada. La franja de arriba da el tiempo en días.
+
+<Simulation preset="outbreak" />
+
+En <Preset name="outbreak" />, la epidemia empieza con el 0,1 % de la población infecciosa: $s_0 = 0{,}999$ e $i_0 = 0{,}001$. La fracción infecciosa llega a su pico el día <Value of="outbreakPeakDay" />, con <Value of="outbreakPeak" /> de la población, donde $s$ cruza la recta discontinua. Al final se ha infectado el <Value of="outbreakInfected" /> de la población, y el <Value of="outbreakSEnd" /> nunca se infecta.
+
+<KnowledgeCheck id="sir-peak-where" />
+
+</ConceptSection>
+
+<Summary>
+
+- El modelo SIR divide una población fija y bien mezclada en fracciones de susceptibles, infecciosos y recuperados, con $s + i + r = 1$.
+- Los contagios nuevos ocurren a la tasa $\beta si$ y las recuperaciones a la tasa $\gamma i$: $\dot s = -\beta si$ y $\dot i = \beta si - \gamma i$.
+- Todo estado está en el triángulo $s, i \ge 0$, $s + i \le 1$. La fracción susceptible solo baja; la fracción infecciosa crece a la derecha de $s = \gamma/\beta$ y baja a su izquierda.
+- Un brote llega a su pico donde $s = \gamma/\beta$, y termina en el borde inferior con algunas personas que nunca se infectaron.
+
+</Summary>

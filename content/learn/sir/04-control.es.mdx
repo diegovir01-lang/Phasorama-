@@ -1,0 +1,79 @@
+{/* El modelo SIR de una epidemia, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="El umbral de inmunidad de rebaño">
+
+Vacuna a una fracción $p$ de la población antes de que llegue un brote. Las personas vacunadas pasan directo al compartimento de los recuperados, así que $s_0 = 1 - p$. Por la lección 2 no hay brote cuando $R_0 s_0 \le 1$, es decir, cuando
+
+$$
+p \ge p_c = 1 - \frac{1}{R_0} .
+$$
+
+En el ejemplo, $p_c = 1 - 1/2{,}5 =$ <Value of="herd" />. Es la fracción que la lección 3 encontró ya infectada en el pico. Si se alcanza por vacunación, impide que la epidemia empiece; si se alcanza por contagio, solo detiene el crecimiento, y viene el exceso.
+
+<Definition term="Umbral de inmunidad de rebaño">
+
+El **umbral de inmunidad de rebaño** $p_c = 1 - 1/R_0$ es la fracción inmune de una población por encima de la cual cada caso causa menos de un caso nuevo, de modo que una infección que llega de fuera no puede iniciar un brote. También protege a los susceptibles, porque las cadenas de contagio que los alcanzarían se extinguen.
+
+</Definition>
+
+<KnowledgeCheck id="sir-herd" />
+
+</ConceptSection>
+
+<ConceptSection title="Por debajo del umbral, aún vale la pena">
+
+Vacunar a menos de $p_c$ no impide un brote, pero lo achica más que en proporción. Con el 40 % vacunado, $s_0 = 0{,}599$ y $R_0 s_0 = 2{,}5 \cdot 0{,}599 \approx 1{,}5$: los contagios aún crecen. Llegan a su pico con <Value of="vacc40Peak" /> el día <Value of="vacc40PeakDay" />, frente a <Value of="outbreakPeak" /> el día <Value of="outbreakPeakDay" /> sin nadie vacunado, y en total se infecta el <Value of="vacc40Infected" /> de la población, frente al <Value of="vacc0Infected" />.
+
+<Figure id="vaccination-curves" caption="La fracción infecciosa del ejemplo durante 150 días con el 0 %, el 40 % y el 65 % de la población vacunada de antemano, cada una con el 0,1 % infeccioso al inicio. Sin nadie vacunado el pico es alto y temprano; con el 40 % es seis veces más bajo y llega unas cuatro semanas después; con el 65 %, por encima del umbral del 60 %, los contagios solo bajan." />
+
+Con el 65 % vacunado, por encima del umbral, $R_0 s_0 =$ <Value of="vacc65Effective" />. Los contagios bajan desde el inicio, pero no desaparecen de golpe. Cada caso aún causa en promedio <Value of="vacc65Effective" /> casos nuevos, cada uno de ellos otros tantos, y así sucesivamente, de modo que los casos suman una serie geométrica:
+
+$$
+i_0 \left(1 + R_0 s_0 + (R_0 s_0)^2 + \cdots\right) = \frac{i_0}{1 - R_0 s_0} .
+$$
+
+Con $i_0 = 0{,}001$, eso es el <Value of="vacc65Chain" /> de la población. La simulación, en la que $s$ también baja un poco, mide <Value of="vacc65Infected" />: el brote se extingue tras unas pocas generaciones de casos.
+
+<KnowledgeCheck id="sir-vaccinate" />
+
+</ConceptSection>
+
+<ConceptSection title="Menos contactos">
+
+La tasa de transmisión $\beta$ es el número de contactos que tiene una persona por día por la probabilidad de que un contacto transmita la infección. Menos contactos, o contactos más seguros, bajan $\beta$, y con ella $R_0 = \beta/\gamma$. En <Preset name="distancing" />, $\beta$ baja de 0,5 a $\beta = 0{,}3$, con $\gamma = 0{,}2$ como antes: $R_0 =$ <Value of="distR0" />.
+
+<Figure id="fewer-contacts" caption="La fracción infecciosa durante 200 días para el ejemplo, β = 0,5, en línea continua, y con menos contactos, β = 0,3, en línea discontinua, ambos con γ = 0,2. Con menos contactos el pico es cerca de cuatro veces más bajo y llega más de un mes después: la curva es más plana y más ancha." />
+
+Los contagios aún crecen, pero más despacio. Llegan a su pico con <Value of="distPeak" /> el día <Value of="distPeakDay" />, frente a <Value of="outbreakPeak" /> el día <Value of="outbreakPeakDay" />, y en total se infecta el <Value of="distInfected" /> de la población, frente al <Value of="vacc0Infected" />. Un pico más bajo y más tardío es lo que significa **aplanar la curva**: menos personas enfermas al mismo tiempo, y menos que necesitan atención a la vez.
+
+La reducción solo ayuda mientras dura. Cuando este brote termina, el <Value of="distSEnd" /> de la población sigue siendo susceptible, apenas por encima de $1/R_0 = 0{,}4$ para la $\beta = 0{,}5$ original. Si los contactos volvieran entonces a la normalidad, cada caso causaría de nuevo un poco más de un caso nuevo, y podría empezar una segunda ola pequeña.
+
+<KnowledgeCheck id="sir-flatten" />
+
+</ConceptSection>
+
+<ConceptSection title="El mismo R₀, más despacio">
+
+La lección 3 encontró que en $H$ solo aparece $R_0$, así que las curvas que recorre una epidemia en el plano dependen solo de $R_0$. En <Preset name="slow" />, las dos tasas se reducen a la mitad: $\beta = 0{,}25$ y $\gamma = 0{,}1$, una infección que dura 10 días en lugar de 5, y $R_0 = 2{,}5$ como antes.
+
+Escribe estas ecuaciones en un tiempo que corre a la mitad de velocidad, $\tau = t/2$:
+
+$$
+\frac{ds}{d\tau} = 2\dot s = -0{,}5\, s i , \qquad \frac{di}{d\tau} = 2\dot i = 0{,}5\, s i - 0{,}2\, i .
+$$
+
+Estas son las ecuaciones del ejemplo. Así que la epidemia más lenta sigue la misma curva en el plano, con el mismo pico, <Value of="slowPeak" />, y el mismo tamaño final, pero el día <Value of="slowPeakDay" /> en lugar del día <Value of="outbreakPeakDay" />: el doble de tarde.
+
+<KnowledgeCheck id="sir-same-r0" />
+
+</ConceptSection>
+
+<Summary>
+
+- Vacunar a una fracción $p \ge p_c = 1 - 1/R_0$ antes de un brote impide que empiece: cada caso causa entonces menos de un caso nuevo.
+- Por debajo de $p_c$, la vacunación aún baja y retrasa el pico y reduce la fracción infectada en total en más que la fracción vacunada.
+- Por encima de $p_c$, unos pocos casos aún causan una cadena corta de cerca de $i_0/(1 - R_0 s_0)$ casos en total.
+- Menos contactos bajan $\beta$ y $R_0$: un pico más bajo y más tardío y un tamaño final menor, mientras dure la reducción.
+- Solo $R_0$ da forma a las curvas en el plano. Cambiar $\beta$ y $\gamma$ por el mismo factor solo cambia la velocidad: el mismo pico y el mismo tamaño final, antes o después.
+
+</Summary>

@@ -39,6 +39,14 @@ import {
   response,
   swingSoFar,
   type DrivenParams,
+  finalSusceptible,
+  herdThreshold,
+  measureOutbreak,
+  reproductionNumber,
+  sir,
+  sirGrowthRate,
+  sirPeak,
+  type SirParams,
 } from "@phasorama/sims";
 import type { RunConfig } from "@phasorama/sim-core";
 
@@ -1143,6 +1151,207 @@ function resValues(decimal: "." | ","): UnitValues {
   return { text, numbers };
 }
 
+/** A run of one of the epidemic's presets, with the first start's s₀ moved if asked, and each start's outbreak measured. */
+export function sirRun(preset: string, params: Partial<SirParams> = {}, s0?: number) {
+  const p = sir.presets[preset]!;
+  const initial = s0 === undefined ? p.initial! : [[s0, p.initial![0]![1]!], ...p.initial!.slice(1)];
+  const config = parseRunConfig(sir, {
+    simId: sir.id,
+    simVersion: sir.version,
+    seed: 0,
+    ...p,
+    params: { ...sir.defaults, ...p.params, ...params },
+    initial,
+  });
+  const run = sir.simulate(config);
+  return { config, run, outbreaks: run.timeline.map((tl) => measureOutbreak(tl, config)) };
+}
+
+/**
+ * The epidemic unit's numbers. Shares of the population are printed as percentages, and numeric answers in
+ * percent are graded in percent. The rates, the peak formula, the final-size equation and the thresholds are
+ * worked by hand in the lessons; the peak days, the peaks and the shares infected the laboratory shows are
+ * measured on its runs, the way its results table measures them. Wrong answers that common mistakes give are
+ * named *Mistake*.
+ */
+function sirValues(decimal: "." | ","): UnitValues {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const pct = (x: number, digits = 1) => `${f(x * 100, digits)}${decimal === "," ? `${NBSP}%` : "%"}`;
+  const ex = sir.defaults;
+  const R0 = reproductionNumber(ex);
+  const R = (r0: number): SirParams => ({ beta: r0 * 0.2, gamma: 0.2 });
+  // "Nearly everyone susceptible": the formulas' limit i₀ → 0, s₀ → 1.
+  const fresh = (r0: number) => ({ peak: sirPeak(R(r0), 1 - 1e-12, 1e-12).i, infected: 1 - finalSusceptible(R(r0), 1 - 1e-12, 1e-12) });
+
+  // Lesson 1 and experiment 1: the outbreak, 0.1 % infectious at the start.
+  const outbreak = sirRun("outbreak");
+  const ob = outbreak.outbreaks[0]!;
+  const [s0, i0] = outbreak.config.initial[0]! as [number, number];
+  const sEnd = finalSusceptible(ex, s0, i0);
+  // Lesson 2: the early growth, and the day the infectious share first doubles, read off the frames (exact for
+  // exponential growth between two frames).
+  const lambda = sirGrowthRate(ex, s0);
+  const tl = outbreak.run.timeline[0]!;
+  const h = frameTime(outbreak.config, 1);
+  let doubled = Number.NaN;
+  for (let k = 0; k < outbreak.config.frames; k++)
+    if (tl[2 * k + 3]! >= 2 * i0) {
+      doubled = (k + Math.log((2 * i0) / tl[2 * k + 1]!) / Math.log(tl[2 * k + 3]! / tl[2 * k + 1]!)) * h;
+      break;
+    }
+  // Lesson 3: the final-size equation solved by repeating x ← s₀ exp(−R₀(s₀ + i₀ − x)) from x = 0.
+  const iterate: number[] = [0];
+  for (let n = 0; n < 4; n++) iterate.push(s0 * Math.exp(-R0 * (s0 + i0 - iterate[n]!)));
+  const pk = sirPeak(ex, s0, i0);
+  // Lesson 4 and experiments 3 to 6.
+  const vacc = sirRun("vaccination");
+  const [v0, v40, v65] = vacc.outbreaks as [ReturnType<typeof measureOutbreak>, ReturnType<typeof measureOutbreak>, ReturnType<typeof measureOutbreak>];
+  const s65 = vacc.config.initial[2]![0]!;
+  const dist = sirRun("distancing");
+  const slow = sirRun("slow");
+  const beta06 = sirRun("outbreak", { beta: 0.6 }).outbreaks[0]!;
+  const peaks = sirRun("peaks").outbreaks;
+  const s35 = sirRun("outbreak", {}, 0.35).outbreaks[0]!;
+  const s50 = sirRun("outbreak", {}, 0.5).outbreaks[0]!;
+
+  const numbers: Record<string, number> = {
+    // Lesson 1: the rates at (0.9, 0.05), and the check's at (0.6, 0.1), per day.
+    rateNew: ex.beta * 0.9 * 0.05,
+    rateRecover: ex.gamma * 0.05,
+    rateI: ex.beta * 0.9 * 0.05 - ex.gamma * 0.05,
+    rateCheck: ex.beta * 0.6 * 0.1 - ex.gamma * 0.1,
+    rateCheckNoRecoveryMistake: ex.beta * 0.6 * 0.1,
+    rateCheckPerCaseMistake: ex.beta * 0.6 - ex.gamma,
+    outbreakPeakDay: ob.peakTime,
+    outbreakPeak: ob.peakI,
+    outbreakInfected: ob.infected,
+    outbreakSEnd: sEnd,
+    // Lesson 2: R₀ of the check (β = 0.3, γ = 0.1), and the doubling times.
+    growth: lambda,
+    doubling: Math.LN2 / lambda,
+    doublingMeasured: doubled,
+    r0Check: 0.3 / 0.1,
+    r0CheckInvertedMistake: 0.1 / 0.3,
+    r0CheckDifferenceMistake: 0.3 - 0.1,
+    doublingCheck: Math.LN2 / (0.6 - 0.25),
+    doublingCheckEFoldMistake: 1 / (0.6 - 0.25),
+    doublingCheckNoRecoveryMistake: Math.LN2 / 0.6,
+    lowEffective: R0 * 0.35,
+    // Lesson 3: the peak, the overshoot and the final size, and the checks at R₀ = 2 (graded in percent).
+    peakFormula: pk.i,
+    peakRecovered: 1 - pk.s - pk.i,
+    iterate1: iterate[1]!,
+    iterate2: iterate[2]!,
+    iterate3: iterate[3]!,
+    iterate4: iterate[4]!,
+    overshoot: pk.s - sEnd,
+    peakCheck: 100 * fresh(2).peak,
+    peakCheckHerdMistake: 100 * (1 - 1 / 2),
+    peakCheckNoOneMistake: 100 * (1 - Math.log(2) / 2),
+    finalCheck: fresh(2).infected,
+    finalCheckS: 1 - fresh(2).infected,
+    // Lesson 4: vaccinating 0 %, 40 % and 65 %; fewer contacts; a longer infection; the check at R₀ = 4.
+    herd: herdThreshold(ex),
+    vacc40Peak: v40.peakI,
+    vacc40PeakDay: v40.peakTime,
+    vacc40Infected: v40.infected,
+    vacc65Effective: R0 * s65,
+    vacc65Infected: v65.infected,
+    vacc65Chain: i0 / (1 - R0 * s65),
+    vacc0Infected: v0.infected,
+    distR0: reproductionNumber(dist.config.params),
+    distPeak: dist.outbreaks[0]!.peakI,
+    distPeakDay: dist.outbreaks[0]!.peakTime,
+    distInfected: dist.outbreaks[0]!.infected,
+    distHerd: herdThreshold(dist.config.params),
+    distSEnd: finalSusceptible(dist.config.params, s0, i0),
+    slowPeak: slow.outbreaks[0]!.peakI,
+    slowPeakDay: slow.outbreaks[0]!.peakTime,
+    herdCheck: 100 * (1 - 1 / 4),
+    herdCheckInvertedMistake: 100 / 4,
+    // The laboratory.
+    beta06Peak: beta06.peakI,
+    beta06PeakDay: beta06.peakTime,
+    peaks2Peak: peaks[1]!.peakI,
+    peaks2PeakDay: peaks[1]!.peakTime,
+    peaks3Peak: peaks[2]!.peakI,
+    peaks3PeakDay: peaks[2]!.peakTime,
+    s35Infected: s35.infected,
+    s50Peak: s50.peakI,
+    s50PeakDay: s50.peakTime,
+    s50EndI: s50.end.i,
+    // The final assessment: β = 0.45, γ = 0.15, so R₀ = 3; halving β of the example gives R₀ = 1.25.
+    finalR0: 0.45 / 0.15,
+    finalR0InvertedMistake: 0.15 / 0.45,
+    finalHerd: 100 * (1 - 1 / 3),
+    finalHerdInvertedMistake: 100 / 3,
+    finalPeak: 100 * fresh(3).peak,
+    finalPeakHerdMistake: 100 * (1 - 1 / 3),
+    finalInfected3: fresh(3).infected,
+    halvedInfected: fresh(1.25).infected,
+  };
+  const text: Record<string, string> = {
+    rateNew: f(numbers.rateNew!, 4),
+    rateRecover: f(numbers.rateRecover!, 2),
+    rateI: f(numbers.rateI!, 4),
+    rateCheck: f(numbers.rateCheck!, 2),
+    outbreakPeakDay: f(ob.peakTime, 1),
+    outbreakPeak: pct(ob.peakI),
+    outbreakInfected: pct(ob.infected),
+    outbreakSEnd: pct(sEnd),
+    growth: f(lambda, 4),
+    doubling: f(numbers.doubling!, 2),
+    doublingMeasured: f(doubled, 2),
+    r0Check: f(3, 0),
+    doublingCheck: f(numbers.doublingCheck!, 2),
+    lowEffective: f(numbers.lowEffective!, 3),
+    peakFormula: pct(pk.i),
+    peakRecovered: pct(numbers.peakRecovered!),
+    iterate1: f(iterate[1]!, 4),
+    iterate2: f(iterate[2]!, 4),
+    iterate3: f(iterate[3]!, 4),
+    iterate4: f(iterate[4]!, 4),
+    sEndDigits: f(sEnd, 4),
+    overshoot: pct(numbers.overshoot!),
+    peakCheck: pct(fresh(2).peak),
+    finalCheck: pct(fresh(2).infected, 0),
+    finalCheckS: f(1 - fresh(2).infected, 3),
+    herd: pct(numbers.herd!, 0),
+    vacc40Peak: pct(v40.peakI),
+    vacc40PeakDay: f(v40.peakTime, 1),
+    vacc40Infected: pct(v40.infected, 0),
+    vacc65Effective: f(numbers.vacc65Effective!, 2),
+    vacc65Infected: pct(v65.infected, 2),
+    vacc65Chain: pct(numbers.vacc65Chain!, 2),
+    vacc0Infected: pct(v0.infected, 0),
+    distR0: f(numbers.distR0!, 1),
+    distPeak: pct(numbers.distPeak!),
+    distPeakDay: f(numbers.distPeakDay!, 1),
+    distInfected: pct(numbers.distInfected!, 0),
+    distHerd: pct(numbers.distHerd!, 0),
+    distSEnd: pct(numbers.distSEnd!),
+    slowPeak: pct(numbers.slowPeak!),
+    slowPeakDay: f(numbers.slowPeakDay!, 1),
+    herdCheck: pct(0.75, 0),
+    beta06Peak: pct(beta06.peakI),
+    beta06PeakDay: f(beta06.peakTime, 1),
+    peaks2Peak: pct(peaks[1]!.peakI),
+    peaks2PeakDay: f(peaks[1]!.peakTime, 1),
+    peaks3Peak: pct(peaks[2]!.peakI),
+    peaks3PeakDay: f(peaks[2]!.peakTime, 1),
+    s35Infected: pct(s35.infected, 2),
+    s50Peak: pct(s50.peakI),
+    s50PeakDay: f(s50.peakTime, 0),
+    s50EndI: pct(s50.end.i, 2),
+    finalR0: f(3, 0),
+    finalHerd: pct(2 / 3),
+    finalPeak: pct(fresh(3).peak),
+    finalInfected3: pct(fresh(3).infected, 0),
+    halvedInfected: pct(fresh(1.25).infected, 0),
+  };
+  return { text, numbers };
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -1152,4 +1361,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "van-der-pol": vdpValues,
   "lotka-volterra": lvValues,
   resonance: resValues,
+  sir: sirValues,
 };

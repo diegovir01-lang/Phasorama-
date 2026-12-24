@@ -1,0 +1,72 @@
+{/* The SIR model of an epidemic, lesson 6: synthesis and final assessment (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<Summary>
+
+**The unit on one page.**
+
+- Four assumptions, a fixed population, random mixing, recovery at a constant rate and immunity for good, give $\dot s = -\beta si$ and $\dot i = \beta si - \gamma i$, with $r = 1 - s - i$.
+- Every state lies in the triangle $s, i \ge 0$, $s + i \le 1$. The susceptible share only falls; the infectious share grows to the right of $s = 1/R_0$ and falls to the left of it.
+- At the start, $i$ grows as $e^{\lambda t}$, with $\lambda = \beta s_0 - \gamma = \gamma(R_0 s_0 - 1)$. An outbreak grows only if $R_0 s_0 > 1$: each case must cause more than one new case.
+- $H = s + i - \ln(s)/R_0$ is constant along every trajectory, so the curves in the plane depend only on $R_0$. From it come the peak, at $s = 1/R_0$, and the final-size equation.
+- An epidemic always leaves some people uninfected, and it overshoots: it ends well past the share $1 - 1/R_0$ at which it stopped growing.
+- Vaccinating at least $1 - 1/R_0$ beforehand prevents an outbreak; vaccinating less still shrinks it by more than the share vaccinated. Fewer contacts lower $R_0$ and flatten the curve while they last.
+
+</Summary>
+
+<KeyEquations>
+
+The model, and the reproduction number:
+
+$$
+\begin{gathered}
+\dot s = -\beta s i , \qquad \dot i = \beta s i - \gamma i , \\[6pt]
+R_0 = \frac{\beta}{\gamma} , \qquad \lambda = \beta s_0 - \gamma = \gamma\,(R_0 s_0 - 1) .
+\end{gathered}
+$$
+
+The conserved quantity, and the peak that follows from it:
+
+$$
+\begin{gathered}
+H = s + i - \frac{\ln s}{R_0} , \\[6pt]
+i_{\max} = s_0 + i_0 - \frac{1 + \ln(R_0 s_0)}{R_0} .
+\end{gathered}
+$$
+
+The final-size equation, and the herd immunity threshold:
+
+$$
+\begin{gathered}
+\ln\frac{s_\infty}{s_0} = -R_0\,(s_0 + i_0 - s_\infty) , \\[6pt]
+p_c = 1 - \frac{1}{R_0} .
+\end{gathered}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **An epidemic peaks when most people have been infected.** It peaks when the susceptible share falls to $1/R_0$; in the example, with <Value of="herd" /> infected so far and many more infections to come.
+- **An epidemic ends when everyone has been infected.** It ends when the infectious people run out. Some people always escape: $s_\infty > 0$.
+- **Reaching the herd immunity threshold stops the infections.** Reaching it by infection only stops the growth. The people infectious at that moment keep infecting others, and the epidemic overshoots.
+- **$R_0$ says how fast an outbreak grows.** It says how many cases each case causes. The speed is $\lambda = \gamma(R_0 s_0 - 1)$, which also depends on how long an infection lasts.
+- **Vaccinating below the threshold is wasted.** It still lowers and delays the peak and cuts the share infected in all, by more than the share vaccinated.
+- **Halving the contacts halves the number infected.** The final size depends on $R_0$ through the final-size equation, not in proportion. Halving $\beta$ in the example takes the share infected in all from about <Value of="vacc0Infected" /> to about <Value of="halvedInfected" />.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+Adding a compartment for people infected but not yet infectious gives the SEIR model, with the same threshold and a slower start. Adding births and fading immunity gives a steady level of infection instead of a single wave: an equilibrium inside the triangle, often a stable spiral, as the linearization of the equilibria unit can show, with waves that die down around it. In a small population, chance decides whether a few cases grow at all, which needs a model with random events. And the term $\beta s i$, a rate proportional to how often two groups meet, is the one the predator–prey unit started from.
+
+<NextUnits />
+
+</ConceptSection>

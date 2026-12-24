@@ -1,0 +1,120 @@
+{/* The SIR model of an epidemic, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The start of an outbreak">
+
+At the start of an outbreak nearly everyone is susceptible, $s \approx s_0$, and $s$ hardly changes while $i$ is small, because $\dot s = -\beta si$ is small too. Holding $s$ at $s_0$, the equation for $i$ becomes linear:
+
+$$
+\dot i \approx (\beta s_0 - \gamma)\, i = \lambda i , \qquad \lambda = \beta s_0 - \gamma .
+$$
+
+Its solution is $i(t) = i_0\, e^{\lambda t}$. The infectious share grows exponentially if $\lambda > 0$ and dies out exponentially if $\lambda < 0$. While it grows, it doubles in the same time over and over, the time $t_2$ in which $e^{\lambda t_2} = 2$:
+
+$$
+t_2 = \frac{\ln 2}{\lambda} .
+$$
+
+This is the linearization of lesson 1's equations at the equilibrium $(s_0, 0)$. Its Jacobian has the eigenvalue $0$, along the bottom edge, where every point is an equilibrium, and the eigenvalue $\lambda$, which decides whether a few infectious people grow in number or vanish.
+
+<WorkedExample title="Doubling in the example">
+
+1. With $\beta = 0.5$, $\gamma = 0.2$ and $s_0 = 0.999$: $\lambda = 0.5 \cdot 0.999 - 0.2 =$ <Value of="growth" /> per day.
+2. The doubling time is $t_2 = \ln 2/\lambda =$ <Value of="doubling" /> days.
+3. In the simulation, the infectious share of the first start reaches twice its start, $i = 0.002$, on day <Value of="doublingMeasured" />. The small difference comes from the susceptible share, which is already falling a little.
+
+</WorkedExample>
+
+<Figure id="early-growth" caption="The infectious share of the example during its first 30 days, on a logarithmic scale, so that exponential growth is a straight line. The blue curve, measured on the simulation, follows the dashed ink line i₀ exp(λt) for about ten days, doubling every 2.3 days, then bends away from it as the susceptible share runs down and the growth slows." />
+
+<KnowledgeCheck id="sir-doubling" />
+
+</ConceptSection>
+
+<MathematicalDerivation title="R₀, the cases each case causes">
+
+<Steps>
+
+<Step n={1} title="One infectious person, one day">
+
+Among susceptible people, one infectious person infects $\beta$ others per day. With only a share $s_0$ of the population susceptible, the same contacts infect $\beta s_0$ per day: the rest reach people who are already infectious or immune.
+
+</Step>
+
+<Step n={2} title="Over a whole infection">
+
+Over an infection, which lasts $1/\gamma$ days on average, one infectious person infects $\beta s_0 / \gamma$ others:
+
+$$
+\frac{\beta s_0}{\gamma} = R_0\, s_0 , \qquad R_0 = \frac{\beta}{\gamma} .
+$$
+
+</Step>
+
+<Step n={3} title="The threshold">
+
+Written with $R_0$, the growth rate is $\lambda = \beta s_0 - \gamma = \gamma\,(R_0 s_0 - 1)$, which gives the threshold:
+
+$$
+\hl{\lambda > 0 \iff R_0\, s_0 > 1} .
+$$
+
+An outbreak grows only if each case causes more than one new case. In the example, $R_0 = 0.5/0.2 = 2.5$.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<ConceptSection title="The basic reproduction number">
+
+<Definition term="Basic reproduction number">
+
+The **basic reproduction number** $R_0 = \beta/\gamma$ is the average number of people one infectious person infects over a whole infection, when everyone else is susceptible. It is a rate times a time: infections per day, times days infectious.
+
+</Definition>
+
+<KnowledgeCheck id="sir-r0" />
+
+$R_0$ has no units, and it does not say how fast an outbreak grows: that is $\lambda$, which also depends on how long an infection lasts. Two diseases with the same $R_0$, one infectious for twice as long as the other, grow at different speeds, and lesson 4 shows what else they share.
+
+</ConceptSection>
+
+<ConceptSection title="Below the threshold">
+
+If $R_0 s_0 < 1$, each case causes less than one new case on average, and the chain of infections dies out. It does not die at once: every case still infects a few people, and each generation of cases is smaller than the one before. Lesson 4 adds up how many that makes.
+
+Suppose that 65% of the population is immune, from an earlier outbreak, so that 35% is susceptible: $R_0 s_0 = 2.5 \cdot 0.35 =$ <Value of="lowEffective" />. However many infectious people arrive, there is no outbreak.
+
+<KnowledgeCheck id="sir-threshold" />
+
+</ConceptSection>
+
+<ConceptSection title="The reproduction number as the epidemic goes on">
+
+The same argument holds at any moment, with the susceptible share $s(t)$ in place of $s_0$. One case then causes $R_0\, s(t)$ new cases, the **effective reproduction number**, and
+
+$$
+\dot i = \gamma\,\big(R_0\, s(t) - 1\big)\, i .
+$$
+
+The infections grow while the effective reproduction number is above 1 and fall once it is below 1. It only falls, because $s$ only falls. The peak of lesson 1, at $s = \gamma/\beta = 1/R_0$, is the moment it crosses 1.
+
+<KeyIdea>
+
+$R_0 s$ is the number of cases each case causes now. The outbreak grows while it is above 1, peaks when it reaches 1, and fades once the susceptible people are too few to keep it above 1.
+
+</KeyIdea>
+
+<KnowledgeCheck id="sir-effective" />
+
+</ConceptSection>
+
+<Summary>
+
+- At the start, with $s \approx s_0$, the infectious share grows as $i_0 e^{\lambda t}$, with $\lambda = \beta s_0 - \gamma$, and doubles every $\ln 2/\lambda$.
+- $R_0 = \beta/\gamma$ is the number of cases one case causes when everyone is susceptible; with a share $s_0$ susceptible, each case causes $R_0 s_0$.
+- An outbreak grows only if $R_0 s_0 > 1$. Below that, the chain of infections dies out.
+- As the epidemic goes on, each case causes $R_0 s(t)$ new cases. The peak is where $R_0 s = 1$.
+
+</Summary>

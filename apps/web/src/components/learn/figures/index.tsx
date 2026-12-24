@@ -6,6 +6,7 @@ import { LORENZ_FIGURES } from "./lorenz";
 import { LV_FIGURES } from "./lv";
 import { PENDULUM_FIGURES } from "./pendulum";
 import { RESONANCE_FIGURES } from "./resonance";
+import { SIR_FIGURES } from "./sir";
 import { TAYLOR_FIGURES } from "./taylor";
 import { VDP_FIGURES } from "./vdp";
 
@@ -24,6 +25,7 @@ export const FIGURES: Record<(typeof FIGURE_IDS)[number], (props: FigureProps) =
   ...VDP_FIGURES,
   ...LV_FIGURES,
   ...RESONANCE_FIGURES,
+  ...SIR_FIGURES,
 };
 
 /**

@@ -1,0 +1,79 @@
+{/* The SIR model of an epidemic, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The herd immunity threshold">
+
+Vaccinate a share $p$ of the population before an outbreak arrives. Vaccinated people go straight to the recovered compartment, so $s_0 = 1 - p$. By lesson 2 there is no outbreak when $R_0 s_0 \le 1$, that is, when
+
+$$
+p \ge p_c = 1 - \frac{1}{R_0} .
+$$
+
+In the example, $p_c = 1 - 1/2.5 =$ <Value of="herd" />. It is the share that lesson 3 found already infected at the peak. Reached by vaccination, it keeps the epidemic from starting; reached by infection, it only stops the growth, and the overshoot follows.
+
+<Definition term="Herd immunity threshold">
+
+The **herd immunity threshold** $p_c = 1 - 1/R_0$ is the immune share of a population above which each case causes less than one new case, so that an infection arriving from outside cannot start an outbreak. It protects the susceptible people too, because the chains of infection that would reach them die out.
+
+</Definition>
+
+<KnowledgeCheck id="sir-herd" />
+
+</ConceptSection>
+
+<ConceptSection title="Below the threshold, still worth it">
+
+Vaccinating less than $p_c$ does not prevent an outbreak, but it shrinks it more than in proportion. With 40% vaccinated, $s_0 = 0.599$ and $R_0 s_0 = 2.5 \cdot 0.599 \approx 1.5$: the infections still grow. They peak at <Value of="vacc40Peak" /> on day <Value of="vacc40PeakDay" />, against <Value of="outbreakPeak" /> on day <Value of="outbreakPeakDay" /> with nobody vaccinated, and <Value of="vacc40Infected" /> of the population is infected in all, against <Value of="vacc0Infected" />.
+
+<Figure id="vaccination-curves" caption="The infectious share of the example over 150 days with 0%, 40% and 65% of the population vaccinated beforehand, each with 0.1% infectious at the start. With nobody vaccinated the peak is high and early; with 40% it is a sixth as high and about four weeks later; with 65%, above the threshold of 60%, the infections only fall." />
+
+With 65% vaccinated, above the threshold, $R_0 s_0 =$ <Value of="vacc65Effective" />. The infections fall from the start, but not to nothing at once. Each case still causes <Value of="vacc65Effective" /> new cases on average, each of those causes as many again, and so on, so the cases add up as a geometric series:
+
+$$
+i_0 \left(1 + R_0 s_0 + (R_0 s_0)^2 + \cdots\right) = \frac{i_0}{1 - R_0 s_0} .
+$$
+
+With $i_0 = 0.001$, that is <Value of="vacc65Chain" /> of the population. The simulation, in which $s$ also falls a little, measures <Value of="vacc65Infected" />: the outbreak dies out after a few generations of cases.
+
+<KnowledgeCheck id="sir-vaccinate" />
+
+</ConceptSection>
+
+<ConceptSection title="Fewer contacts">
+
+The transmission rate $\beta$ is the number of contacts a person has per day times the chance that a contact passes the infection on. Fewer contacts, or safer ones, lower $\beta$, and with it $R_0 = \beta/\gamma$. In <Preset name="distancing" />, $\beta$ drops from 0.5 to $\beta = 0.3$, with $\gamma = 0.2$ as before: $R_0 =$ <Value of="distR0" />.
+
+<Figure id="fewer-contacts" caption="The infectious share over 200 days for the example, β = 0.5, solid, and with fewer contacts, β = 0.3, dashed, both with γ = 0.2. With fewer contacts the peak is about a quarter as high and comes more than a month later: the curve is flatter and wider." />
+
+The infections still grow, but more slowly. They peak at <Value of="distPeak" /> on day <Value of="distPeakDay" />, against <Value of="outbreakPeak" /> on day <Value of="outbreakPeakDay" />, and <Value of="distInfected" /> of the population is infected in all, against <Value of="vacc0Infected" />. A lower and later peak is what **flattening the curve** means: fewer people are ill at the same time, and fewer need care at once.
+
+The cut helps only while it lasts. When this outbreak ends, <Value of="distSEnd" /> of the population is still susceptible, just above $1/R_0 = 0.4$ for the original $\beta = 0.5$. If contacts went back to normal then, each case would again cause slightly more than one new case, and a small second wave could start.
+
+<KnowledgeCheck id="sir-flatten" />
+
+</ConceptSection>
+
+<ConceptSection title="The same R₀, more slowly">
+
+Lesson 3 found that only $R_0$ appears in $H$, so the curves an epidemic traces in the plane depend only on $R_0$. In <Preset name="slow" />, both rates are halved: $\beta = 0.25$ and $\gamma = 0.1$, an infection that lasts 10 days instead of 5, and $R_0 = 2.5$ as before.
+
+Write these equations in a time that runs at half speed, $\tau = t/2$:
+
+$$
+\frac{ds}{d\tau} = 2\dot s = -0.5\, s i , \qquad \frac{di}{d\tau} = 2\dot i = 0.5\, s i - 0.2\, i .
+$$
+
+These are the example's equations. So the slower epidemic follows the same curve in the plane, with the same peak, <Value of="slowPeak" />, and the same final size, but on day <Value of="slowPeakDay" /> instead of day <Value of="outbreakPeakDay" />: twice as late.
+
+<KnowledgeCheck id="sir-same-r0" />
+
+</ConceptSection>
+
+<Summary>
+
+- Vaccinating a share $p \ge p_c = 1 - 1/R_0$ before an outbreak keeps it from starting: each case then causes less than one new case.
+- Below $p_c$, vaccination still lowers and delays the peak and cuts the share infected in all by more than the share vaccinated.
+- Above $p_c$, a few cases still cause a short chain of about $i_0/(1 - R_0 s_0)$ cases in all.
+- Fewer contacts lower $\beta$ and $R_0$: a lower, later peak and a smaller final size, for as long as the cut lasts.
+- Only $R_0$ shapes the curves in the plane. Changing $\beta$ and $\gamma$ by the same factor changes only the speed: the same peak and final size, sooner or later.
+
+</Summary>

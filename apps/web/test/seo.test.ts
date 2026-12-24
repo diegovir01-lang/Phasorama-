@@ -34,7 +34,8 @@ describe("search engines", () => {
     // A course with an available unit has its own page; one with only planned units has none.
     expect(urls).toContain("https://www.phasorama.site/en/learn/biophysics-and-mathematical-biology/species-interactions");
     expect(urls).toContain("https://www.phasorama.site/en/learn/biophysics-and-mathematical-biology/species-interactions/predator-and-prey-the-lotka-volterra-model");
-    expect(urls.some((u) => u.includes("/learn/biophysics-and-mathematical-biology/epidemiological-models"))).toBe(false);
+    expect(urls).toContain("https://www.phasorama.site/en/learn/biophysics-and-mathematical-biology/epidemiological-models/the-sir-model-of-an-epidemic");
+    expect(urls.some((u) => u.includes("/learn/biophysics-and-mathematical-biology/mathematical-ecology"))).toBe(false);
     for (const e of entries) {
       const langs = e.alternates!.languages!;
       expect(Object.values(langs)).toContain(e.url);

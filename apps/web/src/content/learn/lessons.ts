@@ -178,4 +178,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/resonance/06-synthesis.es.mdx"),
     },
   },
+  sir: {
+    model: {
+      en: () => import("../../../../../content/learn/sir/01-model.en.mdx"),
+      es: () => import("../../../../../content/learn/sir/01-model.es.mdx"),
+    },
+    threshold: {
+      en: () => import("../../../../../content/learn/sir/02-threshold.en.mdx"),
+      es: () => import("../../../../../content/learn/sir/02-threshold.es.mdx"),
+    },
+    "final-size": {
+      en: () => import("../../../../../content/learn/sir/03-final-size.en.mdx"),
+      es: () => import("../../../../../content/learn/sir/03-final-size.es.mdx"),
+    },
+    control: {
+      en: () => import("../../../../../content/learn/sir/04-control.en.mdx"),
+      es: () => import("../../../../../content/learn/sir/04-control.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/sir/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/sir/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/sir/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/sir/06-synthesis.es.mdx"),
+    },
+  },
 };

@@ -60,7 +60,7 @@ sin θ, and the pendulum's phase plane leads into chaos and the Lorenz attractor
 | 6 | **Driven damped oscillator and resonance** (`driven-oscillator`) | Physics | Resonance curve, phase lag, Q factor, transients vs steady state | Steady-state amplitude F₀/m / √((ω₀² − ω²)² + (γω)²) and phase analytic; transient closed form; energy balance |
 | 7 | **Matrices as transformations** (`linear-maps`) | Mathematics (linear algebra) | The grid and unit circle morph from I to A; the determinant is the area; eigenvectors stay on their own line. Prepares #4. | Eigenpairs and determinant vs NumPy; exact endpoints of the morph |
 | 8 | **Riemann sums and numerical integration** (`riemann`) | Mathematics (integrals) | Left, right, midpoint, trapezoid and Simpson rules, with an error-vs-n log-log plot; physics link: work from a variable force | Exact integrals from SymPy; measured convergence slopes 1, 2, 2, 4 |
-| stretch | **SIR epidemic model** (`sir`) | Dynamical systems / biology | R₀, herd-immunity threshold, final size | Final-size relation ln s∞ = R₀(s∞ − 1) (for s₀ ≈ 1); conservation S + I + R = 1 |
+| stretch | **SIR epidemic model** (`sir`), done (ADR-038) | Dynamical systems / biology | R₀, herd-immunity threshold, final size | Final-size relation ln s∞ = R₀(s∞ − 1) (for s₀ ≈ 1); conservation S + I + R = 1; H = s + i − ln(s)/R₀ conserved; peaks by SciPy event detection, confirmed with Radau |
 
 Balance after Phase 2: 3 mathematics (Taylor, linear maps, Riemann), 2 physics (pendulum, driven oscillator),
 3 dynamical systems (Lorenz, linear 2D, Lotka–Volterra), plus SIR if time allows.

@@ -1,0 +1,137 @@
+{/* The SIR model of an epidemic, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The phase plane is on the left, or on top on a narrow screen: the susceptible share $s$ across, the infectious share $i$ up, the direction field in gray inside the triangle of possible states, the dashed line $s = 1/R_0$ where every outbreak peaks, and one curve for each start. A hollow marker on the bottom edge shows where each start will end, from the final-size equation. Beside the plane, or below it, the shares of the first start are plotted against time: $s$ solid, $i$ dashed and $r$ dotted. The strip at the top gives the time in days. The sliders set $\beta$ and $\gamma$, and the first start, $s_0$ and $i_0$, in percent. The layers menu hides the field, the threshold line and its markers, or the plot against time.
+
+Under the controls, the **results** table puts the theory of lessons 1 to 4 beside what the run measures, for the first start: $R_0$ and the days an infection lasts; $R_0 s_0$, and the doubling time at the start; the peak from its formula beside the peak measured on the run, with its day; the share infected in all from the final-size equation beside the share infected by the end of the run; and the herd immunity threshold beside the share immune at the start.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="An outbreak" preset="outbreak">
+
+The example, $\beta = 0.5$ and $\gamma = 0.2$, with 0.1% of the population infectious at the start: $s_0 = 0.999$, $i_0 = 0.001$. Predict first.
+
+<KnowledgeCheck id="lab-sir-peak" />
+
+<Reveal after="lab-sir-peak">
+
+- **Observe.** The infectious share peaks on day <Value of="outbreakPeakDay" />, at <Value of="outbreakPeak" />, as its curve crosses the dashed line $s = 0.4$. The table's peak from the formula and the peak measured on the run agree.
+- **Then.** Set $\beta = 0.6$: $R_0 = 3$, and the dashed line moves left to $s = 1/3$. The peak is higher, <Value of="beta06Peak" />, and earlier, on day <Value of="beta06PeakDay" />.
+- **Explain.** $\dot i = i\,(\beta s - \gamma)$ changes sign where $s = \gamma/\beta = 1/R_0$, whatever the start. A larger $R_0$ moves that line left, so more people must be infected before the growth stops.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Three starts, one line" preset="peaks">
+
+The example with three starts: $(0.999, 0.001)$, $(0.9, 0.1)$ and $(0.7, 0.3)$, with no one immune in any of them. Predict first.
+
+<KnowledgeCheck id="lab-sir-starts" />
+
+<Reveal after="lab-sir-starts">
+
+- **Observe.** All three curves peak on the dashed line $s = 0.4$. The first peaks at <Value of="outbreakPeak" /> on day <Value of="outbreakPeakDay" />, the second at <Value of="peaks2Peak" /> on day <Value of="peaks2PeakDay" />, the third at <Value of="peaks3Peak" /> on day <Value of="peaks3PeakDay" />.
+- **Explain.** Where the peak happens depends only on $R_0$, not on the start. How high it is depends on $H$: with $s_0 + i_0 = 1$, the peak $1 - (1 + \ln(R_0 s_0))/R_0$ is higher the smaller $s_0$ is, because the start is already closer to the line.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Below the threshold" preset="outbreak" start={{ s0: 35 }}>
+
+The example, but with only 35% of the population susceptible and the rest immune: $s_0 = 0.35$, $i_0 = 0.001$. Predict first.
+
+<KnowledgeCheck id="lab-sir-below" />
+
+<Reveal after="lab-sir-below">
+
+- **Observe.** The infectious share falls from the start, and the table finds no peak. $R_0 s_0 =$ <Value of="lowEffective" />, below 1, and <Value of="s35Infected" /> of the population is infected in all.
+- **Then.** Set $s_0$ to 50%: now $R_0 s_0 = 1.25$, and a small, slow outbreak peaks at <Value of="s50Peak" /> on day <Value of="s50PeakDay" />. When the run ends, on day 120, <Value of="s50EndI" /> is still infectious.
+- **Explain.** Below $R_0 s_0 = 1$ each case causes less than one new case, and the chain dies out. Just above 1, the early growth rate $\lambda = \gamma(R_0 s_0 - 1)$ is small, so the outbreak is slow and its peak low.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Vaccination" preset="vaccination">
+
+The example with 0%, 40% and 65% of the population vaccinated beforehand, each with 0.1% infectious at the start: $(0.999, 0.001)$, $(0.599, 0.001)$ and $(0.349, 0.001)$. The herd immunity threshold is 60%. Predict first.
+
+<KnowledgeCheck id="lab-sir-vaccination" />
+
+<Reveal after="lab-sir-vaccination">
+
+- **Observe.** The start with nobody vaccinated peaks at <Value of="outbreakPeak" />. With 40% vaccinated the curve rises much less, to <Value of="vacc40Peak" /> on day <Value of="vacc40PeakDay" />; with 65% it only falls. The hollow markers on the bottom edge show where each ends: <Value of="vacc0Infected" />, <Value of="vacc40Infected" /> and <Value of="vacc65Infected" /> of the population infected in all.
+- **Explain.** Vaccination moves the start to the left in the plane, closer to the line $s = 1/R_0$ where growth stops. Below the threshold it still shrinks the outbreak by more than the share vaccinated; above it, the start is already left of the line.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Fewer contacts" preset="distancing">
+
+Fewer contacts: $\beta = 0.3$ instead of 0.5, with $\gamma = 0.2$ as before, so $R_0 = 1.5$. One start, $(0.999, 0.001)$. Predict first.
+
+<KnowledgeCheck id="lab-sir-contacts" />
+
+<Reveal after="lab-sir-contacts">
+
+- **Observe.** The peak is lower and later, <Value of="distPeak" /> on day <Value of="distPeakDay" />, and <Value of="distInfected" /> of the population is infected in all. The dashed line is now at $s = 1/1.5 \approx 0.67$.
+- **Then.** Set $\beta = 0.2$: $R_0 = 1$, and the infections no longer grow at all.
+- **Explain.** A smaller $\beta$ lowers both the early growth rate $\beta s_0 - \gamma$ and $R_0$: the outbreak grows more slowly, stops growing sooner, at $s = 1/R_0$, and overshoots less.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="A longer infection" preset="slow">
+
+Both rates halved: $\beta = 0.25$ and $\gamma = 0.1$, so an infection lasts 10 days and $R_0 = 2.5$, as in the example. One start, $(0.999, 0.001)$. Predict first.
+
+<KnowledgeCheck id="lab-sir-slow" />
+
+<Reveal after="lab-sir-slow">
+
+- **Observe.** The curve in the plane is the example's, and the peak is the same, <Value of="slowPeak" />, but it comes on day <Value of="slowPeakDay" />, twice as late as the example's day <Value of="outbreakPeakDay" />. The share infected in all is the same too.
+- **Explain.** Halving both rates is the same as running the example's clock at half speed. The curves in the plane depend only on $R_0$; how fast they are followed depends on $\beta$ and $\gamma$ themselves.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>
+
+<Assumptions>
+
+What this laboratory leaves out:
+
+- The model treats the population as large and well mixed, with shares that change smoothly. In a real outbreak, a few cases can die out by chance before growing, and contacts follow households, schools and workplaces, not random meetings.
+- An infection here ends at a constant rate, so some people stay infectious far longer than the average. Real infections have a latent period and a more regular length; models with more compartments, such as SEIR, include them.
+- Immunity lasts for good and nobody is born or dies. Over years, births and fading immunity bring new susceptible people, and an infection can settle into a steady level instead of ending.
+- The example's rates are chosen to make the arithmetic clear, not measured on any disease.
+- The equations are solved in fixed steps of 0.05 days with the fourth-order Runge–Kutta method. The peak is found between frames with an interpolation that uses the equations themselves.
+
+</Assumptions>
+
+<Checks>
+
+## How we tested this
+
+These checks run automatically on every change to this simulation, and we publish a change only when it passes all of them.
+
+- The simulation matches an independent, high-accuracy solver (SciPy's DOP853 at a tolerance of $10^{-12}$) on the same equations to within $10^{-9}$.
+- For nine outbreaks, the peak's day and height measured on the simulation match the ones SciPy locates directly, checked with a second solver (Radau), to within one part in ten million. For two more starts below the threshold, both find no peak.
+- The peak height and the final size from lesson 3's formulas match SciPy's for every start, to within one part in a hundred million.
+- Along every run, $H = s + i - \ln(s)/R_0$ stays constant to within $10^{-9}$, the shares stay inside the triangle, and $s$ never rises.
+- Halving $\beta$ and $\gamma$ together doubles the day of the peak and keeps its height, to within one part in a million.
+- The same settings always draw the same frames: a fingerprint of every preset is stored and compared.
+
+</Checks>
