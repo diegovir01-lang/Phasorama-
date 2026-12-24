@@ -12,6 +12,7 @@ import { Shell } from "@/components/Shell";
 import { LESSONS } from "@/content/learn/lessons";
 import { UNIT_VALUES } from "@/content/learn/values";
 import { hrefs, lessonBySlug, lessonPath, neighbors, staticParams, unitPath } from "@/lib/learn/catalog";
+import { FONT_HOLD_SCRIPT } from "@/lib/learn/font-hold";
 import { KATEX_FONT_DIR, KATEX_PRELOAD_FONTS } from "@/lib/learn/katex-fonts";
 import type { Locale } from "@/lib/learn/model";
 import { lessonLinks, localeOf, otherLocale, pageMetadata } from "@/lib/learn/pages";
@@ -95,7 +96,9 @@ export default async function LessonPage({ params }: { params: Params }) {
             <h1 className="mt-2 font-display text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{lesson.title[locale]}</h1>
             <p className="mt-4 text-lg leading-relaxed">{lesson.summary[locale]}</p>
           </header>
-          <div className="lesson">
+          {/* Keeps the body hidden while its fonts are still loading, at most 2 s, so that it never rewraps (font-hold.ts). */}
+          <script dangerouslySetInnerHTML={{ __html: FONT_HOLD_SCRIPT }} />
+          <div className="lesson" data-font-hold="">
             <Content components={components} />
           </div>
           <LessonNav unit={unit.id} lesson={lesson.id} previous={link(previous)} next={link(next)} unitHref={unitPath(locale, found)} unitTitle={unit.title[locale]} />

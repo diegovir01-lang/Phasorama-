@@ -659,6 +659,48 @@ pendulum (small oscillations, ω₀) and linear systems in the plane (the damped
 - The unit points ahead to coupled oscillators, Van der Pol and waves on a string; the planned ones show as
   planned.
 
+## ADR-037 · Lessons wait for their fonts instead of moving when they arrive · accepted (your instruction) · 2026-12-24
+
+**Context.** Checked on the live site after publishing the resonance unit: on a first visit some lessons still
+moved once while loading, by up to 0.12 on a phone ("El pico de resonancia"), around Google's 0.1 limit for a good
+page. Holding back one font at a time, and emulating a slow mobile connection (1.6 Mbit/s, 150 ms), showed the
+cause: a font that arrives after the page is first drawn. Until then the text is laid out in the metric-matched
+fallbacks (ADR-033), and a paragraph whose lines break differently rewraps when the font comes, moving everything
+under it. It is not only KaTeX's fonts: the body text's Atkinson Hyperlegible, arriving late, moved the same page
+by 0.25. Fallbacks match the average width, not each letter, so they cannot remove this.
+
+**Decision.** The lesson's body waits for its fonts. A small inline script, run where the body starts
+(`src/lib/learn/font-hold.ts`), hides the body while KaTeX_Main, KaTeX_Math or Atkinson Hyperlegible (regular and
+bold) is still loading, and shows it as soon as they all are, or 2 s after the page was requested, whichever comes
+first. The breadcrumbs, title and summary are drawn as before. Hidden content is not counted as moving, and content
+that appears is not a shift. The script hides by adding a style element to the head, not by touching an element
+React renders, so hydration is unaffected. It only waits for fonts the page already preloads, so it adds no
+download. Without JavaScript, or without the browser's font-loading API, nothing is hidden. A lesson reached by a
+link inside the site does not run it (by then the fonts are loaded).
+
+**Measured** (seven lessons, 390 px, the same build with and without the script):
+
+| Condition | Before | After |
+|---|---|---|
+| Slow mobile connection, worst page | 0.099 | 0.006 |
+| KaTeX's italic font held back 1.5 s, "El pico de resonancia" | 0.114 | 0.001 |
+| Atkinson held back 1.5 s, same page | 0.248 | 0.006 |
+| Fast connection | ≤ 0.002 | ≤ 0.002 |
+
+The cost: on the slow connection the body appears 0.6 to 0.7 s after the title (at 1.4 to 1.9 s), when before it
+appeared with the title but with its equations blank, and then moved. On a fast connection the fonts are there
+before the first paint and nothing waits.
+
+**Rejected after measuring.**
+- *Carrying KaTeX's fonts inside the stylesheet* (data URLs, about 65 kB): the browser decodes them a frame after
+  the first paint, so every load, even a fast one, moved by 0.07.
+- *`font-display: optional`*: the math kept its fonts on the slow connection but the page moved more (0.28).
+
+**Consequences.**
+- `test/font-hold.test.ts` runs the script against a stand-in browser: it hides only while a font is missing,
+  shows the body when they load, when one fails and at the limit, and waits only for faces the pages preload.
+- If a font takes longer than 2 s, the body is shown in the fallback and can still move once, as before.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |
