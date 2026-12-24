@@ -757,6 +757,32 @@ with publishing ADR-037. The choice was mine. I chose the SIR model: it is the s
 - Pro gains a unit; the free path is unchanged.
 - The unit points ahead to the logistic map and to equilibria and linearization, both still planned.
 
+## ADR-039 · Every laboratory shows the equation it integrates · accepted (your instruction) · 2026-12-24
+
+**Context.** Your instruction (2026-12-24): "En los laboratorios siempre pon la ecuación para que se sepa
+exactamente qué parámetros se están variando." Until now a laboratory named its controls (β, γ, s₀…) but the
+equation they enter lived only in the lessons.
+
+**Decision.**
+- **Above every laboratory's player**, a block "The equation" / "La ecuación" sets, on the server with strict
+  KaTeX, the equation the simulation integrates and the start it uses. What the controls change (each schema
+  parameter and each value of the first start) is marked in the theme's primary color and underlined, so the mark
+  follows dark mode and does not rest on color alone; under it, a legend repeats the controls' own labels, grouped
+  as in the panel (Parameters, Starting state). A note covers what TeX cannot show: in predator and prey, the factor
+  1 − x/K exists only with logistic growth.
+- **One source.** `src/content/learn/lab-equations.ts` holds the TeX of the eight simulations, written from each
+  model's code (for example the pendulum's θ̈ = −(g/L) sin θ − γθ̇, Lorenz's start B = A + (10ⁿ, 0, 0)).
+  `lab-equations.test.ts` checks that each simulation has one, that its marked symbols are exactly the schema's
+  parameters and the start controls, nothing more or less, and that it sets without errors. A new simulation
+  cannot reach a laboratory without its equation.
+- **Long equations are split into lines** so that none scrolls sideways at 390 px.
+- **The results table** keeps two fifths of each row for its label, and never breaks a line next to =, −, +, × or
+  ·, so formulas such as "R₀ = β/γ" or "1 − s₀ − i₀" stay whole. Lorenz's start controls now say which start they
+  move ("x₀ del inicio A").
+
+**Consequences.** The laboratory is readable on its own: the reader sees which equation runs and which of its
+symbols each control moves. Adding a simulation now also means writing its equation, which the tests require.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

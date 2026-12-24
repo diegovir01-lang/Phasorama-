@@ -177,9 +177,9 @@
         "separation": "n: start B is 10ⁿ from start A"
       },
       "initial": {
-        "x0": "x₀",
-        "y0": "y₀",
-        "z0": "z₀"
+        "x0": "x₀, start A",
+        "y0": "y₀, start A",
+        "z0": "z₀, start A"
       },
       "canvas": {
         "startA": "start A",
@@ -285,7 +285,8 @@
         "vRises": "rises",
         "noV": "no equilibrium where both live",
         "tooShort": "the run ({duration}) is too short for two prey maxima"
-      }
+      },
+      "equationNote": "With unlimited growth the factor 1 − x/K is absent: without predators the prey grow as αx."
     },
     "pendulum": {
       "title": "Pendulum lab",
@@ -694,7 +695,11 @@
         "waiting": "What to look for, and why it happens, opens when you answer the prediction. You can also open it now.",
         "opened": "The observation and the explanation of this experiment are now shown, after the button that loads it."
       },
-      "step": "Step {n}"
+      "step": "Step {n}",
+      "equation": {
+        "title": "The equation",
+        "lead": "In color and underlined: what the controls under the simulation change."
+      }
     },
     "progressPage": {
       "title": "Your progress",

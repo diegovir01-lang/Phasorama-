@@ -141,6 +141,15 @@ body {
   border-radius: 3px;
 }
 
+/* A laboratory's equation (components/learn/LabEquation.tsx): what the controls change, marked by \p{…} as a
+   \textcolor, in the theme's primary color and underlined, so the mark follows dark mode and is not color alone. */
+.lab-equation .katex-html [style*="color:blue"] {
+  color: var(--primary) !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+
 /* Question texts rendered to HTML on the server (lib/learn/render.ts): paragraphs need their own spacing. */
 .lesson-html p + p {
   margin-top: 0.75rem;

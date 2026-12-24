@@ -1,0 +1,59 @@
+import type { SimId } from "@phasorama/sims";
+
+/**
+ * The equation each laboratory integrates, shown above it (ADR-039), so that the reader knows exactly what the
+ * controls change. `\p{…}` marks a quantity the controls set: a parameter of the schema or a value of the first
+ * start. A test checks that every parameter and every start control appears marked, and nothing else; the
+ * legend under the equation repeats the controls' own labels, so the marks never rest on color alone.
+ */
+export interface LabEquation {
+  /** Display TeX, language-neutral. */
+  tex: string;
+  /** Each schema parameter, by key, and its symbol as marked in `tex`. */
+  params: Record<string, string>;
+  /** Each start control, by key, and its symbol as marked in `tex`. */
+  initial: Record<string, string>;
+}
+
+export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
+  pendulum: {
+    tex: String.raw`\begin{gathered} \ddot\theta = -\frac{\p{g}}{\p{L}}\,\sin\theta - \p{\gamma}\,\dot\theta \\ \theta(0) = \p{\theta_0}, \qquad \dot\theta(0) = \p{\omega(0)} \end{gathered}`,
+    params: { g: "g", L: "L", gamma: String.raw`\gamma` },
+    initial: { theta0: String.raw`\theta_0`, omega0: String.raw`\omega(0)` },
+  },
+  lorenz: {
+    tex: String.raw`\begin{gathered} \dot x = \p{\sigma}\,(y - x) \\ \dot y = x\,(\p{\rho} - z) - y \\ \dot z = x y - \p{\beta}\, z \\ \text{A}: (\p{x_0},\ \p{y_0},\ \p{z_0}) \\ \text{B}: (\p{x_0} + 10^{\p{n}},\ \p{y_0},\ \p{z_0}) \end{gathered}`,
+    params: { sigma: String.raw`\sigma`, rho: String.raw`\rho`, beta: String.raw`\beta`, separation: "n" },
+    initial: { x0: "x_0", y0: "y_0", z0: "z_0" },
+  },
+  taylor: {
+    tex: String.raw`T_{\p{n}}(x) = \sum_{k=0}^{\p{n}} \frac{\p{f}^{(k)}(\p{a})}{k!}\,(x - \p{a})^k`,
+    params: { fn: "f", center: "a", order: "n" },
+    initial: {},
+  },
+  "linear-plane": {
+    tex: String.raw`\begin{gathered} \begin{pmatrix} \dot x \\ \dot y \end{pmatrix} = \begin{pmatrix} \p{a} & \p{b} \\ \p{c} & \p{d} \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} \\ (x(0),\ y(0)) = (\p{x_0},\ \p{y_0}) \end{gathered}`,
+    params: { a: "a", b: "b", c: "c", d: "d" },
+    initial: { x0: "x_0", y0: "y_0" },
+  },
+  "van-der-pol": {
+    tex: String.raw`\ddot x - \p{\mu}\,(1 - x^2)\,\dot x + x = 0`,
+    params: { mu: String.raw`\mu` },
+    initial: {},
+  },
+  "lotka-volterra": {
+    tex: String.raw`\begin{gathered} \dot x = \p{\alpha}\, x \Big(1 - \frac{x}{\p{K}}\Big) - \p{\beta}\, x y - \p{f}\, x \\ \dot y = \p{\delta}\, x y - \p{\gamma}\, y - \p{f}\, y \\ (x(0),\ y(0)) = (\p{x_0},\ \p{y_0}) \end{gathered}`,
+    params: { alpha: String.raw`\alpha`, beta: String.raw`\beta`, gamma: String.raw`\gamma`, delta: String.raw`\delta`, fishing: "f", growth: "K", capacity: "K" },
+    initial: { x0: "x_0", y0: "y_0" },
+  },
+  "driven-oscillator": {
+    tex: String.raw`\begin{gathered} \ddot x + \p{\gamma}\,\dot x + \p{\omega_0}^2\, x = \p{F}\cos(\p{\omega}\, t) \\ x(0) = \p{x_0}, \qquad \dot x(0) = \p{v_0} \end{gathered}`,
+    params: { omega0: String.raw`\omega_0`, gamma: String.raw`\gamma`, force: "F", omega: String.raw`\omega` },
+    initial: { x0: "x_0", v0: "v_0" },
+  },
+  sir: {
+    tex: String.raw`\begin{gathered} \dot s = -\p{\beta}\, s\, i, \qquad \dot i = \p{\beta}\, s\, i - \p{\gamma}\, i \\ r = 1 - s - i \\ s(0) = \p{s_0}, \qquad i(0) = \p{i_0} \end{gathered}`,
+    params: { beta: String.raw`\beta`, gamma: String.raw`\gamma` },
+    initial: { s0: "s_0", i0: "i_0" },
+  },
+};

@@ -196,6 +196,10 @@ For every unit and language, the content tests check:
 - that numeric mistakes can be told apart;
 - the questions' answers, recomputed by hand or against the SciPy and mpmath references.
 
+Every laboratory shows, above its player, the equation its simulation integrates, with what the controls change
+marked (ADR-039); a new simulation needs its entry in `src/content/learn/lab-equations.ts`, which
+`lab-equations.test.ts` checks against the schema and the start controls.
+
 When a unit states a number, add a test that recomputes it independently, as `learn-content.test.ts` does for
 every unit today. When a lesson prints a matrix or a start beside a simulation, check it is the one the simulation
 loads, as `linear-lessons.test.ts` does for the linear-systems unit, `vdp-lessons.test.ts` for the Van der Pol

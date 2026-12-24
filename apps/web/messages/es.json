@@ -177,9 +177,9 @@
         "separation": "n: el inicio B está a 10ⁿ del inicio A"
       },
       "initial": {
-        "x0": "x₀",
-        "y0": "y₀",
-        "z0": "z₀"
+        "x0": "x₀ del inicio A",
+        "y0": "y₀ del inicio A",
+        "z0": "z₀ del inicio A"
       },
       "canvas": {
         "startA": "inicio A",
@@ -285,7 +285,8 @@
         "vRises": "sube",
         "noV": "no hay equilibrio donde vivan ambas",
         "tooShort": "la corrida ({duration}) es demasiado corta para dos máximos de presas"
-      }
+      },
+      "equationNote": "Con crecimiento ilimitado no está el factor 1 − x/K: sin depredadores, las presas crecen como αx."
     },
     "pendulum": {
       "title": "Laboratorio del péndulo",
@@ -694,7 +695,11 @@
         "waiting": "Qué observar, y por qué ocurre, se abre cuando respondes la predicción. También puedes abrirlo ya.",
         "opened": "Ya se muestran la observación y la explicación de este experimento, después del botón que lo carga."
       },
-      "step": "Paso {n}"
+      "step": "Paso {n}",
+      "equation": {
+        "title": "La ecuación",
+        "lead": "En color y subrayado: lo que cambian los controles bajo la simulación."
+      }
     },
     "progressPage": {
       "title": "Tu progreso",

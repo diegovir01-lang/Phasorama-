@@ -11,6 +11,8 @@ import { Figure } from "./figures";
 import { InteractiveGraph } from "./graphs/registry";
 import { FinalAssessment, KnowledgeCheck } from "./KnowledgeCheck";
 import { LabButton } from "./LabButton";
+import { LabEquation } from "./LabEquation";
+import { LAB_EQUATIONS } from "@/content/learn/lab-equations";
 import { Reveal } from "./Reveal";
 
 type T = Awaited<ReturnType<typeof getTranslations>>;
@@ -205,7 +207,24 @@ export function lessonComponents(ctx: LessonContext): MDXComponents {
     /** The laboratory: the full player with every control, the unit's presets and the quantitative readout. */
     Laboratory: () => {
       if (!unit.sim) throw new Error(`${unit.id}: a laboratory needs a simulation`);
-      return <div className="mt-8 scroll-mt-4">{player(unit.sim.preset, unit.sim.presets, true)}</div>;
+      const id = unit.sim.id as SimId;
+      const eq = LAB_EQUATIONS[id];
+      const note = t.has(`sims.${id}.equationNote`) ? t(`sims.${id}.equationNote`) : undefined;
+      return (
+        <>
+          <LabEquation
+            id={id}
+            title={t("learn.blocks.equation.title")}
+            lead={t("learn.blocks.equation.lead")}
+            groups={[
+              { name: t("player.parameters"), labels: Object.keys(eq.params).map((k) => t(`sims.${id}.params.${k}`)) },
+              { name: t("player.start"), labels: Object.keys(eq.initial).map((k) => t(`sims.${id}.initial.${k}`)) },
+            ]}
+            note={note}
+          />
+          <div className="mt-4 scroll-mt-4">{player(unit.sim.preset, unit.sim.presets, true)}</div>
+        </>
+      );
     },
     Reveal: RevealBlock,
     /**
