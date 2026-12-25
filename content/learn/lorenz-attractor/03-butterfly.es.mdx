@@ -18,7 +18,7 @@ con una tasa de crecimiento $\lambda > 0$. Medida durante un tiempo muy largo y 
 
 <Simulation preset="butterfly" />
 
-La gráfica de abajo muestra log₁₀|δ| para los dos inicios. El crecimiento exponencial se convierte en una recta en escala logarítmica, y eso es más o menos lo que hace la gráfica hasta cerca de los <Value of="measured9" />: una recta con baches, porque el estiramiento es más fuerte en unas partes del atractor que en otras.
+La gráfica de abajo muestra log₁₀|δ| para los dos inicios. El crecimiento exponencial se convierte en una recta en escala logarítmica, y eso es más o menos lo que hace la gráfica hasta cerca de $t =$ <Value of="measured9" />: una recta con baches, porque el estiramiento es más fuerte en unas partes del atractor que en otras.
 
 <KnowledgeCheck id="lorenz-saturation" />
 
@@ -68,11 +68,11 @@ $$
 
 <WorkedExample title="¿Cuánto tiempo podemos predecir?">
 
-1. En <Preset name="butterfly" />, una recta ajustada a ln|δ| desde los 2 s hasta que la separación llega a $10^{-3}$ da una tasa de crecimiento λ = <Value of="rate" />: la separación se duplica cada <Value of="doubling" /> y se multiplica por diez cada <Value of="perDecade" />.
-2. A esa tasa, ir de <Value of="delta9" /> a 1 toma $9 \ln 10 / \lambda \approx$ <Value of="predicted9" />. La simulación llega a los <Value of="measured9" />, antes, porque en los primeros segundos la separación crece más rápido que su promedio (mira el comienzo de la gráfica).
-3. Ahora mide el inicio mil veces mejor: pon n en −12. A la tasa promedio eso compra $3 \ln 10 / \lambda \approx$ <Value of="gain" /> más. En la simulación |δ| llega a 1 a los <Value of="measured12" />, solo <Value of="later" /> después.
+1. En <Preset name="butterfly" />, una recta ajustada a ln|δ| desde $t = 2$ hasta que la separación llega a $10^{-3}$ da una tasa de crecimiento λ = <Value of="rate" />: la separación se duplica cada <Value of="doubling" /> unidades de tiempo y se multiplica por diez cada <Value of="perDecade" />.
+2. A esa tasa, ir de <Value of="delta9" /> a 1 toma $9 \ln 10 / \lambda \approx$ <Value of="predicted9" /> unidades de tiempo. La simulación llega en $t =$ <Value of="measured9" />, antes, porque al principio la separación crece más rápido que su promedio (mira el comienzo de la gráfica).
+3. Ahora mide el inicio mil veces mejor: pon n en −12. A la tasa promedio eso compra $3 \ln 10 / \lambda \approx$ <Value of="gain" /> unidades de tiempo más. En la simulación |δ| llega a 1 en $t =$ <Value of="measured12" />, solo <Value of="later" /> unidades de tiempo después.
 
-Cada cifra más de precisión en el punto de partida compra solo unos segundos de predicción. Ese es el efecto mariposa: medir mejor aleja el horizonte de predicción, pero solo un poco.
+Cada cifra más de precisión en el punto de partida compra solo unas pocas unidades de tiempo de predicción. Ese es el efecto mariposa: medir mejor aleja el horizonte de predicción, pero solo un poco.
 
 </WorkedExample>
 
@@ -84,7 +84,7 @@ Una simulación da una tasa de crecimiento, medida en un tramo de una trayectori
 
 <Figure id="prediction-horizon" caption="Cuándo dos inicios a 10⁻ᵈ de distancia se separan por primera vez en 1, para d = 1 a 12, cada simulación como el ejemplo del efecto mariposa; la recta discontinua se ajusta a los puntos por mínimos cuadrados." />
 
-Los puntos se dispersan, pero suben a lo largo de una recta: cada cifra de precisión compra unos <Value of="perDigit" />, lo que corresponde a una tasa de crecimiento promedio de $\ln 10/$<Value of="perDigit" /> = <Value of="perDigitRate" />. No es exactamente la <Value of="rate" /> del ajuste de arriba, y ninguno de los dos números está mal: el estiramiento cambia de una parte del atractor a otra, así que cada medición lo promedia sobre un tramo distinto. Solo en tiempos muy largos esas estimaciones se asientan en un único valor, el exponente de Lyapunov.
+Los puntos se dispersan, pero suben a lo largo de una recta: cada cifra de precisión compra unas <Value of="perDigit" /> unidades de tiempo, lo que corresponde a una tasa de crecimiento promedio de $\ln 10/$<Value of="perDigit" /> = <Value of="perDigitRate" />. No es exactamente la <Value of="rate" /> del ajuste de arriba, y ninguno de los dos números está mal: el estiramiento cambia de una parte del atractor a otra, así que cada medición lo promedia sobre un tramo distinto. Solo en tiempos muy largos esas estimaciones se asientan en un único valor, el exponente de Lyapunov.
 
 </ConceptSection>
 
@@ -93,7 +93,7 @@ Los puntos se dispersan, pero suben a lo largo de una recta: cada cifra de preci
 Aquí es fácil confundir tres cosas.
 
 - **El caos no es azar.** Las ecuaciones no contienen nada aleatorio, y la simulación dibuja los mismos fotogramas cada vez que se ejecuta con los mismos ajustes. La separación crece porque la dinámica la estira.
-- **El caos no es error numérico, pero lo amplifica.** Las soluciones exactas se separan igual que las simuladas. Por otro lado, todo error diminuto del computador también es una separación, y crece como δ, así que tras unas decenas de segundos una trayectoria calculada ya no es la exacta con el mismo inicio. Lo que sigue siendo fiable es la solución durante un tiempo corto, que el laboratorio comprueba durante los primeros 5 segundos, y la forma del atractor, que todas las trayectorias cercanas recorren.
+- **El caos no es error numérico, pero lo amplifica.** Las soluciones exactas se separan igual que las simuladas. Por otro lado, todo error diminuto del computador también es una separación, y crece como δ, así que tras unas decenas de unidades de tiempo una trayectoria calculada ya no es la exacta con el mismo inicio. Lo que sigue siendo fiable es la solución durante un tiempo corto, que el laboratorio comprueba hasta $t = 5$, y la forma del atractor, que todas las trayectorias cercanas recorren.
 - **El caos no significa que nada se pueda predecir.** Dentro del horizonte el pronóstico es bueno; más allá siguen valiendo afirmaciones estadísticas, como cuánto tiempo pasan las trayectorias en cada ala.
 
 </ConceptSection>
@@ -104,7 +104,7 @@ Aquí es fácil confundir tres cosas.
 
 - Las trayectorias cercanas sobre el atractor se separan en promedio como $e^{\lambda t}$; el promedio de $\lambda$ en tiempos largos es el mayor exponente de Lyapunov.
 - En escala logarítmica la separación sube a lo largo de una recta de pendiente $\lambda$, hasta que llega al tamaño del atractor.
-- El horizonte de predicción es $t^* \approx \ln(\Delta/|\delta_0|)/\lambda$: cada cifra más de precisión compra un tiempo fijo, unos <Value of="perDigit" /> aquí.
+- El horizonte de predicción es $t^* \approx \ln(\Delta/|\delta_0|)/\lambda$: cada cifra más de precisión compra un tiempo fijo, unas <Value of="perDigit" /> unidades de tiempo aquí.
 - Las mediciones individuales de la tasa de crecimiento difieren, porque el estiramiento cambia a lo largo del atractor.
 - El caos es determinista, amplifica los errores numéricos como amplifica cualquier otro, y aun así permite predicciones a corto plazo y estadísticas.
 

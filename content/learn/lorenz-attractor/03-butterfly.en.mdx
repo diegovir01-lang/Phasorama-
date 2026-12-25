@@ -18,7 +18,7 @@ with a growth rate $\lambda > 0$. Measured over a very long time and averaged al
 
 <Simulation preset="butterfly" />
 
-The bottom plot shows log₁₀|δ| for the two starts. Exponential growth turns into a straight line on a logarithmic scale, and that is roughly what the plot does until about <Value of="measured9" />: a line with bumps, because the stretching is stronger in some parts of the attractor than in others.
+The bottom plot shows log₁₀|δ| for the two starts. Exponential growth turns into a straight line on a logarithmic scale, and that is roughly what the plot does until about $t =$ <Value of="measured9" />: a line with bumps, because the stretching is stronger in some parts of the attractor than in others.
 
 <KnowledgeCheck id="lorenz-saturation" />
 
@@ -68,11 +68,11 @@ $$
 
 <WorkedExample title="How long can we predict?">
 
-1. In <Preset name="butterfly" />, a straight line fitted to ln|δ| from 2 s until the separation reaches $10^{-3}$ gives a growth rate λ = <Value of="rate" />: the separation doubles every <Value of="doubling" /> and grows tenfold every <Value of="perDecade" />.
-2. At that rate, going from <Value of="delta9" /> to 1 takes $9 \ln 10 / \lambda \approx$ <Value of="predicted9" />. The simulation gets there at <Value of="measured9" />, sooner, because in the first seconds the separation grows faster than its average (look at the start of the plot).
-3. Now measure the start a thousand times better: set n to −12. At the average rate that buys $3 \ln 10 / \lambda \approx$ <Value of="gain" /> more. In the simulation |δ| reaches 1 at <Value of="measured12" />, only <Value of="later" /> later.
+1. In <Preset name="butterfly" />, a straight line fitted to ln|δ| from $t = 2$ until the separation reaches $10^{-3}$ gives a growth rate λ = <Value of="rate" />: the separation doubles every <Value of="doubling" /> time units and grows tenfold every <Value of="perDecade" />.
+2. At that rate, going from <Value of="delta9" /> to 1 takes $9 \ln 10 / \lambda \approx$ <Value of="predicted9" /> time units. The simulation gets there at $t =$ <Value of="measured9" />, sooner, because at first the separation grows faster than its average (look at the start of the plot).
+3. Now measure the start a thousand times better: set n to −12. At the average rate that buys $3 \ln 10 / \lambda \approx$ <Value of="gain" /> time units more. In the simulation |δ| reaches 1 at $t =$ <Value of="measured12" />, only <Value of="later" /> time units later.
 
-Every extra digit of precision in the starting point buys only a few seconds of prediction. That is the butterfly effect: better measurements push the horizon back, but only a little.
+Every extra digit of precision in the starting point buys only a few time units of prediction. That is the butterfly effect: better measurements push the horizon back, but only a little.
 
 </WorkedExample>
 
@@ -84,7 +84,7 @@ One run gives one growth rate, measured on one stretch of one trajectory. To tes
 
 <Figure id="prediction-horizon" caption="When two starts 10⁻ᵈ apart first separate by 1, for d = 1 to 12, each run like the butterfly preset; the dashed line is fitted to the points by least squares." />
 
-The points scatter, but they rise along a straight line: each digit of precision buys about <Value of="perDigit" />, which corresponds to an average growth rate of $\ln 10/$<Value of="perDigit" /> = <Value of="perDigitRate" />. That is not quite the <Value of="rate" /> of the single fit above, and neither number is wrong: the stretching changes from one part of the attractor to another, so every measurement averages it over a different stretch. Only over very long times do such estimates settle on one value, the Lyapunov exponent.
+The points scatter, but they rise along a straight line: each digit of precision buys about <Value of="perDigit" /> time units, which corresponds to an average growth rate of $\ln 10/$<Value of="perDigit" /> = <Value of="perDigitRate" />. That is not quite the <Value of="rate" /> of the single fit above, and neither number is wrong: the stretching changes from one part of the attractor to another, so every measurement averages it over a different stretch. Only over very long times do such estimates settle on one value, the Lyapunov exponent.
 
 </ConceptSection>
 
@@ -93,7 +93,7 @@ The points scatter, but they rise along a straight line: each digit of precision
 Three things are easy to confuse here.
 
 - **Chaos is not randomness.** The equations contain no randomness, and the simulation draws the same frames every time it runs with the same settings. The separation grows because the dynamics stretch it.
-- **Chaos is not numerical error, but it amplifies it.** Exact solutions separate just as the simulated ones do. On the other hand, every tiny error of the computer is also a separation, and it grows like δ, so after some tens of seconds a computed trajectory is no longer the exact one with the same start. What stays reliable is the solution over a short time, which the laboratory checks for the first 5 seconds, and the shape of the attractor, which all nearby trajectories trace out.
+- **Chaos is not numerical error, but it amplifies it.** Exact solutions separate just as the simulated ones do. On the other hand, every tiny error of the computer is also a separation, and it grows like δ, so after some tens of time units a computed trajectory is no longer the exact one with the same start. What stays reliable is the solution over a short time, which the laboratory checks up to $t = 5$, and the shape of the attractor, which all nearby trajectories trace out.
 - **Chaos does not mean that nothing can be predicted.** Within the horizon the forecast is good; beyond it, statistical statements still hold, such as how much time trajectories spend on each wing.
 
 </ConceptSection>
@@ -104,7 +104,7 @@ Three things are easy to confuse here.
 
 - Nearby trajectories on the attractor separate on average as $e^{\lambda t}$; the long-time average of $\lambda$ is the largest Lyapunov exponent.
 - On a logarithmic scale the separation rises along a straight line of slope $\lambda$, until it reaches the size of the attractor.
-- The prediction horizon is $t^* \approx \ln(\Delta/|\delta_0|)/\lambda$: each extra digit of precision buys a fixed time, about <Value of="perDigit" /> here.
+- The prediction horizon is $t^* \approx \ln(\Delta/|\delta_0|)/\lambda$: each extra digit of precision buys a fixed time, about <Value of="perDigit" /> time units here.
 - Single measurements of the growth rate differ, because the stretching changes along the attractor.
 - Chaos is deterministic, amplifies numerical errors as it amplifies any other, and still allows short-term and statistical predictions.
 

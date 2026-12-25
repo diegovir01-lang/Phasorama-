@@ -229,7 +229,7 @@ describe("lorenz: contract", () => {
     expect(draw({ ...STANDARD_VIEW, camera: { yaw: 1, pitch: 0.5, zoom: 1 } }).digest()).not.toBe(a.digest());
 
     const texts = (ctx: RecordingCtx) => ctx.calls.filter((c) => c[0] === "fillText").map((c) => c[1]);
-    expect(texts(draw(STANDARD_VIEW, 0))).toEqual(expect.arrayContaining(["t = 0.00 s", "|δ| = 1.0×10⁻⁹", "ρ = 28.00", "Hopf: ρ = 24.74", "C+", "C−", "O"]));
+    expect(texts(draw(STANDARD_VIEW, 0))).toEqual(expect.arrayContaining(["t = 0.00", "|δ| = 1.0×10⁻⁹", "ρ = 28.00", "Hopf: ρ = 24.74", "C+", "C−", "O"]));
     expect(texts(draw({ ...STANDARD_VIEW, number: { decimal: ",", digits: 2 }, text: { startA: "inicio A", startB: "inicio B" } }, 0))).toEqual(
       expect.arrayContaining(["ρ = 28,00", "|δ| = 1,0×10⁻⁹", "inicio A", "inicio B"]),
     );

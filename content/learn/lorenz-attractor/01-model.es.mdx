@@ -36,7 +36,7 @@ Los tres parámetros describen el fluido y cómo se calienta:
 - $\rho$ es el número de Rayleigh dividido por su valor crítico: dice cuánto se calienta la capa comparado con el punto en que empiezan los rollos.
 - $\beta$ depende del ancho de los rollos comparado con la profundidad de la capa.
 
-Lorenz usó $\sigma = 10$ y $\beta = 8/3$, y esta unidad también; $\rho$ es el parámetro que se varía.
+Lorenz usó $\sigma = 10$ y $\beta = 8/3$, y esta unidad también; $\rho$ es el parámetro que se varía. Las ecuaciones están escritas sin unidades: el tiempo se cuenta en una unidad fijada por lo que tarda el calor en atravesar la capa. Por eso los tiempos de estas lecciones están en **unidades de tiempo** del modelo, no en segundos; cuántos segundos dura cada una depende del fluido y de la profundidad de la capa.
 
 <KnowledgeCheck id="lorenz-meaning-rho" />
 
@@ -56,7 +56,7 @@ Debajo, la primera gráfica muestra $x$ en función del tiempo para los dos inic
 
 <Simulation preset="butterfly" />
 
-En <Preset name="butterfly" /> los dos inicios están a <Value of="delta9" /> de distancia. Durante mucho tiempo B se esconde exactamente debajo de A; luego, hacia los <Value of="measured9" />, se separan y no vuelven a encontrarse. Los dos siguen trazando la misma figura de dos alas, el **atractor de Lorenz**, pero en cada momento están en partes distintas de ella.
+En <Preset name="butterfly" /> los dos inicios están a <Value of="delta9" /> de distancia. Durante mucho tiempo B se esconde exactamente debajo de A; luego, hacia $t =$ <Value of="measured9" />, se separan y no vuelven a encontrarse. Los dos siguen trazando la misma figura de dos alas, el **atractor de Lorenz**, pero en cada momento están en partes distintas de ella.
 
 <KnowledgeCheck id="lorenz-determinism" />
 
@@ -88,7 +88,7 @@ $$
 V(t) = V(0)\,e^{-(\sigma + 1 + \beta)\,t} .
 $$
 
-Con los valores de Lorenz la tasa es <Value of="contraction" />: cada segundo, un volumen se multiplica por <Value of="volumeSecond" />. Un sistema que pierde volumen así se llama **disipativo**, como un péndulo con fricción. Todas sus trayectorias se amontonan en un conjunto de volumen cero, el atractor. Y sin embargo, como muestra la simulación, sobre él las trayectorias cercanas se separan. Las dos cosas pasan a la vez: la nube se estira en una dirección y se aplasta mucho más en las otras, como una masa que se estira con el rodillo y se dobla sobre sí misma.
+Con los valores de Lorenz la tasa es <Value of="contraction" /> por unidad de tiempo: en una unidad de tiempo, un volumen se multiplica por <Value of="volumePerTime" />. Un sistema que pierde volumen así se llama **disipativo**, como un péndulo con fricción. Todas sus trayectorias se amontonan en un conjunto de volumen cero, el atractor. Y sin embargo, como muestra la simulación, sobre él las trayectorias cercanas se separan. Las dos cosas pasan a la vez: la nube se estira en una dirección y se aplasta mucho más en las otras, como una masa que se estira con el rodillo y se dobla sobre sí misma.
 
 <Figure id="stretch-fold" caption="Una bola de 240 inicios, seguida con las propias ecuaciones del modelo. Se estira en un hilo a lo largo de un ala, luego se reparte entre las dos alas y se pliega, mientras su volumen se encoge como dice la divergencia." />
 
@@ -102,14 +102,14 @@ Las ecuaciones de Lorenz son casi lineales: los únicos términos no lineales so
 
 La tercera variable también es esencial. En un plano dos trayectorias nunca pueden cruzarse, porque cada punto tiene una sola velocidad, y eso le deja a una trayectoria que se queda en una región acotada solo dos destinos: acercarse a un equilibrio o a un lazo cerrado (el teorema de Poincaré–Bendixson). Para estirarse y doblarse sin cruzarse consigo misma, una trayectoria necesita al menos tres dimensiones.
 
-<Figure id="projection-crossing" caption="Cinco segundos de una trayectoria, vista de lado. En esta vista la curva se cruza consigo misma, pero las dos pasadas por el punto marcado están a distinta profundidad y: en tres dimensiones no se tocan. En un plano no podrían." />
+<Figure id="projection-crossing" caption="Cinco unidades de tiempo de una trayectoria, vista de lado. En esta vista la curva se cruza consigo misma, pero las dos pasadas por el punto marcado están a distinta profundidad y: en tres dimensiones no se tocan. En un plano no podrían." />
 
 </ConceptSection>
 
 <Summary>
 
 - Las ecuaciones de Lorenz son una simplificación drástica de una capa de fluido calentada desde abajo: $x$ mide el giro, $y$ y $z$ la temperatura, $\sigma$ el fluido, $\beta$ la forma de los rollos y $\rho$ el calentamiento.
-- El estado $(x, y, z)$ determina todo el futuro, y aun así dos inicios a <Value of="delta9" /> se separan por completo hacia los <Value of="measured9" />: determinista no significa predecible.
+- El estado $(x, y, z)$ determina todo el futuro, y aun así dos inicios a <Value of="delta9" /> se separan por completo hacia $t =$ <Value of="measured9" />: determinista no significa predecible.
 - Las ecuaciones no cambian con $(x, y, z) \to (-x, -y, z)$, y por eso el atractor tiene dos alas que son imagen especular una de la otra.
 - Los volúmenes en el espacio de estados se encogen como $e^{-(\sigma + 1 + \beta)t}$, así que las trayectorias se amontonan en un atractor de volumen cero, sobre el que las trayectorias cercanas se siguen separando.
 - El caos necesita términos no lineales y al menos tres variables.

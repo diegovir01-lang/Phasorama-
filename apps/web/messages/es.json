@@ -238,7 +238,7 @@
     },
     "lorenz": {
       "title": "Atractor de Lorenz",
-      "describe": "El sistema de Lorenz con σ = {sigma}, ρ = {rho} y β = {beta}, que parte de ({x0}; {y0}; {z0}) y de un segundo punto a {separation} en la dirección x. {regime, select, origin {Con ρ menor o igual que 1 el origen es el único equilibrio, y toda trayectoria decae hacia él.} settle {Los equilibrios C+ y C− son estables: atraen a las trayectorias que pasan cerca.} other {Los tres equilibrios son inestables: ninguno atrae a las trayectorias que pasan cerca.}} Después de {duration} s las dos trayectorias están a {final} de distancia{grew, select, yes {: la diferencia diminuta ha crecido.} other {: la diferencia se ha reducido.}}",
+      "describe": "El sistema de Lorenz con σ = {sigma}, ρ = {rho} y β = {beta}, que parte de ({x0}; {y0}; {z0}) y de un segundo punto a {separation} en la dirección x. {regime, select, origin {Con ρ menor o igual que 1 el origen es el único equilibrio, y toda trayectoria decae hacia él.} settle {Los equilibrios C+ y C− son estables: atraen a las trayectorias que pasan cerca.} other {Los tres equilibrios son inestables: ninguno atrae a las trayectorias que pasan cerca.}} En t = {duration} las dos trayectorias están a {final} de distancia{grew, select, yes {: la diferencia diminuta ha crecido.} other {: la diferencia se ha reducido.}}",
       "params": {
         "sigma": "σ, número de Prandtl",
         "rho": "ρ, calentamiento (razón de Rayleigh)",
@@ -277,11 +277,11 @@
         "unstable": "inestable",
         "start": "Separación inicial |δ₀|",
         "rate": "Tasa de crecimiento medida λ",
-        "doubling": "la separación se duplica cada {time} s",
+        "doubling": "la separación se duplica cada {time} unidades de tiempo",
         "shrinking": "la separación se encoge",
         "noRate": "no hay datos suficientes",
         "reach": "|δ| llega a 1 en",
-        "neverReaches": "no llega en los {duration} s simulados",
+        "neverReaches": "no llega antes de t = {duration}, donde termina la simulación",
         "final": "Separación final |δ|"
       }
     },
@@ -1019,7 +1019,7 @@
       "hopf": {
         "series": "Mayor parte real de los valores propios en C±",
         "x": "ρ",
-        "y": "mayor Re λ (s⁻¹)",
+        "y": "mayor Re λ",
         "label": "La mayor parte real de los valores propios en los centros de las alas C± en función de ρ, con σ = 10 y β = 8/3: negativa por debajo de ρ_H, positiva por encima.",
         "control": "ρ",
         "readout": {

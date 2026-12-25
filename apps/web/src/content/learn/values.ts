@@ -298,7 +298,8 @@ export const HORIZON_DIGITS = Array.from({ length: 12 }, (_, i) => i + 1);
 /**
  * The unit's numbers: the classic parameters, σ = 10, ρ = 28, β = 8/3 (a test pins them), unless a name says
  * otherwise; ρ = 10 and ρ = 0.5 are the spiral and rest presets. Wrong answers the questions expect from
- * common mistakes are named *Mistake*.
+ * common mistakes are named *Mistake*. The equations are dimensionless, so times and rates carry no unit: the
+ * lessons count time in the model's time units (ADR-043).
  */
 function lorenzValues(decimal: "." | ","): UnitValues {
   const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
@@ -312,7 +313,7 @@ function lorenzValues(decimal: "." | ","): UnitValues {
   const pair = upper(cPlus.eigenvalues);
   const nine = lorenzDivergence(-9);
   const twelve = lorenzDivergence(-12);
-  const s = (x: number, digits: number) => `${f(x, digits)}${NBSP}s`;
+  const s = f;
   const spiralParams = { ...classic, ...lorenz.presets["spiral"]!.params };
   const restParams = { ...classic, ...lorenz.presets["rest"]!.params };
   const spiral = lorenzEquilibria(spiralParams).find((e) => e.id === "cPlus")!;
@@ -369,11 +370,11 @@ function lorenzValues(decimal: "." | ","): UnitValues {
     eig10Im: f(spiralPair.im, 2),
     turn10: s(numbers.turn10!, 2),
     eigRest: list(real(rest.eigenvalues), 2),
-    contraction: `${f(contraction, 2)}${NBSP}s⁻¹`,
-    volumeSecond: formatScientific(Math.exp(-contraction), 1, decimal),
+    contraction: f(contraction, 2),
+    volumePerTime: formatScientific(Math.exp(-contraction), 1, decimal),
     switches20: String(wander.switches),
     lastSwitch20: s(wander.last, 1),
-    rate: `${f(nine.rate, 2)}${NBSP}s⁻¹`,
+    rate: f(nine.rate, 2),
     doubling: s(numbers.doubling!, 2),
     efold: s(1 / nine.rate, 2),
     perDecade: s(ln10 / nine.rate, 1),
@@ -384,8 +385,8 @@ function lorenzValues(decimal: "." | ","): UnitValues {
     measured12: s(twelve.firstAboveOne, 1),
     later: s(twelve.firstAboveOne - nine.firstAboveOne, 1),
     perDigit: s(perDigit, 1),
-    perDigitRate: `${f(ln10 / perDigit, 2)}${NBSP}s⁻¹`,
-    step: `${f(butterfly.dt! * 1000, 0)}${NBSP}ms`,
+    perDigitRate: f(ln10 / perDigit, 2),
+    step: f(butterfly.dt!, 3),
     roundingFloor: powerLabel(Math.floor(dmath.log10(Number.EPSILON * spiral.point[2]))),
   };
   return { text, numbers };

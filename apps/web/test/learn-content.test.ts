@@ -355,8 +355,10 @@ describe("unit values", () => {
     expect(lorenz.presets["butterfly"]!.params).toMatchObject({ rho: 28 });
     const fx = JSON.parse(readFileSync(repo("science/fixtures/lorenz-divergence.json"), "utf8")) as { rate: number; firstAboveOne: number };
     const v = UNIT_VALUES["lorenz-attractor"]!(".").text;
-    expect(v.rate).toBe(`${fx.rate.toFixed(2)}\u00a0s⁻¹`);
-    expect(v.measured9).toBe(`${fx.firstAboveOne.toFixed(1)}\u00a0s`);
+    // The equations are dimensionless: times and rates carry no unit (ADR-043).
+    expect(v.rate).toBe(fx.rate.toFixed(2));
+    expect(v.measured9).toBe(fx.firstAboveOne.toFixed(1));
+    expect(v.step).toBe("0.001");
     expect(v.rhoH).toBe("24.74");
   });
 

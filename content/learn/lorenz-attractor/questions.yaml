@@ -74,20 +74,20 @@
   correct:
     en: >-
       Right. Determinism promises that the same start gives the same trajectory, not that close starts give close
-      trajectories. Here the gap of {{delta9}} grows until, at about {{measured9}}, the two trajectories are as
+      trajectories. Here the gap of {{delta9}} grows until, at about $t =$ {{measured9}}, the two trajectories are as
       far apart as two unrelated points of the attractor.
     es: >-
       Correcto. El determinismo promete que el mismo inicio da la misma trayectoria, no que inicios cercanos den
-      trayectorias cercanas. Aquí la diferencia de {{delta9}} crece hasta que, hacia los {{measured9}}, las dos
+      trayectorias cercanas. Aquí la diferencia de {{delta9}} crece hasta que, hacia $t =$ {{measured9}}, las dos
       trayectorias están tan lejos como dos puntos cualesquiera del atractor.
   incorrect:
     en: >-
       Determinism promises only that the same start gives the same trajectory. Close starts can still part: in the
-      simulation the gap of {{delta9}} grows exponentially, and at about {{measured9}} the trajectories separate
+      simulation the gap of {{delta9}} grows exponentially, and at about $t =$ {{measured9}} the trajectories separate
       completely. Nothing random is needed; the equations themselves stretch small differences.
     es: >-
       El determinismo solo promete que el mismo inicio da la misma trayectoria. Inicios cercanos pueden separarse:
-      en la simulación la diferencia de {{delta9}} crece exponencialmente, y hacia los {{measured9}} las
+      en la simulación la diferencia de {{delta9}} crece exponencialmente, y hacia $t =$ {{measured9}} las
       trayectorias se separan por completo. No hace falta ningún azar; las propias ecuaciones estiran las
       diferencias pequeñas.
 
@@ -160,11 +160,11 @@
       feedback:
         en: >-
           Right. The divergence of the velocity field is $-(\sigma + 1 + \beta)$ everywhere, so every volume is
-          multiplied by {{volumeSecond}} each second. Meanwhile nearby states separate along one direction: the
+          multiplied by {{volumePerTime}} in each time unit. Meanwhile nearby states separate along one direction: the
           ball becomes a long, thin filament, and ends up spread along the attractor.
         es: >-
           Correcto. La divergencia del campo de velocidades es $-(\sigma + 1 + \beta)$ en todas partes, así que
-          todo volumen se multiplica por {{volumeSecond}} cada segundo. Mientras tanto, los estados cercanos se
+          todo volumen se multiplica por {{volumePerTime}} en cada unidad de tiempo. Mientras tanto, los estados cercanos se
           separan en una dirección: la bola se vuelve un filamento largo y delgado, y termina repartida a lo largo
           del atractor.
     - text:
@@ -365,43 +365,42 @@
   prompt:
     en: >-
       At $\rho = 10$ the eigenvalues at $C_\pm$ are {{eig10Real}} and {{eig10Re}} ± {{eig10Im}}$\,i$. A trajectory
-      close to $C_+$ spirals in. How long does one turn of the spiral take, in seconds?
+      close to $C_+$ spirals in. How long does one turn of the spiral take, in time units?
     es: >-
       Con $\rho = 10$ los valores propios en $C_\pm$ son {{eig10Real}} y {{eig10Re}} ± {{eig10Im}}$\,i$. Una
-      trayectoria cerca de $C_+$ se acerca en espiral. ¿Cuánto dura una vuelta de la espiral, en segundos?
+      trayectoria cerca de $C_+$ se acerca en espiral. ¿Cuánto dura una vuelta de la espiral, en unidades de tiempo?
   answer: turn10
-  unit: s
   correct:
     en: >-
-      Right. The imaginary part is the angular frequency of the rotation, $\omega =$ {{eig10Im}} rad/s, so one turn
-      takes $2\pi/\omega =$ {{turn10}}. Meanwhile the negative real part makes each turn smaller than the last.
+      Right. The imaginary part is the angular frequency of the rotation, $\omega =$ {{eig10Im}}, so one turn
+      takes $2\pi/\omega =$ {{turn10}} time units. Meanwhile the negative real part makes each turn smaller than the last.
     es: >-
-      Correcto. La parte imaginaria es la frecuencia angular de la rotación, $\omega =$ {{eig10Im}} rad/s, así que
-      una vuelta dura $2\pi/\omega =$ {{turn10}}. Mientras tanto, la parte real negativa hace cada vuelta más
+      Correcto. La parte imaginaria es la frecuencia angular de la rotación, $\omega =$ {{eig10Im}}, así que
+      una vuelta dura $2\pi/\omega =$ {{turn10}} unidades de tiempo. Mientras tanto, la parte real negativa hace cada vuelta más
       pequeña que la anterior.
   mistakes:
     - answer: turn10NoTwoPiMistake
       feedback:
         en: >-
-          That is $1/\omega$. The imaginary part is an angular frequency, in radians per second, and one turn is
+          That is $1/\omega$. The imaginary part is an angular frequency, in radians per time unit, and one turn is
           $2\pi$ radians: the time is $2\pi/\omega$.
         es: >-
-          Eso es $1/\omega$. La parte imaginaria es una frecuencia angular, en radianes por segundo, y una vuelta
+          Eso es $1/\omega$. La parte imaginaria es una frecuencia angular, en radianes por unidad de tiempo, y una vuelta
           son $2\pi$ radianes: el tiempo es $2\pi/\omega$.
     - answer: turn10InverseMistake
       feedback:
         en: >-
-          That is $\omega/2\pi$, the number of turns per second. The question asks for the time of one turn, its
+          That is $\omega/2\pi$, the number of turns per time unit. The question asks for the time of one turn, its
           inverse: $2\pi/\omega$.
         es: >-
-          Eso es $\omega/2\pi$, el número de vueltas por segundo. La pregunta pide el tiempo de una vuelta, su
+          Eso es $\omega/2\pi$, el número de vueltas por unidad de tiempo. La pregunta pide el tiempo de una vuelta, su
           inverso: $2\pi/\omega$.
   hint:
-    en: The imaginary part of a complex eigenvalue is the angular frequency $\omega$ of the rotation it produces, in radians per second.
-    es: La parte imaginaria de un valor propio complejo es la frecuencia angular $\omega$ de la rotación que produce, en radianes por segundo.
+    en: The imaginary part of a complex eigenvalue is the angular frequency $\omega$ of the rotation it produces, in radians per time unit.
+    es: La parte imaginaria de un valor propio complejo es la frecuencia angular $\omega$ de la rotación que produce, en radianes por unidad de tiempo.
   solution:
-    en: One turn takes $T = 2\pi/\omega$ with $\omega =$ {{eig10Im}} rad/s, so $T =$ {{turn10}}.
-    es: Una vuelta dura $T = 2\pi/\omega$ con $\omega =$ {{eig10Im}} rad/s, así que $T =$ {{turn10}}.
+    en: One turn takes $T = 2\pi/\omega$ with $\omega =$ {{eig10Im}}, so $T =$ {{turn10}}.
+    es: Una vuelta dura $T = 2\pi/\omega$ con $\omega =$ {{eig10Im}}, así que $T =$ {{turn10}}.
 
 # --- Lesson 3: the butterfly effect, measured ---------------------------------------------------------------
 
@@ -411,12 +410,11 @@
   prompt:
     en: >-
       Two states start $10^{-6}$ apart, and their separation grows at $\lambda =$ {{rate}}. About how long does it
-      take to reach 1? Give the time in seconds.
+      take to reach 1? Give the time in time units.
     es: >-
       Dos estados empiezan a $10^{-6}$ de distancia, y su separación crece a $\lambda =$ {{rate}}. ¿Cuánto tarda,
-      aproximadamente, en llegar a 1? Da el tiempo en segundos.
+      aproximadamente, en llegar a 1? Da el tiempo en unidades de tiempo.
   answer: horizon6
-  unit: s
   correct:
     en: >-
       Right. $t^* = \ln(1/10^{-6})/\lambda = 6\ln 10/\lambda =$ {{horizon6}}. Each factor of 10 costs
@@ -466,11 +464,11 @@
       feedback:
         en: >-
           Right. The horizon is $t^* = \ln(\Delta/\delta_0)/\lambda$: dividing $\delta_0$ by 1000 adds
-          $\ln 1000/\lambda$, about {{gain}} at the rate measured in this lesson. The cost of precision grows
+          $\ln 1000/\lambda$, about {{gain}} time units at the rate measured in this lesson. The cost of precision grows
           exponentially; its reward only linearly.
         es: >-
           Correcto. El horizonte es $t^* = \ln(\Delta/\delta_0)/\lambda$: dividir $\delta_0$ por 1000 suma
-          $\ln 1000/\lambda$, unos {{gain}} a la tasa medida en esta lección. El costo de la precisión crece
+          $\ln 1000/\lambda$, unas {{gain}} unidades de tiempo a la tasa medida en esta lección. El costo de la precisión crece
           exponencialmente; su recompensa, solo linealmente.
     - text:
         en: It becomes a thousand times longer.
@@ -478,11 +476,11 @@
       feedback:
         en: >-
           That would be true if errors grew in proportion to time. They grow exponentially, so the horizon depends
-          on the logarithm of the precision: a factor 1000 adds $\ln 1000/\lambda$, a few seconds here.
+          on the logarithm of the precision: a factor 1000 adds $\ln 1000/\lambda$, a few time units here.
         es: >-
           Eso sería cierto si los errores crecieran en proporción al tiempo. Crecen exponencialmente, así que el
-          horizonte depende del logaritmo de la precisión: un factor 1000 suma $\ln 1000/\lambda$, unos pocos
-          segundos aquí.
+          horizonte depende del logaritmo de la precisión: un factor 1000 suma $\ln 1000/\lambda$, unas pocas
+          unidades de tiempo aquí.
     - text:
         en: 'It does not change: chaos makes prediction impossible.'
         es: 'No cambia: el caos hace imposible predecir.'
@@ -499,10 +497,10 @@
       feedback:
         en: >-
           Three more digits add three times $\ln 10/\lambda$ to the horizon; they do not multiply the horizon by
-          three. It grows by a fixed amount, about {{gain}} at the rate measured in this lesson.
+          three. It grows by a fixed amount, about {{gain}} time units at the rate measured in this lesson.
         es: >-
           Tres cifras más suman tres veces $\ln 10/\lambda$ al horizonte; no lo multiplican por tres. Crece en una
-          cantidad fija, unos {{gain}} a la tasa medida en esta lección.
+          cantidad fija, unas {{gain}} unidades de tiempo a la tasa medida en esta lección.
 
 - id: lorenz-chaos-random
   kind: concept
@@ -605,21 +603,21 @@
         en: >-
           Right. On the attractor the separation grows exponentially, so its logarithm climbs along a bumpy straight
           line, until the two states are as far apart as the attractor allows. Run it: the growth rate fitted to
-          that line is about {{rate}}, and $|\delta|$ reaches 1 at {{measured9}}.
+          that line is about {{rate}}, and $|\delta|$ reaches 1 at $t =$ {{measured9}}.
         es: >-
           Correcto. En el atractor la separación crece exponencialmente, así que su logaritmo sube por una línea
           recta con baches, hasta que los dos estados están tan lejos como el atractor permite. Ejecútalo: la tasa
-          de crecimiento ajustada a esa línea es de unos {{rate}}, y $|\delta|$ llega a 1 a los {{measured9}}.
+          de crecimiento ajustada a esa línea es de unos {{rate}}, y $|\delta|$ llega a 1 en $t =$ {{measured9}}.
     - text:
         en: 'A flat line: {{delta9}} is too small to matter.'
         es: 'Una línea plana: {{delta9}} es demasiado poco para importar.'
       feedback:
         en: >-
           With every equilibrium unstable, nothing damps small differences: on the attractor they grow
-          exponentially, however small they start. $|\delta|$ reaches 1 at {{measured9}}.
+          exponentially, however small they start. $|\delta|$ reaches 1 at $t =$ {{measured9}}.
         es: >-
           Con todos los equilibrios inestables, nada amortigua las diferencias pequeñas: en el atractor crecen
-          exponencialmente, por pequeñas que empiecen. $|\delta|$ llega a 1 a los {{measured9}}.
+          exponencialmente, por pequeñas que empiecen. $|\delta|$ llega a 1 en $t =$ {{measured9}}.
     - text:
         en: 'A falling line: both trajectories settle at the same wing center.'
         es: 'Una línea que baja: las dos trayectorias se asientan en el mismo centro de un ala.'
@@ -834,17 +832,17 @@
       $|\delta|$ llegue a 1?
   options:
     - text:
-        en: A few seconds later than with {{delta9}}.
-        es: Unos pocos segundos después que con {{delta9}}.
+        en: A few time units later than with {{delta9}}.
+        es: Unas pocas unidades de tiempo después que con {{delta9}}.
       correct: true
       feedback:
         en: >-
           Right. Three more digits buy about $3\ln 10/\lambda =$ {{gain}} at the average rate, and on this run
-          $|\delta|$ reaches 1 at {{measured12}}, {{later}} after the run with {{delta9}}. The rate changes along
+          $|\delta|$ reaches 1 at $t =$ {{measured12}}, {{later}} time units after the run with {{delta9}}. The rate changes along
           the attractor, so the gain is never exactly the average.
         es: >-
           Correcto. Tres cifras más compran unos $3\ln 10/\lambda =$ {{gain}} a la tasa promedio, y en esta
-          simulación $|\delta|$ llega a 1 a los {{measured12}}, {{later}} después que con {{delta9}}. La tasa
+          simulación $|\delta|$ llega a 1 en $t =$ {{measured12}}, {{later}} unidades de tiempo después que con {{delta9}}. La tasa
           cambia a lo largo del atractor, así que la ganancia nunca es exactamente la del promedio.
     - text:
         en: A thousand times later.
@@ -852,20 +850,20 @@
       feedback:
         en: >-
           That would hold if the separation grew in proportion to time. It grows exponentially, so a factor 1000
-          costs only $\ln 1000/\lambda$ more: on this run, {{later}}.
+          costs only $\ln 1000/\lambda$ more: on this run, {{later}} time units.
         es: >-
           Eso valdría si la separación creciera en proporción al tiempo. Crece exponencialmente, así que un factor
-          1000 cuesta solo $\ln 1000/\lambda$ más: en esta simulación, {{later}}.
+          1000 cuesta solo $\ln 1000/\lambda$ más: en esta simulación, {{later}} unidades de tiempo.
     - text:
         en: Never, because a separation that small cannot grow.
         es: Nunca, porque una separación tan pequeña no puede crecer.
       feedback:
         en: >-
           Any separation grows on this attractor, however small, as long as the computer can store it, and
-          {{delta12}} is still far above the rounding of the computer. It reaches 1 at {{measured12}}.
+          {{delta12}} is still far above the rounding of the computer. It reaches 1 at $t =$ {{measured12}}.
         es: >-
           En este atractor cualquier separación crece, por pequeña que sea, mientras el computador pueda guardarla,
-          y {{delta12}} sigue muy por encima del redondeo del computador. Llega a 1 a los {{measured12}}.
+          y {{delta12}} sigue muy por encima del redondeo del computador. Llega a 1 en $t =$ {{measured12}}.
 
 # --- Final assessment ----------------------------------------------------------------------------------------
 
@@ -1034,11 +1032,11 @@
       correct: true
       feedback:
         en: >-
-          Right. The points rise along a rough straight line, about {{perDigit}} per digit on average: the horizon
+          Right. The points rise along a rough straight line, about {{perDigit}} time units per digit on average: the horizon
           grows with the number of digits, the logarithm of the precision, as exponential growth predicts. The
           scatter is real: the growth rate changes from one part of the attractor to another.
         es: >-
-          Correcto. Los puntos suben a lo largo de una recta aproximada, unos {{perDigit}} por cifra en promedio: el
+          Correcto. Los puntos suben a lo largo de una recta aproximada, unas {{perDigit}} unidades de tiempo por cifra en promedio: el
           horizonte crece con el número de cifras, el logaritmo de la precisión, como predice el crecimiento
           exponencial. La dispersión es real: la tasa de crecimiento cambia de una parte del atractor a otra.
     - text:
@@ -1058,9 +1056,9 @@
         es: El tiempo de predicción no depende de la precisión del inicio.
       feedback:
         en: >-
-          The points rise steadily with $d$: better starts do buy time, about {{perDigit}} per digit on average.
+          The points rise steadily with $d$: better starts do buy time, about {{perDigit}} time units per digit on average.
         es: >-
-          Los puntos suben de forma sostenida con $d$: los inicios mejores sí compran tiempo, unos {{perDigit}} por
+          Los puntos suben de forma sostenida con $d$: los inicios mejores sí compran tiempo, unas {{perDigit}} unidades de tiempo por
           cifra en promedio.
     - text:
         en: Beyond a few digits, more precision buys nothing.
@@ -1068,11 +1066,11 @@
       feedback:
         en: >-
           Look at the whole set, not at one pair of neighbors: apart from the scatter, the points keep rising up to
-          $d = 12$, about {{perDigit}} per digit on average. Single steps vary because the growth rate varies along
+          $d = 12$, about {{perDigit}} time units per digit on average. Single steps vary because the growth rate varies along
           the attractor.
         es: >-
           Mira el conjunto, no un par de vecinos: aparte de la dispersión, los puntos siguen subiendo hasta
-          $d = 12$, unos {{perDigit}} por cifra en promedio. Cada paso varía porque la tasa de crecimiento varía a
+          $d = 12$, unas {{perDigit}} unidades de tiempo por cifra en promedio. Cada paso varía porque la tasa de crecimiento varía a
           lo largo del atractor.
 
 - id: final-chaos-error
@@ -1091,30 +1089,29 @@
     en: >-
       Right. Two exact solutions with starts $10^{-9}$ apart also end far apart: sensitive dependence is a property
       of the equations, not of the computer. That is why the simulation is checked against an independent solver
-      over the first 5 seconds only, where a comparison means something.
+      only up to $t = 5$, where a comparison means something.
     es: >-
       Correcto. Dos soluciones exactas con inicios a $10^{-9}$ también terminan lejos: la dependencia sensible es
       una propiedad de las ecuaciones, no del computador. Por eso la simulación se compara con un método
-      independiente solo durante los primeros 5 segundos, donde la comparación significa algo.
+      independiente solo hasta $t = 5$, donde la comparación significa algo.
   incorrect:
     en: >-
       Exact solutions do the same: starts $10^{-9}$ apart separate exponentially, a property of the equations, not
       of the computer. Numerical errors grow the same way, which is why simulations of chaos are checked over short
-      times, here the first 5 seconds, and by the shape of the attractor.
+      times, here up to $t = 5$, and by the shape of the attractor.
     es: >-
       Las soluciones exactas hacen lo mismo: inicios a $10^{-9}$ se separan exponencialmente, una propiedad de las
       ecuaciones, no del computador. Los errores numéricos crecen igual, y por eso las simulaciones del caos se
-      comprueban en tiempos cortos, aquí los primeros 5 segundos, y por la forma del atractor.
+      comprueban en tiempos cortos, aquí hasta $t = 5$, y por la forma del atractor.
 
 - id: final-doubling
   final: true
   kind: problem
   type: numeric
   prompt:
-    en: On the butterfly run, the separation grows at $\lambda =$ {{rate}}. Every how many seconds does it double?
-    es: En la simulación del efecto mariposa, la separación crece a $\lambda =$ {{rate}}. ¿Cada cuántos segundos se duplica?
+    en: On the butterfly run, the separation grows at $\lambda =$ {{rate}}. Every how many time units does it double?
+    es: En la simulación del efecto mariposa, la separación crece a $\lambda =$ {{rate}}. ¿Cada cuántas unidades de tiempo se duplica?
   answer: doubling
-  unit: s
   correct:
     en: Right. $e^{\lambda t_2} = 2$ gives $t_2 = \ln 2/\lambda =$ {{doubling}}.
     es: Correcto. $e^{\lambda t_2} = 2$ da $t_2 = \ln 2/\lambda =$ {{doubling}}.

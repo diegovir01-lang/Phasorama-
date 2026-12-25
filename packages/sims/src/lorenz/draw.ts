@@ -25,8 +25,8 @@ import { separationAt, type LorenzParams, type LorenzScene } from "./model";
 
 type LorenzRun = Run<LorenzParams, LorenzScene>;
 
-/** The clock: time in seconds, as the lessons count it. */
-export const clock = timeClock<LorenzParams, LorenzScene>(2, "s");
+/** The clock: time in the model's time units, as the lessons count it (the equations are dimensionless). */
+export const clock = timeClock<LorenzParams, LorenzScene>(2);
 
 export interface LorenzLayout {
   landscape: boolean;

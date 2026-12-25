@@ -6,7 +6,7 @@ The large panel shows two trajectories of the Lorenz system in three dimensions:
 
 The first plot below shows $x$ against time for both starts, and the second log₁₀|δ|, the distance between them on a logarithmic scale.
 
-Under the controls, the **results** table puts the theory of lessons 2 and 3 beside what the run measures: $\rho_H$ for the current $\sigma$ and $\beta$; whether the origin and the wing centers attract, with the largest real part of their eigenvalues; the starting separation; the growth rate λ fitted to ln|δ| from 2 s until the separation reaches $10^{-3}$; when |δ| first reaches 1; and the separation at the end of the run.
+Under the controls, the **results** table puts the theory of lessons 2 and 3 beside what the run measures: $\rho_H$ for the current $\sigma$ and $\beta$; whether the origin and the wing centers attract, with the largest real part of their eigenvalues; the starting separation; the growth rate λ fitted to ln|δ| from $t = 2$ until the separation reaches $10^{-3}$; when |δ| first reaches 1; and the separation at the end of the run.
 
 </ConceptSection>
 
@@ -24,7 +24,7 @@ The classic parameters, $\rho = 28$, with the two starts <Value of="delta9" /> a
 
 <Reveal after="lab-chaos-separation">
 
-- **Observe.** In the results table, all three equilibria are unstable, λ is about <Value of="rate" />, and |δ| reaches 1 at <Value of="measured9" />. In the log₁₀|δ| plot, a bumpy straight line that levels off.
+- **Observe.** In the results table, all three equilibria are unstable, λ is about <Value of="rate" />, and |δ| reaches 1 at $t =$ <Value of="measured9" />. In the log₁₀|δ| plot, a bumpy straight line that levels off.
 - **Explain.** With nothing to settle at, the trajectories wander over the attractor, and on it nearby states separate.
 
 </Reveal>
@@ -40,7 +40,7 @@ The same starts with $\rho = 10$, below $\rho_H$. Predict first.
 <Reveal after="lab-spiral-separation">
 
 - **Observe.** Both trajectories spiral into C+, at <Value of="spiralC" />. The results table reports C± stable and a negative growth rate, and the log₁₀|δ| curve falls until it turns into noise at the rounding level of the computer.
-- **Then.** Set $\rho$ to 20 and run it again. The table still says that C± are stable, yet the trajectory crosses between the wings <Value of="switches20" /> times, the last at <Value of="lastSwitch20" />, before it spirals in.
+- **Then.** Set $\rho$ to 20 and run it again. The table still says that C± are stable, yet the trajectory crosses between the wings <Value of="switches20" /> times, the last at $t =$ <Value of="lastSwitch20" />, before it spirals in.
 - **Explain.** Stability is local: C± draw in the states that come close enough, and a state that starts far away may wander for a long time before it does.
 
 </Reveal>
@@ -100,8 +100,8 @@ The first experiment again, with start B <Value of="delta12" /> from A: a thousa
 
 <Reveal after="lab-precision-wait">
 
-- **Observe.** In the table, |δ| now reaches 1 at <Value of="measured12" />, against <Value of="measured9" /> in experiment 1.
-- **Explain.** Three more digits of precision bought <Value of="later" /> of prediction. Try n from −1 to −12 yourself: the figure of lesson 3 collects the twelve results.
+- **Observe.** In the table, |δ| now reaches 1 at $t =$ <Value of="measured12" />, against $t =$ <Value of="measured9" /> in experiment 1.
+- **Explain.** Three more digits of precision bought <Value of="later" /> time units of prediction. Try n from −1 to −12 yourself: the figure of lesson 3 collects the twelve results.
 
 </Reveal>
 
@@ -114,9 +114,9 @@ The first experiment again, with start B <Value of="delta12" /> from A: a thousa
 What this laboratory leaves out:
 
 - Three variables are all that is left of the fluid equations. The model shows how chaos works, not how a real heated fluid behaves at these settings, and nobody forecasts weather with it.
-- In a chaotic system every numerical error grows the same way δ does, so after a while any computed trajectory differs from the exact one with the same start. What stays reliable is the solution over a short time, checked below for the first 5 seconds, and the shape of the attractor, which nearby trajectories all trace out.
+- In a chaotic system every numerical error grows the same way δ does, so after a while any computed trajectory differs from the exact one with the same start. What stays reliable is the solution over a short time, checked below up to $t = 5$, and the shape of the attractor, which nearby trajectories all trace out.
 - The computer keeps about 16 significant digits. A separation smaller than about <Value of="roundingFloor" /> of the size of the state cannot be stored, so in <Preset name="spiral" /> the log₁₀|δ| curve turns into noise there.
-- The equations are solved in fixed steps of <Value of="step" /> with the fourth-order Runge–Kutta method.
+- The equations are solved in fixed steps of $\Delta t =$ <Value of="step" /> with the fourth-order Runge–Kutta method.
 
 </Assumptions>
 
@@ -129,7 +129,7 @@ These checks run automatically on every change to this simulation, and we publis
 - The three equilibria are where the formulas put them, and the equations vanish there.
 - At every equilibrium, for three pairs of $\sigma$ and $\beta$ and eight values of $\rho$, the eigenvalues match NumPy's within $10^{-12}$ of the largest one.
 - The real part of the complex pair at $C_\pm$ changes sign between $\rho_H(1 - 10^{-6})$ and $\rho_H(1 + 10^{-6})$.
-- Over the first 5 seconds the simulation matches an independent, high-accuracy solver (SciPy's DOP853 at a tolerance of $10^{-12}$) to within $10^{-8}$ of the largest value. Longer comparisons say nothing in a chaotic system, because both solutions' errors grow like δ.
+- Up to $t = 5$ the simulation matches an independent, high-accuracy solver (SciPy's DOP853 at a tolerance of $10^{-12}$) to within $10^{-8}$ of the largest value. Longer comparisons say nothing in a chaotic system, because both solutions' errors grow like δ.
 - Halving the time step divides the error by about 16, as a fourth-order method should.
 - In <Preset name="butterfly" />, the growth rate of the separation matches the one measured on SciPy's solution to within 5%, and the separation itself to within 1% while it is below $10^{-3}$.
 - The same settings always draw the same frames: a fingerprint of every preset is stored and compared.

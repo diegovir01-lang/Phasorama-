@@ -63,7 +63,7 @@ const TEXT = {
     },
     stretch: {
       label: "A ball of 240 starting states on the Lorenz attractor, seen from the side, at four moments.",
-      title: (t: string) => (t === "0" ? "t = 0" : `t = ${t} s`),
+      title: (t: string) => `t = ${t}`,
       texts: (volume: string) => [
         "240 starts in a ball of radius 1.",
         "Stretched along the wing into a long, thin thread.",
@@ -75,8 +75,8 @@ const TEXT = {
     },
     crossing: {
       label: (a: string, b: string) =>
-        `One trajectory of the Lorenz system from 2 s to 7 s, seen from the side, x across and z up. The curve crosses itself in this view; at the circled crossing the first pass has ${a} and the second ${b}, so in three dimensions the two passes miss each other.`,
-      pass: (n: 1 | 2, y: string, t: string) => `The ${n === 1 ? "first" : "second"} pass, at t = ${t} s: ${y}.`,
+        `One trajectory of the Lorenz system from t = 2 to t = 7, seen from the side, x across and z up. The curve crosses itself in this view; at the circled crossing the first pass has ${a} and the second ${b}, so in three dimensions the two passes miss each other.`,
+      pass: (n: 1 | 2, y: string, t: string) => `The ${n === 1 ? "first" : "second"} pass, at t = ${t}: ${y}.`,
       gap: (d: string) => `In the side view the two passes meet at the circle; in three dimensions they are ${d} apart in y, and never touch.`,
     },
     rolls: {
@@ -128,12 +128,12 @@ const TEXT = {
     },
     transient: {
       label: (last: string, c: string, wing: string) =>
-        `x against time for 40 s at ρ = 20, from the butterfly preset's start. x jumps between positive and negative values, switching wings, the last time at ${last} s; then it settles, in shrinking oscillations, onto x = ${c}, the center ${wing}.`,
-      last: (t: string) => `last switch, ${t} s`,
+        `x against time up to t = 40 at ρ = 20, from the butterfly preset's start. x jumps between positive and negative values, switching wings, the last time at t = ${last}; then it settles, in shrinking oscillations, onto x = ${c}, the center ${wing}.`,
+      last: (t: string) => `last switch, t = ${t}`,
     },
     separation: {
       label: (rate: string) =>
-        `ln|δ| against time for the butterfly preset's two starts over 40 s. It rises from −20.7 roughly along a straight line, with bumps, and levels off near 3 once the separation is as large as the attractor. A straight line fitted from 2 s until |δ| reaches 10⁻³ has slope λ = ${rate} s⁻¹.`,
+        `ln|δ| against time for the butterfly preset's two starts up to t = 40. It rises from −20.7 roughly along a straight line, with bumps, and levels off near 3 once the separation is as large as the attractor. A straight line fitted from t = 2 until |δ| reaches 10⁻³ has slope λ = ${rate}.`,
       measured: "ln|δ|, from the simulation",
       fit: "Fitted line",
       slope: "slope λ",
@@ -141,16 +141,16 @@ const TEXT = {
     },
     horizon: {
       label: (t: string) =>
-        `The rise of ln|δ| idealized as a straight line of slope λ from ln|δ₀| at t = 0. It reaches the tolerance ln Δ, here Δ = 1, at t* ≈ ${t} s: the rise ln(Δ/|δ₀|) divided by the slope. The measured curve is drawn faintly behind it.`,
+        `The rise of ln|δ| idealized as a straight line of slope λ from ln|δ₀| at t = 0. It reaches the tolerance ln Δ, here Δ = 1, at t* ≈ ${t}: the rise ln(Δ/|δ₀|) divided by the slope. The measured curve is drawn faintly behind it.`,
     },
     prediction: {
       label: "Scatter plot: for two starts 10⁻¹ to 10⁻¹² apart, the time at which their separation first reaches 1, against the number of digits of the starting separation, with a straight line fitted to the points. A table with the same data follows.",
       x: "digits d (the starts are 10⁻ᵈ apart)",
-      y: "time until |δ| = 1 (s)",
+      y: "time until |δ| = 1",
       points: "Measured on the simulation",
       line: "Fitted straight line",
       digits: "Digits d",
-      time: "Time (s)",
+      time: "Time",
     },
   },
   es: {
@@ -188,7 +188,7 @@ const TEXT = {
     },
     stretch: {
       label: "Una bola de 240 estados iniciales sobre el atractor de Lorenz, vista de lado, en cuatro momentos.",
-      title: (t: string) => (t === "0" ? "t = 0" : `t = ${t} s`),
+      title: (t: string) => `t = ${t}`,
       texts: (volume: string) => [
         "240 inicios en una bola de radio 1.",
         "Estirada a lo largo del ala en un hilo largo y fino.",
@@ -200,8 +200,8 @@ const TEXT = {
     },
     crossing: {
       label: (a: string, b: string) =>
-        `Una trayectoria del sistema de Lorenz de 2 s a 7 s, vista de lado, con x en horizontal y z en vertical. En esta vista la curva se cruza consigo misma; en el cruce marcado con un círculo la primera pasada tiene ${a} y la segunda ${b}, así que en tres dimensiones las dos pasadas no se tocan.`,
-      pass: (n: 1 | 2, y: string, t: string) => `La ${n === 1 ? "primera" : "segunda"} pasada, en t = ${t} s: ${y}.`,
+        `Una trayectoria del sistema de Lorenz de t = 2 a t = 7, vista de lado, con x en horizontal y z en vertical. En esta vista la curva se cruza consigo misma; en el cruce marcado con un círculo la primera pasada tiene ${a} y la segunda ${b}, así que en tres dimensiones las dos pasadas no se tocan.`,
+      pass: (n: 1 | 2, y: string, t: string) => `La ${n === 1 ? "primera" : "segunda"} pasada, en t = ${t}: ${y}.`,
       gap: (d: string) => `En la vista lateral las dos pasadas se encuentran en el círculo; en tres dimensiones están a ${d} de distancia en y, y nunca se tocan.`,
     },
     rolls: {
@@ -253,12 +253,12 @@ const TEXT = {
     },
     transient: {
       label: (last: string, c: string, wing: string) =>
-        `x en función del tiempo durante 40 s con ρ = 20, desde el inicio del preajuste mariposa. x salta entre valores positivos y negativos, cambiando de ala, la última vez a los ${last} s; después se asienta, con oscilaciones cada vez menores, en x = ${c}, el centro ${wing}.`,
-      last: (t: string) => `último cambio, ${t} s`,
+        `x en función del tiempo hasta t = 40 con ρ = 20, desde el inicio del preajuste mariposa. x salta entre valores positivos y negativos, cambiando de ala, la última vez en t = ${last}; después se asienta, con oscilaciones cada vez menores, en x = ${c}, el centro ${wing}.`,
+      last: (t: string) => `último cambio, t = ${t}`,
     },
     separation: {
       label: (rate: string) =>
-        `ln|δ| en función del tiempo para los dos inicios del preajuste mariposa durante 40 s. Sube desde −20,7 más o menos en línea recta, con altibajos, y se aplana cerca de 3 cuando la separación es tan grande como el atractor. Una recta ajustada desde 2 s hasta que |δ| llega a 10⁻³ tiene pendiente λ = ${rate} s⁻¹.`,
+        `ln|δ| en función del tiempo para los dos inicios del preajuste mariposa hasta t = 40. Sube desde −20,7 más o menos en línea recta, con altibajos, y se aplana cerca de 3 cuando la separación es tan grande como el atractor. Una recta ajustada desde t = 2 hasta que |δ| llega a 10⁻³ tiene pendiente λ = ${rate}.`,
       measured: "ln|δ|, de la simulación",
       fit: "Recta ajustada",
       slope: "pendiente λ",
@@ -266,16 +266,16 @@ const TEXT = {
     },
     horizon: {
       label: (t: string) =>
-        `La subida de ln|δ| idealizada como una recta de pendiente λ que parte de ln|δ₀| en t = 0. Llega a la tolerancia ln Δ, aquí Δ = 1, en t* ≈ ${t} s: la subida ln(Δ/|δ₀|) dividida entre la pendiente. Detrás, en trazo tenue, la curva medida.`,
+        `La subida de ln|δ| idealizada como una recta de pendiente λ que parte de ln|δ₀| en t = 0. Llega a la tolerancia ln Δ, aquí Δ = 1, en t* ≈ ${t}: la subida ln(Δ/|δ₀|) dividida entre la pendiente. Detrás, en trazo tenue, la curva medida.`,
     },
     prediction: {
       label: "Gráfica de puntos: para dos inicios separados de 10⁻¹ a 10⁻¹², el instante en que su separación llega por primera vez a 1, en función del número de cifras de la separación inicial, con una recta ajustada a los puntos. Sigue una tabla con los mismos datos.",
       x: "cifras d (los inicios están a 10⁻ᵈ)",
-      y: "tiempo hasta |δ| = 1 (s)",
+      y: "tiempo hasta |δ| = 1",
       points: "Medido en la simulación",
       line: "Recta ajustada",
       digits: "Cifras d",
-      time: "Tiempo (s)",
+      time: "Tiempo",
     },
   },
 } as const;
@@ -884,7 +884,7 @@ function Transient({ locale }: FigureProps) {
   const end = x[x.length - 1]! > 0 ? c : -c;
   return (
     <Svg w={360} h={210} label={tx.label(num(last, 1, locale), num(end, 2, locale), wing)}>
-      <Axes p={p} xs={[0, 10, 20, 30, 40]} ys={[-20, -10, 0, 10, 20]} xLabel="t (s)" />
+      <Axes p={p} xs={[0, 10, 20, 30, 40]} ys={[-20, -10, 0, 10, 20]} xLabel="t" />
       <Text x={4} y={14} size={13} color={C.muted}>
         x
       </Text>
@@ -921,7 +921,7 @@ function LogSeparation({ locale, numbers }: FigureProps) {
   return (
     <div>
       <Svg w={280} h={220} label={tx.label(rate)} className="mx-auto max-w-xs">
-        <Axes p={p} xs={[0, 10, 20, 30, 40]} ys={[-20, -10, 0]} xLabel="t (s)" />
+        <Axes p={p} xs={[0, 10, 20, 30, 40]} ys={[-20, -10, 0]} xLabel="t" />
         <Text x={4} y={14} size={13} color={C.muted}>
           ln|δ|
         </Text>
@@ -956,7 +956,7 @@ function LogHorizon({ locale, numbers }: FigureProps) {
   const screen = fit.t.map((s, k) => [p.sx(s), p.sy(fit.ln[k]!)] as const);
   return (
     <Svg w={280} h={220} label={tx.label(num(tStar, 1, locale))} className="mx-auto max-w-xs">
-      <Axes p={p} xs={[0, 10, 20, 30, 40]} ys={[-20, -10, 0]} xLabel="t (s)" zero={false} />
+      <Axes p={p} xs={[0, 10, 20, 30, 40]} ys={[-20, -10, 0]} xLabel="t" zero={false} />
       <Text x={4} y={14} size={13} color={C.muted}>
         ln|δ|
       </Text>

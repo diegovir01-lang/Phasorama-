@@ -142,7 +142,7 @@ Con $\rho = 10$, el ejemplo <Preset name="spiral" />:
 
 1. $C_\pm$ están en <Value of="spiralC" /> y su imagen especular.
 2. Los valores propios ahí son <Value of="eig10Real" /> y <Value of="eig10Re" /> ± <Value of="eig10Im" />$\,i$. Las tres partes reales son negativas, así que $C_\pm$ son estables.
-3. El par complejo hace que el acercamiento sea en espiral: una vuelta cada $2\pi/$<Value of="eig10Im" /> = <Value of="turn10" />, cada vuelta más pequeña que la anterior.
+3. El par complejo hace que el acercamiento sea en espiral: una vuelta cada $2\pi/$<Value of="eig10Im" /> = <Value of="turn10" /> unidades de tiempo, cada vuelta más pequeña que la anterior.
 
 <Simulation preset="spiral" />
 
@@ -156,7 +156,7 @@ Los dos inicios son atraídos hacia el centro de un ala, y la distancia entre el
 
 1. Con $\sigma = 10$ y $\beta = 8/3$, $\rho_H =$ <Value of="rhoH" />. Como $28 > \rho_H$, la respuesta debería ser no.
 2. Con $\rho = 28$, $C_\pm = (\pm$<Value of="c28" />; $\pm$<Value of="c28" />; <Value of="z28" />$)$.
-3. Los valores propios de $J$ ahí son <Value of="eigCReal" /> y <Value of="eigCRe" /> ± <Value of="eigCIm" />$\,i$. El par complejo tiene parte real positiva: las trayectorias se alejan de $C_\pm$ en espiral, una vuelta cada <Value of="turn28" />, hasta que saltan a la otra ala.
+3. Los valores propios de $J$ ahí son <Value of="eigCReal" /> y <Value of="eigCRe" /> ± <Value of="eigCIm" />$\,i$. El par complejo tiene parte real positiva: las trayectorias se alejan de $C_\pm$ en espiral, una vuelta cada <Value of="turn28" /> unidades de tiempo, hasta que saltan a la otra ala.
 
 En el origen los valores propios son <Value of="eigOrigin" />: uno es positivo, así que el origen también repele. No queda ningún equilibrio donde asentarse, y las trayectorias vagan para siempre.
 
@@ -164,7 +164,7 @@ En el origen los valores propios son <Value of="eigOrigin" />: uno es positivo, 
 
 <ConceptSection title="Lo que promete la estabilidad, y lo que no">
 
-La estabilidad habla de los estados *cercanos* a un equilibrio. No dice nada sobre hasta dónde llega su atracción. Por debajo de $\rho_H$, una trayectoria que empieza lejos de $C_\pm$ puede vagar mucho tiempo antes de ser atrapada. Con $\rho = 20$, por ejemplo, el inicio del ejemplo <Preset name="butterfly" /> pasa de un ala a la otra <Value of="switches20" /> veces, la última a los <Value of="lastSwitch20" />, antes de acercarse en espiral a un centro, aunque los dos centros son estables todo el tiempo. Justo por debajo de $\rho_H$ es aún más extremo: ahí el atractor caótico ya existe junto a los dos centros estables, y un inicio puede vagar por él para siempre (Kaplan y Yorke, 1979).
+La estabilidad habla de los estados *cercanos* a un equilibrio. No dice nada sobre hasta dónde llega su atracción. Por debajo de $\rho_H$, una trayectoria que empieza lejos de $C_\pm$ puede vagar mucho tiempo antes de ser atrapada. Con $\rho = 20$, por ejemplo, el inicio del ejemplo <Preset name="butterfly" /> pasa de un ala a la otra <Value of="switches20" /> veces, la última en $t =$ <Value of="lastSwitch20" />, antes de acercarse en espiral a un centro, aunque los dos centros son estables todo el tiempo. Justo por debajo de $\rho_H$ es aún más extremo: ahí el atractor caótico ya existe junto a los dos centros estables, y un inicio puede vagar por él para siempre (Kaplan y Yorke, 1979).
 
 <Figure id="transient" caption="x en función del tiempo con ρ = 20, desde el inicio del preajuste mariposa. La trayectoria cambia de ala una y otra vez, aunque los dos centros son estables, hasta su último cambio; después se acerca en espiral al centro de un ala." />
 

@@ -910,8 +910,8 @@ Lotka–Volterra) that the counter left out, while most canvases already printed
 - **One source for every place that shows it.** The player's counter, its slider's spoken value, the canvas's own
   readout and the name of the canvas's time axis are all built from the clock, so they cannot disagree. A test
   draws every preset at three frames and checks the canvas prints exactly the player's reading.
-- **What each laboratory shows**: the simple pendulum, t in s; the Lorenz attractor, t in s, as its lessons count
-  it; Taylor polynomials, the order n of Tₙ on show; linear systems, t with no unit (its laboratory says the unit is
+- **What each laboratory shows**: the simple pendulum, t in s; the Lorenz attractor, t in s, as its lessons counted
+  it then (t with no unit since ADR-043); Taylor polynomials, the order n of Tₙ on show; linear systems, t with no unit (its laboratory says the unit is
   whatever the entries of A use); Van der Pol, t with no unit (scaled time); Lotka–Volterra, t in years; the driven
   oscillator, t in s; SIR, t in d; matrices as transformations, s; Riemann sums, n. Decimals follow each canvas.
 - **The slider's accessible name** follows the clock: "Time" for t, and for the others the quantity itself
@@ -927,8 +927,35 @@ Lotka–Volterra) that the counter left out, while most canvases already printed
 **Consequences.**
 - A new simulation must give its clock (the test fails on a module without one) and, if the clock is not time, a
   label for its slider.
-- The Lorenz equations are dimensionless; the unit calls their time seconds, and the clock follows the unit. If you
-  prefer "time units" there, it is a change to the lessons, the canvas and the clock together.
+- ~~The Lorenz equations are dimensionless; the unit calls their time seconds, and the clock follows the unit.~~
+  Superseded by ADR-043: the unit counts time in the model's time units.
+
+## ADR-043 · The Lorenz unit counts time in the model's time units, not seconds · accepted (your instruction) · 2026-12-25
+
+**Context.** ADR-042 noted that the Lorenz equations are dimensionless while the unit called their time seconds;
+you chose "unidades de tiempo" (2026-12-25). In Lorenz's scaling, time is measured against how long heat takes to
+spread across the layer, so one time unit lasts a different number of seconds for every fluid and depth. Calling
+it seconds taught a unit the model does not have, and rates in s⁻¹ and the step in milliseconds with it.
+
+**Decision.**
+- Lesson 1 says it where the parameters are introduced: the equations are written without units, time is counted
+  in time units of the model, and how many seconds one lasts depends on the fluid and on the depth of the layer.
+- **Lessons and questions**: an instant reads "t = 20.8" and a duration "0.86 time units" (in Spanish
+  "unidades de tiempo", with the articles agreeing); "radians per time unit", "in one time unit"; the three numeric
+  questions about times no longer print "s" beside the answer box.
+- **Values** (`values.ts`): times, rates (λ, the contraction rate σ + 1 + β) and the step Δt = 0.001 carry no
+  unit; `volumeSecond` is now `volumePerTime`. The content test pins λ and the first time |δ| reaches 1 as bare
+  numbers against the SciPy reference.
+- **Laboratory**: the clock reads "t = 40.00" with the axes "t", the results table gives λ without s⁻¹, "|δ|
+  reaches 1 at t = 20.8" and "doubles every 0.86 time units", and the canvas's text alternative says "At t = 40".
+  The canvas digest was regenerated; the other nine are unchanged.
+- **Figures**: titles "t = 2", axes "t", "time until |δ| = 1" and the Hopf plot's "largest Re λ", and their text
+  alternatives, all without seconds.
+
+**Consequences.**
+- The numbers themselves did not change, only their unit: every answer graded before is graded the same way.
+- The pendulum, the driven oscillator, SIR and Lotka–Volterra keep their physical units, because their models
+  are written in them.
 
 ## Pending decisions (yours)
 

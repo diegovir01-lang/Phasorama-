@@ -142,7 +142,7 @@ At $\rho = 10$, the <Preset name="spiral" /> preset:
 
 1. $C_\pm$ sit at <Value of="spiralC" /> and its mirror image.
 2. The eigenvalues there are <Value of="eig10Real" /> and <Value of="eig10Re" /> ± <Value of="eig10Im" />$\,i$. All three real parts are negative, so $C_\pm$ are stable.
-3. The complex pair makes the approach a spiral: one turn every $2\pi/$<Value of="eig10Im" /> = <Value of="turn10" />, each turn smaller than the last.
+3. The complex pair makes the approach a spiral: one turn every $2\pi/$<Value of="eig10Im" /> = <Value of="turn10" /> time units, each turn smaller than the last.
 
 <Simulation preset="spiral" />
 
@@ -156,7 +156,7 @@ Both starts are drawn into the center of one wing, and the distance between them
 
 1. With $\sigma = 10$ and $\beta = 8/3$, $\rho_H =$ <Value of="rhoH" />. Since $28 > \rho_H$, the answer should be no.
 2. At $\rho = 28$, $C_\pm = (\pm$<Value of="c28" />, $\pm$<Value of="c28" />, <Value of="z28" />$)$.
-3. The eigenvalues of $J$ there are <Value of="eigCReal" /> and <Value of="eigCRe" /> ± <Value of="eigCIm" />$\,i$. The complex pair has a positive real part: trajectories spiral away from $C_\pm$, one turn every <Value of="turn28" />, until they are thrown to the other wing.
+3. The eigenvalues of $J$ there are <Value of="eigCReal" /> and <Value of="eigCRe" /> ± <Value of="eigCIm" />$\,i$. The complex pair has a positive real part: trajectories spiral away from $C_\pm$, one turn every <Value of="turn28" /> time units, until they are thrown to the other wing.
 
 At the origin the eigenvalues are <Value of="eigOrigin" />: one positive, so the origin repels too. No equilibrium is left to settle at, and the trajectories wander forever.
 
@@ -164,7 +164,7 @@ At the origin the eigenvalues are <Value of="eigOrigin" />: one positive, so the
 
 <ConceptSection title="What stability promises, and what it does not">
 
-Stability is a statement about states *close* to an equilibrium. It says nothing about how far its pull reaches. Below $\rho_H$, a trajectory that starts far from $C_\pm$ can wander for a long time before it is caught. At $\rho = 20$, for example, the start of the <Preset name="butterfly" /> preset crosses from one wing to the other <Value of="switches20" /> times, the last at <Value of="lastSwitch20" />, before it spirals in toward one center, although both centers are stable all along. Just below $\rho_H$ it gets more extreme: there the chaotic attractor already exists beside the two stable centers, and a start can wander on it forever (Kaplan and Yorke, 1979).
+Stability is a statement about states *close* to an equilibrium. It says nothing about how far its pull reaches. Below $\rho_H$, a trajectory that starts far from $C_\pm$ can wander for a long time before it is caught. At $\rho = 20$, for example, the start of the <Preset name="butterfly" /> preset crosses from one wing to the other <Value of="switches20" /> times, the last at $t =$ <Value of="lastSwitch20" />, before it spirals in toward one center, although both centers are stable all along. Just below $\rho_H$ it gets more extreme: there the chaotic attractor already exists beside the two stable centers, and a start can wander on it forever (Kaplan and Yorke, 1979).
 
 <Figure id="transient" caption="x against time at ρ = 20, from the butterfly preset's start. The trajectory switches wings again and again, although both centers are stable, until its last switch; then it spirals in toward the center of one wing." />
 

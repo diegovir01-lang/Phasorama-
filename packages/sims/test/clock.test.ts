@@ -14,7 +14,7 @@ describe("every simulation has a clock in its lessons' notation", () => {
   // The symbol and unit each unit's lessons use for what advances as the run plays.
   const EXPECTED: Record<string, { symbol: string; unit?: string }> = {
     pendulum: { symbol: "t", unit: "s" },
-    lorenz: { symbol: "t", unit: "s" },
+    lorenz: { symbol: "t" },
     taylor: { symbol: "n" },
     "linear-plane": { symbol: "t" },
     "van-der-pol": { symbol: "t" },

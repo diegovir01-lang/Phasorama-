@@ -238,7 +238,7 @@
     },
     "lorenz": {
       "title": "Lorenz attractor",
-      "describe": "The Lorenz system with σ = {sigma}, ρ = {rho} and β = {beta}, started at ({x0}, {y0}, {z0}) and at a second point {separation} away along x. {regime, select, origin {With ρ at most 1 the origin is the only equilibrium, and every trajectory decays to it.} settle {The equilibria C+ and C− are stable: trajectories that come near them are drawn in.} other {All three equilibria are unstable: none of them draws in the trajectories around it.}} After {duration} s the two trajectories are {final} apart{grew, select, yes {: the tiny difference has grown.} other {: the difference has shrunk.}}",
+      "describe": "The Lorenz system with σ = {sigma}, ρ = {rho} and β = {beta}, started at ({x0}, {y0}, {z0}) and at a second point {separation} away along x. {regime, select, origin {With ρ at most 1 the origin is the only equilibrium, and every trajectory decays to it.} settle {The equilibria C+ and C− are stable: trajectories that come near them are drawn in.} other {All three equilibria are unstable: none of them draws in the trajectories around it.}} At t = {duration} the two trajectories are {final} apart{grew, select, yes {: the tiny difference has grown.} other {: the difference has shrunk.}}",
       "params": {
         "sigma": "σ, Prandtl number",
         "rho": "ρ, heating (Rayleigh ratio)",
@@ -277,11 +277,11 @@
         "unstable": "unstable",
         "start": "Starting separation |δ₀|",
         "rate": "Measured growth rate λ",
-        "doubling": "the separation doubles every {time} s",
+        "doubling": "the separation doubles every {time} time units",
         "shrinking": "the separation shrinks",
         "noRate": "not enough data",
         "reach": "|δ| reaches 1 at",
-        "neverReaches": "not within the {duration} s simulated",
+        "neverReaches": "not before t = {duration}, where the run ends",
         "final": "Final separation |δ|"
       }
     },
@@ -1019,7 +1019,7 @@
       "hopf": {
         "series": "Largest real part of the eigenvalues at C±",
         "x": "ρ",
-        "y": "largest Re λ (s⁻¹)",
+        "y": "largest Re λ",
         "label": "The largest real part of the eigenvalues at the wing centers C± against ρ, for σ = 10 and β = 8/3: negative below ρ_H, positive above.",
         "control": "ρ",
         "readout": {

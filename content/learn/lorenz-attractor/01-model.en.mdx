@@ -36,7 +36,7 @@ The three parameters describe the fluid and how it is heated:
 - $\rho$ is the Rayleigh number divided by its critical value: it says how hard the layer is heated compared with the point where the rolls start.
 - $\beta$ depends on the width of the rolls compared with the depth of the layer.
 
-Lorenz used $\sigma = 10$ and $\beta = 8/3$, and so does this unit; $\rho$ is the parameter to vary.
+Lorenz used $\sigma = 10$ and $\beta = 8/3$, and so does this unit; $\rho$ is the parameter to vary. The equations are written without units: time is counted in a unit set by how long heat takes to spread across the layer. So the times in these lessons are in **time units** of the model, not in seconds; how many seconds one lasts depends on the fluid and on the depth of the layer.
 
 <KnowledgeCheck id="lorenz-meaning-rho" />
 
@@ -56,7 +56,7 @@ Below it, the first plot shows $x$ against time for both starts. The second show
 
 <Simulation preset="butterfly" />
 
-In <Preset name="butterfly" /> the two starts are <Value of="delta9" /> apart. For a long time B hides exactly under A; then, at about <Value of="measured9" />, they separate and never meet again. Both keep tracing the same two-winged shape, the **Lorenz attractor**, but at any given moment they are on different parts of it.
+In <Preset name="butterfly" /> the two starts are <Value of="delta9" /> apart. For a long time B hides exactly under A; then, at about $t =$ <Value of="measured9" />, they separate and never meet again. Both keep tracing the same two-winged shape, the **Lorenz attractor**, but at any given moment they are on different parts of it.
 
 <KnowledgeCheck id="lorenz-determinism" />
 
@@ -88,7 +88,7 @@ $$
 V(t) = V(0)\,e^{-(\sigma + 1 + \beta)\,t} .
 $$
 
-With Lorenz's values the rate is <Value of="contraction" />: every second, a volume is multiplied by <Value of="volumeSecond" />. A system that loses volume like this is called **dissipative**, like a pendulum with friction. All its trajectories crowd onto a set of zero volume, the attractor. And yet, as the simulation shows, nearby trajectories on it separate. Both happen at once: the cloud is stretched in one direction and squeezed much harder in the others, like dough that is rolled thin and folded over.
+With Lorenz's values the rate is <Value of="contraction" /> per time unit: in one time unit, a volume is multiplied by <Value of="volumePerTime" />. A system that loses volume like this is called **dissipative**, like a pendulum with friction. All its trajectories crowd onto a set of zero volume, the attractor. And yet, as the simulation shows, nearby trajectories on it separate. Both happen at once: the cloud is stretched in one direction and squeezed much harder in the others, like dough that is rolled thin and folded over.
 
 <Figure id="stretch-fold" caption="A ball of 240 starts, followed with the model's own equations. It is drawn out into a thread along one wing, then split between the two wings and folded over, while its volume shrinks as the divergence says." />
 
@@ -102,14 +102,14 @@ The Lorenz equations are almost linear: the only nonlinear terms are the product
 
 The third variable is essential too. In a plane two trajectories can never cross, because each point has a single velocity, and that leaves a trajectory that stays in a bounded region only two fates: to approach an equilibrium or a closed loop (the Poincaré–Bendixson theorem). To stretch and fold without crossing itself, a trajectory needs at least three dimensions.
 
-<Figure id="projection-crossing" caption="Five seconds of one trajectory, seen from the side. In this view the curve crosses itself, but the two passes through the circled point are at different depths y: in three dimensions they miss each other. In a plane they could not." />
+<Figure id="projection-crossing" caption="Five time units of one trajectory, seen from the side. In this view the curve crosses itself, but the two passes through the circled point are at different depths y: in three dimensions they miss each other. In a plane they could not." />
 
 </ConceptSection>
 
 <Summary>
 
 - Lorenz's equations are a drastic simplification of a fluid layer heated from below: $x$ measures the rolling, $y$ and $z$ the temperature, $\sigma$ the fluid, $\beta$ the shape of the rolls and $\rho$ the heating.
-- The state $(x, y, z)$ determines the whole future, yet two starts <Value of="delta9" /> apart separate completely within <Value of="measured9" />: deterministic does not mean predictable.
+- The state $(x, y, z)$ determines the whole future, yet two starts <Value of="delta9" /> apart separate completely by $t =$ <Value of="measured9" />: deterministic does not mean predictable.
 - The equations are unchanged by $(x, y, z) \to (-x, -y, z)$, which is why the attractor has two mirror-image wings.
 - Volumes in state space shrink as $e^{-(\sigma + 1 + \beta)t}$, so trajectories crowd onto an attractor of zero volume, on which nearby trajectories still separate.
 - Chaos needs nonlinear terms and at least three variables.
