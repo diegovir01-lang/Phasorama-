@@ -259,12 +259,13 @@ def write_logistic_map(check: bool) -> int:
 
 def write_double_well(check: bool) -> int:
     from .double_well import build as build_double_well
+    from .double_well import matches
 
     data = build_double_well()
     path = path_for("double-well-structure")
     if check:
         stored = json.loads(path.read_text())
-        ok = _close(data, stored, 1e-10)
+        ok = matches(data, stored, _close)
         print(f"double-well-structure: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
         return 0 if ok else 1
     path.write_text(json.dumps(data, separators=(",", ":")) + "\n")

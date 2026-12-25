@@ -184,6 +184,24 @@ def dissipation(gamma: float, force: float, start: tuple[float, float], duration
     }
 
 
+# How closely a rebuild must match the stored fixture. The separatrices are followed for 20 time units, the stable
+# branches backward in time, where friction pumps energy in and neighbouring solutions spread apart: a change in the
+# last bit of a step size (a different BLAS kernel's summation order in SciPy's error norm) moves their far ends by
+# about 1e-7. Everything else rebuilds to 1e-13. The TypeScript module is compared with the separatrices to 1e-6.
+REPRODUCIBLE = 1e-10
+REPRODUCIBLE_MANIFOLDS = 1e-6
+
+
+def matches(fresh: dict, stored: dict, close) -> bool:
+    """Whether a rebuild matches the stored fixture, with the separatrices held to their own tolerance."""
+    rest = [k for k in fresh if k != "manifolds"]
+    return (
+        fresh.keys() == stored.keys()
+        and close({k: fresh[k] for k in rest}, {k: stored[k] for k in rest}, REPRODUCIBLE)
+        and close(fresh["manifolds"], stored["manifolds"], REPRODUCIBLE_MANIFOLDS)
+    )
+
+
 def build() -> dict:
     return {
         "description": "Tilted double well with friction, x' = y, y' = x - x^3 - gamma y + F: equilibria, separatrices, fates",

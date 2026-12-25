@@ -1049,7 +1049,9 @@ show all of it: a ball in a double well with friction and a sideways push, ẍ =
   exactly, every branch of the saddle's manifolds, where a grid of starts ends (judged when its energy first falls
   below the hump's, confirmed to t = 200) and the energy balance E(T) − E(0) = −γ∫y² dt. `double-well.json` and
   `double-well-snap.json` are two runs for the integrator's cross-check. The TypeScript tests check the module
-  against all of them.
+  against all of them. A rebuild must match the stored fixture to 1e-10, except the separatrices, held to 1e-6:
+  the stable branches are followed backward in time, where friction pumps energy in, and a change in the last bit
+  of a step size (another machine's BLAS summation order) moves their far ends by about 1e-7. CI caught it.
 - **Its figures** (`figures/well.tsx`, numbers from `figures/well-data.ts`): blue, trajectories; orange, the
   saddle's separatrices; magenta, the nullclines; ink for the landscape, the equilibria, the linearization (dashed)
   and every plane of parameters. Eight figures: the landscape with and without the push, the nullclines with a
