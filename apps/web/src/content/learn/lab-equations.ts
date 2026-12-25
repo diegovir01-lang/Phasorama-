@@ -37,7 +37,7 @@ export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
     initial: { x0: "x_0", y0: "y_0" },
   },
   "coupled-oscillators": {
-    tex: String.raw`\begin{gathered} \ddot x_1 = -\p{\omega_0}^2 x_1 - \p{\kappa}\,(x_1 - x_2) - \p{\gamma}\,\dot x_1 + \p{F}\cos(\p{\omega}\, t) \\ \ddot x_2 = -\p{\omega_0}^2 x_2 - \p{\kappa}\,(x_2 - x_1) - \p{\gamma}\,\dot x_2 \\ \p{x_1(0)}, \quad \p{x_2(0)}, \qquad \dot x_1(0) = \dot x_2(0) = 0 \end{gathered}`,
+    tex: String.raw`\begin{gathered} \begin{aligned} \ddot x_1 &= -\p{\omega_0}^2 x_1 - \p{\kappa}\,(x_1 - x_2) - \p{\gamma}\,\dot x_1 \\ &\qquad + \p{F}\cos(\p{\omega}\, t) \\ \ddot x_2 &= -\p{\omega_0}^2 x_2 - \p{\kappa}\,(x_2 - x_1) - \p{\gamma}\,\dot x_2 \end{aligned} \\ \p{x_1(0)}, \quad \p{x_2(0)}, \qquad \dot x_1(0) = \dot x_2(0) = 0 \end{gathered}`,
     params: { omega0: String.raw`\omega_0`, kappa: String.raw`\kappa`, gamma: String.raw`\gamma`, force: "F", omega: String.raw`\omega` },
     initial: { x10: "x_1(0)", x20: "x_2(0)" },
   },

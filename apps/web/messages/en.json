@@ -903,7 +903,7 @@
           "mixed": "both modes at once",
           "rest": "at rest: only the drive sets them moving"
         },
-        "modeEnergy": "Energy in each mode, q₁′² + ω₁²q₁² and q₂′² + ω₂²q₂², at the start",
+        "modeEnergy": "Energy in each mode, q̇₁² + ω₁²q₁² and q̇₂² + ω₂²q₂², at the start",
         "modeEnergyNote": "at the end of the run: {a} and {b}, the same: the modes do not trade energy",
         "modeEnergyChanged": "at the end of the run: {a} and {b} (the damping and the drive change them)",
         "massEnergy": "At the end: each mass, ½v² + ½ω₀²x², and the coupling spring, ½κ(x₁ − x₂)²",

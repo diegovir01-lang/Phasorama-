@@ -1,0 +1,94 @@
+{/* Osciladores acoplados y modos normales, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Un resorte, luego tres">
+
+Una masa $m$ sujeta a un resorte de rigidez $k$, desplazada y soltada, oscila de un lado a otro para siempre si nada la frena. La segunda ley de Newton para su desplazamiento $x$ desde el reposo, dividida entre $m$, es
+
+$$
+\ddot x = -\omega_0^2\, x , \qquad \omega_0 = \sqrt{k/m} ,
+$$
+
+y su solución, $x = A\cos(\omega_0 t - \varphi)$, se repite cada $2\pi/\omega_0$. Ahora pon dos de esas masas una junto a otra, cada una sujeta a su propia pared con su propio resorte, y únelas con un tercer resorte de rigidez $k_c$, el **resorte de acoplamiento**. Cada masa todavía puede oscilar, pero ya no por su cuenta: lo que hace una, el resorte de acoplamiento se lo transmite a la otra.
+
+<Figure id="coupled-setup" caption="Dos masas iguales entre dos paredes. Cada una está sujeta por su propio resorte de rigidez k, y un tercer resorte, de rigidez k_c, las une. Los desplazamientos x₁ y x₂ se miden desde el reposo, positivos hacia la pared derecha, así que el resorte de acoplamiento se estira x₂ − x₁." />
+
+Toma los dos desplazamientos como positivos hacia la pared derecha. El resorte propio de la masa 1 la jala de vuelta con $-k x_1$. El resorte de acoplamiento está estirado $x_2 - x_1$, así que jala a la masa 1 hacia la masa 2 con $k_c (x_2 - x_1)$, y a la masa 2 hacia la masa 1 con la fuerza opuesta. Dividida entre $m$, la ley de Newton para cada masa queda
+
+$$
+\begin{aligned}
+\ddot x_1 &= -\omega_0^2\, x_1 - \kappa\,(x_1 - x_2) , \\
+\ddot x_2 &= -\omega_0^2\, x_2 - \kappa\,(x_2 - x_1) ,
+\end{aligned}
+$$
+
+con $\omega_0 = \sqrt{k/m}$ y $\kappa = k_c/m$, ambas por unidad de masa.
+
+<Definition term="Osciladores acoplados">
+
+Dos **osciladores acoplados** son osciladores cuyas ecuaciones de movimiento comparten un término, de modo que ninguno puede moverse sin actuar sobre el otro. Aquí $\omega_0$ es la frecuencia angular de una masa con su propio resorte, con la otra quieta y sin resorte de acoplamiento, y $\kappa$, la **constante de acoplamiento**, mide la rigidez del resorte de acoplamiento por unidad de masa.
+
+</Definition>
+
+<KnowledgeCheck id="coupled-sign-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El término de acoplamiento">
+
+El término de acoplamiento $\kappa\,(x_1 - x_2)$ depende solo de la diferencia de los dos desplazamientos, porque el resorte de acoplamiento solo siente cuánto se estira o se comprime. Si las masas se mueven juntas, lo mismo y hacia el mismo lado, conserva su longitud y cada masa siente solo su propio resorte. La constante $\kappa$ tiene las unidades de $\omega_0^2$, s⁻², así que se pueden comparar: cuando $\kappa$ es mucho menor que $\omega_0^2$, el acoplamiento es **débil**, y cada masa casi oscila por su cuenta.
+
+<WorkedExample title="El primer instante">
+
+El ejemplo de esta unidad tiene $\omega_0 = 2$ rad/s, así que una masa sola oscila una vez cada $\pi \approx 3{,}14$ s, y $\kappa = 0{,}42$ s⁻², un acoplamiento débil. Desplaza la masa 1 hasta $x_1 = 1$ m, hacia la masa 2, deja la masa 2 en $x_2 = 0$ y suelta las dos desde el reposo.
+
+1. Masa 1: $\ddot x_1 = -4 \times 1 - 0{,}42 \times (1 - 0) = -$<Value of="releaseA1" /> m/s². Su propio resorte y el resorte de acoplamiento comprimido la empujan de vuelta.
+2. Masa 2: $\ddot x_2 = -4 \times 0 - 0{,}42 \times (0 - 1) = $ <Value of="releaseA2" /> m/s². Solo el resorte de acoplamiento actúa sobre ella, y la empuja hacia donde se movió la masa 1, diez veces más suave.
+3. Así que la masa 2 empieza a moverse, despacio al principio, y desde ese momento los dos movimientos quedan enredados: la aceleración de cada masa depende de dónde está la otra.
+
+</WorkedExample>
+
+<KnowledgeCheck id="coupled-accel-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Dónde está la energía">
+
+Cada resorte guarda energía, y cada masa lleva energía cinética. Por unidad de masa, en J/kg, el total se reparte en tres partes: la masa 1 con su propio resorte, la masa 2 con su propio resorte y el resorte de acoplamiento,
+
+$$
+\begin{gathered}
+E = E_1 + E_2 + U , \\[4pt]
+E_1 = \tfrac12\, \dot x_1^2 + \tfrac12\, \omega_0^2 x_1^2 , \\[4pt]
+E_2 = \tfrac12\, \dot x_2^2 + \tfrac12\, \omega_0^2 x_2^2 , \\[4pt]
+U = \tfrac12\, \kappa\,(x_1 - x_2)^2 .
+\end{gathered}
+$$
+
+Multiplica cada ecuación de movimiento por la velocidad de su masa y suma las dos: cada término se vuelve la tasa de cambio de una parte de $E$, y la suma es cero. Sin amortiguamiento, la energía total es constante, pero nada le impide moverse entre las partes. Al soltar las masas en el ejemplo, $E_1 =$ <Value of="startE1" /> J/kg, $E_2 = 0$ y $U =$ <Value of="startU" /> J/kg: toda la energía está en la masa 1 y en el resorte de acoplamiento comprimido.
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La simulación integra las dos ecuaciones de movimiento desde el inicio que elijas. Su franja superior muestra las masas mismas entre las paredes: la masa 1 azul, la masa 2 naranja y el resorte de acoplamiento magenta, con tres barras al lado para las energías $E_1$, $E_2$ y $U$. Abajo, a la izquierda o en medio, están los desplazamientos $x_1$, en azul, y $x_2$, en naranja, en función del tiempo, con curvas a trazos para la envolvente dentro de la que se queda cada oscilación. El último panel es el plano del punto $(x_1;\ x_2)$, el tema de la lección 2, o, con forzamiento, las curvas de respuesta de la lección 4. El contador junto al botón de reproducir marca el tiempo $t$ en segundos.
+
+<Simulation preset="exchange" />
+
+En <Preset name="exchange" />, $\omega_0 = 2$ rad/s y $\kappa = 0{,}42$ s⁻², sin amortiguamiento ni forzamiento; la masa 1 empieza en $x_1(0) = 1$ m y la masa 2 en $x_2(0) = 0$, las dos en reposo, como en el ejemplo. La oscilación de la masa 1 se encoge, vaivén tras vaivén, mientras la de la masa 2 crece. Tras unos <Value of="exchangeSwings" /> vaivenes, en $t =$ <Value of="exchangeStillAt" /> s, la masa 1 está prácticamente quieta y la masa 2 oscila el metro completo; luego la oscilación regresa. Las barras de energía lo siguen: $E_1$ se vacía en $E_2$ y se vuelve a llenar, mientras la $U$ del resorte de acoplamiento nunca guarda más del <Value of="exchangeUMaxShare" /> % del total. Lleva la energía de un lado a otro sin quedársela.
+
+<Figure id="coupled-exchange" caption="La simulación completa del intercambio: los desplazamientos de la masa 1 y de la masa 2 durante 32 s, cada uno dentro de su envolvente a trazos. La oscilación de la masa 1 se reduce a nada a los 15,7 s, justo cuando la de la masa 2 alcanza el metro completo, y a los 31,4 s la oscilación ha vuelto a la masa 1." />
+
+El intercambio es lento porque el acoplamiento es débil: en cada vaivén, el resorte de acoplamiento transmite solo un poco del movimiento. Las lecciones 2 y 3 explican por qué tarda exactamente <Value of="exchangeTransfer" /> s, y por qué algunos inicios nunca intercambian nada.
+
+<KnowledgeCheck id="coupled-together-predict" />
+
+</ConceptSection>
+
+<Summary>
+
+- Dos masas con resortes unidas por un resorte de acoplamiento cumplen $\ddot x_1 = -\omega_0^2 x_1 - \kappa\,(x_1 - x_2)$ y $\ddot x_2 = -\omega_0^2 x_2 - \kappa\,(x_2 - x_1)$, con $\omega_0 = \sqrt{k/m}$ y $\kappa = k_c/m$.
+- El término de acoplamiento depende solo de la diferencia $x_1 - x_2$: el resorte de acoplamiento actúa solo cuando las masas se mueven distinto. El acoplamiento es débil cuando $\kappa$ es mucho menor que $\omega_0^2$.
+- La energía se reparte en $E_1$, $E_2$ y $U = \tfrac12 \kappa\,(x_1 - x_2)^2$. Sin amortiguamiento el total es constante, pero se mueve entre las masas.
+- Si empieza solo la masa 1 y el acoplamiento es débil, la oscilación pasa por completo a la masa 2 y regresa, una y otra vez.
+
+</Summary>

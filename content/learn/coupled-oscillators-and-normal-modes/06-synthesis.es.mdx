@@ -1,0 +1,89 @@
+{/* Osciladores acoplados y modos normales, lección 6: síntesis y evaluación final (español). */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Dos masas iguales, cada una con su propio resorte y unidas por un resorte de acoplamiento, cumplen $\ddot x_1 = -\omega_0^2 x_1 - \kappa\,(x_1 - x_2)$ y $\ddot x_2 = -\omega_0^2 x_2 - \kappa\,(x_2 - x_1)$, con $\omega_0^2 = k/m$ y $\kappa = k_c/m$. El acoplamiento actúa solo cuando las masas se mueven distinto.
+- Un **modo normal** es un movimiento con una sola frecuencia y una forma fija, un vector propio de la matriz de rigidez. El **modo 1**, en $\omega_1 = \omega_0$, mueve las masas en fase; el **modo 2**, en $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$, en oposición.
+- Las **coordenadas normales** $q_1 = (x_1 + x_2)/2$ y $q_2 = (x_1 - x_2)/2$ son dos osciladores independientes. Todo movimiento es una suma de los modos, $x_1 = q_1 + q_2$ y $x_2 = q_1 - q_2$, y cada modo conserva su energía.
+- Empezar con una sola masa da partes iguales de los dos modos, que pulsan: la oscilación pasa por completo a la otra masa en $\pi/(\omega_2 - \omega_1)$. Un acoplamiento débil acerca los modos y hace lento el intercambio.
+- Con amortiguamiento y un forzamiento sobre la masa 1 hay dos resonancias, en $\omega_1$ y $\omega_2$. En $\omega_a = \sqrt{\omega_0^2 + \kappa}$ la masa forzada se queda quieta, porque la fuerza del resorte de acoplamiento cancela el forzamiento: el principio del **absorbedor de vibraciones**.
+
+</Summary>
+
+<KeyEquations>
+
+Las ecuaciones de movimiento, con amortiguamiento y un forzamiento sobre la masa 1:
+
+$$
+\begin{aligned}
+\ddot x_1 &= -\omega_0^2\, x_1 - \kappa\,(x_1 - x_2) \\
+&\qquad - \gamma\,\dot x_1 + F\cos\omega t , \\
+\ddot x_2 &= -\omega_0^2\, x_2 - \kappa\,(x_2 - x_1) - \gamma\,\dot x_2 .
+\end{aligned}
+$$
+
+Los modos, sus frecuencias y sus formas:
+
+$$
+\begin{gathered}
+\omega_1 = \omega_0 , \quad (1;\ 1) , \\[4pt]
+\omega_2 = \sqrt{\omega_0^2 + 2\kappa} , \quad (1;\ -1) .
+\end{gathered}
+$$
+
+Las coordenadas normales y lo que deshacen:
+
+$$
+\begin{gathered}
+q_1 = \frac{x_1 + x_2}{2} , \qquad q_2 = \frac{x_1 - x_2}{2} , \\[4pt]
+x_1 = q_1 + q_2 , \qquad x_2 = q_1 - q_2 .
+\end{gathered}
+$$
+
+La energía, por partes y por modos:
+
+$$
+\begin{gathered}
+E = \tfrac12 \dot x_1^2 + \tfrac12 \dot x_2^2 + \tfrac12 \omega_0^2 (x_1^2 + x_2^2) \\
++ \tfrac12 \kappa\,(x_1 - x_2)^2 \\[4pt]
+= (\dot q_1^2 + \omega_1^2 q_1^2) + (\dot q_2^2 + \omega_2^2 q_2^2) .
+\end{gathered}
+$$
+
+El tiempo de transferencia, y la frecuencia a la que la masa forzada se queda quieta:
+
+$$
+t_{\text{transf}} = \frac{\pi}{\omega_2 - \omega_1} , \qquad \omega_a = \sqrt{\omega_0^2 + \kappa} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Olvidar el 2 del segundo modo.** En el modo 2 el resorte de acoplamiento se comprime el doble del desplazamiento de cada masa: $\omega_2^2 = \omega_0^2 + 2\kappa$, no $\omega_0^2 + \kappa$. La frecuencia con $\kappa$ sola es la frecuencia de quietud del par forzado.
+- **Pensar que el resorte de acoplamiento cambia el modo 1.** En el modo 1 conserva su longitud, así que su rigidez no importa: $\omega_1 = \omega_0$ para cualquier $\kappa$.
+- **Tomar la pulsación completa por la transferencia.** La oscilación llega a la otra masa en $\pi/(\omega_2 - \omega_1)$; $2\pi/(\omega_2 - \omega_1)$ es el tiempo en volver.
+- **Restar los cuadrados.** El tiempo de transferencia divide entre la diferencia de las frecuencias, $\omega_2 - \omega_1$, no de sus cuadrados.
+- **Pensar que los modos intercambian energía.** Las masas sí; cada modo conserva su propia energía, $\dot q_i^2 + \omega_i^2 q_i^2$, mientras no haya amortiguamiento ni forzamiento.
+- **Esperar un intercambio completo desde cualquier inicio.** La oscilación pasa por completo solo cuando los dos modos son iguales, como cuando empieza una sola masa; si no, solo pasa una parte.
+- **Esperar que la masa forzada oscile más en cada resonancia y menos lejos de ellas.** Entre las resonancias hay una frecuencia, $\sqrt{\omega_0^2 + \kappa}$, a la que la masa forzada no se mueve en absoluto.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva esto">
+
+Dos masas tienen dos modos; $N$ masas en fila tienen $N$, que salen de un problema de valores propios de $N \times N$, y todo movimiento vuelve a ser una suma de ellos. Cuando el número de masas crece y se acercan, la cadena se vuelve una cuerda, y sus modos se vuelven las ondas estacionarias de una cuerda de guitarra, cada una de un número entero de medias longitudes de onda: la próxima unidad, ondas en una cuerda. La misma idea recorre la física, dondequiera que haya pequeñas vibraciones acopladas: las vibraciones de moléculas y cristales, los tonos de una campana, el balanceo de un edificio en un terremoto. Y cuando las ecuaciones no son lineales, como en un péndulo que oscila mucho, los modos sí intercambian energía, y el movimiento puede volverse irregular: el territorio de las unidades de Van der Pol y de Lorenz.
+
+<NextUnits />
+
+</ConceptSection>

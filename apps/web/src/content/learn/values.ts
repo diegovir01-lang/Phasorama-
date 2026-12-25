@@ -53,6 +53,16 @@ import { linearMaps, mapsApply, mapsEllipseArea, mapsMeasureVector, type MapPara
 import { LYAPUNOV_N } from "@phasorama/sims/logistic-map";
 import { doubleWell, wellEnergy, wellEquilibria, wellMeasurePeriod, wellTrappedFrame, WELL_CRITICAL_FORCE, type WellParams } from "@phasorama/sims";
 import { orbitCircularSpeed, orbitEscapeSpeed, orbitGM, orbitMeasurePeriod, orbitOf, orbits, orbitSweptArea, type OrbitParams } from "@phasorama/sims";
+import {
+  coupledEnergies,
+  coupledExchange,
+  coupledMeasureSwing,
+  coupledModes,
+  coupledNormal,
+  coupledOscillators,
+  coupledSteady,
+  type CoupledParams,
+} from "@phasorama/sims";
 import { RIEMANN_DEFS, riemannLeadingError, riemannMeasuredOrder, riemannSum, type RiemannFunction, type RiemannRule } from "@phasorama/sims";
 import {
   LOGISTIC_DOUBLINGS,
@@ -2243,6 +2253,228 @@ function orbitValues(decimal: "." | ","): UnitValues {
   return values;
 }
 
+/** A run of the coupled-oscillators laboratory: a preset, with parameters and the start changed as an experiment asks. */
+export function coupledRun(preset: string, params: Partial<CoupledParams> = {}, start?: readonly number[]) {
+  const p = coupledOscillators.presets[preset]!;
+  const config = parseRunConfig(coupledOscillators, {
+    simId: coupledOscillators.id,
+    simVersion: coupledOscillators.version,
+    seed: 0,
+    ...p,
+    params: { ...coupledOscillators.defaults, ...p.params, ...params },
+    initial: start ? [[...start]] : p.initial,
+  });
+  return coupledOscillators.simulate(config);
+}
+
+/**
+ * The coupled oscillators unit's numbers, from the module the laboratory runs: the modes of each preset, the exchange
+ * on the runs (when mass 1 is stillest, and with how much of the energy), the energy of each mode, the steady swings
+ * with a drive, the laboratory's runs measured as the results table measures them, and the checks' answers.
+ * Frequencies and times print with two decimals, energies and swings with three.
+ */
+const coupledCache = new Map<string, UnitValues>();
+function coupledValues(decimal: "." | ","): UnitValues {
+  const cached = coupledCache.get(decimal);
+  if (cached) return cached;
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const run = coupledRun;
+  type R = ReturnType<typeof run>;
+  const P = (preset: string, params: Partial<CoupledParams> = {}): CoupledParams => ({
+    ...coupledOscillators.defaults,
+    ...coupledOscillators.presets[preset]!.params,
+    ...params,
+  });
+  const state = (r: R, k: number) => r.timeline[0]!.subarray(4 * k, 4 * k + 4);
+  /** The moment on the run when mass 1 holds the least energy. */
+  const stillest = (r: R) => {
+    const p = r.config.params;
+    let low = Infinity;
+    let at = 0;
+    for (let k = 1; k <= r.config.frames; k++) {
+      const e = coupledEnergies(p, state(r, k)).mass1;
+      if (e < low) [low, at] = [e, k];
+    }
+    return frameTime(r.config, at);
+  };
+  /** The largest relative change of each mode's energy over the run. */
+  const modeDrift = (r: R) => {
+    const p = r.config.params;
+    const e0 = r.scene.start;
+    let d = 0;
+    for (let k = 0; k <= r.config.frames; k++) {
+      const e = coupledEnergies(p, state(r, k));
+      if (e0.mode1 > 0) d = Math.max(d, Math.abs(e.mode1 - e0.mode1) / e0.mode1);
+      if (e0.mode2 > 0) d = Math.max(d, Math.abs(e.mode2 - e0.mode2) / e0.mode2);
+    }
+    return d;
+  };
+  const swing = (r: R, mass: 0 | 1 = 0) => coupledMeasureSwing(r.timeline[0]!, r.config, mass);
+  const steadyOf = (p: CoupledParams) => coupledSteady(p)!;
+  /** The lag of mass 2 behind mass 1 in the steady swing, in degrees from 0 to 360. */
+  const gapDeg = (p: CoupledParams) => {
+    const [a, b] = steadyOf(p);
+    return ((((b.phase - a.phase) * 180) / Math.PI) % 360 + 360) % 360;
+  };
+  const omega2 = (w0: number, k: number) => Math.sqrt(w0 * w0 + 2 * k);
+  const transfer = (w0: number, k: number) => Math.PI / (omega2(w0, k) - w0);
+  /** One mass on its own spring, damped and driven: its steady amplitude, from the resonance unit. */
+  const alone = (p: CoupledParams) => p.force / Math.hypot(p.omega0 * p.omega0 - p.omega * p.omega, p.gamma * p.omega);
+
+  const exchange = run("exchange");
+  const together = run("together");
+  const opposite = run("opposite");
+  const mixed = run("mixed");
+  const pEx = P("exchange");
+  const pFirst = P("first");
+  const pSecond = P("second");
+  const pAbs = P("absorber");
+  const [m1, m2] = coupledModes(pEx);
+  const ex = coupledExchange(pEx);
+  const exStill = stillest(exchange);
+  const mixedStill = stillest(mixed);
+  const exEnd = coupledEnergies(pEx, state(exchange, exchange.config.frames));
+  let exUMax = 0;
+  for (let k = 0; k <= exchange.config.frames; k++) exUMax = Math.max(exUMax, coupledEnergies(pEx, state(exchange, k)).coupling);
+  const sFirst = steadyOf(pFirst);
+  const sSecond = steadyOf(pSecond);
+  const sAbs = steadyOf(pAbs);
+
+  // The laboratory's variations.
+  const weaker = run("exchange", { kappa: 0.21 });
+  const stiffTogether = run("together", { kappa: 4 });
+  const stiffOpposite = run("together", { kappa: 4 }, [0.8, 0, -0.8, 0]);
+  const uneven = run("mixed", {}, [1, 0, 0.5, 0]);
+  const sharper = run("second", { gamma: 0.1 });
+  const pSharp = P("second", { gamma: 0.1 });
+  const pAbove = P("first", { omega: 4 });
+  const pFaster = P("absorber", { omega: 2.83 });
+  const pRetuned = P("absorber", { omega: 2.83, kappa: 4 });
+  const unevenMaxima = swing(uneven).maxima;
+
+  const numbers: Record<string, number> = {
+    // Lesson 1: two masses, three springs; the exchange.
+    releaseA1: pEx.omega0 ** 2 + pEx.kappa,
+    releaseA2: pEx.kappa,
+    startE1: exchange.scene.start.mass1,
+    startU: exchange.scene.start.coupling,
+    startTotal: exchange.scene.start.total,
+    exchangeTransfer: ex.transfer,
+    exchangeStillAt: exStill,
+    exchangeUMaxShare: (100 * exUMax) / exchange.scene.start.total,
+    exchangeSwings: ex.transfer / ((4 * Math.PI) / (m1.omega + m2.omega)),
+    accelCheck: 9 * 0.5 + 1 * (0.5 - 0.2),
+    accelCheckSignMistake: 9 * 0.5 - 1 * (0.5 - 0.2),
+    accelCheckAloneMistake: 9 * 0.5,
+    // Lesson 2: the modes.
+    togetherOmega: coupledModes(P("together"))[0].omega,
+    togetherPeriod: coupledModes(P("together"))[0].period,
+    togetherTimed: swing(together).period,
+    oppositeOmega: coupledModes(P("opposite"))[1].omega,
+    oppositePeriod: coupledModes(P("opposite"))[1].period,
+    oppositeTimed: swing(opposite).period,
+    exOmega2: m2.omega,
+    exOmega2Approx: pEx.omega0 + pEx.kappa / pEx.omega0,
+    modeCheck: omega2(1.5, 1),
+    modeCheckNoTwoMistake: Math.sqrt(1.5 * 1.5 + 1),
+    modeCheckRootMistake: 1.5 * 1.5 + 2,
+    // Lesson 3: every motion is a sum of modes.
+    exchangeBeat: ex.beat,
+    exchangeDelta: m2.omega - m1.omega,
+    exchangeMode1: exchange.scene.start.mode1,
+    exchangeMode2: exchange.scene.start.mode2,
+    exchangeMode1End: exEnd.mode1,
+    exchangeMode2End: exEnd.mode2,
+    exchangeModeDrift: modeDrift(exchange),
+    mixedTransfer: coupledExchange(P("mixed")).transfer,
+    mixedStillAt: mixedStill,
+    transferCheck: transfer(3, 0.6),
+    transferCheckBeatMistake: 2 * transfer(3, 0.6),
+    transferCheckSquaresMistake: Math.PI / (2 * 0.6),
+    // Lesson 4: damping and a drive.
+    firstA1: sFirst[0].amplitude,
+    firstA2: sFirst[1].amplitude,
+    firstGap: gapDeg(pFirst),
+    firstMeasured1: swing(run("first")).amplitude,
+    secondA1: sSecond[0].amplitude,
+    secondA2: sSecond[1].amplitude,
+    secondGap: gapDeg(pSecond),
+    secondMeasured1: swing(run("second")).amplitude,
+    antiresonance: Math.sqrt(pAbs.omega0 ** 2 + pAbs.kappa),
+    absorberA1: sAbs[0].amplitude,
+    absorberA2: sAbs[1].amplitude,
+    absorberLag1: (sAbs[0].phase * 180) / Math.PI,
+    absorberLag2: (sAbs[1].phase * 180) / Math.PI,
+    absorberMeasured1: swing(run("absorber")).amplitude,
+    absorberMeasured2: swing(run("absorber"), 1).amplitude,
+    absorberUndampedA2: pAbs.force / pAbs.kappa,
+    absorberAlone: alone(pAbs),
+    absorberCut: alone(pAbs) / sAbs[0].amplitude,
+    absorberCheck: 2.5 * 2.5 - 2 * 2,
+    absorberCheckHalfMistake: (2.5 * 2.5 - 2 * 2) / 2,
+    absorberCheckLinearMistake: 2.5 - 2,
+    // Lesson 5: the laboratory.
+    weakerOmega2: omega2(2, 0.21),
+    weakerTransfer: transfer(2, 0.21),
+    weakerStillAt: stillest(weaker),
+    stiffTogetherTimed: swing(stiffTogether).period,
+    stiffOmega2: omega2(2, 4),
+    stiffPeriod2: (2 * Math.PI) / omega2(2, 4),
+    stiffTimed2: swing(stiffOpposite).period,
+    unevenQ1: coupledNormal([1, 0, 0.5, 0])[0],
+    unevenQ2: coupledNormal([1, 0, 0.5, 0])[2],
+    unevenMode1: uneven.scene.start.mode1,
+    unevenMode2: uneven.scene.start.mode2,
+    unevenLeast: Math.min(...unevenMaxima),
+    unevenMost: Math.max(...unevenMaxima),
+    sharpA1: steadyOf(pSharp)[0].amplitude,
+    sharpA2: steadyOf(pSharp)[1].amplitude,
+    sharpMeasured1: swing(sharper).amplitude,
+    sharpRatio: steadyOf(pSharp)[0].amplitude / sSecond[0].amplitude,
+    aboveA1: steadyOf(pAbove)[0].amplitude,
+    aboveA2: steadyOf(pAbove)[1].amplitude,
+    aboveGap: gapDeg(pAbove),
+    aboveRatio: steadyOf(pAbove)[0].amplitude / steadyOf(pAbove)[1].amplitude,
+    fasterA1: steadyOf(pFaster)[0].amplitude,
+    fasterA2: steadyOf(pFaster)[1].amplitude,
+    fasterKappa: 2.83 * 2.83 - 2 * 2,
+    retunedAnti: Math.sqrt(2 * 2 + 4),
+    retunedA1: steadyOf(pRetuned)[0].amplitude,
+    retunedA2: steadyOf(pRetuned)[1].amplitude,
+    retunedUndampedA2: pRetuned.force / pRetuned.kappa,
+    // Lesson 6: the final assessment.
+    finalModes: omega2(1, 0.5),
+    finalModesNoTwoMistake: Math.sqrt(1 + 0.5),
+    finalModesRootMistake: 1 + 2 * 0.5,
+    finalTransfer: transfer(2, 0.84),
+    finalTransferBeatMistake: 2 * transfer(2, 0.84),
+    finalTransferSquaresMistake: Math.PI / (2 * 0.84),
+    finalAbsorber: 3.5 * 3.5 - 3 * 3,
+    finalAbsorberHalfMistake: (3.5 * 3.5 - 3 * 3) / 2,
+    finalAbsorberLinearMistake: 3.5 - 3,
+    finalStart: coupledNormal([0.7, 0, 0.1, 0])[2],
+    finalStartMode1Mistake: coupledNormal([0.7, 0, 0.1, 0])[0],
+    finalStartDifferenceMistake: 0.7 - 0.1,
+  };
+  const DIGITS: Record<string, number> = {
+    releaseA1: 2, releaseA2: 2, startE1: 2, startU: 2, startTotal: 2, exchangeTransfer: 1, exchangeStillAt: 1, exchangeSwings: 1, exchangeUMaxShare: 0,
+    accelCheck: 1, accelCheckSignMistake: 1, accelCheckAloneMistake: 1,
+    togetherOmega: 0, togetherPeriod: 2, togetherTimed: 2, oppositeOmega: 0, oppositePeriod: 2, oppositeTimed: 2, exOmega2: 2, exOmega2Approx: 2,
+    modeCheck: 2, modeCheckNoTwoMistake: 2, modeCheckRootMistake: 2,
+    exchangeBeat: 1, exchangeDelta: 2, exchangeMode1: 2, exchangeMode2: 2, exchangeMode1End: 3, exchangeMode2End: 3, exchangeModeDrift: 0,
+    mixedTransfer: 2, mixedStillAt: 2, transferCheck: 1, transferCheckBeatMistake: 1, transferCheckSquaresMistake: 2,
+    firstGap: 0, secondGap: 0, antiresonance: 2, absorberLag1: 0, absorberLag2: 0, absorberUndampedA2: 1, absorberCut: 1, absorberCheck: 2, absorberCheckHalfMistake: 3, absorberCheckLinearMistake: 1,
+    weakerOmega2: 3, weakerTransfer: 1, weakerStillAt: 1, stiffTogetherTimed: 2, stiffOmega2: 2, stiffPeriod2: 2, stiffTimed2: 2,
+    unevenQ1: 2, unevenQ2: 2, unevenMode1: 2, unevenMode2: 2, unevenLeast: 2, unevenMost: 2, sharpRatio: 1, aboveGap: 0, aboveRatio: 1, fasterKappa: 2, retunedAnti: 2, retunedUndampedA2: 3,
+    finalModes: 2, finalModesNoTwoMistake: 2, finalModesRootMistake: 2, finalTransfer: 1, finalTransferBeatMistake: 1, finalTransferSquaresMistake: 2,
+    finalAbsorber: 2, finalAbsorberHalfMistake: 3, finalAbsorberLinearMistake: 1, finalStart: 1, finalStartMode1Mistake: 1, finalStartDifferenceMistake: 1,
+  };
+  const text = Object.fromEntries(Object.entries(numbers).map(([name, x]) => [name, (x < 0 ? "−" : "") + f(Math.abs(x), DIGITS[name] ?? 3)]));
+  const values = { text, numbers };
+  coupledCache.set(decimal, values);
+  return values;
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -2258,4 +2490,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "logistic-map": logisticValues,
   "equilibria-and-linearization": wellValues,
   "orbits-and-keplers-laws": orbitValues,
+  "coupled-oscillators-and-normal-modes": coupledValues,
 };

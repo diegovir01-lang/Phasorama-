@@ -1,0 +1,1087 @@
+# Coupled oscillators and normal modes: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The springs, starts and drives a question chooses are inputs, not results.
+
+# --- Lesson 1: two masses, three springs ------------------------------------------------------------------
+
+- id: coupled-sign-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      Mass 1 is moved 10 cm toward mass 2 and held there, with mass 2 still at its rest position. Which way does the
+      coupling spring push mass 2?
+    es: >-
+      La masa 1 se desplaza 10 cm hacia la masa 2 y se sostiene ahí, con la masa 2 todavía en su posición de reposo.
+      ¿Hacia dónde empuja el resorte de acoplamiento a la masa 2?
+  options:
+    - text:
+        en: Away from mass 1, the way mass 1 was moved
+        es: Alejándola de la masa 1, hacia donde se movió la masa 1
+      correct: true
+      feedback:
+        en: >-
+          Right. The coupling spring is squeezed by 10 cm, so it pushes on both ends: mass 1 back, mass 2 forward. In
+          the equation, $-\kappa\,(x_2 - x_1)$ is positive when $x_1 > x_2$.
+        es: >-
+          Correcto. El resorte de acoplamiento está comprimido 10 cm, así que empuja sus dos extremos: la masa 1 hacia
+          atrás, la masa 2 hacia adelante. En la ecuación, $-\kappa\,(x_2 - x_1)$ es positivo cuando $x_1 > x_2$.
+    - text:
+        en: Toward mass 1
+        es: Hacia la masa 1
+      feedback:
+        en: >-
+          That would be a stretched spring. Moving mass 1 toward mass 2 shortens the coupling spring, and a squeezed
+          spring pushes its ends apart.
+        es: >-
+          Eso sería un resorte estirado. Mover la masa 1 hacia la masa 2 acorta el resorte de acoplamiento, y un
+          resorte comprimido separa sus extremos.
+    - text:
+        en: Nowhere, since mass 2 has not moved
+        es: Hacia ningún lado, porque la masa 2 no se ha movido
+      feedback:
+        en: >-
+          The coupling spring feels the difference $x_1 - x_2$, not each displacement on its own. Mass 2 has not moved,
+          but the spring between them is 10 cm shorter.
+        es: >-
+          El resorte de acoplamiento siente la diferencia $x_1 - x_2$, no cada desplazamiento por separado. La masa 2
+          no se ha movido, pero el resorte entre ellas es 10 cm más corto.
+
+- id: coupled-accel-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      Two coupled masses have $\omega_0 = 3$ rad/s and $\kappa = 1$ s⁻². At one moment $x_1 = 0.5$ m and $x_2 = 0.2$
+      m. How large is the acceleration of mass 1, in m/s²?
+    es: >-
+      Dos masas acopladas tienen $\omega_0 = 3$ rad/s y $\kappa = 1$ s⁻². En un instante $x_1 = 0{,}5$ m y $x_2 =
+      0{,}2$ m. ¿Qué tan grande es la aceleración de la masa 1, en m/s²?
+  answer: accelCheck
+  correct:
+    en: >-
+      Right. $\ddot x_1 = -9 \times 0.5 - 1 \times (0.5 - 0.2) = -${{accelCheck}} m/s²: its own spring and the
+      squeezed coupling spring both push it back.
+    es: >-
+      Correcto. $\ddot x_1 = -9 \times 0{,}5 - 1 \times (0{,}5 - 0{,}2) = -${{accelCheck}} m/s²: su propio resorte y el
+      resorte de acoplamiento comprimido la empujan de vuelta.
+  mistakes:
+    - answer: accelCheckSignMistake
+      feedback:
+        en: >-
+          That adds the coupling term with the wrong sign. The coupling term is $-\kappa\,(x_1 - x_2)$: with mass 1
+          ahead of mass 2 it pushes mass 1 back, adding to its own spring.
+        es: >-
+          Eso suma el término de acoplamiento con el signo equivocado. El término es $-\kappa\,(x_1 - x_2)$: con la
+          masa 1 por delante de la masa 2 la empuja hacia atrás, sumándose a su propio resorte.
+    - answer: accelCheckAloneMistake
+      feedback:
+        en: >-
+          That is only mass 1's own spring, $\omega_0^2 x_1$. The coupling spring is squeezed by $x_1 - x_2 = 0.3$ m
+          and adds $\kappa \times 0.3$.
+        es: >-
+          Eso es solo el propio resorte de la masa 1, $\omega_0^2 x_1$. El resorte de acoplamiento está comprimido
+          $x_1 - x_2 = 0{,}3$ m y añade $\kappa \times 0{,}3$.
+  hint:
+    en: Use $\ddot x_1 = -\omega_0^2 x_1 - \kappa\,(x_1 - x_2)$ and give the size of the result.
+    es: Usa $\ddot x_1 = -\omega_0^2 x_1 - \kappa\,(x_1 - x_2)$ y da el tamaño del resultado.
+  solution:
+    en: $\ddot x_1 = -9 \times 0.5 - 1 \times 0.3 = -4.5 - 0.3$, of size {{accelCheck}} m/s².
+    es: $\ddot x_1 = -9 \times 0{,}5 - 1 \times 0{,}3 = -4{,}5 - 0{,}3$, de tamaño {{accelCheck}} m/s².
+
+- id: coupled-together-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Instead of moving mass 1 alone, you move both masses 0.8 m toward the right wall and release them from rest.
+      What will they do?
+    es: >-
+      En lugar de desplazar solo la masa 1, desplazas las dos masas 0,8 m hacia la pared derecha y las sueltas desde
+      el reposo. ¿Qué harán?
+  options:
+    - text:
+        en: Swing together, at the frequency of one mass alone, for ever
+        es: Oscilar juntas, a la frecuencia de una masa sola, para siempre
+      correct: true
+      feedback:
+        en: >-
+          Right. The coupling spring keeps its length when the masses move together, so each feels only its own spring
+          and swings at $\omega_0$. Nothing passes between them: lesson 2 calls this mode 1.
+        es: >-
+          Correcto. El resorte de acoplamiento conserva su longitud cuando las masas se mueven juntas, así que cada una
+          siente solo su propio resorte y oscila a $\omega_0$. Nada pasa entre ellas: la lección 2 lo llama modo 1.
+    - text:
+        en: Pass the swing back and forth, as with mass 1 alone
+        es: Pasarse la oscilación de una a otra, como con la masa 1 sola
+      feedback:
+        en: >-
+          The exchange needs the coupling spring to act, and it acts only when the masses move differently. Moved and
+          released alike, they stay alike.
+        es: >-
+          El intercambio necesita que actúe el resorte de acoplamiento, y solo actúa cuando las masas se mueven
+          distinto. Desplazadas y soltadas igual, siguen igual.
+    - text:
+        en: Swing together, but faster than one mass alone
+        es: Oscilar juntas, pero más rápido que una masa sola
+      feedback:
+        en: >-
+          The coupling spring would make them faster only if it were stretched or squeezed. Moving together, it keeps
+          its length and adds nothing.
+        es: >-
+          El resorte de acoplamiento las haría más rápidas solo si se estirara o se comprimiera. Moviéndose juntas,
+          conserva su longitud y no aporta nada.
+
+# --- Lesson 2: normal modes -------------------------------------------------------------------------------
+
+- id: coupled-opposite-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      With the same springs, mass 1 now starts at 0.8 m and mass 2 at −0.8 m, at rest. Compared with the masses
+      swinging together, how will they swing?
+    es: >-
+      Con los mismos resortes, la masa 1 empieza ahora en 0,8 m y la masa 2 en −0,8 m, en reposo. Comparado con las
+      masas oscilando juntas, ¿cómo oscilarán?
+  options:
+    - text:
+        en: In opposition, for ever, and faster
+        es: En oposición, para siempre, y más rápido
+      correct: true
+      feedback:
+        en: >-
+          Right. By symmetry they stay mirror images, and the coupling spring, squeezed and stretched with every swing,
+          adds its pull to each mass's own spring.
+        es: >-
+          Correcto. Por simetría siguen siendo imágenes en el espejo, y el resorte de acoplamiento, comprimido y
+          estirado en cada vaivén, suma su fuerza al propio resorte de cada masa.
+    - text:
+        en: In opposition, for ever, and slower
+        es: En oposición, para siempre, y más lento
+      feedback:
+        en: >-
+          Moving apart, the masses squeeze and stretch the coupling spring, which pulls each back harder. More pull
+          for the same mass means a faster swing.
+        es: >-
+          Al separarse, las masas comprimen y estiran el resorte de acoplamiento, que jala a cada una con más fuerza.
+          Más fuerza para la misma masa significa una oscilación más rápida.
+    - text:
+        en: They pass the swing back and forth
+        es: Se pasan la oscilación de una a otra
+      feedback:
+        en: >-
+          The start is symmetric: whatever pushes mass 1 one way pushes mass 2 the other way by the same amount, so
+          they stay mirror images and nothing passes between them.
+        es: >-
+          El inicio es simétrico: lo que empuja a la masa 1 hacia un lado empuja a la masa 2 hacia el otro lo mismo,
+          así que siguen siendo imágenes en el espejo y nada pasa entre ellas.
+
+- id: coupled-mode-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      Two coupled masses have $\omega_0 = 1.5$ rad/s and $\kappa = 1$ s⁻². At what angular frequency does mode 2
+      swing, in rad/s?
+    es: >-
+      Dos masas acopladas tienen $\omega_0 = 1{,}5$ rad/s y $\kappa = 1$ s⁻². ¿A qué frecuencia angular oscila el modo
+      2, en rad/s?
+  answer: modeCheck
+  correct:
+    en: >-
+      Right. $\omega_2 = \sqrt{\omega_0^2 + 2\kappa} = \sqrt{2.25 + 2} =$ {{modeCheck}} rad/s.
+    es: >-
+      Correcto. $\omega_2 = \sqrt{\omega_0^2 + 2\kappa} = \sqrt{2{,}25 + 2} =$ {{modeCheck}} rad/s.
+  mistakes:
+    - answer: modeCheckNoTwoMistake
+      feedback:
+        en: >-
+          That is $\sqrt{\omega_0^2 + \kappa}$. In mode 2 the coupling spring is squeezed by twice each mass's
+          displacement, so it contributes $2\kappa$.
+        es: >-
+          Eso es $\sqrt{\omega_0^2 + \kappa}$. En el modo 2 el resorte de acoplamiento se comprime el doble del
+          desplazamiento de cada masa, así que aporta $2\kappa$.
+    - answer: modeCheckRootMistake
+      feedback:
+        en: >-
+          That is $\omega_2^2$, the eigenvalue. The angular frequency is its square root.
+        es: >-
+          Eso es $\omega_2^2$, el valor propio. La frecuencia angular es su raíz cuadrada.
+  hint:
+    en: Mode 2 swings at $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$.
+    es: El modo 2 oscila a $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$.
+  solution:
+    en: $\omega_2 = \sqrt{1.5^2 + 2 \times 1} = \sqrt{4.25} \approx$ {{modeCheck}} rad/s.
+    es: $\omega_2 = \sqrt{1{,}5^2 + 2 \times 1} = \sqrt{4{,}25} \approx$ {{modeCheck}} rad/s.
+
+- id: coupled-mode1-check
+  kind: concept
+  type: choice
+  prompt:
+    en: You replace the coupling spring with one twice as stiff. What happens to the frequencies of the two modes?
+    es: Cambias el resorte de acoplamiento por uno el doble de rígido. ¿Qué les pasa a las frecuencias de los dos modos?
+  options:
+    - text:
+        en: Mode 1 keeps its frequency; mode 2 swings faster
+        es: El modo 1 conserva su frecuencia; el modo 2 oscila más rápido
+      correct: true
+      feedback:
+        en: >-
+          Right. In mode 1 the coupling spring keeps its length, so its stiffness cannot matter: $\omega_1 = \omega_0$.
+          In mode 2 it works, and $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$ grows with $\kappa$.
+        es: >-
+          Correcto. En el modo 1 el resorte de acoplamiento conserva su longitud, así que su rigidez no puede importar:
+          $\omega_1 = \omega_0$. En el modo 2 sí trabaja, y $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$ crece con
+          $\kappa$.
+    - text:
+        en: Both modes swing faster
+        es: Los dos modos oscilan más rápido
+      feedback:
+        en: >-
+          Only a spring that is stretched or squeezed can change a frequency, and in mode 1 the coupling spring never
+          is: mode 1 swings at $\omega_0$ whatever $\kappa$.
+        es: >-
+          Solo un resorte que se estira o se comprime puede cambiar una frecuencia, y en el modo 1 el resorte de
+          acoplamiento nunca lo hace: el modo 1 oscila a $\omega_0$ sea cual sea $\kappa$.
+    - text:
+        en: Both frequencies double
+        es: Las dos frecuencias se duplican
+      feedback:
+        en: >-
+          Frequencies grow as square roots of stiffnesses, and mode 1 does not feel the coupling spring at all. Only
+          $\omega_2^2 = \omega_0^2 + 2\kappa$ changes, and by less than double.
+        es: >-
+          Las frecuencias crecen como raíces de las rigideces, y el modo 1 no siente el resorte de acoplamiento en
+          absoluto. Solo cambia $\omega_2^2 = \omega_0^2 + 2\kappa$, y menos del doble.
+
+# --- Lesson 3: every motion is a sum of modes -------------------------------------------------------------
+
+- id: coupled-coordinate-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      The masses swing in mode 2, with $x_2 = -x_1$ at every moment. What are the normal coordinates $q_1$ and $q_2$?
+    es: >-
+      Las masas oscilan en el modo 2, con $x_2 = -x_1$ en todo instante. ¿Cuánto valen las coordenadas normales $q_1$
+      y $q_2$?
+  options:
+    - text:
+        en: $q_1 = 0$ and $q_2 = x_1$
+        es: $q_1 = 0$ y $q_2 = x_1$
+      correct: true
+      feedback:
+        en: >-
+          Right. $q_1 = (x_1 - x_1)/2 = 0$ and $q_2 = (x_1 + x_1)/2 = x_1$: a pure mode has only its own coordinate.
+        es: >-
+          Correcto. $q_1 = (x_1 - x_1)/2 = 0$ y $q_2 = (x_1 + x_1)/2 = x_1$: un modo puro solo tiene su propia
+          coordenada.
+    - text:
+        en: $q_1 = x_1$ and $q_2 = 0$
+        es: $q_1 = x_1$ y $q_2 = 0$
+      feedback:
+        en: >-
+          That is mode 1, with $x_2 = x_1$. With $x_2 = -x_1$ the sum $x_1 + x_2$ is zero, and so is $q_1$.
+        es: >-
+          Ese es el modo 1, con $x_2 = x_1$. Con $x_2 = -x_1$ la suma $x_1 + x_2$ es cero, y también $q_1$.
+    - text:
+        en: $q_1 = 0$ and $q_2 = 2x_1$
+        es: $q_1 = 0$ y $q_2 = 2x_1$
+      feedback:
+        en: >-
+          The difference is $x_1 - x_2 = 2x_1$, but $q_2$ is half of it: $q_2 = (x_1 - x_2)/2 = x_1$.
+        es: >-
+          La diferencia es $x_1 - x_2 = 2x_1$, pero $q_2$ es la mitad: $q_2 = (x_1 - x_2)/2 = x_1$.
+
+- id: coupled-transfer-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      Two coupled masses have $\omega_0 = 3$ rad/s and $\kappa = 0.6$ s⁻². Mass 1 starts alone, at rest. How many seconds
+      until the swing has passed completely to mass 2?
+    es: >-
+      Dos masas acopladas tienen $\omega_0 = 3$ rad/s y $\kappa = 0{,}6$ s⁻². La masa 1 empieza sola, en reposo.
+      ¿Cuántos segundos tarda la oscilación en pasar por completo a la masa 2?
+  answer: transferCheck
+  correct:
+    en: >-
+      Right. $\omega_2 = \sqrt{9 + 1.2} \approx 3.194$ rad/s, so $t = \pi/(\omega_2 - \omega_1) \approx$
+      {{transferCheck}} s.
+    es: >-
+      Correcto. $\omega_2 = \sqrt{9 + 1{,}2} \approx 3{,}194$ rad/s, así que $t = \pi/(\omega_2 - \omega_1) \approx$
+      {{transferCheck}} s.
+  mistakes:
+    - answer: transferCheckBeatMistake
+      feedback:
+        en: >-
+          That is $2\pi/(\omega_2 - \omega_1)$, the time for the swing to pass to mass 2 and come back. It reaches mass
+          2 halfway, at $\pi/(\omega_2 - \omega_1)$.
+        es: >-
+          Eso es $2\pi/(\omega_2 - \omega_1)$, el tiempo en que la oscilación pasa a la masa 2 y regresa. Llega a la
+          masa 2 a mitad de camino, en $\pi/(\omega_2 - \omega_1)$.
+    - answer: transferCheckSquaresMistake
+      feedback:
+        en: >-
+          That divides by $\omega_2^2 - \omega_1^2 = 2\kappa$. The beat comes from the difference of the frequencies
+          themselves, $\omega_2 - \omega_1$.
+        es: >-
+          Eso divide entre $\omega_2^2 - \omega_1^2 = 2\kappa$. La pulsación viene de la diferencia de las frecuencias
+          mismas, $\omega_2 - \omega_1$.
+  hint:
+    en: Find $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$, then use $t = \pi/(\omega_2 - \omega_1)$ with $\omega_1 = \omega_0$.
+    es: Encuentra $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$, luego usa $t = \pi/(\omega_2 - \omega_1)$ con $\omega_1 = \omega_0$.
+  solution:
+    en: >-
+      $\omega_2 = \sqrt{10.2} \approx 3.194$ rad/s, $\omega_2 - \omega_1 \approx 0.194$ rad/s, and
+      $t = \pi/0.194 \approx$ {{transferCheck}} s.
+    es: >-
+      $\omega_2 = \sqrt{10{,}2} \approx 3{,}194$ rad/s, $\omega_2 - \omega_1 \approx 0{,}194$ rad/s, y
+      $t = \pi/0{,}194 \approx$ {{transferCheck}} s.
+
+- id: coupled-energy-check
+  kind: concept
+  type: choice
+  prompt:
+    en: During the exchange, with no damping and no drive, which of these stays constant?
+    es: Durante el intercambio, sin amortiguamiento ni forzamiento, ¿cuál de estas se mantiene constante?
+  options:
+    - text:
+        en: The energy of each mode
+        es: La energía de cada modo
+      correct: true
+      feedback:
+        en: >-
+          Right. Each normal coordinate is an independent oscillator, so each mode keeps its energy; the masses trade
+          theirs because the modes add on one and cancel on the other.
+        es: >-
+          Correcto. Cada coordenada normal es un oscilador independiente, así que cada modo conserva su energía; las
+          masas intercambian la suya porque los modos se suman en una y se cancelan en la otra.
+    - text:
+        en: The energy of each mass with its own spring
+        es: La energía de cada masa con su propio resorte
+      feedback:
+        en: >-
+          That is exactly what changes: the energy of mass 1 empties into mass 2 and comes back. Only the total, and
+          each mode's share, stay put.
+        es: >-
+          Eso es justo lo que cambia: la energía de la masa 1 se vacía en la masa 2 y regresa. Solo el total, y la
+          parte de cada modo, se mantienen.
+    - text:
+        en: The energy of the coupling spring
+        es: La energía del resorte de acoplamiento
+      feedback:
+        en: >-
+          The coupling spring's energy, $\tfrac12\kappa\,(x_1 - x_2)^2$, rises and falls with every swing. It carries
+          energy across without holding a fixed amount.
+        es: >-
+          La energía del resorte de acoplamiento, $\tfrac12\kappa\,(x_1 - x_2)^2$, sube y baja en cada vaivén. Lleva
+          la energía de un lado a otro sin guardar una cantidad fija.
+
+- id: coupled-mixed-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      With a stiff coupling spring, $\kappa = 2.5$ s⁻² and $\omega_0 = 2$ rad/s, mass 1 starts alone at 1 m. Will
+      mass 1 ever be still while mass 2 swings?
+    es: >-
+      Con un resorte de acoplamiento rígido, $\kappa = 2{,}5$ s⁻² y $\omega_0 = 2$ rad/s, la masa 1 empieza sola en 1
+      m. ¿Llegará la masa 1 a estar quieta mientras la masa 2 oscila?
+  options:
+    - text:
+        en: Yes, after about 3 s, because the start is still equal parts of the two modes
+        es: Sí, tras unos 3 s, porque el inicio sigue siendo partes iguales de los dos modos
+      correct: true
+      feedback:
+        en: >-
+          Right. The modes are now at 2 and 3 rad/s, so the beat is fast: mass 1's envelope reaches zero at
+          $\pi/(3 - 2) = \pi$ s.
+        es: >-
+          Correcto. Los modos están ahora en 2 y 3 rad/s, así que la pulsación es rápida: la envolvente de la masa 1
+          llega a cero en $\pi/(3 - 2) = \pi$ s.
+    - text:
+        en: No, a strong coupling mixes the motion too much for a full exchange
+        es: No, un acoplamiento fuerte mezcla demasiado el movimiento para un intercambio completo
+      feedback:
+        en: >-
+          A full exchange needs equal parts of the two modes, not a weak coupling, and starting mass 1 alone always
+          gives equal parts. The strength only sets how fast it happens.
+        es: >-
+          Un intercambio completo necesita partes iguales de los dos modos, no un acoplamiento débil, y empezar solo
+          con la masa 1 siempre da partes iguales. La intensidad solo fija qué tan rápido ocurre.
+    - text:
+        en: Yes, but only after the same 15.7 s as before
+        es: Sí, pero solo tras los mismos 15,7 s de antes
+      feedback:
+        en: >-
+          The transfer time is $\pi/(\omega_2 - \omega_1)$, and a stiffer spring pulls the modes much farther apart.
+          The exchange is now five times faster.
+        es: >-
+          El tiempo de transferencia es $\pi/(\omega_2 - \omega_1)$, y un resorte más rígido separa mucho más los
+          modos. El intercambio es ahora cinco veces más rápido.
+
+# --- Lesson 4: two resonances and a still mass ------------------------------------------------------------
+
+- id: coupled-second-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The same pair is now pushed at $\omega = 3$ rad/s, the frequency of mode 2. How will the masses swing once the
+      start is forgotten?
+    es: >-
+      Ahora el mismo par recibe el empuje a $\omega = 3$ rad/s, la frecuencia del modo 2. ¿Cómo oscilarán las masas
+      cuando el inicio quede olvidado?
+  options:
+    - text:
+        en: Almost in opposition, with nearly equal swings
+        es: Casi en oposición, con oscilaciones casi iguales
+      correct: true
+      feedback:
+        en: >-
+          Right. Driven at its own frequency, mode 2 swings far more than mode 1, and mode 2 moves the masses by equal
+          amounts in opposite directions.
+        es: >-
+          Correcto. Forzado a su propia frecuencia, el modo 2 oscila mucho más que el modo 1, y el modo 2 mueve las
+          masas lo mismo en direcciones opuestas.
+    - text:
+        en: In step, as when driven at mode 1
+        es: En fase, como cuando se fuerza en el modo 1
+      feedback:
+        en: >-
+          In step was mode 1's shape, because mode 1 dominated at its own frequency. At $\omega_2$ it is mode 2 that
+          dominates, and its shape is opposition.
+        es: >-
+          En fase era la forma del modo 1, porque el modo 1 dominaba a su propia frecuencia. En $\omega_2$ domina el
+          modo 2, y su forma es la oposición.
+    - text:
+        en: Mass 1 swings, and mass 2 hardly moves
+        es: La masa 1 oscila y la masa 2 casi no se mueve
+      feedback:
+        en: >-
+          The push lands on mass 1, but it splits evenly between the modes, and at a resonance the resonant mode moves
+          both masses by the same amount.
+        es: >-
+          El empuje cae sobre la masa 1, pero se reparte por igual entre los modos, y en una resonancia el modo
+          resonante mueve las dos masas lo mismo.
+
+- id: coupled-absorber-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A machine on its spring has $\omega_0 = 2$ rad/s and is shaken at $\omega = 2.5$ rad/s. You hang an identical
+      mass from it on its own spring, as in the unit's model. Which coupling $\kappa$, in s⁻², holds the machine still?
+    es: >-
+      Una máquina sobre su resorte tiene $\omega_0 = 2$ rad/s y recibe sacudidas a $\omega = 2{,}5$ rad/s. Le cuelgas
+      una masa idéntica con su propio resorte, como en el modelo de la unidad. ¿Qué acoplamiento $\kappa$, en s⁻²,
+      mantiene quieta la máquina?
+  answer: absorberCheck
+  correct:
+    en: >-
+      Right. The machine stands still when $\omega_0^2 + \kappa = \omega^2$, so $\kappa = 6.25 - 4 =$
+      {{absorberCheck}} s⁻².
+    es: >-
+      Correcto. La máquina se queda quieta cuando $\omega_0^2 + \kappa = \omega^2$, así que $\kappa = 6{,}25 - 4 =$
+      {{absorberCheck}} s⁻².
+  mistakes:
+    - answer: absorberCheckHalfMistake
+      feedback:
+        en: >-
+          That puts mode 2 at the drive, $\omega_0^2 + 2\kappa = \omega^2$: a resonance, the worst choice. The still
+          frequency is $\sqrt{\omega_0^2 + \kappa}$.
+        es: >-
+          Eso pone el modo 2 en el forzamiento, $\omega_0^2 + 2\kappa = \omega^2$: una resonancia, la peor elección.
+          La frecuencia de quietud es $\sqrt{\omega_0^2 + \kappa}$.
+    - answer: absorberCheckLinearMistake
+      feedback:
+        en: >-
+          That subtracts the frequencies, $\omega - \omega_0$. The rule works with their squares: $\kappa = \omega^2 -
+          \omega_0^2$.
+        es: >-
+          Eso resta las frecuencias, $\omega - \omega_0$. La regla trabaja con sus cuadrados: $\kappa = \omega^2 -
+          \omega_0^2$.
+  hint:
+    en: The driven mass stands still at $\omega = \sqrt{\omega_0^2 + \kappa}$. Solve for $\kappa$.
+    es: La masa forzada se queda quieta en $\omega = \sqrt{\omega_0^2 + \kappa}$. Despeja $\kappa$.
+  solution:
+    en: $\kappa = \omega^2 - \omega_0^2 = 2.5^2 - 2^2 =$ {{absorberCheck}} s⁻².
+    es: $\kappa = \omega^2 - \omega_0^2 = 2{,}5^2 - 2^2 =$ {{absorberCheck}} s⁻².
+
+- id: coupled-antiresonance-check
+  kind: concept
+  type: choice
+  prompt:
+    en: At $\omega = \sqrt{\omega_0^2 + \kappa}$, what holds the driven mass still?
+    es: En $\omega = \sqrt{\omega_0^2 + \kappa}$, ¿qué mantiene quieta a la masa forzada?
+  options:
+    - text:
+        en: The coupling spring's pull, equal and opposite to the drive
+        es: La fuerza del resorte de acoplamiento, igual y opuesta al forzamiento
+      correct: true
+      feedback:
+        en: >-
+          Right. Mass 2 swings $-F/\kappa$, so the coupling spring pulls mass 1 with $\kappa x_2 = -F\cos\omega t$,
+          cancelling the drive at every moment.
+        es: >-
+          Correcto. La masa 2 oscila $-F/\kappa$, así que el resorte de acoplamiento jala la masa 1 con
+          $\kappa x_2 = -F\cos\omega t$, cancelando el forzamiento en cada instante.
+    - text:
+        en: The damping, which is strongest there
+        es: El amortiguamiento, que es más fuerte ahí
+      feedback:
+        en: >-
+          The cancellation needs no damping at all: without it mass 1 stands exactly still. Damping is what keeps it
+          from stopping completely.
+        es: >-
+          La cancelación no necesita amortiguamiento: sin él la masa 1 se queda exactamente quieta. El amortiguamiento
+          es lo que impide que se detenga por completo.
+    - text:
+        en: Its own spring, which balances the drive
+        es: Su propio resorte, que equilibra el forzamiento
+      feedback:
+        en: >-
+          If mass 1 does not move, its own spring is never stretched and exerts no force. The force that balances the
+          drive comes through the coupling spring, from mass 2.
+        es: >-
+          Si la masa 1 no se mueve, su propio resorte nunca se estira y no ejerce fuerza. La fuerza que equilibra el
+          forzamiento llega por el resorte de acoplamiento, desde la masa 2.
+
+# --- Lesson 5: the laboratory -----------------------------------------------------------------------------
+
+- id: lab-coupled-weaker
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You halve the coupling, from $\kappa = 0.42$ to $0.21$ s⁻², and start mass 1 alone again. What happens to the
+      time the swing takes to reach mass 2?
+    es: >-
+      Reduces el acoplamiento a la mitad, de $\kappa = 0{,}42$ a $0{,}21$ s⁻², y vuelves a empezar con la masa 1 sola.
+      ¿Qué le pasa al tiempo que tarda la oscilación en llegar a la masa 2?
+  options:
+    - text:
+        en: It about doubles
+        es: Casi se duplica
+      correct: true
+      feedback:
+        en: >-
+          Right. With a weak coupling the two modes differ by about $\kappa/\omega_0$, so half the coupling halves the
+          difference and doubles $\pi/(\omega_2 - \omega_1)$.
+        es: >-
+          Correcto. Con un acoplamiento débil los dos modos difieren en unos $\kappa/\omega_0$, así que la mitad de
+          acoplamiento reduce la diferencia a la mitad y duplica $\pi/(\omega_2 - \omega_1)$.
+    - text:
+        en: It halves
+        es: Se reduce a la mitad
+      feedback:
+        en: >-
+          A weaker spring passes on less of the motion each swing, so the exchange is slower, not faster: the modes
+          get closer and their beat longer.
+        es: >-
+          Un resorte más débil transmite menos movimiento en cada vaivén, así que el intercambio es más lento, no más
+          rápido: los modos se acercan y su pulsación se alarga.
+    - text:
+        en: It stays the same, only less energy passes
+        es: Se queda igual, solo pasa menos energía
+      feedback:
+        en: >-
+          Starting mass 1 alone still gives equal parts of the two modes, so all the energy still passes. What changes
+          is how long it takes.
+        es: >-
+          Empezar solo con la masa 1 sigue dando partes iguales de los dos modos, así que sigue pasando toda la
+          energía. Lo que cambia es cuánto tarda.
+
+- id: lab-coupled-stiffer
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The masses swing together in mode 1. You stiffen the coupling spring from $\kappa = 2.5$ to $4$ s⁻². What
+      happens to the period?
+    es: >-
+      Las masas oscilan juntas en el modo 1. Haces más rígido el resorte de acoplamiento, de $\kappa = 2{,}5$ a $4$
+      s⁻². ¿Qué le pasa al periodo?
+  options:
+    - text:
+        en: Nothing; it stays $2\pi/\omega_0$
+        es: Nada; sigue siendo $2\pi/\omega_0$
+      correct: true
+      feedback:
+        en: >-
+          Right. In mode 1 the coupling spring keeps its length, so how stiff it is cannot matter.
+        es: >-
+          Correcto. En el modo 1 el resorte de acoplamiento conserva su longitud, así que su rigidez no puede importar.
+    - text:
+        en: It gets shorter, because the springs are stiffer
+        es: Se acorta, porque los resortes son más rígidos
+      feedback:
+        en: >-
+          A stiffer spring shortens the period only if it is stretched or squeezed. In mode 1 the coupling spring
+          never is.
+        es: >-
+          Un resorte más rígido acorta el periodo solo si se estira o se comprime. En el modo 1 el resorte de
+          acoplamiento nunca lo hace.
+    - text:
+        en: It gets longer
+        es: Se alarga
+      feedback:
+        en: >-
+          No spring that pulls harder can slow a swing down. Here the coupling spring does not pull at all, so the
+          period does not change.
+        es: >-
+          Ningún resorte que jale más fuerte puede frenar una oscilación. Aquí el resorte de acoplamiento no jala en
+          absoluto, así que el periodo no cambia.
+
+- id: lab-coupled-uneven
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Mass 1 starts at 1 m and mass 2 now at 0.5 m, both at rest, with the same springs. Will mass 1 ever be still?
+    es: >-
+      La masa 1 empieza en 1 m y la masa 2 ahora en 0,5 m, las dos en reposo, con los mismos resortes. ¿Llegará la
+      masa 1 a estar quieta?
+  options:
+    - text:
+        en: No; its swings rise and fall but never reach zero
+        es: No; sus oscilaciones suben y bajan pero nunca llegan a cero
+      correct: true
+      feedback:
+        en: >-
+          Right. The start is now three parts mode 1 to one part mode 2, so on mass 1 they can never cancel: its
+          envelope stays between $q_1 - q_2$ and $q_1 + q_2$.
+        es: >-
+          Correcto. El inicio es ahora tres partes del modo 1 por una del modo 2, así que en la masa 1 nunca pueden
+          cancelarse: su envolvente se queda entre $q_1 - q_2$ y $q_1 + q_2$.
+    - text:
+        en: Yes, after the same $\pi$ s as before
+        es: Sí, tras los mismos $\pi$ s de antes
+      feedback:
+        en: >-
+          The beat still has the same period, but a full cancellation on mass 1 needs the two modes to be equal, and
+          now they are not.
+        es: >-
+          La pulsación sigue teniendo el mismo periodo, pero una cancelación completa en la masa 1 necesita que los dos
+          modos sean iguales, y ahora no lo son.
+    - text:
+        en: Yes, but later, because the swing is bigger
+        es: Sí, pero más tarde, porque la oscilación es mayor
+      feedback:
+        en: >-
+          The beat's timing depends only on the springs, through $\omega_2 - \omega_1$. What the start changes is how
+          much of each mode there is, and with unequal modes mass 1 never stops.
+        es: >-
+          El ritmo de la pulsación depende solo de los resortes, a través de $\omega_2 - \omega_1$. Lo que cambia el
+          inicio es cuánto hay de cada modo, y con modos desiguales la masa 1 nunca se detiene.
+
+- id: lab-coupled-damping
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Driven at mode 2, the masses settle at about {{secondA1}} m. You halve the damping, from $\gamma = 0.2$ to
+      $0.1$ s⁻². What happens to the steady swing?
+    es: >-
+      Forzadas en el modo 2, las masas se asientan en unos {{secondA1}} m. Reduces el amortiguamiento a la mitad, de
+      $\gamma = 0{,}2$ a $0{,}1$ s⁻². ¿Qué le pasa a la oscilación estacionaria?
+  options:
+    - text:
+        en: It about doubles
+        es: Casi se duplica
+      correct: true
+      feedback:
+        en: >-
+          Right. At resonance a mode's swing is $\tfrac12 F/(\gamma\omega_i)$, inversely proportional to the damping.
+          It also takes twice as long to settle.
+        es: >-
+          Correcto. En resonancia la oscilación de un modo es $\tfrac12 F/(\gamma\omega_i)$, inversamente proporcional
+          al amortiguamiento. También tarda el doble en asentarse.
+    - text:
+        en: It barely changes
+        es: Casi no cambia
+      feedback:
+        en: >-
+          Far from a resonance it would barely change, but at one the damping is the only thing that limits the swing.
+        es: >-
+          Lejos de una resonancia casi no cambiaría, pero en una el amortiguamiento es lo único que limita la
+          oscilación.
+    - text:
+        en: It grows four times
+        es: Crece cuatro veces
+      feedback:
+        en: >-
+          The steady swing at resonance goes as $1/\gamma$, not $1/\gamma^2$: half the damping, twice the swing.
+        es: >-
+          La oscilación estacionaria en resonancia va como $1/\gamma$, no como $1/\gamma^2$: la mitad de
+          amortiguamiento, el doble de oscilación.
+
+- id: lab-coupled-above
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You raise the drive from $\omega = 2$ to $4$ rad/s, above both modes. How will the two masses swing?
+    es: >-
+      Subes el forzamiento de $\omega = 2$ a $4$ rad/s, por encima de los dos modos. ¿Cómo oscilarán las dos masas?
+  options:
+    - text:
+        en: Both little, in opposition, mass 1 more than mass 2
+        es: Las dos poco, en oposición, la masa 1 más que la masa 2
+      correct: true
+      feedback:
+        en: >-
+          Right. Far above both resonances the swings are small. Both modes swing against the drive and mode 2, the
+          closer one, more: they add on mass 1 and partly cancel on mass 2.
+        es: >-
+          Correcto. Muy por encima de las dos resonancias las oscilaciones son pequeñas. Los dos modos oscilan en
+          contra del forzamiento y el modo 2, el más cercano, más: se suman en la masa 1 y se cancelan en parte en la
+          masa 2.
+    - text:
+        en: Both little, in step, with equal swings
+        es: Las dos poco, en fase, con oscilaciones iguales
+      feedback:
+        en: >-
+          Equal swings in step would be mode 1 alone. Above both modes, mode 2 is the closer one and swings more, so
+          the masses end up in opposition.
+        es: >-
+          Oscilaciones iguales en fase serían solo el modo 1. Por encima de los dos modos, el modo 2 es el más cercano
+          y oscila más, así que las masas terminan en oposición.
+    - text:
+        en: Mass 2 more than mass 1
+        es: La masa 2 más que la masa 1
+      feedback:
+        en: >-
+          Mass 2 is moved only through the coupling spring, and above both modes the two modes nearly cancel on it.
+          The driven mass swings more.
+        es: >-
+          La masa 2 solo se mueve a través del resorte de acoplamiento, y por encima de los dos modos estos casi se
+          cancelan en ella. La masa forzada oscila más.
+
+- id: lab-coupled-tune
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The absorber holds mass 1 still at $\omega = \sqrt{6.5}$ rad/s. The drive speeds up to $\omega = 2.83$ rad/s and
+      nothing else changes. What does mass 1 do?
+    es: >-
+      El absorbedor mantiene quieta la masa 1 en $\omega = \sqrt{6{,}5}$ rad/s. El forzamiento se acelera hasta
+      $\omega = 2{,}83$ rad/s y nada más cambia. ¿Qué hace la masa 1?
+  options:
+    - text:
+        en: It shakes again, much more than before
+        es: Vuelve a sacudirse, mucho más que antes
+      correct: true
+      feedback:
+        en: >-
+          Right. The absorber is tuned to one frequency, and 2.83 rad/s is close to mode 2's resonance at 3 rad/s: both
+          masses swing.
+        es: >-
+          Correcto. El absorbedor está sintonizado a una sola frecuencia, y 2,83 rad/s está cerca de la resonancia del
+          modo 2, en 3 rad/s: las dos masas oscilan.
+    - text:
+        en: It stays still, since the absorber is still attached
+        es: Se queda quieta, porque el absorbedor sigue colgado
+      feedback:
+        en: >-
+          The cancellation happens only where $\omega_0^2 + \kappa = \omega^2$. At any other frequency the coupling
+          spring's pull no longer matches the drive.
+        es: >-
+          La cancelación ocurre solo donde $\omega_0^2 + \kappa = \omega^2$. A cualquier otra frecuencia la fuerza del
+          resorte de acoplamiento ya no coincide con el forzamiento.
+    - text:
+        en: It swings a little, about as much as with no absorber
+        es: Oscila un poco, más o menos como sin absorbedor
+      feedback:
+        en: >-
+          Mistuned, the absorber does worse than nothing here: the new drive is near the resonance of mode 2, which
+          the absorber itself creates.
+        es: >-
+          Desintonizado, el absorbedor aquí es peor que nada: el nuevo forzamiento está cerca de la resonancia del modo
+          2, que crea el propio absorbedor.
+
+# --- Final assessment -------------------------------------------------------------------------------------
+
+- id: final-coupled-modes
+  kind: problem
+  type: numeric
+  final: true
+  prompt:
+    en: >-
+      Two equal masses, each with $\omega_0 = 1$ rad/s on its own spring, are joined by a coupling spring with
+      $\kappa = 0.5$ s⁻². At what angular frequency does the mode with the masses in opposition swing, in rad/s?
+    es: >-
+      Dos masas iguales, cada una con $\omega_0 = 1$ rad/s con su propio resorte, están unidas por un resorte de
+      acoplamiento con $\kappa = 0{,}5$ s⁻². ¿A qué frecuencia angular oscila el modo con las masas en oposición, en
+      rad/s?
+  answer: finalModes
+  correct:
+    en: >-
+      Right. $\omega_2 = \sqrt{\omega_0^2 + 2\kappa} = \sqrt{2} \approx$ {{finalModes}} rad/s.
+    es: >-
+      Correcto. $\omega_2 = \sqrt{\omega_0^2 + 2\kappa} = \sqrt{2} \approx$ {{finalModes}} rad/s.
+  mistakes:
+    - answer: finalModesNoTwoMistake
+      feedback:
+        en: >-
+          That leaves out the 2: in opposition the coupling spring is squeezed by twice each mass's displacement.
+        es: >-
+          Eso omite el 2: en oposición el resorte de acoplamiento se comprime el doble del desplazamiento de cada masa.
+    - answer: finalModesRootMistake
+      feedback:
+        en: >-
+          That is $\omega_2^2 = \omega_0^2 + 2\kappa$. Take its square root for the angular frequency.
+        es: >-
+          Eso es $\omega_2^2 = \omega_0^2 + 2\kappa$. Saca su raíz cuadrada para la frecuencia angular.
+  hint:
+    en: The mode in opposition is mode 2, at $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$.
+    es: El modo en oposición es el modo 2, en $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$.
+  solution:
+    en: $\omega_2 = \sqrt{1 + 2 \times 0.5} = \sqrt 2 \approx$ {{finalModes}} rad/s.
+    es: $\omega_2 = \sqrt{1 + 2 \times 0{,}5} = \sqrt 2 \approx$ {{finalModes}} rad/s.
+
+- id: final-coupled-shape
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: Which description fits mode 2 of two equal coupled masses?
+    es: ¿Qué descripción corresponde al modo 2 de dos masas iguales acopladas?
+  options:
+    - text:
+        en: Equal and opposite swings, with the middle of the coupling spring still
+        es: Oscilaciones iguales y opuestas, con el punto medio del resorte de acoplamiento quieto
+      correct: true
+      feedback:
+        en: >-
+          Right. Its shape is $(1, -1)$: the masses are mirror images, and the coupling spring's middle never moves.
+        es: >-
+          Correcto. Su forma es $(1;\ -1)$: las masas son imágenes en el espejo, y el punto medio del resorte de
+          acoplamiento nunca se mueve.
+    - text:
+        en: Equal swings in step, with the coupling spring at its natural length
+        es: Oscilaciones iguales en fase, con el resorte de acoplamiento en su longitud natural
+      feedback:
+        en: >-
+          That is mode 1, at $\omega_0$. Mode 2 is the other eigenvector, with the masses in opposition.
+        es: >-
+          Ese es el modo 1, en $\omega_0$. El modo 2 es el otro vector propio, con las masas en oposición.
+    - text:
+        en: Mass 1 swinging while mass 2 stays at rest
+        es: La masa 1 oscilando mientras la masa 2 se queda en reposo
+      feedback:
+        en: >-
+          That is not a mode at all: started that way, the swing passes to mass 2. It is equal parts of mode 1 and
+          mode 2.
+        es: >-
+          Eso no es un modo: empezado así, la oscilación pasa a la masa 2. Son partes iguales del modo 1 y del modo 2.
+
+- id: final-coupled-start
+  kind: problem
+  type: numeric
+  final: true
+  prompt:
+    en: >-
+      The masses start at rest at $x_1(0) = 0.7$ m and $x_2(0) = 0.1$ m. What is the starting value of the normal
+      coordinate of mode 2, $q_2$, in m?
+    es: >-
+      Las masas empiezan en reposo en $x_1(0) = 0{,}7$ m y $x_2(0) = 0{,}1$ m. ¿Cuál es el valor inicial de la
+      coordenada normal del modo 2, $q_2$, en m?
+  answer: finalStart
+  correct:
+    en: >-
+      Right. $q_2 = (x_1 - x_2)/2 = (0.7 - 0.1)/2 =$ {{finalStart}} m; the other {{finalStartMode1Mistake}} m are mode 1.
+    es: >-
+      Correcto. $q_2 = (x_1 - x_2)/2 = (0{,}7 - 0{,}1)/2 =$ {{finalStart}} m; los otros {{finalStartMode1Mistake}} m son
+      el modo 1.
+  mistakes:
+    - answer: finalStartMode1Mistake
+      feedback:
+        en: >-
+          That is $q_1 = (x_1 + x_2)/2$, the coordinate of mode 1. Mode 2 measures the difference.
+        es: >-
+          Eso es $q_1 = (x_1 + x_2)/2$, la coordenada del modo 1. El modo 2 mide la diferencia.
+    - answer: finalStartDifferenceMistake
+      feedback:
+        en: >-
+          That is the difference $x_1 - x_2$ itself. The normal coordinate is half of it, so that $x_1 = q_1 + q_2$.
+        es: >-
+          Eso es la diferencia $x_1 - x_2$ misma. La coordenada normal es la mitad, para que $x_1 = q_1 + q_2$.
+  hint:
+    en: Use $q_2 = (x_1 - x_2)/2$.
+    es: Usa $q_2 = (x_1 - x_2)/2$.
+  solution:
+    en: $q_2 = (0.7 - 0.1)/2 =$ {{finalStart}} m, and $q_1 = (0.7 + 0.1)/2 =$ {{finalStartMode1Mistake}} m.
+    es: $q_2 = (0{,}7 - 0{,}1)/2 =$ {{finalStart}} m, y $q_1 = (0{,}7 + 0{,}1)/2 =$ {{finalStartMode1Mistake}} m.
+
+- id: final-coupled-transfer
+  kind: problem
+  type: numeric
+  final: true
+  prompt:
+    en: >-
+      With $\omega_0 = 2$ rad/s and $\kappa = 0.84$ s⁻², mass 1 starts alone at rest. How many seconds until mass 1 is
+      still and mass 2 holds the whole swing?
+    es: >-
+      Con $\omega_0 = 2$ rad/s y $\kappa = 0{,}84$ s⁻², la masa 1 empieza sola en reposo. ¿Cuántos segundos tarda la
+      masa 1 en quedar quieta, con toda la oscilación en la masa 2?
+  answer: finalTransfer
+  correct:
+    en: >-
+      Right. $\omega_2 = \sqrt{4 + 1.68} \approx 2.383$ rad/s, and $\pi/(\omega_2 - \omega_1) \approx$
+      {{finalTransfer}} s.
+    es: >-
+      Correcto. $\omega_2 = \sqrt{4 + 1{,}68} \approx 2{,}383$ rad/s, y $\pi/(\omega_2 - \omega_1) \approx$
+      {{finalTransfer}} s.
+  mistakes:
+    - answer: finalTransferBeatMistake
+      feedback:
+        en: >-
+          That is the time for the swing to go to mass 2 and come back, $2\pi/(\omega_2 - \omega_1)$. Mass 1 is still
+          halfway through it.
+        es: >-
+          Ese es el tiempo en que la oscilación va a la masa 2 y regresa, $2\pi/(\omega_2 - \omega_1)$. La masa 1 está
+          quieta a mitad de camino.
+    - answer: finalTransferSquaresMistake
+      feedback:
+        en: >-
+          That divides by $\omega_2^2 - \omega_1^2 = 2\kappa$. The beat comes from $\omega_2 - \omega_1$.
+        es: >-
+          Eso divide entre $\omega_2^2 - \omega_1^2 = 2\kappa$. La pulsación viene de $\omega_2 - \omega_1$.
+  hint:
+    en: Find $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$, then use $\pi/(\omega_2 - \omega_0)$.
+    es: Encuentra $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$, luego usa $\pi/(\omega_2 - \omega_0)$.
+  solution:
+    en: $\omega_2 = \sqrt{5.68} \approx 2.383$ rad/s, so $t = \pi/0.383 \approx$ {{finalTransfer}} s.
+    es: $\omega_2 = \sqrt{5{,}68} \approx 2{,}383$ rad/s, así que $t = \pi/0{,}383 \approx$ {{finalTransfer}} s.
+
+- id: final-coupled-energy
+  kind: interpretation
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      In the exchange, the energy of mass 1 falls to nearly zero while mass 2's rises. What happens to the energies
+      of the two modes meanwhile?
+    es: >-
+      En el intercambio, la energía de la masa 1 baja casi a cero mientras sube la de la masa 2. ¿Qué pasa mientras
+      tanto con las energías de los dos modos?
+  options:
+    - text:
+        en: Each stays constant
+        es: Cada una se mantiene constante
+      correct: true
+      feedback:
+        en: >-
+          Right. The modes are independent oscillators. The energy moves between the masses because the modes add on
+          one and cancel on the other, not between the modes.
+        es: >-
+          Correcto. Los modos son osciladores independientes. La energía se mueve entre las masas porque los modos se
+          suman en una y se cancelan en la otra, no entre los modos.
+    - text:
+        en: Mode 1's flows into mode 2
+        es: La del modo 1 pasa al modo 2
+      feedback:
+        en: >-
+          Nothing couples the normal coordinates: each obeys its own equation, so neither can give energy to the
+          other.
+        es: >-
+          Nada acopla las coordenadas normales: cada una cumple su propia ecuación, así que ninguna puede darle
+          energía a la otra.
+    - text:
+        en: Both fall, and the coupling spring stores the difference
+        es: Las dos bajan, y el resorte de acoplamiento guarda la diferencia
+      feedback:
+        en: >-
+          The coupling spring's energy is part of mode 2's energy, $\omega_2^2 q_2^2$ includes it, and the total of
+          the two modes is constant.
+        es: >-
+          La energía del resorte de acoplamiento es parte de la energía del modo 2, $\omega_2^2 q_2^2$ la incluye, y
+          el total de los dos modos es constante.
+
+- id: final-coupled-absorber
+  kind: problem
+  type: numeric
+  final: true
+  prompt:
+    en: >-
+      A machine on its spring has $\omega_0 = 3$ rad/s and is shaken at $\omega = 3.5$ rad/s. An identical mass on its
+      own spring is hung from it. Which coupling $\kappa$, in s⁻², holds the machine still?
+    es: >-
+      Una máquina sobre su resorte tiene $\omega_0 = 3$ rad/s y recibe sacudidas a $\omega = 3{,}5$ rad/s. Se le
+      cuelga una masa idéntica con su propio resorte. ¿Qué acoplamiento $\kappa$, en s⁻², mantiene quieta la máquina?
+  answer: finalAbsorber
+  correct:
+    en: >-
+      Right. $\kappa = \omega^2 - \omega_0^2 = 12.25 - 9 =$ {{finalAbsorber}} s⁻².
+    es: >-
+      Correcto. $\kappa = \omega^2 - \omega_0^2 = 12{,}25 - 9 =$ {{finalAbsorber}} s⁻².
+  mistakes:
+    - answer: finalAbsorberHalfMistake
+      feedback:
+        en: >-
+          That puts mode 2 at the drive, a resonance. The machine stands still at $\omega^2 = \omega_0^2 + \kappa$.
+        es: >-
+          Eso pone el modo 2 en el forzamiento, una resonancia. La máquina se queda quieta en
+          $\omega^2 = \omega_0^2 + \kappa$.
+    - answer: finalAbsorberLinearMistake
+      feedback:
+        en: >-
+          That subtracts the frequencies. The rule involves their squares: $\kappa = \omega^2 - \omega_0^2$.
+        es: >-
+          Eso resta las frecuencias. La regla usa sus cuadrados: $\kappa = \omega^2 - \omega_0^2$.
+  hint:
+    en: The driven mass stands still at $\omega = \sqrt{\omega_0^2 + \kappa}$.
+    es: La masa forzada se queda quieta en $\omega = \sqrt{\omega_0^2 + \kappa}$.
+  solution:
+    en: $\kappa = 3.5^2 - 3^2 =$ {{finalAbsorber}} s⁻².
+    es: $\kappa = 3{,}5^2 - 3^2 =$ {{finalAbsorber}} s⁻².
+
+- id: final-coupled-response
+  kind: interpretation
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      You sweep the drive on mass 1 slowly from low to high frequencies, with light damping, and record mass 1's
+      steady swing. What do you see?
+    es: >-
+      Barres lentamente el forzamiento sobre la masa 1 de frecuencias bajas a altas, con poco amortiguamiento, y
+      registras la oscilación estacionaria de la masa 1. ¿Qué ves?
+  options:
+    - text:
+        en: Two peaks, at $\omega_1$ and $\omega_2$, with a dip almost to zero between them
+        es: Dos picos, en $\omega_1$ y $\omega_2$, con una caída casi a cero entre ellos
+      correct: true
+      feedback:
+        en: >-
+          Right. Each mode resonates at its frequency, and at $\sqrt{\omega_0^2 + \kappa}$, between them, the coupling
+          spring cancels the drive on mass 1.
+        es: >-
+          Correcto. Cada modo resuena a su frecuencia, y en $\sqrt{\omega_0^2 + \kappa}$, entre ellas, el resorte de
+          acoplamiento cancela el forzamiento sobre la masa 1.
+    - text:
+        en: One peak, at $\omega_0$
+        es: Un pico, en $\omega_0$
+      feedback:
+        en: >-
+          A single mass would have one peak. Coupled, the pair has two modes, and the push on mass 1 drives both.
+        es: >-
+          Una sola masa tendría un pico. Acopladas, el par tiene dos modos, y el empuje sobre la masa 1 fuerza a los
+          dos.
+    - text:
+        en: Two peaks, with the swing between them staying large
+        es: Dos picos, con la oscilación entre ellos todavía grande
+      feedback:
+        en: >-
+          Mass 2's curve stays well above zero between the peaks, but mass 1's dips almost to nothing at
+          $\sqrt{\omega_0^2 + \kappa}$, where the drive is cancelled.
+        es: >-
+          La curva de la masa 2 se mantiene bien por encima de cero entre los picos, pero la de la masa 1 baja casi a
+          nada en $\sqrt{\omega_0^2 + \kappa}$, donde el forzamiento se cancela.

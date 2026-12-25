@@ -334,4 +334,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/orbits-and-keplers-laws/06-synthesis.es.mdx"),
     },
   },
+  "coupled-oscillators-and-normal-modes": {
+    coupled: {
+      en: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/01-coupled.en.mdx"),
+      es: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/01-coupled.es.mdx"),
+    },
+    modes: {
+      en: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/02-modes.en.mdx"),
+      es: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/02-modes.es.mdx"),
+    },
+    superposition: {
+      en: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/03-superposition.en.mdx"),
+      es: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/03-superposition.es.mdx"),
+    },
+    driven: {
+      en: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/04-driven.en.mdx"),
+      es: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/04-driven.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/06-synthesis.es.mdx"),
+    },
+  },
 };

@@ -92,6 +92,7 @@ import {
   turningPoints,
   wellBottom,
 } from "../src/components/learn/figures/orbit-data";
+import { DRIVEN, energiesOf, envelopes, EXCHANGE, modeFrequencies, motion as coupledMotion, preset as coupledPreset, startOf, steadyAt } from "../src/components/learn/figures/coupled-data";
 import { LN_TARGET, UNIT_VALUES, wellRun as wellModuleRun } from "../src/content/learn/values";
 import { LOCALES } from "../src/lib/learn/model";
 
@@ -1228,5 +1229,132 @@ describe("orbit figures agree with the lessons' equations", () => {
     const T = orbit.period;
     const expected = (orbit.arealVelocity * T) / 12;
     for (let k = 0; k < 12; k++) expect(area([[0, 0], ...cometArc((k * T) / 12, ((k + 1) * T) / 12, 400)])).toBeCloseTo(expected, 3);
+  });
+});
+
+describe("coupled-oscillator figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES["coupled-oscillators-and-normal-modes"]!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["coupled-oscillators-and-normal-modes"]!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+  const both = (id: string, v: number, digits: number) => {
+    expect(label(id, "en")).toContain(v.toFixed(digits));
+    expect(label(id, "es")).toContain(v.toFixed(digits).replace(".", ","));
+  };
+  const start = startOf("exchange");
+  const env = envelopes(EXCHANGE, start);
+
+  it("coupled-exchange: mass 1's envelope is empty at the transfer time and full again one beat later, as mass 2's does the opposite", () => {
+    const T = n.exchangeTransfer!;
+    expect(env(0)[0]).toBeCloseTo(1, 12);
+    expect(env(0)[1]).toBeCloseTo(0, 12);
+    expect(env(Math.PI / (modeFrequencies(EXCHANGE)[1] - modeFrequencies(EXCHANGE)[0]))[0]).toBeCloseTo(0, 9);
+    expect(env(T)[0]).toBeLessThan(0.01);
+    expect(env(T)[1]).toBeGreaterThan(0.99);
+    expect(env(n.exchangeBeat!)[0]).toBeGreaterThan(0.99);
+    // The drawn swing never leaves its envelope.
+    for (const s of coupledMotion(EXCHANGE, start, 32)) {
+      expect(Math.abs(s.x1)).toBeLessThanOrEqual(env(s.t)[0] + 1e-9);
+      expect(Math.abs(s.x2)).toBeLessThanOrEqual(env(s.t)[1] + 1e-9);
+    }
+    both("coupled-exchange", n.exchangeTransfer!, 1);
+    both("coupled-exchange", n.exchangeBeat!, 1);
+  });
+
+  it("coupled-mode-plane: the two starts stay on their diagonals and reach the opposite end", () => {
+    for (const [name, sign] of [
+      ["together", 1],
+      ["opposite", -1],
+    ] as const) {
+      const p = coupledPreset(name);
+      const u0 = startOf(name);
+      expect([u0[0], u0[2]]).toEqual([0.8, 0.8 * sign]);
+      const run = coupledMotion(p, u0, 6);
+      for (const s of run) expect(s.x2 - sign * s.x1).toBeCloseTo(0, 9);
+      expect(Math.min(...run.map((s) => s.x1))).toBeCloseTo(-0.8, 3);
+    }
+  });
+
+  it("coupled-beats: the two parts are half a meter each at ω₁ and ω₂, half a turn apart at the transfer time", () => {
+    const [w1, w2] = modeFrequencies(EXCHANGE);
+    expect(w1).toBeCloseTo(n.togetherOmega!, 12);
+    expect(w2).toBeCloseTo(n.exOmega2!, 2);
+    const run = coupledMotion(EXCHANGE, start, 32);
+    for (const s of run) {
+      expect((s.x1 + s.x2) / 2).toBeCloseTo(0.5 * Math.cos(w1 * s.t), 9);
+      expect((s.x1 - s.x2) / 2).toBeCloseTo(0.5 * Math.cos(w2 * s.t), 9);
+    }
+    expect((w2 - w1) * n.exchangeTransfer!).toBeCloseTo(Math.PI, 1);
+    expect(label("coupled-beats", "en")).toContain("15.7 s");
+    expect(label("coupled-beats", "es")).toContain("15,7 s");
+  });
+
+  it("coupled-mode-energy: each mode keeps its energy while the masses trade theirs, and the two add to the total", () => {
+    const run = coupledMotion(EXCHANGE, start, 32).map((s) => energiesOf(EXCHANGE, s));
+    for (const e of run) {
+      expect(e.mode1).toBeCloseTo(n.exchangeMode1!, 9);
+      expect(e.mode2).toBeCloseTo(n.exchangeMode2!, 9);
+      expect(e.mass1 + e.mass2 + e.coupling).toBeCloseTo(n.startTotal!, 9);
+    }
+    expect(run[0]!.mass1).toBeCloseTo(n.startE1!, 12);
+    expect(n.exchangeMode1! + n.exchangeMode2!).toBeCloseTo(n.startTotal!, 12);
+    expect(Math.min(...run.map((e) => e.mass1))).toBeLessThan(0.01);
+    both("coupled-mode-energy", n.exchangeMode2!, 2);
+    both("coupled-mode-energy", n.startTotal!, 2);
+  });
+
+  it("coupled-response: the peaks sit at the modes, and mass 1's dip at √(ω₀² + κ) is the absorber's swing", () => {
+    const [w1, w2] = modeFrequencies(DRIVEN);
+    expect([w1, w2]).toEqual([n.togetherOmega!, n.oppositeOmega!]);
+    const ws = Array.from({ length: 4001 }, (_, i) => 0.02 + (i * 4.98) / 4000);
+    const amp = ws.map((w) => steadyAt(DRIVEN, w).map((s) => s.amplitude));
+    const argmax = (k: 0 | 1, lo: number, hi: number) => {
+      let best = -1;
+      ws.forEach((w, i) => {
+        if (w > lo && w < hi && (best < 0 || amp[i]![k]! > amp[best]![k]!)) best = i;
+      });
+      return { w: ws[best]!, a: amp[best]![k]! };
+    };
+    for (const k of [0, 1] as const) {
+      expect(Math.abs(argmax(k, 1.5, 2.3).w - w1)).toBeLessThan(0.05);
+      expect(Math.abs(argmax(k, 2.7, 3.3).w - w2)).toBeLessThan(0.05);
+    }
+    expect(argmax(0, 1.5, 2.3).a).toBeCloseTo(0.64, 2);
+    expect(argmax(0, 2.7, 3.3).a).toBeCloseTo(0.43, 2);
+    expect(argmax(1, 1.5, 2.3).a).toBeCloseTo(0.62, 2);
+    expect(argmax(1, 2.7, 3.3).a).toBeCloseTo(0.42, 2);
+    expect(amp[0]![0]).toBeCloseTo(0.09, 2);
+    let dip = -1;
+    ws.forEach((w, i) => {
+      if (w > 2.3 && w < 2.7 && (dip < 0 || amp[i]![0]! < amp[dip]![0]!)) dip = i;
+    });
+    expect(Math.abs(ws[dip]! - n.antiresonance!)).toBeLessThan(0.01);
+    const [s1, s2] = steadyAt(DRIVEN, n.antiresonance!);
+    expect(s1.amplitude).toBeCloseTo(n.absorberA1!, 3);
+    expect(s2.amplitude).toBeCloseTo(n.absorberA2!, 3);
+    both("coupled-response", n.antiresonance!, 2);
+  });
+
+  it("coupled-absorber: the drive and the coupling spring's pull nearly cancel on mass 1, and mass 2 swings against the drive near F/κ", () => {
+    const w = Math.sqrt(DRIVEN.omega0 ** 2 + DRIVEN.kappa);
+    const [s1, s2] = steadyAt(DRIVEN, w);
+    const x = (s: { amplitude: number; phase: number }, t: number) => s.amplitude * Math.cos(w * t - s.phase);
+    // What the two leave over is what mass 1's own spring, damping and inertia need, (ω₀² − ω²)x₁ + γẋ₁: a fifth of F at most.
+    const left = Math.hypot(DRIVEN.omega0 ** 2 - w * w, DRIVEN.gamma * w) * s1.amplitude;
+    expect(left).toBeLessThan(DRIVEN.force / 5);
+    for (let i = 0; i <= 200; i++) {
+      const t = (i / 200) * ((4 * Math.PI) / w);
+      const residual = DRIVEN.force * Math.cos(w * t) + DRIVEN.kappa * (x(s2, t) - x(s1, t));
+      expect(Math.abs(residual)).toBeLessThanOrEqual(left + 1e-9);
+    }
+    expect(Math.abs((s2.phase * 180) / Math.PI - n.absorberLag2!)).toBeLessThan(1);
+    expect(Math.abs(s2.amplitude - DRIVEN.force / DRIVEN.kappa)).toBeLessThan(0.01);
+    expect(s1.amplitude).toBeLessThan(0.04);
+  });
+
+  it("cover: the exchange it draws is the lessons' preset", () => {
+    expect(EXCHANGE).toEqual(coupledPreset("exchange"));
+    expect(env(n.exchangeTransfer!)[0]).toBeLessThan(0.01);
   });
 });

@@ -312,6 +312,28 @@ simulation's description names the star's mass, the start and its velocity, and 
 | 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the plane, the potential and the readout; lessons 1–4 explain them | — | not needed |
 | Unit page | — | What the unit is about | Cover: a comet's ellipse through the inner planets, twelve wedges of equal time | Cover (data) | done |
 
+## Coupled oscillators and normal modes (done)
+
+Every figure is drawn from the unit's own model (`coupled-data.ts`, which calls the simulation's `exact`, `steady`,
+`modes`, `envelopeOf` and `envelopeAt`). Colors, as in the simulation: blue, mass 1; orange, mass 2; magenta, the
+coupling spring and its pull; ink, the theory (envelopes, the modes and their energies); gray, the drive and guides;
+dotted lines at the modes' frequencies. Tests check each figure's numbers against the lesson;
+`coupled-lessons.test.ts` checks that each simulation's description names its springs, its damping and drive and
+where each mass starts, and the motions its lessons describe.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 Two masses, three springs | One spring, then three | What x₁, x₂, k and k_c are | `coupled-setup`: the walls, three springs and two blocks, with x₁ and x₂ from rest | Diagram | done |
+| 1 | What you are looking at | The whole exchange at once | `coupled-exchange`: x₁ and x₂ for 32 s inside their envelopes | Data (exact) | done |
+| 2 Normal modes | Looking for motions with one frequency | What the two shapes look like | `coupled-mode-shapes`: in step and in opposition, with the still midpoint (a derivation step) | Diagram | done |
+| 2 | The modes in the plane (x₁, x₂) | Modes as straight-line motions | `coupled-mode-plane`: the two diagonals with the path of each mode | Diagram (data) | done |
+| 3 Every motion is a sum of modes | The exchange is a beat | How two parts make the exchange | `coupled-beats`: q₁ and q₂, and their sum inside ±cos(Δω t/2) | Data (exact) | done |
+| 3 | Each mode keeps its energy | That the masses trade while the modes do not | `coupled-mode-energy`: E₁, E₂ and the two flat mode energies | Data (exact) | done |
+| 4 Two resonances and a still mass | Damping and a push on mass 1 | Two peaks and a dip | `coupled-response`: A₁(ω) and A₂(ω) with ω₁, ω₂ and √(ω₀² + κ) | Data (exact) | done |
+| 4 | The frequency at which mass 1 stands still | Why mass 1 does not move | `coupled-absorber`: the drive and the coupling pull cancelling, and the two swings | Comparison (data) | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the masses, the time plot, the plane and the readout; lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: the two masses above the exchange of their swings | Cover (data) | done |
+
 No more than three paragraphs in a row without a figure, a graph, a question, an example, a simulation or an
 illustrated derivation step. A test enforces it in every unit (`learn-content.test.ts`, `proseRuns`). Display equations neither count nor break a run, and neither does the one-sentence line that
 leads into one. Reference blocks (summary, key equations, common mistakes, assumptions, how we tested) and the

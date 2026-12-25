@@ -1,0 +1,94 @@
+{/* Coupled oscillators and normal modes, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="One spring, then three">
+
+A mass $m$ on a spring of stiffness $k$, pulled aside and released, swings back and forth for ever if nothing slows it down. Newton's second law for its displacement $x$ from rest, divided by $m$, is
+
+$$
+\ddot x = -\omega_0^2\, x , \qquad \omega_0 = \sqrt{k/m} ,
+$$
+
+and its solution, $x = A\cos(\omega_0 t - \varphi)$, repeats every $2\pi/\omega_0$. Now put two such masses side by side, each held to its own wall by its own spring, and join them with a third spring of stiffness $k_c$, the **coupling spring**. Each mass can still swing, but no longer on its own: whatever one does, the coupling spring passes on to the other.
+
+<Figure id="coupled-setup" caption="Two equal masses between two walls. Each is held by its own spring of stiffness k, and a third spring, of stiffness k_c, joins them. The displacements x₁ and x₂ are measured from rest, positive toward the right wall, so the coupling spring is stretched by x₂ − x₁." />
+
+Take both displacements as positive toward the right wall. Mass 1's own spring pulls it back with $-k x_1$. The coupling spring is stretched by $x_2 - x_1$, so it pulls mass 1 toward mass 2 with $k_c (x_2 - x_1)$, and mass 2 toward mass 1 with the opposite force. Divided by $m$, Newton's law for each mass reads
+
+$$
+\begin{aligned}
+\ddot x_1 &= -\omega_0^2\, x_1 - \kappa\,(x_1 - x_2) , \\
+\ddot x_2 &= -\omega_0^2\, x_2 - \kappa\,(x_2 - x_1) ,
+\end{aligned}
+$$
+
+with $\omega_0 = \sqrt{k/m}$ and $\kappa = k_c/m$, both per unit mass.
+
+<Definition term="Coupled oscillators">
+
+Two **coupled oscillators** are oscillators whose equations of motion share a term, so that neither can move without acting on the other. Here $\omega_0$ is the angular frequency of one mass on its own spring, with the other held at rest and the coupling spring removed, and $\kappa$, the **coupling constant**, measures the stiffness of the coupling spring per unit mass.
+
+</Definition>
+
+<KnowledgeCheck id="coupled-sign-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The coupling term">
+
+The coupling term $\kappa\,(x_1 - x_2)$ depends only on the difference of the two displacements, because the coupling spring feels only how much it is stretched or squeezed. If the masses move together, by the same amount the same way, it keeps its length and each mass feels only its own spring. The constant $\kappa$ has the units of $\omega_0^2$, s⁻², so the two can be compared: when $\kappa$ is much smaller than $\omega_0^2$, the coupling is **weak**, and each mass almost swings on its own.
+
+<WorkedExample title="The first instant">
+
+The example of this unit has $\omega_0 = 2$ rad/s, so one mass on its own swings once every $\pi \approx 3.14$ s, and $\kappa = 0.42$ s⁻², a weak coupling. Pull mass 1 to $x_1 = 1$ m, toward mass 2, keep mass 2 at $x_2 = 0$, and release both from rest.
+
+1. Mass 1: $\ddot x_1 = -4 \times 1 - 0.42 \times (1 - 0) = -$<Value of="releaseA1" /> m/s². Its own spring and the squeezed coupling spring both push it back.
+2. Mass 2: $\ddot x_2 = -4 \times 0 - 0.42 \times (0 - 1) = $ <Value of="releaseA2" /> m/s². Only the coupling spring acts on it, and it pushes mass 2 the way mass 1 was moved, ten times more gently.
+3. So mass 2 starts to move, slowly at first, and from then on the two motions are tangled: each mass's acceleration depends on where the other one is.
+
+</WorkedExample>
+
+<KnowledgeCheck id="coupled-accel-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Where the energy is">
+
+Each spring stores energy, and each mass carries kinetic energy. Per unit mass, in J/kg, the total splits into three parts: mass 1 with its own spring, mass 2 with its own spring, and the coupling spring,
+
+$$
+\begin{gathered}
+E = E_1 + E_2 + U , \\[4pt]
+E_1 = \tfrac12\, \dot x_1^2 + \tfrac12\, \omega_0^2 x_1^2 , \\[4pt]
+E_2 = \tfrac12\, \dot x_2^2 + \tfrac12\, \omega_0^2 x_2^2 , \\[4pt]
+U = \tfrac12\, \kappa\,(x_1 - x_2)^2 .
+\end{gathered}
+$$
+
+Multiply each equation of motion by its mass's velocity and add the two: every term becomes the rate of change of a part of $E$, and the sum is zero. Without damping, the total energy is constant, but nothing stops it from moving between the parts. At the release in the example, $E_1 =$ <Value of="startE1" /> J/kg, $E_2 = 0$ and $U =$ <Value of="startU" /> J/kg: all the energy is with mass 1 and the squeezed coupling spring.
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The simulation integrates the two equations of motion from the start you choose. Its top strip shows the masses themselves between the walls: mass 1 blue, mass 2 orange, the coupling spring magenta, with three bars at the side for the energies $E_1$, $E_2$ and $U$. Below, on the left or in the middle, are the displacements $x_1$, in blue, and $x_2$, in orange, against time, with dashed curves for the envelope each swing stays inside. The last panel is the plane of the point $(x_1, x_2)$, the subject of lesson 2, or, with a drive, the response curves of lesson 4. The counter beside the play button reads the time $t$ in seconds.
+
+<Simulation preset="exchange" />
+
+In <Preset name="exchange" />, $\omega_0 = 2$ rad/s and $\kappa = 0.42$ s⁻², without damping or drive; mass 1 starts at $x_1(0) = 1$ m and mass 2 at $x_2(0) = 0$, both at rest, as in the example. Mass 1's swing shrinks, swing by swing, while mass 2's grows. After about <Value of="exchangeSwings" /> swings, at $t =$ <Value of="exchangeStillAt" /> s, mass 1 is all but still and mass 2 swings the whole meter; then the swing comes back. The energy bars follow: $E_1$ empties into $E_2$ and fills again, while the coupling spring's $U$ never holds more than <Value of="exchangeUMaxShare" />% of the total. It carries the energy across without keeping it.
+
+<Figure id="coupled-exchange" caption="The whole run of the exchange: the displacements of mass 1 and mass 2 for 32 s, each inside its dashed envelope. Mass 1's swing shrinks to nothing at 15.7 s, just as mass 2's reaches the full meter, and by 31.4 s the swing is back on mass 1." />
+
+The exchange is slow because the coupling is weak: each swing, the coupling spring passes on only a little of the motion. Lessons 2 and 3 explain why it takes exactly <Value of="exchangeTransfer" /> s, and why some starts never exchange at all.
+
+<KnowledgeCheck id="coupled-together-predict" />
+
+</ConceptSection>
+
+<Summary>
+
+- Two masses on springs joined by a coupling spring obey $\ddot x_1 = -\omega_0^2 x_1 - \kappa\,(x_1 - x_2)$ and $\ddot x_2 = -\omega_0^2 x_2 - \kappa\,(x_2 - x_1)$, with $\omega_0 = \sqrt{k/m}$ and $\kappa = k_c/m$.
+- The coupling term depends only on the difference $x_1 - x_2$: the coupling spring acts only when the masses move differently. The coupling is weak when $\kappa$ is much smaller than $\omega_0^2$.
+- The energy splits into $E_1$, $E_2$ and $U = \tfrac12 \kappa\,(x_1 - x_2)^2$. Without damping the total is constant, but it moves between the masses.
+- Started with mass 1 alone and a weak coupling, the swing passes completely to mass 2 and comes back, again and again.
+
+</Summary>

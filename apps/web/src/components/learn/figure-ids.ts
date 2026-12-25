@@ -136,4 +136,13 @@ export const FIGURE_IDS = [
   "orbit-sweep",
   "orbit-third-law",
   "orbit-potential",
+  // Coupled oscillators and normal modes
+  "coupled-setup",
+  "coupled-exchange",
+  "coupled-mode-shapes",
+  "coupled-mode-plane",
+  "coupled-beats",
+  "coupled-mode-energy",
+  "coupled-response",
+  "coupled-absorber",
 ] as const;

@@ -1,0 +1,89 @@
+{/* Coupled oscillators and normal modes, lesson 6: synthesis and final assessment (English). */}
+
+<Summary>
+
+**The unit on one page.**
+
+- Two equal masses, each on its own spring and joined by a coupling spring, obey $\ddot x_1 = -\omega_0^2 x_1 - \kappa\,(x_1 - x_2)$ and $\ddot x_2 = -\omega_0^2 x_2 - \kappa\,(x_2 - x_1)$, with $\omega_0^2 = k/m$ and $\kappa = k_c/m$. The coupling acts only when the masses move differently.
+- A **normal mode** is a motion at one frequency with a fixed shape, an eigenvector of the stiffness matrix. **Mode 1**, at $\omega_1 = \omega_0$, moves the masses in step; **mode 2**, at $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$, in opposition.
+- The **normal coordinates** $q_1 = (x_1 + x_2)/2$ and $q_2 = (x_1 - x_2)/2$ are two independent oscillators. Every motion is a sum of the modes, $x_1 = q_1 + q_2$ and $x_2 = q_1 - q_2$, and each mode keeps its energy.
+- Starting one mass alone gives equal parts of the two modes, which beat: the swing passes completely to the other mass in $\pi/(\omega_2 - \omega_1)$. A weak coupling makes the modes close and the exchange slow.
+- With damping and a drive on mass 1 there are two resonances, at $\omega_1$ and $\omega_2$. At $\omega_a = \sqrt{\omega_0^2 + \kappa}$ the driven mass stands still, because the coupling spring's pull cancels the drive: the principle of the **vibration absorber**.
+
+</Summary>
+
+<KeyEquations>
+
+The equations of motion, with damping and a drive on mass 1:
+
+$$
+\begin{aligned}
+\ddot x_1 &= -\omega_0^2\, x_1 - \kappa\,(x_1 - x_2) \\
+&\qquad - \gamma\,\dot x_1 + F\cos\omega t , \\
+\ddot x_2 &= -\omega_0^2\, x_2 - \kappa\,(x_2 - x_1) - \gamma\,\dot x_2 .
+\end{aligned}
+$$
+
+The modes, their frequencies and shapes:
+
+$$
+\begin{gathered}
+\omega_1 = \omega_0 , \quad (1, 1) , \\[4pt]
+\omega_2 = \sqrt{\omega_0^2 + 2\kappa} , \quad (1, -1) .
+\end{gathered}
+$$
+
+The normal coordinates and what they undo:
+
+$$
+\begin{gathered}
+q_1 = \frac{x_1 + x_2}{2} , \qquad q_2 = \frac{x_1 - x_2}{2} , \\[4pt]
+x_1 = q_1 + q_2 , \qquad x_2 = q_1 - q_2 .
+\end{gathered}
+$$
+
+The energy, by parts and by modes:
+
+$$
+\begin{gathered}
+E = \tfrac12 \dot x_1^2 + \tfrac12 \dot x_2^2 + \tfrac12 \omega_0^2 (x_1^2 + x_2^2) \\
++ \tfrac12 \kappa\,(x_1 - x_2)^2 \\[4pt]
+= (\dot q_1^2 + \omega_1^2 q_1^2) + (\dot q_2^2 + \omega_2^2 q_2^2) .
+\end{gathered}
+$$
+
+The transfer time, and the frequency at which the driven mass stands still:
+
+$$
+t_{\text{transfer}} = \frac{\pi}{\omega_2 - \omega_1} , \qquad \omega_a = \sqrt{\omega_0^2 + \kappa} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Forgetting the 2 in the second mode.** In mode 2 the coupling spring is squeezed by twice each mass's displacement: $\omega_2^2 = \omega_0^2 + 2\kappa$, not $\omega_0^2 + \kappa$. The frequency with $\kappa$ alone is the still frequency of the driven pair.
+- **Thinking that the coupling spring changes mode 1.** In mode 1 it keeps its length, so its stiffness does not matter: $\omega_1 = \omega_0$ for any $\kappa$.
+- **Taking the full beat for the transfer.** The swing reaches the other mass in $\pi/(\omega_2 - \omega_1)$; $2\pi/(\omega_2 - \omega_1)$ is the time to come back.
+- **Subtracting the squares.** The transfer time divides by the difference of the frequencies, $\omega_2 - \omega_1$, not of their squares.
+- **Thinking that the modes trade energy.** The masses do; each mode keeps its own energy, $\dot q_i^2 + \omega_i^2 q_i^2$, as long as there is no damping or drive.
+- **Expecting a full exchange from any start.** The swing passes completely only when the two modes are equal, as when one mass starts alone; otherwise only part of it passes.
+- **Expecting the driven mass to swing most at every resonance and least far from them.** Between the resonances there is a frequency, $\sqrt{\omega_0^2 + \kappa}$, at which the driven mass does not move at all.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+Two masses have two modes; $N$ masses in a row have $N$, found from an $N \times N$ eigenvalue problem, and every motion is again a sum of them. As the number of masses grows and they get closer, the chain becomes a string, and its modes become the standing waves of a guitar string, each a whole number of half wavelengths long: the next unit, waves on a string. The same idea runs through physics, wherever small vibrations are coupled: the vibrations of molecules and crystals, the tones of a bell, the swaying of a building in an earthquake. And when the equations are not linear, as for a pendulum that swings far, the modes trade energy after all, and the motion can turn irregular: the territory of the Van der Pol and Lorenz units.
+
+<NextUnits />
+
+</ConceptSection>

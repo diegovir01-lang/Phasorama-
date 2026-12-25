@@ -1,0 +1,138 @@
+{/* Osciladores acoplados y modos normales, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Dos osciladores disfrazados">
+
+Los modos sugieren variables nuevas. El modo 1 son las masas moviéndose juntas, el modo 2 las masas separándose; así que mide, en cada instante, cuánto se ha movido el par en promedio y cuánto se ha abierto:
+
+$$
+q_1 = \frac{x_1 + x_2}{2} , \qquad q_2 = \frac{x_1 - x_2}{2} .
+$$
+
+<MathematicalDerivation title="Las ecuaciones en coordenadas normales">
+
+<Steps>
+
+<Step n={1} title="Suma las dos ecuaciones">
+
+Al sumar las ecuaciones de movimiento de la lección 1, los términos de acoplamiento $-\kappa\,(x_1 - x_2)$ y $-\kappa\,(x_2 - x_1)$ se cancelan, y al dividir entre 2:
+
+$$
+\ddot q_1 = -\omega_0^2\, q_1 = -\omega_1^2\, q_1 .
+$$
+
+</Step>
+
+<Step n={2} title="Réstalas">
+
+Al restar la segunda de la primera, los términos de acoplamiento suman $-2\kappa\,(x_1 - x_2)$, y al dividir entre 2:
+
+$$
+\ddot q_2 = -(\omega_0^2 + 2\kappa)\, q_2 = -\omega_2^2\, q_2 .
+$$
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+Cada variable nueva cumple la ecuación de un solo oscilador, sin acoplar, con la frecuencia de su modo. El acoplamiento no ha desaparecido; está escondido en la elección de las variables. De vuelta, $x_1 = q_1 + q_2$ y $x_2 = q_1 - q_2$.
+
+<Definition term="Coordenadas normales">
+
+Las **coordenadas normales** $q_1$ y $q_2$ son las variables en las que las ecuaciones de un conjunto de osciladores acoplados se separan, un oscilador independiente por cada modo normal. Para dos masas iguales, $q_1 = (x_1 + x_2)/2$ mide el modo 1 y $q_2 = (x_1 - x_2)/2$ mide el modo 2.
+
+</Definition>
+
+<KnowledgeCheck id="coupled-coordinate-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Todo movimiento es el modo 1 más el modo 2">
+
+Cada coordenada normal oscila por su cuenta, $q_1 = C_1\cos(\omega_1 t - \varphi_1)$ y $q_2 = C_2\cos(\omega_2 t - \varphi_2)$, con un tamaño y una fase que fija el inicio. Así que todo movimiento del par es una suma de los dos modos,
+
+$$
+\begin{aligned}
+x_1 &= q_1 + q_2 , \\
+x_2 &= q_1 - q_2 ,
+\end{aligned}
+$$
+
+con el modo 1 aportando lo mismo a las dos masas, y el modo 2 lo mismo con signos opuestos. Desde el reposo, cada coordenada empieza en lo alto de su oscilación, $q_1 = q_1(0)\cos\omega_1 t$ y $q_2 = q_2(0)\cos\omega_2 t$.
+
+<WorkedExample title="El intercambio en modos">
+
+El intercambio de la lección 1 empieza con $x_1(0) = 1$ m y $x_2(0) = 0$, en reposo.
+
+1. En coordenadas normales, $q_1(0) = (1 + 0)/2 = 0{,}5$ m y $q_2(0) = (1 - 0)/2 = 0{,}5$ m: partes iguales de los dos modos.
+2. Así que $x_1 = 0{,}5\cos\omega_1 t + 0{,}5\cos\omega_2 t$ y $x_2 = 0{,}5\cos\omega_1 t - 0{,}5\cos\omega_2 t$, con $\omega_1 = 2$ y $\omega_2 =$ <Value of="exOmega2" /> rad/s.
+3. Al inicio los dos modos se suman en la masa 1 y se cancelan en la masa 2. El modo 2 es un poco más rápido, así que poco a poco se adelanta; cuando va media vuelta por delante, se cancelan en la masa 1 y se suman en la masa 2.
+
+</WorkedExample>
+
+</ConceptSection>
+
+<ConceptSection title="El intercambio es una pulsación">
+
+Una suma de dos cosenos con frecuencias cercanas es un producto: $\cos a + \cos b = 2\cos\tfrac{a + b}{2}\cos\tfrac{a - b}{2}$. Con la frecuencia media $\bar\omega = (\omega_1 + \omega_2)/2$ y la diferencia $\Delta\omega = \omega_2 - \omega_1$, el inicio del intercambio da
+
+$$
+\begin{aligned}
+x_1 &= \cos(\bar\omega t)\,\cos(\tfrac12 \Delta\omega\, t) , \\
+x_2 &= \sin(\bar\omega t)\,\sin(\tfrac12 \Delta\omega\, t) .
+\end{aligned}
+$$
+
+Cada masa oscila rápido, a $\bar\omega$, dentro de una envolvente lenta: $|\cos(\tfrac12\Delta\omega\,t)|$ para la masa 1, $|\sin(\tfrac12\Delta\omega\,t)|$ para la masa 2. La envolvente de la masa 1 llega a cero por primera vez, y la de la masa 2 a 1, en el **tiempo de transferencia**
+
+$$
+t_{\text{transf}} = \frac{\pi}{\omega_2 - \omega_1} ,
+$$
+
+y la oscilación vuelve a la masa 1 tras el doble, $2\pi/\Delta\omega$. En el ejemplo, $\Delta\omega =$ <Value of="exchangeDelta" /> rad/s, así que la oscilación llega a la masa 2 a los <Value of="exchangeTransfer" /> s y regresa a los <Value of="exchangeBeat" /> s, como mostró la simulación.
+
+<Figure id="coupled-beats" caption="La masa 1 en el intercambio, durante 32 s. Arriba, sus dos partes: el modo 1, medio metro a 2 rad/s, y el modo 2, medio metro a 2,2 rad/s. Empiezan juntos, se separan, y a los 15,7 s el modo 2 va media vuelta por delante. Abajo, su suma, el desplazamiento de la masa 1, dentro de la envolvente a trazos ±cos(Δω t/2): donde las dos partes van en fase se suman, donde van opuestas se cancelan." />
+
+Son las pulsaciones de la unidad de resonancia: dos frecuencias cercanas que entran y salen de fase. Con un acoplamiento débil, $\Delta\omega \approx \kappa/\omega_0$, así que el tiempo de transferencia se acerca a $\pi\omega_0/\kappa$: con la mitad de acoplamiento, el intercambio tarda casi el doble.
+
+<KnowledgeCheck id="coupled-transfer-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Cada modo conserva su energía">
+
+Escribe la energía de la lección 1 en coordenadas normales, con $x_1 = q_1 + q_2$ y $x_2 = q_1 - q_2$. Los términos cruzados $q_1 q_2$ se cancelan entre las dos masas, y $x_1 - x_2 = 2q_2$, así que
+
+$$
+E = \underbrace{\dot q_1^2 + \omega_1^2 q_1^2}_{\text{modo 1}} + \underbrace{\dot q_2^2 + \omega_2^2 q_2^2}_{\text{modo 2}} .
+$$
+
+Cada corchete es la energía de un oscilador sin acoplar, y cada uno es constante por sí mismo. En el intercambio los modos empiezan con <Value of="exchangeMode1" /> y <Value of="exchangeMode2" /> J/kg, y al final de los 32 s de la simulación la tabla de resultados sigue marcando <Value of="exchangeMode1End" /> y <Value of="exchangeMode2End" />. Las masas intercambian energía porque los modos interfieren en ellas, sumándose en una mientras se cancelan en la otra; los modos mismos nunca intercambian nada.
+
+<Figure id="coupled-mode-energy" caption="Las energías en el intercambio, durante 32 s. La energía de la masa 1 (con su propio resorte) baja a cero a los 15,7 s mientras sube la de la masa 2, y las dos se vuelven a intercambiar hacia los 31,4 s. Las energías de los dos modos son dos rectas horizontales, en 1 y 1,21 J/kg, y su suma es el total, 2,21 J/kg." />
+
+<KnowledgeCheck id="coupled-energy-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Un acoplamiento fuerte">
+
+Nada en el argumento necesitaba un acoplamiento débil. Con un resorte de acoplamiento rígido los modos quedan lejos, y la pulsación es corta. Empezar solo con la masa 1 sigue dando partes iguales de los dos modos.
+
+<KnowledgeCheck id="coupled-mixed-predict" />
+
+<Simulation preset="mixed" />
+
+En <Preset name="mixed" />, $\omega_0 = 2$ rad/s y $\kappa = 2{,}5$ s⁻², así que $\omega_2 =$ <Value of="oppositeOmega" /> rad/s; la masa 1 empieza en $x_1(0) = 1$ m y la masa 2 en $x_2(0) = 0$, las dos en reposo. Ahora la transferencia tarda $\pi/(3 - 2) = \pi$ s, apenas algo más que un vaivén: en la simulación, la masa 1 tiene la menor energía en $t =$ <Value of="mixedStillAt" /> s. El movimiento ya no parece un intercambio lento, pero es la misma suma de dos modos. En el plano, el punto llena un cuadrado girado 45°, con sus lados paralelos a las rectas de los modos: $q_1$ y $q_2$ oscilan cada uno entre $\pm 0{,}5$ m, de forma independiente.
+
+</ConceptSection>
+
+<Summary>
+
+- Las **coordenadas normales** $q_1 = (x_1 + x_2)/2$ y $q_2 = (x_1 - x_2)/2$ separan las ecuaciones: $\ddot q_1 = -\omega_1^2 q_1$ y $\ddot q_2 = -\omega_2^2 q_2$, dos osciladores independientes.
+- Todo movimiento es una suma de los modos, $x_1 = q_1 + q_2$ y $x_2 = q_1 - q_2$; el inicio fija cuánto hay de cada uno.
+- Empezar solo con la masa 1 da partes iguales de los dos modos. Pulsan: la oscilación pasa por completo a la masa 2 en $\pi/(\omega_2 - \omega_1)$ y regresa en $2\pi/(\omega_2 - \omega_1)$.
+- La energía es la suma de las energías de los modos, $\dot q_1^2 + \omega_1^2 q_1^2$ y $\dot q_2^2 + \omega_2^2 q_2^2$, y cada una es constante: las masas intercambian energía, los modos nunca.
+
+</Summary>

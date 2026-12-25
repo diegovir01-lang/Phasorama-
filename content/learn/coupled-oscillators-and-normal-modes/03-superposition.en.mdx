@@ -1,0 +1,138 @@
+{/* Coupled oscillators and normal modes, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Two oscillators in disguise">
+
+The modes suggest new variables. Mode 1 is the masses moving together, mode 2 the masses moving apart; so measure, at every moment, how far the pair has moved on average and how far apart it has spread:
+
+$$
+q_1 = \frac{x_1 + x_2}{2} , \qquad q_2 = \frac{x_1 - x_2}{2} .
+$$
+
+<MathematicalDerivation title="The equations in normal coordinates">
+
+<Steps>
+
+<Step n={1} title="Add the two equations">
+
+Adding the equations of motion of lesson 1, the coupling terms $-\kappa\,(x_1 - x_2)$ and $-\kappa\,(x_2 - x_1)$ cancel, and dividing by 2:
+
+$$
+\ddot q_1 = -\omega_0^2\, q_1 = -\omega_1^2\, q_1 .
+$$
+
+</Step>
+
+<Step n={2} title="Subtract them">
+
+Subtracting the second from the first, the coupling terms add up to $-2\kappa\,(x_1 - x_2)$, and dividing by 2:
+
+$$
+\ddot q_2 = -(\omega_0^2 + 2\kappa)\, q_2 = -\omega_2^2\, q_2 .
+$$
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+Each new variable obeys the equation of a single, uncoupled oscillator, at the frequency of its mode. The coupling has not disappeared; it is hidden in the choice of variables. Going back, $x_1 = q_1 + q_2$ and $x_2 = q_1 - q_2$.
+
+<Definition term="Normal coordinates">
+
+The **normal coordinates** $q_1$ and $q_2$ are the variables in which the equations of a set of coupled oscillators separate, one independent oscillator for each normal mode. For two equal masses, $q_1 = (x_1 + x_2)/2$ measures mode 1 and $q_2 = (x_1 - x_2)/2$ measures mode 2.
+
+</Definition>
+
+<KnowledgeCheck id="coupled-coordinate-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Every motion is mode 1 plus mode 2">
+
+Each normal coordinate swings on its own, $q_1 = C_1\cos(\omega_1 t - \varphi_1)$ and $q_2 = C_2\cos(\omega_2 t - \varphi_2)$, with a size and a phase fixed by the start. So every motion of the pair is a sum of the two modes,
+
+$$
+\begin{aligned}
+x_1 &= q_1 + q_2 , \\
+x_2 &= q_1 - q_2 ,
+\end{aligned}
+$$
+
+mode 1 contributing the same to both masses, mode 2 the same with opposite signs. From rest, each coordinate starts at the top of its swing, $q_1 = q_1(0)\cos\omega_1 t$ and $q_2 = q_2(0)\cos\omega_2 t$.
+
+<WorkedExample title="The exchange in modes">
+
+The exchange of lesson 1 starts with $x_1(0) = 1$ m and $x_2(0) = 0$, at rest.
+
+1. In normal coordinates, $q_1(0) = (1 + 0)/2 = 0.5$ m and $q_2(0) = (1 - 0)/2 = 0.5$ m: equal parts of the two modes.
+2. So $x_1 = 0.5\cos\omega_1 t + 0.5\cos\omega_2 t$ and $x_2 = 0.5\cos\omega_1 t - 0.5\cos\omega_2 t$, with $\omega_1 = 2$ and $\omega_2 =$ <Value of="exOmega2" /> rad/s.
+3. At the start the two modes add on mass 1 and cancel on mass 2. Mode 2 is slightly faster, so it slowly gets ahead; once it is half a turn ahead, they cancel on mass 1 and add on mass 2.
+
+</WorkedExample>
+
+</ConceptSection>
+
+<ConceptSection title="The exchange is a beat">
+
+A sum of two cosines with nearby frequencies is a product: $\cos a + \cos b = 2\cos\tfrac{a + b}{2}\cos\tfrac{a - b}{2}$. With the mean frequency $\bar\omega = (\omega_1 + \omega_2)/2$ and the difference $\Delta\omega = \omega_2 - \omega_1$, the exchange start gives
+
+$$
+\begin{aligned}
+x_1 &= \cos(\bar\omega t)\,\cos(\tfrac12 \Delta\omega\, t) , \\
+x_2 &= \sin(\bar\omega t)\,\sin(\tfrac12 \Delta\omega\, t) .
+\end{aligned}
+$$
+
+Each mass swings fast, at $\bar\omega$, inside a slow envelope: $|\cos(\tfrac12\Delta\omega\,t)|$ for mass 1, $|\sin(\tfrac12\Delta\omega\,t)|$ for mass 2. Mass 1's envelope first reaches zero, and mass 2's reaches 1, at the **transfer time**
+
+$$
+t_{\text{transfer}} = \frac{\pi}{\omega_2 - \omega_1} ,
+$$
+
+and the swing is back on mass 1 after twice that, $2\pi/\Delta\omega$. In the example, $\Delta\omega =$ <Value of="exchangeDelta" /> rad/s, so the swing reaches mass 2 at <Value of="exchangeTransfer" /> s and is back at <Value of="exchangeBeat" /> s, as the run showed.
+
+<Figure id="coupled-beats" caption="Mass 1 in the exchange, for 32 s. Above, its two parts: mode 1, half a meter at 2 rad/s, and mode 2, half a meter at 2.2 rad/s. They start together, drift apart, and at 15.7 s mode 2 is half a turn ahead. Below, their sum, the displacement of mass 1, inside the dashed envelope ±cos(Δω t/2): where the two parts are in step they add, where they are opposite they cancel." />
+
+These are the beats of the resonance unit: two nearby frequencies drifting in and out of step. With a weak coupling, $\Delta\omega \approx \kappa/\omega_0$, so the transfer time is close to $\pi\omega_0/\kappa$: halve the coupling and the exchange takes about twice as long.
+
+<KnowledgeCheck id="coupled-transfer-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Each mode keeps its energy">
+
+Write the energy of lesson 1 in normal coordinates, with $x_1 = q_1 + q_2$ and $x_2 = q_1 - q_2$. The cross terms $q_1 q_2$ cancel between the two masses, and $x_1 - x_2 = 2q_2$, so
+
+$$
+E = \underbrace{\dot q_1^2 + \omega_1^2 q_1^2}_{\text{mode 1}} + \underbrace{\dot q_2^2 + \omega_2^2 q_2^2}_{\text{mode 2}} .
+$$
+
+Each bracket is the energy of one uncoupled oscillator, and each is constant by itself. In the exchange the modes start with <Value of="exchangeMode1" /> and <Value of="exchangeMode2" /> J/kg, and at the end of the 32 s run the results table still reads <Value of="exchangeMode1End" /> and <Value of="exchangeMode2End" />. The masses trade energy because the modes interfere on them, adding on one while they cancel on the other; the modes themselves never trade anything.
+
+<Figure id="coupled-mode-energy" caption="The energies in the exchange, for 32 s. The energy of mass 1 (with its own spring) falls to zero at 15.7 s while mass 2's rises, and both swap back by 31.4 s. The energies of the two modes are two flat lines, at 1 and 1.21 J/kg, and their sum is the total, 2.21 J/kg." />
+
+<KnowledgeCheck id="coupled-energy-check" />
+
+</ConceptSection>
+
+<ConceptSection title="A strong coupling">
+
+Nothing in the argument needed a weak coupling. With a stiff coupling spring the modes are far apart, and the beat is short. Starting mass 1 alone still gives equal parts of the two modes.
+
+<KnowledgeCheck id="coupled-mixed-predict" />
+
+<Simulation preset="mixed" />
+
+In <Preset name="mixed" />, $\omega_0 = 2$ rad/s and $\kappa = 2.5$ s⁻², so $\omega_2 =$ <Value of="oppositeOmega" /> rad/s; mass 1 starts at $x_1(0) = 1$ m and mass 2 at $x_2(0) = 0$, both at rest. Now the transfer takes $\pi/(3 - 2) = \pi$ s, barely more than one swing: on the run, mass 1 holds the least energy at $t =$ <Value of="mixedStillAt" /> s. The motion no longer looks like a slow exchange, but it is the same sum of two modes. In the plane, the point fills a square turned 45°, its sides parallel to the mode lines: $q_1$ and $q_2$ each swing between $\pm 0.5$ m, independently.
+
+</ConceptSection>
+
+<Summary>
+
+- The **normal coordinates** $q_1 = (x_1 + x_2)/2$ and $q_2 = (x_1 - x_2)/2$ separate the equations: $\ddot q_1 = -\omega_1^2 q_1$ and $\ddot q_2 = -\omega_2^2 q_2$, two independent oscillators.
+- Every motion is a sum of the modes, $x_1 = q_1 + q_2$ and $x_2 = q_1 - q_2$; the start fixes how much of each.
+- Starting mass 1 alone gives equal parts of the two modes. They beat: the swing passes completely to mass 2 in $\pi/(\omega_2 - \omega_1)$ and comes back in $2\pi/(\omega_2 - \omega_1)$.
+- The energy is the sum of the modes' energies, $\dot q_1^2 + \omega_1^2 q_1^2$ and $\dot q_2^2 + \omega_2^2 q_2^2$, and each is constant: the masses trade energy, the modes never do.
+
+</Summary>

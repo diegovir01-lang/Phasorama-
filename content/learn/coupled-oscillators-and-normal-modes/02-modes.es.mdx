@@ -1,0 +1,123 @@
+{/* Osciladores acoplados y modos normales, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Dos movimientos que conservan su forma">
+
+En la lección 1 la oscilación iba de una masa a la otra. Algunos inicios no van a ninguna parte. Desplaza las dos masas hacia el mismo lado lo mismo, y oscilan juntas como una sola: el resorte de acoplamiento nunca cambia de longitud, así que cada masa siente solo su propio resorte y oscila a $\omega_0$, para siempre. Sepáralas lo mismo hacia lados opuestos, y oscilan en oposición, también para siempre, pero más rápido.
+
+<Simulation preset="together" />
+
+En <Preset name="together" />, $\omega_0 = 2$ rad/s y $\kappa = 2{,}5$ s⁻², un acoplamiento fuerte; la masa 1 empieza en $x_1(0) = 0{,}8$ m y la masa 2 en $x_2(0) = 0{,}8$ m, las dos en reposo. Oscilan juntas, cada una una vez cada <Value of="togetherTimed" /> s en la simulación, el periodo $2\pi/\omega_0$ de una masa sola, y la barra de energía del resorte de acoplamiento se queda vacía.
+
+<KnowledgeCheck id="coupled-opposite-predict" />
+
+<Simulation preset="opposite" />
+
+En <Preset name="opposite" />, los mismos resortes, con la masa 1 en $x_1(0) = 0{,}8$ m y la masa 2 en $x_2(0) = -0{,}8$ m, las dos en reposo. Oscilan en oposición, cada una la imagen en el espejo de la otra, una vez cada <Value of="oppositeTimed" /> s. Ahora el resorte de acoplamiento se estira y se comprime en cada vaivén, y su fuerza adicional las hace más rápidas.
+
+</ConceptSection>
+
+<ConceptSection title="En busca de movimientos con una sola frecuencia">
+
+Los dos movimientos comparten una propiedad: todas las partes oscilan con la misma frecuencia, y las dos masas pasan por el reposo en los mismos instantes. Busca todos los movimientos de ese tipo proponiéndolos, y deja que las ecuaciones de la lección 1 decidan qué propuestas funcionan.
+
+<MathematicalDerivation title="Los modos de dos masas acopladas">
+
+<Steps>
+
+<Step n={1} title="Una sola frecuencia para las dos masas">
+
+Prueba $x_1 = A_1 \cos \omega t$ y $x_2 = A_2 \cos \omega t$, con la misma $\omega$, de modo que $\ddot x_1 = -\omega^2 x_1$ y $\ddot x_2 = -\omega^2 x_2$, y las ecuaciones de movimiento, divididas entre $\cos \omega t$, quedan:
+
+$$
+\begin{aligned}
+(\omega_0^2 + \kappa)\,A_1 - \kappa\,A_2 &= \omega^2 A_1 , \\
+-\kappa\,A_1 + (\omega_0^2 + \kappa)\,A_2 &= \omega^2 A_2 .
+\end{aligned}
+$$
+
+En forma matricial, $K\mathbf A = \omega^2 \mathbf A$, con $\mathbf A = (A_1;\ A_2)$ y la matriz:
+
+$$
+K = \begin{pmatrix} \omega_0^2 + \kappa & -\kappa \\ -\kappa & \omega_0^2 + \kappa \end{pmatrix} .
+$$
+
+La propuesta funciona cuando $\omega^2$ es un valor propio de $K$ y $\mathbf A$ un vector propio.
+
+</Step>
+
+<Step n={2} title="Las dos frecuencias">
+
+Existe un $\mathbf A$ distinto de cero solo cuando $\det(K - \omega^2 I) = 0$:
+
+$$
+(\omega_0^2 + \kappa - \omega^2)^2 - \kappa^2 = 0 ,
+$$
+
+así que $\omega_0^2 + \kappa - \omega^2 = \pm\kappa$, y las dos raíces son las frecuencias de los modos:
+
+$$
+\omega_1 = \omega_0 , \qquad \omega_2 = \sqrt{\omega_0^2 + 2\kappa} .
+$$
+
+</Step>
+
+<Step n={3} title="Las dos formas" figure="coupled-mode-shapes">
+
+Sustituye cada raíz en la primera ecuación. Con $\omega^2 = \omega_0^2$ queda $\kappa A_1 - \kappa A_2 = 0$, así que $A_2 = A_1$: las masas oscilan en fase. Con $\omega^2 = \omega_0^2 + 2\kappa$ queda $-\kappa A_1 - \kappa A_2 = 0$, así que $A_2 = -A_1$: las masas oscilan en oposición. Las formas son $(1;\ 1)$ y $(1;\ -1)$, sean cuales sean los resortes.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<Definition term="Modo normal">
+
+Un **modo normal** es un movimiento en el que todas las partes de un sistema oscilan con la misma frecuencia, pasan por el reposo en los mismos instantes y mantienen razones fijas entre sus amplitudes: la **forma** del modo. Su frecuencia es la frecuencia del modo. Dos masas acopladas tienen dos modos normales, el modo 1 en $\omega_1 = \omega_0$, en fase, y el modo 2 en $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$, en oposición.
+
+</Definition>
+
+<KnowledgeCheck id="coupled-mode1-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Por qué estas dos frecuencias">
+
+El modo 1 es sencillo: el resorte de acoplamiento conserva su longitud, así que es como si no estuviera, y cada masa oscila a $\omega_0$. En el modo 2, cuando la masa 1 está en $x$, la masa 2 está en $-x$, y el resorte de acoplamiento se comprime $2x$. Sobre la masa 1 empuja con $-k_c \cdot 2x$, además de los $-kx$ de su propio resorte, así que
+
+$$
+\ddot x = -(\omega_0^2 + 2\kappa)\, x .
+$$
+
+Otra forma de verlo: en el modo 2 el punto medio del resorte de acoplamiento nunca se mueve, así que cada masa está sujeta por su propio resorte y por medio resorte de acoplamiento, que es el doble de rígido que el resorte entero. En el ejemplo de la lección 1, con $\kappa = 2{,}5$ s⁻², $\omega_2 = \sqrt{4 + 5} = $ <Value of="oppositeOmega" /> rad/s, un periodo de <Value of="oppositePeriod" /> s.
+
+<KnowledgeCheck id="coupled-mode-check" />
+
+Con un acoplamiento débil las dos frecuencias están cerca. Para $\kappa$ mucho menor que $\omega_0^2$,
+
+$$
+\omega_2 = \omega_0\sqrt{1 + 2\kappa/\omega_0^2} \approx \omega_0 + \frac{\kappa}{\omega_0} .
+$$
+
+En el intercambio de la lección 1, $\kappa = 0{,}42$ s⁻² da $\omega_2 =$ <Value of="exOmega2" /> rad/s, frente a <Value of="exOmega2Approx" /> de la aproximación, tan cerca de $\omega_1 = 2$ rad/s que los dos modos siguen al mismo paso durante varios vaivenes. La lección 3 muestra que esa pequeña diferencia es el lento intercambio.
+
+</ConceptSection>
+
+<ConceptSection title="Los modos en el plano (x₁; x₂)">
+
+Las dos posiciones juntas forman un punto $(x_1;\ x_2)$ de un plano, y el movimiento del par es el camino de ese punto. En el modo 1 las masas siempre están a la par, $x_2 = x_1$, así que el punto va y viene por la diagonal. En el modo 2, $x_2 = -x_1$, por la otra diagonal. Cualquier otro movimiento se sale de las dos rectas.
+
+<Figure id="coupled-mode-plane" caption="El plano de las dos posiciones, x₁ en horizontal y x₂ en vertical, con las rectas de los dos modos a trazos: la diagonal x₂ = x₁ del modo 1 y la diagonal x₂ = −x₁ del modo 2. Un segmento grueso en tinta sobre cada recta es el camino de su modo: el modo 1 iniciado en (0,8; 0,8) y el modo 2 en (0,8; −0,8), cada uno llega al extremo opuesto de su segmento y regresa." />
+
+Este plano es el último panel de la simulación, con las rectas de los dos modos a trazos cuando la capa de modos está activa. En <Preset name="together" />, arriba, el punto recorre la diagonal del modo 1; en <Preset name="opposite" />, la diagonal del modo 2. El intercambio de la lección 1 recorre toda una región del plano porque, como muestra la siguiente lección, son los dos modos a la vez.
+
+</ConceptSection>
+
+<Summary>
+
+- Un **modo normal** es un movimiento en el que las dos masas oscilan con una sola frecuencia, con una forma fija. Buscar $x_1 = A_1\cos\omega t$, $x_2 = A_2\cos\omega t$ convierte las ecuaciones en el problema de valores propios $K\mathbf A = \omega^2\mathbf A$.
+- El **modo 1**, en $\omega_1 = \omega_0$, tiene la forma $(1;\ 1)$: las masas oscilan en fase y el resorte de acoplamiento conserva su longitud.
+- El **modo 2**, en $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$, tiene la forma $(1;\ -1)$: las masas oscilan en oposición y el punto medio del resorte de acoplamiento se queda quieto.
+- Con un acoplamiento débil, $\omega_2 \approx \omega_0 + \kappa/\omega_0$: los dos modos oscilan casi al mismo paso. En el plano $(x_1;\ x_2)$ los modos son las dos diagonales.
+
+</Summary>

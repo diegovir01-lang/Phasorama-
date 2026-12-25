@@ -859,7 +859,7 @@
     },
     "coupled-oscillators": {
       "title": "Dos osciladores acoplados",
-      "describe": "Dos masas iguales entre dos paredes, unidas por tres resortes, con los desplazamientos x₁ y x₂ en función del tiempo{driven, select, yes {, junto a la oscilación estacionaria de cada masa en función de la frecuencia del forzamiento} other {, junto al plano del punto (x₁, x₂)}}. Una masa sola oscila a ω₀ = {omega0} rad/s y el resorte de acoplamiento tiene κ = {kappa} s⁻², así que los modos oscilan a ω₁ = {omega1} y ω₂ = {omega2} rad/s. {start, select, together {Las dos masas empiezan desplazadas hacia el mismo lado, {x10} m: solo el modo 1, las dos oscilando juntas a ω₁.} opposite {Las masas empiezan desplazadas hacia lados opuestos, {x10} y {x20} m: solo el modo 2, las dos oscilando en oposición a ω₂.} mixed {La masa 1 empieza en {x10} m y la masa 2 en {x20} m: los dos modos a la vez, y la oscilación pasa de la masa 1 a la masa 2 en π/(ω₂ − ω₁) = {transfer} s.} other {Las dos masas empiezan en reposo.}} {driven, select, yes {La masa 1 recibe el empuje F cos ωt con ω = {omega} rad/s, con amortiguamiento γ = {gamma} s⁻¹; cuando olvida el inicio, la masa 1 oscila {amplitude1} m y la masa 2 {amplitude2} m.} other {}} La simulación dura {duration} s.",
+      "describe": "Dos masas iguales entre dos paredes, unidas por tres resortes, con los desplazamientos x₁ y x₂ en función del tiempo{driven, select, yes {, junto a la oscilación estacionaria de cada masa en función de la frecuencia del forzamiento} other {, junto al plano del punto (x₁; x₂)}}. Una masa sola oscila a ω₀ = {omega0} rad/s y el resorte de acoplamiento tiene κ = {kappa} s⁻², así que los modos oscilan a ω₁ = {omega1} y ω₂ = {omega2} rad/s. {start, select, together {Las dos masas empiezan desplazadas hacia el mismo lado, {x10} m: solo el modo 1, las dos oscilando juntas a ω₁.} opposite {Las masas empiezan desplazadas hacia lados opuestos, {x10} y {x20} m: solo el modo 2, las dos oscilando en oposición a ω₂.} mixed {La masa 1 empieza en {x10} m y la masa 2 en {x20} m: los dos modos a la vez, y la oscilación pasa de la masa 1 a la masa 2 en π/(ω₂ − ω₁) = {transfer} s.} other {Las dos masas empiezan en reposo.}} {driven, select, yes {La masa 1 recibe el empuje F cos ωt con ω = {omega} rad/s, con amortiguamiento γ = {gamma} s⁻¹; cuando olvida el inicio, la masa 1 oscila {amplitude1} m y la masa 2 {amplitude2} m.} other {}} La simulación dura {duration} s.",
       "params": {
         "omega0": "ω₀, una masa con su propio resorte (rad/s)",
         "kappa": "κ, resorte de acoplamiento por unidad de masa (s⁻²)",
@@ -883,7 +883,7 @@
       "layers": {
         "modes": "Modos: rectas en el plano, envolventes, ω₁ y ω₂",
         "energy": "Energía de cada masa y del resorte de acoplamiento",
-        "panel": "Plano (x₁, x₂), o curvas de respuesta con forzamiento"
+        "panel": "Plano (x₁; x₂), o curvas de respuesta con forzamiento"
       },
       "canvas": {
         "mode1": "modo 1",
@@ -903,7 +903,7 @@
           "mixed": "los dos modos a la vez",
           "rest": "en reposo: solo el forzamiento las pone en movimiento"
         },
-        "modeEnergy": "Energía de cada modo, q₁′² + ω₁²q₁² y q₂′² + ω₂²q₂², al inicio",
+        "modeEnergy": "Energía de cada modo, q̇₁² + ω₁²q₁² y q̇₂² + ω₂²q₂², al inicio",
         "modeEnergyNote": "al final de la simulación: {a} y {b}, las mismas: los modos no intercambian energía",
         "modeEnergyChanged": "al final de la simulación: {a} y {b} (el amortiguamiento y el forzamiento las cambian)",
         "massEnergy": "Al final: cada masa, ½v² + ½ω₀²x², y el resorte de acoplamiento, ½κ(x₁ − x₂)²",

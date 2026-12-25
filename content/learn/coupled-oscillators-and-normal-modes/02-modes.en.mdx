@@ -1,0 +1,123 @@
+{/* Coupled oscillators and normal modes, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Two motions that keep their shape">
+
+In lesson 1 the swing wandered from one mass to the other. Some starts do not wander at all. Pull both masses the same way by the same amount, and they swing together as one: the coupling spring never changes its length, so each mass feels only its own spring and swings at $\omega_0$, for ever. Push them apart by the same amount, and they swing in opposition, also for ever, but faster.
+
+<Simulation preset="together" />
+
+In <Preset name="together" />, $\omega_0 = 2$ rad/s and $\kappa = 2.5$ s⁻², a strong coupling; mass 1 starts at $x_1(0) = 0.8$ m and mass 2 at $x_2(0) = 0.8$ m, both at rest. They swing together, each once every <Value of="togetherTimed" /> s on the run, the period $2\pi/\omega_0$ of one mass alone, and the coupling spring's energy bar stays empty.
+
+<KnowledgeCheck id="coupled-opposite-predict" />
+
+<Simulation preset="opposite" />
+
+In <Preset name="opposite" />, the same springs, with mass 1 at $x_1(0) = 0.8$ m and mass 2 at $x_2(0) = -0.8$ m, both at rest. They swing in opposition, each the mirror image of the other, once every <Value of="oppositeTimed" /> s. Now the coupling spring is stretched and squeezed with every swing, and its extra pull makes them faster.
+
+</ConceptSection>
+
+<ConceptSection title="Looking for motions with one frequency">
+
+Both motions share a property: every part swings at the same frequency, and both masses pass through rest at the same moments. Look for all motions of that kind by guessing them, and let the equations of lesson 1 decide which guesses work.
+
+<MathematicalDerivation title="The modes of two coupled masses">
+
+<Steps>
+
+<Step n={1} title="One frequency for both masses">
+
+Try $x_1 = A_1 \cos \omega t$ and $x_2 = A_2 \cos \omega t$, with the same $\omega$, so that $\ddot x_1 = -\omega^2 x_1$ and $\ddot x_2 = -\omega^2 x_2$, and the equations of motion, divided by $\cos \omega t$, become:
+
+$$
+\begin{aligned}
+(\omega_0^2 + \kappa)\,A_1 - \kappa\,A_2 &= \omega^2 A_1 , \\
+-\kappa\,A_1 + (\omega_0^2 + \kappa)\,A_2 &= \omega^2 A_2 .
+\end{aligned}
+$$
+
+In matrix form, $K\mathbf A = \omega^2 \mathbf A$, with $\mathbf A = (A_1, A_2)$ and the matrix:
+
+$$
+K = \begin{pmatrix} \omega_0^2 + \kappa & -\kappa \\ -\kappa & \omega_0^2 + \kappa \end{pmatrix} .
+$$
+
+The guess works when $\omega^2$ is an eigenvalue of $K$ and $\mathbf A$ an eigenvector.
+
+</Step>
+
+<Step n={2} title="The two frequencies">
+
+A nonzero $\mathbf A$ exists only when $\det(K - \omega^2 I) = 0$:
+
+$$
+(\omega_0^2 + \kappa - \omega^2)^2 - \kappa^2 = 0 ,
+$$
+
+so $\omega_0^2 + \kappa - \omega^2 = \pm\kappa$, and the two roots are the frequencies of the modes:
+
+$$
+\omega_1 = \omega_0 , \qquad \omega_2 = \sqrt{\omega_0^2 + 2\kappa} .
+$$
+
+</Step>
+
+<Step n={3} title="The two shapes" figure="coupled-mode-shapes">
+
+Put each root back into the first equation. With $\omega^2 = \omega_0^2$ it reads $\kappa A_1 - \kappa A_2 = 0$, so $A_2 = A_1$: the masses swing in step. With $\omega^2 = \omega_0^2 + 2\kappa$ it reads $-\kappa A_1 - \kappa A_2 = 0$, so $A_2 = -A_1$: the masses swing in opposition. The shapes are $(1, 1)$ and $(1, -1)$, whatever the springs.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+<Definition term="Normal mode">
+
+A **normal mode** is a motion in which every part of a system swings at the same frequency, passing through rest at the same moments, with fixed ratios between the amplitudes: the mode's **shape**. Its frequency is the mode's frequency. Two coupled masses have two normal modes, mode 1 at $\omega_1 = \omega_0$, in step, and mode 2 at $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$, in opposition.
+
+</Definition>
+
+<KnowledgeCheck id="coupled-mode1-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Why these two frequencies">
+
+Mode 1 is easy: the coupling spring keeps its length, so it might as well not be there, and each mass swings at $\omega_0$. In mode 2, when mass 1 is at $x$, mass 2 is at $-x$, and the coupling spring is squeezed by $2x$. On mass 1 it pushes with $-k_c \cdot 2x$, on top of its own spring's $-kx$, so
+
+$$
+\ddot x = -(\omega_0^2 + 2\kappa)\, x .
+$$
+
+Another way to see it: in mode 2 the middle of the coupling spring never moves, so each mass is held by its own spring and by half the coupling spring, which is twice as stiff as the whole. In the example of lesson 1, with $\kappa = 2.5$ s⁻², $\omega_2 = \sqrt{4 + 5} = $ <Value of="oppositeOmega" /> rad/s, a period of <Value of="oppositePeriod" /> s.
+
+<KnowledgeCheck id="coupled-mode-check" />
+
+With a weak coupling the two frequencies are close. For $\kappa$ much smaller than $\omega_0^2$,
+
+$$
+\omega_2 = \omega_0\sqrt{1 + 2\kappa/\omega_0^2} \approx \omega_0 + \frac{\kappa}{\omega_0} .
+$$
+
+In the exchange of lesson 1, $\kappa = 0.42$ s⁻² gives $\omega_2 =$ <Value of="exOmega2" /> rad/s, against <Value of="exOmega2Approx" /> from the approximation, so close to $\omega_1 = 2$ rad/s that the two modes keep in step for several swings. Lesson 3 shows that this small difference is the slow exchange.
+
+</ConceptSection>
+
+<ConceptSection title="The modes in the plane (x₁, x₂)">
+
+The two positions together make a point $(x_1, x_2)$ of a plane, and the motion of the pair is the path of that point. In mode 1 the masses are always level, $x_2 = x_1$, so the point slides back and forth along the diagonal. In mode 2, $x_2 = -x_1$, along the other diagonal. Every other motion leaves both lines.
+
+<Figure id="coupled-mode-plane" caption="The plane of the two positions, x₁ across and x₂ up, with the two mode lines dashed: the diagonal x₂ = x₁ of mode 1 and the diagonal x₂ = −x₁ of mode 2. A thick ink segment along each line is the path of its mode: mode 1 started at (0.8, 0.8) and mode 2 at (0.8, −0.8), each running to the opposite end of its segment and back." />
+
+This plane is the simulation's last panel, with the two mode lines dashed when the modes layer is on. In <Preset name="together" />, above, the point runs along the diagonal of mode 1; in <Preset name="opposite" />, along the diagonal of mode 2. The exchange of lesson 1 wanders over a whole region of the plane, because, as the next lesson shows, it is both modes at once.
+
+</ConceptSection>
+
+<Summary>
+
+- A **normal mode** is a motion in which both masses swing at one frequency, in a fixed shape. Looking for $x_1 = A_1\cos\omega t$, $x_2 = A_2\cos\omega t$ turns the equations into the eigenvalue problem $K\mathbf A = \omega^2\mathbf A$.
+- **Mode 1**, at $\omega_1 = \omega_0$, has the shape $(1, 1)$: the masses swing in step and the coupling spring keeps its length.
+- **Mode 2**, at $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$, has the shape $(1, -1)$: the masses swing in opposition and the middle of the coupling spring stays still.
+- With a weak coupling, $\omega_2 \approx \omega_0 + \kappa/\omega_0$: the two modes swing at nearly the same pace. In the plane $(x_1, x_2)$ the modes are the two diagonals.
+
+</Summary>

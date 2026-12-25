@@ -1,0 +1,113 @@
+{/* Coupled oscillators and normal modes, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The top strip shows the two masses between the walls, mass 1 blue and mass 2 orange, joined by the magenta coupling spring, with an arrow over mass 1 for the drive when there is one and three bars at the side for the energies $E_1$, $E_2$ and $U$. Below are the displacements $x_1$ and $x_2$ against time, with the dashed envelopes of lesson 3 when there is no drive. The last panel is the plane $(x_1, x_2)$ with the two mode lines dashed or, with a drive, the steady swing of each mass against the drive's frequency, with dotted lines at $\omega_1$ and $\omega_2$, a dashed line at the drive's $\omega$, and filled dots for the swings measured so far beside hollow ones for the theory. The controls set $\omega_0$, $\kappa$, $\gamma$, $F$ and $\omega$, and where each mass starts, $x_1(0)$ and $x_2(0)$, always at rest. The counter beside the play button reads the time $t$ in seconds.
+
+Under the controls, the **results** table puts the theory of lessons 1 to 4 beside the run: the frequencies of the modes and their periods; the start in normal coordinates and the energy of each mode at the start and at the end; the energy of each mass and of the coupling spring; the transfer time $\pi/(\omega_2 - \omega_1)$ beside the moment the run found mass 1 stillest; the period and amplitude of mass 1's last swing; and, with a drive, the steady swings of the two masses against the ones measured, with the resonances $\omega_1$, $\omega_2$ and the still frequency $\sqrt{\omega_0^2 + \kappa}$.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="A weaker coupling" preset="exchange">
+
+$\omega_0 = 2$ rad/s and $\kappa = 0.42$ s⁻², without damping or drive; mass 1 starts at $x_1(0) = 1$ m and mass 2 at $x_2(0) = 0$, both at rest. The swing reaches mass 2 in <Value of="exchangeTransfer" /> s. You will then halve the coupling. Predict first.
+
+<KnowledgeCheck id="lab-coupled-weaker" />
+
+<Reveal after="lab-coupled-weaker">
+
+- **Observe.** The energy bar of mass 1 empties into mass 2's, which is full at <Value of="exchangeStillAt" /> s, and the swing is back on mass 1 by the end of the run.
+- **Then.** Set $\kappa$ to 0.21: mode 2 now swings at <Value of="weakerOmega2" /> rad/s, so close to mode 1 that the transfer takes <Value of="weakerTransfer" /> s. The run finds mass 1 stillest at <Value of="weakerStillAt" /> s, just before it ends.
+- **Explain.** With a weak coupling, $\omega_2 - \omega_1 \approx \kappa/\omega_0$, so half the coupling halves the difference and doubles the transfer time $\pi/(\omega_2 - \omega_1)$, very nearly: the approximation is better for the weaker spring.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="A stiffer coupling" preset="together">
+
+$\omega_0 = 2$ rad/s and $\kappa = 2.5$ s⁻²; mass 1 starts at $x_1(0) = 0.8$ m and mass 2 at $x_2(0) = 0.8$ m, both at rest: mode 1 alone, swinging once every <Value of="togetherTimed" /> s. You will then stiffen the coupling spring. Predict first.
+
+<KnowledgeCheck id="lab-coupled-stiffer" />
+
+<Reveal after="lab-coupled-stiffer">
+
+- **Observe.** The masses swing together, the coupling spring's bar stays empty, and the table times each swing at <Value of="togetherTimed" /> s.
+- **Then.** Set $\kappa$ to 4: nothing changes, and the period is still <Value of="stiffTogetherTimed" /> s. Now set $x_2(0)$ to $-0.8$: mode 2 alone, at $\sqrt{\omega_0^2 + 2\kappa} =$ <Value of="stiffOmega2" /> rad/s, swings once every <Value of="stiffPeriod2" /> s, and the table times it at <Value of="stiffTimed2" />.
+- **Explain.** In mode 1 the coupling spring keeps its length, so its stiffness cannot matter. In mode 2 it is squeezed by twice each mass's displacement, so a stiffer one raises the frequency.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="An uneven start" preset="mixed">
+
+$\omega_0 = 2$ rad/s and $\kappa = 2.5$ s⁻²; mass 1 starts at $x_1(0) = 1$ m and mass 2 at $x_2(0) = 0$, both at rest: equal parts of the two modes, and mass 1 is still after $\pi$ s. You will then start mass 2 at 0.5 m as well. Predict first.
+
+<KnowledgeCheck id="lab-coupled-uneven" />
+
+<Reveal after="lab-coupled-uneven">
+
+- **Observe.** The swing passes from mass 1 to mass 2 in about 3 s and is back after about 6 s, and the point in the plane fills a square turned 45°.
+- **Then.** Set $x_2(0)$ to 0.5: the start is $q_1 =$ <Value of="unevenQ1" /> m and $q_2 =$ <Value of="unevenQ2" /> m, with mode energies <Value of="unevenMode1" /> and <Value of="unevenMode2" /> J/kg. Mass 1 never stops: its swings rise and fall between <Value of="unevenLeast" /> and <Value of="unevenMost" /> m, and in the plane the square becomes a rectangle three times as long as it is wide, along the diagonal of mode 1.
+- **Explain.** Mass 1 moves $q_1 + q_2$, so its envelope swings between $q_1 - q_2$ and $q_1 + q_2$. It reaches zero only when the two modes are equal; otherwise only part of the swing is passed across.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Less damping" preset="second">
+
+$\omega_0 = 2$ rad/s, $\kappa = 2.5$ s⁻² and $\gamma = 0.2$ s⁻¹, and mass 1 is pushed with $F = 0.5$ m/s² at $\omega = 3$ rad/s, the frequency of mode 2; both masses start at rest. You will then halve the damping. Predict first.
+
+<KnowledgeCheck id="lab-coupled-damping" />
+
+<Reveal after="lab-coupled-damping">
+
+- **Observe.** The masses settle in opposition, and the table measures <Value of="secondMeasured1" /> m on mass 1, against <Value of="secondA1" /> from the theory.
+- **Then.** Set $\gamma$ to 0.1: the theory now gives <Value of="sharpA1" /> and <Value of="sharpA2" /> m, <Value of="sharpRatio" /> times as much. The run measures only <Value of="sharpMeasured1" /> m on mass 1 by its end: the swing is still growing.
+- **Explain.** At resonance, mode 2 swings $\tfrac12 F/(\gamma\omega_2)$, inversely proportional to the damping. But less damping also means a longer memory: the start fades by $e$ every $2/\gamma = 20$ s, and the 60 s run is only three of those.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Above both modes" preset="first">
+
+$\omega_0 = 2$ rad/s, $\kappa = 2.5$ s⁻² and $\gamma = 0.2$ s⁻¹, and mass 1 is pushed with $F = 0.5$ m/s² at $\omega = 2$ rad/s, the frequency of mode 1; both masses start at rest. You will then raise the drive to $\omega = 4$ rad/s, above both modes. Predict first.
+
+<KnowledgeCheck id="lab-coupled-above" />
+
+<Reveal after="lab-coupled-above">
+
+- **Observe.** The masses settle in step, each swinging about <Value of="firstA1" /> m.
+- **Then.** Set $\omega$ to 4: both swings shrink to a few centimeters, <Value of="aboveA1" /> m for mass 1 and <Value of="aboveA2" /> m for mass 2, <Value of="aboveRatio" /> times less, and now in opposition: mass 2 is <Value of="aboveGap" />° behind mass 1.
+- **Explain.** Above both resonances each mode swings against the drive, and mode 2, the closer one, swings more. On mass 1 the two modes add, on mass 2 they partly cancel, and what is left on mass 2 is mode 2's excess, with its opposite sign.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Retune the absorber" preset="absorber">
+
+$\omega_0 = 2$ rad/s, $\kappa = 2.5$ s⁻² and $\gamma = 0.2$ s⁻¹, and mass 1 is pushed with $F = 0.5$ m/s² at $\omega = \sqrt{\omega_0^2 + \kappa}$, <Value of="antiresonance" /> rad/s, where mass 1 stands still; both masses start at rest. You will then speed the drive up to $\omega = 2.83$ rad/s, as a machine run faster would. Predict first.
+
+<KnowledgeCheck id="lab-coupled-tune" />
+
+<Reveal after="lab-coupled-tune">
+
+- **Observe.** Mass 1 hardly moves, <Value of="absorberMeasured1" /> m on the run, while mass 2 swings <Value of="absorberMeasured2" /> m against the drive.
+- **Then.** Set $\omega$ to 2.83: mass 1 swings <Value of="fasterA1" /> m and mass 2 <Value of="fasterA2" /> m, because the drive is now close to mode 2, at 3 rad/s. Set $\kappa$ to 4: the still frequency $\sqrt{\omega_0^2 + \kappa}$ is now <Value of="retunedAnti" /> rad/s, mass 1 settles at <Value of="retunedA1" /> m, and mass 2 swings <Value of="retunedA2" /> m, close to $F/\kappa =$ <Value of="retunedUndampedA2" /> m.
+- **Explain.** An absorber holds mass 1 still at one frequency only, the one with $\omega_0^2 + \kappa = \omega^2$; for a drive at 2.83 rad/s that asks for $\kappa =$ <Value of="fasterKappa" /> s⁻². A stiffer absorber spring also swings less, $F/\kappa$, for the same cancelling pull.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

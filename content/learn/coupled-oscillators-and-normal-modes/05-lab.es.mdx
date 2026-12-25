@@ -1,0 +1,113 @@
+{/* Osciladores acoplados y modos normales, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+La franja superior muestra las dos masas entre las paredes, la masa 1 azul y la masa 2 naranja, unidas por el resorte de acoplamiento magenta, con una flecha sobre la masa 1 para el forzamiento cuando lo hay y tres barras al lado para las energías $E_1$, $E_2$ y $U$. Debajo están los desplazamientos $x_1$ y $x_2$ en función del tiempo, con las envolventes a trazos de la lección 3 cuando no hay forzamiento. El último panel es el plano $(x_1;\ x_2)$ con las rectas de los dos modos a trazos o, con forzamiento, la oscilación estacionaria de cada masa en función de la frecuencia del forzamiento, con líneas punteadas en $\omega_1$ y $\omega_2$, una línea a trazos en la $\omega$ del forzamiento, y puntos rellenos para las oscilaciones medidas hasta el momento junto a puntos huecos para la teoría. Los controles fijan $\omega_0$, $\kappa$, $\gamma$, $F$ y $\omega$, y dónde empieza cada masa, $x_1(0)$ y $x_2(0)$, siempre en reposo. El contador junto al botón de reproducir marca el tiempo $t$ en segundos.
+
+Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 1 a 4 junto a la simulación: las frecuencias de los modos y sus periodos; el inicio en coordenadas normales y la energía de cada modo al inicio y al final; la energía de cada masa y del resorte de acoplamiento; el tiempo de transferencia $\pi/(\omega_2 - \omega_1)$ junto al instante en que la simulación encontró más quieta a la masa 1; el periodo y la amplitud de la última oscilación de la masa 1; y, con forzamiento, las oscilaciones estacionarias de las dos masas frente a las medidas, con las resonancias $\omega_1$, $\omega_2$ y la frecuencia de quietud $\sqrt{\omega_0^2 + \kappa}$.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre al responder; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Un acoplamiento más débil" preset="exchange">
+
+$\omega_0 = 2$ rad/s y $\kappa = 0{,}42$ s⁻², sin amortiguamiento ni forzamiento; la masa 1 empieza en $x_1(0) = 1$ m y la masa 2 en $x_2(0) = 0$, las dos en reposo. La oscilación llega a la masa 2 en <Value of="exchangeTransfer" /> s. Después reducirás el acoplamiento a la mitad. Predice primero.
+
+<KnowledgeCheck id="lab-coupled-weaker" />
+
+<Reveal after="lab-coupled-weaker">
+
+- **Observa.** La barra de energía de la masa 1 se vacía en la de la masa 2, que está llena a los <Value of="exchangeStillAt" /> s, y la oscilación vuelve a la masa 1 al final de la simulación.
+- **Luego.** Pon $\kappa$ en 0,21: el modo 2 oscila ahora a <Value of="weakerOmega2" /> rad/s, tan cerca del modo 1 que la transferencia tarda <Value of="weakerTransfer" /> s. La simulación encuentra más quieta a la masa 1 a los <Value of="weakerStillAt" /> s, justo antes de terminar.
+- **Explica.** Con un acoplamiento débil, $\omega_2 - \omega_1 \approx \kappa/\omega_0$, así que la mitad de acoplamiento reduce la diferencia a la mitad y duplica el tiempo de transferencia $\pi/(\omega_2 - \omega_1)$, casi exactamente: la aproximación es mejor para el resorte más débil.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Un acoplamiento más rígido" preset="together">
+
+$\omega_0 = 2$ rad/s y $\kappa = 2{,}5$ s⁻²; la masa 1 empieza en $x_1(0) = 0{,}8$ m y la masa 2 en $x_2(0) = 0{,}8$ m, las dos en reposo: solo el modo 1, con una oscilación cada <Value of="togetherTimed" /> s. Después harás más rígido el resorte de acoplamiento. Predice primero.
+
+<KnowledgeCheck id="lab-coupled-stiffer" />
+
+<Reveal after="lab-coupled-stiffer">
+
+- **Observa.** Las masas oscilan juntas, la barra del resorte de acoplamiento se queda vacía, y la tabla mide cada oscilación en <Value of="togetherTimed" /> s.
+- **Luego.** Pon $\kappa$ en 4: nada cambia, y el periodo sigue siendo <Value of="stiffTogetherTimed" /> s. Ahora pon $x_2(0)$ en $-0{,}8$: solo el modo 2, a $\sqrt{\omega_0^2 + 2\kappa} =$ <Value of="stiffOmega2" /> rad/s, oscila una vez cada <Value of="stiffPeriod2" /> s, y la tabla lo mide en <Value of="stiffTimed2" />.
+- **Explica.** En el modo 1 el resorte de acoplamiento conserva su longitud, así que su rigidez no puede importar. En el modo 2 se comprime el doble del desplazamiento de cada masa, así que uno más rígido sube la frecuencia.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Un inicio desigual" preset="mixed">
+
+$\omega_0 = 2$ rad/s y $\kappa = 2{,}5$ s⁻²; la masa 1 empieza en $x_1(0) = 1$ m y la masa 2 en $x_2(0) = 0$, las dos en reposo: partes iguales de los dos modos, y la masa 1 queda quieta tras $\pi$ s. Después harás empezar también a la masa 2, en 0,5 m. Predice primero.
+
+<KnowledgeCheck id="lab-coupled-uneven" />
+
+<Reveal after="lab-coupled-uneven">
+
+- **Observa.** La oscilación pasa de la masa 1 a la masa 2 en unos 3 s y regresa tras unos 6 s, y el punto en el plano llena un cuadrado girado 45°.
+- **Luego.** Pon $x_2(0)$ en 0,5: el inicio es $q_1 =$ <Value of="unevenQ1" /> m y $q_2 =$ <Value of="unevenQ2" /> m, con energías de los modos <Value of="unevenMode1" /> y <Value of="unevenMode2" /> J/kg. La masa 1 nunca se detiene: sus oscilaciones suben y bajan entre <Value of="unevenLeast" /> y <Value of="unevenMost" /> m, y en el plano el cuadrado se vuelve un rectángulo tres veces más largo que ancho, a lo largo de la diagonal del modo 1.
+- **Explica.** La masa 1 se mueve $q_1 + q_2$, así que su envolvente oscila entre $q_1 - q_2$ y $q_1 + q_2$. Solo llega a cero cuando los dos modos son iguales; si no, solo pasa una parte de la oscilación.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Menos amortiguamiento" preset="second">
+
+$\omega_0 = 2$ rad/s, $\kappa = 2{,}5$ s⁻² y $\gamma = 0{,}2$ s⁻¹, y la masa 1 recibe un empuje con $F = 0{,}5$ m/s² a $\omega = 3$ rad/s, la frecuencia del modo 2; las dos masas empiezan en reposo. Después reducirás el amortiguamiento a la mitad. Predice primero.
+
+<KnowledgeCheck id="lab-coupled-damping" />
+
+<Reveal after="lab-coupled-damping">
+
+- **Observa.** Las masas se asientan en oposición, y la tabla mide <Value of="secondMeasured1" /> m en la masa 1, frente a <Value of="secondA1" /> de la teoría.
+- **Luego.** Pon $\gamma$ en 0,1: la teoría da ahora <Value of="sharpA1" /> y <Value of="sharpA2" /> m, <Value of="sharpRatio" /> veces más. La simulación mide solo <Value of="sharpMeasured1" /> m en la masa 1 al final: la oscilación todavía está creciendo.
+- **Explica.** En resonancia, el modo 2 oscila $\tfrac12 F/(\gamma\omega_2)$, inversamente proporcional al amortiguamiento. Pero menos amortiguamiento también significa más memoria: el inicio se desvanece en un factor $e$ cada $2/\gamma = 20$ s, y los 60 s de la simulación son apenas tres de esos.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Por encima de los dos modos" preset="first">
+
+$\omega_0 = 2$ rad/s, $\kappa = 2{,}5$ s⁻² y $\gamma = 0{,}2$ s⁻¹, y la masa 1 recibe un empuje con $F = 0{,}5$ m/s² a $\omega = 2$ rad/s, la frecuencia del modo 1; las dos masas empiezan en reposo. Después subirás el forzamiento a $\omega = 4$ rad/s, por encima de los dos modos. Predice primero.
+
+<KnowledgeCheck id="lab-coupled-above" />
+
+<Reveal after="lab-coupled-above">
+
+- **Observa.** Las masas se asientan en fase, cada una oscilando unos <Value of="firstA1" /> m.
+- **Luego.** Pon $\omega$ en 4: las dos oscilaciones se reducen a unos pocos centímetros, <Value of="aboveA1" /> m para la masa 1 y <Value of="aboveA2" /> m para la masa 2, <Value of="aboveRatio" /> veces menos, y ahora en oposición: la masa 2 va <Value of="aboveGap" />° por detrás de la masa 1.
+- **Explica.** Por encima de las dos resonancias cada modo oscila en contra del forzamiento, y el modo 2, el más cercano, oscila más. En la masa 1 los dos modos se suman, en la masa 2 se cancelan en parte, y lo que queda en la masa 2 es el exceso del modo 2, con su signo opuesto.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Volver a sintonizar el absorbedor" preset="absorber">
+
+$\omega_0 = 2$ rad/s, $\kappa = 2{,}5$ s⁻² y $\gamma = 0{,}2$ s⁻¹, y la masa 1 recibe un empuje con $F = 0{,}5$ m/s² a $\omega = \sqrt{\omega_0^2 + \kappa}$, <Value of="antiresonance" /> rad/s, donde la masa 1 se queda quieta; las dos masas empiezan en reposo. Después acelerarás el forzamiento hasta $\omega = 2{,}83$ rad/s, como haría una máquina puesta a más velocidad. Predice primero.
+
+<KnowledgeCheck id="lab-coupled-tune" />
+
+<Reveal after="lab-coupled-tune">
+
+- **Observa.** La masa 1 apenas se mueve, <Value of="absorberMeasured1" /> m en la simulación, mientras la masa 2 oscila <Value of="absorberMeasured2" /> m en contra del forzamiento.
+- **Luego.** Pon $\omega$ en 2,83: la masa 1 oscila <Value of="fasterA1" /> m y la masa 2 <Value of="fasterA2" /> m, porque el forzamiento está ahora cerca del modo 2, en 3 rad/s. Pon $\kappa$ en 4: la frecuencia de quietud $\sqrt{\omega_0^2 + \kappa}$ es ahora <Value of="retunedAnti" /> rad/s, la masa 1 se asienta en <Value of="retunedA1" /> m, y la masa 2 oscila <Value of="retunedA2" /> m, cerca de $F/\kappa =$ <Value of="retunedUndampedA2" /> m.
+- **Explica.** Un absorbedor mantiene quieta a la masa 1 a una sola frecuencia, la que cumple $\omega_0^2 + \kappa = \omega^2$; para un forzamiento a 2,83 rad/s eso pide $\kappa =$ <Value of="fasterKappa" /> s⁻². Un resorte de absorbedor más rígido además oscila menos, $F/\kappa$, para la misma fuerza que cancela.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

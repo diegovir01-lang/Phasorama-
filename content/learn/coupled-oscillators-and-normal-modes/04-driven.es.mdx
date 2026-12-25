@@ -1,0 +1,107 @@
+{/* Osciladores acoplados y modos normales, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Amortiguamiento y un empuje sobre la masa 1">
+
+Los resortes reales pierden energía, y las máquinas reales empujan. Añade a cada masa una fuerza de amortiguamiento $-\gamma\dot x$ por unidad de masa, como en la unidad de resonancia, y empuja la masa 1, solo la masa 1, con una fuerza $F\cos\omega t$ por unidad de masa. Estas son las ecuaciones del laboratorio:
+
+$$
+\begin{aligned}
+\ddot x_1 &= -\omega_0^2\, x_1 - \kappa\,(x_1 - x_2) \\
+&\qquad - \gamma\,\dot x_1 + F\cos\omega t , \\
+\ddot x_2 &= -\omega_0^2\, x_2 - \kappa\,(x_2 - x_1) - \gamma\,\dot x_2 .
+\end{aligned}
+$$
+
+Las coordenadas normales todavía las separan. Al sumar y restar como en la lección 3, el empuje sobre la masa 1 se reparte por igual, la mitad para cada modo:
+
+$$
+\begin{aligned}
+\ddot q_1 + \gamma\,\dot q_1 + \omega_1^2\, q_1 &= \tfrac12 F\cos\omega t , \\
+\ddot q_2 + \gamma\,\dot q_2 + \omega_2^2\, q_2 &= \tfrac12 F\cos\omega t .
+\end{aligned}
+$$
+
+Cada modo es un oscilador forzado y amortiguado, el tema de la unidad de resonancia. Cada uno olvida su inicio, en un factor $e$ cada $2/\gamma$, y se asienta en una oscilación estacionaria a la frecuencia del forzamiento, de tamaño $\tfrac12 F/\sqrt{(\omega_i^2 - \omega^2)^2 + (\gamma\omega)^2}$. Así que el par tiene dos resonancias, una en la frecuencia de cada modo.
+
+<Figure id="coupled-response" caption="Las oscilaciones estacionarias de las dos masas en función de la frecuencia ω del forzamiento, con ω₀ = 2 rad/s, κ = 2,5 s⁻², γ = 0,2 s⁻¹ y F = 0,5 m/s². Las dos curvas tienen dos picos, en las frecuencias de los modos ω₁ = 2 y ω₂ = 3 rad/s, punteadas. Entre ellas, en ω = √(ω₀² + κ) ≈ 2,55 rad/s, la oscilación de la masa 1 baja casi a cero mientras la masa 2 sigue oscilando." />
+
+</ConceptSection>
+
+<ConceptSection title="Forzado en un modo">
+
+En $\omega = \omega_1$, el modo 1 oscila mucho más que el modo 2, así que las masas oscilan casi como en el modo 1: juntas. En $\omega = \omega_2$, domina el modo 2, y oscilan casi en oposición.
+
+<Simulation preset="first" />
+
+En <Preset name="first" />, $\omega_0 = 2$ rad/s, $\kappa = 2{,}5$ s⁻² y $\gamma = 0{,}2$ s⁻¹, y la masa 1 recibe un empuje con $F = 0{,}5$ m/s² a $\omega = 2$ rad/s, la frecuencia del modo 1; las dos masas empiezan en reposo. Las oscilaciones crecen juntas y se asientan, cuando el inicio queda olvidado, en <Value of="firstA1" /> m para la masa 1 y <Value of="firstA2" /> m para la masa 2, con la masa 2 apenas <Value of="firstGap" />° por detrás de la masa 1. La tabla de resultados mide <Value of="firstMeasured1" /> m en la última oscilación de la masa 1.
+
+<KnowledgeCheck id="coupled-second-predict" />
+
+<Simulation preset="second" />
+
+En <Preset name="second" />, los mismos resortes y el mismo amortiguamiento, con el empuje ahora a $\omega = 3$ rad/s, la frecuencia del modo 2; las dos masas empiezan en reposo. Se asientan en oposición, la masa 2 <Value of="secondGap" />° por detrás de la masa 1, en <Value of="secondA1" /> y <Value of="secondA2" /> m. Las oscilaciones son menores que en el modo 1 porque el mismo amortiguamiento le quita más a una oscilación más rápida: en resonancia, la oscilación de un modo es $\tfrac12 F/(\gamma\omega_i)$.
+
+</ConceptSection>
+
+<ConceptSection title="La frecuencia a la que la masa 1 se queda quieta">
+
+Entre los dos picos ocurre algo más extraño, como muestran las oscilaciones estacionarias sin amortiguamiento, $x_1 = X_1\cos\omega t$ y $x_2 = X_2\cos\omega t$, al sustituirlas en las ecuaciones:
+
+$$
+\begin{aligned}
+(\omega_0^2 + \kappa - \omega^2)\,X_1 - \kappa\,X_2 &= F , \\
+-\kappa\,X_1 + (\omega_0^2 + \kappa - \omega^2)\,X_2 &= 0 .
+\end{aligned}
+$$
+
+Su determinante, $(\omega_0^2 + \kappa - \omega^2)^2 - \kappa^2 = (\omega_1^2 - \omega^2)(\omega_2^2 - \omega^2)$, es el de la lección 2, y al resolver el sistema queda:
+
+$$
+\begin{gathered}
+X_1 = \frac{F\,(\omega_0^2 + \kappa - \omega^2)}{(\omega_1^2 - \omega^2)(\omega_2^2 - \omega^2)} , \\[6pt]
+X_2 = \frac{F\,\kappa}{(\omega_1^2 - \omega^2)(\omega_2^2 - \omega^2)} .
+\end{gathered}
+$$
+
+Los denominadores se anulan en las dos resonancias, mientras que el numerador de $X_1$ se anula en una frecuencia entre ellas:
+
+$$
+\omega_a = \sqrt{\omega_0^2 + \kappa} ,
+$$
+
+donde la masa 1, la que recibe el empuje, no se mueve en absoluto, y la segunda ecuación da $X_2 = -F/\kappa$.
+
+<KeyIdea>
+
+En $\omega_a = \sqrt{\omega_0^2 + \kappa}$ el resorte de acoplamiento jala la masa 1 con $\kappa\,(x_2 - x_1) = \kappa x_2 = -F\cos\omega t$, justo en contra del forzamiento. Las dos fuerzas se cancelan y la masa 1 se queda quieta. Y $\omega_a$ es la frecuencia a la que oscilaría la masa 2 por su cuenta si la masa 1 estuviera fija: sujeta por su propio resorte y por todo el resorte de acoplamiento, $\omega_0^2 + \kappa$. La masa 2 oscila a su propia frecuencia natural, y su fuerza sujeta a la masa 1.
+
+</KeyIdea>
+
+<Simulation preset="absorber" />
+
+En <Preset name="absorber" />, los mismos resortes y el mismo amortiguamiento, con la masa 1 empujada con $F = 0{,}5$ m/s² a $\omega = \sqrt{\omega_0^2 + \kappa}$, <Value of="antiresonance" /> rad/s; las dos masas empiezan en reposo. Cuando el inicio se desvanece, la masa 1 apenas se mueve, <Value of="absorberA1" /> m (la tabla mide <Value of="absorberMeasured1" />), mientras la masa 2 oscila <Value of="absorberA2" /> m, cerca de $F/\kappa =$ <Value of="absorberUndampedA2" /> m, <Value of="absorberLag2" />° por detrás del forzamiento: justo en su contra. El amortiguamiento impide que la masa 1 se detenga por completo.
+
+<Figure id="coupled-absorber" caption="Dos periodos del ajuste del absorbedor cuando el inicio ya se olvidó. El forzamiento sobre la masa 1 (gris) y la fuerza del resorte de acoplamiento sobre la masa 1 (magenta a trazos) son imágenes en el espejo y casi se cancelan, así que la masa 1 (azul) apenas se mueve, mientras la masa 2 (naranja) oscila en contra del forzamiento, cerca de F/κ = 0,2 m." />
+
+</ConceptSection>
+
+<ConceptSection title="Absorbedores de vibraciones">
+
+Dale la vuelta al resultado. Una máquina sobre sus resortes, la masa 1, recibe sacudidas a una frecuencia fija $\omega$, de un motor desbalanceado, por ejemplo. Cuélgale una segunda masa con un resorte elegido para que $\omega_0^2 + \kappa = \omega^2$, y la máquina deja de sacudirse: la segunda masa, el **absorbedor**, toma el movimiento sobre sí. Sin el absorbedor, la masa 1 sola en la última simulación oscilaría <Value of="absorberAlone" /> m; con él, <Value of="absorberA1" /> m, unas <Value of="absorberCut" /> veces menos.
+
+<KnowledgeCheck id="coupled-absorber-check" />
+
+El problema es la frecuencia. Un absorbedor cancela el forzamiento a una sola frecuencia, y añade una resonancia a cada lado, en $\omega_1$ y $\omega_2$: una máquina que cambia de velocidad puede pasar por ellas. Los absorbedores reales suelen tener una masa mucho menor que la estructura, y usan amortiguamiento para controlar su propia oscilación; la regla de dónde se queda quieta la estructura es la misma, la frecuencia propia del absorbedor con la estructura fija.
+
+<KnowledgeCheck id="coupled-antiresonance-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Con amortiguamiento $\gamma$ y un empuje $F\cos\omega t$ sobre la masa 1, cada coordenada normal es un oscilador forzado y amortiguado con la mitad del empuje. El par se asienta en una oscilación estacionaria a la frecuencia del forzamiento.
+- Hay dos resonancias, en $\omega_1 = \omega_0$ con las masas en fase y en $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$ con las masas en oposición.
+- Entre ellas, en $\omega_a = \sqrt{\omega_0^2 + \kappa}$, la masa forzada se queda quieta: la fuerza del resorte de acoplamiento cancela el forzamiento, y la masa 2 oscila $F/\kappa$ en su contra.
+- Un **absorbedor de vibraciones** es una segunda masa con un resorte sintonizado para que $\omega_a$ sea la frecuencia que sacude a la primera. Solo funciona a esa frecuencia.
+
+</Summary>

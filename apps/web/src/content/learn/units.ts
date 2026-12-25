@@ -639,7 +639,7 @@ export const UNITS: readonly UnitDef[] = [
         minutes: 20,
       },
     ],
-    next: ["coupled-oscillators", "van-der-pol", "waves-on-a-string"],
+    next: ["coupled-oscillators-and-normal-modes", "van-der-pol", "waves-on-a-string"],
   },  {
     id: "sir",
     slug: { en: "the-sir-model-of-an-epidemic", es: "el-modelo-sir-de-una-epidemia" },
@@ -830,7 +830,7 @@ export const UNITS: readonly UnitDef[] = [
         minutes: 20,
       },
     ],
-    next: ["linear-systems-plane", "coupled-oscillators"],
+    next: ["linear-systems-plane", "coupled-oscillators-and-normal-modes"],
   },
   {
     id: "riemann-sums",
@@ -1215,6 +1215,102 @@ export const UNITS: readonly UnitDef[] = [
       },
     ],
     next: ["simple-pendulum", "equilibria-and-linearization", "lotka-volterra"],
+  },
+  {
+    id: "coupled-oscillators-and-normal-modes",
+    slug: { en: "coupled-oscillators-and-normal-modes", es: "osciladores-acoplados-y-modos-normales" },
+    title: { en: "Coupled oscillators and normal modes", es: "Osciladores acoplados y modos normales" },
+    summary: {
+      en: "How two masses joined by a spring pass a swing back and forth, why every motion of the pair is a sum of two normal modes, and how a second mass can hold a shaken first one still.",
+      es: "Cómo dos masas unidas por un resorte se pasan una oscilación de una a otra, por qué todo movimiento del par es una suma de dos modos normales, y cómo una segunda masa puede mantener quieta a una primera que recibe empujes.",
+    },
+    intro: {
+      en: "Pull one of two masses joined by a spring and let go: its swing slowly dies while the other mass, which started at rest, takes it over, and then the swing comes back. Nothing is lost; the energy moves. This unit explains the exchange with one idea that runs through physics, from molecules to bridges: a system of coupled oscillators has special motions, its normal modes, in which every part swings at one frequency, and every other motion is a sum of them. Two masses have two modes, found from an eigenvalue problem. The exchange is their beat, and a drive at the right frequency between them holds the first mass still, which is how a vibration absorber works. A simulation integrates the two equations of motion and draws the modes, the energy of each mass and, with a drive, the response of each mass to every frequency.",
+      es: "Desplaza una de dos masas unidas por un resorte y suéltala: su oscilación se apaga poco a poco mientras la otra masa, que empezó en reposo, la toma, y luego la oscilación regresa. Nada se pierde; la energía se mueve. Esta unidad explica el intercambio con una idea que recorre la física, de las moléculas a los puentes: un sistema de osciladores acoplados tiene movimientos especiales, sus modos normales, en los que todas sus partes oscilan con una sola frecuencia, y cualquier otro movimiento es una suma de ellos. Dos masas tienen dos modos, que salen de un problema de valores propios. El intercambio es su pulsación, y un forzamiento a la frecuencia justa entre ambos mantiene quieta a la primera masa, que es como funciona un absorbedor de vibraciones. Una simulación integra las dos ecuaciones de movimiento y dibuja los modos, la energía de cada masa y, con forzamiento, la respuesta de cada masa a cada frecuencia.",
+    },
+    access: "pro",
+    sim: { id: "coupled-oscillators", preset: "exchange", presets: ["exchange", "together", "opposite", "mixed", "first", "second", "absorber"] },
+    applications: [
+      {
+        en: "Molecules: the atoms of a molecule are masses joined by the springs of their chemical bonds. Its normal modes are the frequencies at which it vibrates and absorbs infrared light, which is how the infrared spectrum of a gas such as carbon dioxide tells what it is made of.",
+        es: "Las moléculas: los átomos de una molécula son masas unidas por los resortes de sus enlaces químicos. Sus modos normales son las frecuencias a las que vibra y absorbe luz infrarroja, y por eso el espectro infrarrojo de un gas como el dióxido de carbono dice de qué está hecho.",
+      },
+      {
+        en: "Vibration absorbers: a second mass on a spring, tuned to the frequency that shakes a machine, a footbridge or a tall building, takes the motion on itself and holds the structure nearly still. The same idea hangs small weights on power lines to stop the wind from making them swing.",
+        es: "Los absorbedores de vibraciones: una segunda masa con su resorte, sintonizada a la frecuencia que sacude una máquina, una pasarela o un edificio alto, toma el movimiento sobre sí y mantiene casi quieta la estructura. La misma idea cuelga pequeñas pesas en los cables eléctricos para que el viento no los haga oscilar.",
+      },
+      {
+        en: "Coupled circuits: two resonant electric circuits close to each other pass their energy back and forth just as the two masses do. Wireless chargers and the tuned stages of radios rely on that coupling, and choose its strength to move the energy at the rate they need.",
+        es: "Los circuitos acoplados: dos circuitos eléctricos resonantes cercanos se pasan la energía de uno a otro igual que las dos masas. Los cargadores inalámbricos y las etapas sintonizadas de las radios dependen de ese acoplamiento, y eligen su intensidad para mover la energía al ritmo que necesitan.",
+      },
+    ],
+    objectives: [
+      { en: "Write the equations of motion of two masses joined by three springs, and read the coupling term κ(x₁ − x₂) and the energy of each mass and of the coupling spring.", es: "Escribir las ecuaciones de movimiento de dos masas unidas por tres resortes, y leer el término de acoplamiento κ(x₁ − x₂) y la energía de cada masa y del resorte de acoplamiento." },
+      { en: "Find the normal modes from an eigenvalue problem: ω₁ = ω₀ with the masses in step, ω₂ = √(ω₀² + 2κ) with the masses in opposition.", es: "Encontrar los modos normales a partir de un problema de valores propios: ω₁ = ω₀ con las masas en fase, ω₂ = √(ω₀² + 2κ) con las masas en oposición." },
+      { en: "Write any motion as a sum of the modes with the normal coordinates q₁ and q₂, and predict from the start how much of each mode it holds.", es: "Escribir cualquier movimiento como suma de los modos con las coordenadas normales q₁ y q₂, y predecir desde el inicio cuánto contiene de cada modo." },
+      { en: "Explain the exchange as a beat between the modes, compute the transfer time π/(ω₂ − ω₁), and show that each mode keeps its energy.", es: "Explicar el intercambio como una pulsación entre los modos, calcular el tiempo de transferencia π/(ω₂ − ω₁) y mostrar que cada modo conserva su energía." },
+      { en: "Predict the two resonances of the driven pair and the frequency √(ω₀² + κ) at which the driven mass stays still, and use it to tune a vibration absorber.", es: "Predecir las dos resonancias del par forzado y la frecuencia √(ω₀² + κ) a la que la masa forzada se queda quieta, y usarla para sintonizar un absorbedor de vibraciones." },
+    ],
+    prerequisites: {
+      units: ["resonance", "linear-systems-plane"],
+      concepts: [
+        { en: "Newton's second law, and Hooke's law for a spring, F = −kx.", es: "La segunda ley de Newton, y la ley de Hooke para un resorte, F = −kx." },
+        { en: "Simple harmonic motion, x = A cos(ωt − φ) with ω = √(k/m), and its energy.", es: "El movimiento armónico simple, x = A cos(ωt − φ) con ω = √(k/m), y su energía." },
+        { en: "Eigenvalues and eigenvectors of a 2 × 2 matrix help, though lesson 2 derives what it needs.", es: "Los valores y vectores propios de una matriz de 2 × 2 ayudan, aunque la lección 2 deduce lo que necesita." },
+      ],
+    },
+    lessons: [
+      {
+        id: "coupled",
+        slug: { en: "two-masses-three-springs", es: "dos-masas-tres-resortes" },
+        title: { en: "Two masses, three springs", es: "Dos masas, tres resortes" },
+        summary: { en: "The equations of two masses joined by a spring, the coupling term, the energy of each part, and a swing that passes from one mass to the other.", es: "Las ecuaciones de dos masas unidas por un resorte, el término de acoplamiento, la energía de cada parte y una oscilación que pasa de una masa a la otra." },
+        kind: "concepts",
+        minutes: 20,
+        preview: true,
+      },
+      {
+        id: "modes",
+        slug: { en: "normal-modes", es: "modos-normales" },
+        title: { en: "Normal modes", es: "Modos normales" },
+        summary: { en: "Motions in which both masses swing at one frequency, the eigenvalue problem that finds them, their shapes, and their lines in the plane (x₁, x₂).", es: "Movimientos en los que las dos masas oscilan con una sola frecuencia, el problema de valores propios que los encuentra, sus formas y sus rectas en el plano (x₁; x₂)." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "superposition",
+        slug: { en: "every-motion-is-a-sum-of-modes", es: "todo-movimiento-es-una-suma-de-modos" },
+        title: { en: "Every motion is a sum of modes", es: "Todo movimiento es una suma de modos" },
+        summary: { en: "The normal coordinates, the exchange as a beat between the modes, the transfer time, and the energy each mode keeps.", es: "Las coordenadas normales, el intercambio como pulsación entre los modos, el tiempo de transferencia y la energía que conserva cada modo." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "driven",
+        slug: { en: "two-resonances-and-a-still-mass", es: "dos-resonancias-y-una-masa-quieta" },
+        title: { en: "Two resonances and a still mass", es: "Dos resonancias y una masa quieta" },
+        summary: { en: "Damping and a drive on one mass, a resonance at each mode, the frequency at which the driven mass stays still, and the vibration absorber.", es: "Amortiguamiento y un forzamiento sobre una masa, una resonancia en cada modo, la frecuencia a la que la masa forzada se queda quieta y el absorbedor de vibraciones." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: a weaker coupling, a stiffer one, an uneven start, less damping, a drive above both modes, and retuning the absorber.", es: "Seis experimentos: un acoplamiento más débil, uno más rígido, un inicio desigual, menos amortiguamiento, un forzamiento por encima de los dos modos y volver a sintonizar el absorbedor." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["waves-on-a-string", "linear-maps", "van-der-pol"],
   },
 ];
 

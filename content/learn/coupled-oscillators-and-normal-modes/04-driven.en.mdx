@@ -1,0 +1,107 @@
+{/* Coupled oscillators and normal modes, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Damping and a push on mass 1">
+
+Real springs lose energy, and real machines push. Add to each mass a damping force $-\gamma\dot x$ per unit mass, as in the resonance unit, and push mass 1, only mass 1, with a force $F\cos\omega t$ per unit mass. These are the equations of the laboratory:
+
+$$
+\begin{aligned}
+\ddot x_1 &= -\omega_0^2\, x_1 - \kappa\,(x_1 - x_2) \\
+&\qquad - \gamma\,\dot x_1 + F\cos\omega t , \\
+\ddot x_2 &= -\omega_0^2\, x_2 - \kappa\,(x_2 - x_1) - \gamma\,\dot x_2 .
+\end{aligned}
+$$
+
+The normal coordinates still separate them. Adding and subtracting as in lesson 3, the push on mass 1 splits evenly, half to each mode:
+
+$$
+\begin{aligned}
+\ddot q_1 + \gamma\,\dot q_1 + \omega_1^2\, q_1 &= \tfrac12 F\cos\omega t , \\
+\ddot q_2 + \gamma\,\dot q_2 + \omega_2^2\, q_2 &= \tfrac12 F\cos\omega t .
+\end{aligned}
+$$
+
+Each mode is a driven, damped oscillator, the subject of the resonance unit. Each forgets its start, by a factor $e$ every $2/\gamma$, and settles into a steady swing at the drive's frequency, of size $\tfrac12 F/\sqrt{(\omega_i^2 - \omega^2)^2 + (\gamma\omega)^2}$. So the pair has two resonances, one at each mode's frequency.
+
+<Figure id="coupled-response" caption="The steady swings of the two masses against the drive's frequency ω, with ω₀ = 2 rad/s, κ = 2.5 s⁻², γ = 0.2 s⁻¹ and F = 0.5 m/s². Both curves have two peaks, at the modes' frequencies ω₁ = 2 and ω₂ = 3 rad/s, dotted. Between them, at ω = √(ω₀² + κ) ≈ 2.55 rad/s, the swing of mass 1 dips almost to zero while mass 2 still swings." />
+
+</ConceptSection>
+
+<ConceptSection title="Driven at a mode">
+
+At $\omega = \omega_1$, mode 1 swings far more than mode 2, so the masses swing almost as in mode 1: together. At $\omega = \omega_2$, mode 2 dominates, and they swing almost in opposition.
+
+<Simulation preset="first" />
+
+In <Preset name="first" />, $\omega_0 = 2$ rad/s, $\kappa = 2.5$ s⁻² and $\gamma = 0.2$ s⁻¹, and mass 1 is pushed with $F = 0.5$ m/s² at $\omega = 2$ rad/s, the frequency of mode 1; both masses start at rest. The swings grow together and settle, after the start is forgotten, at <Value of="firstA1" /> m for mass 1 and <Value of="firstA2" /> m for mass 2, with mass 2 only <Value of="firstGap" />° behind mass 1. The results table measures <Value of="firstMeasured1" /> m on mass 1's last swing.
+
+<KnowledgeCheck id="coupled-second-predict" />
+
+<Simulation preset="second" />
+
+In <Preset name="second" />, the same springs and damping, with the push now at $\omega = 3$ rad/s, the frequency of mode 2; both masses start at rest. They settle in opposition, mass 2 <Value of="secondGap" />° behind mass 1, at <Value of="secondA1" /> and <Value of="secondA2" /> m. The swings are smaller than at mode 1 because the same damping takes more out of a faster swing: at resonance a mode's swing is $\tfrac12 F/(\gamma\omega_i)$.
+
+</ConceptSection>
+
+<ConceptSection title="The frequency at which mass 1 stands still">
+
+Between the two peaks something stranger happens, as the steady swings without damping, $x_1 = X_1\cos\omega t$ and $x_2 = X_2\cos\omega t$, show when they are put in the equations:
+
+$$
+\begin{aligned}
+(\omega_0^2 + \kappa - \omega^2)\,X_1 - \kappa\,X_2 &= F , \\
+-\kappa\,X_1 + (\omega_0^2 + \kappa - \omega^2)\,X_2 &= 0 .
+\end{aligned}
+$$
+
+Its determinant, $(\omega_0^2 + \kappa - \omega^2)^2 - \kappa^2 = (\omega_1^2 - \omega^2)(\omega_2^2 - \omega^2)$, is the one of lesson 2, and solving the system gives:
+
+$$
+\begin{gathered}
+X_1 = \frac{F\,(\omega_0^2 + \kappa - \omega^2)}{(\omega_1^2 - \omega^2)(\omega_2^2 - \omega^2)} , \\[6pt]
+X_2 = \frac{F\,\kappa}{(\omega_1^2 - \omega^2)(\omega_2^2 - \omega^2)} .
+\end{gathered}
+$$
+
+The denominators vanish at the two resonances, while the numerator of $X_1$ vanishes at one frequency between them:
+
+$$
+\omega_a = \sqrt{\omega_0^2 + \kappa} ,
+$$
+
+where mass 1, the one being pushed, does not move at all, and the second equation gives $X_2 = -F/\kappa$.
+
+<KeyIdea>
+
+At $\omega_a = \sqrt{\omega_0^2 + \kappa}$ the coupling spring pulls on mass 1 with $\kappa\,(x_2 - x_1) = \kappa x_2 = -F\cos\omega t$, exactly against the drive. The two forces cancel and mass 1 stays still. And $\omega_a$ is the frequency at which mass 2 would swing on its own if mass 1 were clamped: held by its own spring and the whole coupling spring, $\omega_0^2 + \kappa$. Mass 2 swings at its own natural frequency, and its pull holds mass 1.
+
+</KeyIdea>
+
+<Simulation preset="absorber" />
+
+In <Preset name="absorber" />, the same springs and damping, with mass 1 pushed with $F = 0.5$ m/s² at $\omega = \sqrt{\omega_0^2 + \kappa}$, <Value of="antiresonance" /> rad/s; both masses start at rest. Once the start fades, mass 1 barely moves, <Value of="absorberA1" /> m (the table measures <Value of="absorberMeasured1" />), while mass 2 swings <Value of="absorberA2" /> m, close to $F/\kappa =$ <Value of="absorberUndampedA2" /> m, <Value of="absorberLag2" />° behind the drive: exactly against it. Damping keeps mass 1 from stopping completely.
+
+<Figure id="coupled-absorber" caption="Two periods of the absorber preset once the start is forgotten. The drive on mass 1 (gray) and the pull of the coupling spring on mass 1 (dashed magenta) are mirror images and nearly cancel, so mass 1 (blue) hardly moves, while mass 2 (orange) swings against the drive, close to F/κ = 0.2 m." />
+
+</ConceptSection>
+
+<ConceptSection title="Vibration absorbers">
+
+Turn the result around. A machine on its springs, mass 1, is shaken at a fixed frequency $\omega$, by an unbalanced motor, say. Hang a second mass from it on a spring chosen so that $\omega_0^2 + \kappa = \omega^2$, and the machine stops shaking: the second mass, the **absorber**, takes the motion on itself. Without the absorber, mass 1 alone in the last simulation would swing <Value of="absorberAlone" /> m; with it, <Value of="absorberA1" /> m, about <Value of="absorberCut" /> times less.
+
+<KnowledgeCheck id="coupled-absorber-check" />
+
+The catch is the frequency. An absorber cancels the drive at one frequency, and it adds a resonance on each side of it, at $\omega_1$ and $\omega_2$: a machine that changes speed can pass through them. Real absorbers usually have a much smaller mass than the structure, and use damping to keep their own swing in check; the rule for where the structure stays still is the same, the absorber's own frequency with the structure held fixed.
+
+<KnowledgeCheck id="coupled-antiresonance-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- With damping $\gamma$ and a push $F\cos\omega t$ on mass 1, each normal coordinate is a driven damped oscillator with half the push. The pair settles into a steady swing at the drive's frequency.
+- There are two resonances, at $\omega_1 = \omega_0$ with the masses in step and at $\omega_2 = \sqrt{\omega_0^2 + 2\kappa}$ with the masses in opposition.
+- Between them, at $\omega_a = \sqrt{\omega_0^2 + \kappa}$, the driven mass stands still: the coupling spring's pull cancels the drive, and mass 2 swings $F/\kappa$ against it.
+- A **vibration absorber** is a second mass on a spring tuned so that $\omega_a$ is the frequency that shakes the first. It works at that frequency only.
+
+</Summary>

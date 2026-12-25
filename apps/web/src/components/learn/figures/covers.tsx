@@ -6,6 +6,7 @@ import { LorenzCoverDrawing } from "./lorenz";
 import { LvCoverDrawing } from "./lv";
 import { MapsCoverDrawing } from "./maps";
 import { OrbitCoverDrawing } from "./orbit";
+import { CoupledCoverDrawing } from "./coupled";
 import { ResonanceCoverDrawing } from "./resonance";
 import { LogisticCoverDrawing } from "./logistic";
 import { RiemannCoverDrawing } from "./riemann";
@@ -77,6 +78,10 @@ const TEXT = {
       label: "A long, thin blue ellipse, a comet's orbit, stretching far to the left of an orange Sun near its right end, with the gray circles of Venus, the Earth and Mars around the Sun. Twelve wedges from the Sun to the comet's path, shaded alternately dark and light, split the orbit into twelve equal times: near the Sun they are long, thin slivers; far away they are short and wide.",
       caption: "A comet through the inner planets, its orbit cut into twelve wedges of equal time: thin and fast near the Sun, wide and slow far away, all of the same area. By the end of the unit you can say why the orbit is an ellipse, why the areas are equal, how long the comet takes to come back, and how fast it would need to go to never return.",
     },
+    "coupled-oscillators-and-normal-modes": {
+      label: "Above, two blocks between two walls, blue on the left and orange on the right, each held by its own spring and joined to the other by a magenta spring. Below, two traces against time: the swing of the blue block starts large and shrinks to nothing halfway across, inside a dashed envelope, while the swing of the orange block, below it, grows from nothing to full size at the same moment and then shrinks again as the blue one returns.",
+      caption: "Two masses joined by a spring, and a swing that passes from one to the other and back while the total energy stays the same. By the end of the unit you can say why it happens, how long it takes, which starts never exchange anything, and at what frequency a push on one mass leaves it perfectly still.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -133,6 +138,10 @@ const TEXT = {
     "orbits-and-keplers-laws": {
       label: "Una elipse azul larga y delgada, la órbita de un cometa, que se extiende lejos a la izquierda de un Sol naranja cerca de su extremo derecho, con las circunferencias grises de Venus, la Tierra y Marte alrededor del Sol. Doce cuñas del Sol al camino del cometa, sombreadas alternando oscuro y claro, dividen la órbita en doce tiempos iguales: cerca del Sol son astillas largas y delgadas; lejos son cortas y anchas.",
       caption: "Un cometa entre los planetas interiores, con su órbita cortada en doce cuñas de tiempo igual: delgadas y rápidas cerca del Sol, anchas y lentas lejos, todas de la misma área. Al final de la unidad sabrás decir por qué la órbita es una elipse, por qué las áreas son iguales, cuánto tarda el cometa en volver y qué tan rápido tendría que ir para no regresar nunca.",
+    },
+    "coupled-oscillators-and-normal-modes": {
+      label: "Arriba, dos bloques entre dos paredes, azul a la izquierda y naranja a la derecha, cada uno sujeto por su propio resorte y unido al otro por un resorte magenta. Abajo, dos trazos en función del tiempo: la oscilación del bloque azul empieza grande y se reduce a nada a mitad de camino, dentro de una envolvente a trazos, mientras la oscilación del bloque naranja, debajo, crece de nada a su tamaño completo en el mismo instante y luego vuelve a reducirse cuando regresa la azul.",
+      caption: "Dos masas unidas por un resorte, y una oscilación que pasa de una a otra y regresa mientras la energía total se mantiene. Al final de la unidad sabrás decir por qué ocurre, cuánto tarda, qué inicios nunca intercambian nada y a qué frecuencia un empuje sobre una masa la deja perfectamente quieta.",
     },
   },
 } as const;
@@ -226,6 +235,11 @@ function OrbitCover({ locale }: { locale: Locale }) {
   return <OrbitCoverDrawing label={TEXT[locale]["orbits-and-keplers-laws"].label} />;
 }
 
+/** Coupled oscillators: the two masses on their springs above the exchange of their swings (the unit's colours). */
+function CoupledCover({ locale }: { locale: Locale }) {
+  return <CoupledCoverDrawing label={TEXT[locale]["coupled-oscillators-and-normal-modes"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -240,6 +254,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "logistic-map": LogisticCover,
   "equilibria-and-linearization": WellCover,
   "orbits-and-keplers-laws": OrbitCover,
+  "coupled-oscillators-and-normal-modes": CoupledCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

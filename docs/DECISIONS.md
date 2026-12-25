@@ -1137,6 +1137,65 @@ periodic motion.
 - *Classical mechanics* gains its second open module, *Gravitation*; thirteen units in all.
 - Pro gains a unit; the free path is unchanged.
 
+## ADR-047 · A new unit: coupled oscillators and normal modes, two masses and three springs (Pro, first lesson free) · accepted (your instruction) · 2026-12-25
+
+**Context.** After orbits (ADR-046) the standing instruction is to keep building the modules marked "coming soon",
+in the style of the others. *Oscillations and waves* listed *Mechanical waves* with no unit. Two coupled oscillators
+are the step between one oscillator (the pendulum, resonance) and a wave on a string: the first system whose motion
+is a sum of modes. They reuse what earlier units teach: eigenvectors (linear systems, matrices), energy and
+resonance.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: two masses and three springs (the equations, the coupling term, the energy of each
+  mass and of the coupling spring, the exchange of lesson 1's preset); normal modes (the trial solution, the
+  eigenvalue problem, ω₁ = ω₀ with shape (1, 1) and ω₂ = √(ω₀² + 2κ) with shape (1, −1), weak coupling, the modes
+  as lines in the plane (x₁, x₂)); every motion is a sum of modes (the normal coordinates q₁ = (x₁ + x₂)/2 and
+  q₂ = (x₁ − x₂)/2, the exchange as a beat with transfer time π/(ω₂ − ω₁), each mode keeping its energy); two
+  resonances and a still mass (damping and a drive on mass 1, the response with two peaks, the antiresonance
+  ω_a = √(ω₀² + κ) where X₂ = −F/κ, vibration absorbers); the laboratory (six experiments, each with a prediction
+  before the explanation); and the synthesis. It points ahead to waves on a string, matrices and Van der Pol.
+- **Its simulation** (`packages/sims/src/coupled-oscillators`, version 1.0.0) integrates
+  ẍ₁ = −ω₀²x₁ − κ(x₁ − x₂) − γẋ₁ + F cos ωt, ẍ₂ = −ω₀²x₂ − κ(x₂ − x₁) − γẋ₂ by RK4 with dt = 0.001 and twenty
+  substeps a frame (0.02 s), from one start (x₁(0), x₂(0)) at rest. It draws the two masses and three springs with
+  the energy bars E₁, E₂ and U, both displacements against time with the free motion's envelopes, and the plane
+  (x₁, x₂) with the mode lines or, with a drive, the response curves with the swings measured so far; three layers
+  (modes, energy, panel). Presets: `exchange`, `together`, `opposite`, `mixed`, `first`, `second`, `absorber`. The
+  scene carries both modes, the exchange, the antiresonance, the steady swings and the envelope; `exact` solves each
+  normal coordinate as a driven oscillator. The readout (`CoupledReadout`) gives the modes' frequencies, the start in
+  normal coordinates, each mode's energy at the start and the end, the energies of the masses and the coupling
+  spring, the transfer time beside the moment the run found mass 1 stillest, mass 1's last swing, and with a drive
+  the steady swings against the ones measured, the resonances and ω_a.
+- **Its references** (`science/phasorama_science/coupled.py`). `coupled-oscillators-structure.json`: SymPy derives the
+  eigenvalues and eigenvectors, the normal coordinates with half the push each, the energy as the sum of the modes',
+  the beat and the antiresonance; NumPy, independently, gives the modes from `eigh` on a grid and the steady swings
+  from the complex 2 × 2 system. `coupled-oscillators.json` and `coupled-oscillators-driven.json`: SciPy's DOP853 at
+  rtol = atol = 1e-12 measures each preset as the laboratory does (event location of maxima), the driven ones again
+  after 60/γ and with Radau. The TypeScript tests check the modes to 1e-13, the exact solution against the runs to
+  1e-9, each mode's energy to 1e-9 over the free runs, the transfer time and the steady swings to 1e-12.
+- **Its figures** (`figures/coupled.tsx`, numbers from `figures/coupled-data.ts`, the module's exact solution): blue,
+  mass 1; orange, mass 2; magenta, the coupling spring and its pull; ink, the theory (envelopes, the modes and their
+  energies); gray, the drive and guides; dotted lines at the modes' frequencies. Eight figures: the two masses and
+  three springs with x₁ and x₂, the exchange with its envelopes, the two mode shapes (a derivation step), the modes
+  in the plane, the beat as the sum of two parts, the energies of the masses and of the modes, the response with two
+  peaks and the dip at ω_a, and the absorber's forces and swings. The cover is the two masses above the exchange.
+  Tests check each against the lessons: the empty and full envelopes at the transfer time and one beat later, the
+  starts staying on their diagonals, the parts at ω₁ and ω₂, the flat mode energies and their sum, the peaks and the
+  dip where the caption puts them, and the drive and the pull cancelling on mass 1.
+- **What a lesson describes, its simulation loads.** `coupled-lessons.test.ts` checks that every simulation and
+  experiment names ω₀ and κ (or says "the same springs" after one with the same), γ, F and ω when there is a drive
+  (the antiresonance by name and value), and where each mass starts, and that the descriptions in words hold: the
+  coupling spring empty in mode 1, mirror images in mode 2, equal parts and a transfer of π s in `mixed`, nearly in
+  step and nearly opposite at the two resonances, mass 2 close to F/κ at the absorber.
+- **Its laboratory equation** is the pair of equations of motion with ẋ₁(0) = ẋ₂(0) = 0, and ω₀, κ, γ, F, ω, x₁(0)
+  and x₂(0) marked (ADR-039); the first equation breaks before the drive so that it fits a phone. The clock reads t
+  in seconds.
+
+**Consequences.**
+- *Oscillations and waves* gains its first open module under *Mechanical waves*; fourteen units in all.
+- Pro gains a unit; the free path is unchanged.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |
