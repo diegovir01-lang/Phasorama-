@@ -1,11 +1,13 @@
 import {
   arrowHeadPath,
+  clockAxisLabel,
   createViewport,
   drawAxes,
   drawField,
   drawLabel,
   drawMarker,
   drawTrail,
+  formatClock,
   formatFixed,
   frameTime,
   headOf,
@@ -13,6 +15,7 @@ import {
   markerFor,
   planar,
   sampleField,
+  timeClock,
   type Ctx2D,
   type Rect,
   type Run,
@@ -22,6 +25,9 @@ import {
 import { vectorField, type LinearParams, type LinearScene } from "./model";
 
 type LinearRun = Run<LinearParams, LinearScene>;
+
+/** The clock: time, in whatever unit the entries of A use (the laboratory says so), so it shows none. */
+export const clock = timeClock<LinearParams, LinearScene>(2);
 
 export interface LinearLayout {
   landscape: boolean;
@@ -179,7 +185,7 @@ function drawSeries(ctx: Ctx2D, r: Rect, run: LinearRun, k: number, view: View, 
   const R = Math.max(w.x1, w.y1);
   const [ylo, yhi] = padded(-R, R, plot.height, 20, 6);
   const vp = createViewport({ x0: t0, x1: t1 > t0 ? t1 : t0 + 1, y0: ylo, y1: yhi }, plot);
-  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t", yLabel: "x, y", xSpacing: 60, ySpacing: Math.min(34, plot.height / 3), fontSize: 11, edges: true });
+  drawAxes(ctx, vp, theme, { number: view.number, xLabel: clockAxisLabel(clock(run, k, view)), yLabel: "x, y", xSpacing: 60, ySpacing: Math.min(34, plot.height / 3), fontSize: 11, edges: true });
 
   const tl = run.timeline[0]!;
   ctx.save();
@@ -323,7 +329,7 @@ export function draw(ctx: Ctx2D, run: LinearRun, k: number, view: View, theme: T
   drawPlane(ctx, lay.plane, run, view, theme);
 
   const mono = { color: theme.ink, font: `12px ${theme.fontMono}`, baseline: "top" as const };
-  drawLabel(ctx, `t = ${formatFixed(frameTime(run.config, k), 2, decimal)}`, 16, 4, mono);
+  drawLabel(ctx, formatClock(clock(run, k, view)), 16, 4, mono);
   drawLabel(ctx, eigenLabel(scene, decimal), 16, 18, mono);
   const right = view.width - 16;
   drawLabel(ctx, `τ = ${formatFixed(scene.trace, 2, decimal)}`, right, 4, { ...mono, align: "right" });

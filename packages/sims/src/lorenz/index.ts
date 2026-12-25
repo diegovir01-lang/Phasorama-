@@ -1,5 +1,5 @@
 import { createOdeRunner, formatFixed, simulateOde, type SimModule } from "@phasorama/sim-core";
-import { draw, formatSeparation } from "./draw";
+import { clock, draw, formatSeparation } from "./draw";
 import { derivative, liftFor, schema, sceneFor, separationAt, type LorenzParams, type LorenzScene } from "./model";
 
 export type { LorenzEquilibrium, LorenzParams, LorenzScene } from "./model";
@@ -50,6 +50,7 @@ export const lorenz: SimModule<LorenzParams, LorenzScene> = {
   simulate: (config) => simulateOde(config, derivative(config.params), 6, sceneFor(config), liftFor(config.params.separation)),
   createRunner: (config) => createOdeRunner(config, derivative(config.params), 6, sceneFor(config), liftFor(config.params.separation)),
   draw,
+  clock,
   /**
    * `regime`: origin (ρ ≤ 1, the origin attracts everything), settle (C± are stable) or wander (no stable
    * equilibrium). `final` is the distance between the starts at the end of the run, `grew` whether it is

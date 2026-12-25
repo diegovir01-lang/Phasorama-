@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   arrowHeadPath,
   classifyEquilibrium,
+  clockAxisLabel,
   createProjection,
   createRng,
   createViewport,
@@ -10,6 +11,7 @@ import {
   drawField,
   drawLabel,
   drawTrail,
+  formatClock,
   formatFixed,
   formatNumber,
   formatScientific,
@@ -19,6 +21,7 @@ import {
   niceTicks,
   RecordingCtx,
   sampleField,
+  timeClock,
   type Call,
 } from "../src/index";
 import { drawScene, THEME } from "./fixtures/scene";
@@ -54,6 +57,18 @@ describe("number formatting (no Intl)", () => {
     expect(formatNumber(1234567, f)).toBe("1.23×10⁶");
     expect(formatNumber(0, f)).toBe("0.00");
     expect(() => formatFixed(1, 21, ".")).toThrow(RangeError);
+  });
+});
+
+describe("clock", () => {
+  it("reads t = frameTime with the unit, or the bare symbol for a dimensionless quantity", () => {
+    const run = { config: { dt: 0.001, substeps: 20, t0: 0 } } as never;
+    const view = { number: { decimal: ",", digits: 2 }, text: {} } as const;
+    expect(formatClock(timeClock(2, "s")(run, 500, view))).toBe("t = 10,00 s");
+    expect(formatClock(timeClock(1)(run, 25, view))).toBe("t = 0,5");
+    expect(formatClock({ symbol: "n", value: "16" })).toBe("n = 16");
+    expect(clockAxisLabel({ symbol: "t", value: "1", unit: "años" })).toBe("t (años)");
+    expect(clockAxisLabel({ symbol: "t", value: "1" })).toBe("t");
   });
 });
 

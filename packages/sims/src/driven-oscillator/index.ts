@@ -1,5 +1,5 @@
 import { createOdeRunner, dmath, formatFixed, frameTime, simulateOde, type SimModule } from "@phasorama/sim-core";
-import { draw } from "./draw";
+import { clock, draw } from "./draw";
 import { derivative, schema, sceneFor, type DrivenParams, type DrivenScene } from "./model";
 
 export type { DrivenParams, DrivenScene, DrivenSwing, FreeMotion, Peak, Regime, Steady } from "./model";
@@ -70,6 +70,7 @@ export const drivenOscillator: SimModule<DrivenParams, DrivenScene> = {
   simulate: (config) => simulateOde(config, derivative(config.params), 2, sceneFor(config)),
   createRunner: (config) => createOdeRunner(config, derivative(config.params), 2, sceneFor(config)),
   draw,
+  clock,
   describe: (run, number) => {
     const s = run.scene.steady;
     return {

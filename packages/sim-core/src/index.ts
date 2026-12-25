@@ -4,6 +4,7 @@ export type {
   CanvasLineJoin,
   CanvasTextAlign,
   CanvasTextBaseline,
+  ClockReading,
   Ctx2D,
   InitialControl,
   Level,
@@ -40,6 +41,7 @@ export { findEquilibria, newton, type NewtonOptions, type NewtonResult } from ".
 export { drawAxes, type AxesOptions } from "./render/axes";
 export { drawField, sampleField, type FieldSamples, type FieldStyle } from "./render/field";
 export { formatFixed, formatNumber, formatScientific, type NumberFormat } from "./render/format";
+export { clockAxisLabel, formatClock, timeClock } from "./render/clock";
 export { createProjection, type Projection, type ProjectionOptions } from "./render/project3d";
 export {
   arrowHeadPath,

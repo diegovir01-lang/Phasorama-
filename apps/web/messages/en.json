@@ -164,7 +164,8 @@
         "ellipseMeasuredNote": "a polygon of 360 sides",
         "and": "and",
         "twice": "twice"
-      }
+      },
+      "clock": "s, how far the plane has moved from I to A"
     },
     "linear-plane": {
       "title": "Linear systems in the plane",
@@ -354,7 +355,10 @@
         "noV": "no equilibrium where both live",
         "tooShort": "the run ({duration}) is too short for two prey maxima"
       },
-      "equationNote": "With unlimited growth the factor 1 − x/K is absent: without predators the prey grow as αx."
+      "equationNote": "With unlimited growth the factor 1 − x/K is absent: without predators the prey grow as αx.",
+      "canvas": {
+        "years": "years"
+      }
     },
     "pendulum": {
       "title": "Pendulum lab",
@@ -486,7 +490,8 @@
         "trapezoid": "Error of the trapezoid rule",
         "simpson": "Error of Simpson's rule",
         "same": "same n; f evaluated {count} times"
-      }
+      },
+      "clock": "n, the number of strips on show"
     },
     "sir": {
       "title": "The SIR model of an epidemic",
@@ -597,7 +602,8 @@
         "interval": "interval: {from} to {to}",
         "everywhere": "the series converges for every x",
         "outside": "f is not defined at this x"
-      }
+      },
+      "clock": "n, the order of the polynomial on show"
     },
     "van-der-pol": {
       "title": "Van der Pol oscillator",

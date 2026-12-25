@@ -1,13 +1,16 @@
 import {
+  clockAxisLabel,
   createViewport,
   dmath,
   drawAxes,
   drawLabel,
   drawMarker,
+  formatClock,
   formatFixed,
   frameTime,
   insetRect,
   markerFor,
+  timeClock,
   type Ctx2D,
   type Rect,
   type Run,
@@ -18,6 +21,9 @@ import {
 import { wrapAngle, type PendulumParams, type PendulumScene } from "./model";
 
 type PendulumRun = Run<PendulumParams, PendulumScene>;
+
+/** The clock: time in seconds, as the lessons measure it. */
+export const clock = timeClock<PendulumParams, PendulumScene>(2, "s");
 
 export interface PendulumLayout {
   landscape: boolean;
@@ -246,7 +252,7 @@ function drawEnergyBars(ctx: Ctx2D, r: Rect, run: PendulumRun, k: number, view: 
 function drawAngle(ctx: Ctx2D, r: Rect, run: PendulumRun, k: number, view: View, theme: Theme, twin: boolean): void {
   const plot = insetRect(r, { left: 30 });
   const vp = createViewport(run.scene.angleWindow, plot);
-  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t (s)", yLabel: "θ (rad)", xSpacing: 70, ySpacing: 36, fontSize: 11 });
+  drawAxes(ctx, vp, theme, { number: view.number, xLabel: clockAxisLabel(clock(run, k, view)), yLabel: "θ (rad)", xSpacing: 70, ySpacing: 36, fontSize: 11 });
   const tx = (f: number) => vp.x(frameTime(run.config, f));
   ctx.save();
   clipTo(ctx, plot);
@@ -341,7 +347,7 @@ export function draw(ctx: Ctx2D, run: PendulumRun, k: number, view: View, theme:
   // Readout: time and angle on the left; periods on the right (the exact one only for an undamped swing).
   const mono = { color: theme.ink, font: `12px ${theme.fontMono}`, baseline: "top" as const };
   const deg = (wrapAngle(run.timeline[0]![k * run.dim]!) * 180) / Math.PI;
-  drawLabel(ctx, `t = ${formatFixed(frameTime(run.config, k), 2, decimal)} s`, 16, 4, mono);
+  drawLabel(ctx, formatClock(clock(run, k, view)), 16, 4, mono);
   drawLabel(ctx, `θ = ${formatFixed(deg, 0, decimal)}°`, 16, 18, mono);
   const right = view.width - 16;
   const motion = run.scene.motions[0];

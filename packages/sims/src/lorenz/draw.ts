@@ -1,15 +1,18 @@
 import {
+  clockAxisLabel,
   createProjection,
   createViewport,
   dmath,
   drawAxes,
   drawLabel,
   drawMarker,
+  formatClock,
   formatFixed,
   formatScientific,
   frameTime,
   insetRect,
   markerFor,
+  timeClock,
   type Camera,
   type Ctx2D,
   type Projection,
@@ -21,6 +24,9 @@ import {
 import { separationAt, type LorenzParams, type LorenzScene } from "./model";
 
 type LorenzRun = Run<LorenzParams, LorenzScene>;
+
+/** The clock: time in seconds, as the lessons count it. */
+export const clock = timeClock<LorenzParams, LorenzScene>(2, "s");
 
 export interface LorenzLayout {
   landscape: boolean;
@@ -298,7 +304,7 @@ function drawSeries(ctx: Ctx2D, r: Rect, run: LorenzRun, k: number, view: View, 
   const [ylo, yhi] = padded(-b.xMax, b.xMax, plot.height, 20, 10);
   // On a phone the panel is about 60 units tall: spacing ticks a third of it apart keeps at least two labels.
   const vp = createViewport({ x0: t0, x1: t1 > t0 ? t1 : t0 + 1, y0: ylo, y1: yhi }, plot);
-  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t (s)", yLabel: "x", xSpacing: 70, ySpacing: Math.min(34, plot.height / 3), fontSize: 11, edges: true });
+  drawAxes(ctx, vp, theme, { number: view.number, xLabel: clockAxisLabel(clock(run, k, view)), yLabel: "x", xSpacing: 70, ySpacing: Math.min(34, plot.height / 3), fontSize: 11, edges: true });
   const tl = run.timeline[0]!;
   ctx.save();
   clipTo(ctx, plot);
@@ -329,7 +335,7 @@ function drawSeparation(ctx: Ctx2D, r: Rect, run: LorenzRun, k: number, view: Vi
   const half = Math.max(1, (b.logHi - b.logLo) / 2);
   const [y0, y1] = padded(mid - half, mid + half, plot.height, 20, 10);
   const vp = createViewport({ x0: t0, x1: t1 > t0 ? t1 : t0 + 1, y0, y1 }, plot);
-  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t (s)", yLabel: "log₁₀|δ|", xSpacing: 70, ySpacing: Math.min(30, plot.height / 3), fontSize: 11, edges: true });
+  drawAxes(ctx, vp, theme, { number: view.number, xLabel: clockAxisLabel(clock(run, k, view)), yLabel: "log₁₀|δ|", xSpacing: 70, ySpacing: Math.min(30, plot.height / 3), fontSize: 11, edges: true });
   const tl = run.timeline[0]!;
   ctx.save();
   clipTo(ctx, plot);
@@ -384,7 +390,7 @@ export function draw(ctx: Ctx2D, run: LorenzRun, k: number, view: View, theme: T
   drawSeparation(ctx, lay.separation, run, k, view, theme, b);
 
   const mono = { color: theme.ink, font: `12px ${theme.fontMono}`, baseline: "top" as const };
-  drawLabel(ctx, `t = ${formatFixed(frameTime(run.config, k), 2, decimal)} s`, 16, 4, mono);
+  drawLabel(ctx, formatClock(clock(run, k, view)), 16, 4, mono);
   drawLabel(ctx, `|δ| = ${formatSeparation(separationAt(run.timeline[0]!, k), decimal)}`, 16, 18, mono);
   const right = view.width - 16;
   drawLabel(ctx, `ρ = ${formatFixed(run.config.params.rho, 2, decimal)}`, right, 4, { ...mono, align: "right" });

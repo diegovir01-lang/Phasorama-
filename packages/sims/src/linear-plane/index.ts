@@ -1,5 +1,5 @@
 import { createOdeRunner, formatFixed, simulateOde, type SimModule } from "@phasorama/sim-core";
-import { draw } from "./draw";
+import { clock, draw } from "./draw";
 import { derivative, schema, sceneFor, type LinearParams, type LinearScene } from "./model";
 
 export type { EigenDirection, LinearKind, LinearParams, LinearScene } from "./model";
@@ -95,6 +95,7 @@ export const linearPlane: SimModule<LinearParams, LinearScene> = {
   simulate: (config) => simulateOde(config, derivative(config.params), 2, sceneFor(config)),
   createRunner: (config) => createOdeRunner(config, derivative(config.params), 2, sceneFor(config)),
   draw,
+  clock,
   /**
    * `kind`: the scene's kind with underscores. `l1`, `l2` are the real eigenvalues (largest first); for complex
    * ones `re` and `im` give α ± iβ with β > 0.

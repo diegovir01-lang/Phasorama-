@@ -1,5 +1,5 @@
 import { createOdeRunner, formatFixed, frameTime, simulateOde, type SimModule } from "@phasorama/sim-core";
-import { draw } from "./draw";
+import { clock, draw } from "./draw";
 import { derivative, schema, sceneFor, type LvParams, type LvScene } from "./model";
 
 export type { EquilibriumRole, Growth, LvCycle, LvEquilibrium, LvParams, LvScene } from "./model";
@@ -71,6 +71,7 @@ export const lotkaVolterra: SimModule<LvParams, LvScene> = {
   simulate: (config) => simulateOde(config, derivative(config.params), 2, sceneFor(config)),
   createRunner: (config) => createOdeRunner(config, derivative(config.params), 2, sceneFor(config)),
   draw,
+  clock,
   describe: (run, number) => {
     const co = run.scene.coexistence;
     return {

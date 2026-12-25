@@ -1,4 +1,5 @@
 import {
+  clockAxisLabel,
   createViewport,
   drawAxes,
   drawField,
@@ -12,6 +13,7 @@ import {
   markerFor,
   planar,
   sampleField,
+  timeClock,
   type Ctx2D,
   type Rect,
   type Run,
@@ -22,6 +24,9 @@ import {
 import { vectorField, type VdpParams, type VdpScene } from "./model";
 
 type VdpRun = Run<VdpParams, VdpScene>;
+
+/** The clock: time in the units that make the natural angular frequency 1 (the laboratory says so), so no unit. */
+export const clock = timeClock<VdpParams, VdpScene>(2);
 
 export interface VdpLayout {
   /** The phase plane (x, y = dx/dt), every trajectory. */
@@ -68,7 +73,7 @@ function drawSeries(ctx: Ctx2D, r: Rect, run: VdpRun, k: number, view: View, the
   const vp = createViewport({ x0: t0, x1: t1 > t0 ? t1 : t0 + 1, y0: w.x0, y1: w.x1 }, plot);
   drawAxes(ctx, vp, theme, {
     number: view.number,
-    xLabel: "t",
+    xLabel: clockAxisLabel(clock(run, k, view)),
     yLabel: "x",
     xSpacing: 60,
     ySpacing: Math.min(34, plot.height / 3),

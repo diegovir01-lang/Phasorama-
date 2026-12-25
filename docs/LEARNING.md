@@ -198,7 +198,9 @@ For every unit and language, the content tests check:
 
 Every laboratory shows, above its player, the equation its simulation integrates, with what the controls change
 marked (ADR-039); a new simulation needs its entry in `src/content/learn/lab-equations.ts`, which
-`lab-equations.test.ts` checks against the schema and the start controls.
+`lab-equations.test.ts` checks against the schema and the start controls. Its clock, the counter beside the timeline, must read what
+advances in the lessons' notation, with its unit (ADR-042): give the module a `clock`, and a `sims.<id>.clock` label
+when it is not time; `clock.test.ts` checks every canvas prints the same reading.
 
 When a unit states a number, add a test that recomputes it independently, as `learn-content.test.ts` does for
 every unit today. When a lesson prints a matrix or a start beside a simulation, check it is the one the simulation

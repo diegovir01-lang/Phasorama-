@@ -1,5 +1,5 @@
 import { formatFixed, formatScientific, type Run, type RunConfig, type SimModule } from "@phasorama/sim-core";
-import { draw } from "./draw";
+import { clock, draw } from "./draw";
 import { FRAMES, isRounding, measuredOrder, ruleSum, schema, sceneFor, stageAt, type RiemannParams, type RiemannScene } from "./model";
 
 export type { FunctionDef, RiemannFunction, RiemannParams, RiemannScene, Rule } from "./model";
@@ -88,6 +88,7 @@ export const riemann: SimModule<RiemannParams, RiemannScene> = {
   },
   simulate,
   draw,
+  clock,
   /**
    * `sum`, `exact` and `error` (I − S_n, as the lessons print it) for the chosen n; `fn` and `rule` are ids;
    * `sign` says whether the sum falls short (under), overshoots (over) or is exact to rounding; `order` is

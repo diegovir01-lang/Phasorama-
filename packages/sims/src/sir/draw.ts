@@ -1,16 +1,18 @@
 import {
+  clockAxisLabel,
   createViewport,
   drawAxes,
   drawField,
   drawLabel,
   drawMarker,
   drawTrail,
-  formatFixed,
+  formatClock,
   frameTime,
   headOf,
   insetRect,
   planar,
   sampleField,
+  timeClock,
   type Ctx2D,
   type Rect,
   type Run,
@@ -21,6 +23,9 @@ import {
 import { fieldInTriangle, reproductionNumber, type SirParams, type SirScene } from "./model";
 
 type SirRun = Run<SirParams, SirScene>;
+
+/** The clock: time in days (d), the unit of the lessons' rates. */
+export const clock = timeClock<SirParams, SirScene>(1, "d");
 
 export interface SirLayout {
   /** The phase plane: susceptible s across, infectious i up, every start. */
@@ -98,7 +103,7 @@ function drawSeries(ctx: Ctx2D, r: Rect, run: SirRun, k: number, view: View, the
   const vp = createViewport({ x0: t0, x1: t1 > t0 ? t1 : t0 + 1, y0: 0, y1: 1 }, plot);
   drawAxes(ctx, vp, theme, {
     number: view.number,
-    xLabel: "t",
+    xLabel: clockAxisLabel(clock(run, k, view)),
     yLabel: "s, i, r",
     xSpacing: 60,
     ySpacing: Math.min(34, plot.height / 3),
@@ -195,7 +200,7 @@ export function draw(ctx: Ctx2D, run: SirRun, k: number, view: View, theme: Them
   }
   if (lay.series) drawSeries(ctx, lay.series, run, k, view, theme);
 
-  const readout = `t = ${formatFixed(frameTime(run.config, k), 1, view.number.decimal)} d`;
+  const readout = formatClock(clock(run, k, view));
   drawLabel(ctx, readout, lay.phase.x + 4, 11, { color: theme.ink, font: `13px ${theme.fontMono}`, baseline: "top" });
   ctx.restore();
 }

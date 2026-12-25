@@ -1,12 +1,14 @@
 import {
+  clockAxisLabel,
   createViewport,
   dmath,
   drawAxes,
   drawLabel,
   drawMarker,
-  formatFixed,
+  formatClock,
   frameTime,
   insetRect,
+  timeClock,
   type Ctx2D,
   type Rect,
   type Run,
@@ -17,6 +19,9 @@ import {
 import { response, type DrivenParams, type DrivenScene } from "./model";
 
 type DrivenRun = Run<DrivenParams, DrivenScene>;
+
+/** The clock: time in seconds, as the lessons measure it. */
+export const clock = timeClock<DrivenParams, DrivenScene>(1, "s");
 
 export interface DrivenLayout {
   /** x(t) of every trajectory, with the drive and the steady swing. */
@@ -85,7 +90,7 @@ function drawTime(ctx: Ctx2D, r: Rect, run: DrivenRun, k: number, view: View, th
   const p = run.config.params;
   const plot = insetRect(r, { left: 34, bottom: 19, right: 18 });
   const vp = createViewport(run.scene.timeWindow, plot);
-  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t", yLabel: "x", xSpacing: 60, ySpacing: Math.min(40, plot.height / 3), fontSize: 11, edges: true });
+  drawAxes(ctx, vp, theme, { number: view.number, xLabel: clockAxisLabel(clock(run, k, view)), yLabel: "x", xSpacing: 60, ySpacing: Math.min(40, plot.height / 3), fontSize: 11, edges: true });
   const steady = run.scene.steady;
   ctx.save();
   clipTo(ctx, plot);
@@ -262,7 +267,7 @@ export function draw(ctx: Ctx2D, run: DrivenRun, k: number, view: View, theme: T
   ctx.fillRect(0, 0, view.width, view.height);
   drawTime(ctx, lay.time, run, k, view, theme);
   if (lay.response) drawResponse(ctx, lay.response, run, k, view, theme);
-  const readout = `t = ${formatFixed(frameTime(run.config, k), 1, view.number.decimal)} s`;
+  const readout = formatClock(clock(run, k, view));
   drawLabel(ctx, readout, lay.time.x + 4, 11, { color: theme.ink, font: `13px ${theme.fontMono}`, baseline: "top" });
   ctx.restore();
 }

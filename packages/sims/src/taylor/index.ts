@@ -1,5 +1,5 @@
 import { formatFixed, formatScientific, type Run, type SimModule } from "@phasorama/sim-core";
-import { draw } from "./draw";
+import { clock, draw } from "./draw";
 import { orderAt, schema, sceneFor, truncationError, type TaylorParams, type TaylorScene } from "./model";
 
 export type { Singularity, TaylorFunction, TaylorParams, TaylorScene, Window } from "./model";
@@ -54,6 +54,7 @@ export const taylor: SimModule<TaylorParams, TaylorScene> = {
   },
   simulate,
   draw,
+  clock,
   /**
    * `fn` is the function's id, `finite` whether the radius is finite; `from` and `to` bound the interval of
    * convergence; `error` is |f − T_n| at x = `point` for the full order n, summed from the omitted terms so

@@ -1,5 +1,5 @@
 import { createOdeRunner, formatFixed, simulateOde, type SimModule } from "@phasorama/sim-core";
-import { draw } from "./draw";
+import { clock, draw } from "./draw";
 import { derivative, lift, schema, sceneFor, wrapAngle, type PendulumParams, type PendulumScene } from "./model";
 
 export type { Contour, Motion, MotionKind, PendulumParams, PendulumScene } from "./model";
@@ -58,6 +58,7 @@ export const pendulum: SimModule<PendulumParams, PendulumScene> = {
   simulate: (config) => simulateOde(config, derivative(config.params), 4, sceneFor(config), lift),
   createRunner: (config) => createOdeRunner(config, derivative(config.params), 4, sceneFor(config), lift),
   draw,
+  clock,
   /**
    * `motion` is the first pendulum's: swing, spin, separatrix or rest when undamped; damped (it settles at the
    * bottom) otherwise. `period` is the exact swing or revolution time, `ratio` the swing period over 2π√(L/g).

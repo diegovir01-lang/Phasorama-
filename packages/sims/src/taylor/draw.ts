@@ -4,8 +4,10 @@ import {
   drawAxes,
   drawLabel,
   drawMarker,
+  formatClock,
   formatFixed,
   insetRect,
+  type ClockReading,
   type Ctx2D,
   type Rect,
   type Run,
@@ -16,6 +18,12 @@ import {
 import { SAMPLES, type Singularity, type TaylorParams, type TaylorScene } from "./model";
 
 type TaylorRun = Run<TaylorParams, TaylorScene>;
+
+/** The order n of T_n on show: the next order as soon as its term starts growing in. */
+const orderReading = (s: number): ClockReading => ({ symbol: "n", value: String(Math.ceil(s)) });
+
+/** The clock: the order n of the polynomial on show, as the lessons write T_n. */
+export const clock = (run: TaylorRun, k: number): ClockReading => orderReading(shownOrder(run, k));
 
 export interface TaylorLayout {
   landscape: boolean;
@@ -421,7 +429,7 @@ function drawReadout(ctx: Ctx2D, width: number, run: TaylorRun, s: number, view:
   const scene = run.scene;
   const mono = `13px ${theme.fontMono}`;
   const d = view.number.decimal;
-  drawLabel(ctx, `n = ${Math.ceil(s)}`, 12, 15, { color: theme.ink, font: mono, baseline: "middle" });
+  drawLabel(ctx, formatClock(orderReading(s)), 12, 15, { color: theme.ink, font: mono, baseline: "middle" });
   drawLabel(ctx, `a = ${formatFixed(scene.center, 2, d)}`, 12, 29, { color: theme.muted, font: mono, baseline: "middle" });
   drawLabel(ctx, `f(x) = ${text(view, `fn_${scene.fn}`)}`, width - 12, 15, { color: theme.ink, font: `13px ${theme.fontSans}`, align: "right", baseline: "middle" });
   const r = Number.isFinite(scene.radius) ? formatFixed(scene.radius, 2, d) : "∞";

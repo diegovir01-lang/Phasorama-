@@ -166,6 +166,22 @@ describe("simulation messages", () => {
       });
     }
 
+    it(`${locale}: a clock that does not count time is named for the slider, starting with its symbol (ADR-042)`, () => {
+      for (const mod of catalogue) {
+        const preset = Object.values(mod.presets)[0]!;
+        const run = mod.simulate(
+          parseRunConfig(mod, { simId: mod.id, simVersion: mod.version, seed: 0, ...preset, params: { ...mod.defaults, ...preset.params } }),
+        );
+        const canvas = ((messages.sims as Record<string, SimMessages & { canvas?: Record<string, string> }>)[mod.id]!.canvas ?? {}) as Record<string, string>;
+        const reading = mod.clock!(run, 0, { number, text: canvas });
+        const label = (messages.sims as Record<string, { clock?: string }>)[mod.id]!.clock;
+        if (reading.symbol === "t") expect(label, `${mod.id}: the player's "time" label fits`).toBeUndefined();
+        else expect(label, `${mod.id}.clock`).toMatch(new RegExp(`^${reading.symbol}, `));
+        // A unit is a word of the reader's language or a symbol, never a missing translation.
+        if (reading.unit) expect(["s", "d", locale === "es" ? "años" : "years"]).toContain(reading.unit);
+      }
+    });
+
     it(`${locale}: the pendulum describes every motion, with the locale's decimal separator`, () => {
       const run = pendulum.simulate(
         parseRunConfig(pendulum, { simId: "pendulum", simVersion: pendulum.version, seed: 0, ...pendulum.presets["large"], params: pendulum.defaults }),

@@ -135,6 +135,16 @@ export interface InitialControl {
   unit?: string;
 }
 
+/** What a host's clock shows at frame k, in the notation of the lessons: "t = 2.40 s", "n = 16", "s = 0.45". */
+export interface ClockReading {
+  /** The symbol of what advances, as the lessons write it. */
+  symbol: string;
+  /** Its value, formatted with the view's decimal mark. */
+  value: string;
+  /** The unit after the value, already translated ("s", "d", "years"); none for a dimensionless quantity. */
+  unit?: string;
+}
+
 export interface SimModule<P, S = unknown> {
   id: string;
   version: string;
@@ -155,6 +165,13 @@ export interface SimModule<P, S = unknown> {
    * formatted with `number`, and select keys made of letters, digits and underscores (ICU forbids hyphens).
    */
   describe?(run: Run<P, S>, number: View["number"]): Record<string, string>;
+  /**
+   * What advances as the run plays, in the notation the lessons use: the time with its unit, or the number of
+   * strips, the order or the morph's parameter when frames step through something else. The host's clock beside
+   * the timeline shows it; the canvas's own readout should be built from it, so the two always agree. Without
+   * it, a host shows t = frameTime(config, k).
+   */
+  clock?(run: Run<P, S>, k: number, view: Pick<View, "number" | "text">): ClockReading;
 }
 
 /**

@@ -1,5 +1,5 @@
 import { createOdeRunner, formatFixed, simulateOde, type SimModule } from "@phasorama/sim-core";
-import { draw } from "./draw";
+import { clock, draw } from "./draw";
 import { derivative, schema, sceneFor, type VdpParams, type VdpScene } from "./model";
 
 export type { CycleMeasure, VdpParams, VdpScene } from "./model";
@@ -67,6 +67,7 @@ export const vanDerPol: SimModule<VdpParams, VdpScene> = {
   simulate: (config) => simulateOde(config, derivative(config.params.mu), 2, sceneFor(config)),
   createRunner: (config) => createOdeRunner(config, derivative(config.params.mu), 2, sceneFor(config)),
   draw,
+  clock,
   describe: (run, number) => ({
     mu: formatFixed(run.config.params.mu, 2, number.decimal),
     kind: run.scene.equilibrium.classification.kind.replace(/-/g, "_"),

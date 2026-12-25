@@ -1,10 +1,12 @@
 import {
+  clockAxisLabel,
   createViewport,
   drawAxes,
   drawField,
   drawLabel,
   drawMarker,
   drawTrail,
+  formatClock,
   formatFixed,
   frameTime,
   headOf,
@@ -12,6 +14,7 @@ import {
   markerFor,
   planar,
   sampleField,
+  type ClockReading,
   type Ctx2D,
   type Rect,
   type Run,
@@ -22,6 +25,11 @@ import {
 import { netRates, vectorField, type LvParams, type LvScene } from "./model";
 
 type LvRun = Run<LvParams, LvScene>;
+
+/** The clock: time in years, the unit the laboratory states. */
+export function clock(run: LvRun, k: number, view: Pick<View, "number" | "text">): ClockReading {
+  return { symbol: "t", value: formatFixed(frameTime(run.config, k), 1, view.number.decimal), unit: view.text["years"] ?? "years" };
+}
 
 export interface LvLayout {
   /** The phase plane: prey x across, predators y up, every trajectory. */
@@ -98,7 +106,7 @@ function drawSeries(ctx: Ctx2D, r: Rect, run: LvRun, k: number, view: View, them
   const vp = createViewport({ x0: t0, x1: t1 > t0 ? t1 : t0 + 1, y0: 0, y1: top }, plot);
   drawAxes(ctx, vp, theme, {
     number: view.number,
-    xLabel: "t",
+    xLabel: clockAxisLabel(clock(run, k, view)),
     yLabel: "x, y",
     xSpacing: 60,
     ySpacing: Math.min(34, plot.height / 3),
@@ -186,7 +194,7 @@ export function draw(ctx: Ctx2D, run: LvRun, k: number, view: View, theme: Theme
   }
   if (lay.series) drawSeries(ctx, lay.series, run, k, view, theme);
 
-  const readout = `t = ${formatFixed(frameTime(run.config, k), 1, view.number.decimal)}`;
+  const readout = formatClock(clock(run, k, view));
   drawLabel(ctx, readout, lay.phase.x + 4, 11, { color: theme.ink, font: `13px ${theme.fontMono}`, baseline: "top" });
   ctx.restore();
 }

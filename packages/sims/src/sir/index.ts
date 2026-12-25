@@ -1,5 +1,5 @@
 import { createOdeRunner, formatFixed, frameTime, simulateOde, type SimModule } from "@phasorama/sim-core";
-import { draw } from "./draw";
+import { clock, draw } from "./draw";
 import { derivative, reproductionNumber, schema, sceneFor, type SirParams, type SirScene } from "./model";
 
 export type { SirOutbreak, SirParams, SirScene } from "./model";
@@ -99,6 +99,7 @@ export const sir: SimModule<SirParams, SirScene> = {
   simulate: (config) => simulateOde(config, derivative(config.params), 2, sceneFor(config)),
   createRunner: (config) => createOdeRunner(config, derivative(config.params), 2, sceneFor(config)),
   draw,
+  clock,
   describe: (run, number) => {
     const R0 = reproductionNumber(run.config.params);
     const first = run.scene.starts[0];

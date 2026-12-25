@@ -834,8 +834,8 @@ the gap before the unit that uses eigenvalues most.
 **Consequences.**
 - *Linear algebra* has its first unit, and mathematics has two units.
 - Pro gains a unit; the free path is unchanged.
-- The player's clock still reads t, as in every laboratory; the strip's s is the morph's own parameter. If readers
-  find the two confusing, the player can show s instead.
+- ~~The player's clock still reads t, as in every laboratory; the strip's s is the morph's own parameter.~~
+  Superseded by ADR-042: the clock reads s.
 
 ## ADR-041 · A new unit: Riemann sums and numerical integration (Pro, first lesson free) · accepted (your instruction) · 2026-12-24
 
@@ -890,8 +890,45 @@ physical meaning (the work of a variable force) that the mechanics units can use
 **Consequences.**
 - *Integral calculus* has its first unit, and mathematics has three units. Phase 2's list of simulations is done.
 - Pro gains a unit; the free path is unchanged.
-- The player's clock still reads t, as in every laboratory, while what advances is n. If readers find it confusing,
-  the player can show n instead.
+- ~~The player's clock still reads t, as in every laboratory, while what advances is n.~~ Superseded by ADR-042:
+  the clock reads n.
+
+## ADR-042 · Each laboratory's clock speaks its lessons' notation · accepted (your instruction) · 2026-12-25
+
+**Context.** Your instruction (2026-12-25): "Que muestre n. Cada laboratorio debe tener notación acorde a lo que se
+enseña." The counter beside every player's timeline read t = k·Δt with one decimal and no unit, in every
+laboratory. Three simulations do not step through time at all: the Riemann sums double n, Taylor's polynomial
+gains one order at a time, and the matrix morph moves s from 0 to 1. And where time is physical, the lessons give
+it a unit (seconds for the pendulum, the Lorenz system and the driven oscillator, days for SIR, years for
+Lotka–Volterra) that the counter left out, while most canvases already printed it.
+
+**Decision.**
+- **The contract** (`SimModule.clock(run, k, view)`, optional) returns what advances at frame k as the lessons
+  write it: a symbol, the value formatted with the reader's decimal mark, and a unit already translated. sim-core
+  adds `formatClock` ("t = 2.40 s"), `clockAxisLabel` ("t (s)") and `timeClock(digits, unit)` for simulations whose
+  frames step through time.
+- **One source for every place that shows it.** The player's counter, its slider's spoken value, the canvas's own
+  readout and the name of the canvas's time axis are all built from the clock, so they cannot disagree. A test
+  draws every preset at three frames and checks the canvas prints exactly the player's reading.
+- **What each laboratory shows**: the simple pendulum, t in s; the Lorenz attractor, t in s, as its lessons count
+  it; Taylor polynomials, the order n of Tₙ on show; linear systems, t with no unit (its laboratory says the unit is
+  whatever the entries of A use); Van der Pol, t with no unit (scaled time); Lotka–Volterra, t in years; the driven
+  oscillator, t in s; SIR, t in d; matrices as transformations, s; Riemann sums, n. Decimals follow each canvas.
+- **The slider's accessible name** follows the clock: "Time" for t, and for the others the quantity itself
+  ("n, the number of strips on show", "n, the order of the polynomial on show", "s, how far the plane has moved from
+  I to A"), from `sims.<id>.clock`.
+- **The counter keeps its width.** It reserves the width of the last frame's reading, so the slider no longer
+  shifts as the digits grow.
+- The canvases of the driven oscillator, SIR and Lotka–Volterra now name their time axis with its unit, as the
+  pendulum's and Lorenz's already did; their golden digests were regenerated (the other seven are unchanged, bit
+  for bit). The Riemann laboratory now says "the largest n" for the control, so it cannot be confused with the
+  counter, and the matrix, Taylor and Riemann laboratories say what the counter reads.
+
+**Consequences.**
+- A new simulation must give its clock (the test fails on a module without one) and, if the clock is not time, a
+  label for its slider.
+- The Lorenz equations are dimensionless; the unit calls their time seconds, and the clock follows the unit. If you
+  prefer "time units" there, it is a change to the lessons, the canvas and the clock together.
 
 ## Pending decisions (yours)
 

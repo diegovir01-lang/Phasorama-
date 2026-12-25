@@ -1,6 +1,6 @@
 "use client";
 
-import { formatFixed, frameTime, parseRunConfig, type AnySimModule, type RunConfig, type Theme } from "@phasorama/sim-core";
+import { formatClock, formatFixed, frameTime, parseRunConfig, type AnySimModule, type RunConfig, type Theme } from "@phasorama/sim-core";
 import { useLocale, useTranslations } from "next-intl";
 import {
   useCallback,
@@ -263,7 +263,19 @@ export function Player({
     mod.describe?.(run, { decimal, digits: 2 }) ??
     Object.fromEntries(controls.filter((c) => c.kind === "range").map((c) => [c.key, formatFixed(params[c.key] as number, 2, decimal)]));
   const description = t(`sims.${simId}.describe`, values);
-  const time = formatFixed(frameTime(config, Math.min(state.k, last)), 1, decimal);
+  // What advances, in the notation of the simulation's lessons: t with its unit, or n, or s (ADR-042).
+  const readClock = (k: number) =>
+    formatClock(
+      mod.clock?.(run, k, { number: { decimal, digits: 2 }, text: canvasText }) ?? {
+        symbol: "t",
+        value: formatFixed(frameTime(config, k), 1, decimal),
+      },
+    );
+  const clock = readClock(Math.min(state.k, last));
+  // The last frame's reading is the widest: reserving its width keeps the slider from shifting as the run plays.
+  const clockWidth = `${readClock(last).length}ch`;
+  const clockKey = `sims.${simId}.clock`;
+  const clockLabel = t.has(clockKey) ? t(clockKey) : t("player.time");
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const tag = (e.target as HTMLElement).tagName;
@@ -312,15 +324,17 @@ export function Player({
             max={last}
             step={1}
             value={Math.min(state.k, last)}
-            aria-label={t("player.time")}
-            aria-valuetext={`t = ${time}`}
+            aria-label={clockLabel}
+            aria-valuetext={clock}
             onChange={(e) => {
               dispatch({ type: "pause" });
               dispatch({ type: "seek", k: Number(e.currentTarget.value) });
             }}
             className="h-6 w-full accent-primary"
           />
-          <span className="min-w-[4.5rem] text-right font-mono text-sm text-muted tabular-nums">t = {time}</span>
+          <span style={{ minWidth: clockWidth }} className="shrink-0 text-right font-mono text-sm whitespace-nowrap text-muted tabular-nums">
+            {clock}
+          </span>
         </div>
         {presets && presets.length > 1 && (
           <div role="group" aria-label={t("player.presets")} className="flex flex-wrap gap-2">

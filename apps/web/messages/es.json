@@ -164,7 +164,8 @@
         "ellipseMeasuredNote": "un polígono de 360 lados",
         "and": "y",
         "twice": "doble"
-      }
+      },
+      "clock": "s, cuánto se ha movido el plano de I a A"
     },
     "linear-plane": {
       "title": "Sistemas lineales en el plano",
@@ -354,7 +355,10 @@
         "noV": "no hay equilibrio donde vivan ambas",
         "tooShort": "la corrida ({duration}) es demasiado corta para dos máximos de presas"
       },
-      "equationNote": "Con crecimiento ilimitado no está el factor 1 − x/K: sin depredadores, las presas crecen como αx."
+      "equationNote": "Con crecimiento ilimitado no está el factor 1 − x/K: sin depredadores, las presas crecen como αx.",
+      "canvas": {
+        "years": "años"
+      }
     },
     "pendulum": {
       "title": "Laboratorio del péndulo",
@@ -486,7 +490,8 @@
         "trapezoid": "Error de la regla del trapecio",
         "simpson": "Error de la regla de Simpson",
         "same": "el mismo n; f evaluada {count} veces"
-      }
+      },
+      "clock": "n, el número de franjas que se muestra"
     },
     "sir": {
       "title": "El modelo SIR de una epidemia",
@@ -597,7 +602,8 @@
         "interval": "intervalo: de {from} a {to}",
         "everywhere": "la serie converge para todo x",
         "outside": "f no está definida en este x"
-      }
+      },
+      "clock": "n, el orden del polinomio que se muestra"
     },
     "van-der-pol": {
       "title": "Oscilador de Van der Pol",

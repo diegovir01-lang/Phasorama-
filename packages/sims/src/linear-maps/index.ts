@@ -1,5 +1,5 @@
 import { formatFixed, type Run, type RunConfig, type SimModule } from "@phasorama/sim-core";
-import { draw } from "./draw";
+import { clock, draw } from "./draw";
 import { apply, between, measureVector, morphAt, schema, sceneFor, type MapParams, type MapScene } from "./model";
 
 export type { EigenDirection, EigenKind, MapParams, MapScene, Matrix } from "./model";
@@ -85,6 +85,7 @@ export const linearMaps: SimModule<MapParams, MapScene> = {
   },
   simulate,
   draw,
+  clock,
   /**
    * `kind`: the eigen-structure (distinct, repeated, scalar, complex); `l1`, `l2` the real eigenvalues, or `re`,
    * `im` for re ± im·i; `ax`, `ay` the image of the first start; `orientation`: kept, reversed or flat.

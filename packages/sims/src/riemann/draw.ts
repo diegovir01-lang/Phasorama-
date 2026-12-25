@@ -4,8 +4,10 @@ import {
   drawAxes,
   drawLabel,
   drawMarker,
+  formatClock,
   formatFixed,
   insetRect,
+  type ClockReading,
   type Ctx2D,
   type Rect,
   type Run,
@@ -16,6 +18,12 @@ import {
 import { evaluate, isRounding, middle, node, RULES, stageAt, TABLE_N, type RiemannParams, type RiemannScene, type Rule } from "./model";
 
 type RiemannRun = Run<RiemannParams, RiemannScene>;
+
+/** The number of strips n of the stage on show. */
+const stripsReading = (run: RiemannRun, stage: number): ClockReading => ({ symbol: "n", value: String(run.scene.stages[stage]) });
+
+/** The clock: the number of strips n on show, which doubles as the run plays, as the lessons write Sₙ. */
+export const clock = (run: RiemannRun, k: number): ClockReading => stripsReading(run, shownStage(run, k));
 
 export interface RiemannLayout {
   landscape: boolean;
@@ -378,7 +386,7 @@ function drawStripNumbers(ctx: Ctx2D, run: RiemannRun, stage: number, view: View
   const d = view.number.decimal;
   const mono = { color: theme.ink, font: `12px ${theme.fontMono}`, baseline: "top" as const };
   const muted = { ...mono, color: theme.muted };
-  drawLabel(ctx, `n = ${scene.stages[stage]}`, 16, 4, mono);
+  drawLabel(ctx, formatClock(stripsReading(run, stage)), 16, 4, mono);
   drawLabel(ctx, text(view, `rule_${scene.rule}`), 16, 18, { ...muted, font: `12px ${theme.fontSans}` });
   const right = view.width - 16;
   drawLabel(ctx, `Sₙ = ${formatFixed(scene.sums[stage]!, 5, d)}`, right, 4, { ...mono, align: "right" });

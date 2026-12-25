@@ -5,8 +5,10 @@ import {
   drawAxes,
   drawLabel,
   drawMarker,
+  formatClock,
   formatFixed,
   insetRect,
+  type ClockReading,
   type Ctx2D,
   type Rect,
   type Run,
@@ -17,6 +19,11 @@ import {
 import { apply, between, CIRCLE_POINTS, morphAt, type MapParams, type MapScene, type Matrix } from "./model";
 
 type MapRun = Run<MapParams, MapScene>;
+
+/** The clock: the morph's parameter s of M(s) = (1 − s)I + sA, from 0 to 1, as the lessons write it. */
+export function clock(run: MapRun, k: number, view: Pick<View, "number" | "text">): ClockReading {
+  return { symbol: "s", value: formatFixed(morphAt(k, run.config.frames), 2, view.number.decimal) };
+}
 
 const STRIP = 34;
 
@@ -214,7 +221,7 @@ export function draw(ctx: Ctx2D, run: MapRun, k: number, view: View, theme: Them
 
   const mono = { color: theme.ink, font: `12px ${theme.fontMono}`, baseline: "top" as const };
   const area = m[0] * m[3] - m[1] * m[2];
-  drawLabel(ctx, `s = ${formatFixed(s, 2, decimal)}`, 16, 4, mono);
+  drawLabel(ctx, formatClock(clock(run, k, view)), 16, 4, mono);
   drawLabel(ctx, `${view.text["area"] ?? "area"} = ${formatFixed(area, 2, decimal)}`, 16, 18, mono);
   const right = view.width - 16;
   drawLabel(ctx, `det A = ${formatFixed(scene.det, 2, decimal)}`, right, 4, { ...mono, align: "right" });
