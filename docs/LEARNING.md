@@ -214,4 +214,5 @@ separation, and the behaviour its lessons describe in words) `equilibria-lessons
 (its γ, F and every start a setup names, and where its balls end), `orbits-lessons.test.ts` for the orbits
 unit (its star's mass, its starts and their velocities, and the orbits its lessons describe in words) and
 `coupled-lessons.test.ts` for the coupled oscillators (their ω₀, κ, γ, F, ω and starts, "the same springs" only
-after a simulation with the same ones, and the motions its lessons describe in words).
+after a simulation with the same ones, and the motions its lessons describe in words) and `string-lessons.test.ts`
+for the string (its T, μ, c, γ, start shape, x₀ or n and height, and the bars and points its lessons say stay still).

@@ -1,0 +1,78 @@
+{/* Waves on a string, lesson 6: synthesis and final assessment (English). */}
+
+<Summary>
+
+**The unit on one page.**
+
+- A **wave** is a shape that travels while the medium only moves about where it was. On a string under tension $T$ with mass $\mu$ per meter it travels at $c = \sqrt{T/\mu}$.
+- Newton's law for each piece of string, for small slopes, is the **wave equation** $\partial^2 y/\partial t^2 = c^2\, \partial^2 y/\partial x^2$: each piece accelerates with the curvature of the string.
+- Every solution is $f(x - ct) + g(x + ct)$ (d'Alembert). Released from rest, the start splits into two copies at half height that run apart.
+- A fixed end reflects a wave upside down. With both ends fixed, the string is the start mirrored and upside down at $L/c$, and the start again at $2L/c$.
+- The **harmonics** $\sin(n\pi x/L)$ swing in place at $f_n = n c/2L$, with $n - 1$ nodes between the ends. A standing wave is two equal waves running opposite ways.
+- Every start is a sum of harmonics, its **Fourier sine series**. Each harmonic keeps its share of the energy; a pluck lacks the harmonics with a node at the plucking point.
+- A drag $-\gamma\, \partial y/\partial t$ makes every harmonic fade as $e^{-\gamma t/2}$: the shape keeps its form and the energy falls as $e^{-\gamma t}$.
+
+</Summary>
+
+<KeyEquations>
+
+The wave equation, with damping, and the wave speed:
+
+$$
+\frac{\partial^2 y}{\partial t^2} = c^2 \frac{\partial^2 y}{\partial x^2} - \gamma\, \frac{\partial y}{\partial t} , \qquad c = \sqrt{\frac{T}{\mu}} .
+$$
+
+D'Alembert's solution, and the string released from rest:
+
+$$
+\begin{gathered}
+y(x, t) = f(x - ct) + g(x + ct) , \\[4pt]
+y(x, t) = \tfrac12\, y_0(x - ct) + \tfrac12\, y_0(x + ct) .
+\end{gathered}
+$$
+
+The harmonics and their frequencies:
+
+$$
+\begin{gathered}
+\sin\frac{n\pi x}{L}\, \cos(\omega_n t) , \\[4pt]
+\omega_n = \frac{n\pi c}{L} , \qquad f_n = \frac{n\,c}{2L} .
+\end{gathered}
+$$
+
+The Fourier sine series of a start, and the energy of each harmonic:
+
+$$
+\begin{gathered}
+B_n = \frac{2}{L} \int_0^L y_0(x)\, \sin\frac{n\pi x}{L}\, dx , \\[4pt]
+E_n = \frac{\pi^2 T}{4L}\, n^2 B_n^2 .
+\end{gathered}
+$$
+
+A string plucked to a height $A$ at $x_0$:
+
+$$
+B_n = \frac{2 A L^2}{n^2 \pi^2\, x_0 (L - x_0)}\, \sin\frac{n\pi x_0}{L} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Confusing the wave speed with the speed of the string.** $c$ is how fast the shape moves along the string; each piece moves only across it, at a speed that depends on the shape's height.
+- **Forgetting the square root.** $c = \sqrt{T/\mu}$, not $T/\mu$: four times the tension only doubles the speed and the pitch.
+- **Expecting a reflection right side up.** At a fixed end the reflection is inverted; it takes two reflections to put a bump right side up again.
+- **Taking $L/c$ for the period.** After $L/c$ the string is its start mirrored and upside down; the start itself returns after $2L/c$.
+- **Expecting a bigger swing to be faster or slower.** For small slopes the frequencies do not depend on the height: twice the height swings in the same time, with four times the energy.
+- **Counting the ends as nodes of harmonic $n$ and getting $n + 1$.** Harmonic $n$ has $n$ arches and $n - 1$ nodes between the ends, plus the two fixed ends.
+- **Expecting every harmonic in every pluck.** A pluck at $x_0$ has none of the harmonics that have a node at $x_0$.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>

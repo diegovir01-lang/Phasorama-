@@ -1,0 +1,94 @@
+{/* Ondas en una cuerda, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Formas que solo oscilan">
+
+La lección 2 siguió formas que viajan. Algunas formas no parecen viajar en absoluto: toda la cuerda oscila en su lugar, cada trozo al compás, conservando su forma y cambiando solo su tamaño. Busca un movimiento así, $y(x, t) = X(x)\cos(\omega t)$, una forma fija $X$ por una sola oscilación. Llévalo a la ecuación de onda; el coseno se cancela y la forma debe cumplir
+
+$$
+X''(x) = -\frac{\omega^2}{c^2}\, X(x) , \qquad X(0) = X(L) = 0 .
+$$
+
+Las soluciones de $X'' = -k^2 X$ son senos y cosenos de $kx$, con $k = \omega/c$. El coseno vale 1 en $x = 0$, así que el extremo fijo deja solo $X = \sin(kx)$. El otro extremo exige $\sin(kL) = 0$, así que $kL$ debe ser un múltiplo entero de $\pi$: $k = n\pi/L$ con $n = 1, 2, 3, \dots$
+
+<Definition term="Armónicos">
+
+Los **armónicos** de la cuerda, o **modos normales**, son las formas $\sin(n\pi x/L)$, $n = 1, 2, 3, \dots$, cada una oscilando con su propia frecuencia angular $\omega_n = n\pi c/L$, es decir, con la frecuencia:
+
+$$
+f_n = \frac{n\,c}{2L} = n f_1 , \qquad f_1 = \frac{c}{2L} = \frac{1}{2L}\sqrt{\frac{T}{\mu}} .
+$$
+
+La primera, $f_1$, es la **fundamental**, y cada una de las demás es un múltiplo entero de ella.
+
+</Definition>
+
+<KnowledgeCheck id="string-harmonic-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Nodos y antinodos">
+
+El armónico $n$ son $n$ arcos de un seno, alternadamente hacia arriba y hacia abajo. Donde se juntan dos arcos, la cuerda nunca se mueve: esos puntos son **nodos**, y el armónico $n$ tiene $n - 1$ entre los extremos, en $x = L/n, 2L/n, \dots$ A medio camino entre dos nodos la cuerda oscila más: esos puntos son **antinodos**.
+
+<Figure id="string-modes" caption="Los cuatro primeros armónicos. Cada uno se dibuja en sus dos extremos, continuo y punteado, con puntos en los nodos, los puntos que nunca se mueven. El armónico n tiene n arcos y n − 1 nodos entre los extremos, y oscila n veces más seguido que el primero." />
+
+Los osciladores acoplados de la unidad anterior tenían dos modos normales, uno por cada masa. Una cuerda es una fila de masas tan juntas que tiene infinitos. La simulación sigue 199 puntos de la cuerda, separados 5 mm, así que contiene 199 armónicos: muchos más de los que necesita cualquier forma inicial que se le dé.
+
+<KnowledgeCheck id="string-nodes-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Una onda estacionaria son dos ondas viajeras">
+
+Un armónico también es una suma de dos ondas viajeras. Por la identidad $\sin a \cos b = \tfrac12[\sin(a - b) + \sin(a + b)]$, con $\omega_n = c\,k_n$,
+
+$$
+\begin{aligned}
+\sin(k_n x)\cos(\omega_n t) &= \tfrac12 \sin\!\big(k_n (x - ct)\big) \\
+&\quad + \tfrac12 \sin\!\big(k_n (x + ct)\big) .
+\end{aligned}
+$$
+
+Dos ondas senoidales iguales que viajan en sentidos opuestos, cada una reflejándose en los extremos y convirtiéndose en la otra, suman un patrón que se queda en su lugar: una **onda estacionaria**. Sus nodos son los puntos donde las dos siempre se cancelan.
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+<Simulation preset="fundamental" />
+
+En <Preset name="fundamental" />, $T = 1$ N y $\mu = 1$ kg/m, así que $c = 1$ m/s, sin amortiguamiento ($\gamma = 0$); la cuerda se suelta desde el reposo en el armónico $n = 1$, de $A = 5$ cm de alto. Oscila como un solo arco a $f_1 = c/2L =$ <Value of="fundamentalFrequency" /> Hz, una vez cada <Value of="fundamentalPeriod" /> s, y la simulación mide <Value of="fundamentalTimed" /> s. Solo se mueve la primera barra bajo la cuerda.
+
+Carga <Preset name="third" /> para ver el armónico 3: tres arcos, dos nodos en $x = 1/3$ y $2/3$ m, y una oscilación tres veces más rápida, cada <Value of="thirdTimed" /> s en la simulación. Solo se mueve la tercera barra. En las dos simulaciones las dos mitades viajeras punteadas se atraviesan y suman una forma que solo oscila.
+
+<KnowledgeCheck id="string-octave-predict" />
+
+</ConceptSection>
+
+<ConceptSection title="Afinar una cuerda">
+
+La fundamental $f_1 = \tfrac{1}{2L}\sqrt{T/\mu}$ dice cómo se afina todo instrumento de cuerda. Tensar una cuerda sube su tono; una cuerda más pesada, para las notas graves, tiene un tono más bajo con la misma tensión; apretar una cuerda contra un traste acorta la parte que oscila y sube el tono.
+
+<WorkedExample title="Una cuerda de acero pulsada">
+
+Toma la cuerda de acero de la lección 1, con $c \approx$ <Value of="steelSpeed" /> m/s, y deja oscilar un tramo $L = 0{,}65$ m de ella.
+
+1. La fundamental es $f_1 = c/2L =$ <Value of="steelSpeed" /> $/\,1{,}3 \approx$ <Value of="steelF1" /> Hz.
+2. Sus armónicos siguientes son $f_2 \approx$ <Value of="steelF2" /> Hz y $f_3 \approx$ <Value of="steelF3" /> Hz.
+3. Apretada en un traste a la mitad, solo oscilan $L = 0{,}325$ m, y todas las frecuencias se duplican: una octava más arriba.
+
+</WorkedExample>
+
+<KnowledgeCheck id="string-frequency-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Una cuerda sujeta por los dos extremos oscila en su lugar solo en sus armónicos, $\sin(n\pi x/L)\cos(\omega_n t)$, con $\omega_n = n\pi c/L$.
+- Sus frecuencias son múltiplos enteros de la fundamental: $f_n = n f_1$, $f_1 = c/2L = \tfrac{1}{2L}\sqrt{T/\mu}$.
+- El armónico $n$ tiene $n$ arcos y $n - 1$ nodos entre los extremos, puntos que nunca se mueven.
+- Una onda estacionaria es la suma de dos ondas senoidales iguales que viajan en sentidos opuestos.
+- Las cuerdas más tensas, más ligeras o más cortas suenan más agudo.
+
+</Summary>

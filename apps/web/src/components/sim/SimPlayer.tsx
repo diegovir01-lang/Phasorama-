@@ -24,6 +24,7 @@ const PLAYERS: Record<SimId, ComponentType<LoadedProps>> = {
   sir: dynamic(() => import("./players/sir")),
   taylor: dynamic(() => import("./players/taylor")),
   "van-der-pol": dynamic(() => import("./players/van-der-pol")),
+  "vibrating-string": dynamic(() => import("./players/vibrating-string")),
 };
 
 /** A Player for the simulation with this id, rendered on the server and loaded on the client by id. */

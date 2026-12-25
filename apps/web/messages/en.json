@@ -924,6 +924,67 @@
         "resonances": "Resonances ω₁, ω₂; mass 1 still at √(ω₀² + κ)",
         "resonancesNote": "the drive's ω = {omega} rad/s"
       }
+    },
+    "vibrating-string": {
+      "title": "A string held at both ends",
+      "describe": "A string 1 m long, held at both ends, under tension T = {tension} N with μ = {density} kg/m, so waves run along it at c = √(T/μ) = {speed} m/s, shown as the string's displacement y against the position x, with the strength of each harmonic in bars below. {shape, select, bump {It is released from rest from a bump {height} cm high centered at x₀ = {at} m: two half-size bumps run apart, flip over at the ends and come back.} pluck {It is plucked {height} cm at x₀ = {at} m and released from rest: two halves of the triangle run apart and reflect, upside down, at the ends.} other {It is released from rest in harmonic n = {n}, {height} cm high: the shape keeps its form and swings in place.}} The fundamental is f₁ = c/2L = {fundamental} Hz and the start comes back every {period} s. {damped, select, yes {The damping γ = {gamma} s⁻¹ makes the whole shape fade as e^(−γt/2).} other {There is no damping.}} The run lasts {duration} s.",
+      "params": {
+        "tension": "T, tension (N)",
+        "density": "μ, mass per unit length (kg/m)",
+        "gamma": "γ, damping rate (s⁻¹)",
+        "shape": "y₀, the starting shape",
+        "at": "x₀, center of the bump or point plucked (m)",
+        "n": "n, which harmonic",
+        "height": "A, starting height (m)"
+      },
+      "options": {
+        "shape": {
+          "bump": "A bump",
+          "pluck": "A pluck",
+          "harmonic": "One harmonic"
+        }
+      },
+      "presets": {
+        "bump": "A bump in the middle",
+        "offcenter": "A bump off center",
+        "fundamental": "The first harmonic",
+        "third": "The third harmonic",
+        "pluck": "Plucked in the middle",
+        "guitar": "Plucked near the end",
+        "damped": "Plucked near the end, damped"
+      },
+      "layers": {
+        "start": "The starting shape, dashed",
+        "halves": "The two traveling halves (without damping)",
+        "harmonics": "The harmonics' bars"
+      },
+      "canvas": {
+        "toRight": "→ moving right",
+        "toLeft": "← moving left",
+        "harmonics": "harmonics n"
+      },
+      "readout": {
+        "title": "Results: the theory beside the simulation",
+        "speed": "Wave speed c = √(T/μ)",
+        "speedNote": "a wave crosses the string, L/c, in {cross} s",
+        "fundamental": "Harmonics fₙ = nc/2L",
+        "fundamentalNote": "f₂ = {f2} Hz, f₃ = {f3} Hz; harmonic n has n arches and n − 1 still points",
+        "period": "The start comes back after 2L/c",
+        "periodHarmonic": "Harmonic n comes back after 2L/(nc)",
+        "periodHarmonicDamped": "Harmonic n comes back after 2π/√(ωₙ² − γ²/4), ωₙ = nπc/L",
+        "periodNote": "on the run, the string was closest to its start at t = {t} s",
+        "periodDampedNote": "on the run, closest to its start at t = {t} s: damping slows each harmonic a little",
+        "mirror": "At L/c the start upside down and end to end, −y₀(L − x)",
+        "mirrorNote": "on the run, closest to that shape at t = {t} s",
+        "tooShort": "the run ({duration} s) is too short to see it",
+        "shares": "The start's energy by harmonic",
+        "sharesNote": "harmonics the start lacks: n = {missing}",
+        "sharesNoteAll": "every harmonic from 1 to 10 is present",
+        "sharesNoteOne": "one harmonic holds all of it",
+        "energy": "Energy, ½T∫y₀′² dx at the start",
+        "energyNote": "on the 199 points: {start} mJ at the start, {end} mJ at the end",
+        "energyDampedNote": "on the 199 points: {start} mJ at the start, {end} mJ at the end; e^(−γt) predicts {predicted} mJ"
+      }
     }
   },
   "privacy": {

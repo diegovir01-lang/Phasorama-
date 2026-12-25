@@ -1196,6 +1196,66 @@ resonance.
 - *Oscillations and waves* gains its first open module under *Mechanical waves*; fourteen units in all.
 - Pro gains a unit; the free path is unchanged.
 
+## ADR-048 · A new unit: waves on a string, a string held at both ends (Pro, first lesson free) · accepted (your instruction) · 2026-12-25
+
+**Context.** After coupled oscillators (ADR-047) the standing instruction is to keep building the modules marked
+"coming soon", in the style of the others. *Mechanical waves* listed *Waves on a string* as planned. A string is the
+limit of many coupled oscillators: the first unit with a partial differential equation, and the place where normal
+modes, Fourier series and traveling waves meet. It reuses what the pendulum, resonance and coupled oscillators teach.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: a shape that travels (a wave as f(x − ct), the speed c = √(T/μ), a bump that splits
+  in two and comes back inverted from a fixed end); the wave equation (Newton's law for a piece of string, d'Alembert's
+  solution, the two halves of a start released from rest, fixed ends as mirrors, the start mirrored and inverted at L/c
+  and back at 2L/c); standing waves and harmonics (separation of variables, fₙ = nc/2L, nodes and antinodes, a standing
+  wave as two traveling ones, tuning); every shape is a sum of harmonics (the Fourier sine series, the pluck's
+  coefficients and the harmonics it lacks, the energy of each harmonic, damping); the laboratory (six experiments, each
+  with a prediction before the explanation); and the synthesis. It points back to coupled oscillators and resonance.
+- **Its simulation** (`packages/sims/src/vibrating-string`, version 1.0.0) follows a string of L = 1 m on 199 points
+  5 mm apart with the Störmer–Verlet method (kick, drift, kick) and the damping applied exactly as e^(−γdt/2) on the
+  velocities before and after each step. Each frame (0.02 s) takes as many equal steps as keep the Courant number
+  σ = c·dt/h at most 1; at σ = 1 and without damping the points are d'Alembert's exact solution at every step (the
+  "magic time step"), which the presets use. Controls: T, μ, γ, the start y₀ (a raised-cosine bump, a pluck or a
+  harmonic), x₀, n and A; the string always starts at rest. It draws the string with its start dashed and, without
+  damping, the two traveling halves (orange dashed to the right, magenta dotted to the left), and below it the
+  harmonics 1 to 10 as bars that swing at their own frequencies inside the most they can reach. Presets: `bump`,
+  `offcenter`, `fundamental`, `third`, `pluck`, `guitar`, `damped`. `exact` is d'Alembert's sum, plus the damped
+  harmonics' corrections when γ > 0. The readout (`StringReadout`) gives c, the harmonics' frequencies, 2L/c beside the
+  moment the run was closest to its start, L/c beside the moment it was closest to the start mirrored and inverted, the
+  start's energy by harmonic with the harmonics it lacks, and the energy on the points at the start and the end.
+- **Its references** (`science/phasorama_science/string.py`, `vibrating-string-structure.json`). SymPy proves
+  d'Alembert's solution and its halves from rest, the modes and their frequencies, the damped harmonic, the pluck's and
+  the bump's closed-form coefficients (and the bump's singular one), the energies of a pluck, a bump and a harmonic,
+  that one step at σ = 1 is exact, and the first step. NumPy and SciPy, independently: the coefficients by quadrature
+  against the closed forms, the 4000-term series against d'Alembert, and the 199-point chain integrated by DOP853 at
+  rtol = atol = 1e-12 at three times for two starts. The TypeScript tests check the runs against d'Alembert to 1e-12
+  (also at T = 4 and T = 0.25), the NumPy fixture to 1e-12 undamped and 3e-4 damped, order-2 convergence to DOP853, the
+  energy within 1e-2 without damping and falling as e^(−γt) with it, the coefficients, the shares and the timings.
+- **Its figures** (`figures/string.tsx`, numbers from `figures/string-data.ts`, the module's own exact solution, Fourier
+  coefficients and stepper): blue, the string and its harmonics' bars; orange dashed, the half moving right; magenta
+  dotted, the half moving left; ink, forces and the theory; gray, the start and guides. Eight figures: the bump at five
+  moments, the forces on a piece of string, the two halves at 0.05 s, the start continued beyond both ends as mirror
+  images, the first four harmonics with their nodes, the pluck as a sum of 1, 3 and 10 harmonics, the energy spectra of
+  two plucks, and the damped run's energy against e^(−γt). The cover is a plucked string a moment after release, its
+  two halves running apart, above its harmonics. Tests check each against the lessons: the half-height bumps and the
+  inverted bump at 1 s, the net force pointing up, the plateau where the halves overlap, the copies cancelling at both
+  ends, n − 1 nodes, B₁ and the rounded corner, 8/π² in the first harmonic and the missing ones, and the run following
+  e^(−γt) to 1%.
+- **What a lesson describes, its simulation loads.** `string-lessons.test.ts` checks that every simulation and
+  experiment names T, μ and c, γ (or "without damping"), that the string is released from rest, its height A and its
+  start (the bump or the pluck with x₀, the harmonic with n), and that the descriptions in words hold: only one bar
+  moving for a harmonic, the fifth and tenth bars still for the pluck at 0.2 m, the damped pluck keeping its
+  proportions, the middle still in harmonic 2, the fourth and eighth bars empty for a pluck at a quarter.
+- **Its laboratory equation** is the damped wave equation with T, μ and γ marked, the fixed ends, the start at rest with
+  y₀ marked, and the three starts with A, x₀ and n marked (ADR-039); the bump is written with s = x − x₀ on its own row
+  so that every row fits a phone. The clock reads t in seconds.
+
+**Consequences.**
+- *Mechanical waves* gains its second module; fifteen units in all.
+- Pro gains a unit; the free path is unchanged.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

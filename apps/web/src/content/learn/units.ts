@@ -1312,6 +1312,102 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["waves-on-a-string", "linear-maps", "van-der-pol"],
   },
+  {
+    id: "waves-on-a-string",
+    slug: { en: "waves-on-a-string", es: "ondas-en-una-cuerda" },
+    title: { en: "Waves on a string", es: "Ondas en una cuerda" },
+    summary: {
+      en: "How a shape travels along a taut string at √(T/μ), why it comes back upside down from a fixed end, which notes a string can sound, and how any pluck is a sum of them.",
+      es: "Cómo una forma viaja por una cuerda tensa a √(T/μ), por qué regresa invertida desde un extremo fijo, qué notas puede dar una cuerda y cómo cualquier pulsación es una suma de ellas.",
+    },
+    intro: {
+      en: "Pluck a guitar string and it sounds a note; pluck it nearer the bridge and the same note sounds brighter. Both facts come from one equation. This unit derives it from Newton's law applied to each piece of a taut string: each piece accelerates with how much the string bends there, and from that alone waves travel at √(T/μ). D'Alembert's solution splits any released shape into two halves that run apart and come back inverted from the fixed ends. The same equation gives the harmonics, the shapes that swing in place at whole multiples of one frequency, and Fourier's series writes every start as a sum of them, each keeping its share of the energy. A simulation follows the string on 199 points, draws the two traveling halves, and shows each harmonic as a bar that swings at its own frequency.",
+      es: "Pulsa una cuerda de guitarra y suena una nota; púlsala más cerca del puente y la misma nota suena más brillante. Los dos hechos salen de una sola ecuación. Esta unidad la deduce de la ley de Newton aplicada a cada trozo de una cuerda tensa: cada trozo acelera según cuánto se curva ahí la cuerda, y de eso solo resulta que las ondas viajan a √(T/μ). La solución de d'Alembert divide cualquier forma soltada en dos mitades que se separan y regresan invertidas desde los extremos fijos. La misma ecuación da los armónicos, las formas que oscilan en su lugar a múltiplos enteros de una frecuencia, y la serie de Fourier escribe cualquier forma inicial como una suma de ellos, cada uno con su parte de la energía. Una simulación sigue la cuerda en 199 puntos, dibuja las dos mitades viajeras y muestra cada armónico como una barra que oscila a su propia frecuencia.",
+    },
+    access: "pro",
+    sim: { id: "vibrating-string", preset: "bump", presets: ["bump", "offcenter", "fundamental", "third", "pluck", "guitar", "damped"] },
+    applications: [
+      {
+        en: "String instruments: a guitar, a violin or a piano tunes each string through f₁ = (1/2L)√(T/μ), with heavier strings for the low notes, frets that shorten the part that swings, and a tone that depends on where the string is plucked or struck.",
+        es: "Los instrumentos de cuerda: una guitarra, un violín o un piano afinan cada cuerda mediante f₁ = (1/2L)√(T/μ), con cuerdas más pesadas para las notas graves, trastes que acortan la parte que oscila y un timbre que depende de dónde se pulsa o se golpea la cuerda.",
+      },
+      {
+        en: "Cables and bridges: the same equation describes waves on power lines, guy wires and the cables of suspension bridges, whose lowest harmonics engineers keep away from the frequencies of wind and traffic.",
+        es: "Los cables y los puentes: la misma ecuación describe las ondas en los cables eléctricos, los tirantes y los cables de los puentes colgantes, cuyos armónicos más bajos los ingenieros mantienen lejos de las frecuencias del viento y del tráfico.",
+      },
+      {
+        en: "Waves everywhere: sound in a pipe, a wave on a stretched membrane and light in an optical cavity obey wave equations of the same form, with the same standing waves between two ends and the same Fourier series for any starting shape.",
+        es: "Las ondas en todas partes: el sonido en un tubo, una onda en una membrana tensa y la luz en una cavidad óptica obedecen ecuaciones de onda de la misma forma, con las mismas ondas estacionarias entre dos extremos y la misma serie de Fourier para cualquier forma inicial.",
+      },
+    ],
+    objectives: [
+      { en: "Describe a wave as a shape that travels, f(x − ct), and compute the wave speed c = √(T/μ) of a string.", es: "Describir una onda como una forma que viaja, f(x − ct), y calcular la rapidez c = √(T/μ) de las ondas en una cuerda." },
+      { en: "Derive the wave equation from Newton's law for a piece of string, and read its curvature term.", es: "Deducir la ecuación de onda a partir de la ley de Newton para un trozo de cuerda, e interpretar su término de curvatura." },
+      { en: "Use d'Alembert's solution to predict how a released shape splits, reflects inverted at fixed ends, and returns after 2L/c.", es: "Usar la solución de d'Alembert para predecir cómo se divide una forma soltada, se refleja invertida en los extremos fijos y regresa tras 2L/c." },
+      { en: "Find the harmonics of a string held at both ends, their frequencies f_n = nc/2L and their nodes, and use them to tune a string.", es: "Encontrar los armónicos de una cuerda sujeta por los dos extremos, sus frecuencias f_n = nc/2L y sus nodos, y usarlos para afinar una cuerda." },
+      { en: "Write a start as a Fourier sine series, predict which harmonics a pluck lacks and how the energy is shared, and what damping does to them.", es: "Escribir una forma inicial como serie de Fourier en senos, predecir qué armónicos le faltan a una pulsación y cómo se reparte la energía, y qué les hace el amortiguamiento." },
+    ],
+    prerequisites: {
+      units: ["coupled-oscillators-and-normal-modes"],
+      concepts: [
+        { en: "Newton's second law, and simple harmonic motion with its energy.", es: "La segunda ley de Newton, y el movimiento armónico simple con su energía." },
+        { en: "Partial derivatives and the chain rule.", es: "Las derivadas parciales y la regla de la cadena." },
+        { en: "Integrals of products of sines, for the Fourier coefficients of lesson 4.", es: "Las integrales de productos de senos, para los coeficientes de Fourier de la lección 4." },
+      ],
+    },
+    lessons: [
+      {
+        id: "rope",
+        slug: { en: "a-shape-that-travels", es: "una-forma-que-viaja" },
+        title: { en: "A shape that travels", es: "Una forma que viaja" },
+        summary: { en: "What a wave is, the wave speed √(T/μ), a bump that splits in two, and its upside-down reflection at a fixed end.", es: "Qué es una onda, la rapidez √(T/μ), un bulto que se divide en dos y su reflexión invertida en un extremo fijo." },
+        kind: "concepts",
+        minutes: 20,
+        preview: true,
+      },
+      {
+        id: "equation",
+        slug: { en: "the-wave-equation", es: "la-ecuacion-de-onda" },
+        title: { en: "The wave equation", es: "La ecuación de onda" },
+        summary: { en: "Newton's law for a piece of string, d'Alembert's solution, the two halves of a released shape, and fixed ends as mirrors.", es: "La ley de Newton para un trozo de cuerda, la solución de d'Alembert, las dos mitades de una forma soltada y los extremos fijos como espejos." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "harmonics",
+        slug: { en: "standing-waves-and-harmonics", es: "ondas-estacionarias-y-armonicos" },
+        title: { en: "Standing waves and harmonics", es: "Ondas estacionarias y armónicos" },
+        summary: { en: "Shapes that swing in place, their frequencies nc/2L, nodes and antinodes, and how a string is tuned.", es: "Formas que oscilan en su lugar, sus frecuencias nc/2L, nodos y antinodos, y cómo se afina una cuerda." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "fourier",
+        slug: { en: "every-shape-is-a-sum-of-harmonics", es: "toda-forma-es-una-suma-de-armonicos" },
+        title: { en: "Every shape is a sum of harmonics", es: "Toda forma es una suma de armónicos" },
+        summary: { en: "The Fourier sine series, the harmonics a pluck lacks, the energy each one keeps, and damping.", es: "La serie de Fourier en senos, los armónicos que le faltan a una pulsación, la energía que conserva cada uno y el amortiguamiento." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: a tighter string, a heavier one, a bigger swing, the second harmonic, a pluck at a quarter, and twice the damping.", es: "Seis experimentos: una cuerda más tensa, una más pesada, una oscilación mayor, el segundo armónico, una pulsación a un cuarto y el doble de amortiguamiento." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["coupled-oscillators-and-normal-modes", "resonance", "taylor-polynomials"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

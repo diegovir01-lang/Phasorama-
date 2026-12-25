@@ -1,0 +1,78 @@
+{/* Ondas en una cuerda, lección 6: síntesis y evaluación final (español). */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Una **onda** es una forma que viaja mientras el medio solo se mueve alrededor de donde estaba. En una cuerda con tensión $T$ y masa $\mu$ por metro viaja a $c = \sqrt{T/\mu}$.
+- La ley de Newton para cada trozo de cuerda, con pendientes pequeñas, es la **ecuación de onda** $\partial^2 y/\partial t^2 = c^2\, \partial^2 y/\partial x^2$: cada trozo acelera según la curvatura de la cuerda.
+- Toda solución es $f(x - ct) + g(x + ct)$ (d'Alembert). Soltada desde el reposo, la forma inicial se divide en dos copias a la mitad de altura que se separan.
+- Un extremo fijo refleja una onda invertida. Con los dos extremos fijos, la cuerda es la forma inicial reflejada e invertida en $L/c$, y de nuevo la forma inicial en $2L/c$.
+- Los **armónicos** $\sin(n\pi x/L)$ oscilan en su lugar a $f_n = n c/2L$, con $n - 1$ nodos entre los extremos. Una onda estacionaria son dos ondas iguales que viajan en sentidos opuestos.
+- Toda forma inicial es una suma de armónicos, su **serie de Fourier en senos**. Cada armónico conserva su parte de la energía; a una pulsación le faltan los armónicos con un nodo en el punto donde se pulsa.
+- Un arrastre $-\gamma\, \partial y/\partial t$ hace que cada armónico se desvanezca como $e^{-\gamma t/2}$: la forma conserva su aspecto y la energía cae como $e^{-\gamma t}$.
+
+</Summary>
+
+<KeyEquations>
+
+La ecuación de onda, con amortiguamiento, y la rapidez de las ondas:
+
+$$
+\frac{\partial^2 y}{\partial t^2} = c^2 \frac{\partial^2 y}{\partial x^2} - \gamma\, \frac{\partial y}{\partial t} , \qquad c = \sqrt{\frac{T}{\mu}} .
+$$
+
+La solución de d'Alembert, y la cuerda soltada desde el reposo:
+
+$$
+\begin{gathered}
+y(x, t) = f(x - ct) + g(x + ct) , \\[4pt]
+y(x, t) = \tfrac12\, y_0(x - ct) + \tfrac12\, y_0(x + ct) .
+\end{gathered}
+$$
+
+Los armónicos y sus frecuencias:
+
+$$
+\begin{gathered}
+\sin\frac{n\pi x}{L}\, \cos(\omega_n t) , \\[4pt]
+\omega_n = \frac{n\pi c}{L} , \qquad f_n = \frac{n\,c}{2L} .
+\end{gathered}
+$$
+
+La serie de Fourier en senos de una forma inicial, y la energía de cada armónico:
+
+$$
+\begin{gathered}
+B_n = \frac{2}{L} \int_0^L y_0(x)\, \sin\frac{n\pi x}{L}\, dx , \\[4pt]
+E_n = \frac{\pi^2 T}{4L}\, n^2 B_n^2 .
+\end{gathered}
+$$
+
+Una cuerda pulsada hasta una altura $A$ en $x_0$:
+
+$$
+B_n = \frac{2 A L^2}{n^2 \pi^2\, x_0 (L - x_0)}\, \sin\frac{n\pi x_0}{L} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Confundir la rapidez de la onda con la rapidez de la cuerda.** $c$ es lo rápido que se mueve la forma a lo largo de la cuerda; cada trozo solo se mueve de través, con una rapidez que depende de la altura de la forma.
+- **Olvidar la raíz cuadrada.** $c = \sqrt{T/\mu}$, no $T/\mu$: cuatro veces la tensión solo duplica la rapidez y el tono.
+- **Esperar una reflexión sin invertir.** En un extremo fijo la reflexión es invertida; hacen falta dos reflexiones para que un bulto vuelva a estar derecho.
+- **Tomar $L/c$ por el periodo.** Tras $L/c$ la cuerda es su forma inicial reflejada e invertida; la forma inicial misma regresa tras $2L/c$.
+- **Esperar que una oscilación mayor sea más rápida o más lenta.** Con pendientes pequeñas las frecuencias no dependen de la altura: el doble de altura oscila en el mismo tiempo, con cuatro veces la energía.
+- **Contar los extremos como nodos del armónico $n$ y obtener $n + 1$.** El armónico $n$ tiene $n$ arcos y $n - 1$ nodos entre los extremos, más los dos extremos fijos.
+- **Esperar todos los armónicos en toda pulsación.** A una pulsación en $x_0$ le faltan todos los armónicos que tienen un nodo en $x_0$.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, sea correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>

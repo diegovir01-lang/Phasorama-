@@ -334,6 +334,28 @@ where each mass starts, and the motions its lessons describe.
 | 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the masses, the time plot, the plane and the readout; lessons 1–4 explain them | — | not needed |
 | Unit page | — | What the unit is about | Cover: the two masses above the exchange of their swings | Cover (data) | done |
 
+## Waves on a string (done)
+
+Every figure is drawn from the unit's own model (`string-data.ts`, which calls the simulation's `exact`, `halves`,
+`coefficient`, `sceneFor` and the laboratory's own stepper). Colors, as in the simulation: blue, the string and its
+harmonics' bars; orange dashed, the half moving right; magenta dotted, the half moving left; ink, forces and the theory
+(sums of harmonics, the exponential); gray, the start and guides. Tests check each figure's numbers against the lesson;
+`string-lessons.test.ts` checks that each simulation's description names its tension, mass, damping, start shape and
+height, and the bars and points its lessons say stay still.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 A shape that travels | What you are looking at | How one bump becomes two and comes back inverted | `string-pulse`: the bump at t = 0, 0.25, 0.45, 0.75 and 1 s | Sequence (exact) | done |
+| 2 The wave equation | Newton's law for a piece of string | Why curvature makes a force | `string-element`: a piece from x to x + Δx with the two pulls T and their sum | Diagram | done |
+| 2 | The two halves on the string | What the two halves of d'Alembert's solution look like | `string-halves`: the off-center bump's halves at 0.05 s and their sum | Data (exact) | done |
+| 2 | Fixed ends and mirror images | Why a reflection is inverted | `string-images`: the start continued beyond both ends, the copies cancelling at the ends | Diagram (exact) | done |
+| 3 Standing waves and harmonics | Nodes and antinodes | What the harmonics look like | `string-modes`: harmonics 1 to 4 at both extremes, with their nodes | Diagram | done |
+| 4 Every shape is a sum of harmonics | A plucked string | How harmonics add up to a triangle | `string-pluck-sum`: the pluck at 0.2 m against 1, 3 and 10 harmonics | Comparison (exact) | done |
+| 4 | What you are looking at | Which harmonics a pluck holds | `string-spectrum`: the energy shares of the middle pluck and of the pluck at 0.2 m | Data (exact) | done |
+| 4 | Damping | That the energy falls as one exponential | `string-fade`: the damped run's energy every 0.5 s against e^(−γt) | Data (run) | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the string, the halves, the bars and the readout; lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: a plucked string's two halves running apart, above its harmonics | Cover (data) | done |
+
 No more than three paragraphs in a row without a figure, a graph, a question, an example, a simulation or an
 illustrated derivation step. A test enforces it in every unit (`learn-content.test.ts`, `proseRuns`). Display equations neither count nor break a run, and neither does the one-sentence line that
 leads into one. Reference blocks (summary, key equations, common mistakes, assumptions, how we tested) and the

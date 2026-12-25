@@ -1,0 +1,114 @@
+{/* Ondas en una cuerda, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Una suma de armónicos">
+
+La ecuación de onda es lineal, así que una suma de armónicos, cada uno oscilando con su propia frecuencia, también es una solución. Soltada desde el reposo, la cuerda es
+
+$$
+\begin{gathered}
+y(x, t) = \sum_{n=1}^{\infty} B_n \sin\frac{n\pi x}{L}\, \cos(\omega_n t) , \\
+\omega_n = \frac{n\pi c}{L} ,
+\end{gathered}
+$$
+
+y en $t = 0$ debe ser la forma inicial, $y_0(x) = \sum B_n \sin(n\pi x/L)$. Joseph Fourier afirmó en 1807 que cualquier forma razonable puede escribirse así, y la serie que lo hace lleva su nombre. Encontrar los $B_n$ se apoya en un hecho: dos armónicos distintos son **ortogonales**, la integral de su producto sobre la cuerda es cero.
+
+<Definition term="Serie de Fourier en senos">
+
+La **serie de Fourier en senos** de una forma inicial $y_0(x)$ en $0 \le x \le L$ la escribe como una suma de los armónicos de la cuerda. Multiplica $y_0$ por $\sin(n\pi x/L)$ e integra: todos los armónicos salvo el $n$-ésimo dan cero, y el $n$-ésimo da $B_n L/2$. Así:
+
+$$
+B_n = \frac{2}{L} \int_0^L y_0(x)\, \sin\frac{n\pi x}{L}\, dx .
+$$
+
+</Definition>
+
+<KnowledgeCheck id="string-series-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Una cuerda pulsada">
+
+Una cuerda pulsada en $x_0$ hasta una altura $A$ es un triángulo: sube en línea recta de 0 a $A$ en $x_0$ y baja por otra de vuelta a 0 en $L$. Su integral, hecha en dos partes, da:
+
+$$
+B_n = \frac{2 A L^2}{n^2 \pi^2\, x_0 (L - x_0)}\, \sin\frac{n\pi x_0}{L} .
+$$
+
+Los coeficientes decrecen como $1/n^2$, así que los primeros armónicos contienen casi toda la forma. El factor $\sin(n\pi x_0/L)$ se anula para todo armónico con un nodo en el punto donde se pulsa: una cuerda pulsada en el centro no tiene armónicos pares, y una pulsada a un quinto de su longitud no tiene el quinto, el décimo ni el decimoquinto.
+
+<Figure id="string-pluck-sum" caption="Una cuerda pulsada en x₀ = 0,2 m, punteada, y la suma de sus primeros armónicos: uno, tres y diez términos. Con diez la suma ya está cerca del triángulo en todas partes salvo en el vértice, que exige armónicos cada vez más altos." />
+
+</ConceptSection>
+
+<ConceptSection title="Cómo se reparte la energía">
+
+Toda la energía de una cuerda soltada está al principio en su estiramiento, $\tfrac12 T \int_0^L (\partial y/\partial x)^2\, dx$; al moverse, una parte se convierte en la energía cinética $\tfrac12 \mu \int (\partial y/\partial t)^2\, dx$. El armónico $n$ solo, oscilando con amplitud $B_n$, tiene la energía constante
+
+$$
+E_n = \frac{\pi^2 T}{4L}\, n^2 B_n^2 ,
+$$
+
+y como los armónicos son ortogonales, la energía de toda la cuerda es simplemente la suma de estas: ningún armónico le pasa nunca energía a otro. Cada uno conserva la parte que recibió de la forma inicial, como los dos modos de los osciladores acoplados.
+
+<WorkedExample title="Pulsada en el centro">
+
+Con $x_0 = L/2$, $\sin(n\pi/2)$ vale 1, 0, $-1$, 0, … así que solo aparecen armónicos impares, con $B_n = 8A/(n^2\pi^2)$.
+
+1. La energía de cada armónico impar es $E_n \propto n^2 B_n^2 \propto 1/n^2$: el tercero tiene una novena parte de la del primero, el quinto una vigésima quinta.
+2. La energía de la forma inicial es $\tfrac12 T \int (\partial y_0/\partial x)^2\, dx = 2TA^2/L$. Con $T = 1$ N y $A = 5$ cm son <Value of="pluckEnergy" /> mJ.
+3. La fracción del primer armónico es $E_1/E = 8/\pi^2 =$ <Value of="pluckShare1" />; la del tercero, <Value of="pluckShare3" />; la del quinto, <Value of="pluckShare5" />.
+
+</WorkedExample>
+
+<KnowledgeCheck id="string-energy-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+Las barras bajo la cuerda muestran sus armónicos, de $n = 1$ a 10. Cada barra sólida es cuánto de $\sin(n\pi x/L)$ contiene la cuerda en ese momento, y oscila entre $\pm|B_n|$ a su propia frecuencia; el contorno gris es $|B_n|$, lo más que puede alcanzar.
+
+<Simulation preset="guitar" />
+
+En <Preset name="guitar" />, $T = 1$ N y $\mu = 1$ kg/m, así que $c = 1$ m/s, sin amortiguamiento ($\gamma = 0$); la cuerda se pulsa $A = 5$ cm en $x_0 = 0{,}2$ m y se suelta desde el reposo. La quinta y la décima barra nunca se mueven. Los cuatro primeros armónicos tienen el <Value of="guitarShare1" />, el <Value of="guitarShare2" />, el <Value of="guitarShare3" /> y el <Value of="guitarShare4" /> de la energía, y el vértice del triángulo va y viene a lo largo de la cuerda.
+
+<Figure id="string-spectrum" caption="La fracción de la energía en cada uno de los diez primeros armónicos, para una cuerda pulsada en el centro (arriba) y en x₀ = 0,2 m (abajo). La pulsación en el centro solo tiene armónicos impares; la pulsación a un quinto de la longitud tiene todos los armónicos salvo el quinto y el décimo." />
+
+La frecuencia de cada armónico es un múltiplo entero de $f_1$, así que tras un periodo de la fundamental, $1/f_1 = 2L/c$, cada armónico ha oscilado un número entero de veces y la cuerda está de nuevo en su forma inicial: los mismos <Value of="guitarPeriod" /> s que la lección 2 encontró con imágenes espejo, medidos aquí como <Value of="guitarTimed" /> s.
+
+<KnowledgeCheck id="string-missing-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Amortiguamiento">
+
+Una cuerda real pierde energía en el aire y en sus propios soportes. El modelo más sencillo añade un arrastre sobre cada trozo, proporcional a su velocidad:
+
+$$
+\frac{\partial^2 y}{\partial t^2} = c^2 \frac{\partial^2 y}{\partial x^2} - \gamma\, \frac{\partial y}{\partial t} .
+$$
+
+Cada armónico es entonces un oscilador amortiguado, el de la unidad de resonancia: se desvanece como $e^{-\gamma t/2}$ mientras oscila a $\sqrt{\omega_n^2 - \gamma^2/4}$, un poco más despacio que $\omega_n$. Como todos los armónicos se desvanecen al mismo ritmo, toda la forma se desvanece sin cambiar, y su energía, que va como el cuadrado de su tamaño, cae como $e^{-\gamma t}$.
+
+<Simulation preset="damped" />
+
+En <Preset name="damped" />, $T = 1$ N y $\mu = 1$ kg/m, así que $c = 1$ m/s, con amortiguamiento $\gamma = 0{,}4$ s⁻¹; la cuerda se pulsa $A = 5$ cm en $x_0 = 0{,}2$ m y se suelta desde el reposo, la misma pulsación de antes. Tras 10 s, $e^{-\gamma t} = e^{-4}$ predice que queda el <Value of="dampedPredicted" /> de la energía; la simulación conserva el <Value of="dampedLeft" />.
+
+<Figure id="string-fade" caption="La energía de la pulsación amortiguada en la simulación, como puntos, frente a e^(−γt), la curva continua, durante 10 s. Todos los armónicos se desvanecen al mismo ritmo, así que la energía cae como una sola exponencial." />
+
+El arrastre de este modelo es el mismo para todos los armónicos. En muchas cuerdas reales las pérdidas crecen con la frecuencia, así que los armónicos altos se apagan primero y una nota pulsada suena más suave mientras se desvanece.
+
+<KnowledgeCheck id="string-damping-predict" />
+
+</ConceptSection>
+
+<Summary>
+
+- Toda forma inicial es una suma de armónicos, su serie de Fourier en senos, con $B_n = \tfrac{2}{L}\int_0^L y_0(x)\sin(n\pi x/L)\,dx$, y cada armónico oscila con su propia $\omega_n$.
+- Una pulsación en $x_0$ tiene $B_n \propto \sin(n\pi x_0/L)/n^2$: ningún armónico con un nodo en el punto donde se pulsa.
+- El armónico $n$ tiene la energía $E_n = \pi^2 T n^2 B_n^2/(4L)$, constante sin amortiguamiento; la energía de la forma inicial es su suma.
+- Como todas las frecuencias son múltiplos de $f_1$, toda forma regresa tras $2L/c$.
+- Con amortiguamiento $\gamma$, cada armónico se desvanece como $e^{-\gamma t/2}$, así que la forma conserva su aspecto y la energía cae como $e^{-\gamma t}$.
+
+</Summary>

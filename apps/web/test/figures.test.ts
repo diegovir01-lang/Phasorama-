@@ -93,6 +93,24 @@ import {
   wellBottom,
 } from "../src/components/learn/figures/orbit-data";
 import { DRIVEN, energiesOf, envelopes, EXCHANGE, modeFrequencies, motion as coupledMotion, preset as coupledPreset, startOf, steadyAt } from "../src/components/learn/figures/coupled-data";
+import { exact as stringExact, startShape as stringStart } from "@phasorama/sims/vibrating-string";
+import {
+  BUMP as STRING_BUMP,
+  DAMPED as STRING_DAMPED,
+  energyLeft,
+  GUITAR as STRING_GUITAR,
+  halvesAt,
+  HALVES_TIME,
+  IMAGES_TIME,
+  mode as stringMode,
+  OFFCENTER as STRING_OFFCENTER,
+  partialSum,
+  PLUCK as STRING_PLUCK,
+  preset as stringPreset,
+  PULSE_TIMES,
+  sharesOf,
+  stringAt,
+} from "../src/components/learn/figures/string-data";
 import { LN_TARGET, UNIT_VALUES, wellRun as wellModuleRun } from "../src/content/learn/values";
 import { LOCALES } from "../src/lib/learn/model";
 
@@ -1356,5 +1374,124 @@ describe("coupled-oscillator figures agree with the lessons' equations", () => {
   it("cover: the exchange it draws is the lessons' preset", () => {
     expect(EXCHANGE).toEqual(coupledPreset("exchange"));
     expect(env(n.exchangeTransfer!)[0]).toBeLessThan(0.01);
+  });
+});
+
+describe("waves-on-a-string figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES["waves-on-a-string"]!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["waves-on-a-string"]!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+  const both = (id: string, en: string, es: string) => {
+    expect(label(id, "en")).toContain(en);
+    expect(label(id, "es")).toContain(es);
+  };
+  const peak = (pts: readonly (readonly [number, number])[]) => pts.reduce((a, b) => (Math.abs(b[1]) > Math.abs(a[1]) ? b : a));
+  const xs = Array.from({ length: 201 }, (_, i) => i / 200);
+
+  it("string-pulse: half-height bumps at 0.25 and 0.75 m at t = 0.25 s, and the whole bump upside down at 1 s", () => {
+    expect([...PULSE_TIMES]).toEqual([0, 0.25, 0.45, 0.75, 1]);
+    const quarter = stringAt(STRING_BUMP, 0.25);
+    expect(Math.max(...quarter.map(([, y]) => y))).toBeCloseTo(STRING_BUMP.height / 2, 12);
+    for (const x of [0.25, 0.75]) expect(stringExact(STRING_BUMP, x, 0.25)).toBeCloseTo(STRING_BUMP.height / 2, 12);
+    for (const x of xs) {
+      expect(stringExact(STRING_BUMP, x, 1)).toBeCloseTo(-stringStart(STRING_BUMP, x), 12);
+      expect(stringExact(STRING_BUMP, x, 0.75)).toBeCloseTo(-stringExact(STRING_BUMP, x, 0.25), 12);
+    }
+    expect(n.bumpMeet).toBe(1);
+    both("string-pulse", "t = 0.45 s", "t = 0,45 s");
+    both("string-pulse", "0.25 and 0.75 m", "0,25 y 0,75 m");
+  });
+
+  it("string-element: the pulls at the two ends add up to a force that points almost straight up", () => {
+    const html = renderToStaticMarkup(createElement(FIGURES["string-element"], { locale: "en", numbers: {} }));
+    expect(html.match(/<polygon/g)!.length).toBe(3);
+    // The drawn string y = 0.4x² between x = −0.4375 and 0.75: slopes −0.35 and 0.6.
+    const pull = (s: number, side: number) => [side / Math.hypot(1, s), (side * s) / Math.hypot(1, s)];
+    const [a, b] = [pull(-0.35, -1), pull(0.6, 1)];
+    const net = [a[0]! + b[0]!, a[1]! + b[1]!];
+    expect(net[1]).toBeGreaterThan(0.8);
+    expect(Math.abs(net[0]!)).toBeLessThan(0.15 * net[1]!);
+  });
+
+  it("string-halves: the string is the sum of the two halves, flat at half the height where they overlap", () => {
+    const [right, left] = halvesAt(STRING_OFFCENTER, HALVES_TIME);
+    const string = stringAt(STRING_OFFCENTER, HALVES_TIME, 600);
+    string.forEach(([, y], i) => expect(y).toBeCloseTo(right[i]![1] + left[i]![1], 14));
+    expect(peak(right)[0]).toBeCloseTo(0.35, 2);
+    expect(peak(left)[0]).toBeCloseTo(0.25, 2);
+    for (let x = 0.25; x <= 0.35 + 1e-9; x += 0.01) expect(stringExact(STRING_OFFCENTER, x, HALVES_TIME)).toBeCloseTo(STRING_OFFCENTER.height / 2, 12);
+    both("string-halves", "flat at 2.5 cm from 0.25 to 0.35 m", "plana a 2,5 cm entre 0,25 y 0,35 m");
+  });
+
+  it("string-images: the continued copies cancel at both ends at every moment, and their ghosts sit where the label says", () => {
+    for (const t of [0.05, 0.25, 0.6, 1.3]) {
+      const [right, left] = halvesAt(STRING_OFFCENTER, t, 0, 1, 10);
+      expect(right[0]![1] + left[0]![1]).toBeCloseTo(0, 14);
+      expect(right[10]![1] + left[10]![1]).toBeCloseTo(0, 14);
+    }
+    const [right, left] = halvesAt(STRING_OFFCENTER, IMAGES_TIME, -1, 2, 3000);
+    const extreme = (pts: typeof right, a: number, b: number) => peak(pts.filter(([x]) => x >= a && x <= b));
+    expect(extreme(right, 0.3, 0.8)).toEqual([expect.closeTo(0.55, 3), expect.closeTo(0.025, 6)]);
+    expect(extreme(right, -0.3, 0.1)).toEqual([expect.closeTo(-0.05, 3), expect.closeTo(-0.025, 6)]);
+    expect(extreme(right, 1.7, 2)).toEqual([expect.closeTo(1.95, 3), expect.closeTo(-0.025, 6)]);
+    expect(extreme(left, -0.1, 0.2)[0]).toBeCloseTo(0.05, 3);
+    expect(extreme(left, -0.8, -0.3)).toEqual([expect.closeTo(-0.55, 3), expect.closeTo(-0.025, 6)]);
+    expect(extreme(left, 1.2, 1.7)).toEqual([expect.closeTo(1.45, 3), expect.closeTo(-0.025, 6)]);
+    both("string-images", "t = 0.25 s", "t = 0,25 s");
+    both("string-images", "−0.05 m and 1.95 m", "−0,05 m y 1,95 m");
+  });
+
+  it("string-modes: harmonic n has n − 1 nodes between the ends", () => {
+    for (const k of [1, 2, 3, 4]) {
+      for (let j = 0; j <= k; j++) expect(stringMode(k, j / k)).toBeCloseTo(0, 12);
+      let changes = 0;
+      for (let i = 1; i < xs.length - 1; i++) if (Math.sign(stringMode(k, xs[i]! + 0.0025)) !== Math.sign(stringMode(k, xs[i - 1]! + 0.0025))) changes++;
+      expect(changes).toBe(k - 1);
+    }
+  });
+
+  it("string-pluck-sum: one harmonic is an arch of height B₁, ten round the corner, and the series converges to the pluck", () => {
+    expect(STRING_GUITAR).toEqual(stringPreset("guitar"));
+    expect(100 * partialSum(STRING_GUITAR, 1, 0.5)).toBeCloseTo(3.72, 2);
+    expect(100 * partialSum(STRING_GUITAR, 10, 0.2)).toBeCloseTo(4.69, 2);
+    for (const x of xs) expect(partialSum(STRING_GUITAR, 2000, x)).toBeCloseTo(stringStart(STRING_GUITAR, x), 4);
+    both("string-pluck-sum", "3.7 cm", "3,7 cm");
+    both("string-pluck-sum", "4.7 cm", "4,7 cm");
+  });
+
+  it("string-spectrum: the middle pluck holds 8/π² in the first harmonic and none in the even ones; the pluck at 0.2 m none in the 5th and 10th", () => {
+    const middle = sharesOf(STRING_PLUCK);
+    const guitar = sharesOf(STRING_GUITAR);
+    expect(middle[0]).toBeCloseTo((100 * 8) / Math.PI ** 2, 10);
+    expect(middle[0]).toBeCloseTo(n.pluckShare1!, 10);
+    expect(guitar[0]).toBeCloseTo(n.guitarShare1!, 10);
+    for (const i of [1, 3, 5, 7, 9]) expect(middle[i]).toBeLessThan(1e-20);
+    for (const i of [4, 9]) expect(guitar[i]).toBeLessThan(1e-20);
+    for (const s of [middle, guitar]) {
+      const sum = s.reduce((a, b) => a + b, 0);
+      expect(sum).toBeGreaterThan(93);
+      expect(sum).toBeLessThan(100);
+    }
+    const en = label("string-spectrum", "en");
+    for (const i of [2, 4, 6, 8]) expect(en).toContain(`${middle[i]!.toFixed(1)}%`);
+    for (const i of [0, 1, 2, 3, 5, 6, 7, 8]) expect(en).toContain(`${guitar[i]!.toFixed(1)}%`);
+    expect(label("string-spectrum", "es")).toContain("43,8 %");
+  });
+
+  it("string-fade: the laboratory's run follows e^(−γt), and ends with the share the lesson prints", () => {
+    const dots = energyLeft(STRING_DAMPED, 10, 0.5);
+    expect(dots).toHaveLength(21);
+    for (const [t, e] of dots) expect(Math.abs(e / Math.exp(-STRING_DAMPED.gamma * t) - 1)).toBeLessThan(0.01);
+    expect(100 * dots[20]![1]).toBeCloseTo(n.dampedLeft!, 9);
+    for (const [t, v] of [
+      [2, 0.45],
+      [5, 0.14],
+      [10, 0.018],
+    ] as const) {
+      expect(Math.exp(-STRING_DAMPED.gamma * t).toFixed(t === 10 ? 3 : 2)).toBe(v.toString());
+      both("string-fade", `${v} at ${t} s`, `${String(v).replace(".", ",")} en ${t} s`);
+    }
   });
 });

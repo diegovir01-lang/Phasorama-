@@ -65,6 +65,13 @@ import {
 } from "@phasorama/sims";
 import { RIEMANN_DEFS, riemannLeadingError, riemannMeasuredOrder, riemannSum, type RiemannFunction, type RiemannRule } from "@phasorama/sims";
 import {
+  stringEnergies,
+  stringStartEnergy,
+  stringTiming,
+  vibratingString,
+  type StringParams,
+} from "@phasorama/sims";
+import {
   LOGISTIC_DOUBLINGS,
   LOGISTIC_ONSET_3,
   logisticAccumulation,
@@ -2475,6 +2482,150 @@ function coupledValues(decimal: "." | ","): UnitValues {
   return values;
 }
 
+/** A run of the string laboratory: a preset, with parameters changed as an experiment asks. */
+export function stringRun(preset: string, params: Partial<StringParams> = {}) {
+  const p = vibratingString.presets[preset]!;
+  const config = parseRunConfig(vibratingString, {
+    simId: vibratingString.id,
+    simVersion: vibratingString.version,
+    seed: 0,
+    ...p,
+    params: { ...vibratingString.defaults, ...p.params, ...params },
+  });
+  return vibratingString.simulate(config);
+}
+
+/**
+ * The waves-on-a-string unit's numbers, from the module the laboratory runs: the presets' speeds, frequencies and
+ * times, each measured on its run as the results table measures it, the harmonics' shares of the energy, the
+ * laboratory's variations, and the checks' answers. Times and frequencies print with two decimals, shares in percent.
+ */
+const stringCache = new Map<string, UnitValues>();
+function stringValues(decimal: "." | ","): UnitValues {
+  const cached = stringCache.get(decimal);
+  if (cached) return cached;
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const run = stringRun;
+  type R = ReturnType<typeof run>;
+  const P = (preset: string, params: Partial<StringParams> = {}): StringParams => ({ ...vibratingString.defaults, ...vibratingString.presets[preset]!.params, ...params });
+  const at = (r: R, k: number) => r.timeline[0]!.subarray(k * r.dim, (k + 1) * r.dim);
+  /** The share of the energy the points still hold at the end of the run. */
+  const left = (r: R) => stringEnergies(r.config.params, at(r, r.config.frames)).total / stringEnergies(r.config.params, at(r, 0)).total;
+  const timed = (r: R) => stringTiming(r).period;
+  const duration = (r: R) => r.config.frames * r.config.dt * r.config.substeps;
+  const steel = Math.sqrt(72 / 5e-4);
+
+  const bump = run("bump");
+  const offcenter = run("offcenter");
+  const fundamental = run("fundamental");
+  const third = run("third");
+  const pluck = run("pluck");
+  const guitar = run("guitar");
+  const damped = run("damped");
+  const tight = run("bump", { tension: 4 });
+  const heavy = run("pluck", { density: 4 });
+  const tall = run("fundamental", { height: 0.1 });
+  const second = run("fundamental", { n: 2 });
+  const quarter = run("guitar", { at: 0.25 });
+  const double = run("damped", { gamma: 0.8 });
+  const c = (r: R) => r.scene.speed;
+
+  const numbers: Record<string, number> = {
+    // Lesson 1: a wave on a string.
+    steelSpeed: steel,
+    steelCross: (1000 * 0.65) / steel,
+    bumpHalf: (100 * P("bump").height) / 2,
+    bumpReach: P("bump").at / c(bump),
+    bumpMeet: 1 / c(bump),
+    bumpBack: bump.scene.period,
+    speedCheck: Math.sqrt(9 / 0.04),
+    speedCheckNoRoot: 9 / 0.04,
+    speedCheckFlipped: Math.sqrt(0.04 / 9),
+    // Lesson 2: the wave equation.
+    offLeft: P("offcenter").at / c(offcenter),
+    offRight: (1 - P("offcenter").at) / c(offcenter),
+    offMirror: stringTiming(offcenter).mirror,
+    returnCheck: (2 * 0.8) / 40,
+    returnCheckMirror: 0.8 / 40,
+    returnCheckHalf: 0.8 / (2 * 40),
+    // Lesson 3: standing waves and harmonics.
+    fundamentalFrequency: fundamental.scene.fundamental,
+    fundamentalPeriod: fundamental.scene.period,
+    fundamentalTimed: timed(fundamental),
+    thirdTimed: timed(third),
+    steelF1: steel / (2 * 0.65),
+    steelF2: (2 * steel) / (2 * 0.65),
+    steelF3: (3 * steel) / (2 * 0.65),
+    frequencyCheck: (3 * 200) / (2 * 0.5),
+    frequencyCheckFundamental: 200 / (2 * 0.5),
+    frequencyCheckNoTwo: (3 * 200) / 0.5,
+    // Lesson 4: every shape is a sum of harmonics.
+    pluckEnergy: 1000 * stringStartEnergy(P("pluck")),
+    pluckShare1: pluck.scene.shares[0]!,
+    pluckShare3: pluck.scene.shares[2]!,
+    pluckShare5: pluck.scene.shares[4]!,
+    guitarShare1: guitar.scene.shares[0]!,
+    guitarShare2: guitar.scene.shares[1]!,
+    guitarShare3: guitar.scene.shares[2]!,
+    guitarShare4: guitar.scene.shares[3]!,
+    guitarPeriod: guitar.scene.period,
+    guitarTimed: timed(guitar),
+    energyCheck: (4 * (Math.sin(Math.PI / 2) / 4) ** 2) / Math.sin(Math.PI / 4) ** 2,
+    energyCheckAmplitude: Math.sin(Math.PI / 2) / 4 / Math.sin(Math.PI / 4),
+    energyCheckSquare: (Math.sin(Math.PI / 2) / 4 / Math.sin(Math.PI / 4)) ** 2,
+    dampedPredicted: Math.exp(-P("damped").gamma * duration(damped)),
+    dampedLeft: left(damped),
+    // Lesson 5: the laboratory.
+    bumpTimed: timed(bump),
+    tightSpeed: c(tight),
+    tightReach: P("bump").at / c(tight),
+    tightTimed: timed(tight),
+    pluckF1: pluck.scene.fundamental,
+    pluckTimed: timed(pluck),
+    heavySpeed: c(heavy),
+    heavyF1: heavy.scene.fundamental,
+    heavyTimed: timed(heavy),
+    fundamentalEnergy: 1000 * stringStartEnergy(P("fundamental")),
+    tallTimed: timed(tall),
+    tallEnergy: 1000 * stringStartEnergy(P("fundamental", { height: 0.1 })),
+    secondTimed: timed(second),
+    quarterShare1: quarter.scene.shares[0]!,
+    quarterShare2: quarter.scene.shares[1]!,
+    quarterShare3: quarter.scene.shares[2]!,
+    dampedTimed: timed(damped),
+    doubleLeft: left(double),
+    doublePredicted: Math.exp(-0.8 * duration(double)),
+    // Lesson 6: the final assessment.
+    finalSpeed: Math.sqrt(50 / 0.02),
+    finalSpeedNoRoot: 50 / 0.02,
+    finalSpeedFlipped: Math.sqrt(0.02 / 50),
+    finalFrequency: (2 * Math.sqrt(50 / 0.02)) / (2 * 0.6),
+    finalFrequencyFirst: Math.sqrt(50 / 0.02) / (2 * 0.6),
+    finalFrequencyNoTwo: (2 * Math.sqrt(50 / 0.02)) / 0.6,
+    finalTuning: (330 / 220) ** 2,
+    finalTuningLinear: 330 / 220,
+    finalTuningRoot: Math.sqrt(330 / 220),
+  };
+  const SHARES = new Set(["pluckShare1", "pluckShare3", "pluckShare5", "guitarShare1", "guitarShare2", "guitarShare3", "guitarShare4", "dampedPredicted", "dampedLeft", "quarterShare1", "quarterShare2", "quarterShare3", "doubleLeft", "doublePredicted"]);
+  const DIGITS: Record<string, number> = {
+    steelSpeed: 0, steelCross: 1, bumpHalf: 1, speedCheck: 0, speedCheckNoRoot: 0, speedCheckFlipped: 3,
+    steelF1: 0, steelF2: 0, steelF3: 0, frequencyCheck: 0, frequencyCheckFundamental: 0, frequencyCheckNoTwo: 0,
+    energyCheck: 2, energyCheckAmplitude: 2, energyCheckSquare: 3, finalSpeed: 0, finalSpeedNoRoot: 0, finalSpeedFlipped: 2,
+    finalFrequency: 1, finalFrequencyFirst: 1, finalFrequencyNoTwo: 1, finalTuning: 2, finalTuningLinear: 2, finalTuningRoot: 2,
+    doubleLeft: 3, doublePredicted: 3, dampedLeft: 1, dampedPredicted: 1,
+  };
+  // A space before % in Spanish, none in English.
+  const pct = (x: number, digits: number) => `${f(100 * x, digits)}${decimal === "," ? `${NBSP}%` : "%"}`;
+  const text = Object.fromEntries(
+    Object.entries(numbers).map(([name, x]) => [name, SHARES.has(name) ? pct(x, DIGITS[name] ?? 1) : (x < 0 ? "−" : "") + f(Math.abs(x), DIGITS[name] ?? 2)]),
+  );
+  // Shares are graded in percent, as their text reads.
+  for (const name of SHARES) numbers[name] = 100 * numbers[name]!;
+  const values = { text, numbers };
+  stringCache.set(decimal, values);
+  return values;
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -2491,4 +2642,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "equilibria-and-linearization": wellValues,
   "orbits-and-keplers-laws": orbitValues,
   "coupled-oscillators-and-normal-modes": coupledValues,
+  "waves-on-a-string": stringValues,
 };

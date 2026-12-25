@@ -107,7 +107,7 @@ export const CATALOG: readonly DisciplineDef[] = [
             title: { en: "Mechanical waves", es: "Ondas mecánicas" },
             units: [
               { unit: "coupled-oscillators-and-normal-modes" },
-              { id: "waves-on-a-string", title: { en: "Waves on a string", es: "Ondas en una cuerda" }, status: "planned" },
+              { unit: "waves-on-a-string" },
             ],
           },
         ],

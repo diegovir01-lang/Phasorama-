@@ -1,0 +1,113 @@
+{/* Waves on a string, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The top panel shows a string 1 m long held at both ends: its displacement $y$ against the position $x$, in blue, with the start dashed in gray and, without damping, the two traveling halves of lesson 2, orange moving right and magenta moving left. The bars below are the harmonics $n = 1$ to 10 of lessons 3 and 4: each solid bar is how much of that harmonic the string holds at the moment, inside a gray outline of the most it can reach. The controls set the tension $T$, the mass per length $\mu$, the damping $\gamma$, the starting shape $y_0$ (a bump, a pluck or one harmonic), where the bump is centered or the string is plucked, $x_0$, which harmonic, $n$, and the height $A$; the string always starts at rest. The counter beside the play button reads the time $t$ in seconds.
+
+Under the controls, the **results** table puts the theory of lessons 1 to 4 beside the run: the wave speed $c = \sqrt{T/\mu}$; the harmonics' frequencies $f_n = nc/2L$; the time $2L/c$ for the start to come back beside the moment the run was closest to it; for a bump or a pluck, the time $L/c$ at which the string is the start mirrored and upside down, also measured; the start's energy by harmonic, with the harmonics it lacks; and the energy at the start and at the end of the run.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="A tighter string" preset="bump">
+
+$T = 1$ N and $\mu = 1$ kg/m, so $c = 1$ m/s, without damping ($\gamma = 0$); the string is released from rest from a bump $A = 5$ cm high centered at $x_0 = 0.5$ m. The bump is back after <Value of="bumpBack" /> s. You will then make the tension four times as large. Predict first.
+
+<KnowledgeCheck id="lab-string-tension" />
+
+<Reveal after="lab-string-tension">
+
+- **Observe.** The two halves reach the ends at <Value of="bumpReach" /> s, meet upside down in the middle at <Value of="bumpMeet" /> s, and the table finds the start back at <Value of="bumpTimed" /> s.
+- **Then.** Set $T$ to 4 N: the table reads $c =$ <Value of="tightSpeed" /> m/s, the halves reach the ends at <Value of="tightReach" /> s, and the start is back at <Value of="tightTimed" /> s.
+- **Explain.** The speed goes as the square root of the tension, so four times the tension doubles $c$ and halves every time on the string, $L/c$ and $2L/c$ alike.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="A heavier string" preset="pluck">
+
+$T = 1$ N and $\mu = 1$ kg/m, so $c = 1$ m/s, without damping ($\gamma = 0$); the string is plucked $A = 5$ cm at $x_0 = 0.5$ m and released from rest. Its fundamental is <Value of="pluckF1" /> Hz. You will then make the string four times as heavy, keeping the tension. Predict first.
+
+<KnowledgeCheck id="lab-string-density" />
+
+<Reveal after="lab-string-density">
+
+- **Observe.** Only the odd bars move. The triangle flattens, turns upside down at 1 s and is back at <Value of="pluckTimed" /> s.
+- **Then.** Set $\mu$ to 4 kg/m: $c =$ <Value of="heavySpeed" /> m/s and $f_1 =$ <Value of="heavyF1" /> Hz, half as much; the start is back at <Value of="heavyTimed" /> s, and the shares of the harmonics do not change.
+- **Explain.** $c = \sqrt{T/\mu}$, so four times the mass halves the speed and every frequency. The shape of the start alone sets the $B_n$, so the shares stay the same.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="A bigger swing" preset="fundamental">
+
+$T = 1$ N and $\mu = 1$ kg/m, so $c = 1$ m/s, without damping ($\gamma = 0$); the string is released from rest in harmonic $n = 1$, $A = 5$ cm high, with an energy of <Value of="fundamentalEnergy" /> mJ. You will then double the height. Predict first.
+
+<KnowledgeCheck id="lab-string-height" />
+
+<Reveal after="lab-string-height">
+
+- **Observe.** The arch swings once every <Value of="fundamentalTimed" /> s, as the table measures.
+- **Then.** Set $A$ to 0.1 m: the swing still takes <Value of="tallTimed" /> s, and the energy is <Value of="tallEnergy" /> mJ, four times as much.
+- **Explain.** The wave equation is linear: twice the start gives twice the motion, at the same frequencies. The energy goes as the square of the size, $E_n \propto B_n^2$. That holds while the slopes stay small, which is what the derivation assumed.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="The second harmonic" preset="fundamental">
+
+$T = 1$ N and $\mu = 1$ kg/m, so $c = 1$ m/s, without damping ($\gamma = 0$); the string is released from rest in harmonic $n = 1$, $A = 5$ cm high, swinging once every <Value of="fundamentalTimed" /> s. You will then start it in harmonic 2 instead. Predict first.
+
+<KnowledgeCheck id="lab-string-second" />
+
+<Reveal after="lab-string-second">
+
+- **Observe.** One arch swings up and down, and only the first bar moves.
+- **Then.** Set $n$ to 2: two arches swing in opposition, the middle of the string stays still, only the second bar moves, and each swing takes <Value of="secondTimed" /> s.
+- **Explain.** Harmonic 2 has $f_2 = 2f_1$ and one node, at $x = L/2$. The traveling halves still run through each other, but always cancel in the middle.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Plucked at a quarter" preset="guitar">
+
+$T = 1$ N and $\mu = 1$ kg/m, so $c = 1$ m/s, without damping ($\gamma = 0$); the string is plucked $A = 5$ cm at $x_0 = 0.2$ m and released from rest, and lacks its fifth and tenth harmonics. You will then pluck it at a quarter of its length. Predict first.
+
+<KnowledgeCheck id="lab-string-quarter" />
+
+<Reveal after="lab-string-quarter">
+
+- **Observe.** The fifth and tenth bars stay empty, and the table lists them as missing.
+- **Then.** Set $x_0$ to 0.25 m: now the fourth and eighth bars stay empty. The first three harmonics hold <Value of="quarterShare1" />, <Value of="quarterShare2" /> and <Value of="quarterShare3" /> of the energy.
+- **Explain.** $B_n \propto \sin(n\pi x_0/L)$ vanishes when $x_0$ is a node of harmonic $n$: at $L/4$, harmonics 4, 8, 12 and so on. The closer to the end the pluck, the more of its energy goes to high harmonics, which is why a guitar played near the bridge sounds brighter.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Twice the damping" preset="damped">
+
+$T = 1$ N and $\mu = 1$ kg/m, so $c = 1$ m/s, with damping $\gamma = 0.4$ s⁻¹; the string is plucked $A = 5$ cm at $x_0 = 0.2$ m and released from rest. After 10 s it keeps <Value of="dampedLeft" /> of its energy. You will then double the damping. Predict first.
+
+<KnowledgeCheck id="lab-string-damping" />
+
+<Reveal after="lab-string-damping">
+
+- **Observe.** The pluck fades without changing its shape, and still comes back near its start at <Value of="dampedTimed" /> s.
+- **Then.** Set $\gamma$ to 0.8 s⁻¹: after 10 s only <Value of="doubleLeft" /> of the energy is left, against <Value of="doublePredicted" /> from $e^{-\gamma t}$.
+- **Explain.** The energy falls as $e^{-\gamma t}$, so doubling $\gamma$ squares the fraction left: $(e^{-4})^2 = e^{-8}$. The share of each harmonic stays as it was, because each fades at the same rate.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

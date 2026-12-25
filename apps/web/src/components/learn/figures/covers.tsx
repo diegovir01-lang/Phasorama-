@@ -15,6 +15,7 @@ import { TaylorCoverDrawing } from "./taylor";
 import { VdpCoverDrawing } from "./vdp";
 import { WellCoverDrawing } from "./well";
 import { EARTH, portrait } from "./pendulum-data";
+import { StringCoverDrawing } from "./string";
 
 /**
  * Unit covers (ADR-033): the one picture a unit builds up to, computed from the unit's own model and shown on its
@@ -82,6 +83,10 @@ const TEXT = {
       label: "Above, two blocks between two walls, blue on the left and orange on the right, each held by its own spring and joined to the other by a magenta spring. Below, two traces against time: the swing of the blue block starts large and shrinks to nothing halfway across, inside a dashed envelope, while the swing of the orange block, below it, grows from nothing to full size at the same moment and then shrinks again as the blue one returns.",
       caption: "Two masses joined by a spring, and a swing that passes from one to the other and back while the total energy stays the same. By the end of the unit you can say why it happens, how long it takes, which starts never exchange anything, and at what frequency a push on one mass leaves it perfectly still.",
     },
+    "waves-on-a-string": {
+      label: "A string held at both ends, drawn in blue, a moment after being plucked near its left end: a dashed gray triangle marks the plucked shape it started from, and two copies of half its size, dashed orange and dotted magenta, run apart along the string and add up to the blue curve. Below, ten blue bars, one for each harmonic, fall from left to right, with the fifth and the tenth empty.",
+      caption: "A plucked string is two waves running apart and, at the same time, a sum of harmonics, each with its own note. By the end of the unit you can say how fast the waves travel, which notes the string can sound, and which of them a pluck leaves out.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -142,6 +147,10 @@ const TEXT = {
     "coupled-oscillators-and-normal-modes": {
       label: "Arriba, dos bloques entre dos paredes, azul a la izquierda y naranja a la derecha, cada uno sujeto por su propio resorte y unido al otro por un resorte magenta. Abajo, dos trazos en función del tiempo: la oscilación del bloque azul empieza grande y se reduce a nada a mitad de camino, dentro de una envolvente a trazos, mientras la oscilación del bloque naranja, debajo, crece de nada a su tamaño completo en el mismo instante y luego vuelve a reducirse cuando regresa la azul.",
       caption: "Dos masas unidas por un resorte, y una oscilación que pasa de una a otra y regresa mientras la energía total se mantiene. Al final de la unidad sabrás decir por qué ocurre, cuánto tarda, qué inicios nunca intercambian nada y a qué frecuencia un empuje sobre una masa la deja perfectamente quieta.",
+    },
+    "waves-on-a-string": {
+      label: "Una cuerda sujeta por los dos extremos, dibujada en azul, un momento después de pulsarla cerca de su extremo izquierdo: un triángulo gris a trazos marca la forma pulsada de la que partió, y dos copias de la mitad de su tamaño, naranja a trazos y magenta punteada, se separan a lo largo de la cuerda y suman la curva azul. Abajo, diez barras azules, una por cada armónico, bajan de izquierda a derecha, con la quinta y la décima vacías.",
+      caption: "Una cuerda pulsada son dos ondas que se separan y, a la vez, una suma de armónicos, cada uno con su propia nota. Al final de la unidad sabrás decir qué tan rápido viajan las ondas, qué notas puede dar la cuerda y cuáles de ellas deja fuera una pulsación.",
     },
   },
 } as const;
@@ -240,6 +249,11 @@ function CoupledCover({ locale }: { locale: Locale }) {
   return <CoupledCoverDrawing label={TEXT[locale]["coupled-oscillators-and-normal-modes"].label} />;
 }
 
+/** Waves on a string: a plucked string's two halves running apart above its harmonics (the unit's colours). */
+function StringCover({ locale }: { locale: Locale }) {
+  return <StringCoverDrawing label={TEXT[locale]["waves-on-a-string"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -255,6 +269,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "equilibria-and-linearization": WellCover,
   "orbits-and-keplers-laws": OrbitCover,
   "coupled-oscillators-and-normal-modes": CoupledCover,
+  "waves-on-a-string": StringCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

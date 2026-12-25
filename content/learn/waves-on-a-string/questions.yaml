@@ -1,0 +1,1122 @@
+# Waves on a string: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The strings, tensions and plucks a question chooses are inputs, not results.
+
+# --- Lesson 1: a wave on a string -------------------------------------------------------------------------
+
+- id: string-move-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A bump runs along a taut string at 3 m/s. A small red mark is painted on the string ahead of the bump. As the
+      bump passes, what does the mark do?
+    es: >-
+      Un bulto recorre una cuerda tensa a 3 m/s. Delante del bulto hay una pequeña marca roja pintada en la cuerda.
+      Cuando pasa el bulto, ¿qué hace la marca?
+  options:
+    - text:
+        en: It rises and falls back, ending where it started
+        es: Sube y vuelve a bajar, y termina donde empezó
+      correct: true
+      feedback:
+        en: >-
+          Right. The shape travels along the string; each piece of the string only moves across it, up as the bump
+          arrives and down as it leaves.
+        es: >-
+          Correcto. La forma viaja a lo largo de la cuerda; cada trozo de la cuerda solo se mueve de través, sube
+          cuando llega el bulto y baja cuando se va.
+    - text:
+        en: It is carried along with the bump at 3 m/s
+        es: El bulto la arrastra consigo a 3 m/s
+      feedback:
+        en: >-
+          That would make the string itself move along, and it does not: the string is tied at the ends. What moves
+          at 3 m/s is the shape, not the material.
+        es: >-
+          Eso haría que la propia cuerda avanzara, y no lo hace: está atada en los extremos. Lo que se mueve a 3 m/s
+          es la forma, no el material.
+    - text:
+        en: It moves forward a little and stays there
+        es: Avanza un poco y se queda ahí
+      feedback:
+        en: >-
+          A wave on a string displaces each piece across the string, not along it. Once the bump has passed, the
+          string is straight again and every mark is back where it was.
+        es: >-
+          Una onda en una cuerda desplaza cada trozo de través, no a lo largo. Cuando el bulto ha pasado, la cuerda
+          vuelve a estar recta y cada marca está donde estaba.
+
+- id: string-speed-check
+  kind: problem
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      A string with $\mu = 0.04$ kg/m is stretched to a tension $T = 9$ N. How fast do waves travel along it, in m/s?
+    es: >-
+      Una cuerda con $\mu = 0{,}04$ kg/m se estira con una tensión $T = 9$ N. ¿Con qué rapidez viajan las ondas por
+      ella, en m/s?
+  answer: speedCheck
+  correct:
+    en: Right. $c = \sqrt{T/\mu} = \sqrt{9/0.04} = \sqrt{225} =$ {{speedCheck}} m/s.
+    es: Correcto. $c = \sqrt{T/\mu} = \sqrt{9/0{,}04} = \sqrt{225} =$ {{speedCheck}} m/s.
+  mistakes:
+    - answer: speedCheckNoRoot
+      feedback:
+        en: >-
+          That is $T/\mu$, in m²/s². The speed is its square root: check the units, N/(kg/m) is m²/s².
+        es: >-
+          Eso es $T/\mu$, en m²/s². La rapidez es su raíz cuadrada: revisa las unidades, N/(kg/m) es m²/s².
+    - answer: speedCheckFlipped
+      feedback:
+        en: >-
+          That is $\sqrt{\mu/T}$, upside down. A tighter string is faster, so the tension goes on top.
+        es: >-
+          Eso es $\sqrt{\mu/T}$, al revés. Una cuerda más tensa es más rápida, así que la tensión va arriba.
+  hint:
+    en: Use $c = \sqrt{T/\mu}$, with the tension in newtons and the mass per length in kg/m.
+    es: Usa $c = \sqrt{T/\mu}$, con la tensión en newtons y la masa por unidad de longitud en kg/m.
+  solution:
+    en: $T/\mu = 9/0.04 = 225$ m²/s², so $c = \sqrt{225} =$ {{speedCheck}} m/s.
+    es: $T/\mu = 9/0{,}04 = 225$ m²/s², así que $c = \sqrt{225} =$ {{speedCheck}} m/s.
+
+- id: string-reflect-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You load the off-center bump instead: the same bump, but centered at $x_0 = 0.3$ m. When do the two halves
+      first meet again?
+    es: >-
+      Cargas en cambio el bulto fuera del centro: el mismo bulto, pero centrado en $x_0 = 0{,}3$ m. ¿Cuándo vuelven
+      a encontrarse por primera vez las dos mitades?
+  options:
+    - text:
+        en: At 1 s, at x = 0.7 m, upside down
+        es: En 1 s, en x = 0,7 m, invertidas
+      correct: true
+      feedback:
+        en: >-
+          Right. The left half travels 0.3 m to the left end and the right half 0.7 m to the right end, and after the
+          reflections they meet where the total path of each is 1 m: at $x = 0.7$ m, after 1 s, both upside down.
+          Lesson 2 shows the whole string is then the start mirrored end to end and inverted.
+        es: >-
+          Correcto. La mitad izquierda recorre 0,3 m hasta el extremo izquierdo y la derecha 0,7 m hasta el derecho, y
+          tras las reflexiones se encuentran donde cada una ha recorrido 1 m en total: en $x = 0{,}7$ m, después de 1
+          s, las dos invertidas. La lección 2 muestra que entonces toda la cuerda es la forma inicial reflejada de
+          extremo a extremo e invertida.
+    - text:
+        en: At 1 s, back at x = 0.3 m
+        es: En 1 s, de nuevo en x = 0,3 m
+      feedback:
+        en: >-
+          Each half has traveled 1 m by then, but the left one turned around after 0.3 m and the right one after 0.7
+          m, so they meet at 0.7 m. They are back at 0.3 m, right side up, only after 2 s.
+        es: >-
+          Para entonces cada mitad ha recorrido 1 m, pero la izquierda dio la vuelta tras 0,3 m y la derecha tras 0,7
+          m, así que se encuentran en 0,7 m. Vuelven a 0,3 m, sin invertir, solo después de 2 s.
+    - text:
+        en: Earlier than with the bump in the middle
+        es: Antes que con el bulto en el centro
+      feedback:
+        en: >-
+          The two halves together still have to cover the whole string, 1 m each counting the reflections, at 1 m/s.
+          Where the bump starts changes where they meet, not when.
+        es: >-
+          Las dos mitades juntas siguen teniendo que cubrir toda la cuerda, 1 m cada una contando las reflexiones, a 1
+          m/s. Dónde empieza el bulto cambia dónde se encuentran, no cuándo.
+
+- id: string-end-check
+  kind: concept
+  type: choice
+  prompt:
+    en: A bump that rises above the string reaches the fixed end. What comes back?
+    es: Un bulto que sobresale por encima de la cuerda llega al extremo fijo. ¿Qué regresa?
+  options:
+    - text:
+        en: The same bump, upside down
+        es: El mismo bulto, invertido
+      correct: true
+      feedback:
+        en: >-
+          Right. The end cannot move, so it pulls the string the opposite way to the bump, and that pull runs back as
+          an inverted bump of the same size.
+        es: >-
+          Correcto. El extremo no puede moverse, así que tira de la cuerda en sentido contrario al bulto, y ese tirón
+          regresa como un bulto invertido del mismo tamaño.
+    - text:
+        en: The same bump, right side up
+        es: El mismo bulto, sin invertir
+      feedback:
+        en: >-
+          That is what a free end, one that can slide up and down, would send back. A fixed end holds the string at
+          zero, which takes an inverted reflection.
+        es: >-
+          Eso es lo que devolvería un extremo libre, que pudiera deslizarse arriba y abajo. Un extremo fijo mantiene la
+          cuerda en cero, y eso exige una reflexión invertida.
+    - text:
+        en: Nothing; the end absorbs it
+        es: Nada; el extremo lo absorbe
+      feedback:
+        en: >-
+          A fixed end does no work, because it does not move, so it cannot take the bump's energy. All of it comes
+          back in the reflection.
+        es: >-
+          Un extremo fijo no realiza trabajo, porque no se mueve, así que no puede quedarse con la energía del bulto.
+          Toda regresa en la reflexión.
+
+# --- Lesson 2: the wave equation --------------------------------------------------------------------------
+
+- id: string-curvature-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A string at rest has been pulled into the shape of a bump, and released. Which way does the piece of string at
+      the top of the bump accelerate?
+    es: >-
+      Una cuerda en reposo se ha estirado con forma de bulto y se suelta. ¿Hacia dónde acelera el trozo de cuerda que
+      está en la cima del bulto?
+  options:
+    - text:
+        en: Down, because the string curves down there
+        es: Hacia abajo, porque ahí la cuerda se curva hacia abajo
+      correct: true
+      feedback:
+        en: >-
+          Right. At the top of a bump $\partial^2 y/\partial x^2 < 0$, so the wave equation gives a downward
+          acceleration: the tension on both sides pulls the top back toward the rest line.
+        es: >-
+          Correcto. En la cima de un bulto $\partial^2 y/\partial x^2 < 0$, así que la ecuación de onda da una
+          aceleración hacia abajo: la tensión de ambos lados tira de la cima hacia la línea de reposo.
+    - text:
+        en: Not at all, because the slope is zero there
+        es: No acelera, porque ahí la pendiente es cero
+      feedback:
+        en: >-
+          The acceleration follows the curvature, not the slope. At the top the slope is zero, but it changes from
+          rising to falling, and that change is what pulls the piece down.
+        es: >-
+          La aceleración sigue a la curvatura, no a la pendiente. En la cima la pendiente es cero, pero pasa de subir a
+          bajar, y ese cambio es lo que tira del trozo hacia abajo.
+    - text:
+        en: Up, away from the rest line
+        es: Hacia arriba, alejándose de la línea de reposo
+      feedback:
+        en: >-
+          A taut string always pulls a displaced bump back toward straight; nothing pushes it further out. The sign of
+          $\partial^2 y/\partial x^2$ at the top is negative.
+        es: >-
+          Una cuerda tensa siempre tira de un bulto desplazado hacia la recta; nada lo empuja más afuera. El signo de
+          $\partial^2 y/\partial x^2$ en la cima es negativo.
+
+- id: string-halves-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A long string is held in a bump 6 cm high and released from rest. Far from the ends, what does it look like a
+      little later?
+    es: >-
+      Una cuerda larga se sostiene con un bulto de 6 cm de alto y se suelta desde el reposo. Lejos de los extremos,
+      ¿cómo se ve un poco después?
+  options:
+    - text:
+        en: Two bumps 3 cm high, moving apart
+        es: Dos bultos de 3 cm de alto que se separan
+      correct: true
+      feedback:
+        en: >-
+          Right. Released from rest, $y = \tfrac12\, y_0(x - ct) + \tfrac12\, y_0(x + ct)$: two copies at half the
+          height, one moving each way.
+        es: >-
+          Correcto. Soltada desde el reposo, $y = \tfrac12\, y_0(x - ct) + \tfrac12\, y_0(x + ct)$: dos copias a la
+          mitad de la altura, una hacia cada lado.
+    - text:
+        en: One bump 6 cm high, moving to the right
+        es: Un bulto de 6 cm de alto que se mueve hacia la derecha
+      feedback:
+        en: >-
+          A bump moving one way needs the string to be moving across already, as a flick gives it. Released from
+          rest, nothing picks a direction, so the bump goes both ways at once.
+        es: >-
+          Un bulto que se mueve en un sentido necesita que la cuerda ya se esté moviendo de través, como al sacudirla.
+          Soltada desde el reposo, nada elige un sentido, así que el bulto va hacia los dos a la vez.
+    - text:
+        en: Two bumps 6 cm high, moving apart
+        es: Dos bultos de 6 cm de alto que se separan
+      feedback:
+        en: >-
+          Their sum must be the start at $t = 0$: two full-height copies on top of each other would make a bump 12 cm
+          high. Each copy carries half.
+        es: >-
+          Su suma debe ser la forma inicial en $t = 0$: dos copias de altura completa, una sobre otra, harían un bulto
+          de 12 cm. Cada copia lleva la mitad.
+
+- id: string-return-check
+  kind: problem
+  type: numeric
+  unit: s
+  prompt:
+    en: >-
+      A string 0.8 m long, held at both ends, carries waves at $c = 40$ m/s. It is plucked and released from rest.
+      How long until it is back in its starting shape, in seconds?
+    es: >-
+      Una cuerda de 0,8 m, sujeta por los dos extremos, transmite ondas a $c = 40$ m/s. Se pulsa y se suelta desde el
+      reposo. ¿Cuánto tarda en volver a su forma inicial, en segundos?
+  answer: returnCheck
+  correct:
+    en: Right. $2L/c = 1.6/40 =$ {{returnCheck}} s, when each half has gone there and back once.
+    es: Correcto. $2L/c = 1{,}6/40 =$ {{returnCheck}} s, cuando cada mitad ha ido y vuelto una vez.
+  mistakes:
+    - answer: returnCheckMirror
+      feedback:
+        en: >-
+          That is $L/c$. At that moment the string is its start mirrored end to end and upside down, which is the
+          start only if the pluck is in the middle and you ignore the sign.
+        es: >-
+          Eso es $L/c$. En ese momento la cuerda es su forma inicial reflejada de extremo a extremo e invertida, que
+          solo coincide con la inicial si se pulsa en el centro y se ignora el signo.
+    - answer: returnCheckHalf
+      feedback:
+        en: >-
+          That is $L/2c$, the time for a half that starts in the middle to reach an end. It still has to come back,
+          reflect at the other end and return.
+        es: >-
+          Eso es $L/2c$, el tiempo para que una mitad que sale del centro llegue a un extremo. Todavía tiene que
+          volver, reflejarse en el otro extremo y regresar.
+  hint:
+    en: Follow one half of the start until it has reflected at both ends and is heading the way it started.
+    es: Sigue una mitad de la forma inicial hasta que se haya reflejado en los dos extremos y vaya en el sentido en que empezó.
+  solution:
+    en: Each half travels $2L = 1.6$ m before the pattern repeats, so $2L/c = 1.6/40 =$ {{returnCheck}} s.
+    es: Cada mitad recorre $2L = 1{,}6$ m antes de que el patrón se repita, así que $2L/c = 1{,}6/40 =$ {{returnCheck}} s.
+
+# --- Lesson 3: standing waves and harmonics ---------------------------------------------------------------
+
+- id: string-harmonic-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A string held at both ends has its fundamental at $f_1 = 110$ Hz. Which of these can it swing at in place,
+      keeping one shape?
+    es: >-
+      Una cuerda sujeta por los dos extremos tiene su fundamental en $f_1 = 110$ Hz. ¿A cuál de estas frecuencias
+      puede oscilar en su lugar, manteniendo una sola forma?
+  options:
+    - text:
+        en: 330 Hz
+        es: 330 Hz
+      correct: true
+      feedback:
+        en: >-
+          Right. 330 Hz is $3 f_1$, the third harmonic: three arches with two nodes between them.
+        es: >-
+          Correcto. 330 Hz es $3 f_1$, el tercer armónico: tres arcos con dos nodos entre ellos.
+    - text:
+        en: 165 Hz
+        es: 165 Hz
+      feedback:
+        en: >-
+          165 Hz is $1.5 f_1$, which would need one and a half arches: the second end would not be a node. Only whole
+          multiples of $f_1$ fit between two fixed ends.
+        es: >-
+          165 Hz es $1{,}5 f_1$, que necesitaría un arco y medio: el segundo extremo no sería un nodo. Solo los
+          múltiplos enteros de $f_1$ caben entre dos extremos fijos.
+    - text:
+        en: 55 Hz
+        es: 55 Hz
+      feedback:
+        en: >-
+          The fundamental is the lowest: one arch, half a wavelength over the whole string, is the longest wave that
+          fits. Half its frequency would need a wave twice as long.
+        es: >-
+          La fundamental es la más baja: un arco, media longitud de onda en toda la cuerda, es la onda más larga que
+          cabe. La mitad de su frecuencia necesitaría una onda el doble de larga.
+
+- id: string-nodes-check
+  kind: concept
+  type: choice
+  prompt:
+    en: How many points between the two ends never move when a string swings in its fourth harmonic?
+    es: ¿Cuántos puntos entre los dos extremos nunca se mueven cuando una cuerda oscila en su cuarto armónico?
+  options:
+    - text:
+        en: Three
+        es: Tres
+      correct: true
+      feedback:
+        en: >-
+          Right. Four arches meet at three points, $x = L/4$, $L/2$ and $3L/4$: those are the nodes.
+        es: >-
+          Correcto. Cuatro arcos se juntan en tres puntos, $x = L/4$, $L/2$ y $3L/4$: esos son los nodos.
+    - text:
+        en: Four
+        es: Cuatro
+      feedback:
+        en: >-
+          Four is the number of arches, or of antinodes. The nodes are where the arches meet, one fewer.
+        es: >-
+          Cuatro es el número de arcos, o de antinodos. Los nodos son donde se juntan los arcos, uno menos.
+    - text:
+        en: Five
+        es: Cinco
+      feedback:
+        en: >-
+          Five counts the two fixed ends as well. Between them, harmonic $n$ has $n - 1$ nodes.
+        es: >-
+          Cinco cuenta también los dos extremos fijos. Entre ellos, el armónico $n$ tiene $n - 1$ nodos.
+
+- id: string-octave-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You want the string of the simulation to sound one octave higher, twice the frequency, by changing only its
+      tension. What tension do you need, starting from 1 N?
+    es: >-
+      Quieres que la cuerda de la simulación suene una octava más alta, al doble de frecuencia, cambiando solo su
+      tensión. ¿Qué tensión necesitas, partiendo de 1 N?
+  options:
+    - text:
+        en: 4 N
+        es: 4 N
+      correct: true
+      feedback:
+        en: >-
+          Right. $f_1 = \tfrac{1}{2L}\sqrt{T/\mu}$ grows as the square root of the tension, so doubling the frequency
+          takes four times the tension. Try it: the fundamental preset with $T = 4$ N swings in half the time.
+        es: >-
+          Correcto. $f_1 = \tfrac{1}{2L}\sqrt{T/\mu}$ crece como la raíz cuadrada de la tensión, así que duplicar la
+          frecuencia exige cuatro veces la tensión. Pruébalo: el primer armónico con $T = 4$ N oscila en la mitad del
+          tiempo.
+    - text:
+        en: 2 N
+        es: 2 N
+      feedback:
+        en: >-
+          Twice the tension multiplies the frequency by $\sqrt 2 \approx 1.41$, not 2. The square root in $c =
+          \sqrt{T/\mu}$ needs four times the tension for twice the speed.
+        es: >-
+          El doble de tensión multiplica la frecuencia por $\sqrt 2 \approx 1{,}41$, no por 2. La raíz cuadrada de $c =
+          \sqrt{T/\mu}$ exige cuatro veces la tensión para el doble de rapidez.
+    - text:
+        en: 0.5 N
+        es: 0,5 N
+      feedback:
+        en: >-
+          Less tension lowers the pitch: a slack string swings slowly. The tension goes on top in $\sqrt{T/\mu}$.
+        es: >-
+          Menos tensión baja el tono: una cuerda floja oscila despacio. La tensión va arriba en $\sqrt{T/\mu}$.
+
+- id: string-frequency-check
+  kind: problem
+  type: numeric
+  unit: Hz
+  prompt:
+    en: >-
+      A string 0.5 m long, held at both ends, carries waves at $c = 200$ m/s. What is the frequency of its third
+      harmonic, in Hz?
+    es: >-
+      Una cuerda de 0,5 m, sujeta por los dos extremos, transmite ondas a $c = 200$ m/s. ¿Cuál es la frecuencia de su
+      tercer armónico, en Hz?
+  answer: frequencyCheck
+  correct:
+    en: Right. $f_3 = 3c/2L = 600/1 =$ {{frequencyCheck}} Hz, three times the fundamental of {{frequencyCheckFundamental}} Hz.
+    es: Correcto. $f_3 = 3c/2L = 600/1 =$ {{frequencyCheck}} Hz, tres veces la fundamental de {{frequencyCheckFundamental}} Hz.
+  mistakes:
+    - answer: frequencyCheckFundamental
+      feedback:
+        en: That is the fundamental, $f_1 = c/2L$. The third harmonic is three times it.
+        es: Esa es la fundamental, $f_1 = c/2L$. El tercer armónico es tres veces ella.
+    - answer: frequencyCheckNoTwo
+      feedback:
+        en: >-
+          That is $3c/L$. One arch is half a wavelength, so the fundamental's wavelength is $2L$ and $f_n = nc/2L$.
+        es: >-
+          Eso es $3c/L$. Un arco es media longitud de onda, así que la de la fundamental es $2L$ y $f_n = nc/2L$.
+  hint:
+    en: Use $f_n = n c / 2L$ with $n = 3$.
+    es: Usa $f_n = n c / 2L$ con $n = 3$.
+  solution:
+    en: $f_1 = c/2L = 200/1 =$ {{frequencyCheckFundamental}} Hz, and $f_3 = 3 f_1 =$ {{frequencyCheck}} Hz.
+    es: $f_1 = c/2L = 200/1 =$ {{frequencyCheckFundamental}} Hz, y $f_3 = 3 f_1 =$ {{frequencyCheck}} Hz.
+
+# --- Lesson 4: every shape is a sum of harmonics ----------------------------------------------------------
+
+- id: string-series-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      Why does multiplying the start by $\sin(3\pi x/L)$ and integrating over the string pick out $B_3$ alone?
+    es: >-
+      ¿Por qué multiplicar la forma inicial por $\sin(3\pi x/L)$ e integrar sobre la cuerda aísla solo a $B_3$?
+  options:
+    - text:
+        en: Because the integral of the product of two different harmonics is zero
+        es: Porque la integral del producto de dos armónicos distintos es cero
+      correct: true
+      feedback:
+        en: >-
+          Right. The harmonics are orthogonal on $0 \le x \le L$, so every term of the series but the third integrates
+          to zero, and the third gives $B_3 L/2$.
+        es: >-
+          Correcto. Los armónicos son ortogonales en $0 \le x \le L$, así que todos los términos de la serie salvo el
+          tercero integran cero, y el tercero da $B_3 L/2$.
+    - text:
+        en: Because the other harmonics are much smaller
+        es: Porque los demás armónicos son mucho más pequeños
+      feedback:
+        en: >-
+          The formula is exact for any start, whatever the size of the other coefficients. They drop out because their
+          products with $\sin(3\pi x/L)$ integrate to zero.
+        es: >-
+          La fórmula es exacta para cualquier forma inicial, sean como sean los demás coeficientes. Desaparecen porque
+          sus productos con $\sin(3\pi x/L)$ integran cero.
+    - text:
+        en: Because $\sin(3\pi x/L)$ is zero at the ends
+        es: Porque $\sin(3\pi x/L)$ es cero en los extremos
+      feedback:
+        en: >-
+          Every harmonic is zero at the ends, so that cannot tell them apart. What separates them is that different
+          harmonics are orthogonal.
+        es: >-
+          Todos los armónicos son cero en los extremos, así que eso no los distingue. Lo que los separa es que
+          armónicos distintos son ortogonales.
+
+- id: string-energy-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A string is plucked at a quarter of its length, $x_0 = L/4$. Its coefficients are proportional to $\sin(n\pi/4)/n^2$.
+      What is the ratio $E_2/E_1$ of the energies of the second and first harmonics?
+    es: >-
+      Una cuerda se pulsa a un cuarto de su longitud, $x_0 = L/4$. Sus coeficientes son proporcionales a
+      $\sin(n\pi/4)/n^2$. ¿Cuál es el cociente $E_2/E_1$ entre las energías del segundo y del primer armónico?
+  answer: energyCheck
+  correct:
+    en: >-
+      Right. $B_2/B_1 = (1/4)/\sin(\pi/4) \approx$ {{energyCheckAmplitude}}, and $E_n \propto n^2 B_n^2$, so $E_2/E_1 =
+      4 \times$ {{energyCheckSquare}} $=$ {{energyCheck}}.
+    es: >-
+      Correcto. $B_2/B_1 = (1/4)/\sin(\pi/4) \approx$ {{energyCheckAmplitude}}, y $E_n \propto n^2 B_n^2$, así que
+      $E_2/E_1 = 4 \times$ {{energyCheckSquare}} $=$ {{energyCheck}}.
+  mistakes:
+    - answer: energyCheckAmplitude
+      feedback:
+        en: That is the ratio of the amplitudes, $B_2/B_1$. The energy goes as $n^2 B_n^2$.
+        es: Ese es el cociente de las amplitudes, $B_2/B_1$. La energía va como $n^2 B_n^2$.
+    - answer: energyCheckSquare
+      feedback:
+        en: >-
+          That is $(B_2/B_1)^2$, without the factor $n^2$. A higher harmonic bends the string more for the same
+          amplitude, so it stores more energy: $E_n \propto n^2 B_n^2$.
+        es: >-
+          Eso es $(B_2/B_1)^2$, sin el factor $n^2$. Un armónico más alto curva más la cuerda con la misma amplitud,
+          así que guarda más energía: $E_n \propto n^2 B_n^2$.
+  hint:
+    en: Find $B_2/B_1$ from $\sin(n\pi/4)/n^2$, then use $E_n \propto n^2 B_n^2$.
+    es: Halla $B_2/B_1$ a partir de $\sin(n\pi/4)/n^2$ y luego usa $E_n \propto n^2 B_n^2$.
+  solution:
+    en: >-
+      $B_1 \propto \sin(\pi/4) \approx 0.707$ and $B_2 \propto 1/4$. Then $E_2/E_1 = (4 \times 0.0625)/(1 \times 0.5) =$
+      {{energyCheck}}.
+    es: >-
+      $B_1 \propto \sin(\pi/4) \approx 0{,}707$ y $B_2 \propto 1/4$. Entonces $E_2/E_1 = (4 \times 0{,}0625)/(1 \times
+      0{,}5) =$ {{energyCheck}}.
+
+- id: string-missing-check
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      A string is plucked at a third of its length, $x_0 = L/3$. Which harmonics will its bars never show?
+    es: >-
+      Una cuerda se pulsa a un tercio de su longitud, $x_0 = L/3$. ¿Qué armónicos no mostrarán nunca sus barras?
+  options:
+    - text:
+        en: The 3rd, 6th and 9th
+        es: El 3.º, el 6.º y el 9.º
+      correct: true
+      feedback:
+        en: >-
+          Right. $\sin(n\pi/3) = 0$ for $n = 3, 6, 9, \dots$: those harmonics have a node at the plucking point, so the
+          pluck cannot set them swinging.
+        es: >-
+          Correcto. $\sin(n\pi/3) = 0$ para $n = 3, 6, 9, \dots$: esos armónicos tienen un nodo en el punto donde se
+          pulsa, así que la pulsación no puede ponerlos a oscilar.
+    - text:
+        en: The 2nd, 4th, 6th and so on
+        es: El 2.º, el 4.º, el 6.º y así sucesivamente
+      feedback:
+        en: >-
+          The even harmonics are the ones missing from a pluck in the middle, where they all have a node. At $L/3$ the
+          missing ones are those with a node at $L/3$.
+        es: >-
+          Los armónicos pares son los que faltan al pulsar en el centro, donde todos tienen un nodo. En $L/3$ faltan
+          los que tienen un nodo en $L/3$.
+    - text:
+        en: None; every pluck holds every harmonic
+        es: Ninguno; toda pulsación contiene todos los armónicos
+      feedback:
+        en: >-
+          A harmonic with a node at the plucking point never moves there, while the pluck moves that point most: the
+          integral for its $B_n$ is zero.
+        es: >-
+          Un armónico con un nodo en el punto donde se pulsa nunca se mueve ahí, mientras que la pulsación mueve ese
+          punto más que ningún otro: la integral de su $B_n$ es cero.
+
+- id: string-damping-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      In the damped pluck, with the drag the same for every harmonic, what happens to the shape of the string as it
+      fades?
+    es: >-
+      En la pulsación con amortiguamiento, con un arrastre igual para todos los armónicos, ¿qué le pasa a la forma de
+      la cuerda mientras se desvanece?
+  options:
+    - text:
+        en: It keeps its shape and only gets smaller
+        es: Mantiene su forma y solo se hace más pequeña
+      correct: true
+      feedback:
+        en: >-
+          Right. Every harmonic fades as $e^{-\gamma t/2}$, so their proportions stay the same and the whole pattern
+          shrinks together; the bars' outlines shrink alike.
+        es: >-
+          Correcto. Cada armónico se desvanece como $e^{-\gamma t/2}$, así que sus proporciones se mantienen y todo el
+          patrón se encoge a la vez; los contornos de las barras se encogen igual.
+    - text:
+        en: It smooths into the fundamental
+        es: Se suaviza hasta quedar en la fundamental
+      feedback:
+        en: >-
+          That happens in strings whose losses grow with frequency. In this model the drag $\gamma$ is the same for
+          every harmonic, so none dies before the others.
+        es: >-
+          Eso ocurre en cuerdas cuyas pérdidas crecen con la frecuencia. En este modelo el arrastre $\gamma$ es igual
+          para todos los armónicos, así que ninguno se apaga antes que los demás.
+    - text:
+        en: It stops coming back, because damping changes the period a lot
+        es: Deja de regresar, porque el amortiguamiento cambia mucho el periodo
+      feedback:
+        en: >-
+          Each harmonic swings at $\sqrt{\omega_n^2 - \gamma^2/4}$, and with $\gamma = 0.4$ s⁻¹ that differs from
+          $\omega_n$ by a fraction of a percent. The fading shape still comes back every 2 s, very nearly.
+        es: >-
+          Cada armónico oscila a $\sqrt{\omega_n^2 - \gamma^2/4}$, y con $\gamma = 0{,}4$ s⁻¹ eso difiere de
+          $\omega_n$ en una fracción de un por ciento. La forma que se desvanece sigue regresando cada 2 s, casi
+          exactamente.
+
+# --- Lesson 5: the laboratory -----------------------------------------------------------------------------
+
+- id: lab-string-tension
+  kind: prediction
+  type: choice
+  prompt:
+    en: You make the tension four times as large, from 1 N to 4 N. When is the bump back at its start?
+    es: Haces la tensión cuatro veces mayor, de 1 N a 4 N. ¿Cuándo vuelve el bulto a su forma inicial?
+  options:
+    - text:
+        en: After 1 s, half the time
+        es: Después de 1 s, la mitad del tiempo
+      correct: true
+      feedback:
+        en: >-
+          Right. $c = \sqrt{T/\mu}$ doubles to 2 m/s, so $2L/c$ halves from 2 s to 1 s.
+        es: >-
+          Correcto. $c = \sqrt{T/\mu}$ se duplica a 2 m/s, así que $2L/c$ baja a la mitad, de 2 s a 1 s.
+    - text:
+        en: After 0.5 s, a quarter of the time
+        es: Después de 0,5 s, la cuarta parte del tiempo
+      feedback:
+        en: >-
+          That would need four times the speed. The speed grows as the square root of the tension: four times the
+          tension doubles it.
+        es: >-
+          Eso necesitaría cuatro veces la rapidez. La rapidez crece como la raíz cuadrada de la tensión: cuatro veces
+          la tensión la duplica.
+    - text:
+        en: After 2 s, as before
+        es: Después de 2 s, como antes
+      feedback:
+        en: >-
+          The tension is what pulls the string back; a tighter string sends the halves faster, so they come back
+          sooner.
+        es: >-
+          La tensión es lo que hace volver a la cuerda; una cuerda más tensa envía las mitades más rápido, así que
+          regresan antes.
+
+- id: lab-string-density
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You make the plucked string four times as heavy, $\mu$ from 1 to 4 kg/m, keeping $T = 1$ N. What happens to its
+      fundamental and to the share of energy in each harmonic?
+    es: >-
+      Haces la cuerda pulsada cuatro veces más pesada, $\mu$ de 1 a 4 kg/m, manteniendo $T = 1$ N. ¿Qué les pasa a su
+      fundamental y a la fracción de energía de cada armónico?
+  options:
+    - text:
+        en: The fundamental halves; the shares stay the same
+        es: La fundamental baja a la mitad; las fracciones se mantienen
+      correct: true
+      feedback:
+        en: >-
+          Right. $c$ halves, so every $f_n$ halves, but the start's shape alone sets the coefficients $B_n$, and with
+          them the shares.
+        es: >-
+          Correcto. $c$ baja a la mitad, así que cada $f_n$ también, pero la forma inicial por sí sola fija los
+          coeficientes $B_n$ y, con ellos, las fracciones.
+    - text:
+        en: The fundamental halves, and the higher harmonics lose their share
+        es: La fundamental baja a la mitad, y los armónicos altos pierden su fracción
+      feedback:
+        en: >-
+          All frequencies change by the same factor, so their ratios do not change, and the $B_n$ depend only on the
+          start. The spectrum keeps its shape and slides down.
+        es: >-
+          Todas las frecuencias cambian por el mismo factor, así que sus cocientes no cambian, y los $B_n$ dependen
+          solo de la forma inicial. El espectro conserva su forma y se desplaza hacia abajo.
+    - text:
+        en: The fundamental drops to a quarter; the shares stay the same
+        es: La fundamental baja a la cuarta parte; las fracciones se mantienen
+      feedback:
+        en: >-
+          The mass enters under a square root: $c = \sqrt{T/\mu}$. Four times the mass halves the speed and the
+          frequencies.
+        es: >-
+          La masa entra bajo una raíz cuadrada: $c = \sqrt{T/\mu}$. Cuatro veces la masa reduce a la mitad la rapidez
+          y las frecuencias.
+
+- id: lab-string-height
+  kind: prediction
+  type: choice
+  prompt:
+    en: You double the height of the first harmonic, from 5 cm to 10 cm. What happens to its period and its energy?
+    es: Duplicas la altura del primer armónico, de 5 cm a 10 cm. ¿Qué les pasa a su periodo y a su energía?
+  options:
+    - text:
+        en: The same period, four times the energy
+        es: El mismo periodo, cuatro veces la energía
+      correct: true
+      feedback:
+        en: >-
+          Right. The wave equation is linear, so twice the start swings in the same time, and the energy goes as the
+          square of the size.
+        es: >-
+          Correcto. La ecuación de onda es lineal, así que el doble de forma inicial oscila en el mismo tiempo, y la
+          energía va como el cuadrado del tamaño.
+    - text:
+        en: Twice the period, twice the energy
+        es: El doble de periodo, el doble de energía
+      feedback:
+        en: >-
+          A bigger arch has farther to go, but the tension pulls it back proportionally harder: the period does not
+          depend on the size. The energy goes as the square.
+        es: >-
+          Un arco más grande tiene más camino que recorrer, pero la tensión lo hace volver proporcionalmente con más
+          fuerza: el periodo no depende del tamaño. La energía va como el cuadrado.
+    - text:
+        en: The same period, twice the energy
+        es: El mismo periodo, el doble de energía
+      feedback:
+        en: >-
+          The period is right, but the stretch energy, $\tfrac12 T\int (\partial y/\partial x)^2 dx$, has the slope
+          squared: twice the height, four times the energy.
+        es: >-
+          El periodo es correcto, pero la energía del estiramiento, $\tfrac12 T\int (\partial y/\partial x)^2 dx$,
+          tiene la pendiente al cuadrado: el doble de altura, cuatro veces la energía.
+
+- id: lab-string-second
+  kind: prediction
+  type: choice
+  prompt:
+    en: You start the string in harmonic 2 instead of 1. How does it move?
+    es: Empiezas la cuerda en el armónico 2 en lugar del 1. ¿Cómo se mueve?
+  options:
+    - text:
+        en: Two arches in opposition, the middle still, twice as often
+        es: Dos arcos en oposición, el centro quieto, el doble de seguido
+      correct: true
+      feedback:
+        en: >-
+          Right. Harmonic 2 has a node at $L/2$ and swings at $f_2 = 2f_1$: once every second instead of every two.
+        es: >-
+          Correcto. El armónico 2 tiene un nodo en $L/2$ y oscila a $f_2 = 2f_1$: una vez por segundo en lugar de una
+          cada dos.
+    - text:
+        en: Two arches that travel along the string
+        es: Dos arcos que viajan a lo largo de la cuerda
+      feedback:
+        en: >-
+          A single harmonic stands still: its traveling halves run through each other and always cancel at the node.
+          Only its size changes.
+        es: >-
+          Un armónico solo no se desplaza: sus mitades viajeras se atraviesan y siempre se cancelan en el nodo. Solo
+          cambia su tamaño.
+    - text:
+        en: Two arches, swinging at the same frequency as one
+        es: Dos arcos, oscilando a la misma frecuencia que uno
+      feedback:
+        en: >-
+          Each arch is half as long, so the string bends twice as sharply and is pulled back harder: $f_2 = 2f_1$.
+        es: >-
+          Cada arco mide la mitad, así que la cuerda se curva el doble y la fuerza que la hace volver es mayor: $f_2 =
+          2f_1$.
+
+- id: lab-string-quarter
+  kind: prediction
+  type: choice
+  prompt:
+    en: You move the pluck from $x_0 = 0.2$ m to $x_0 = 0.25$ m, a quarter of the string. Which bars will stay empty?
+    es: Mueves la pulsación de $x_0 = 0{,}2$ m a $x_0 = 0{,}25$ m, un cuarto de la cuerda. ¿Qué barras quedarán vacías?
+  options:
+    - text:
+        en: The 4th and the 8th
+        es: La 4.ª y la 8.ª
+      correct: true
+      feedback:
+        en: >-
+          Right. Harmonics 4 and 8 have nodes at $L/4$, so $\sin(n\pi x_0/L) = \sin(n\pi/4)$ is zero for them.
+        es: >-
+          Correcto. Los armónicos 4 y 8 tienen nodos en $L/4$, así que $\sin(n\pi x_0/L) = \sin(n\pi/4)$ es cero para
+          ellos.
+    - text:
+        en: The 5th and the 10th, as before
+        es: La 5.ª y la 10.ª, como antes
+      feedback:
+        en: >-
+          Those had a node at 0.2 m. At 0.25 m, harmonic 5 has no node, so the pluck sets it swinging.
+        es: >-
+          Esos tenían un nodo en 0,2 m. En 0,25 m el armónico 5 no tiene nodo, así que la pulsación lo pone a oscilar.
+    - text:
+        en: The 2nd, 4th, 6th, 8th and 10th
+        es: La 2.ª, 4.ª, 6.ª, 8.ª y 10.ª
+      feedback:
+        en: >-
+          All even harmonics have a node in the middle, not at a quarter. Harmonics 2 and 6 swing at $L/4$, at their
+          largest for harmonic 2.
+        es: >-
+          Todos los armónicos pares tienen un nodo en el centro, no en un cuarto. Los armónicos 2 y 6 se mueven en
+          $L/4$, y el 2 es ahí donde más se mueve.
+
+- id: lab-string-damping
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      With $\gamma = 0.4$ s⁻¹ the pluck keeps about {{dampedLeft}} of its energy after 10 s. You double $\gamma$ to 0.8
+      s⁻¹. About how much will it keep?
+    es: >-
+      Con $\gamma = 0{,}4$ s⁻¹ la pulsación conserva cerca del {{dampedLeft}} de su energía tras 10 s. Duplicas $\gamma$
+      a 0,8 s⁻¹. ¿Cuánta conservará, aproximadamente?
+  options:
+    - text:
+        en: About {{doublePredicted}}, the square of the fraction before
+        es: Cerca del {{doublePredicted}}, el cuadrado de la fracción anterior
+      correct: true
+      feedback:
+        en: >-
+          Right. The energy falls as $e^{-\gamma t}$, so doubling $\gamma$ squares the fraction left: $(e^{-4})^2 =
+          e^{-8}$.
+        es: >-
+          Correcto. La energía cae como $e^{-\gamma t}$, así que duplicar $\gamma$ eleva al cuadrado la fracción que
+          queda: $(e^{-4})^2 = e^{-8}$.
+    - text:
+        en: About half of {{dampedLeft}}
+        es: Cerca de la mitad del {{dampedLeft}}
+      feedback:
+        en: >-
+          Halving would fit a loss that grew in proportion to $\gamma$ at each moment, added up linearly. The loss is
+          exponential: doubling the rate doubles the exponent.
+        es: >-
+          Reducirla a la mitad correspondería a una pérdida que creciera en proporción a $\gamma$ y se sumara de forma
+          lineal. La pérdida es exponencial: duplicar la tasa duplica el exponente.
+    - text:
+        en: Still about {{dampedLeft}}; only the shape changes
+        es: Todavía cerca del {{dampedLeft}}; solo cambia la forma
+      feedback:
+        en: >-
+          $\gamma$ is the rate of the loss itself, so more of it means less energy left. And the shape does not change:
+          every harmonic fades at the same rate.
+        es: >-
+          $\gamma$ es la tasa de la propia pérdida, así que más $\gamma$ significa menos energía restante. Y la forma no
+          cambia: todos los armónicos se desvanecen al mismo ritmo.
+
+# --- Lesson 6: the final assessment -----------------------------------------------------------------------
+
+- id: final-string-speed
+  final: true
+  kind: problem
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      A rope with $\mu = 0.02$ kg/m is stretched to $T = 50$ N. How fast does a pulse travel along it, in m/s?
+    es: >-
+      Una cuerda con $\mu = 0{,}02$ kg/m se estira con $T = 50$ N. ¿Con qué rapidez viaja un pulso por ella, en m/s?
+  answer: finalSpeed
+  correct:
+    en: Right. $c = \sqrt{50/0.02} = \sqrt{2500} =$ {{finalSpeed}} m/s.
+    es: Correcto. $c = \sqrt{50/0{,}02} = \sqrt{2500} =$ {{finalSpeed}} m/s.
+  mistakes:
+    - answer: finalSpeedNoRoot
+      feedback:
+        en: That is $T/\mu$, in m²/s². The speed is its square root.
+        es: Eso es $T/\mu$, en m²/s². La rapidez es su raíz cuadrada.
+    - answer: finalSpeedFlipped
+      feedback:
+        en: That is $\sqrt{\mu/T}$. A tighter rope is faster, so the tension goes on top.
+        es: Eso es $\sqrt{\mu/T}$. Una cuerda más tensa es más rápida, así que la tensión va arriba.
+  hint:
+    en: Use $c = \sqrt{T/\mu}$.
+    es: Usa $c = \sqrt{T/\mu}$.
+  solution:
+    en: $T/\mu = 50/0.02 = 2500$ m²/s², so $c =$ {{finalSpeed}} m/s.
+    es: $T/\mu = 50/0{,}02 = 2500$ m²/s², así que $c =$ {{finalSpeed}} m/s.
+
+- id: final-string-reflection
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      On a string 1 m long with $c = 1$ m/s, a bump starts in the middle and is released from rest. What does the
+      string look like at $t = 1$ s?
+    es: >-
+      En una cuerda de 1 m con $c = 1$ m/s, un bulto empieza en el centro y se suelta desde el reposo. ¿Cómo se ve la
+      cuerda en $t = 1$ s?
+  options:
+    - text:
+        en: The whole bump, upside down, in the middle
+        es: El bulto completo, invertido, en el centro
+      correct: true
+      feedback:
+        en: >-
+          Right. Each half has reached an end at 0.5 s, reflected inverted, and come back: at 1 s the two inverted
+          halves add up in the middle.
+        es: >-
+          Correcto. Cada mitad llegó a un extremo en 0,5 s, se reflejó invertida y regresó: en 1 s las dos mitades
+          invertidas se suman en el centro.
+    - text:
+        en: The bump back where it started, right side up
+        es: El bulto de nuevo donde empezó, sin invertir
+      feedback:
+        en: >-
+          That takes $2L/c = 2$ s: two reflections each. At 1 s each half has reflected once, so it is upside down.
+        es: >-
+          Eso tarda $2L/c = 2$ s: dos reflexiones cada mitad. En 1 s cada mitad se ha reflejado una vez, así que está
+          invertida.
+    - text:
+        en: Two half bumps at the ends
+        es: Dos medios bultos en los extremos
+      feedback:
+        en: >-
+          The halves are at the ends at 0.5 s, when they have traveled half a meter. By 1 s they have come back to the
+          middle.
+        es: >-
+          Las mitades están en los extremos en 0,5 s, cuando han recorrido medio metro. En 1 s ya han regresado al
+          centro.
+
+- id: final-string-frequency
+  final: true
+  kind: problem
+  type: numeric
+  unit: Hz
+  prompt:
+    en: >-
+      The rope of the first question, $c =$ {{finalSpeed}} m/s, is held at two points 0.6 m apart. What is the
+      frequency of its second harmonic, in Hz?
+    es: >-
+      La cuerda de la primera pregunta, $c =$ {{finalSpeed}} m/s, se sujeta en dos puntos separados 0,6 m. ¿Cuál es
+      la frecuencia de su segundo armónico, en Hz?
+  answer: finalFrequency
+  correct:
+    en: Right. $f_2 = 2c/2L = 100/1.2 \approx$ {{finalFrequency}} Hz, twice the fundamental.
+    es: Correcto. $f_2 = 2c/2L = 100/1{,}2 \approx$ {{finalFrequency}} Hz, el doble de la fundamental.
+  mistakes:
+    - answer: finalFrequencyFirst
+      feedback:
+        en: That is the fundamental, $c/2L$. The second harmonic is twice it.
+        es: Esa es la fundamental, $c/2L$. El segundo armónico es el doble.
+    - answer: finalFrequencyNoTwo
+      feedback:
+        en: That is $2c/L$. One arch is half a wavelength, so $f_n = nc/2L$.
+        es: Eso es $2c/L$. Un arco es media longitud de onda, así que $f_n = nc/2L$.
+  hint:
+    en: Use $f_n = n c/2L$ with $n = 2$ and $L = 0.6$ m.
+    es: Usa $f_n = n c/2L$ con $n = 2$ y $L = 0{,}6$ m.
+  solution:
+    en: $f_1 = c/2L =$ {{finalFrequencyFirst}} Hz, so $f_2 =$ {{finalFrequency}} Hz.
+    es: $f_1 = c/2L =$ {{finalFrequencyFirst}} Hz, así que $f_2 =$ {{finalFrequency}} Hz.
+
+- id: final-string-missing
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      A string plucked at one point lacks its 4th, 8th and 12th harmonics, and has all the others. Where was it
+      plucked?
+    es: >-
+      A una cuerda pulsada en un punto le faltan sus armónicos 4.º, 8.º y 12.º, y tiene todos los demás. ¿Dónde se
+      pulsó?
+  options:
+    - text:
+        en: At a quarter of its length from an end
+        es: A un cuarto de su longitud desde un extremo
+      correct: true
+      feedback:
+        en: >-
+          Right. Harmonics 4, 8, 12 have a node at $L/4$ (and at $3L/4$), and no lower harmonic does, so the pluck was
+          there.
+        es: >-
+          Correcto. Los armónicos 4, 8 y 12 tienen un nodo en $L/4$ (y en $3L/4$), y ningún armónico más bajo lo tiene,
+          así que la pulsación fue ahí.
+    - text:
+        en: In the middle
+        es: En el centro
+      feedback:
+        en: >-
+          A pluck in the middle lacks every even harmonic, the 2nd and 6th as well, because they all have a node at
+          $L/2$.
+        es: >-
+          Una pulsación en el centro carece de todos los armónicos pares, también el 2.º y el 6.º, porque todos tienen
+          un nodo en $L/2$.
+    - text:
+        en: At a third of its length
+        es: A un tercio de su longitud
+      feedback:
+        en: >-
+          A pluck at $L/3$ lacks the 3rd, 6th and 9th harmonics, whose nodes are at $L/3$. The 4th, 8th and 12th have
+          nodes at $L/4$.
+        es: >-
+          Una pulsación en $L/3$ carece de los armónicos 3.º, 6.º y 9.º, que tienen nodos en $L/3$. El 4.º, el 8.º y el
+          12.º tienen nodos en $L/4$.
+
+- id: final-string-tuning
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A string sounds at 220 Hz. By what factor must its tension be multiplied, nothing else changing, to make it
+      sound at 330 Hz?
+    es: >-
+      Una cuerda suena a 220 Hz. ¿Por qué factor hay que multiplicar su tensión, sin cambiar nada más, para que suene
+      a 330 Hz?
+  answer: finalTuning
+  correct:
+    en: Right. The frequency goes as $\sqrt T$, so the tension must grow by $(330/220)^2 = 1.5^2 =$ {{finalTuning}}.
+    es: Correcto. La frecuencia va como $\sqrt T$, así que la tensión debe crecer por $(330/220)^2 = 1{,}5^2 =$ {{finalTuning}}.
+  mistakes:
+    - answer: finalTuningLinear
+      feedback:
+        en: That multiplies the tension by the ratio of the frequencies. The frequency goes as $\sqrt T$, so the tension goes as its square.
+        es: Eso multiplica la tensión por el cociente de las frecuencias. La frecuencia va como $\sqrt T$, así que la tensión va como su cuadrado.
+    - answer: finalTuningRoot
+      feedback:
+        en: That takes the square root of the ratio, the wrong way round. To raise $\sqrt T$ by 1.5, $T$ must grow by $1.5^2$.
+        es: Eso toma la raíz cuadrada del cociente, al revés. Para que $\sqrt T$ crezca por 1,5, $T$ debe crecer por $1{,}5^2$.
+  hint:
+    en: Write $f_1 \propto \sqrt T$ and solve for the ratio of the two tensions.
+    es: Escribe $f_1 \propto \sqrt T$ y despeja el cociente de las dos tensiones.
+  solution:
+    en: $f'/f = \sqrt{T'/T} = 330/220 = 1.5$, so $T'/T = 1.5^2 =$ {{finalTuning}}.
+    es: $f'/f = \sqrt{T'/T} = 330/220 = 1{,}5$, así que $T'/T = 1{,}5^2 =$ {{finalTuning}}.
+
+- id: final-string-period
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      Two identical strings are plucked at the same point, one to 2 cm and the other to 4 cm, and released from rest.
+      Which comes back to its start first?
+    es: >-
+      Dos cuerdas idénticas se pulsan en el mismo punto, una a 2 cm y otra a 4 cm, y se sueltan desde el reposo. ¿Cuál
+      vuelve antes a su forma inicial?
+  options:
+    - text:
+        en: Neither; both come back after $2L/c$
+        es: Ninguna; las dos vuelven tras $2L/c$
+      correct: true
+      feedback:
+        en: >-
+          Right. For small slopes the wave equation is linear: the 4 cm pluck is the 2 cm one doubled, swinging at the
+          same frequencies, with four times the energy.
+        es: >-
+          Correcto. Para pendientes pequeñas la ecuación de onda es lineal: la pulsación de 4 cm es la de 2 cm
+          duplicada, oscila a las mismas frecuencias y tiene cuatro veces la energía.
+    - text:
+        en: The 2 cm one, which has less distance to cover
+        es: La de 2 cm, que tiene menos distancia que recorrer
+      feedback:
+        en: >-
+          The distance that matters is along the string, $2L$, covered at $c$; the height changes neither. Across, a
+          bigger swing is pulled back proportionally harder.
+        es: >-
+          La distancia que importa es a lo largo de la cuerda, $2L$, recorrida a $c$; la altura no cambia ninguna de
+          las dos. De través, una oscilación mayor se ve atraída de vuelta proporcionalmente con más fuerza.
+    - text:
+        en: The 4 cm one, which is pulled back harder
+        es: La de 4 cm, sobre la que la fuerza de vuelta es mayor
+      feedback:
+        en: >-
+          It is pulled back harder, but it also has twice as far to go across: the two effects cancel, which is what
+          linear means.
+        es: >-
+          La fuerza de vuelta es mayor, pero también tiene el doble de recorrido de través: los dos efectos se cancelan,
+          que es lo que significa lineal.
+
+- id: final-string-energy
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A string is plucked in the middle and swings without damping. Which statement about its harmonics is true?
+    es: >-
+      Una cuerda se pulsa en el centro y oscila sin amortiguamiento. ¿Qué afirmación sobre sus armónicos es cierta?
+  options:
+    - text:
+        en: Each harmonic keeps its share of the energy, and the first holds {{pluckShare1}} of it
+        es: Cada armónico conserva su fracción de energía, y el primero tiene el {{pluckShare1}} de ella
+      correct: true
+      feedback:
+        en: >-
+          Right. The harmonics are orthogonal, so they never pass energy to each other, and for the middle pluck
+          $E_1/E = 8/\pi^2 \approx 0.81$.
+        es: >-
+          Correcto. Los armónicos son ortogonales, así que nunca se pasan energía entre ellos, y para la pulsación en
+          el centro $E_1/E = 8/\pi^2 \approx 0{,}81$.
+    - text:
+        en: The energy flows slowly from the high harmonics into the fundamental
+        es: La energía pasa poco a poco de los armónicos altos a la fundamental
+      feedback:
+        en: >-
+          Without damping each harmonic is an independent oscillator with constant energy, like each mode of the
+          coupled oscillators. Nothing moves energy between them.
+        es: >-
+          Sin amortiguamiento cada armónico es un oscilador independiente con energía constante, como cada modo de los
+          osciladores acoplados. Nada mueve energía entre ellos.
+    - text:
+        en: All the odd harmonics share the energy equally
+        es: Todos los armónicos impares se reparten la energía por igual
+      feedback:
+        en: >-
+          The shares fall off as $1/n^2$: the third holds a ninth of the first's, the fifth a 25th.
+        es: >-
+          Las fracciones caen como $1/n^2$: el tercero tiene una novena parte de la del primero, el quinto una
+          vigésima quinta.

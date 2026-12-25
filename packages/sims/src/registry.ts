@@ -13,6 +13,7 @@ import { riemann } from "./riemann";
 import { sir } from "./sir";
 import { taylor } from "./taylor";
 import { vanDerPol } from "./van-der-pol";
+import { vibratingString } from "./vibrating-string";
 
 /**
  * Every simulation in the catalogue. Adding one means adding its folder and one line here; nothing else in
@@ -33,6 +34,7 @@ export const registry = {
   sir,
   taylor,
   "van-der-pol": vanDerPol,
+  "vibrating-string": vibratingString,
 } as const satisfies Record<string, AnySimModule>;
 
 export type SimId = keyof typeof registry;

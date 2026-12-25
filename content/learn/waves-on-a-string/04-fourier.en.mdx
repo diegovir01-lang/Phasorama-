@@ -1,0 +1,114 @@
+{/* Waves on a string, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A sum of harmonics">
+
+The wave equation is linear, so a sum of harmonics, each swinging at its own frequency, is also a solution. Released from rest, the string is
+
+$$
+\begin{gathered}
+y(x, t) = \sum_{n=1}^{\infty} B_n \sin\frac{n\pi x}{L}\, \cos(\omega_n t) , \\
+\omega_n = \frac{n\pi c}{L} ,
+\end{gathered}
+$$
+
+and at $t = 0$ it must be the start, $y_0(x) = \sum B_n \sin(n\pi x/L)$. Joseph Fourier claimed in 1807 that any reasonable shape can be written that way, and the series that does it carries his name. Finding the $B_n$ rests on one fact: two different harmonics are **orthogonal**, the integral of their product over the string is zero.
+
+<Definition term="Fourier sine series">
+
+The **Fourier sine series** of a start $y_0(x)$ on $0 \le x \le L$ writes it as a sum of the string's harmonics. Multiply $y_0$ by $\sin(n\pi x/L)$ and integrate: every harmonic but the $n$-th gives zero, and the $n$-th gives $B_n L/2$. So:
+
+$$
+B_n = \frac{2}{L} \int_0^L y_0(x)\, \sin\frac{n\pi x}{L}\, dx .
+$$
+
+</Definition>
+
+<KnowledgeCheck id="string-series-check" />
+
+</ConceptSection>
+
+<ConceptSection title="A plucked string">
+
+A string plucked at $x_0$ to a height $A$ is a triangle: it rises in a straight line from 0 to $A$ at $x_0$ and falls in another back to 0 at $L$. Its integral, done in two pieces, gives:
+
+$$
+B_n = \frac{2 A L^2}{n^2 \pi^2\, x_0 (L - x_0)}\, \sin\frac{n\pi x_0}{L} .
+$$
+
+The coefficients fall off as $1/n^2$, so the first few harmonics hold almost all of the shape. The factor $\sin(n\pi x_0/L)$ vanishes for every harmonic with a node at the plucking point: a string plucked in the middle has no even harmonics, and one plucked at a fifth of its length has no fifth, tenth or fifteenth.
+
+<Figure id="string-pluck-sum" caption="A string plucked at x₀ = 0.2 m, dashed, and the sum of its first harmonics: one, three and ten terms. With ten the sum is already close to the triangle everywhere but the corner, which takes ever higher harmonics." />
+
+</ConceptSection>
+
+<ConceptSection title="How the energy is shared">
+
+All of a released string's energy is first in its stretch, $\tfrac12 T \int_0^L (\partial y/\partial x)^2\, dx$; as it moves, part turns into the kinetic energy $\tfrac12 \mu \int (\partial y/\partial t)^2\, dx$. Harmonic $n$ alone, swinging with amplitude $B_n$, has the constant energy
+
+$$
+E_n = \frac{\pi^2 T}{4L}\, n^2 B_n^2 ,
+$$
+
+and because harmonics are orthogonal, the energy of the whole string is just the sum of these: no harmonic ever passes energy to another. Each keeps the share it got from the start, like the two modes of the coupled oscillators.
+
+<WorkedExample title="Plucked in the middle">
+
+With $x_0 = L/2$, $\sin(n\pi/2)$ is 1, 0, $-1$, 0, … so only odd harmonics appear, with $B_n = 8A/(n^2\pi^2)$.
+
+1. Each odd harmonic's energy is $E_n \propto n^2 B_n^2 \propto 1/n^2$: the third has a ninth of the first's, the fifth a 25th.
+2. The start's energy is $\tfrac12 T \int (\partial y_0/\partial x)^2\, dx = 2TA^2/L$. With $T = 1$ N and $A = 5$ cm that is <Value of="pluckEnergy" /> mJ.
+3. The first harmonic's share is $E_1/E = 8/\pi^2 =$ <Value of="pluckShare1" />; the third's, <Value of="pluckShare3" />; the fifth's, <Value of="pluckShare5" />.
+
+</WorkedExample>
+
+<KnowledgeCheck id="string-energy-check" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The bars below the string show its harmonics, $n = 1$ to 10. Each solid bar is how much of $\sin(n\pi x/L)$ the string holds at that moment, swinging between $\pm|B_n|$ at its own frequency; the gray outline is $|B_n|$, the most it can reach.
+
+<Simulation preset="guitar" />
+
+In <Preset name="guitar" />, $T = 1$ N and $\mu = 1$ kg/m, so $c = 1$ m/s, without damping ($\gamma = 0$); the string is plucked $A = 5$ cm at $x_0 = 0.2$ m and released from rest. The fifth and tenth bars never move. The first four harmonics hold <Value of="guitarShare1" />, <Value of="guitarShare2" />, <Value of="guitarShare3" /> and <Value of="guitarShare4" /> of the energy, and the triangle's corner runs to and fro along the string.
+
+<Figure id="string-spectrum" caption="The share of the energy in each of the first ten harmonics, for a string plucked in the middle (top) and at x₀ = 0.2 m (bottom). The middle pluck has only odd harmonics; the pluck at a fifth of the length has every harmonic but the fifth and the tenth." />
+
+Every harmonic's frequency is a whole multiple of $f_1$, so after one period of the fundamental, $1/f_1 = 2L/c$, every harmonic has swung a whole number of times and the string is back at its start: the same <Value of="guitarPeriod" /> s that lesson 2 found with mirror images, measured here as <Value of="guitarTimed" /> s.
+
+<KnowledgeCheck id="string-missing-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Damping">
+
+A real string loses energy to the air and to its own supports. The simplest model adds a drag on each piece, proportional to its velocity:
+
+$$
+\frac{\partial^2 y}{\partial t^2} = c^2 \frac{\partial^2 y}{\partial x^2} - \gamma\, \frac{\partial y}{\partial t} .
+$$
+
+Each harmonic is then a damped oscillator, the one of the resonance unit: it fades as $e^{-\gamma t/2}$ while it swings at $\sqrt{\omega_n^2 - \gamma^2/4}$, a little slower than $\omega_n$. Because every harmonic fades at the same rate, the whole shape fades without changing, and its energy, which goes as the square of its size, falls as $e^{-\gamma t}$.
+
+<Simulation preset="damped" />
+
+In <Preset name="damped" />, $T = 1$ N and $\mu = 1$ kg/m, so $c = 1$ m/s, with damping $\gamma = 0.4$ s⁻¹; the string is plucked $A = 5$ cm at $x_0 = 0.2$ m and released from rest, the same pluck as before. After 10 s, $e^{-\gamma t} = e^{-4}$ predicts <Value of="dampedPredicted" /> of the energy left; the run keeps <Value of="dampedLeft" />.
+
+<Figure id="string-fade" caption="The energy of the damped pluck on the run, as dots, against e^(−γt), the solid curve, for 10 s. Every harmonic fades at the same rate, so the energy falls as one exponential." />
+
+The drag in this model is the same for every harmonic. In many real strings the losses grow with frequency, so the high harmonics die first and a plucked note sounds mellower as it fades.
+
+<KnowledgeCheck id="string-damping-predict" />
+
+</ConceptSection>
+
+<Summary>
+
+- Every start is a sum of harmonics, its Fourier sine series, with $B_n = \tfrac{2}{L}\int_0^L y_0(x)\sin(n\pi x/L)\,dx$, and each harmonic swings at its own $\omega_n$.
+- A pluck at $x_0$ has $B_n \propto \sin(n\pi x_0/L)/n^2$: no harmonic with a node at the plucking point.
+- Harmonic $n$ holds the energy $E_n = \pi^2 T n^2 B_n^2/(4L)$, constant without damping; the start's energy is their sum.
+- Because all frequencies are multiples of $f_1$, every shape returns after $2L/c$.
+- With damping $\gamma$, every harmonic fades as $e^{-\gamma t/2}$, so the shape keeps its form and the energy falls as $e^{-\gamma t}$.
+
+</Summary>

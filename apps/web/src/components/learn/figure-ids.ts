@@ -145,4 +145,13 @@ export const FIGURE_IDS = [
   "coupled-mode-energy",
   "coupled-response",
   "coupled-absorber",
+  // Waves on a string
+  "string-pulse",
+  "string-element",
+  "string-halves",
+  "string-images",
+  "string-modes",
+  "string-pluck-sum",
+  "string-spectrum",
+  "string-fade",
 ] as const;

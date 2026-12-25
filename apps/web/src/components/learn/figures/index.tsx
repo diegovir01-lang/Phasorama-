@@ -12,6 +12,7 @@ import { PENDULUM_FIGURES } from "./pendulum";
 import { RESONANCE_FIGURES } from "./resonance";
 import { RIEMANN_FIGURES } from "./riemann";
 import { SIR_FIGURES } from "./sir";
+import { STRING_FIGURES } from "./string";
 import { TAYLOR_FIGURES } from "./taylor";
 import { VDP_FIGURES } from "./vdp";
 import { WELL_FIGURES } from "./well";
@@ -38,6 +39,7 @@ export const FIGURES: Record<(typeof FIGURE_IDS)[number], (props: FigureProps) =
   ...WELL_FIGURES,
   ...ORBIT_FIGURES,
   ...COUPLED_FIGURES,
+  ...STRING_FIGURES,
 };
 
 /**

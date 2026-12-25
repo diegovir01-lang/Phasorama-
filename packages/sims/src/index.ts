@@ -265,3 +265,22 @@ export {
   type Mode as CoupledMode,
   type Swing as CoupledSteadySwing,
 } from "./coupled-oscillators";
+export {
+  closestShape as stringClosestShape,
+  coefficient as stringCoefficient,
+  energies as stringEnergies,
+  exact as stringExact,
+  halves as stringHalves,
+  harmonic as stringHarmonic,
+  harmonicEnergy as stringHarmonicEnergy,
+  layout as stringLayout,
+  measureTiming as stringTiming,
+  pointCoefficient as stringPointCoefficient,
+  startEnergy as stringStartEnergy,
+  vibratingString,
+  type Energies as StringEnergies,
+  type Harmonic as StringHarmonic,
+  type StringParams,
+  type StringScene,
+  type Timing as StringTiming,
+} from "./vibrating-string";

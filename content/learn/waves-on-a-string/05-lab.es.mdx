@@ -1,0 +1,113 @@
+{/* Ondas en una cuerda, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El panel superior muestra una cuerda de 1 m sujeta por los dos extremos: su desplazamiento $y$ frente a la posición $x$, en azul, con la forma inicial punteada en gris y, sin amortiguamiento, las dos mitades viajeras de la lección 2, naranja hacia la derecha y magenta hacia la izquierda. Las barras de abajo son los armónicos $n = 1$ a 10 de las lecciones 3 y 4: cada barra sólida es cuánto de ese armónico contiene la cuerda en ese momento, dentro de un contorno gris de lo más que puede alcanzar. Los controles fijan la tensión $T$, la masa por unidad de longitud $\mu$, el amortiguamiento $\gamma$, la forma inicial $y_0$ (un bulto, una pulsación o un armónico), dónde se centra el bulto o se pulsa la cuerda, $x_0$, qué armónico, $n$, y la altura $A$; la cuerda siempre empieza en reposo. El contador junto al botón de reproducir marca el tiempo $t$ en segundos.
+
+Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 1 a 4 junto a la simulación: la rapidez de las ondas $c = \sqrt{T/\mu}$; las frecuencias de los armónicos $f_n = nc/2L$; el tiempo $2L/c$ para que vuelva la forma inicial junto al momento en que la simulación estuvo más cerca de ella; para un bulto o una pulsación, el tiempo $L/c$ en que la cuerda es la forma inicial reflejada e invertida, también medido; la energía inicial por armónico, con los armónicos que le faltan; y la energía al inicio y al final de la simulación.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Una cuerda más tensa" preset="bump">
+
+$T = 1$ N y $\mu = 1$ kg/m, así que $c = 1$ m/s, sin amortiguamiento ($\gamma = 0$); la cuerda se suelta desde el reposo con un bulto de $A = 5$ cm de alto centrado en $x_0 = 0{,}5$ m. El bulto vuelve tras <Value of="bumpBack" /> s. Después harás la tensión cuatro veces mayor. Predice primero.
+
+<KnowledgeCheck id="lab-string-tension" />
+
+<Reveal after="lab-string-tension">
+
+- **Observa.** Las dos mitades llegan a los extremos en <Value of="bumpReach" /> s, se encuentran invertidas en el centro en <Value of="bumpMeet" /> s, y la tabla encuentra de nuevo la forma inicial en <Value of="bumpTimed" /> s.
+- **Después.** Pon $T$ en 4 N: la tabla marca $c =$ <Value of="tightSpeed" /> m/s, las mitades llegan a los extremos en <Value of="tightReach" /> s, y la forma inicial vuelve en <Value of="tightTimed" /> s.
+- **Explica.** La rapidez va como la raíz cuadrada de la tensión, así que cuatro veces la tensión duplica $c$ y reduce a la mitad todos los tiempos en la cuerda, tanto $L/c$ como $2L/c$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Una cuerda más pesada" preset="pluck">
+
+$T = 1$ N y $\mu = 1$ kg/m, así que $c = 1$ m/s, sin amortiguamiento ($\gamma = 0$); la cuerda se pulsa $A = 5$ cm en $x_0 = 0{,}5$ m y se suelta desde el reposo. Su fundamental es de <Value of="pluckF1" /> Hz. Después harás la cuerda cuatro veces más pesada, con la misma tensión. Predice primero.
+
+<KnowledgeCheck id="lab-string-density" />
+
+<Reveal after="lab-string-density">
+
+- **Observa.** Solo se mueven las barras impares. El triángulo se aplana, se invierte en 1 s y vuelve en <Value of="pluckTimed" /> s.
+- **Después.** Pon $\mu$ en 4 kg/m: $c =$ <Value of="heavySpeed" /> m/s y $f_1 =$ <Value of="heavyF1" /> Hz, la mitad; la forma inicial vuelve en <Value of="heavyTimed" /> s, y las fracciones de los armónicos no cambian.
+- **Explica.** $c = \sqrt{T/\mu}$, así que cuatro veces la masa reduce a la mitad la rapidez y todas las frecuencias. Solo la forma inicial fija los $B_n$, así que las fracciones se mantienen.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Una oscilación mayor" preset="fundamental">
+
+$T = 1$ N y $\mu = 1$ kg/m, así que $c = 1$ m/s, sin amortiguamiento ($\gamma = 0$); la cuerda se suelta desde el reposo en el armónico $n = 1$, de $A = 5$ cm de alto, con una energía de <Value of="fundamentalEnergy" /> mJ. Después duplicarás la altura. Predice primero.
+
+<KnowledgeCheck id="lab-string-height" />
+
+<Reveal after="lab-string-height">
+
+- **Observa.** El arco oscila una vez cada <Value of="fundamentalTimed" /> s, como mide la tabla.
+- **Después.** Pon $A$ en 0,1 m: la oscilación sigue tardando <Value of="tallTimed" /> s, y la energía es de <Value of="tallEnergy" /> mJ, cuatro veces más.
+- **Explica.** La ecuación de onda es lineal: el doble de forma inicial da el doble de movimiento, a las mismas frecuencias. La energía va como el cuadrado del tamaño, $E_n \propto B_n^2$. Eso vale mientras las pendientes sigan siendo pequeñas, que es lo que supuso la deducción.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="El segundo armónico" preset="fundamental">
+
+$T = 1$ N y $\mu = 1$ kg/m, así que $c = 1$ m/s, sin amortiguamiento ($\gamma = 0$); la cuerda se suelta desde el reposo en el armónico $n = 1$, de $A = 5$ cm de alto, y oscila una vez cada <Value of="fundamentalTimed" /> s. Después la empezarás en el armónico 2. Predice primero.
+
+<KnowledgeCheck id="lab-string-second" />
+
+<Reveal after="lab-string-second">
+
+- **Observa.** Un arco sube y baja, y solo se mueve la primera barra.
+- **Después.** Pon $n$ en 2: dos arcos oscilan en oposición, el centro de la cuerda se queda quieto, solo se mueve la segunda barra, y cada oscilación tarda <Value of="secondTimed" /> s.
+- **Explica.** El armónico 2 tiene $f_2 = 2f_1$ y un nodo, en $x = L/2$. Las mitades viajeras siguen atravesándose, pero siempre se cancelan en el centro.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Pulsada a un cuarto" preset="guitar">
+
+$T = 1$ N y $\mu = 1$ kg/m, así que $c = 1$ m/s, sin amortiguamiento ($\gamma = 0$); la cuerda se pulsa $A = 5$ cm en $x_0 = 0{,}2$ m y se suelta desde el reposo, y le faltan el quinto y el décimo armónico. Después la pulsarás a un cuarto de su longitud. Predice primero.
+
+<KnowledgeCheck id="lab-string-quarter" />
+
+<Reveal after="lab-string-quarter">
+
+- **Observa.** La quinta y la décima barra se quedan vacías, y la tabla las lista como ausentes.
+- **Después.** Pon $x_0$ en 0,25 m: ahora se quedan vacías la cuarta y la octava barra. Los tres primeros armónicos tienen el <Value of="quarterShare1" />, el <Value of="quarterShare2" /> y el <Value of="quarterShare3" /> de la energía.
+- **Explica.** $B_n \propto \sin(n\pi x_0/L)$ se anula cuando $x_0$ es un nodo del armónico $n$: en $L/4$, los armónicos 4, 8, 12 y así sucesivamente. Cuanto más cerca del extremo se pulsa, más energía va a los armónicos altos, y por eso una guitarra tocada cerca del puente suena más brillante.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="El doble de amortiguamiento" preset="damped">
+
+$T = 1$ N y $\mu = 1$ kg/m, así que $c = 1$ m/s, con amortiguamiento $\gamma = 0{,}4$ s⁻¹; la cuerda se pulsa $A = 5$ cm en $x_0 = 0{,}2$ m y se suelta desde el reposo. Tras 10 s conserva el <Value of="dampedLeft" /> de su energía. Después duplicarás el amortiguamiento. Predice primero.
+
+<KnowledgeCheck id="lab-string-damping" />
+
+<Reveal after="lab-string-damping">
+
+- **Observa.** La pulsación se desvanece sin cambiar de forma, y sigue volviendo cerca de su forma inicial en <Value of="dampedTimed" /> s.
+- **Después.** Pon $\gamma$ en 0,8 s⁻¹: tras 10 s solo queda el <Value of="doubleLeft" /> de la energía, frente al <Value of="doublePredicted" /> que da $e^{-\gamma t}$.
+- **Explica.** La energía cae como $e^{-\gamma t}$, así que duplicar $\gamma$ eleva al cuadrado la fracción que queda: $(e^{-4})^2 = e^{-8}$. La fracción de cada armónico se mantiene, porque todos se desvanecen al mismo ritmo.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

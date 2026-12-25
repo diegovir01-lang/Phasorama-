@@ -1,0 +1,74 @@
+{/* Ondas en una cuerda, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Una forma que viaja">
+
+Sostén un extremo de una cuerda larga y tensa, con el otro atado a una pared, y sacude la mano una vez hacia arriba y hacia abajo. Un bulto recorre la cuerda hacia la pared. La cuerda en sí no va a ninguna parte: cada trozo sube cuando llega el bulto y vuelve a bajar cuando pasa. Lo que viaja es la forma, y con ella energía, mientras la cuerda se queda donde estaba.
+
+<Definition term="Onda">
+
+Una **onda** es una perturbación que viaja por un medio mientras el propio medio solo se mueve alrededor de donde estaba. En una cuerda la perturbación es el **desplazamiento** $y(x, t)$, cuánto se aparta de su línea recta de reposo el trozo de cuerda que está en la posición $x$ en el instante $t$, medido de través.
+
+</Definition>
+
+Una forma $f$ que se mueve hacia la derecha con rapidez $c$ sin cambiar es $y(x, t) = f(x - ct)$: lo que la cuerda tenía en $x = 0$ en $t = 0$, lo tiene en $x = ct$ en el instante $t$. Una forma que se mueve hacia la izquierda es $g(x + ct)$. La rapidez $c$ es la **rapidez de la onda**, lo rápido que se mueve la forma a lo largo de la cuerda, que no tiene nada que ver con lo rápido que sube y baja cada trozo.
+
+<KnowledgeCheck id="string-move-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué tan rápido">
+
+Dos propiedades de la cuerda fijan la rapidez de la onda: su **tensión** $T$, el tirón a lo largo de ella, en newtons, y su **masa por unidad de longitud** $\mu$, en kg/m. La tensión es lo que hace volver un trozo desplazado hacia la línea de reposo, y la masa es lo que se resiste a moverse. Una cuerda más tensa envía las ondas más rápido, una más pesada más despacio, y la lección 2 deduce exactamente cómo:
+
+$$
+c = \sqrt{\frac{T}{\mu}} .
+$$
+
+Las unidades cuadran: N/(kg/m) es (kg·m/s²)·(m/kg) = m²/s², cuya raíz cuadrada es m/s. Cuadruplicar la tensión duplica la rapidez; cuadruplicar la masa por unidad de longitud la reduce a la mitad.
+
+<WorkedExample title="Una cuerda fina de acero">
+
+Una cuerda fina de acero tiene $\mu = 0{,}5$ g/m, es decir $5 \times 10^{-4}$ kg/m, y se estira con $T = 72$ N.
+
+1. $T/\mu = 72 / (5 \times 10^{-4}) = 144\,000$ m²/s².
+2. $c = \sqrt{144\,000} \approx$ <Value of="steelSpeed" /> m/s, más rápido que el sonido en el aire.
+3. Un bulto en un tramo de 0,65 m de ella lo cruza de un extremo al otro en $0{,}65/c \approx$ <Value of="steelCross" /> ms.
+
+</WorkedExample>
+
+<KnowledgeCheck id="string-speed-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La simulación sigue una cuerda de 1 m sujeta por los dos extremos. El panel superior muestra su desplazamiento $y$ frente a la posición $x$, en metros: la cuerda en azul, la forma de la que partió punteada en gris y, sin amortiguamiento, dos curvas punteadas más, naranja y magenta, que explica la lección 2. Las barras de abajo muestran cuánto contiene la cuerda de cada armónico, el tema de las lecciones 3 y 4. El contador junto al botón de reproducir marca el tiempo $t$ en segundos.
+
+<Simulation preset="bump" />
+
+En <Preset name="bump" />, la tensión es $T = 1$ N y $\mu = 1$ kg/m, así que $c = 1$ m/s, sin amortiguamiento ($\gamma = 0$); la cuerda se suelta desde el reposo con un bulto de $A = 5$ cm de alto centrado en $x_0 = 0{,}5$ m. Se divide en dos bultos, cada uno de <Value of="bumpHalf" /> cm de alto, que se separan a 1 m/s. Cada uno llega a un extremo en <Value of="bumpReach" /> s y regresa invertido.
+
+<Figure id="string-pulse" caption="El bulto del primer escenario en cinco momentos, de t = 0 arriba a t = 1 s abajo. Se divide en dos bultos de la mitad de alto que se separan, llegan a los extremos en 0,5 s, regresan invertidos y se encuentran en el centro en 1 s, donde suman el bulto completo, invertido." />
+
+En $t =$ <Value of="bumpMeet" /> s los dos bultos invertidos se encuentran en el centro y suman el bulto completo, al revés. Se atraviesan, se reflejan de nuevo, ahora sin invertir, y en $t =$ <Value of="bumpBack" /> s la cuerda vuelve a estar como empezó. A la simulación no se le dijo que hiciera esto: solo aplica la ley de Newton a cada trozo de la cuerda.
+
+<KnowledgeCheck id="string-reflect-predict" />
+
+</ConceptSection>
+
+<ConceptSection title="Un extremo fijo">
+
+¿Por qué un bulto regresa invertido? Cuando llega a la pared, la cuerda tira de la pared hacia arriba, y la pared, que no puede moverse, tira de la cuerda hacia abajo. La cuerda lleva entonces ese tirón hacia abajo de vuelta por donde vino el bulto. La lección 2 encuentra el mismo resultado sin ningún argumento de fuerzas: la única manera de que una onda mantenga en cero el extremo de la cuerda es que llegue al mismo tiempo, desde el otro lado, un bulto espejo invertido.
+
+<KnowledgeCheck id="string-end-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Una onda es una forma que viaja a lo largo de la cuerda mientras cada trozo de la cuerda solo se mueve de través. Una forma que se mueve hacia la derecha con rapidez $c$ es $f(x - ct)$; una que se mueve hacia la izquierda, $g(x + ct)$.
+- La rapidez de las ondas en una cuerda es $c = \sqrt{T/\mu}$: la tensión hace volver la cuerda, su masa se resiste.
+- Un bulto soltado desde el reposo se divide en dos bultos de la mitad de alto que se separan a $c$.
+- En un extremo fijo un bulto se refleja invertido; tras dos reflexiones vuelve a estar derecho.
+
+</Summary>

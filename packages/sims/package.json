@@ -19,7 +19,8 @@
     "./riemann": "./src/riemann/index.ts",
     "./sir": "./src/sir/index.ts",
     "./taylor": "./src/taylor/index.ts",
-    "./van-der-pol": "./src/van-der-pol/index.ts"
+    "./van-der-pol": "./src/van-der-pol/index.ts",
+    "./vibrating-string": "./src/vibrating-string/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",

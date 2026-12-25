@@ -1,0 +1,94 @@
+{/* Waves on a string, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Shapes that only swing">
+
+Lesson 2 followed shapes that travel. Some shapes do not seem to travel at all: the whole string swings in place, every piece in step, keeping its form and changing only its size. Look for such a motion, $y(x, t) = X(x)\cos(\omega t)$, a fixed shape $X$ times one oscillation. Put it into the wave equation; the cosine cancels and the shape must satisfy
+
+$$
+X''(x) = -\frac{\omega^2}{c^2}\, X(x) , \qquad X(0) = X(L) = 0 .
+$$
+
+The solutions of $X'' = -k^2 X$ are sines and cosines of $kx$, with $k = \omega/c$. The cosine is 1 at $x = 0$, so the fixed end leaves only $X = \sin(kx)$. The other end needs $\sin(kL) = 0$, so $kL$ must be a whole multiple of $\pi$: $k = n\pi/L$ with $n = 1, 2, 3, \dots$
+
+<Definition term="Harmonics">
+
+The string's **harmonics**, or **normal modes**, are the shapes $\sin(n\pi x/L)$, $n = 1, 2, 3, \dots$, each swinging at its own angular frequency $\omega_n = n\pi c/L$, that is at the frequency:
+
+$$
+f_n = \frac{n\,c}{2L} = n f_1 , \qquad f_1 = \frac{c}{2L} = \frac{1}{2L}\sqrt{\frac{T}{\mu}} .
+$$
+
+The first, $f_1$, is the **fundamental**, and every other one is a whole multiple of it.
+
+</Definition>
+
+<KnowledgeCheck id="string-harmonic-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Nodes and antinodes">
+
+Harmonic $n$ is $n$ arches of a sine, alternately up and down. Where two arches meet, the string never moves: those points are **nodes**, and harmonic $n$ has $n - 1$ of them between the ends, at $x = L/n, 2L/n, \dots$ Halfway between two nodes the string swings most: those points are **antinodes**.
+
+<Figure id="string-modes" caption="The first four harmonics. Each is drawn at its two extremes, solid and dashed, with dots at the nodes, the points that never move. Harmonic n has n arches and n − 1 nodes between the ends, and swings n times as often as the first." />
+
+The coupled oscillators of the previous unit had two normal modes, one for each mass. A string is a row of masses so close together that it has infinitely many. The simulation follows 199 points of the string, 5 mm apart, so it holds 199 harmonics: far more than any start it is given needs.
+
+<KnowledgeCheck id="string-nodes-check" />
+
+</ConceptSection>
+
+<ConceptSection title="A standing wave is two traveling waves">
+
+A harmonic is also a sum of two traveling waves. By the identity $\sin a \cos b = \tfrac12[\sin(a - b) + \sin(a + b)]$, with $\omega_n = c\,k_n$,
+
+$$
+\begin{aligned}
+\sin(k_n x)\cos(\omega_n t) &= \tfrac12 \sin\!\big(k_n (x - ct)\big) \\
+&\quad + \tfrac12 \sin\!\big(k_n (x + ct)\big) .
+\end{aligned}
+$$
+
+Two equal sine waves running opposite ways, each reflecting at the ends into the other, add up to a pattern that stays in place: a **standing wave**. Its nodes are the points where the two always cancel.
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+<Simulation preset="fundamental" />
+
+In <Preset name="fundamental" />, $T = 1$ N and $\mu = 1$ kg/m, so $c = 1$ m/s, without damping ($\gamma = 0$); the string is released from rest in harmonic $n = 1$, $A = 5$ cm high. It swings as one arch at $f_1 = c/2L =$ <Value of="fundamentalFrequency" /> Hz, once every <Value of="fundamentalPeriod" /> s, and the run measures <Value of="fundamentalTimed" /> s. Only the first bar below the string moves.
+
+Load <Preset name="third" /> to see harmonic 3: three arches, two nodes at $x = 1/3$ and $2/3$ m, and a swing three times as fast, every <Value of="thirdTimed" /> s on the run. Only the third bar moves. In both runs the two dashed traveling halves run through each other and add up to a shape that only swings.
+
+<KnowledgeCheck id="string-octave-predict" />
+
+</ConceptSection>
+
+<ConceptSection title="Tuning a string">
+
+The fundamental $f_1 = \tfrac{1}{2L}\sqrt{T/\mu}$ says how every string instrument is tuned. Tightening a string raises its pitch; a heavier string, for the low notes, has a lower pitch for the same tension; pressing a string against a fret shortens the part that swings and raises the pitch.
+
+<WorkedExample title="A plucked steel string">
+
+Take the steel string of lesson 1, with $c \approx$ <Value of="steelSpeed" /> m/s, and let a length $L = 0.65$ m of it swing.
+
+1. The fundamental is $f_1 = c/2L =$ <Value of="steelSpeed" /> $/\,1.3 \approx$ <Value of="steelF1" /> Hz.
+2. Its next harmonics are $f_2 \approx$ <Value of="steelF2" /> Hz and $f_3 \approx$ <Value of="steelF3" /> Hz.
+3. Pressed at a fret halfway along, only $L = 0.325$ m swings, and every frequency doubles: one octave higher.
+
+</WorkedExample>
+
+<KnowledgeCheck id="string-frequency-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- A string held at both ends swings in place only in its harmonics, $\sin(n\pi x/L)\cos(\omega_n t)$, with $\omega_n = n\pi c/L$.
+- Their frequencies are whole multiples of the fundamental: $f_n = n f_1$, $f_1 = c/2L = \tfrac{1}{2L}\sqrt{T/\mu}$.
+- Harmonic $n$ has $n$ arches and $n - 1$ nodes between the ends, points that never move.
+- A standing wave is the sum of two equal sine waves running opposite ways.
+- Tighter, lighter or shorter strings sound higher.
+
+</Summary>

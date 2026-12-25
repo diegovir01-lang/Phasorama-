@@ -1,0 +1,62 @@
+{
+  "id": "vibrating-string",
+  "version": "1.0.0",
+  "presets": {
+    "bump": {
+      "timeline": "266b226ccd3874e33e933432a40f08af4a29aca6871bb92b28da52c65e064aea",
+      "draw": {
+        "0": "fa6b58efade8b5bbc4efb5df0ef4eb6a9a644953a2b5b0b156563a2eb9a93eb1",
+        "150": "e02ee82957cc0b64a0163040c4431e4301645a85bbb7777f8946a8a207d5e72c",
+        "300": "a054fd15aa642e4d7d737fffaba5e2d4fe5b0e8e26293cd625591338a975a067"
+      }
+    },
+    "damped": {
+      "timeline": "af7e71c472c51737e3026e612b7bd0c309020e3c8464cad21bd30f26c4587653",
+      "draw": {
+        "0": "0110783b052bdd1e87b7dd034949e583133f88fcbc1df4cd14222f9f8b349506",
+        "250": "e2bdc4be7f6982a4d1576994fb1bc1f5cecf235efb58b25f5c8ae1685f2599af",
+        "500": "e5cf777cc41c2693e83ed74cfb79ad49b3c29487d0753b5b4cdea4caefcd8b79"
+      }
+    },
+    "fundamental": {
+      "timeline": "7c04fcdf8c98de8981f0ee24771d7c5a4ddc83da5a5147873f4cbab845acc0c4",
+      "draw": {
+        "0": "44e968f15f347b0d2893520f3e455ef52f7f2b312538686b26b6b8d0634f5a88",
+        "150": "45377e5d8f084d1b2aab835b7fe4b0a8c236b052a3c5b5711ce18f5ef24372be",
+        "300": "15919bfd4a599fb44037f204e9e1243289438a3fd702dfd1eee2992f5eed29e4"
+      }
+    },
+    "guitar": {
+      "timeline": "9ba99a9d513133a27d93808cf7eb9686c25a68cf14c924570427d75fadc1d675",
+      "draw": {
+        "0": "65924254b24a9a0880528914567cc50958bd1bef1172632c5512f9aa08b7a9e3",
+        "150": "fd11160c3298b080d7b4ddc93abc98038f279a1bb2e296024b481f9f47acbb51",
+        "300": "e3b79ac3913f6b4f4f3255b277dab53112292c1152c6b7a9529c4a7363d1431b"
+      }
+    },
+    "offcenter": {
+      "timeline": "3dedf04e863294a31d5a0aff47931792f9281867955155c23f77b51f9b2d734a",
+      "draw": {
+        "0": "d05c640a228c9c66d050c7e60c1e980a46ee7f5d9489ef0d2254c6c8fab1aa61",
+        "150": "50d4d2bd0ea446c6a19bd971e320a9665a7589f1a7c246cec141ec561459e290",
+        "300": "ebd789bd458bf4a203806f8c2f952581614b3bae363572a9105c003a1dbf1f09"
+      }
+    },
+    "pluck": {
+      "timeline": "3144c0717beaafb64f57bca943a7415d0c8722c0198de0dbefcc61e9bd06cbb1",
+      "draw": {
+        "0": "d951ba1f20c26a01ba99ed5c774abb19c8ad6e5123b761ec072a01aff2d56470",
+        "150": "fe4dec393a9f1c61c1abe1d5c88c990e5b6902795233a343975e49002d861cec",
+        "300": "2a4c4080b31899fb3344737d78d0729ad5ac5a80058467c0859c2a1e7c58de77"
+      }
+    },
+    "third": {
+      "timeline": "6eb41f538ed83e7e1f6b7c88f96e8addb70eed2b81960fb4bd34e5f027b12099",
+      "draw": {
+        "0": "dbd26762e4ae84838a8682a53612e38964fe1fcc2a2007a58dca6cf0261b3298",
+        "100": "3fdf7cd610fdab499f14d1afad1baa84f178dd4fa0aaef0e62e43e112b1fcafc",
+        "200": "8e440d899be3f10776352fcf93f49a816a2cca6c9b4007b96a4455ababa0eaef"
+      }
+    }
+  }
+}

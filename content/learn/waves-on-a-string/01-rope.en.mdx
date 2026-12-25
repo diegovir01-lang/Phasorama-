@@ -1,0 +1,74 @@
+{/* Waves on a string, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A shape that travels">
+
+Hold one end of a long, taut string, the other tied to a wall, and flick your hand up and down once. A bump runs along the string toward the wall. The string itself goes nowhere: each piece of it rises as the bump arrives and falls back as it passes. What travels is the shape, and with it energy, while the string stays where it was.
+
+<Definition term="Wave">
+
+A **wave** is a disturbance that travels through a medium while the medium itself only moves about where it was. On a string the disturbance is the **displacement** $y(x, t)$, how far the piece of string at position $x$ is from its straight rest line at time $t$, measured across the string.
+
+</Definition>
+
+A shape $f$ that moves to the right at speed $c$ without changing is $y(x, t) = f(x - ct)$: whatever the string held at $x = 0$ at $t = 0$, it holds at $x = ct$ at time $t$. A shape moving to the left is $g(x + ct)$. The speed $c$ is the **wave speed**, how fast the shape moves along the string, which has nothing to do with how fast each piece moves up and down.
+
+<KnowledgeCheck id="string-move-check" />
+
+</ConceptSection>
+
+<ConceptSection title="How fast">
+
+Two properties of the string set the wave speed: its **tension** $T$, the pull along it, in newtons, and its **mass per unit length** $\mu$, in kg/m. The tension is what pulls a displaced piece back toward the rest line, and the mass is what resists being moved. A tighter string sends waves faster, a heavier one slower, and lesson 2 derives exactly how:
+
+$$
+c = \sqrt{\frac{T}{\mu}} .
+$$
+
+The units check: N/(kg/m) is (kg·m/s²)·(m/kg) = m²/s², whose square root is m/s. Quadrupling the tension doubles the speed; quadrupling the mass per length halves it.
+
+<WorkedExample title="A thin steel string">
+
+A thin steel string has $\mu = 0.5$ g/m, that is $5 \times 10^{-4}$ kg/m, and is stretched to $T = 72$ N.
+
+1. $T/\mu = 72 / (5 \times 10^{-4}) = 144\,000$ m²/s².
+2. $c = \sqrt{144\,000} \approx$ <Value of="steelSpeed" /> m/s, faster than sound in air.
+3. A bump on a 0.65 m length of it crosses from one end to the other in $0.65/c \approx$ <Value of="steelCross" /> ms.
+
+</WorkedExample>
+
+<KnowledgeCheck id="string-speed-check" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The simulation follows a string 1 m long held at both ends. The top panel shows its displacement $y$ against the position $x$, in meters: the string in blue, the shape it started from dashed in gray, and, without damping, two more dashed curves, orange and magenta, that lesson 2 explains. The bars below show how much of each harmonic the string holds, the subject of lessons 3 and 4. The counter beside the play button reads the time $t$ in seconds.
+
+<Simulation preset="bump" />
+
+In <Preset name="bump" />, the tension is $T = 1$ N and $\mu = 1$ kg/m, so $c = 1$ m/s, without damping ($\gamma = 0$); the string is released from rest from a bump $A = 5$ cm high centered at $x_0 = 0.5$ m. It splits into two bumps, each <Value of="bumpHalf" /> cm high, that run apart at 1 m/s. Each reaches an end at <Value of="bumpReach" /> s, and comes back upside down.
+
+<Figure id="string-pulse" caption="The bump of the first preset at five moments, from t = 0 at the top to t = 1 s at the bottom. It splits into two bumps of half the height that run apart, reach the ends at 0.5 s, come back upside down and meet in the middle at 1 s, where they add up to the whole bump, inverted." />
+
+At $t =$ <Value of="bumpMeet" /> s the two inverted bumps meet in the middle and add up to the whole bump, upside down. They pass through each other, reflect again, right side up this time, and at $t =$ <Value of="bumpBack" /> s the string is back where it started. Nothing in the simulation was told to do this: it only applies Newton's law to each piece of the string.
+
+<KnowledgeCheck id="string-reflect-predict" />
+
+</ConceptSection>
+
+<ConceptSection title="A fixed end">
+
+Why does a bump come back upside down? As it arrives at the wall, the string pulls up on the wall, and the wall, which cannot move, pulls the string down. The string then carries that downward pull back the way the bump came. Lesson 2 finds the same result without any argument about forces: the only way for a wave to keep the end of the string at zero is for a mirror bump, upside down, to arrive from the other side at the same moment.
+
+<KnowledgeCheck id="string-end-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- A wave is a shape that travels along the string while each piece of the string only moves across it. A shape moving right at speed $c$ is $f(x - ct)$; one moving left, $g(x + ct)$.
+- The wave speed on a string is $c = \sqrt{T/\mu}$: the tension pulls the string back, its mass resists.
+- A bump released from rest splits into two half-height bumps that run apart at $c$.
+- At a fixed end a bump reflects upside down; after two reflections it is right side up again.
+
+</Summary>

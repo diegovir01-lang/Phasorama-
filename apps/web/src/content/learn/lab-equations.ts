@@ -41,6 +41,11 @@ export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
     params: { omega0: String.raw`\omega_0`, kappa: String.raw`\kappa`, gamma: String.raw`\gamma`, force: "F", omega: String.raw`\omega` },
     initial: { x10: "x_1(0)", x20: "x_2(0)" },
   },
+  "vibrating-string": {
+    tex: String.raw`\begin{gathered} \frac{\partial^2 y}{\partial t^2} = \frac{\p{T}}{\p{\mu}}\,\frac{\partial^2 y}{\partial x^2} - \p{\gamma}\,\frac{\partial y}{\partial t} \\ y(0, t) = y(L, t) = 0, \qquad L = 1\ \text{m} \\ y(x, 0) = \p{y_0}(x), \qquad \frac{\partial y}{\partial t}(x, 0) = 0 \\[6pt] \p{y_0}(x) = \begin{cases} \p{A}\cos^2\dfrac{\pi s}{2w}, & |s| < w \\ 0, & |s| \ge w \end{cases} \\ s = x - \p{x_0}, \qquad w = \tfrac{L}{10} \\[4pt] \p{A}\,\min\!\Big(\frac{x}{\p{x_0}},\ \frac{L - x}{L - \p{x_0}}\Big), \qquad \p{A}\sin\frac{\p{n}\,\pi x}{L} \end{gathered}`,
+    params: { tension: "T", density: String.raw`\mu`, gamma: String.raw`\gamma`, shape: "y_0", at: "x_0", n: "n", height: "A" },
+    initial: {},
+  },
   "double-well": {
     tex: String.raw`\begin{gathered} \dot x = y \\ \dot y = x - x^3 - \p{\gamma}\, y + \p{F} \\ (x(0),\ y(0)) = (\p{x_0},\ \p{y_0}) \end{gathered}`,
     params: { gamma: String.raw`\gamma`, force: "F" },

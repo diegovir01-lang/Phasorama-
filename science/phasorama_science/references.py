@@ -303,6 +303,21 @@ def write_coupled(check: bool) -> int:
     return 0
 
 
+def write_string(check: bool) -> int:
+    from .string import build as build_string
+
+    data = build_string()
+    path = path_for("vibrating-string-structure")
+    if check:
+        stored = json.loads(path.read_text())
+        ok = _close(data, stored, 1e-9)
+        print(f"vibrating-string-structure: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"vibrating-string-structure: wrote {path.name} ({len(data['presets'])} presets, {len(data['grid'])} grid starts, {len(data['chain'])} DOP853 runs)")
+    return 0
+
+
 def _close(a, b, rel: float) -> bool:
     """Same structure and strings, and every number within rel (relative, or absolute below 1)."""
     if isinstance(a, dict):
@@ -331,6 +346,7 @@ def main(argv: list[str]) -> int:
     status |= write_double_well(check)
     status |= write_orbits(check)
     status |= write_coupled(check)
+    status |= write_string(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

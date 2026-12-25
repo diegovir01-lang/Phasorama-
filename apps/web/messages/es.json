@@ -924,6 +924,67 @@
         "resonances": "Resonancias ω₁, ω₂; masa 1 quieta en √(ω₀² + κ)",
         "resonancesNote": "la ω del forzamiento = {omega} rad/s"
       }
+    },
+    "vibrating-string": {
+      "title": "Una cuerda sujeta por los dos extremos",
+      "describe": "Una cuerda de 1 m, sujeta por los dos extremos, con tensión T = {tension} N y μ = {density} kg/m, de modo que las ondas la recorren a c = √(T/μ) = {speed} m/s, mostrada como el desplazamiento y de la cuerda frente a la posición x, con la intensidad de cada armónico en barras debajo. {shape, select, bump {Se suelta desde el reposo con un bulto de {height} cm de alto centrado en x₀ = {at} m: dos bultos de la mitad de alto se separan, se invierten en los extremos y regresan.} pluck {Se pulsa {height} cm en x₀ = {at} m y se suelta desde el reposo: dos mitades del triángulo se separan y se reflejan, invertidas, en los extremos.} other {Se suelta desde el reposo en el armónico n = {n}, de {height} cm de alto: la forma se mantiene y oscila en su lugar.}} La fundamental es f₁ = c/2L = {fundamental} Hz y la forma inicial regresa cada {period} s. {damped, select, yes {El amortiguamiento γ = {gamma} s⁻¹ hace que toda la forma se desvanezca como e^(−γt/2).} other {No hay amortiguamiento.}} La simulación dura {duration} s.",
+      "params": {
+        "tension": "T, tensión (N)",
+        "density": "μ, masa por unidad de longitud (kg/m)",
+        "gamma": "γ, tasa de amortiguamiento (s⁻¹)",
+        "shape": "y₀, la forma inicial",
+        "at": "x₀, centro del bulto o punto donde se pulsa (m)",
+        "n": "n, qué armónico",
+        "height": "A, altura inicial (m)"
+      },
+      "options": {
+        "shape": {
+          "bump": "Un bulto",
+          "pluck": "Una pulsación",
+          "harmonic": "Un armónico"
+        }
+      },
+      "presets": {
+        "bump": "Un bulto en el centro",
+        "offcenter": "Un bulto fuera del centro",
+        "fundamental": "El primer armónico",
+        "third": "El tercer armónico",
+        "pluck": "Pulsada en el centro",
+        "guitar": "Pulsada cerca del extremo",
+        "damped": "Pulsada cerca del extremo, con amortiguamiento"
+      },
+      "layers": {
+        "start": "La forma inicial, punteada",
+        "halves": "Las dos mitades viajeras (sin amortiguamiento)",
+        "harmonics": "Las barras de los armónicos"
+      },
+      "canvas": {
+        "toRight": "→ hacia la derecha",
+        "toLeft": "← hacia la izquierda",
+        "harmonics": "armónicos n"
+      },
+      "readout": {
+        "title": "Resultados: la teoría junto a la simulación",
+        "speed": "Rapidez de las ondas c = √(T/μ)",
+        "speedNote": "una onda cruza la cuerda, L/c, en {cross} s",
+        "fundamental": "Armónicos fₙ = nc/2L",
+        "fundamentalNote": "f₂ = {f2} Hz, f₃ = {f3} Hz; el armónico n tiene n arcos y n − 1 puntos quietos",
+        "period": "La forma inicial regresa tras 2L/c",
+        "periodHarmonic": "El armónico n regresa tras 2L/(nc)",
+        "periodHarmonicDamped": "El armónico n regresa tras 2π/√(ωₙ² − γ²/4), ωₙ = nπc/L",
+        "periodNote": "en la simulación, la cuerda estuvo más cerca de su forma inicial en t = {t} s",
+        "periodDampedNote": "en la simulación, más cerca de su forma inicial en t = {t} s: el amortiguamiento hace un poco más lento cada armónico",
+        "mirror": "En L/c, la forma inicial invertida y de extremo a extremo, −y₀(L − x)",
+        "mirrorNote": "en la simulación, más cerca de esa forma en t = {t} s",
+        "tooShort": "la simulación ({duration} s) es demasiado corta para verlo",
+        "shares": "La energía inicial por armónico",
+        "sharesNote": "armónicos que faltan en la forma inicial: n = {missing}",
+        "sharesNoteAll": "están todos los armónicos del 1 al 10",
+        "sharesNoteOne": "un solo armónico tiene toda la energía",
+        "energy": "Energía, ½T∫y₀′² dx al inicio",
+        "energyNote": "en los 199 puntos: {start} mJ al inicio, {end} mJ al final",
+        "energyDampedNote": "en los 199 puntos: {start} mJ al inicio, {end} mJ al final; e^(−γt) predice {predicted} mJ"
+      }
     }
   },
   "privacy": {

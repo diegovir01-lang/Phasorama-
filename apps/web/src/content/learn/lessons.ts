@@ -360,4 +360,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/coupled-oscillators-and-normal-modes/06-synthesis.es.mdx"),
     },
   },
+  "waves-on-a-string": {
+    rope: {
+      en: () => import("../../../../../content/learn/waves-on-a-string/01-rope.en.mdx"),
+      es: () => import("../../../../../content/learn/waves-on-a-string/01-rope.es.mdx"),
+    },
+    equation: {
+      en: () => import("../../../../../content/learn/waves-on-a-string/02-equation.en.mdx"),
+      es: () => import("../../../../../content/learn/waves-on-a-string/02-equation.es.mdx"),
+    },
+    harmonics: {
+      en: () => import("../../../../../content/learn/waves-on-a-string/03-harmonics.en.mdx"),
+      es: () => import("../../../../../content/learn/waves-on-a-string/03-harmonics.es.mdx"),
+    },
+    fourier: {
+      en: () => import("../../../../../content/learn/waves-on-a-string/04-fourier.en.mdx"),
+      es: () => import("../../../../../content/learn/waves-on-a-string/04-fourier.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/waves-on-a-string/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/waves-on-a-string/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/waves-on-a-string/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/waves-on-a-string/06-synthesis.es.mdx"),
+    },
+  },
 };

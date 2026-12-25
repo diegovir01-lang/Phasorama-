@@ -1,0 +1,93 @@
+{/* Ondas en una cuerda, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="La ley de Newton para un trozo de cuerda">
+
+Toma un trozo corto de la cuerda, entre $x$ y $x + \Delta x$, desplazado de la línea de reposo. Su masa es $\mu\,\Delta x$. El resto de la cuerda tira de cada uno de sus extremos con la tensión $T$, a lo largo de la cuerda, así que cada tirón apunta según la pendiente de la cuerda ahí. Si la pendiente es la misma en los dos extremos, los dos tirones se cancelan; si la cuerda se curva, no, y el trozo acelera.
+
+<Figure id="string-element" caption="Un trozo corto de una cuerda curvada, de x a x + Δx. El resto de la cuerda tira de cada extremo con la tensión T, a lo largo de la cuerda. Donde la pendiente es mayor, aquí en el extremo derecho, el tirón apunta más hacia arriba, así que los dos tirones suman una fuerza neta hacia arriba." />
+
+Para pendientes pequeñas, el tirón en un extremo tiene una componente de través igual a $T$ por la pendiente, $T\,\partial y/\partial x$, y una componente a lo largo que se mantiene muy cerca de $T$. Las componentes a lo largo se cancelan, así que el trozo solo se mueve de través. La fuerza neta de través es la diferencia entre los dos extremos:
+
+$$
+T \frac{\partial y}{\partial x}(x + \Delta x, t) - T \frac{\partial y}{\partial x}(x, t) \approx T\, \frac{\partial^2 y}{\partial x^2}\, \Delta x .
+$$
+
+La segunda ley de Newton la iguala a la masa $\mu\,\Delta x$ por la aceleración $\partial^2 y/\partial t^2$. Divide entre $\mu\,\Delta x$:
+
+$$
+\frac{\partial^2 y}{\partial t^2} = \frac{T}{\mu}\, \frac{\partial^2 y}{\partial x^2} = c^2\, \frac{\partial^2 y}{\partial x^2} , \qquad c = \sqrt{\frac{T}{\mu}} .
+$$
+
+<Definition term="Ecuación de onda">
+
+La **ecuación de onda** dice que cada trozo de cuerda acelera en proporción a cuánto se curva ahí la cuerda, su **curvatura** $\partial^2 y/\partial x^2$. Donde la cuerda se curva hacia arriba, como el fondo de un valle, acelera hacia arriba; donde se curva hacia abajo, como la cima de un bulto, acelera hacia abajo. Un tramo recto, inclinado o no, no siente fuerza neta.
+
+</Definition>
+
+<KnowledgeCheck id="string-curvature-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Toda forma que viaja es una solución">
+
+La lección 1 describió una forma que se mueve hacia la derecha como $f(x - ct)$. Escribe $s = x - ct$. Por la regla de la cadena cada derivada respecto de $x$ de $f(s)$ es $f'(s)$ y cada derivada respecto de $t$ es $-c f'(s)$, así que
+
+$$
+\begin{aligned}
+\frac{\partial^2}{\partial t^2} f(x - ct) &= c^2 f''(x - ct) \\
+&= c^2\, \frac{\partial^2}{\partial x^2} f(x - ct) .
+\end{aligned}
+$$
+
+Cualquier forma $f$ que se mueve hacia la derecha a $c$ resuelve la ecuación de onda, y también cualquier forma $g$ que se mueve hacia la izquierda, y también su suma, porque la ecuación es lineal. El matemático francés Jean d'Alembert mostró en 1747 que toda solución es una suma así:
+
+$$
+y(x, t) = f(x - ct) + g(x + ct) .
+$$
+
+<WorkedExample title="Soltada desde el reposo">
+
+La cuerda se sostiene con una forma $y_0(x)$ y se suelta, así que en $t = 0$ está en reposo en todas partes.
+
+1. En $t = 0$: $f(x) + g(x) = y_0(x)$.
+2. Su velocidad en $t = 0$ es $-c f'(x) + c\, g'(x) = 0$, así que $f' = g'$: $f$ y $g$ difieren solo en una constante, que se cancela en la suma, así que se toma $f = g$.
+3. Entonces $f = g = y_0/2$, y $y(x, t) = \tfrac12\, y_0(x - ct) + \tfrac12\, y_0(x + ct)$: dos copias de la forma inicial a la mitad de su altura, una que se mueve hacia la derecha y otra hacia la izquierda.
+
+</WorkedExample>
+
+<KnowledgeCheck id="string-halves-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Las dos mitades en la cuerda">
+
+La simulación dibuja las dos mitades de la solución de d'Alembert como curvas punteadas cuando no hay amortiguamiento: $\tfrac12\, y_0(x - ct)$, que se mueve hacia la derecha, en naranja, y $\tfrac12\, y_0(x + ct)$, que se mueve hacia la izquierda, en magenta. La cuerda azul es su suma en todo momento.
+
+<Simulation preset="offcenter" />
+
+En <Preset name="offcenter" />, $T = 1$ N y $\mu = 1$ kg/m, así que $c = 1$ m/s, sin amortiguamiento ($\gamma = 0$); la cuerda se suelta desde el reposo con un bulto de $A = 5$ cm de alto centrado en $x_0 = 0{,}3$ m. La mitad que va hacia la izquierda llega al extremo izquierdo en <Value of="offLeft" /> s y la que va hacia la derecha al extremo derecho en <Value of="offRight" /> s.
+
+<Figure id="string-halves" caption="El bulto fuera del centro en t = 0,05 s. La mitad naranja se ha movido 0,05 m hacia la derecha y la magenta 0,05 m hacia la izquierda; donde todavía se superponen, la cuerda azul es su suma, y en el resto sigue a la única mitad que hay." />
+
+</ConceptSection>
+
+<ConceptSection title="Extremos fijos e imágenes espejo">
+
+En una cuerda sin fin, las mitades de d'Alembert se alejarían para siempre. En la nuestra, los dos extremos deben quedarse en cero todo el tiempo. Prolonga la forma inicial más allá de los extremos, invertida y reflejada respecto de cada extremo, de modo que sea **impar** respecto de $x = 0$ y respecto de $x = L$. Una prolongación así se repite cada $2L$. Entonces, en un extremo, las dos mitades siempre llegan como un bulto y su espejo invertido, y ahí se cancelan en todo momento.
+
+<Figure id="string-images" caption="El bulto fuera del centro prolongado más allá de los extremos: reflejado e invertido respecto de x = 0 y de x = L, punteado. Dentro de la cuerda, entre los dos extremos, la cuerda real es la suma de las copias que van hacia la derecha y hacia la izquierda; cada bulto fantasma que cruza un extremo se convierte en la reflexión invertida." />
+
+Los bultos fantasma más allá de los extremos no son reales, pero al cruzar hacia la cuerda se convierten en las reflexiones: por eso un bulto regresa invertido. De ahí salen dos consecuencias. Tras $L/c$ la cuerda es su forma inicial **reflejada de extremo a extremo e invertida**, $-y_0(L - x)$; en la simulación eso ocurre en <Value of="offMirror" /> s. Tras $2L/c$ la prolongación se ha movido un periodo completo, $2L$, en cada sentido, así que la cuerda es exactamente su forma inicial de nuevo.
+
+<KnowledgeCheck id="string-return-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- La ley de Newton para cada trozo de cuerda, con pendientes pequeñas, es la ecuación de onda $\partial^2 y/\partial t^2 = c^2\, \partial^2 y/\partial x^2$ con $c = \sqrt{T/\mu}$: cada trozo acelera según la curvatura de la cuerda.
+- Toda solución es $f(x - ct) + g(x + ct)$, una forma que se mueve hacia la derecha más una que se mueve hacia la izquierda (d'Alembert).
+- Soltada desde el reposo, la forma inicial se divide en dos copias a la mitad de altura: $y = \tfrac12\, y_0(x - ct) + \tfrac12\, y_0(x + ct)$.
+- Los extremos fijos actúan como espejos que invierten: se prolonga la forma inicial de manera impar respecto de cada extremo. En $L/c$ la cuerda es $-y_0(L - x)$; en $2L/c$ vuelve a ser la forma inicial.
+
+</Summary>

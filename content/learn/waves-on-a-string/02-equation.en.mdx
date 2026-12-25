@@ -1,0 +1,93 @@
+{/* Waves on a string, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Newton's law for a piece of string">
+
+Take a short piece of the string, between $x$ and $x + \Delta x$, displaced from the rest line. Its mass is $\mu\,\Delta x$. The rest of the string pulls on each of its ends with the tension $T$, along the string, so each pull points the way the string slopes there. If the slope is the same at both ends, the two pulls cancel; if the string bends, they do not, and the piece accelerates.
+
+<Figure id="string-element" caption="A short piece of a bent string, from x to x + Δx. The rest of the string pulls on each end with the tension T, along the string. Where the slope is steeper, at the right end here, the pull points more steeply up, so the two pulls add up to a net force upward." />
+
+For small slopes, the pull at an end has an across component $T$ times the slope, $T\,\partial y/\partial x$, and an along component that stays very close to $T$. The along components cancel, so the piece moves only across. The net across force is the difference between the two ends:
+
+$$
+T \frac{\partial y}{\partial x}(x + \Delta x, t) - T \frac{\partial y}{\partial x}(x, t) \approx T\, \frac{\partial^2 y}{\partial x^2}\, \Delta x .
+$$
+
+Newton's second law sets it equal to the mass $\mu\,\Delta x$ times the acceleration $\partial^2 y/\partial t^2$. Divide by $\mu\,\Delta x$:
+
+$$
+\frac{\partial^2 y}{\partial t^2} = \frac{T}{\mu}\, \frac{\partial^2 y}{\partial x^2} = c^2\, \frac{\partial^2 y}{\partial x^2} , \qquad c = \sqrt{\frac{T}{\mu}} .
+$$
+
+<Definition term="Wave equation">
+
+The **wave equation** says that each piece of string accelerates in proportion to how much the string bends there, its **curvature** $\partial^2 y/\partial x^2$. Where the string curves up, like the bottom of a valley, it accelerates up; where it curves down, like the top of a bump, it accelerates down. A straight stretch, sloped or not, feels no net force.
+
+</Definition>
+
+<KnowledgeCheck id="string-curvature-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Every traveling shape is a solution">
+
+Lesson 1 described a shape moving right as $f(x - ct)$. Write $s = x - ct$. By the chain rule each $x$-derivative of $f(s)$ is $f'(s)$ and each $t$-derivative is $-c f'(s)$, so
+
+$$
+\begin{aligned}
+\frac{\partial^2}{\partial t^2} f(x - ct) &= c^2 f''(x - ct) \\
+&= c^2\, \frac{\partial^2}{\partial x^2} f(x - ct) .
+\end{aligned}
+$$
+
+Any shape $f$ moving right at $c$ solves the wave equation, and so does any shape $g$ moving left, and so does their sum, because the equation is linear. The French mathematician Jean d'Alembert showed in 1747 that every solution is such a sum:
+
+$$
+y(x, t) = f(x - ct) + g(x + ct) .
+$$
+
+<WorkedExample title="Released from rest">
+
+The string is held in a shape $y_0(x)$ and released, so at $t = 0$ it is at rest everywhere.
+
+1. At $t = 0$: $f(x) + g(x) = y_0(x)$.
+2. Its velocity at $t = 0$ is $-c f'(x) + c\, g'(x) = 0$, so $f' = g'$: $f$ and $g$ differ only by a constant, which cancels from the sum, so take $f = g$.
+3. Then $f = g = y_0/2$, and $y(x, t) = \tfrac12\, y_0(x - ct) + \tfrac12\, y_0(x + ct)$: two copies of the start at half its height, one moving right and one moving left.
+
+</WorkedExample>
+
+<KnowledgeCheck id="string-halves-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The two halves on the string">
+
+The simulation draws the two halves of d'Alembert's solution as dashed curves when there is no damping: $\tfrac12\, y_0(x - ct)$ moving right in orange and $\tfrac12\, y_0(x + ct)$ moving left in magenta. The blue string is their sum at every moment.
+
+<Simulation preset="offcenter" />
+
+In <Preset name="offcenter" />, $T = 1$ N and $\mu = 1$ kg/m, so $c = 1$ m/s, without damping ($\gamma = 0$); the string is released from rest from a bump $A = 5$ cm high centered at $x_0 = 0.3$ m. The left-moving half reaches the left end at <Value of="offLeft" /> s and the right-moving one the right end at <Value of="offRight" /> s.
+
+<Figure id="string-halves" caption="The off-center bump at t = 0.05 s. The orange half has moved 0.05 m to the right and the magenta half 0.05 m to the left; where they still overlap, the blue string is their sum, and elsewhere it follows the one half that is there." />
+
+</ConceptSection>
+
+<ConceptSection title="Fixed ends and mirror images">
+
+D'Alembert's halves would run off for ever on an endless string. On ours, both ends must stay at zero for all time. Continue the start beyond the ends, upside down and mirrored about each end, so that it is **odd** about $x = 0$ and about $x = L$. A continuation like that repeats every $2L$. Then at an end the two halves always arrive as a bump and its upside-down mirror, and they cancel there at every moment.
+
+<Figure id="string-images" caption="The off-center bump continued beyond the ends: mirrored and upside down about x = 0 and about x = L, dashed. Inside the string, between the two ends, the real string is the sum of the right-moving and left-moving copies; each ghost bump that crosses an end becomes the inverted reflection." />
+
+The ghost bumps beyond the ends are not real, but as they cross into the string they become the reflections: that is why a bump comes back upside down. Two consequences follow. After $L/c$ the string is its start **mirrored end to end and upside down**, $-y_0(L - x)$; in the simulation that is at <Value of="offMirror" /> s. After $2L/c$ the continuation has moved a whole period, $2L$, in each direction, so the string is exactly its start again.
+
+<KnowledgeCheck id="string-return-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Newton's law for each piece of string, for small slopes, is the wave equation $\partial^2 y/\partial t^2 = c^2\, \partial^2 y/\partial x^2$ with $c = \sqrt{T/\mu}$: each piece accelerates with the curvature of the string.
+- Every solution is $f(x - ct) + g(x + ct)$, a shape moving right plus one moving left (d'Alembert).
+- Released from rest, the start splits into two copies at half height: $y = \tfrac12\, y_0(x - ct) + \tfrac12\, y_0(x + ct)$.
+- Fixed ends act as mirrors that invert: continue the start odd about each end. At $L/c$ the string is $-y_0(L - x)$; at $2L/c$ it is the start again.
+
+</Summary>
