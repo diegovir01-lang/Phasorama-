@@ -134,6 +134,18 @@ def double_well(gamma: float, force: float) -> RHS:
     return f
 
 
+def coupled_oscillators(omega0: float, kappa: float, gamma: float, force: float, omega: float) -> RHS:
+    """x1'' = -w0^2 x1 - kappa (x1 - x2) - gamma x1' + F cos(w t), x2'' = -w0^2 x2 - kappa (x2 - x1) - gamma x2',
+    state [x1, v1, x2, v2]. Same as packages/sims/src/coupled-oscillators/model.ts."""
+    w2 = omega0 * omega0
+
+    def f(t: float, u: np.ndarray) -> np.ndarray:
+        pull = kappa * (u[0] - u[2])
+        return np.array([u[1], -w2 * u[0] - pull - gamma * u[1] + force * np.cos(omega * t), u[3], -w2 * u[2] + pull - gamma * u[3]])
+
+    return f
+
+
 def orbit(mass: float) -> RHS:
     """r'' = -GM r / |r|^3 with GM = 4 pi^2 M (AU and years), state [x, y, vx, vy]. Same as packages/sims/src/orbits/model.ts."""
     k = 4.0 * np.pi * np.pi * mass
@@ -338,5 +350,29 @@ SYSTEMS: dict[str, System] = {
         substeps=20,
         frames=300,
         rhs=orbit(1.0),
+    ),
+    # The coupled oscillators' exchange preset: weak coupling, mass 1 pulled aside; its swing passes to mass 2 and back.
+    "coupled-oscillators": System(
+        id="coupled-oscillators",
+        description="Two coupled oscillators, omega0 = 2, kappa = 0.42, from x1 = 1 at rest, state [x1, v1, x2, v2], 32 s",
+        params={"omega0": 2.0, "kappa": 0.42, "gamma": 0.0, "force": 0.0, "omega": 2.0},
+        initial=(1.0, 0.0, 0.0, 0.0),
+        t0=0.0,
+        dt=0.001,
+        substeps=20,
+        frames=1600,
+        rhs=coupled_oscillators(2.0, 0.42, 0.0, 0.0, 2.0),
+    ),
+    # The absorber preset: strong coupling, damping, mass 1 driven at sqrt(omega0^2 + kappa), from rest.
+    "coupled-oscillators-driven": System(
+        id="coupled-oscillators-driven",
+        description="Two coupled oscillators, omega0 = 2, kappa = 2.5, gamma = 0.2, mass 1 driven by 0.5 cos(sqrt(6.5) t), from rest, 60 s",
+        params={"omega0": 2.0, "kappa": 2.5, "gamma": 0.2, "force": 0.5, "omega": float(np.sqrt(6.5))},
+        initial=(0.0, 0.0, 0.0, 0.0),
+        t0=0.0,
+        dt=0.001,
+        substeps=20,
+        frames=3000,
+        rhs=coupled_oscillators(2.0, 2.5, 0.2, 0.5, float(np.sqrt(6.5))),
     ),
 }

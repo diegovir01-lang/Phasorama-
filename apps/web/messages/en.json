@@ -856,6 +856,74 @@
         "noLarge": "μ = 0: no relaxation",
         "difference": "differs from the measurement by {diff}"
       }
+    },
+    "coupled-oscillators": {
+      "title": "Two coupled oscillators",
+      "describe": "Two equal masses between two walls, joined by three springs, with the displacements x₁ and x₂ against time{driven, select, yes {, beside the steady swing of each mass against the drive's frequency} other {, beside the plane of the point (x₁, x₂)}}. One mass alone swings at ω₀ = {omega0} rad/s and the coupling spring has κ = {kappa} s⁻², so the modes swing at ω₁ = {omega1} and ω₂ = {omega2} rad/s. {start, select, together {Both masses start pulled the same way, {x10} m: mode 1 alone, the two swinging together at ω₁.} opposite {The masses start pulled opposite ways, {x10} and {x20} m: mode 2 alone, the two swinging in opposition at ω₂.} mixed {Mass 1 starts at {x10} m and mass 2 at {x20} m: both modes at once, and the swing passes from mass 1 to mass 2 in π/(ω₂ − ω₁) = {transfer} s.} other {Both masses start at rest.}} {driven, select, yes {Mass 1 is pushed by F cos ωt with ω = {omega} rad/s, with damping γ = {gamma} s⁻¹; once the start is forgotten mass 1 swings {amplitude1} m and mass 2 {amplitude2} m.} other {}} The run lasts {duration} s.",
+      "params": {
+        "omega0": "ω₀, one mass on its own spring (rad/s)",
+        "kappa": "κ, coupling spring per unit mass (s⁻²)",
+        "gamma": "γ, damping rate (s⁻¹)",
+        "force": "F, push on mass 1 per unit mass (m/s²)",
+        "omega": "ω, drive angular frequency (rad/s)"
+      },
+      "initial": {
+        "x10": "x₁(0), where mass 1 starts (m)",
+        "x20": "x₂(0), where mass 2 starts (m)"
+      },
+      "presets": {
+        "exchange": "Weak coupling: the swing passes over",
+        "together": "Mode 1 (in step)",
+        "opposite": "Mode 2 (in opposition)",
+        "mixed": "Both modes (mass 1 alone)",
+        "first": "Driven at ω₁",
+        "second": "Driven at ω₂",
+        "absorber": "Driven between: mass 1 still"
+      },
+      "layers": {
+        "modes": "Modes: lines in the plane, envelopes, ω₁ and ω₂",
+        "energy": "Energy of each mass and of the coupling spring",
+        "panel": "Plane (x₁, x₂), or response curves with a drive"
+      },
+      "canvas": {
+        "mode1": "mode 1",
+        "mode2": "mode 2",
+        "couplingShort": "U"
+      },
+      "readout": {
+        "title": "Results: the theory beside the simulation",
+        "modes": "Modes ω₁ = ω₀ and ω₂ = √(ω₀² + 2κ), rad/s",
+        "modesNote": "periods 2π/ω: {T1} s and {T2} s",
+        "modesDamped": "with damping they swing at √(ω² − γ²/4): {d1} and {d2}",
+        "modesOverdamped": "with this much damping a mode no longer swings",
+        "start": "The start in modes, q₁ = (x₁ + x₂)/2 and q₂ = (x₁ − x₂)/2",
+        "startNote": {
+          "together": "mode 1 alone: the masses swing together",
+          "opposite": "mode 2 alone: the masses swing in opposition",
+          "mixed": "both modes at once",
+          "rest": "at rest: only the drive sets them moving"
+        },
+        "modeEnergy": "Energy in each mode, q₁′² + ω₁²q₁² and q₂′² + ω₂²q₂², at the start",
+        "modeEnergyNote": "at the end of the run: {a} and {b}, the same: the modes do not trade energy",
+        "modeEnergyChanged": "at the end of the run: {a} and {b} (the damping and the drive change them)",
+        "massEnergy": "At the end: each mass, ½v² + ½ω₀²x², and the coupling spring, ½κ(x₁ − x₂)²",
+        "massEnergyNote": "total {end}; at the start {start}",
+        "exchange": "Time for the swing to pass from mass 1 to mass 2, π/(ω₂ − ω₁), s",
+        "exchangeNote": "there and back in {beat} s; on the run, mass 1 was stillest at t = {t} s, with {share}% of the energy",
+        "exchangeSingle": "one mode alone: nothing passes between the masses",
+        "exchangeNone": "without a coupling spring nothing passes between the masses",
+        "exchangeOverdamped": "a mode no longer swings, so there is no exchange",
+        "swing": "Last swing of mass 1 on the run: period and amplitude",
+        "swingMode": "mode {mode} alone: 2π/ω{mode} = {T} s",
+        "swingBeats": "both modes: near 2π/ω̄ = {T} s, with ω̄ = (ω₁ + ω₂)/2",
+        "swingDriven": "the drive's period, 2π/ω: {T} s",
+        "tooShort": "the run ({duration} s) is too short for two maxima",
+        "steady": "Steady swings of the masses, theory",
+        "steadyNote": "measured on the run's last swings: {a} and {b}",
+        "grows": "none: without damping, driven at a mode, the swing grows without limit",
+        "resonances": "Resonances ω₁, ω₂; mass 1 still at √(ω₀² + κ)",
+        "resonancesNote": "the drive's ω = {omega} rad/s"
+      }
     }
   },
   "privacy": {

@@ -14,6 +14,7 @@
     "./driven-oscillator": "./src/driven-oscillator/index.ts",
     "./lotka-volterra": "./src/lotka-volterra/index.ts",
     "./orbits": "./src/orbits/index.ts",
+    "./coupled-oscillators": "./src/coupled-oscillators/index.ts",
     "./pendulum": "./src/pendulum/index.ts",
     "./riemann": "./src/riemann/index.ts",
     "./sir": "./src/sir/index.ts",

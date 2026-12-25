@@ -288,6 +288,21 @@ def write_orbits(check: bool) -> int:
     return 0
 
 
+def write_coupled(check: bool) -> int:
+    from .coupled import build as build_coupled
+
+    data = build_coupled()
+    path = path_for("coupled-oscillators-structure")
+    if check:
+        stored = json.loads(path.read_text())
+        ok = _close(data, stored, 1e-9)
+        print(f"coupled-oscillators-structure: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"coupled-oscillators-structure: wrote {path.name} ({len(data['presets'])} presets, {len(data['grid'])} grid cases)")
+    return 0
+
+
 def _close(a, b, rel: float) -> bool:
     """Same structure and strings, and every number within rel (relative, or absolute below 1)."""
     if isinstance(a, dict):
@@ -315,6 +330,7 @@ def main(argv: list[str]) -> int:
     status |= write_logistic_map(check)
     status |= write_double_well(check)
     status |= write_orbits(check)
+    status |= write_coupled(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

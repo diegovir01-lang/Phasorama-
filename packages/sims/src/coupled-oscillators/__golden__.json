@@ -1,0 +1,62 @@
+{
+  "id": "coupled-oscillators",
+  "version": "1.0.0",
+  "presets": {
+    "absorber": {
+      "timeline": "4c0b6e371e0be79cdea5f6abaf1e1fbac7e5d8c69d56355109654dd1178f1d47",
+      "draw": {
+        "0": "e6f8b9272f74513b1202c4fd92dd78870fad06614288d36096e3be6ed2f80775",
+        "1500": "7fbf9475d339944a4cc334ef03b3e41dd46bef6c920ba7830546eadcca15aad0",
+        "3000": "cd8d7baf1ff3462361b2501808860e717760f9b42e93a6bad7a25700bc6f549e"
+      }
+    },
+    "exchange": {
+      "timeline": "4bf30ea456ba739d61980e01a3c04dd62c55eca522238935b00f9126d0c97724",
+      "draw": {
+        "0": "b51fe669f10d1d7195be6cba8133b15f851d8e6730f20a0aedeaff875b74d2a0",
+        "800": "2819dc8e10a8bec069bd90b1d7ee978a26d7942240ab7037c749b2fac9d28334",
+        "1600": "1b565cd1709c81320e9d829f4f8135eb71eed6713f923ea4ef68b1c34c2ef96f"
+      }
+    },
+    "first": {
+      "timeline": "5f38dc0b74bca376c7f9629727e47b17df4628d86bea0b6a2816fbf41f00e082",
+      "draw": {
+        "0": "92c4d8c979dd3eab72f0258731899f4e0140f022a1f5cf16275d86c16417b99e",
+        "1500": "6f1c5d32cfbf2549974d29d292d652b2262896a0128558bbaaf306e7740f2680",
+        "3000": "0298cf5f1c98f5fd6d13873f89012d04eb243772719aed95e24616f7ff4106af"
+      }
+    },
+    "mixed": {
+      "timeline": "c190964861144894fcc4eb52cd27ca54bf4b45da78743af2bbaf182073dcd249",
+      "draw": {
+        "0": "d83fea2b6f022bfc326eeb73ae36063c8c0e1ada3a564c8882b72aeabea31394",
+        "315": "5d3a6f4f2fa2f05c4df117804d9af6864e8d2e418e58fe2739dce3a7aeae764e",
+        "630": "2df8412a0410418a9707296043222aa12c5b09b30c03917ebd8d91c892a4da16"
+      }
+    },
+    "opposite": {
+      "timeline": "e998c1e2fdb37fb7ad0e66a08642c7ceb6087a143c07b148d51dbd7272a304b9",
+      "draw": {
+        "0": "9ca9975522c231ba03323bf4e17046a0eb3dfb7b56cabf7017fdcfee65d75cca",
+        "250": "ae9a8535f7d5cfc540fc04e2237eb29047076cc4b340f4dd0ccdb5e63e386d2a",
+        "500": "37d1f50c83e83a8e6a8349f835383bf6537e1dd5440e6546e311f65acbda3cb1"
+      }
+    },
+    "second": {
+      "timeline": "ec8fd1efa9864b93bac341782b43da67b5eaf70805130fd07577167436853e50",
+      "draw": {
+        "0": "c7ead539bd062c2306c56066e2edc32b8e14c7f970806cefb3f261118b448dc3",
+        "1500": "11e5692e891bc6fe7d776364521b2061dbfbbe2056e37e8bcef0e4d296ed6837",
+        "3000": "e344defc88e4d131342d8cff6e846ab5c972f0a63024f5bd46d429c3bc7bc42a"
+      }
+    },
+    "together": {
+      "timeline": "7b118268eb0c1a763d74d4a96a5344974aaeddeb729b8284f50fe5149fc79268",
+      "draw": {
+        "0": "e5749ca7bf27d3bffdad050d8349200096d8c4856bb5195e71d7a84b512ff3a9",
+        "250": "3cfdcc2c76abe7e933b937d3a22dcde9b33053483d857357828af65cda7e6264",
+        "500": "393d539b64feb51a629650f31d07c7c9a44e4ce2a8c67853a913f811edc2d568"
+      }
+    }
+  }
+}

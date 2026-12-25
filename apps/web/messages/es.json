@@ -856,6 +856,74 @@
         "noLarge": "μ = 0: no hay relajación",
         "difference": "difiere de la medición en {diff}"
       }
+    },
+    "coupled-oscillators": {
+      "title": "Dos osciladores acoplados",
+      "describe": "Dos masas iguales entre dos paredes, unidas por tres resortes, con los desplazamientos x₁ y x₂ en función del tiempo{driven, select, yes {, junto a la oscilación estacionaria de cada masa en función de la frecuencia del forzamiento} other {, junto al plano del punto (x₁, x₂)}}. Una masa sola oscila a ω₀ = {omega0} rad/s y el resorte de acoplamiento tiene κ = {kappa} s⁻², así que los modos oscilan a ω₁ = {omega1} y ω₂ = {omega2} rad/s. {start, select, together {Las dos masas empiezan desplazadas hacia el mismo lado, {x10} m: solo el modo 1, las dos oscilando juntas a ω₁.} opposite {Las masas empiezan desplazadas hacia lados opuestos, {x10} y {x20} m: solo el modo 2, las dos oscilando en oposición a ω₂.} mixed {La masa 1 empieza en {x10} m y la masa 2 en {x20} m: los dos modos a la vez, y la oscilación pasa de la masa 1 a la masa 2 en π/(ω₂ − ω₁) = {transfer} s.} other {Las dos masas empiezan en reposo.}} {driven, select, yes {La masa 1 recibe el empuje F cos ωt con ω = {omega} rad/s, con amortiguamiento γ = {gamma} s⁻¹; cuando olvida el inicio, la masa 1 oscila {amplitude1} m y la masa 2 {amplitude2} m.} other {}} La simulación dura {duration} s.",
+      "params": {
+        "omega0": "ω₀, una masa con su propio resorte (rad/s)",
+        "kappa": "κ, resorte de acoplamiento por unidad de masa (s⁻²)",
+        "gamma": "γ, tasa de amortiguamiento (s⁻¹)",
+        "force": "F, empuje sobre la masa 1 por unidad de masa (m/s²)",
+        "omega": "ω, frecuencia angular del forzamiento (rad/s)"
+      },
+      "initial": {
+        "x10": "x₁(0), dónde empieza la masa 1 (m)",
+        "x20": "x₂(0), dónde empieza la masa 2 (m)"
+      },
+      "presets": {
+        "exchange": "Acoplamiento débil: la oscilación pasa",
+        "together": "Modo 1 (en fase)",
+        "opposite": "Modo 2 (en oposición)",
+        "mixed": "Los dos modos (solo la masa 1)",
+        "first": "Forzado en ω₁",
+        "second": "Forzado en ω₂",
+        "absorber": "Forzado entre ambos: la masa 1 quieta"
+      },
+      "layers": {
+        "modes": "Modos: rectas en el plano, envolventes, ω₁ y ω₂",
+        "energy": "Energía de cada masa y del resorte de acoplamiento",
+        "panel": "Plano (x₁, x₂), o curvas de respuesta con forzamiento"
+      },
+      "canvas": {
+        "mode1": "modo 1",
+        "mode2": "modo 2",
+        "couplingShort": "U"
+      },
+      "readout": {
+        "title": "Resultados: la teoría junto a la simulación",
+        "modes": "Modos ω₁ = ω₀ y ω₂ = √(ω₀² + 2κ), rad/s",
+        "modesNote": "periodos 2π/ω: {T1} s y {T2} s",
+        "modesDamped": "con amortiguamiento oscilan a √(ω² − γ²/4): {d1} y {d2}",
+        "modesOverdamped": "con tanto amortiguamiento un modo ya no oscila",
+        "start": "El inicio en modos, q₁ = (x₁ + x₂)/2 y q₂ = (x₁ − x₂)/2",
+        "startNote": {
+          "together": "solo el modo 1: las masas oscilan juntas",
+          "opposite": "solo el modo 2: las masas oscilan en oposición",
+          "mixed": "los dos modos a la vez",
+          "rest": "en reposo: solo el forzamiento las pone en movimiento"
+        },
+        "modeEnergy": "Energía de cada modo, q₁′² + ω₁²q₁² y q₂′² + ω₂²q₂², al inicio",
+        "modeEnergyNote": "al final de la simulación: {a} y {b}, las mismas: los modos no intercambian energía",
+        "modeEnergyChanged": "al final de la simulación: {a} y {b} (el amortiguamiento y el forzamiento las cambian)",
+        "massEnergy": "Al final: cada masa, ½v² + ½ω₀²x², y el resorte de acoplamiento, ½κ(x₁ − x₂)²",
+        "massEnergyNote": "total {end}; al inicio {start}",
+        "exchange": "Tiempo en que la oscilación pasa de la masa 1 a la masa 2, π/(ω₂ − ω₁), s",
+        "exchangeNote": "ida y vuelta en {beat} s; en la simulación, la masa 1 estuvo más quieta en t = {t} s, con {share} % de la energía",
+        "exchangeSingle": "un solo modo: nada pasa entre las masas",
+        "exchangeNone": "sin resorte de acoplamiento nada pasa entre las masas",
+        "exchangeOverdamped": "un modo ya no oscila, así que no hay intercambio",
+        "swing": "Última oscilación de la masa 1 en la simulación: periodo y amplitud",
+        "swingMode": "solo el modo {mode}: 2π/ω{mode} = {T} s",
+        "swingBeats": "los dos modos: cerca de 2π/ω̄ = {T} s, con ω̄ = (ω₁ + ω₂)/2",
+        "swingDriven": "el periodo del forzamiento, 2π/ω: {T} s",
+        "tooShort": "la simulación ({duration} s) es demasiado corta para dos máximos",
+        "steady": "Oscilaciones estacionarias de las masas, teoría",
+        "steadyNote": "medidas en las últimas oscilaciones de la simulación: {a} y {b}",
+        "grows": "ninguna: sin amortiguamiento, forzado en un modo, la oscilación crece sin límite",
+        "resonances": "Resonancias ω₁, ω₂; masa 1 quieta en √(ω₀² + κ)",
+        "resonancesNote": "la ω del forzamiento = {omega} rad/s"
+      }
     }
   },
   "privacy": {
