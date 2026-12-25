@@ -25,6 +25,7 @@ describe("every simulation has a clock in its lessons' notation", () => {
     riemann: { symbol: "n" },
     "logistic-map": { symbol: "n" },
     "double-well": { symbol: "t" },
+    orbits: { symbol: "t", unit: "years" },
   };
 
   it("covers the whole catalogue", () => {
@@ -82,5 +83,7 @@ describe("the clocks read what the lessons count", () => {
     expect(read("pendulum", "small", -1)).toBe("t = 10.00 s");
     expect(read("sir", Object.keys(registry.sir.presets)[0]!, 0, ",")).toBe("t = 0,0 d");
     expect(read("lotka-volterra", Object.keys(registry["lotka-volterra"].presets)[0]!, 0, ",", { years: "años" })).toBe("t = 0,0 años");
+    expect(read("orbits", "planets", -1, ",", { years: "años" })).toBe("t = 4,00 años");
+    expect(read("orbits", "heavy", -1)).toBe("t = 1.00 years");
   });
 });

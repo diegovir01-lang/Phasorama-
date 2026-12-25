@@ -500,6 +500,74 @@
         "years": "years"
       }
     },
+    "orbits": {
+      "title": "A planet around a star",
+      "describe": "Orbit of a planet around a star of {mass} solar masses, started {distance} AU from it: x and y in astronomical units with the star at the center, and beside it the effective potential with the planet's energy. {kind, select, circle {The orbit is a circle, with a period of {period} years.} ellipse {The orbit is an ellipse of eccentricity {eccentricity} with the star at one focus, and its period is {period} years.} parabola {The planet starts at the escape speed: its orbit is a parabola, and it never comes back.} hyperbola {The planet starts faster than the escape speed: its orbit is a hyperbola of eccentricity {eccentricity}, and it never comes back.} other {The planet starts too slowly to miss the star, and falls into it.}}",
+      "params": {
+        "mass": "M, mass of the star (in Suns)"
+      },
+      "initial": {
+        "x0": "x₀, starting distance from the star (AU)",
+        "u0": "u₀, starting speed away from the star (AU/yr)",
+        "v0": "v₀, starting speed across (AU/yr)"
+      },
+      "presets": {
+        "planets": "Venus, the Earth and Mars",
+        "ellipse": "An ellipse (v₀ = 7.5)",
+        "areas": "Equal areas (e = 0.53)",
+        "comet": "A comet (e = 0.90)",
+        "oblique": "A turned ellipse",
+        "heavy": "A heavier star (M = 2)",
+        "escape": "Escape (parabola and hyperbola)"
+      },
+      "layers": {
+        "conic": "Predicted orbit (conic)",
+        "sectors": "Areas swept in equal times",
+        "vectors": "Velocity and the star's pull",
+        "potential": "Effective potential beside the plane"
+      },
+      "kinds": {
+        "circle": "circle",
+        "ellipse": "ellipse",
+        "parabola": "parabola",
+        "hyperbola": "hyperbola",
+        "crash": "fall into the star"
+      },
+      "canvas": {
+        "years": "years"
+      },
+      "readout": {
+        "title": "Results: the theory beside the simulation",
+        "speed": "Starting speed v = √(u₀² + v₀²), AU/yr",
+        "speedNote": "circular speed √(GM/r₀) = {circular}, escape speed √(2GM/r₀) = {escape}: v is {ratio} times circular",
+        "orbit": "Orbit and eccentricity e",
+        "orbitNote": {
+          "circle": "e = 0: the circular speed, straight across",
+          "ellipse": "e < 1: a closed orbit, with the star at one focus",
+          "parabola": "e = 1: exactly the escape speed",
+          "hyperbola": "e > 1: faster than escape, it never comes back",
+          "crash": "its nearest point would be inside the star: it falls in"
+        },
+        "conserved": "Energy E = v²/2 − GM/r and angular momentum L = x v_y − y v_x, at the start",
+        "conservedNote": "at the end of the run: E = {E}, L = {L}",
+        "conservedCrash": "the planet reached the star at t = {t} years",
+        "apsides": "Nearest and farthest distances q and Q, AU",
+        "apsidesNote": "measured on the run: {near} and {far}",
+        "apsidesNoteOpen": "measured on the run: nearest {near}; an open orbit has no farthest point",
+        "speeds": "Speeds there, AU/yr: v_q = |L|/q and v_Q = |L|/Q",
+        "speedsNote": "measured on the run: {near} and {far}; q v_q = Q v_Q = |L| = {L}",
+        "speedsNoteOpen": "measured on the run: {near}; q v_q = |L| = {L}",
+        "areas": "Area of each shaded sector, smallest … largest, AU²",
+        "areasNote": "{count} sectors of {dt} years each; the second law predicts |L|/2 × {dt} = {predicted}",
+        "areasNone": "the run is shorter than one sector of {dt} years",
+        "period": "Period T = 2π√(a³/GM), years",
+        "periodNote": "semi-major axis a = −GM/(2E) = {a} AU; timed on the run: {measured}",
+        "periodShort": "semi-major axis a = −GM/(2E) = {a} AU; the run ends before one full turn",
+        "periodOpen": "E = {E} ≥ 0: the orbit does not close",
+        "third": "The third law, with T in years and a in AU",
+        "thirdNote": "4π²/GM = 1/M = {inverse} for a star of {mass} Suns, whatever the orbit"
+      }
+    },
     "pendulum": {
       "title": "Pendulum lab",
       "describe": "A pendulum {L} m long with g = {g} m/s², starting at {theta0}°{moving, select, yes { and moving at {omega0} rad/s} other {}}. {motion, select, swing {It swings with a period of {period} s, {ratio} times the small-angle prediction of {smallAnglePeriod} s.} spin {It goes over the top, one full turn every {period} s.} separatrix {It creeps up toward the top and never quite gets there.} damped {Damping of {gamma} per second drains its energy, and it settles at the bottom.} other {It hangs at rest.}} The dashed pendulum follows the small-angle approximation.",

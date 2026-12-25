@@ -13,6 +13,7 @@
     "./lorenz": "./src/lorenz/index.ts",
     "./driven-oscillator": "./src/driven-oscillator/index.ts",
     "./lotka-volterra": "./src/lotka-volterra/index.ts",
+    "./orbits": "./src/orbits/index.ts",
     "./pendulum": "./src/pendulum/index.ts",
     "./riemann": "./src/riemann/index.ts",
     "./sir": "./src/sir/index.ts",

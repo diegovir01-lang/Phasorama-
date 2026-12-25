@@ -500,6 +500,74 @@
         "years": "años"
       }
     },
+    "orbits": {
+      "title": "Un planeta alrededor de una estrella",
+      "describe": "Órbita de un planeta alrededor de una estrella de {mass} masas solares, que parte a {distance} UA de ella: x e y en unidades astronómicas con la estrella en el centro, y al lado el potencial efectivo con la energía del planeta. {kind, select, circle {La órbita es una circunferencia, con un periodo de {period} años.} ellipse {La órbita es una elipse de excentricidad {eccentricity} con la estrella en uno de sus focos, y su periodo es de {period} años.} parabola {El planeta parte con la velocidad de escape: su órbita es una parábola y nunca regresa.} hyperbola {El planeta parte más rápido que la velocidad de escape: su órbita es una hipérbola de excentricidad {eccentricity} y nunca regresa.} other {El planeta parte demasiado lento para esquivar la estrella y cae en ella.}}",
+      "params": {
+        "mass": "M, masa de la estrella (en soles)"
+      },
+      "initial": {
+        "x0": "x₀, distancia inicial a la estrella (UA)",
+        "u0": "u₀, rapidez inicial alejándose de la estrella (UA/año)",
+        "v0": "v₀, rapidez inicial de través (UA/año)"
+      },
+      "presets": {
+        "planets": "Venus, la Tierra y Marte",
+        "ellipse": "Una elipse (v₀ = 7,5)",
+        "areas": "Áreas iguales (e = 0,53)",
+        "comet": "Un cometa (e = 0,90)",
+        "oblique": "Una elipse girada",
+        "heavy": "Una estrella más pesada (M = 2)",
+        "escape": "Escape (parábola e hipérbola)"
+      },
+      "layers": {
+        "conic": "Órbita prevista (cónica)",
+        "sectors": "Áreas barridas en tiempos iguales",
+        "vectors": "Velocidad y atracción de la estrella",
+        "potential": "Potencial efectivo junto al plano"
+      },
+      "kinds": {
+        "circle": "circunferencia",
+        "ellipse": "elipse",
+        "parabola": "parábola",
+        "hyperbola": "hipérbola",
+        "crash": "caída en la estrella"
+      },
+      "canvas": {
+        "years": "años"
+      },
+      "readout": {
+        "title": "Resultados: la teoría junto a la simulación",
+        "speed": "Rapidez inicial v = √(u₀² + v₀²), UA/año",
+        "speedNote": "rapidez circular √(GM/r₀) = {circular}, rapidez de escape √(2GM/r₀) = {escape}: v es {ratio} veces la circular",
+        "orbit": "Órbita y excentricidad e",
+        "orbitNote": {
+          "circle": "e = 0: la rapidez circular, justo de través",
+          "ellipse": "e < 1: una órbita cerrada, con la estrella en uno de sus focos",
+          "parabola": "e = 1: exactamente la rapidez de escape",
+          "hyperbola": "e > 1: más rápido que el escape, nunca regresa",
+          "crash": "su punto más cercano quedaría dentro de la estrella: cae en ella"
+        },
+        "conserved": "Energía E = v²/2 − GM/r y momento angular L = x v_y − y v_x, al inicio",
+        "conservedNote": "al final de la corrida: E = {E}, L = {L}",
+        "conservedCrash": "el planeta llegó a la estrella en t = {t} años",
+        "apsides": "Distancias mínima y máxima q y Q, UA",
+        "apsidesNote": "medidas en la corrida: {near} y {far}",
+        "apsidesNoteOpen": "medida en la corrida: mínima {near}; una órbita abierta no tiene punto más lejano",
+        "speeds": "Rapideces allí, UA/año: v_q = |L|/q y v_Q = |L|/Q",
+        "speedsNote": "medidas en la corrida: {near} y {far}; q v_q = Q v_Q = |L| = {L}",
+        "speedsNoteOpen": "medida en la corrida: {near}; q v_q = |L| = {L}",
+        "areas": "Área de cada sector sombreado, menor … mayor, UA²",
+        "areasNote": "{count} sectores de {dt} años cada uno; la segunda ley predice |L|/2 × {dt} = {predicted}",
+        "areasNone": "la corrida dura menos que un sector de {dt} años",
+        "period": "Periodo T = 2π√(a³/GM), años",
+        "periodNote": "semieje mayor a = −GM/(2E) = {a} UA; medido en la corrida: {measured}",
+        "periodShort": "semieje mayor a = −GM/(2E) = {a} UA; la corrida termina antes de una vuelta completa",
+        "periodOpen": "E = {E} ≥ 0: la órbita no se cierra",
+        "third": "La tercera ley, con T en años y a en UA",
+        "thirdNote": "4π²/GM = 1/M = {inverse} para una estrella de {mass} soles, sea cual sea la órbita"
+      }
+    },
     "pendulum": {
       "title": "Laboratorio del péndulo",
       "describe": "Un péndulo de {L} m con g = {g} m/s², que parte de {theta0}°{moving, select, yes { con una velocidad de {omega0} rad/s} other {}}. {motion, select, swing {Oscila con un período de {period} s, {ratio} veces la predicción de ángulo pequeño, {smallAnglePeriod} s.} spin {Pasa por encima del punto más alto y da una vuelta completa cada {period} s.} separatrix {Sube lentamente hacia el punto más alto sin llegar nunca.} damped {Un amortiguamiento de {gamma} por segundo le quita energía, y se detiene abajo.} other {Cuelga en reposo.}} El péndulo discontinuo sigue la aproximación de ángulo pequeño.",

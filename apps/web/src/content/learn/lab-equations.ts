@@ -41,6 +41,11 @@ export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
     params: { gamma: String.raw`\gamma`, force: "F" },
     initial: { x0: "x_0", y0: "y_0" },
   },
+  orbits: {
+    tex: String.raw`\begin{gathered} \ddot{\mathbf r} = -\frac{4\pi^2\,\p{M}}{r^3}\,\mathbf r \\ \mathbf r(0) = (\p{x_0},\ 0), \qquad \dot{\mathbf r}(0) = (\p{u_0},\ \p{v_0}) \end{gathered}`,
+    params: { mass: "M" },
+    initial: { x0: "x_0", u0: "u_0", v0: "v_0" },
+  },
   "logistic-map": {
     tex: String.raw`\begin{gathered} x_{n+1} = \p{r}\, x_n\,(1 - x_n) \\ \text{A}: \p{x_0}, \qquad \text{B}: \p{x_0} + 10^{\p{k}} \end{gathered}`,
     params: { r: "r", separation: "k" },

@@ -134,6 +134,18 @@ def double_well(gamma: float, force: float) -> RHS:
     return f
 
 
+def orbit(mass: float) -> RHS:
+    """r'' = -GM r / |r|^3 with GM = 4 pi^2 M (AU and years), state [x, y, vx, vy]. Same as packages/sims/src/orbits/model.ts."""
+    k = 4.0 * np.pi * np.pi * mass
+
+    def f(_t: float, u: np.ndarray) -> np.ndarray:
+        x, y = u[0], u[1]
+        r3 = (x * x + y * y) ** 1.5
+        return np.array([u[2], u[3], -k * x / r3, -k * y / r3])
+
+    return f
+
+
 SYSTEMS: dict[str, System] = {
     "damped-oscillator": System(
         id="damped-oscillator",
@@ -302,5 +314,29 @@ SYSTEMS: dict[str, System] = {
         substeps=10,
         frames=800,
         rhs=double_well(0.3, 0.4),
+    ),
+    # The orbits laboratory's ellipse preset: from 1 AU at 7.5 AU/yr, faster than circular, so 1 AU is the perihelion.
+    "orbits": System(
+        id="orbits",
+        description="A planet around the Sun, from (1, 0) AU at (0, 7.5) AU/yr, state [x, y, vx, vy], 5 years",
+        params={"mass": 1.0},
+        initial=(1.0, 0.0, 0.0, 7.5),
+        t0=0.0,
+        dt=0.0005,
+        substeps=20,
+        frames=500,
+        rhs=orbit(1.0),
+    ),
+    # The oblique preset: a start that is neither perihelion nor aphelion, so the ellipse is turned.
+    "orbits-oblique": System(
+        id="orbits-oblique",
+        description="A planet around the Sun, from (1, 0) AU at (3, 6) AU/yr, state [x, y, vx, vy], 3 years",
+        params={"mass": 1.0},
+        initial=(1.0, 0.0, 3.0, 6.0),
+        t0=0.0,
+        dt=0.0005,
+        substeps=20,
+        frames=300,
+        rhs=orbit(1.0),
     ),
 }

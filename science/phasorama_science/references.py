@@ -273,6 +273,21 @@ def write_double_well(check: bool) -> int:
     return 0
 
 
+def write_orbits(check: bool) -> int:
+    from .orbits import build as build_orbits
+
+    data = build_orbits()
+    path = path_for("orbits-structure")
+    if check:
+        stored = json.loads(path.read_text())
+        ok = _close(data, stored, 1e-10)
+        print(f"orbits-structure: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"orbits-structure: wrote {path.name} ({len(data['grid'])} grid starts, {len(data['kepler'])} Kepler tables)")
+    return 0
+
+
 def _close(a, b, rel: float) -> bool:
     """Same structure and strings, and every number within rel (relative, or absolute below 1)."""
     if isinstance(a, dict):
@@ -299,6 +314,7 @@ def main(argv: list[str]) -> int:
     status |= write_riemann(check)
     status |= write_logistic_map(check)
     status |= write_double_well(check)
+    status |= write_orbits(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

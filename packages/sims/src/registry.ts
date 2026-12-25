@@ -6,6 +6,7 @@ import { linearPlane } from "./linear-plane";
 import { logisticMap } from "./logistic-map";
 import { lorenz } from "./lorenz";
 import { lotkaVolterra } from "./lotka-volterra";
+import { orbits } from "./orbits";
 import { pendulum } from "./pendulum";
 import { riemann } from "./riemann";
 import { sir } from "./sir";
@@ -24,6 +25,7 @@ export const registry = {
   "logistic-map": logisticMap,
   lorenz,
   "lotka-volterra": lotkaVolterra,
+  orbits,
   pendulum,
   riemann,
   sir,
