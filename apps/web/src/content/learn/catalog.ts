@@ -396,7 +396,8 @@ export const CATALOG: readonly DisciplineDef[] = [
           {
             id: "maps",
             title: { en: "Maps and routes to chaos", es: "Mapas y rutas al caos" },
-            units: [{ id: "logistic-map", title: { en: "The logistic map", es: "El mapa logístico" }, status: "planned" }],
+            summary: { en: "Rules applied once a step, whose iterates settle, cycle or never repeat.", es: "Reglas aplicadas una vez por paso, cuyos iterados se asientan, se repiten en ciclo o nunca se repiten." },
+            units: [{ unit: "logistic-map" }],
           },
         ],
       },

@@ -50,7 +50,21 @@ import {
 } from "@phasorama/sims";
 import type { RunConfig } from "@phasorama/sim-core";
 import { linearMaps, mapsApply, mapsEllipseArea, mapsMeasureVector, type MapParams } from "@phasorama/sims";
+import { LYAPUNOV_N } from "@phasorama/sims/logistic-map";
 import { RIEMANN_DEFS, riemannLeadingError, riemannMeasuredOrder, riemannSum, type RiemannFunction, type RiemannRule } from "@phasorama/sims";
+import {
+  LOGISTIC_DOUBLINGS,
+  LOGISTIC_ONSET_3,
+  logisticAccumulation,
+  logisticCycle2,
+  logisticLyapunov,
+  logisticMap,
+  logisticOrbit,
+  logisticPeriodOf,
+  logisticSettle,
+  logisticStep,
+  type LogisticParams,
+} from "@phasorama/sims";
 
 /**
  * The numbers of each unit (ADR-030), computed from the same models the simulations run: lessons print them
@@ -1659,6 +1673,162 @@ function riemannValues(decimal: "." | ","): UnitValues {
   return { text, numbers };
 }
 
+/** A run of the logistic laboratory: a preset, with parameters and start A changed as an experiment asks. */
+export function logisticRun(preset: string, params: Partial<LogisticParams> = {}, x0?: number) {
+  const p = logisticMap.presets[preset]!;
+  const config = parseRunConfig(logisticMap, {
+    simId: logisticMap.id,
+    simVersion: logisticMap.version,
+    seed: 0,
+    ...p,
+    params: { ...logisticMap.defaults, ...p.params, ...params },
+    initial: x0 === undefined ? p.initial! : [[x0]],
+  });
+  return logisticMap.simulate(config);
+}
+
+/**
+ * The logistic map unit's numbers, from the module the laboratory runs. Iterates and fixed points print with
+ * four decimals, multipliers with two or three, Lyapunov exponents with three, generations as whole numbers.
+ * The predicted generations ln(0.1/δ₀)/λ use the exponent the laboratory measures, not a longer reference.
+ */
+function logisticValues(decimal: "." | ","): UnitValues {
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const step = logisticStep;
+  const orbit28 = logisticOrbit(2.8, 0.2, 40);
+  const fixed28 = 1 - 1 / 2.8;
+  const [r1, r2, r3, r4, r5, r6, r7] = LOGISTIC_DOUBLINGS as unknown as [number, number, number, number, number, number, number];
+  const rs = [r1, r2, r3, r4, r5, r6, r7];
+  const gaps = rs.slice(1).map((r, k) => r - rs[k]!);
+  const ratios = gaps.slice(1).map((g, k) => gaps[k]! / g);
+  const rInf = logisticAccumulation(LOGISTIC_DOUBLINGS);
+  const c32 = logisticCycle2(3.2)!;
+  const c34 = logisticCycle2(3.4)!;
+  const lam = (r: number) => logisticLyapunov(r, 0.2);
+  const period = (r: number) => logisticPeriodOf(r, logisticSettle(r, 0.2));
+  const chaos = logisticRun("chaos").scene;
+  const chaos12 = logisticRun("chaos", { separation: -12 }).scene;
+  const chaos6 = logisticRun("chaos", { separation: -6 }).scene;
+  const full = logisticRun("full").scene;
+  const full6 = logisticRun("full", { separation: -6 }).scene;
+  const three = logisticRun("three").scene;
+  const four = logisticRun("four").scene;
+  const horizon = (delta0: number, l: number) => Math.log(0.1 / delta0) / l;
+  const sorted = (xs: readonly number[]) => [...xs].sort((a, b) => a - b);
+  const fourValues = sorted(four.attractor);
+  const threeValues = sorted(three.attractor);
+
+  const numbers: Record<string, number> = {
+    // Lesson 1: r = 2.8 from x₀ = 0.2, by hand; the check, r = 3 from x₀ = 0.5.
+    iterX1: orbit28[1]!,
+    iterX2: orbit28[2]!,
+    iterX3: orbit28[3]!,
+    fixed28,
+    iterCheck: step(3, step(3, 0.5)),
+    iterCheckOneStepMistake: step(3, 0.5),
+    iterCheckMixMistake: 3 * step(3, 0.5) * (1 - 0.5),
+    growthFixed: 1 - 1 / 1.8,
+    growthX5: logisticOrbit(1.8, 0.05, 5)[5]!,
+    extinctionX10: logisticOrbit(0.8, 0.5, 10)[10]!,
+    // Lesson 2: the fixed points' multipliers; r = 2.8's deviation, shrinking by 0.8 a generation; the checks.
+    fixedCheck: 1 - 1 / 2.5,
+    fixedCheckInverseMistake: 1 / 2.5,
+    settleMultiplier: 2 - 2.8,
+    settleRatio: (orbit28[31]! - fixed28) / (orbit28[30]! - fixed28),
+    settleShrink10: 0.8 ** 10,
+    growthMultiplier: 2 - 1.8,
+    generationsCheck: Math.log(10) / Math.log(1 / 0.9),
+    generationsCheckLinearMistake: 10,
+    // Lesson 3: the period-2 orbit at r = 3.2 and r = 3.4; the doublings and Feigenbaum's ratio; the checks.
+    cycle32P: c32.p,
+    cycle32Q: c32.q,
+    cycle32Root: Math.sqrt((3.2 + 1) * (3.2 - 3)),
+    cycle32Mult: c32.multiplier,
+    cycleCheck: c34.q,
+    cycleCheckFixedMistake: 1 - 1 / 3.4,
+    cycleCheckSmallMistake: c34.p,
+    multCheck: c34.multiplier,
+    multCheckFixedMistake: 2 - 3.4,
+    r1, r2, r3, r4, r5, r6, r7,
+    gap1: gaps[0]!, gap2: gaps[1]!, gap3: gaps[2]!, gap4: gaps[3]!, gap5: gaps[4]!, gap6: gaps[5]!,
+    ratio1: ratios[0]!, ratio2: ratios[1]!, ratio3: ratios[2]!, ratio4: ratios[3]!, ratio5: ratios[4]!,
+    rInf,
+    feigenbaumCheck: r2 + (r2 - r1) / 4.669,
+    feigenbaumCheckTimesMistake: r2 + (r2 - r1) * 4.669,
+    feigenbaumCheckGapMistake: r2 + (r2 - r1),
+    four1: fourValues[0]!, four2: fourValues[1]!, four3: fourValues[2]!, four4: fourValues[3]!,
+    // Lesson 4: the exponents; two starts 10⁻⁹ apart at r = 3.7 and at r = 4; the window of period 3.
+    lambda28: lam(2.8),
+    lyapunovN: LYAPUNOV_N,
+    lambda32: lam(3.2),
+    lambda35: lam(3.5),
+    lambda37: chaos.lyapunov,
+    lambda4: full.lyapunov,
+    ln2: Math.log(2),
+    chaosApart9: chaos.apart,
+    chaosPredicted9: horizon(1e-9, chaos.lyapunov),
+    chaosApart12: chaos12.apart,
+    chaosPredicted12: horizon(1e-12, chaos.lyapunov),
+    chaosApart6: chaos6.apart,
+    chaosPredicted6: horizon(1e-6, chaos.lyapunov),
+    chaosExtra: Math.log(1000) / chaos.lyapunov,
+    fullApart9: full.apart,
+    fullPredicted9: horizon(1e-9, full.lyapunov),
+    fullApart6: full6.apart,
+    fullPredicted6: horizon(1e-6, full.lyapunov),
+    lyapCheck: 0.5 * Math.log(Math.abs(c32.multiplier)),
+    lyapCheckNoHalfMistake: Math.log(Math.abs(c32.multiplier)),
+    lyapCheckLogTenMistake: 0.5 * Math.log10(Math.abs(c32.multiplier)),
+    horizonCheck: horizon(1e-6, Math.log(2)),
+    horizonCheckNoTargetMistake: Math.log(1e6) / Math.log(2),
+    horizonCheckLogTenMistake: Math.log10(0.1 / 1e-6) / Math.log(2),
+    onset3: LOGISTIC_ONSET_3,
+    lambda3835: three.lyapunov,
+    three1: threeValues[0]!, three2: threeValues[1]!, three3: threeValues[2]!,
+    threeApart: three.apart,
+    // The laboratory.
+    lambda34: lam(3.4),
+    period346: period(3.46),
+    lambda355: lam(3.55),
+    period355: period(3.55),
+    period3565: period(3.565),
+    lambda3828: lam(3.828),
+    lambda39: lam(3.9),
+    period383: period(3.83),
+    lambda383: lam(3.83),
+    // The final assessment: r = 2.6 and r = 3.3; a hundredfold better start at r = 3.7.
+    finalFixed: 2 - 2.6,
+    finalFixedZeroMistake: 2.6,
+    finalFixedPointMistake: 1 - 1 / 2.6,
+    finalCycle: logisticCycle2(3.3)!.multiplier,
+    finalCycleFixedMistake: 2 - 3.3,
+    finalExtra: Math.log(100) / chaos.lyapunov,
+    finalExtraLogTenMistake: 2 / chaos.lyapunov,
+  };
+  // Decimals per value: four for states and doublings, three for exponents, one for predicted generations.
+  const DIGITS: Record<string, number> = {
+    iterX1: 3, iterCheckOneStepMistake: 2, iterCheckMixMistake: 3, fixedCheck: 1, fixedCheckInverseMistake: 1,
+    settleMultiplier: 1, settleRatio: 3, growthMultiplier: 1,
+    generationsCheck: 1, generationsCheckLinearMistake: 0,
+    cycle32Mult: 2, multCheck: 2, multCheckFixedMistake: 1,
+    r1: 0, gap4: 6, gap5: 6, gap6: 6, r5: 6, r6: 6, r7: 6,
+    ratio1: 3, ratio2: 3, ratio3: 3, ratio4: 3, ratio5: 3,
+    feigenbaumCheckTimesMistake: 3,
+    lambda28: 3, lambda32: 3, lambda35: 3, lambda37: 3, lambda4: 3, ln2: 3, lambda3835: 3, lambda34: 3, lambda355: 3, lambda3828: 3, lambda383: 3, lambda39: 3,
+    lyapCheck: 3, lyapCheckNoHalfMistake: 3, lyapCheckLogTenMistake: 3,
+    chaosApart9: 0, chaosApart12: 0, chaosApart6: 0, fullApart9: 0, fullApart6: 0, threeApart: 0,
+    chaosPredicted9: 1, chaosPredicted12: 1, chaosPredicted6: 1, chaosExtra: 1, fullPredicted9: 1, fullPredicted6: 1,
+    horizonCheck: 1, horizonCheckNoTargetMistake: 1, horizonCheckLogTenMistake: 1,
+    period346: 0, period355: 0, period3565: 0, period383: 0,
+    finalFixed: 1, finalFixedZeroMistake: 1, finalFixedPointMistake: 4, finalCycle: 2, finalCycleFixedMistake: 1,
+    finalExtra: 1, finalExtraLogTenMistake: 1,
+  };
+  // A true minus sign, as the lessons' TeX prints one.
+  const text = Object.fromEntries(Object.entries(numbers).map(([name, x]) => [name, (x < 0 ? "−" : "") + f(Math.abs(x), DIGITS[name] ?? 4)]));
+  text.lyapunovN = String(LYAPUNOV_N).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+  return { text, numbers };
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -1671,4 +1841,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   sir: sirValues,
   "linear-maps": mapsValues,
   "riemann-sums": riemannValues,
+  "logistic-map": logisticValues,
 };

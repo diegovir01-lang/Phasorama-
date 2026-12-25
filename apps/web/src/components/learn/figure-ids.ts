@@ -112,4 +112,11 @@ export const FIGURE_IDS = [
   "riemann-signed",
   "riemann-midpoint",
   "riemann-loglog",
+  // The logistic map
+  "logistic-cobweb",
+  "logistic-sides",
+  "logistic-second",
+  "logistic-bifurcation",
+  "logistic-twins",
+  "logistic-lyapunov",
 ] as const;

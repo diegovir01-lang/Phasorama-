@@ -1,0 +1,76 @@
+{/* The logistic map, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A population counted once a generation">
+
+Many insects live a single season: the adults lay eggs and die, and the eggs hatch into next year's adults. Such a population has no rate of change at each instant worth following; what matters is a rule that takes one generation to the next. Write $x_n$ for the size of generation $n$, as a fraction of the largest population the habitat could hold, so that $0 \le x_n \le 1$.
+
+If each adult left $r$ surviving offspring however crowded it was, the rule would be $x_{n+1} = r\,x_n$: growth by the factor $r$ every generation, without limit. Crowding cuts survival, because food and space run short as $x_n$ approaches 1. The simplest rule with both effects multiplies the growth by the room that is left, $1 - x_n$:
+
+$$
+x_{n+1} = r\,x_n\,(1 - x_n) .
+$$
+
+This is the **logistic map**. Its one parameter $r$ is the growth rate, the factor by which a small population multiplies each generation, and the map applied to $x$ is written $f(x) = r\,x\,(1 - x)$, a parabola that is 0 at both ends of $[0, 1]$ and highest at $x = \tfrac12$, where it reaches $r/4$.
+
+<KnowledgeCheck id="logistic-room" />
+
+</ConceptSection>
+
+<ConceptSection title="Iterating by hand">
+
+Given $r$ and a first generation $x_0$, the map gives $x_1$, then $x_2$ from $x_1$, and so on: each output is the next input. The list $x_0, x_1, x_2, \dots$ is the **orbit** of $x_0$, and computing it is called **iterating** the map.
+
+<WorkedExample title="Three generations with r = 2.8">
+
+Start from $x_0 = 0.2$.
+
+1. $x_1 = 2.8 \times 0.2 \times 0.8 =$ <Value of="iterX1" />.
+2. $x_2 = 2.8 \times 0.448 \times 0.552 =$ <Value of="iterX2" />: the population has shot past where it will end up.
+3. $x_3 = 2.8\,x_2\,(1 - x_2) =$ <Value of="iterX3" />, back below it.
+
+Going on, the generations swing above and below <Value of="fixed28" />, by less each time, and settle there. Lesson 2 shows where that number comes from: it is $1 - 1/r$.
+
+</WorkedExample>
+
+The overshoot in step 2 is something a continuous model of the same growth cannot do. The logistic equation $\dot x = r\,x\,(1 - x)$ moves $x$ smoothly toward 1 and never passes it, because in one dimension a solution cannot cross the equilibrium it is heading for. The map jumps a whole generation at once and can land on the far side. Everything in this unit comes from that jump.
+
+<KnowledgeCheck id="logistic-iterate-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The cobweb">
+
+The orbit can also be drawn, on the graph of $f$ beside the diagonal $y = x$. Start on the horizontal axis at $x_0$ and go up to the curve: the height there is $f(x_0) = x_1$. Go across to the diagonal: there $x = y = x_1$, so you stand above $x_1$, ready for the next step. Up or down to the curve again gives $x_2$, across to the diagonal, and so on. The path of vertical and horizontal steps is the **cobweb** of the orbit.
+
+<Figure id="logistic-cobweb" caption="The cobweb of r = 2.8 from x₀ = 0.2. The parabola f(x) = 2.8 x (1 − x) is drawn in ink and the diagonal y = x dashed. Each vertical step, in blue, goes from the diagonal to the curve and gives the next generation; each horizontal step carries it back to the diagonal. The steps wind inward to the point where the curve crosses the diagonal, x = 1 − 1/r, where the population settles." />
+
+The curve crosses the diagonal where $f(x) = x$: a generation there is followed by an equal one, and the cobweb, once there, has nowhere to go. Those crossings are the **fixed points** of the map. Whether the cobweb winds into one or away from it is the subject of lesson 2.
+
+<KnowledgeCheck id="logistic-cobweb-step" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The simulation iterates the map from two starts: A, from the $x_0$ you set, and B, from $x_0 + 10^k$, with $k$ set by its own control. Its largest panel is the cobweb of A, with the fixed points marked on the diagonal, filled where they attract. Beside it, the panel of generations plots $x_n$ against $n$ for both starts, A in blue over B in orange, so that B shows only where the two differ. Under that, the bifurcation diagram belongs to lesson 3; a vertical line marks the chosen $r$ on it. The counter beside the play button reads $n$, the generation on show.
+
+<Simulation preset="growth" />
+
+In <Preset name="growth" />, $r = 1.8$ from $x_0 = 0.05$: a small population grows by nearly the factor 1.8 a generation at first, reaches <Value of="growthX5" /> by generation 5, and levels off at <Value of="growthFixed" /> without ever overshooting.
+
+<KnowledgeCheck id="logistic-extinction-predict" />
+
+<Simulation preset="extinction" />
+
+In <Preset name="extinction" />, $r = 0.8$ from $x_0 = 0.5$: each adult leaves fewer than one offspring even with room to spare, and the population dwindles, to <Value of="extinctionX10" /> by generation 10 and on toward 0.
+
+</ConceptSection>
+
+<Summary>
+
+- A population with separate generations follows a rule from one generation to the next, $x_{n+1} = f(x_n)$, not a rate of change.
+- The logistic map $x_{n+1} = r\,x_n\,(1 - x_n)$ grows by the factor $r$ while the population is small and is held back by crowding, the factor $1 - x_n$. For $0 \le r \le 4$ it keeps every generation in $[0, 1]$.
+- Iterating the map gives the orbit $x_0, x_1, x_2, \dots$. The cobweb draws it on the graph of $f$: vertical steps to the curve, horizontal steps to the diagonal.
+- The fixed points, where $f(x) = x$, are where the curve crosses the diagonal. Unlike the continuous logistic equation, the map can jump past them.
+
+</Summary>

@@ -23,6 +23,7 @@ builds up to, on its front page.
 | Linear systems in the plane | solutions: the followed trajectory and the others | eigen-directions, the straight-line solutions (dashed: a line of equilibria) | the borders of the trace–determinant map | the equilibrium, the field, vectors and measured quantities |
 | Van der Pol oscillator | other solutions, from inside and outside the cycle (in `period-growth`: the small-μ estimate) | the limit cycle (in `period-growth`: the large-μ estimate) | the cubic w = x³/3 − x and the borders of the trace–determinant map | the equilibrium, the limit μ → ∞, measurements; a grey band where the friction feeds energy in |
 | Predator and prey | the prey x(t), solid, and the orbits of the phase plane (dashed: with fishing) | the predators y(t), dashed | the nullclines, dashed, and the borders of the trace–determinant map | the equilibria, the averages, the theory's lines and measured periods |
+| The logistic map | start A: its cobweb and its values | start B, 10^k above A | the map applied twice, f(f(x)) | the parabola, the fixed points (filled when they attract, hollow when they repel), the bifurcation diagram and the Lyapunov exponent; the diagonal y = x dashed |
 
 Question figures use ink and grey only, so that colour never gives the answer away. The simulations keep
 their own colours, chosen per trajectory; they are a known exception, because changing them would change
@@ -245,6 +246,26 @@ and another that each μ and start a lesson prints next to a simulation is the o
 | Unit page | — | What the unit is about | Cover: the μ = 1.5 portrait, starts inside and outside ending on the cycle | Cover (data) | done |
 
 ## Rhythm
+
+## The logistic map (done)
+
+Every figure is drawn from the unit's own map (`logistic-data.ts`, which calls the simulation's `step`, `orbit`,
+`settle` and `twinStart`). Colors, as in the simulation: blue, start A, its cobweb and its values; orange, start
+B; magenta, f(f(x)); ink, the parabola, the fixed points, the diagram and the exponent; the diagonal dashed. The
+bifurcation diagram is drawn as merged vertical runs, one per column of r, so it stays a few kilobytes. Tests check
+each figure's numbers against the lesson; `logistic-lessons.test.ts` checks that each simulation's description
+names the r, x₀ and separation it loads, and the behaviour it describes in words.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 One generation at a time | The cobweb | How a curve and a diagonal iterate a map | `logistic-cobweb`: the cobweb of r = 2.8 from x₀ = 0.2 winding in to 1 − 1/r | Diagram (data) | done |
+| 2 Fixed points and their stability | The sign of the multiplier | One side against alternate sides | `logistic-sides`: a staircase at r = 1.8 beside a spiral at r = 2.8 | Comparison (data) | done |
+| 3 Period doubling | The cycle as a fixed point of f(f(x)) | Why the cycle attracts while the fixed point repels | `logistic-second`: f and f(f(x)) at r = 3.2, the cycle filled, 0 and x* hollow | Diagram (data) | done |
+| 3 | The bifurcation diagram | The whole cascade and the chaos past it | `logistic-bifurcation`: r from 2.5 to 4 with r₁, r₂, r∞ and 1 + √8 marked | Data | done |
+| 4 Chaos and the Lyapunov exponent | Past the cascade | Two starts that agree and then do not | `logistic-twins`: two orbits of r = 3.7 10⁻⁹ apart, 80 generations | Data | done |
+| 4 | Windows of order | Where the exponent is negative | `logistic-lyapunov`: λ against r, with the period-3 window marked | Data | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the three panels and the readout; lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: the bifurcation diagram from 2.8 to 4 in blue | Cover (data) | done |
 
 No more than three paragraphs in a row without a figure, a graph, a question, an example, a simulation or an
 illustrated derivation step. A test enforces it in every unit (`learn-content.test.ts`, `proseRuns`). Display equations neither count nor break a run, and neither does the one-sentence line that

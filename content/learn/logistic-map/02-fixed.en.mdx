@@ -1,0 +1,108 @@
+{/* The logistic map, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Where a population can stay">
+
+A fixed point $x^*$ is a value the map returns unchanged, $f(x^*) = x^*$. For the logistic map that means
+
+$$
+r\,x^*\,(1 - x^*) = x^* .
+$$
+
+One solution is $x^* = 0$: no population stays none. For any other, divide by $x^*$ to get $r\,(1 - x^*) = 1$, so
+
+$$
+x^* = 1 - \frac{1}{r} .
+$$
+
+It lies in $[0, 1]$ only for $r \ge 1$; below that, each adult leaves fewer than one offspring even with room to spare, and extinction is the only fixed point. For $r = 2.8$ it gives <Value of="fixed28" />, the value the orbit of lesson 1 settled on, and for $r = 1.8$ it gives <Value of="growthFixed" />.
+
+<KnowledgeCheck id="logistic-fixed-check" />
+
+</ConceptSection>
+
+<ConceptSection title="A small deviation, one generation later">
+
+A fixed point is only a possible resting place; what matters is whether the population returns to it after a disturbance. Write a generation near it as $x_n = x^* + \delta_n$, with $\delta_n$ small. One generation later, by the tangent-line approximation,
+
+$$
+\begin{aligned}
+x^* + \delta_{n+1} &= f(x^* + \delta_n) \\
+&\approx f(x^*) + f'(x^*)\,\delta_n = x^* + f'(x^*)\,\delta_n .
+\end{aligned}
+$$
+
+So the deviation is multiplied by the same number every generation:
+
+$$
+\delta_{n+1} \approx f'(x^*)\,\delta_n , \qquad \delta_n \approx f'(x^*)^n\,\delta_0 .
+$$
+
+<Definition term="Stability of a fixed point of a map">
+
+The number $f'(x^*)$ is the fixed point's **multiplier**. If $|f'(x^*)| < 1$ the deviations shrink, and the fixed point is **stable**: orbits that start near it approach it. If $|f'(x^*)| > 1$ they grow, and it is **unstable**. With $0 < f'(x^*) < 1$ the orbit approaches from one side; with $-1 < f'(x^*) < 0$ the deviation changes sign every generation, and the orbit approaches from alternate sides.
+
+</Definition>
+
+For a differential equation $\dot x = g(x)$ the test is the sign of $g'(x^*)$, because deviations grow or shrink like $e^{g'(x^*)\,t}$. For a map they grow or shrink like $f'(x^*)^n$, and what decides is whether the multiplier's size is below 1. A negative multiplier has no counterpart in a one-dimensional flow: it is the overshoot of lesson 1.
+
+<Figure id="logistic-sides" caption="Two cobwebs near the nonzero fixed point, marked with a dot. Left, r = 1.8: the multiplier 2 − r = 0.2 is positive, and the orbit climbs to the fixed point from one side, like a staircase. Right, r = 2.8: the multiplier is −0.8, and the orbit spirals in, landing on alternate sides of the fixed point every generation." />
+
+<KnowledgeCheck id="logistic-multiplier-sign" />
+
+</ConceptSection>
+
+<ConceptSection title="The two fixed points of the logistic map">
+
+The derivative of $f(x) = r\,x - r\,x^2$ is $f'(x) = r\,(1 - 2x)$. At the two fixed points it gives
+
+$$
+\begin{gathered}
+f'(0) = r , \\
+f'\Big(1 - \frac{1}{r}\Big) = r\,\Big(1 - 2 + \frac{2}{r}\Big) = 2 - r .
+\end{gathered}
+$$
+
+So extinction is stable for $r < 1$ and unstable above. The other fixed point is stable when $|2 - r| < 1$, that is, for
+
+$$
+1 < r < 3 ,
+$$
+
+approached from one side for $r < 2$, where $2 - r > 0$, and from alternate sides for $2 < r < 3$. At $r = 1$ the two fixed points meet at 0 and exchange stability: the population survives exactly when a small one grows. At $r = 3$ the multiplier reaches $-1$, the alternation no longer shrinks, and the fixed point stops attracting; what the orbit does then is the subject of lesson 3.
+
+<WorkedExample title="How fast the population settles at r = 2.8">
+
+1. The multiplier is $2 - 2.8 =$ <Value of="settleMultiplier" />: every generation the deviation from <Value of="fixed28" /> changes sign and keeps 80% of its size.
+2. After 10 generations it has been multiplied by $0.8^{10} =$ <Value of="settleShrink10" />, about a tenth.
+3. In the orbit from $x_0 = 0.2$, the deviation at generation 31 divided by the one at generation 30 is <Value of="settleRatio" />: the linear prediction, measured.
+
+</WorkedExample>
+
+<KnowledgeCheck id="logistic-stable-which" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The simulation marks each fixed point on the diagonal of the cobweb: filled when its multiplier is smaller than 1 in size, hollow when it repels.
+
+<Simulation preset="settle" />
+
+In <Preset name="settle" />, $r = 2.8$ from $x_0 = 0.2$: the cobweb spirals into <Value of="fixed28" />, the hollow dot at 0 repels, and in the panel of generations the values alternate above and below the fixed point, by less each time.
+
+<Simulation preset="growth" />
+
+In <Preset name="growth" />, $r = 1.8$ from $x_0 = 0.05$: the multiplier is <Value of="growthMultiplier" />, and the cobweb climbs a staircase to <Value of="growthFixed" /> from below; near the top, each step is a fifth of the one before.
+
+<KnowledgeCheck id="logistic-generations-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- A fixed point satisfies $f(x^*) = x^*$. The logistic map has $x^* = 0$ and, for $r \ge 1$, $x^* = 1 - 1/r$.
+- Near a fixed point a deviation is multiplied by $f'(x^*)$ every generation. The fixed point is stable if $|f'(x^*)| < 1$; a negative multiplier makes the orbit alternate sides.
+- $f'(0) = r$ and $f'(1 - 1/r) = 2 - r$: extinction attracts for $r < 1$, the other fixed point for $1 < r < 3$, from one side below $r = 2$ and from alternate sides above.
+- At $r = 3$ the multiplier reaches $-1$ and the fixed point stops attracting.
+
+</Summary>

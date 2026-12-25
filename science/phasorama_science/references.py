@@ -243,6 +243,20 @@ def write_riemann(check: bool) -> int:
     return 0
 
 
+def write_logistic_map(check: bool) -> int:
+    from .logistic_map import build as build_logistic_map
+
+    data = build_logistic_map()
+    path = path_for("logistic-map")
+    if check:
+        ok = json.loads(path.read_text()) == data
+        print(f"logistic-map: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"logistic-map: wrote {path.name} ({len(data['doublings'])} doublings)")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     FIXTURES.mkdir(exist_ok=True)
@@ -256,6 +270,7 @@ def main(argv: list[str]) -> int:
     status |= write_sir(check)
     status |= write_linear_maps(check)
     status |= write_riemann(check)
+    status |= write_logistic_map(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

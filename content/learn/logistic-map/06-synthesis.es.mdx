@@ -1,0 +1,87 @@
+{/* El mapa logístico, lección 6: síntesis y evaluación final (español). */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Una población con generaciones separadas es un mapa, $x_{n+1} = f(x_n)$. El mapa logístico $f(x) = r\,x\,(1 - x)$ crece por $r$ mientras la población es pequeña y lo frena el amontonamiento; iterarlo da la órbita, y la telaraña la dibuja.
+- Un punto fijo $f(x^*) = x^*$ atrae cuando su multiplicador $f'(x^*)$ es menor que 1 en tamaño, por un lado si el multiplicador es positivo y alternando lados si es negativo. El punto fijo no nulo del mapa logístico, $1 - 1/r$, tiene multiplicador $2 - r$ y atrae para $1 < r < 3$.
+- En $r = 3$ el multiplicador llega a $-1$ y nace un ciclo de periodo 2, con multiplicador $4 + 2r - r^2$; atrae hasta $r = 1 + \sqrt 6$. Cada ciclo a su vez da paso a uno del doble de periodo, en valores $r_k$ cuyas distancias se achican según la $\delta = 4{,}6692\ldots$ de Feigenbaum, hacia $r_\infty \approx$ <Value of="rInf" />.
+- Pasado $r_\infty$, para la mayoría de los $r$, la órbita es caótica: nunca se repite, y los inicios cercanos se separan como $e^{\lambda n}$. El exponente de Lyapunov $\lambda$, el promedio de $\ln |f'|$ a lo largo de la órbita, es negativo en los ciclos que atraen y positivo en el caos; con $r = 4$ vale $\ln 2$.
+- Un inicio conocido con margen $\delta_0$ se puede predecir durante unas $\ln(0{,}1/\delta_0)/\lambda$ generaciones. Ventanas de orden interrumpen el caos; la más ancha contiene un ciclo de periodo 3 y se abre en $r = 1 + \sqrt 8$.
+
+</Summary>
+
+<KeyEquations>
+
+El mapa y su derivada:
+
+$$
+\begin{gathered}
+x_{n+1} = r\,x_n\,(1 - x_n) , \\
+f'(x) = r\,(1 - 2x) .
+\end{gathered}
+$$
+
+Los puntos fijos y sus multiplicadores:
+
+$$
+\begin{gathered}
+x^* = 0 ,\ f'(0) = r ; \\
+x^* = 1 - \frac{1}{r} ,\ f'(x^*) = 2 - r .
+\end{gathered}
+$$
+
+El ciclo de periodo 2, para $r > 3$, y su multiplicador:
+
+$$
+\begin{gathered}
+p ,\ q = \frac{r + 1 \mp \sqrt{(r + 1)(r - 3)}}{2r} , \\[4pt]
+f'(p)\,f'(q) = 4 + 2r - r^2 .
+\end{gathered}
+$$
+
+La razón de Feigenbaum y el exponente de Lyapunov:
+
+$$
+\begin{gathered}
+\delta = \lim_{k \to \infty} \frac{r_k - r_{k-1}}{r_{k+1} - r_k} = 4{,}6692\ldots , \\[4pt]
+\lambda = \lim_{n \to \infty} \frac{1}{n} \sum_{k=0}^{n-1} \ln |f'(x_k)| .
+\end{gathered}
+$$
+
+El horizonte de predicción:
+
+$$
+n \approx \frac{1}{\lambda}\,\ln \frac{0{,}1}{\delta_0} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Probar el punto fijo de un mapa por el signo de la derivada.** Esa es la prueba para una ecuación diferencial. Para un mapa la prueba es el tamaño: $|f'(x^*)| < 1$. Un punto fijo con $f'(x^*) = -0{,}8$ atrae; uno con $f'(x^*) = 1{,}2$ repele.
+- **Leer un punto fijo en la curva en vez de en la diagonal.** Un punto fijo es donde la parábola cruza $y = x$, no donde llega a su máximo ni donde toca el eje.
+- **Esperar que un ciclo de periodo 2 sean dos puntos fijos de $f$.** Sus valores son puntos fijos de $f^2$ que $f$ intercambia; $f$ manda cada uno al otro.
+- **Tomar un solo factor $f'(p)$ como multiplicador de un ciclo.** Una desviación recorre todo el ciclo antes de volver, así que el multiplicador es el producto de $f'$ en cada punto del ciclo.
+- **Aplicar la razón de Feigenbaum a los valores de $r$ en vez de a las distancias.** Son las distancias $r_{k+1} - r_k$ las que se achican según $\delta$; los $r_k$ mismos se acercan a $r_\infty$.
+- **Llamar azar al caos.** Cada generación sale exactamente de la anterior; lo que hace impredecible a la órbita es que el error del inicio crece exponencialmente.
+- **Esperar caos para cada $r$ más allá de $r_\infty$.** Ventanas de ciclos estables, la más ancha de periodo 3, lo interrumpen.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación todas las veces que quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva esto">
+
+El mapa logístico es el miembro más simple de una familia. Los mapas en dos dimensiones, como el de Hénon, pliegan y estiran el plano y tienen atractores extraños como el de Lorenz; y un flujo se puede leer como un mapa, anotando dónde cruza una superficie, o la altura de cada pico. Lorenz hizo exactamente eso en 1963 con los máximos sucesivos de $z$, y encontró un mapa con un solo pico cuya pendiente es en todas partes mayor que 1 en tamaño, la razón de que su flujo nunca se asiente; con $\rho$ más grande sus ecuaciones pasan por duplicaciones de periodo propias. Las mismas herramientas sirven para cualquier algoritmo iterativo, el método de Newton incluido: que converja es que su punto fijo sea estable.
+
+<NextUnits />
+
+</ConceptSection>

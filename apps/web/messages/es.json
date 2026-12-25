@@ -236,6 +236,73 @@
         "exactNote": "relativa, en toda la simulación"
       }
     },
+    "logistic-map": {
+      "title": "El mapa logístico",
+      "describe": "El mapa logístico xₙ₊₁ = r xₙ (1 − xₙ) con r = {r}, iterado durante {frames} generaciones desde x₀ = {x0} y desde un segundo inicio a {separation}. {regime, select, extinct {Con r igual o menor que 1 la población se extingue: xₙ cae a 0.} fixed {La órbita se asienta en el punto fijo 1 − 1/r = {fixed}.} cycle {La órbita se asienta en un ciclo de periodo {period}.} chaos {La órbita nunca se asienta: es caótica, con exponente de Lyapunov λ = {lyapunov}.} other {La órbita se asienta muy despacio, porque r está junto a una bifurcación.}} {split, select, yes {Los dos inicios difieren por primera vez en 0,1 en la generación {apart}.} other {Al final los dos inicios están a {gap} de distancia.}} La gráfica de arriba es la telaraña del inicio A, la del medio xₙ en función de n para los dos inicios, y la de abajo el diagrama de bifurcación, con r marcado.",
+      "params": {
+        "r": "r, la tasa de crecimiento",
+        "separation": "k: el inicio B está a 10ᵏ del inicio A"
+      },
+      "initial": {
+        "x0": "x₀ del inicio A"
+      },
+      "canvas": {
+        "startA": "inicio A",
+        "startB": "inicio B (A + δ)"
+      },
+      "presets": {
+        "growth": "Crecimiento estable (r = 1,8)",
+        "settle": "Se asienta alternando (r = 2,8)",
+        "two": "Periodo 2 (r = 3,2)",
+        "four": "Periodo 4 (r = 3,5)",
+        "chaos": "Caos (r = 3,7)",
+        "three": "La ventana de periodo 3 (r = 3,835)",
+        "full": "Caos pleno (r = 4)",
+        "extinction": "Extinción (r = 0,8)"
+      },
+      "layers": {
+        "twin": "Inicio B",
+        "fixed": "Puntos fijos"
+      },
+      "clock": "n, la generación que se muestra",
+      "readout": {
+        "title": "Resultados: teoría frente a simulación",
+        "stable": "estable",
+        "unstable": "inestable",
+        "neutral": "neutro (|f′| = 1)",
+        "and": "y",
+        "origin": "Punto fijo 0",
+        "originNote": "f′(0) = r = {m}",
+        "fixed": "Punto fijo 1 − 1/r",
+        "fixedNote": "f′ = 2 − r = {m}: {verdict}{side, select, alternate {, se acerca alternando lados} one {, se acerca por un lado} other {}}",
+        "fixedNone": "no está en [0, 1]: hace falta r > 1",
+        "cycle2": "Órbita de periodo 2",
+        "cycle2Note": "multiplicador 4 + 2r − r² = {m}: {verdict}",
+        "cycle2None": "no existe: hace falta r > 3",
+        "cascade": "Lugar en la cascada",
+        "cascadeBelow": "antes de la primera duplicación: un punto fijo atrae",
+        "cascadeBetween": "se espera periodo {period}, entre {lo} y {hi}",
+        "cascadeNear": "periodo {period} o más: aquí las duplicaciones se amontonan",
+        "cascadePast": "pasada la cascada: caos, interrumpido por ventanas de órbitas periódicas",
+        "cascadeWindow": "dentro de la ventana de periodo 3, que se abre en 1 + √8 ≈ {onset}",
+        "settles": "La órbita se asienta en",
+        "settleFixed": "un punto fijo",
+        "settleFixedNote": "x* = {x}",
+        "settlePeriod": "periodo {period}",
+        "settlePeriodNote": "{points}",
+        "settleNone": "ningún periodo hasta {max}",
+        "settleChaos": "y λ > 0: caos",
+        "settleSlow": "y λ ≤ 0: junto a una bifurcación, donde la órbita se asienta muy despacio",
+        "lyapunov": "Exponente de Lyapunov λ",
+        "lyapunovNegative": "promediado en {n} generaciones: λ < 0, los inicios cercanos se juntan",
+        "lyapunovPositive": "promediado en {n} generaciones: λ > 0, los inicios cercanos se separan, por e^λ = {factor} por generación en promedio",
+        "lyapunovSuper": "la órbita pasa por x = 1/2, donde f′ = 0",
+        "start": "Separación inicial |δ₀|",
+        "apart": "B difiere de A en 0,1 en",
+        "apartNever": "no en las {frames} generaciones que se muestran",
+        "apartPredicted": "ln(0,1/|δ₀|)/λ predice n ≈ {n}"
+      }
+    },
     "lorenz": {
       "title": "Atractor de Lorenz",
       "describe": "El sistema de Lorenz con σ = {sigma}, ρ = {rho} y β = {beta}, que parte de ({x0}; {y0}; {z0}) y de un segundo punto a {separation} en la dirección x. {regime, select, origin {Con ρ menor o igual que 1 el origen es el único equilibrio, y toda trayectoria decae hacia él.} settle {Los equilibrios C+ y C− son estables: atraen a las trayectorias que pasan cerca.} other {Los tres equilibrios son inestables: ninguno atrae a las trayectorias que pasan cerca.}} En t = {duration} las dos trayectorias están a {final} de distancia{grew, select, yes {: la diferencia diminuta ha crecido.} other {: la diferencia se ha reducido.}}",

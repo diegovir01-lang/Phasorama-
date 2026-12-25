@@ -23,6 +23,7 @@ describe("every simulation has a clock in its lessons' notation", () => {
     sir: { symbol: "t", unit: "d" },
     "linear-maps": { symbol: "s" },
     riemann: { symbol: "n" },
+    "logistic-map": { symbol: "n" },
   };
 
   it("covers the whole catalogue", () => {

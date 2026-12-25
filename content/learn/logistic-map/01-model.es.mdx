@@ -1,0 +1,76 @@
+{/* El mapa logístico, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Una población contada una vez por generación">
+
+Muchos insectos viven una sola temporada: los adultos ponen huevos y mueren, y de los huevos salen los adultos del año siguiente. En una población así no vale la pena seguir una tasa de cambio en cada instante; lo que importa es una regla que lleva de una generación a la siguiente. Escribe $x_n$ para el tamaño de la generación $n$, como fracción de la mayor población que el hábitat podría sostener, de modo que $0 \le x_n \le 1$.
+
+Si cada adulto dejara $r$ descendientes que sobreviven, sin importar cuán amontonado estuviera, la regla sería $x_{n+1} = r\,x_n$: crecimiento por el factor $r$ en cada generación, sin límite. El amontonamiento reduce la supervivencia, porque la comida y el espacio escasean a medida que $x_n$ se acerca a 1. La regla más simple con los dos efectos multiplica el crecimiento por el espacio que queda, $1 - x_n$:
+
+$$
+x_{n+1} = r\,x_n\,(1 - x_n) .
+$$
+
+Este es el **mapa logístico**. Su único parámetro $r$ es la tasa de crecimiento, el factor por el que se multiplica una población pequeña en cada generación, y el mapa aplicado a $x$ se escribe $f(x) = r\,x\,(1 - x)$, una parábola que vale 0 en los dos extremos de $[0, 1]$ y es más alta en $x = \tfrac12$, donde llega a $r/4$.
+
+<KnowledgeCheck id="logistic-room" />
+
+</ConceptSection>
+
+<ConceptSection title="Iterar a mano">
+
+Dados $r$ y una primera generación $x_0$, el mapa da $x_1$, luego $x_2$ a partir de $x_1$, y así sucesivamente: cada salida es la siguiente entrada. La lista $x_0, x_1, x_2, \dots$ es la **órbita** de $x_0$, y calcularla se llama **iterar** el mapa.
+
+<WorkedExample title="Tres generaciones con r = 2,8">
+
+Empieza en $x_0 = 0{,}2$.
+
+1. $x_1 = 2{,}8 \times 0{,}2 \times 0{,}8 =$ <Value of="iterX1" />.
+2. $x_2 = 2{,}8 \times 0{,}448 \times 0{,}552 =$ <Value of="iterX2" />: la población se pasó de donde va a terminar.
+3. $x_3 = 2{,}8\,x_2\,(1 - x_2) =$ <Value of="iterX3" />, de nuevo por debajo.
+
+Si sigues, las generaciones oscilan por encima y por debajo de <Value of="fixed28" />, cada vez menos, y se asientan ahí. La lección 2 muestra de dónde sale ese número: es $1 - 1/r$.
+
+</WorkedExample>
+
+El exceso del paso 2 es algo que un modelo continuo del mismo crecimiento no puede hacer. La ecuación logística $\dot x = r\,x\,(1 - x)$ lleva $x$ suavemente hacia 1 y nunca lo pasa, porque en una dimensión una solución no puede cruzar el equilibrio al que se dirige. El mapa salta una generación entera de una vez y puede caer del otro lado. Todo lo de esta unidad viene de ese salto.
+
+<KnowledgeCheck id="logistic-iterate-check" />
+
+</ConceptSection>
+
+<ConceptSection title="La telaraña">
+
+La órbita también se puede dibujar, sobre la gráfica de $f$ junto a la diagonal $y = x$. Empieza en el eje horizontal en $x_0$ y sube hasta la curva: la altura ahí es $f(x_0) = x_1$. Ve en horizontal hasta la diagonal: ahí $x = y = x_1$, así que quedas sobre $x_1$, listo para el paso siguiente. Subir o bajar a la curva de nuevo da $x_2$, en horizontal a la diagonal, y así sucesivamente. El camino de pasos verticales y horizontales es la **telaraña** de la órbita.
+
+<Figure id="logistic-cobweb" caption="La telaraña de r = 2,8 desde x₀ = 0,2. La parábola f(x) = 2,8 x (1 − x) está dibujada en tinta y la diagonal y = x a trazos. Cada paso vertical, en azul, va de la diagonal a la curva y da la generación siguiente; cada paso horizontal la lleva de vuelta a la diagonal. Los pasos se enrollan hacia el punto donde la curva cruza la diagonal, x = 1 − 1/r, donde la población se asienta." />
+
+La curva cruza la diagonal donde $f(x) = x$: una generación ahí va seguida de otra igual, y la telaraña, una vez ahí, no tiene a dónde ir. Esos cruces son los **puntos fijos** del mapa. Si la telaraña se enrolla hacia uno o se aleja de él es el tema de la lección 2.
+
+<KnowledgeCheck id="logistic-cobweb-step" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La simulación itera el mapa desde dos inicios: A, desde el $x_0$ que fijas, y B, desde $x_0 + 10^k$, con $k$ fijado por su propio control. Su panel más grande es la telaraña de A, con los puntos fijos marcados sobre la diagonal, llenos donde atraen. Junto a ella, el panel de las generaciones grafica $x_n$ en función de $n$ para los dos inicios, A en azul sobre B en naranja, de modo que B solo se ve donde los dos difieren. Debajo, el diagrama de bifurcación es de la lección 3; una línea vertical marca en él el $r$ elegido. El contador junto al botón de reproducir indica $n$, la generación que se muestra.
+
+<Simulation preset="growth" />
+
+En <Preset name="growth" />, $r = 1{,}8$ desde $x_0 = 0{,}05$: una población pequeña crece al principio casi por el factor 1,8 en cada generación, llega a <Value of="growthX5" /> en la generación 5 y se nivela en <Value of="growthFixed" /> sin pasarse nunca.
+
+<KnowledgeCheck id="logistic-extinction-predict" />
+
+<Simulation preset="extinction" />
+
+En <Preset name="extinction" />, $r = 0{,}8$ desde $x_0 = 0{,}5$: cada adulto deja menos de un descendiente aunque sobre espacio, y la población mengua, hasta <Value of="extinctionX10" /> en la generación 10 y sigue hacia 0.
+
+</ConceptSection>
+
+<Summary>
+
+- Una población con generaciones separadas sigue una regla de una generación a la siguiente, $x_{n+1} = f(x_n)$, no una tasa de cambio.
+- El mapa logístico $x_{n+1} = r\,x_n\,(1 - x_n)$ crece por el factor $r$ mientras la población es pequeña y lo frena el amontonamiento, el factor $1 - x_n$. Para $0 \le r \le 4$ mantiene cada generación en $[0, 1]$.
+- Iterar el mapa da la órbita $x_0, x_1, x_2, \dots$. La telaraña la dibuja sobre la gráfica de $f$: pasos verticales hasta la curva, pasos horizontales hasta la diagonal.
+- Los puntos fijos, donde $f(x) = x$, son los cruces de la curva con la diagonal. A diferencia de la ecuación logística continua, el mapa puede saltar más allá de ellos.
+
+</Summary>

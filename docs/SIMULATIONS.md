@@ -62,6 +62,7 @@ sin θ, and the pendulum's phase plane leads into chaos and the Lorenz attractor
 | 8 | **Riemann sums and numerical integration** (`riemann`), done (ADR-041) | Mathematics (integrals) | Left, right, midpoint, trapezoid and Simpson rules, with an error-vs-n log-log plot; physics link: work from a variable force | Exact integrals from SymPy; measured convergence slopes 1, 2, 2, 4 |
 | stretch | **SIR epidemic model** (`sir`), done (ADR-038) | Dynamical systems / biology | R₀, herd-immunity threshold, final size | Final-size relation ln s∞ = R₀(s∞ − 1) (for s₀ ≈ 1); conservation S + I + R = 1; H = s + i − ln(s)/R₀ conserved; peaks by SciPy event detection, confirmed with Radau |
 
+| next | **The logistic map** (`logistic-map`), done (ADR-044) | Dynamical systems (maps and chaos) | Cobweb, the orbit against n and the bifurcation diagram; two starts 10^k apart; fixed points, the period-2 cycle, the cascade, the Lyapunov exponent and the period-3 window | Fixed points, cycle and multipliers from SymPy; doublings r₁ … r₈ and 1 + √8 by Newton in 50-digit mpmath; exact λ on cycles and ln 2 at r = 4; chaotic λ from a 2-million-step independent average |
 Balance after Phase 2: 3 mathematics (Taylor, linear maps, Riemann), 2 physics (pendulum, driven oscillator),
 3 dynamical systems (Lorenz, linear 2D, Lotka–Volterra), plus SIR if time allows.
 

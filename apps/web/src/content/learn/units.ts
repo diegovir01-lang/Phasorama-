@@ -928,6 +928,102 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["work", "simple-pendulum", "taylor-polynomials"],
   },
+  {
+    id: "logistic-map",
+    slug: { en: "logistic-map", es: "mapa-logistico" },
+    title: { en: "The logistic map", es: "El mapa logístico" },
+    summary: {
+      en: "One line of arithmetic, repeated: a population counted once a generation that settles, alternates, doubles its period again and again and turns chaotic, with the numbers that say when.",
+      es: "Una línea de aritmética, repetida: una población contada una vez por generación que se asienta, alterna, duplica su periodo una y otra vez y se vuelve caótica, con los números que dicen cuándo.",
+    },
+    intro: {
+      en: "Count a population once a generation, let it grow in proportion to its size and shrink as it crowds itself, and you get one line of arithmetic: xₙ₊₁ = r xₙ (1 − xₙ). In 1976 Robert May showed how much that line holds. For small r the population settles; past r = 3 it alternates between two values, then four, then eight, at values of r that crowd together by the same ratio each time, Feigenbaum's 4.669; past r ≈ 3.57 it never repeats, and two starts a billionth apart part within about fifty generations. This unit finds each threshold by hand, from the derivative of one parabola, and measures the rest on a simulation that iterates the map, draws its cobweb and plots its bifurcation diagram.",
+      es: "Cuenta una población una vez por generación, deja que crezca en proporción a su tamaño y que se reduzca a medida que se amontona, y obtienes una línea de aritmética: xₙ₊₁ = r xₙ (1 − xₙ). En 1976 Robert May mostró cuánto cabe en esa línea. Con r pequeño la población se asienta; pasado r = 3 alterna entre dos valores, luego cuatro, luego ocho, en valores de r que se amontonan cada vez con la misma razón, el 4,669 de Feigenbaum; pasado r ≈ 3,57 nunca se repite, y dos inicios a una milmillonésima de distancia se separan en unas cincuenta generaciones. Esta unidad encuentra cada umbral a mano, con la derivada de una parábola, y mide el resto en una simulación que itera el mapa, dibuja su telaraña y grafica su diagrama de bifurcación.",
+    },
+    access: "pro",
+    sim: { id: "logistic-map", preset: "settle", presets: ["growth", "settle", "two", "four", "chaos", "three", "full", "extinction"] },
+    applications: [
+      {
+        en: "Ecology: insects and fish whose generations do not overlap are counted this way, and May's point stands: erratic counts from one year to the next need not come from an erratic environment; crowding alone can produce them.",
+        es: "La ecología: los insectos y los peces cuyas generaciones no se superponen se cuentan así, y la observación de May sigue en pie: conteos erráticos de un año a otro no tienen por qué venir de un ambiente errático; el amontonamiento por sí solo puede producirlos.",
+      },
+      {
+        en: "Period doubling is a route to chaos seen in the laboratory: in convecting fluids, dripping faucets, electronic circuits and heart cells driven by a periodic stimulus, and the ratios measured there come close to Feigenbaum's.",
+        es: "La duplicación de periodo es una ruta al caos que se ve en el laboratorio: en fluidos con convección, grifos que gotean, circuitos electrónicos y células cardíacas estimuladas periódicamente, y las razones que se miden ahí se acercan a la de Feigenbaum.",
+      },
+      {
+        en: "Numerical methods: every iterative algorithm, Newton's method included, is a map, and it converges when its fixed point is stable, by the same test this unit derives, |g′(x*)| < 1.",
+        es: "Los métodos numéricos: todo algoritmo iterativo, el método de Newton incluido, es un mapa, y converge cuando su punto fijo es estable, con la misma prueba que deduce esta unidad, |g′(x*)| < 1.",
+      },
+    ],
+    objectives: [
+      { en: "Iterate a map by hand and with a cobweb, and say what each step of the cobweb does.", es: "Iterar un mapa a mano y con una telaraña, y decir qué hace cada paso de la telaraña." },
+      { en: "Find the fixed points of the logistic map and decide their stability from the derivative, |f′(x*)| < 1.", es: "Encontrar los puntos fijos del mapa logístico y decidir su estabilidad con la derivada, |f′(x*)| < 1." },
+      { en: "Derive the period-2 orbit and its multiplier, and find where it is born and where it stops attracting.", es: "Deducir la órbita de periodo 2 y su multiplicador, y encontrar dónde nace y dónde deja de atraer." },
+      { en: "Read the bifurcation diagram, and predict the next period doubling with Feigenbaum's ratio.", es: "Leer el diagrama de bifurcación y predecir la siguiente duplicación de periodo con la razón de Feigenbaum." },
+      { en: "Compute a Lyapunov exponent, tell chaos from a cycle with it, and turn it into a prediction horizon.", es: "Calcular un exponente de Lyapunov, distinguir con él el caos de un ciclo y convertirlo en un horizonte de predicción." },
+    ],
+    prerequisites: {
+      units: ["derivative"],
+      concepts: [
+        { en: "Derivatives of polynomials and the chain rule.", es: "Las derivadas de los polinomios y la regla de la cadena." },
+        { en: "Solving a quadratic equation.", es: "Resolver una ecuación cuadrática." },
+        { en: "Exponentials and natural logarithms.", es: "Las exponenciales y los logaritmos naturales." },
+      ],
+    },
+    lessons: [
+      {
+        id: "model",
+        slug: { en: "one-generation-at-a-time", es: "una-generacion-a-la-vez" },
+        title: { en: "One generation at a time", es: "Una generación a la vez" },
+        summary: { en: "A population counted once a generation, the logistic map, and how to iterate it by hand and with a cobweb.", es: "Una población contada una vez por generación, el mapa logístico, y cómo iterarlo a mano y con una telaraña." },
+        kind: "concepts",
+        minutes: 20,
+        preview: true,
+      },
+      {
+        id: "fixed",
+        slug: { en: "fixed-points-and-stability", es: "puntos-fijos-y-estabilidad" },
+        title: { en: "Fixed points and their stability", es: "Los puntos fijos y su estabilidad" },
+        summary: { en: "Where the population can stay, the multiplier f′(x*), and why the nonzero fixed point attracts only for 1 < r < 3.", es: "Dónde puede quedarse la población, el multiplicador f′(x*) y por qué el punto fijo no nulo atrae solo para 1 < r < 3." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "doubling",
+        slug: { en: "period-doubling", es: "la-duplicacion-de-periodo" },
+        title: { en: "Period doubling", es: "La duplicación de periodo" },
+        summary: { en: "The period-2 orbit and its multiplier, the cascade of doublings, Feigenbaum's ratio and the bifurcation diagram.", es: "La órbita de periodo 2 y su multiplicador, la cascada de duplicaciones, la razón de Feigenbaum y el diagrama de bifurcación." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "chaos",
+        slug: { en: "chaos-and-the-lyapunov-exponent", es: "el-caos-y-el-exponente-de-lyapunov" },
+        title: { en: "Chaos and the Lyapunov exponent", es: "El caos y el exponente de Lyapunov" },
+        summary: { en: "Orbits that never repeat, how fast nearby starts separate, how long a prediction lasts, and the windows of order inside chaos.", es: "Órbitas que nunca se repiten, qué tan rápido se separan inicios cercanos, cuánto dura una predicción y las ventanas de orden dentro del caos." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: settling, the first doubling, the cascade, the butterfly effect, full chaos and a window of order.", es: "Seis experimentos: el asentamiento, la primera duplicación, la cascada, el efecto mariposa, el caos pleno y una ventana de orden." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["lorenz-attractor", "equilibria-and-linearization", "lotka-volterra"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

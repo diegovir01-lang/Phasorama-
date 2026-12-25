@@ -1,0 +1,108 @@
+{/* El mapa logístico, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Dónde puede quedarse una población">
+
+Un punto fijo $x^*$ es un valor que el mapa devuelve sin cambio, $f(x^*) = x^*$. Para el mapa logístico eso significa
+
+$$
+r\,x^*\,(1 - x^*) = x^* .
+$$
+
+Una solución es $x^* = 0$: ninguna población sigue siendo ninguna. Para cualquier otra, divide entre $x^*$ y obtienes $r\,(1 - x^*) = 1$, así que
+
+$$
+x^* = 1 - \frac{1}{r} .
+$$
+
+Está en $[0, 1]$ solo para $r \ge 1$; por debajo, cada adulto deja menos de un descendiente aunque sobre espacio, y la extinción es el único punto fijo. Para $r = 2{,}8$ da <Value of="fixed28" />, el valor en que se asentó la órbita de la lección 1, y para $r = 1{,}8$ da <Value of="growthFixed" />.
+
+<KnowledgeCheck id="logistic-fixed-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Una desviación pequeña, una generación después">
+
+Un punto fijo es solo un lugar de reposo posible; lo que importa es si la población vuelve a él después de una perturbación. Escribe una generación cercana como $x_n = x^* + \delta_n$, con $\delta_n$ pequeño. Una generación después, por la aproximación de la recta tangente,
+
+$$
+\begin{aligned}
+x^* + \delta_{n+1} &= f(x^* + \delta_n) \\
+&\approx f(x^*) + f'(x^*)\,\delta_n = x^* + f'(x^*)\,\delta_n .
+\end{aligned}
+$$
+
+Así que la desviación se multiplica por el mismo número en cada generación:
+
+$$
+\delta_{n+1} \approx f'(x^*)\,\delta_n , \qquad \delta_n \approx f'(x^*)^n\,\delta_0 .
+$$
+
+<Definition term="Estabilidad de un punto fijo de un mapa">
+
+El número $f'(x^*)$ es el **multiplicador** del punto fijo. Si $|f'(x^*)| < 1$ las desviaciones se achican, y el punto fijo es **estable**: las órbitas que empiezan cerca se le acercan. Si $|f'(x^*)| > 1$ crecen, y es **inestable**. Con $0 < f'(x^*) < 1$ la órbita se acerca por un lado; con $-1 < f'(x^*) < 0$ la desviación cambia de signo en cada generación, y la órbita se acerca alternando lados.
+
+</Definition>
+
+Para una ecuación diferencial $\dot x = g(x)$ la prueba es el signo de $g'(x^*)$, porque las desviaciones crecen o se achican como $e^{g'(x^*)\,t}$. Para un mapa crecen o se achican como $f'(x^*)^n$, y lo que decide es si el tamaño del multiplicador es menor que 1. Un multiplicador negativo no tiene equivalente en un flujo de una dimensión: es el exceso de la lección 1.
+
+<Figure id="logistic-sides" caption="Dos telarañas cerca del punto fijo no nulo, marcado con un punto. A la izquierda, r = 1,8: el multiplicador 2 − r = 0,2 es positivo, y la órbita sube hasta el punto fijo por un lado, como una escalera. A la derecha, r = 2,8: el multiplicador es −0,8, y la órbita se enrolla hacia adentro, cayendo en lados alternos del punto fijo en cada generación." />
+
+<KnowledgeCheck id="logistic-multiplier-sign" />
+
+</ConceptSection>
+
+<ConceptSection title="Los dos puntos fijos del mapa logístico">
+
+La derivada de $f(x) = r\,x - r\,x^2$ es $f'(x) = r\,(1 - 2x)$. En los dos puntos fijos da
+
+$$
+\begin{gathered}
+f'(0) = r , \\
+f'\Big(1 - \frac{1}{r}\Big) = r\,\Big(1 - 2 + \frac{2}{r}\Big) = 2 - r .
+\end{gathered}
+$$
+
+Así que la extinción es estable para $r < 1$ e inestable por encima. El otro punto fijo es estable cuando $|2 - r| < 1$, es decir, para
+
+$$
+1 < r < 3 ,
+$$
+
+y se acerca por un lado para $r < 2$, donde $2 - r > 0$, y alternando lados para $2 < r < 3$. En $r = 1$ los dos puntos fijos se encuentran en 0 e intercambian su estabilidad: la población sobrevive justo cuando una pequeña crece. En $r = 3$ el multiplicador llega a $-1$, la alternancia ya no se achica y el punto fijo deja de atraer; lo que hace entonces la órbita es el tema de la lección 3.
+
+<WorkedExample title="Qué tan rápido se asienta la población con r = 2,8">
+
+1. El multiplicador es $2 - 2{,}8 =$ <Value of="settleMultiplier" />: en cada generación la desviación respecto a <Value of="fixed28" /> cambia de signo y conserva el 80 % de su tamaño.
+2. Después de 10 generaciones se ha multiplicado por $0{,}8^{10} =$ <Value of="settleShrink10" />, cerca de un décimo.
+3. En la órbita desde $x_0 = 0{,}2$, la desviación en la generación 31 dividida entre la de la generación 30 es <Value of="settleRatio" />: la predicción lineal, medida.
+
+</WorkedExample>
+
+<KnowledgeCheck id="logistic-stable-which" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La simulación marca cada punto fijo sobre la diagonal de la telaraña: lleno cuando su multiplicador es menor que 1 en tamaño, hueco cuando repele.
+
+<Simulation preset="settle" />
+
+En <Preset name="settle" />, $r = 2{,}8$ desde $x_0 = 0{,}2$: la telaraña se enrolla hacia <Value of="fixed28" />, el punto hueco en 0 repele, y en el panel de las generaciones los valores alternan por encima y por debajo del punto fijo, cada vez menos.
+
+<Simulation preset="growth" />
+
+En <Preset name="growth" />, $r = 1{,}8$ desde $x_0 = 0{,}05$: el multiplicador es <Value of="growthMultiplier" />, y la telaraña sube una escalera hasta <Value of="growthFixed" /> desde abajo; cerca de arriba, cada escalón es un quinto del anterior.
+
+<KnowledgeCheck id="logistic-generations-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Un punto fijo cumple $f(x^*) = x^*$. El mapa logístico tiene $x^* = 0$ y, para $r \ge 1$, $x^* = 1 - 1/r$.
+- Cerca de un punto fijo una desviación se multiplica por $f'(x^*)$ en cada generación. El punto fijo es estable si $|f'(x^*)| < 1$; un multiplicador negativo hace que la órbita alterne lados.
+- $f'(0) = r$ y $f'(1 - 1/r) = 2 - r$: la extinción atrae para $r < 1$ y el otro punto fijo para $1 < r < 3$, por un lado por debajo de $r = 2$ y alternando lados por encima.
+- En $r = 3$ el multiplicador llega a $-1$ y el punto fijo deja de atraer.
+
+</Summary>

@@ -1,0 +1,124 @@
+{/* The logistic map, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Two values in turn">
+
+Past $r = 3$ the fixed point repels, yet the population does not run off: $f$ still keeps it in $[0, 1]$. At $r = 3.2$, from $x_0 = 0.2$, the generations settle into alternating between a low value and a high one, forever. An orbit that returns to its start after $p$ generations, and not before, is a **cycle of period $p$**; this one has period 2.
+
+If the cycle goes from $p$ to $q$ and back, each of the two is a fixed point of the map applied twice, $f^2(x) = f(f(x))$:
+
+$$
+f(f(p)) = p , \qquad f(f(q)) = q .
+$$
+
+The equation $f(f(x)) = x$ has degree 4. Two of its roots are already known: the fixed points 0 and $1 - 1/r$, which $f$ returns unchanged, and so $f^2$ too. Dividing them out leaves a quadratic, whose roots are the cycle:
+
+$$
+\begin{gathered}
+r^2 x^2 - r\,(r + 1)\,x + (r + 1) = 0 , \\[4pt]
+p ,\ q = \frac{r + 1 \mp \sqrt{(r + 1)(r - 3)}}{2r} .
+\end{gathered}
+$$
+
+<Figure id="logistic-second" caption="The map applied twice, f(f(x)) at r = 3.2, in magenta, with f itself in ink and the diagonal dashed. f(f(x)) crosses the diagonal four times: at 0 and at the fixed point 1 − 1/r, hollow, which f crosses too, and at the two values of the cycle, p and q, filled, which f carries into each other. There f(f(x)) is nearly flat, while at the fixed point it is steeper than the diagonal." />
+
+<WorkedExample title="The cycle at r = 3.2">
+
+1. $(r + 1)(r - 3) = 4.2 \times 0.2 = 0.84$, whose square root is <Value of="cycle32Root" />.
+2. Subtracting it from $r + 1 = 4.2$ and dividing by $2r = 6.4$ gives $p =$ <Value of="cycle32P" />; adding it gives $q =$ <Value of="cycle32Q" />.
+3. The square root is real only when $(r + 1)(r - 3) \ge 0$, that is, for $r \ge 3$. At $r = 3$ both values equal $\tfrac23 = 1 - \tfrac1r$: the cycle is born out of the fixed point, just as the fixed point stops attracting.
+
+</WorkedExample>
+
+<KnowledgeCheck id="logistic-cycle-check" />
+
+</ConceptSection>
+
+<ConceptSection title="When the cycle stops attracting">
+
+A cycle is stable when small deviations from it shrink. Over one round trip, from $p$ to $q$ and back to $p$, a deviation is multiplied by the derivative of $f^2$ at $p$, which by the chain rule is
+
+$$
+(f^2)'(p) = f'(f(p))\,f'(p) = f'(q)\,f'(p) .
+$$
+
+The product is the same starting from $q$. It is the cycle's **multiplier**, and the cycle is stable when its size is below 1. With $f'(x) = r\,(1 - 2x)$, and with $p + q = (r + 1)/r$ and $p\,q = (r + 1)/r^2$ read off the quadratic,
+
+$$
+\begin{aligned}
+f'(p)\,f'(q) &= r^2\,\big[1 - 2\,(p + q) + 4\,p\,q\big] \\
+&= r^2 - 2r\,(r + 1) + 4\,(r + 1) \\
+&= 4 + 2r - r^2 .
+\end{aligned}
+$$
+
+At $r = 3$ it is $1$, the square of the fixed point's $-1$. It falls as $r$ grows, is <Value of="cycle32Mult" /> at $r = 3.2$, and reaches $-1$ where $r^2 - 2r - 5 = 0$, at $r = 1 + \sqrt 6 =$ <Value of="r2" />. There the cycle stops attracting the way the fixed point did, with a multiplier of $-1$, and a cycle of period 4 takes over, alternating around each of $p$ and $q$.
+
+<KnowledgeCheck id="logistic-mult-check" />
+
+</ConceptSection>
+
+<ConceptSection title="A cascade of doublings">
+
+The story repeats. The cycle of period 4 stops attracting with a multiplier of $-1$ and gives way to one of period 8, which gives way to 16, and so on. Call $r_k$ the value of $r$ where the cycle of period $2^{k-1}$ gives way to one of period $2^k$. Two are known in closed form, $r_1 = 3$ and $r_2 = 1 + \sqrt 6$; the rest come from solving $f^{m}(x) = x$ together with $(f^{m})'(x) = -1$ for $m = 2^{k-1}$, numerically:
+
+<table className="mt-6 w-full max-w-md text-sm tabular-nums">
+  <thead>
+    <tr className="border-b border-border text-left">
+      <th className="py-1.5 font-bold">k</th>
+      <th className="py-1.5 font-bold">period after</th>
+      <th className="py-1.5 font-bold">r<sub>k</sub></th>
+      <th className="py-1.5 font-bold">r<sub>k</sub> − r<sub>k−1</sub></th>
+      <th className="py-1.5 font-bold">ratio of gaps</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr className="border-b border-border"><td className="py-1.5">1</td><td>2</td><td><Value of="r1" /></td><td></td><td></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">2</td><td>4</td><td><Value of="r2" /></td><td><Value of="gap1" /></td><td></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">3</td><td>8</td><td><Value of="r3" /></td><td><Value of="gap2" /></td><td><Value of="ratio1" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">4</td><td>16</td><td><Value of="r4" /></td><td><Value of="gap3" /></td><td><Value of="ratio2" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">5</td><td>32</td><td><Value of="r5" /></td><td><Value of="gap4" /></td><td><Value of="ratio3" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">6</td><td>64</td><td><Value of="r6" /></td><td><Value of="gap5" /></td><td><Value of="ratio4" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">7</td><td>128</td><td><Value of="r7" /></td><td><Value of="gap6" /></td><td><Value of="ratio5" /></td></tr>
+  </tbody>
+</table>
+
+Each gap is about <Value of="ratio5" /> times smaller than the one before, so the $r_k$ pile up at a limit, $r_\infty \approx$ <Value of="rInf" />, where the period has become infinite. The ratio of successive gaps tends to
+
+$$
+\delta = \lim_{k \to \infty} \frac{r_k - r_{k-1}}{r_{k+1} - r_k} = 4.6692\ldots ,
+$$
+
+**Feigenbaum's constant**. In 1975 Mitchell Feigenbaum found the same ratio in every map with a single smooth hump that he tried, such as $x_{n+1} = r \sin(\pi x_n)$: the number belongs to period doubling itself, not to this parabola. Experiments on convecting fluids and on electronic circuits later found period doublings whose gaps shrank by ratios close to it.
+
+<KnowledgeCheck id="logistic-feigenbaum-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The bifurcation diagram">
+
+The **bifurcation diagram** draws the whole cascade at once. For each $r$ along the horizontal axis, iterate the map long enough to forget the start, then plot the next few hundred generations above that $r$. A stable fixed point gives one point, a cycle of period 2 gives two, and so on. As $r$ grows the single branch splits at $r_1$, each branch splits again at $r_2$, and the splittings crowd together toward $r_\infty$.
+
+<Figure id="logistic-bifurcation" caption="The bifurcation diagram of the logistic map for r from 2.5 to 4: above each r, the values the orbit keeps visiting after a long transient. One branch splits in two at r₁ = 3, each splits in two again at r₂ = 1 + √6, and the splittings pile up at r∞. Past it the points fill bands, broken by narrow white windows; the widest, which opens at r = 1 + √8, holds a cycle of period 3." />
+
+The simulation's third panel is this diagram, with a vertical line at the chosen $r$ and the orbit's last values marked on it.
+
+<Simulation preset="two" />
+
+In <Preset name="two" />, $r = 3.2$ from $x_0 = 0.2$: after a short transient the cobweb closes into a rectangle, the panel of generations alternates between <Value of="cycle32P" /> and <Value of="cycle32Q" />, and the line on the bifurcation diagram crosses two branches.
+
+<KnowledgeCheck id="logistic-four-predict" />
+
+<Simulation preset="four" />
+
+In <Preset name="four" />, $r = 3.5$ from $x_0 = 0.2$, between $r_2$ and $r_3$: the orbit settles on four values, visited in the order <Value of="four1" />, <Value of="four3" />, <Value of="four2" />, <Value of="four4" /> and back.
+
+</ConceptSection>
+
+<Summary>
+
+- A cycle of period 2 is a pair of fixed points of $f^2 = f \circ f$ that $f$ swaps. For the logistic map it exists for $r > 3$, at $p, q = \big[r + 1 \mp \sqrt{(r + 1)(r - 3)}\big]/(2r)$.
+- A cycle's multiplier is the product of $f'$ around it. For the period-2 cycle it is $4 + 2r - r^2$, so the cycle attracts for $3 < r < 1 + \sqrt 6$.
+- Each cycle stops attracting with a multiplier of $-1$ and gives way to one of twice the period. The doublings $r_k$ crowd together, their gaps shrinking by Feigenbaum's ratio $\delta = 4.6692\ldots$, toward $r_\infty \approx$ <Value of="rInf" />.
+- The bifurcation diagram plots, above each $r$, the values the orbit keeps visiting: it shows the whole cascade, and the chaos past it.
+
+</Summary>

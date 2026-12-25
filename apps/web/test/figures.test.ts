@@ -11,6 +11,19 @@ import { COVER_UNITS, UnitCover } from "../src/components/learn/figures/covers";
 import { curve, motion, peaks, QUIZ_DRIVES } from "../src/components/learn/figures/resonance-data";
 import { apply, AREA, areaPieces, COLUMNS, COLUMNS_V, COVER, det as mapsDet, eigen, ellipse, MIRROR, mul, polygonArea, QUIZ, semiAxes, SHEAR, square, SYMMETRIC, TURN, TURNED } from "../src/components/learn/figures/maps-data";
 import { exampleH, fieldAt, finalSizeSides, LEVEL_STARTS, QUIZ_R0, sirRun, START, VACCINATED } from "../src/components/learn/figures/sir-data";
+import {
+  BIFURCATION as LOGISTIC_BIFURCATION,
+  bifurcationRuns,
+  COBWEB,
+  cobweb,
+  COVER_BIFURCATION,
+  lyapunovCurve,
+  MARKS as LOGISTIC_MARKS,
+  second,
+  SECOND,
+  SIDES,
+  twins,
+} from "../src/components/learn/figures/logistic-data";
 import { BEND, COVER_STRIPS, levelStrips, LOGLOG_RULES, loglogErrors, loglogSlope, SIGNED_ABOVE, SIGNED_BELOW, SIGNED_ROOT } from "../src/components/learn/figures/riemann-data";
 import {
   cycleSnapshots,
@@ -109,6 +122,7 @@ describe("the figure registry", () => {
         ...UNIT_VALUES.sir!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["linear-maps"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["riemann-sums"]!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES["logistic-map"]!(DECIMAL[locale]).numbers,
       };
       for (const id of FIGURE_IDS) {
         const html = renderToStaticMarkup(createElement(FIGURES[id], { locale, numbers }));
@@ -970,5 +984,104 @@ describe("integration figures agree with the lessons' equations", () => {
   it("the cover's strips hang below the axis up to √3 and stand above it after", () => {
     expect(COVER_STRIPS).toHaveLength(16);
     for (const s of COVER_STRIPS) expect(s.height < 0).toBe(s.at < SIGNED_ROOT);
+  });
+});
+
+describe("logistic map figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES["logistic-map"]!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["logistic-map"]!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+  const f = (r: number) => (x: number) => r * x * (1 - x);
+
+  it("logistic-cobweb: corners alternate between the curve and the diagonal, and wind in to 1 − 1/r", () => {
+    const { r, x0, n: steps } = COBWEB;
+    const pts = cobweb(r, x0, steps);
+    expect(pts[0]).toEqual([x0, 0]);
+    for (let k = 1; k < pts.length; k += 2) {
+      expect(pts[k]![1]).toBeCloseTo(f(r)(pts[k]![0]), 14);
+      expect(pts[k + 1]![0]).toBe(pts[k + 1]![1]);
+    }
+    expect(Math.abs(pts.at(-1)![0] - (1 - 1 / r))).toBeLessThan(0.02);
+    expect(pts[2]![0]).toBeCloseTo(n.iterX1!, 12);
+    expect(pts[4]![0]).toBeCloseTo(n.iterX2!, 12);
+    expect(label("logistic-cobweb", "en")).toContain(`x = ${n.fixed28!.toFixed(4)}`);
+    expect(label("logistic-cobweb", "es")).toContain(`x = ${n.fixed28!.toFixed(4).replace(".", ",")}`);
+  });
+
+  it("logistic-sides: r = 1.8 climbs from one side, r = 2.8 lands on alternate sides", () => {
+    const [stair, spiral] = SIDES;
+    const below = Array.from({ length: stair.n + 1 }, (_, k) => k).reduce<number[]>((xs, k) => [...xs, k ? f(stair.r)(xs[k - 1]!) : stair.x0], []);
+    for (let k = 1; k < below.length; k++) {
+      expect(below[k]!).toBeGreaterThan(below[k - 1]!);
+      expect(below[k]!).toBeLessThan(1 - 1 / stair.r);
+    }
+    const xs = Array.from({ length: spiral.n + 1 }, (_, k) => k).reduce<number[]>((acc, k) => [...acc, k ? f(spiral.r)(acc[k - 1]!) : spiral.x0], []);
+    const star = 1 - 1 / spiral.r;
+    for (let k = 2; k < xs.length; k++) expect(Math.sign(xs[k]! - star)).toBe(-Math.sign(xs[k - 1]! - star));
+  });
+
+  it("logistic-second: p and q are fixed by f(f(x)), flat there, while the fixed point is steeper than the diagonal", () => {
+    const { r } = SECOND;
+    const ff = second(r);
+    const p = n.cycle32P!;
+    const q = n.cycle32Q!;
+    expect(ff(p)).toBeCloseTo(p, 12);
+    expect(ff(q)).toBeCloseTo(q, 12);
+    expect(f(r)(p)).toBeCloseTo(q, 12);
+    const slope = (x: number, h = 1e-6) => (ff(x + h) - ff(x - h)) / (2 * h);
+    expect(slope(p)).toBeCloseTo(n.cycle32Mult!, 6);
+    expect(Math.abs(slope(p))).toBeLessThan(1);
+    expect(slope(1 - 1 / r)).toBeCloseTo((2 - r) ** 2, 6);
+    expect(label("logistic-second", "en")).toContain(`q = ${q.toFixed(4)}`);
+  });
+
+  it("logistic-bifurcation: one branch, then two, then four, chaos past r∞, three in the window; a few kilobytes", () => {
+    const { r0, r1, columns, rows, samples } = LOGISTIC_BIFURCATION;
+    const runs = bifurcationRuns(r0, r1, columns, rows, samples);
+    const at = (r: number) => {
+      const column = runs.filter((s) => Math.abs(s.r - r) < (r1 - r0) / columns / 2 + 1e-12);
+      return { count: column.length, cover: column.reduce((t, s) => t + s.x1 - s.x0, 0) };
+    };
+    const col = (r: number) => r0 + ((r1 - r0) * (Math.floor(((r - r0) / (r1 - r0)) * columns) + 0.5)) / columns;
+    expect(at(col(2.8)).count).toBe(1);
+    expect(at(col(3.2)).count).toBe(2);
+    expect(at(col(3.5)).count).toBe(4);
+    expect(at(col(3.835)).count).toBe(3);
+    expect(at(col(3.999)).cover).toBeGreaterThan(0.9);
+    expect(runs.length).toBeLessThan(1000);
+    expect(LOGISTIC_MARKS.r2).toBeCloseTo(1 + Math.sqrt(6), 12);
+    expect(LOGISTIC_MARKS.rInf).toBeCloseTo(n.rInf!, 12);
+    expect(LOGISTIC_MARKS.onset3).toBeCloseTo(n.onset3!, 12);
+    const html = renderToStaticMarkup(createElement(FIGURES["logistic-bifurcation"], { locale: "en", numbers: n }));
+    expect(html.length).toBeLessThan(30_000);
+  });
+
+  it("logistic-twins: the two orbits agree to 0.01 for forty generations and first differ by 0.1 where the lesson says", () => {
+    const { a, b } = twins();
+    for (let k = 0; k <= 40; k++) expect(Math.abs(a[k]! - b[k]!)).toBeLessThan(0.01);
+    const first = a.findIndex((x, k) => Math.abs(x - b[k]!) > 0.1);
+    expect(first).toBe(n.chaosApart9);
+    for (let k = 62; k < a.length; k++) expect(Math.abs(a[k]! - b[k]!)).toBeGreaterThan(0.05);
+  });
+
+  it("logistic-lyapunov: negative before r = 3 and on the cascade, positive in chaos, ln 2 at r = 4, negative in the window", () => {
+    const curve = lyapunovCurve();
+    const near = (r: number) => curve.reduce((best, p) => (Math.abs(p.r - r) < Math.abs(best.r - r) ? p : best));
+    for (const p of curve) if (p.r < 2.99 || (p.r > 3.01 && p.r < 3.44)) expect(p.lambda).toBeLessThan(0);
+    expect(near(2.8).lambda).toBeCloseTo(n.lambda28!, 2);
+    expect(near(3.7).lambda).toBeCloseTo(n.lambda37!, 1);
+    expect(near(4).lambda).toBeCloseTo(Math.LN2, 1);
+    expect(near(3.835).lambda).toBeLessThan(0);
+  });
+
+  it("the cover's diagram stays inside its range of r", () => {
+    const { r0, r1, columns, rows, samples } = COVER_BIFURCATION;
+    for (const s of bifurcationRuns(r0, r1, columns, rows, samples)) {
+      expect(s.r).toBeGreaterThan(r0);
+      expect(s.r).toBeLessThan(r1);
+      expect(s.x0).toBeLessThan(s.x1);
+    }
   });
 });

@@ -1,0 +1,113 @@
+{/* The logistic map, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The largest panel is the cobweb of start A: the parabola $f(x) = r\,x\,(1 - x)$ in ink, the diagonal dashed, and the orbit's steps in blue, the last three drawn strongly. The fixed points sit on the diagonal, filled when they attract and hollow when they repel. The panel of generations plots $x_n$ against $n$ for start A, in blue, and start B, $10^k$ above it, in orange underneath, so that B shows only where the two differ. The third panel is the bifurcation diagram, with a vertical line at the chosen $r$. On a wide screen the cobweb is on the left and the other two are stacked on its right; on a phone all three are stacked, the cobweb first. The controls set $r$, $k$ and the $x_0$ of start A; the counter beside the play button reads $n$, the generation on show.
+
+Under the controls, the **results** table puts the theory of lessons 2 to 4 beside the run: the two fixed points and their multipliers; the period-2 cycle and its multiplier, when it exists; where $r$ sits in the cascade of doublings; what the orbit settles on; the Lyapunov exponent over <Value of="lyapunovN" /> generations; and the generation at which B first differs from A by 0.1, beside the $\ln(0.1/|\delta_0|)/\lambda$ of lesson 4.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="From one side or both" preset="settle">
+
+The map with $r = 2.8$, from $x_0 = 0.2$. Predict first.
+
+<KnowledgeCheck id="lab-logistic-sides" />
+
+<Reveal after="lab-logistic-sides">
+
+- **Observe.** The cobweb spirals into <Value of="fixed28" />, and in the panel of generations the values alternate above and below it. The table gives the multiplier $2 - r =$ <Value of="settleMultiplier" /> and the exponent <Value of="lambda28" />, which is $\ln 0.8$.
+- **Then.** Set $r$ to 1.8: the multiplier is <Value of="growthMultiplier" />, and the orbit climbs to <Value of="growthFixed" /> from one side. Set $r$ to 2: the multiplier is 0, the orbit lands on $\tfrac12$ within a few generations, faster than any fixed ratio, and the table's exponent is $-\infty$.
+- **Explain.** Near the fixed point a deviation is multiplied by $2 - r$ every generation: positive below $r = 2$, negative above, and smaller than 1 in size for $1 < r < 3$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="The first doubling" preset="two">
+
+The map with $r = 3.2$, from $x_0 = 0.2$: past $r = 3$, where the fixed point stops attracting. Predict first.
+
+<KnowledgeCheck id="lab-logistic-two" />
+
+<Reveal after="lab-logistic-two">
+
+- **Observe.** The orbit settles on the cycle <Value of="cycle32P" />, <Value of="cycle32Q" />, and the cobweb closes into a rectangle around the hollow fixed point. The table gives the cycle's multiplier $4 + 2r - r^2 =$ <Value of="cycle32Mult" /> and the exponent <Value of="lambda32" />, half of $\ln 0.16$.
+- **Then.** Set $r$ to 3.4: the multiplier is <Value of="multCheck" />, negative, and the exponent <Value of="lambda34" />, closer to 0: the orbit takes longer to settle. Set $r$ to 3.46, past $r_2 =$ <Value of="r2" />: the table finds period <Value of="period346" />.
+- **Explain.** The cycle attracts while $|4 + 2r - r^2| < 1$, from $r = 3$, where its multiplier is 1, to $r = 1 + \sqrt 6$, where it is $-1$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="The cascade" preset="four">
+
+The map with $r = 3.5$, from $x_0 = 0.2$, between $r_2 =$ <Value of="r2" /> and $r_3 =$ <Value of="r3" />. Predict first.
+
+<KnowledgeCheck id="lab-logistic-cascade" />
+
+<Reveal after="lab-logistic-cascade">
+
+- **Observe.** The orbit settles on four values, the line on the bifurcation diagram crosses four branches, and the table gives period 4, with exponent <Value of="lambda35" />.
+- **Then.** Set $r$ to 3.55, past $r_3$: period <Value of="period355" />, with exponent <Value of="lambda355" />. Set $r$ to 3.565, past $r_4 =$ <Value of="r4" />: period <Value of="period3565" />. The steps of $r$ needed to see the next doubling shrink every time.
+- **Explain.** Each gap between doublings is about $\delta = 4.669$ times smaller than the one before. The exponent rises to 0 at every doubling, where a multiplier passes through $-1$, and falls back after it.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="The butterfly effect in a map" preset="chaos">
+
+The map with $r = 3.7$, from $x_0 = 0.2$, with start B $10^{-9}$ above A. Predict first.
+
+<KnowledgeCheck id="lab-logistic-butterfly" />
+
+<Reveal after="lab-logistic-butterfly">
+
+- **Observe.** The orange orbit hides under the blue one for some forty generations, then the two part. The table gives the exponent <Value of="lambda37" />, and B first differs from A by 0.1 at generation <Value of="chaosApart9" />, against <Value of="chaosPredicted9" /> predicted.
+- **Then.** Set $k$ to $-12$, a start a thousand times more precise: they part at generation <Value of="chaosApart12" />, against <Value of="chaosPredicted12" /> predicted. Set $k$ to $-6$: at <Value of="chaosApart6" />, against <Value of="chaosPredicted6" />.
+- **Explain.** The separation grows like $e^{\lambda n}$, so it reaches 0.1 after about $\ln(0.1/\delta_0)/\lambda$ generations. Precision enters through its logarithm: each factor of a thousand adds only $\ln 1000/\lambda \approx$ <Value of="chaosExtra" /> generations, and the average $\lambda$ predicts the actual stretching only to within a few.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Full chaos" preset="full">
+
+The map with $r = 4$, from $x_0 = 0.2$, with start B $10^{-9}$ above A. The steepest slope of the parabola is $|f'| = 4$, at both ends. Predict first.
+
+<KnowledgeCheck id="lab-logistic-full" />
+
+<Reveal after="lab-logistic-full">
+
+- **Observe.** The orbit ranges over all of $[0, 1]$, and the table gives the exponent <Value of="lambda4" />, which is $\ln 2$. B first differs from A by 0.1 at generation <Value of="fullApart9" />, against <Value of="fullPredicted9" /> predicted.
+- **Then.** Set $k$ to $-6$: they part at generation <Value of="fullApart6" />, against <Value of="fullPredicted6" />. Set $r$ to 3.9: the exponent drops to <Value of="lambda39" />.
+- **Explain.** At $r = 4$ the substitution $x = \sin^2\theta$ turns the map into $\theta \mapsto 2\theta$, which doubles every separation. The orbit spends its time near the ends, where $|f'|$ is close to 4, and near the middle, where it is close to 0, in just the proportions that make the average of $\ln |f'|$ equal $\ln 2$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="A window of order" preset="three">
+
+The map with $r = 3.835$, from $x_0 = 0.2$, with start B $10^{-9}$ above A: past $r_\infty$, where the orbit is chaotic for most $r$. Predict first.
+
+<KnowledgeCheck id="lab-logistic-window" />
+
+<Reveal after="lab-logistic-window">
+
+- **Observe.** After an erratic stretch, the orbit settles on a cycle of period 3, <Value of="three1" />, <Value of="three2" />, <Value of="three3" />, with exponent <Value of="lambda3835" />. Yet B first differs from A by 0.1 at generation <Value of="threeApart" />: during the erratic stretch the two parted, and they came out of it on the same three values, one generation out of step.
+- **Then.** Set $r$ to 3.828, just below the window's opening at $1 + \sqrt 8 =$ <Value of="onset3" />: no period, and an exponent of <Value of="lambda3828" />; for dozens of generations at a time the orbit nearly repeats three values, then breaks away for a few, and returns. Set $r$ to 3.83: period <Value of="period383" /> again, with exponent <Value of="lambda383" />.
+- **Explain.** At $r = 1 + \sqrt 8$ the graph of $f^3$ touches the diagonal and a pair of cycles of period 3 is born, one attracting. Just below it, $f^3$ almost touches the diagonal, and the orbit lingers in the narrow channel between them before escaping.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

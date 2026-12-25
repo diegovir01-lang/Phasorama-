@@ -102,6 +102,31 @@ export {
   type PendulumParams,
   type PendulumScene,
 } from "./pendulum";
+export {
+  accumulation as logisticAccumulation,
+  APART as LOGISTIC_APART,
+  BIFURCATION as LOGISTIC_BIFURCATION,
+  bifurcationMap,
+  cycle2 as logisticCycle2,
+  DOUBLINGS as LOGISTIC_DOUBLINGS,
+  doublings as logisticDoublings,
+  fixedPoints as logisticFixedPoints,
+  formatSeparation as logisticSeparation,
+  logisticLayout,
+  logisticMap,
+  lyapunov as logisticLyapunov,
+  ONSET_3 as LOGISTIC_ONSET_3,
+  orbit as logisticOrbit,
+  periodOf as logisticPeriodOf,
+  settle as logisticSettle,
+  slope as logisticSlope,
+  step as logisticStep,
+  twinStart as logisticTwinStart,
+  type Cycle2 as LogisticCycle2,
+  type FixedPoint as LogisticFixedPoint,
+  type LogisticParams,
+  type LogisticScene,
+} from "./logistic-map";
 export { catalogue, isSimId, registry, type SimId } from "./registry";
 export {
   DEFS as RIEMANN_DEFS,

@@ -1,0 +1,113 @@
+{/* El mapa logístico, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El panel más grande es la telaraña del inicio A: la parábola $f(x) = r\,x\,(1 - x)$ en tinta, la diagonal a trazos y los pasos de la órbita en azul, los tres últimos más marcados. Los puntos fijos están sobre la diagonal, llenos cuando atraen y huecos cuando repelen. El panel de las generaciones grafica $x_n$ en función de $n$ para el inicio A, en azul, y el inicio B, $10^k$ por encima, en naranja debajo, de modo que B solo se ve donde los dos difieren. El tercer panel es el diagrama de bifurcación, con una línea vertical en el $r$ elegido. En una pantalla ancha la telaraña está a la izquierda y los otros dos apilados a su derecha; en un teléfono los tres van apilados, primero la telaraña. Los controles fijan $r$, $k$ y el $x_0$ del inicio A; el contador junto al botón de reproducir indica $n$, la generación que se muestra.
+
+Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 2 a 4 junto a la simulación: los dos puntos fijos y sus multiplicadores; el ciclo de periodo 2 y su multiplicador, cuando existe; dónde está $r$ en la cascada de duplicaciones; en qué se asienta la órbita; el exponente de Lyapunov durante <Value of="lyapunovN" /> generaciones; y la generación en que B difiere de A en 0,1 por primera vez, junto al $\ln(0{,}1/|\delta_0|)/\lambda$ de la lección 4.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, ejecútala y compara. Qué buscar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Por un lado o por los dos" preset="settle">
+
+El mapa con $r = 2{,}8$, desde $x_0 = 0{,}2$. Predice primero.
+
+<KnowledgeCheck id="lab-logistic-sides" />
+
+<Reveal after="lab-logistic-sides">
+
+- **Observa.** La telaraña se enrolla hacia <Value of="fixed28" />, y en el panel de las generaciones los valores alternan por encima y por debajo de él. La tabla da el multiplicador $2 - r =$ <Value of="settleMultiplier" /> y el exponente <Value of="lambda28" />, que es $\ln 0{,}8$.
+- **Después.** Pon $r$ en 1,8: el multiplicador es <Value of="growthMultiplier" />, y la órbita sube hasta <Value of="growthFixed" /> por un lado. Pon $r$ en 2: el multiplicador es 0, la órbita cae en $\tfrac12$ en unas pocas generaciones, más rápido que cualquier razón fija, y el exponente de la tabla es $-\infty$.
+- **Explica.** Cerca del punto fijo una desviación se multiplica por $2 - r$ en cada generación: positivo por debajo de $r = 2$, negativo por encima, y menor que 1 en tamaño para $1 < r < 3$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="La primera duplicación" preset="two">
+
+El mapa con $r = 3{,}2$, desde $x_0 = 0{,}2$: pasado $r = 3$, donde el punto fijo deja de atraer. Predice primero.
+
+<KnowledgeCheck id="lab-logistic-two" />
+
+<Reveal after="lab-logistic-two">
+
+- **Observa.** La órbita se asienta en el ciclo <Value of="cycle32P" />, <Value of="cycle32Q" />, y la telaraña se cierra en un rectángulo alrededor del punto fijo hueco. La tabla da el multiplicador del ciclo $4 + 2r - r^2 =$ <Value of="cycle32Mult" /> y el exponente <Value of="lambda32" />, la mitad de $\ln 0{,}16$.
+- **Después.** Pon $r$ en 3,4: el multiplicador es <Value of="multCheck" />, negativo, y el exponente <Value of="lambda34" />, más cerca de 0: la órbita tarda más en asentarse. Pon $r$ en 3,46, pasado $r_2 =$ <Value of="r2" />: la tabla encuentra periodo <Value of="period346" />.
+- **Explica.** El ciclo atrae mientras $|4 + 2r - r^2| < 1$, desde $r = 3$, donde su multiplicador es 1, hasta $r = 1 + \sqrt 6$, donde es $-1$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="La cascada" preset="four">
+
+El mapa con $r = 3{,}5$, desde $x_0 = 0{,}2$, entre $r_2 =$ <Value of="r2" /> y $r_3 =$ <Value of="r3" />. Predice primero.
+
+<KnowledgeCheck id="lab-logistic-cascade" />
+
+<Reveal after="lab-logistic-cascade">
+
+- **Observa.** La órbita se asienta en cuatro valores, la línea del diagrama de bifurcación cruza cuatro ramas, y la tabla da periodo 4, con exponente <Value of="lambda35" />.
+- **Después.** Pon $r$ en 3,55, pasado $r_3$: periodo <Value of="period355" />, con exponente <Value of="lambda355" />. Pon $r$ en 3,565, pasado $r_4 =$ <Value of="r4" />: periodo <Value of="period3565" />. Los pasos de $r$ necesarios para ver la siguiente duplicación se achican cada vez.
+- **Explica.** Cada distancia entre duplicaciones es unas $\delta = 4{,}669$ veces menor que la anterior. El exponente sube a 0 en cada duplicación, donde un multiplicador pasa por $-1$, y vuelve a bajar después.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="El efecto mariposa en un mapa" preset="chaos">
+
+El mapa con $r = 3{,}7$, desde $x_0 = 0{,}2$, con el inicio B $10^{-9}$ por encima de A. Predice primero.
+
+<KnowledgeCheck id="lab-logistic-butterfly" />
+
+<Reveal after="lab-logistic-butterfly">
+
+- **Observa.** La órbita naranja se esconde bajo la azul durante unas cuarenta generaciones, y luego las dos se separan. La tabla da el exponente <Value of="lambda37" />, y B difiere de A en 0,1 por primera vez en la generación <Value of="chaosApart9" />, frente a las <Value of="chaosPredicted9" /> que se predicen.
+- **Después.** Pon $k$ en $-12$, un inicio mil veces más preciso: se separan en la generación <Value of="chaosApart12" />, frente a las <Value of="chaosPredicted12" /> que se predicen. Pon $k$ en $-6$: en la <Value of="chaosApart6" />, frente a <Value of="chaosPredicted6" />.
+- **Explica.** La separación crece como $e^{\lambda n}$, así que llega a 0,1 después de unas $\ln(0{,}1/\delta_0)/\lambda$ generaciones. La precisión entra a través de su logaritmo: cada factor de mil suma solo $\ln 1000/\lambda \approx$ <Value of="chaosExtra" /> generaciones, y el $\lambda$ promedio predice el estiramiento real solo con un margen de unas pocas.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Caos pleno" preset="full">
+
+El mapa con $r = 4$, desde $x_0 = 0{,}2$, con el inicio B $10^{-9}$ por encima de A. La mayor pendiente de la parábola es $|f'| = 4$, en los dos extremos. Predice primero.
+
+<KnowledgeCheck id="lab-logistic-full" />
+
+<Reveal after="lab-logistic-full">
+
+- **Observa.** La órbita recorre todo $[0, 1]$, y la tabla da el exponente <Value of="lambda4" />, que es $\ln 2$. B difiere de A en 0,1 por primera vez en la generación <Value of="fullApart9" />, frente a las <Value of="fullPredicted9" /> que se predicen.
+- **Después.** Pon $k$ en $-6$: se separan en la generación <Value of="fullApart6" />, frente a <Value of="fullPredicted6" />. Pon $r$ en 3,9: el exponente baja a <Value of="lambda39" />.
+- **Explica.** Con $r = 4$ la sustitución $x = \operatorname{sen}^2\theta$ convierte el mapa en $\theta \mapsto 2\theta$, que duplica cada separación. La órbita pasa su tiempo cerca de los extremos, donde $|f'|$ se acerca a 4, y cerca del medio, donde se acerca a 0, justo en las proporciones que hacen que el promedio de $\ln |f'|$ sea $\ln 2$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Una ventana de orden" preset="three">
+
+El mapa con $r = 3{,}835$, desde $x_0 = 0{,}2$, con el inicio B $10^{-9}$ por encima de A: pasado $r_\infty$, donde la órbita es caótica para la mayoría de los $r$. Predice primero.
+
+<KnowledgeCheck id="lab-logistic-window" />
+
+<Reveal after="lab-logistic-window">
+
+- **Observa.** Después de un tramo errático, la órbita se asienta en un ciclo de periodo 3, <Value of="three1" />, <Value of="three2" />, <Value of="three3" />, con exponente <Value of="lambda3835" />. Aun así, B difiere de A en 0,1 por primera vez en la generación <Value of="threeApart" />: durante el tramo errático los dos se separaron, y salieron de él en los mismos tres valores, desfasados una generación.
+- **Después.** Pon $r$ en 3,828, justo por debajo de la apertura de la ventana en $1 + \sqrt 8 =$ <Value of="onset3" />: ningún periodo, y un exponente de <Value of="lambda3828" />; durante decenas de generaciones seguidas la órbita casi repite tres valores, luego se escapa durante unas pocas y vuelve. Pon $r$ en 3,83: de nuevo periodo <Value of="period383" />, con exponente <Value of="lambda383" />.
+- **Explica.** En $r = 1 + \sqrt 8$ la gráfica de $f^3$ toca la diagonal y nace un par de ciclos de periodo 3, uno que atrae. Justo por debajo, $f^3$ casi toca la diagonal, y la órbita se demora en el canal estrecho entre ellas antes de escapar.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

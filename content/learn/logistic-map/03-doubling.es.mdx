@@ -1,0 +1,124 @@
+{/* El mapa logístico, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Dos valores por turnos">
+
+Pasado $r = 3$ el punto fijo repele, y aun así la población no se escapa: $f$ la sigue manteniendo en $[0, 1]$. Con $r = 3{,}2$, desde $x_0 = 0{,}2$, las generaciones terminan alternando entre un valor bajo y uno alto, para siempre. Una órbita que vuelve a su inicio después de $p$ generaciones, y no antes, es un **ciclo de periodo $p$**; este tiene periodo 2.
+
+Si el ciclo va de $p$ a $q$ y vuelve, cada uno de los dos es un punto fijo del mapa aplicado dos veces, $f^2(x) = f(f(x))$:
+
+$$
+f(f(p)) = p , \qquad f(f(q)) = q .
+$$
+
+La ecuación $f(f(x)) = x$ tiene grado 4. Dos de sus raíces ya se conocen: los puntos fijos 0 y $1 - 1/r$, que $f$ devuelve sin cambio, y por lo tanto $f^2$ también. Al quitarlas queda una cuadrática, cuyas raíces son el ciclo:
+
+$$
+\begin{gathered}
+r^2 x^2 - r\,(r + 1)\,x + (r + 1) = 0 , \\[4pt]
+p ,\ q = \frac{r + 1 \mp \sqrt{(r + 1)(r - 3)}}{2r} .
+\end{gathered}
+$$
+
+<Figure id="logistic-second" caption="El mapa aplicado dos veces, f(f(x)) con r = 3,2, en magenta, con f misma en tinta y la diagonal a trazos. f(f(x)) cruza la diagonal cuatro veces: en 0 y en el punto fijo 1 − 1/r, huecos, que f también cruza, y en los dos valores del ciclo, p y q, llenos, que f lleva uno al otro. Ahí f(f(x)) es casi plana, mientras que en el punto fijo es más empinada que la diagonal." />
+
+<WorkedExample title="El ciclo con r = 3,2">
+
+1. $(r + 1)(r - 3) = 4{,}2 \times 0{,}2 = 0{,}84$, cuya raíz cuadrada es <Value of="cycle32Root" />.
+2. Restarla de $r + 1 = 4{,}2$ y dividir entre $2r = 6{,}4$ da $p =$ <Value of="cycle32P" />; sumarla da $q =$ <Value of="cycle32Q" />.
+3. La raíz cuadrada es real solo cuando $(r + 1)(r - 3) \ge 0$, es decir, para $r \ge 3$. En $r = 3$ los dos valores son $\tfrac23 = 1 - \tfrac1r$: el ciclo nace del punto fijo, justo cuando el punto fijo deja de atraer.
+
+</WorkedExample>
+
+<KnowledgeCheck id="logistic-cycle-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Cuándo deja de atraer el ciclo">
+
+Un ciclo es estable cuando las desviaciones pequeñas respecto a él se achican. En una vuelta completa, de $p$ a $q$ y de regreso a $p$, una desviación se multiplica por la derivada de $f^2$ en $p$, que por la regla de la cadena es
+
+$$
+(f^2)'(p) = f'(f(p))\,f'(p) = f'(q)\,f'(p) .
+$$
+
+El producto es el mismo si se empieza en $q$. Es el **multiplicador** del ciclo, y el ciclo es estable cuando su tamaño es menor que 1. Con $f'(x) = r\,(1 - 2x)$, y con $p + q = (r + 1)/r$ y $p\,q = (r + 1)/r^2$ leídos de la cuadrática,
+
+$$
+\begin{aligned}
+f'(p)\,f'(q) &= r^2\,\big[1 - 2\,(p + q) + 4\,p\,q\big] \\
+&= r^2 - 2r\,(r + 1) + 4\,(r + 1) \\
+&= 4 + 2r - r^2 .
+\end{aligned}
+$$
+
+En $r = 3$ vale $1$, el cuadrado del $-1$ del punto fijo. Baja a medida que crece $r$, vale <Value of="cycle32Mult" /> en $r = 3{,}2$ y llega a $-1$ donde $r^2 - 2r - 5 = 0$, en $r = 1 + \sqrt 6 =$ <Value of="r2" />. Ahí el ciclo deja de atraer como lo hizo el punto fijo, con un multiplicador de $-1$, y toma el relevo un ciclo de periodo 4, que alterna alrededor de cada uno de $p$ y $q$.
+
+<KnowledgeCheck id="logistic-mult-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Una cascada de duplicaciones">
+
+La historia se repite. El ciclo de periodo 4 deja de atraer con un multiplicador de $-1$ y da paso a uno de periodo 8, que da paso a uno de 16, y así sucesivamente. Llama $r_k$ al valor de $r$ donde el ciclo de periodo $2^{k-1}$ da paso a uno de periodo $2^k$. Dos se conocen en forma cerrada, $r_1 = 3$ y $r_2 = 1 + \sqrt 6$; los demás salen de resolver $f^{m}(x) = x$ junto con $(f^{m})'(x) = -1$ para $m = 2^{k-1}$, numéricamente:
+
+<table className="mt-6 w-full max-w-md text-sm tabular-nums">
+  <thead>
+    <tr className="border-b border-border text-left">
+      <th className="py-1.5 font-bold">k</th>
+      <th className="py-1.5 font-bold">periodo después</th>
+      <th className="py-1.5 font-bold">r<sub>k</sub></th>
+      <th className="py-1.5 font-bold">r<sub>k</sub> − r<sub>k−1</sub></th>
+      <th className="py-1.5 font-bold">razón de distancias</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr className="border-b border-border"><td className="py-1.5">1</td><td>2</td><td><Value of="r1" /></td><td></td><td></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">2</td><td>4</td><td><Value of="r2" /></td><td><Value of="gap1" /></td><td></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">3</td><td>8</td><td><Value of="r3" /></td><td><Value of="gap2" /></td><td><Value of="ratio1" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">4</td><td>16</td><td><Value of="r4" /></td><td><Value of="gap3" /></td><td><Value of="ratio2" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">5</td><td>32</td><td><Value of="r5" /></td><td><Value of="gap4" /></td><td><Value of="ratio3" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">6</td><td>64</td><td><Value of="r6" /></td><td><Value of="gap5" /></td><td><Value of="ratio4" /></td></tr>
+    <tr className="border-b border-border"><td className="py-1.5">7</td><td>128</td><td><Value of="r7" /></td><td><Value of="gap6" /></td><td><Value of="ratio5" /></td></tr>
+  </tbody>
+</table>
+
+Cada distancia es unas <Value of="ratio5" /> veces menor que la anterior, así que los $r_k$ se amontonan en un límite, $r_\infty \approx$ <Value of="rInf" />, donde el periodo se ha vuelto infinito. La razón entre distancias sucesivas tiende a
+
+$$
+\delta = \lim_{k \to \infty} \frac{r_k - r_{k-1}}{r_{k+1} - r_k} = 4{,}6692\ldots ,
+$$
+
+la **constante de Feigenbaum**. En 1975 Mitchell Feigenbaum encontró la misma razón en cada mapa con una sola joroba suave que probó, como $x_{n+1} = r \operatorname{sen}(\pi x_n)$: el número es propio de la duplicación de periodo, no de esta parábola. Más tarde, experimentos con fluidos en convección y con circuitos electrónicos encontraron duplicaciones de periodo cuyas distancias se achicaban con razones cercanas a ella.
+
+<KnowledgeCheck id="logistic-feigenbaum-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El diagrama de bifurcación">
+
+El **diagrama de bifurcación** dibuja toda la cascada de una vez. Para cada $r$ del eje horizontal, itera el mapa el tiempo suficiente para olvidar el inicio y luego grafica los siguientes cientos de generaciones sobre ese $r$. Un punto fijo estable da un punto, un ciclo de periodo 2 da dos, y así sucesivamente. A medida que crece $r$ la rama única se divide en $r_1$, cada rama se vuelve a dividir en $r_2$, y las divisiones se amontonan hacia $r_\infty$.
+
+<Figure id="logistic-bifurcation" caption="El diagrama de bifurcación del mapa logístico para r de 2,5 a 4: sobre cada r, los valores que la órbita sigue visitando después de un transitorio largo. Una rama se divide en dos en r₁ = 3, cada una se vuelve a dividir en dos en r₂ = 1 + √6, y las divisiones se amontonan en r∞. Más allá los puntos llenan bandas, interrumpidas por estrechas ventanas blancas; la más ancha, que se abre en r = 1 + √8, contiene un ciclo de periodo 3." />
+
+El tercer panel de la simulación es este diagrama, con una línea vertical en el $r$ elegido y los últimos valores de la órbita marcados sobre ella.
+
+<Simulation preset="two" />
+
+En <Preset name="two" />, $r = 3{,}2$ desde $x_0 = 0{,}2$: después de un transitorio corto la telaraña se cierra en un rectángulo, el panel de las generaciones alterna entre <Value of="cycle32P" /> y <Value of="cycle32Q" />, y la línea del diagrama de bifurcación cruza dos ramas.
+
+<KnowledgeCheck id="logistic-four-predict" />
+
+<Simulation preset="four" />
+
+En <Preset name="four" />, $r = 3{,}5$ desde $x_0 = 0{,}2$, entre $r_2$ y $r_3$: la órbita se asienta en cuatro valores, visitados en el orden <Value of="four1" />, <Value of="four3" />, <Value of="four2" />, <Value of="four4" /> y de vuelta.
+
+</ConceptSection>
+
+<Summary>
+
+- Un ciclo de periodo 2 es un par de puntos fijos de $f^2 = f \circ f$ que $f$ intercambia. Para el mapa logístico existe para $r > 3$, en $p, q = \big[r + 1 \mp \sqrt{(r + 1)(r - 3)}\big]/(2r)$.
+- El multiplicador de un ciclo es el producto de $f'$ a lo largo de él. Para el ciclo de periodo 2 es $4 + 2r - r^2$, así que el ciclo atrae para $3 < r < 1 + \sqrt 6$.
+- Cada ciclo deja de atraer con un multiplicador de $-1$ y da paso a uno del doble de periodo. Las duplicaciones $r_k$ se amontonan, con distancias que se achican según la razón de Feigenbaum $\delta = 4{,}6692\ldots$, hacia $r_\infty \approx$ <Value of="rInf" />.
+- El diagrama de bifurcación grafica, sobre cada $r$, los valores que la órbita sigue visitando: muestra toda la cascada, y el caos que viene después.
+
+</Summary>

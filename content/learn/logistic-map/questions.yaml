@@ -1,0 +1,1295 @@
+# The logistic map: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The growth rates and starts a question chooses are inputs, not results.
+
+# --- Lesson 1: one generation at a time ------------------------------------------------------------------
+
+- id: logistic-room
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      The parabola $f(x) = r\,x\,(1 - x)$ is highest at $x = \tfrac12$, where it equals $r/4$. What goes wrong with
+      the model if $r = 4.5$?
+    es: >-
+      La parábola $f(x) = r\,x\,(1 - x)$ es más alta en $x = \tfrac12$, donde vale $r/4$. ¿Qué falla en el modelo si
+      $r = 4{,}5$?
+  options:
+    - text:
+        en: A generation of $\tfrac12$ is followed by one larger than 1, and the next is negative
+        es: A una generación de $\tfrac12$ le sigue una mayor que 1, y la siguiente es negativa
+      correct: true
+      feedback:
+        en: >-
+          Right. $f(\tfrac12) = 4.5/4 = 1.125$, more than the habitat can hold, and then $1 - x < 0$ makes the next
+          generation negative. With $0 \le r \le 4$ the top of the parabola stays at or below 1, so every generation
+          stays in $[0, 1]$.
+        es: >-
+          Correcto. $f(\tfrac12) = 4{,}5/4 = 1{,}125$, más de lo que el hábitat puede sostener, y luego $1 - x < 0$ hace
+          negativa la generación siguiente. Con $0 \le r \le 4$ el tope de la parábola queda en 1 o por debajo, así que
+          cada generación se queda en $[0, 1]$.
+    - text:
+        en: Nothing; the population just grows faster
+        es: Nada; la población simplemente crece más rápido
+      feedback:
+        en: >-
+          Compute $f(\tfrac12) = 4.5/4$: it is more than 1, the largest population the model allows, and the factor
+          $1 - x$ then turns negative.
+        es: >-
+          Calcula $f(\tfrac12) = 4{,}5/4$: es más que 1, la mayor población que permite el modelo, y el factor $1 - x$
+          se vuelve negativo.
+    - text:
+        en: The population dies out in one generation
+        es: La población se extingue en una generación
+      feedback:
+        en: >-
+          A large $r$ means more offspring, not fewer. The trouble is the opposite: from $x = \tfrac12$ the map
+          overshoots 1, and the generation after that is negative.
+        es: >-
+          Un $r$ grande significa más descendientes, no menos. El problema es el contrario: desde $x = \tfrac12$ el mapa
+          se pasa de 1, y la generación siguiente es negativa.
+    - text:
+        en: Every generation stays at $\tfrac12$
+        es: Cada generación se queda en $\tfrac12$
+      feedback:
+        en: >-
+          $\tfrac12$ is where the parabola peaks, not a value the map returns: $f(\tfrac12) = r/4$, which for
+          $r = 4.5$ is more than 1.
+        es: >-
+          $\tfrac12$ es donde la parábola tiene su máximo, no un valor que el mapa devuelva: $f(\tfrac12) = r/4$, que
+          para $r = 4{,}5$ es más que 1.
+
+- id: logistic-iterate-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: With $r = 3$ and $x_0 = 0.5$, what is $x_2$?
+    es: Con $r = 3$ y $x_0 = 0{,}5$, ¿cuánto vale $x_2$?
+  answer: iterCheck
+  correct:
+    en: >-
+      Right. $x_1 = 3 \times 0.5 \times 0.5 = 0.75$, and $x_2 = 3 \times 0.75 \times 0.25 =$ {{iterCheck}}: each output
+      is the next input.
+    es: >-
+      Correcto. $x_1 = 3 \times 0{,}5 \times 0{,}5 = 0{,}75$, y $x_2 = 3 \times 0{,}75 \times 0{,}25 =$ {{iterCheck}}:
+      cada salida es la siguiente entrada.
+  mistakes:
+    - answer: iterCheckOneStepMistake
+      feedback:
+        en: >-
+          That is $x_1$, one generation. Apply the map once more, to $x_1$.
+        es: >-
+          Ese es $x_1$, una generación. Aplica el mapa una vez más, a $x_1$.
+    - answer: iterCheckMixMistake
+      feedback:
+        en: >-
+          That uses $x_1$ for the growth but $x_0$ for the room left, $3 \times 0.75 \times (1 - 0.5)$. Both factors
+          take the same generation: $x_2 = 3\,x_1\,(1 - x_1)$.
+        es: >-
+          Eso usa $x_1$ para el crecimiento pero $x_0$ para el espacio que queda, $3 \times 0{,}75 \times (1 - 0{,}5)$.
+          Los dos factores toman la misma generación: $x_2 = 3\,x_1\,(1 - x_1)$.
+  hint:
+    en: First compute $x_1 = r\,x_0\,(1 - x_0)$, then apply the same rule to $x_1$.
+    es: Primero calcula $x_1 = r\,x_0\,(1 - x_0)$, y luego aplica la misma regla a $x_1$.
+  solution:
+    en: $x_1 = 3 \times 0.5 \times 0.5 = 0.75$; $x_2 = 3 \times 0.75 \times 0.25 =$ {{iterCheck}}.
+    es: $x_1 = 3 \times 0{,}5 \times 0{,}5 = 0{,}75$; $x_2 = 3 \times 0{,}75 \times 0{,}25 =$ {{iterCheck}}.
+
+- id: logistic-cobweb-step
+  kind: concept
+  type: choice
+  prompt:
+    en: In a cobweb, what does each horizontal step, from the curve to the diagonal, do?
+    es: En una telaraña, ¿qué hace cada paso horizontal, de la curva a la diagonal?
+  options:
+    - text:
+        en: It turns the output $x_{n+1}$ into the next input, so the next vertical step starts from it
+        es: Convierte la salida $x_{n+1}$ en la siguiente entrada, para que el próximo paso vertical salga de ella
+      correct: true
+      feedback:
+        en: >-
+          Right. After the vertical step you stand at height $x_{n+1}$; on the diagonal $x = y$, so the horizontal step
+          moves you to $x = x_{n+1}$, where the next vertical step reads $f(x_{n+1})$.
+        es: >-
+          Correcto. Después del paso vertical estás a la altura $x_{n+1}$; sobre la diagonal $x = y$, así que el paso
+          horizontal te lleva a $x = x_{n+1}$, donde el próximo paso vertical lee $f(x_{n+1})$.
+    - text:
+        en: It computes the next generation
+        es: Calcula la generación siguiente
+      feedback:
+        en: >-
+          The vertical step does that, by reading the height of the curve. The horizontal step changes nothing; it
+          only moves the value from the vertical axis to the horizontal one.
+        es: >-
+          Eso lo hace el paso vertical, al leer la altura de la curva. El paso horizontal no cambia nada; solo lleva el
+          valor del eje vertical al horizontal.
+    - text:
+        en: It marks a fixed point
+        es: Marca un punto fijo
+      feedback:
+        en: >-
+          Every step of every cobweb has one. A fixed point is where the curve itself meets the diagonal, and a cobweb
+          that reaches it stops moving.
+        es: >-
+          Todo paso de toda telaraña tiene uno. Un punto fijo es donde la curva misma toca la diagonal, y una telaraña
+          que llega ahí deja de moverse.
+    - text:
+        en: It subtracts the crowding, $x_n^2$
+        es: Resta el amontonamiento, $x_n^2$
+      feedback:
+        en: >-
+          The crowding is already inside $f$, in the factor $1 - x_n$, and the vertical step reads it off the curve.
+          The horizontal step only carries the result over to the horizontal axis.
+        es: >-
+          El amontonamiento ya está dentro de $f$, en el factor $1 - x_n$, y el paso vertical lo lee en la curva. El
+          paso horizontal solo lleva el resultado al eje horizontal.
+
+- id: logistic-extinction-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run the next setup: with $r = 0.8$, each adult leaves 0.8 offspring when the habitat is nearly
+      empty. From $x_0 = 0.5$, what will the population do?
+    es: >-
+      Antes de ejecutar la siguiente configuración: con $r = 0{,}8$, cada adulto deja 0,8 descendientes cuando el
+      hábitat está casi vacío. Desde $x_0 = 0{,}5$, ¿qué hará la población?
+  options:
+    - text:
+        en: Dwindle toward 0
+        es: Menguar hacia 0
+      correct: true
+      feedback:
+        en: >-
+          Right. Even with room to spare a generation is at most 0.8 times the one before, so the population shrinks
+          every generation. Run it to see how fast.
+        es: >-
+          Correcto. Aun con espacio de sobra una generación es a lo sumo 0,8 veces la anterior, así que la población se
+          achica en cada generación. Ejecútalo para ver qué tan rápido.
+    - text:
+        en: Settle at a smaller, positive value
+        es: Asentarse en un valor menor y positivo
+      feedback:
+        en: >-
+          A positive resting value would need each generation to replace itself, $r\,(1 - x) = 1$, which needs
+          $r > 1$. With $r = 0.8$ every generation is smaller than the last. Run it and watch the panel of generations.
+        es: >-
+          Un valor de reposo positivo necesitaría que cada generación se reemplace a sí misma, $r\,(1 - x) = 1$, lo
+          que exige $r > 1$. Con $r = 0{,}8$ cada generación es menor que la anterior. Ejecútalo y mira el panel de
+          las generaciones.
+    - text:
+        en: Stay at 0.5
+        es: Quedarse en 0,5
+      feedback:
+        en: >-
+          $f(0.5) = 0.8 \times 0.5 \times 0.5 = 0.2$: the very first generation falls. Run it and watch it keep
+          falling.
+        es: >-
+          $f(0{,}5) = 0{,}8 \times 0{,}5 \times 0{,}5 = 0{,}2$: la primera generación ya cae. Ejecútalo y mira cómo
+          sigue cayendo.
+    - text:
+        en: Alternate between two values
+        es: Alternar entre dos valores
+      feedback:
+        en: >-
+          Alternation needs an overshoot, and overshooting needs a large $r$. Here every generation is below the one
+          before. Run it and compare.
+        es: >-
+          Alternar necesita pasarse, y pasarse necesita un $r$ grande. Aquí cada generación está por debajo de la
+          anterior. Ejecútalo y compara.
+
+# --- Lesson 2: fixed points and their stability ----------------------------------------------------------
+
+- id: logistic-fixed-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the nonzero fixed point of the logistic map with $r = 2.5$?
+    es: ¿Cuál es el punto fijo no nulo del mapa logístico con $r = 2{,}5$?
+  answer: fixedCheck
+  correct:
+    en: >-
+      Right. $x^* = 1 - 1/2.5 = 1 - 0.4 =$ {{fixedCheck}}. Check: $2.5 \times 0.6 \times 0.4 = 0.6$.
+    es: >-
+      Correcto. $x^* = 1 - 1/2{,}5 = 1 - 0{,}4 =$ {{fixedCheck}}. Comprobación: $2{,}5 \times 0{,}6 \times 0{,}4 = 0{,}6$.
+  mistakes:
+    - answer: fixedCheckInverseMistake
+      feedback:
+        en: >-
+          That is $1/r$, the room left at the fixed point, $1 - x^*$. The fixed point is $1 - 1/r$.
+        es: >-
+          Eso es $1/r$, el espacio que queda en el punto fijo, $1 - x^*$. El punto fijo es $1 - 1/r$.
+  hint:
+    en: Divide $r\,x\,(1 - x) = x$ by $x$ and solve for $x$.
+    es: Divide $r\,x\,(1 - x) = x$ entre $x$ y despeja $x$.
+  solution:
+    en: $r\,(1 - x^*) = 1$, so $x^* = 1 - 1/r = 1 - 0.4 =$ {{fixedCheck}}.
+    es: $r\,(1 - x^*) = 1$, así que $x^* = 1 - 1/r = 1 - 0{,}4 =$ {{fixedCheck}}.
+
+- id: logistic-multiplier-sign
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A fixed point has multiplier $f'(x^*) = -0.5$. One generation lands 0.04 above it. Where, about, does the next
+      one land?
+    es: >-
+      Un punto fijo tiene multiplicador $f'(x^*) = -0{,}5$. Una generación cae 0,04 por encima de él. ¿Dónde cae,
+      aproximadamente, la siguiente?
+  options:
+    - text:
+        en: 0.02 below it
+        es: 0,02 por debajo
+      correct: true
+      feedback:
+        en: >-
+          Right. $\delta_{n+1} \approx f'(x^*)\,\delta_n = -0.5 \times 0.04 = -0.02$: half the size, on the other side.
+          The fixed point is stable, approached from alternate sides.
+        es: >-
+          Correcto. $\delta_{n+1} \approx f'(x^*)\,\delta_n = -0{,}5 \times 0{,}04 = -0{,}02$: la mitad de tamaño, del
+          otro lado. El punto fijo es estable y se acerca alternando lados.
+    - text:
+        en: 0.02 above it
+        es: 0,02 por encima
+      feedback:
+        en: >-
+          The size is right, but the multiplier is negative: it flips the sign of the deviation every generation.
+        es: >-
+          El tamaño es correcto, pero el multiplicador es negativo: cambia el signo de la desviación en cada
+          generación.
+    - text:
+        en: 0.08 below it
+        es: 0,08 por debajo
+      feedback:
+        en: >-
+          That divides by 0.5 instead of multiplying. A multiplier smaller than 1 in size shrinks the deviation.
+        es: >-
+          Eso divide entre 0,5 en vez de multiplicar. Un multiplicador menor que 1 en tamaño achica la desviación.
+    - text:
+        en: On the fixed point itself
+        es: En el punto fijo mismo
+      feedback:
+        en: >-
+          A stable fixed point is approached, not reached in one step: the deviation is multiplied by $-0.5$, not
+          set to zero.
+        es: >-
+          A un punto fijo estable uno se acerca, no llega en un paso: la desviación se multiplica por $-0{,}5$, no se
+          vuelve cero.
+
+- id: logistic-stable-which
+  kind: concept
+  type: truefalse
+  prompt:
+    en: With $r = 3.2$, the population settles at its fixed point $1 - 1/r$.
+    es: Con $r = 3{,}2$, la población se asienta en su punto fijo $1 - 1/r$.
+  answer: false
+  correct:
+    en: >-
+      Right. Its multiplier is $2 - 3.2 = -1.2$, larger than 1 in size: a small deviation grows by 20% each
+      generation, changing sign. The fixed point exists but repels.
+    es: >-
+      Correcto. Su multiplicador es $2 - 3{,}2 = -1{,}2$, mayor que 1 en tamaño: una desviación pequeña crece un 20 %
+      en cada generación, cambiando de signo. El punto fijo existe pero repele.
+  incorrect:
+    en: >-
+      The fixed point exists, but it attracts only for $1 < r < 3$. At $r = 3.2$ its multiplier is $2 - r = -1.2$,
+      so deviations grow, alternating sides; lesson 3 shows what the orbit does instead.
+    es: >-
+      El punto fijo existe, pero solo atrae para $1 < r < 3$. Con $r = 3{,}2$ su multiplicador es $2 - r = -1{,}2$,
+      así que las desviaciones crecen, alternando lados; la lección 3 muestra qué hace la órbita en su lugar.
+
+- id: logistic-generations-check
+  kind: problem
+  type: numeric
+  tolerance: 0.05
+  prompt:
+    en: >-
+      With $r = 2.9$ the fixed point's multiplier is $-0.9$. About how many generations does a small deviation take
+      to shrink tenfold?
+    es: >-
+      Con $r = 2{,}9$ el multiplicador del punto fijo es $-0{,}9$. ¿Unas cuántas generaciones tarda una desviación
+      pequeña en achicarse diez veces?
+  answer: generationsCheck
+  correct:
+    en: >-
+      Right. The size shrinks like $0.9^n$, and $0.9^n = 0.1$ gives $n = \ln 10 / \ln(1/0.9) \approx$
+      {{generationsCheck}}: about 22 generations. Close to $r = 3$ the population settles slowly.
+    es: >-
+      Correcto. El tamaño se achica como $0{,}9^n$, y $0{,}9^n = 0{,}1$ da $n = \ln 10 / \ln(1/0{,}9) \approx$
+      {{generationsCheck}}: unas 22 generaciones. Cerca de $r = 3$ la población se asienta despacio.
+  mistakes:
+    - answer: generationsCheckLinearMistake
+      feedback:
+        en: >-
+          That takes 10% off the original deviation each time, as if it fell by a fixed amount. It falls by a fixed
+          factor: $0.9^{10} \approx 0.35$, not 0.1.
+        es: >-
+          Eso le quita un 10 % de la desviación original cada vez, como si bajara una cantidad fija. Baja por un factor
+          fijo: $0{,}9^{10} \approx 0{,}35$, no 0,1.
+  hint:
+    en: The deviation's size after $n$ generations is $0.9^n$ times the first. Solve $0.9^n = 0.1$ with logarithms.
+    es: El tamaño de la desviación después de $n$ generaciones es $0{,}9^n$ veces el primero. Resuelve $0{,}9^n = 0{,}1$ con logaritmos.
+  solution:
+    en: $n = \dfrac{\ln 0.1}{\ln 0.9} = \dfrac{\ln 10}{\ln(1/0.9)} \approx$ {{generationsCheck}}.
+    es: $n = \dfrac{\ln 0{,}1}{\ln 0{,}9} = \dfrac{\ln 10}{\ln(1/0{,}9)} \approx$ {{generationsCheck}}.
+
+# --- Lesson 3: period doubling ---------------------------------------------------------------------------
+
+- id: logistic-cycle-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: With $r = 3.4$, what is the larger of the two values of the period-2 cycle?
+    es: Con $r = 3{,}4$, ¿cuál es el mayor de los dos valores del ciclo de periodo 2?
+  answer: cycleCheck
+  correct:
+    en: >-
+      Right. $(r + 1)(r - 3) = 4.4 \times 0.4 = 1.76$, and $q = (4.4 + \sqrt{1.76})/6.8 =$ {{cycleCheck}}. The other
+      value is {{cycleCheckSmallMistake}}, and $f$ swaps them.
+    es: >-
+      Correcto. $(r + 1)(r - 3) = 4{,}4 \times 0{,}4 = 1{,}76$, y $q = (4{,}4 + \sqrt{1{,}76})/6{,}8 =$ {{cycleCheck}}. El
+      otro valor es {{cycleCheckSmallMistake}}, y $f$ los intercambia.
+  mistakes:
+    - answer: cycleCheckFixedMistake
+      feedback:
+        en: >-
+          That is the fixed point $1 - 1/r$, which at $r = 3.4$ repels; the cycle alternates around it. Use the
+          quadratic's roots.
+        es: >-
+          Ese es el punto fijo $1 - 1/r$, que con $r = 3{,}4$ repele; el ciclo alterna alrededor de él. Usa las raíces
+          de la cuadrática.
+    - answer: cycleCheckSmallMistake
+      feedback:
+        en: >-
+          That is the smaller value, with the minus sign. The larger one takes the plus sign.
+        es: >-
+          Ese es el valor menor, con el signo menos. El mayor lleva el signo más.
+  hint:
+    en: Use $p, q = \big[r + 1 \mp \sqrt{(r + 1)(r - 3)}\big]/(2r)$ and take the plus sign.
+    es: Usa $p, q = \big[r + 1 \mp \sqrt{(r + 1)(r - 3)}\big]/(2r)$ y toma el signo más.
+  solution:
+    en: $q = \dfrac{4.4 + \sqrt{4.4 \times 0.4}}{6.8} =$ {{cycleCheck}}.
+    es: $q = \dfrac{4{,}4 + \sqrt{4{,}4 \times 0{,}4}}{6{,}8} =$ {{cycleCheck}}.
+
+- id: logistic-mult-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the multiplier of the period-2 cycle at $r = 3.4$?
+    es: ¿Cuál es el multiplicador del ciclo de periodo 2 con $r = 3{,}4$?
+  answer: multCheck
+  correct:
+    en: >-
+      Right. $4 + 2 \times 3.4 - 3.4^2 = 4 + 6.8 - 11.56 =$ {{multCheck}}. Smaller than 1 in size, so the cycle still
+      attracts; negative, so the orbit approaches it alternating sides.
+    es: >-
+      Correcto. $4 + 2 \times 3{,}4 - 3{,}4^2 = 4 + 6{,}8 - 11{,}56 =$ {{multCheck}}. Menor que 1 en tamaño, así que el
+      ciclo todavía atrae; negativo, así que la órbita se le acerca alternando lados.
+  mistakes:
+    - answer: multCheckFixedMistake
+      feedback:
+        en: >-
+          That is $2 - r$, the fixed point's multiplier. The cycle's multiplier is the product $f'(p)\,f'(q)$ around
+          the cycle, $4 + 2r - r^2$.
+        es: >-
+          Eso es $2 - r$, el multiplicador del punto fijo. El del ciclo es el producto $f'(p)\,f'(q)$ a lo largo del
+          ciclo, $4 + 2r - r^2$.
+  hint:
+    en: The cycle's multiplier is $f'(p)\,f'(q) = 4 + 2r - r^2$.
+    es: El multiplicador del ciclo es $f'(p)\,f'(q) = 4 + 2r - r^2$.
+  solution:
+    en: $4 + 2r - r^2 = 4 + 6.8 - 11.56 =$ {{multCheck}}.
+    es: $4 + 2r - r^2 = 4 + 6{,}8 - 11{,}56 =$ {{multCheck}}.
+
+- id: logistic-feigenbaum-check
+  kind: problem
+  type: numeric
+  tolerance: 0.001
+  prompt:
+    en: >-
+      Knowing only $r_1 = 3$ and $r_2 = 1 + \sqrt 6 \approx$ {{r2}}, predict $r_3$ by assuming that the next gap is
+      $\delta \approx 4.669$ times smaller than the last.
+    es: >-
+      Sabiendo solo $r_1 = 3$ y $r_2 = 1 + \sqrt 6 \approx$ {{r2}}, predice $r_3$ suponiendo que la siguiente distancia
+      es $\delta \approx 4{,}669$ veces menor que la anterior.
+  answer: feigenbaumCheck
+  correct:
+    en: >-
+      Right. $r_3 \approx r_2 + (r_2 - r_1)/\delta =$ {{r2}} $+$ {{gap1}}$/4.669 =$ {{feigenbaumCheck}}, against the
+      true {{r3}}. The ratio is exact only in the limit, but it is close already.
+    es: >-
+      Correcto. $r_3 \approx r_2 + (r_2 - r_1)/\delta =$ {{r2}} $+$ {{gap1}}$/4{,}669 =$ {{feigenbaumCheck}}, frente al
+      verdadero {{r3}}. La razón es exacta solo en el límite, pero ya se acerca.
+  mistakes:
+    - answer: feigenbaumCheckTimesMistake
+      feedback:
+        en: >-
+          That multiplies the gap by $\delta$. The gaps shrink: divide by $\delta$.
+        es: >-
+          Eso multiplica la distancia por $\delta$. Las distancias se achican: divide entre $\delta$.
+    - answer: feigenbaumCheckGapMistake
+      feedback:
+        en: >-
+          That repeats the same gap. Each gap is $\delta$ times smaller than the one before.
+        es: >-
+          Eso repite la misma distancia. Cada distancia es $\delta$ veces menor que la anterior.
+  hint:
+    en: The gap $r_2 - r_1$ is {{gap1}}; the next gap is that divided by $\delta$.
+    es: La distancia $r_2 - r_1$ es {{gap1}}; la siguiente es esa dividida entre $\delta$.
+  solution:
+    en: $r_3 \approx r_2 + \dfrac{r_2 - r_1}{\delta} =$ {{feigenbaumCheck}}.
+    es: $r_3 \approx r_2 + \dfrac{r_2 - r_1}{\delta} =$ {{feigenbaumCheck}}.
+
+- id: logistic-four-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run the next setup: $r = 3.5$ lies between $r_2 =$ {{r2}} and $r_3 =$ {{r3}}. How many values will
+      the orbit settle on?
+    es: >-
+      Antes de ejecutar la siguiente configuración: $r = 3{,}5$ está entre $r_2 =$ {{r2}} y $r_3 =$ {{r3}}. ¿En cuántos
+      valores se asentará la órbita?
+  options:
+    - text:
+        en: Four
+        es: Cuatro
+      correct: true
+      feedback:
+        en: >-
+          Right. Past $r_2$ the period-2 cycle has given way to one of period 4, which lasts until $r_3$. Run it and
+          count the branches the line crosses.
+        es: >-
+          Correcto. Pasado $r_2$ el ciclo de periodo 2 ha dado paso a uno de periodo 4, que dura hasta $r_3$.
+          Ejecútalo y cuenta las ramas que cruza la línea.
+    - text:
+        en: Two
+        es: Dos
+      feedback:
+        en: >-
+          The period-2 cycle attracts only up to $r_2 = 1 + \sqrt 6$, where its multiplier reaches $-1$. Run it and
+          count.
+        es: >-
+          El ciclo de periodo 2 solo atrae hasta $r_2 = 1 + \sqrt 6$, donde su multiplicador llega a $-1$. Ejecútalo y
+          cuenta.
+    - text:
+        en: Three
+        es: Tres
+      feedback:
+        en: >-
+          The cascade only doubles: 1, 2, 4, 8. Period 3 appears much later, in a window past the cascade. Run it and
+          count.
+        es: >-
+          La cascada solo duplica: 1, 2, 4, 8. El periodo 3 aparece mucho después, en una ventana más allá de la
+          cascada. Ejecútalo y cuenta.
+    - text:
+        en: None; it never settles
+        es: Ninguno; nunca se asienta
+      feedback:
+        en: >-
+          That happens past $r_\infty \approx$ {{rInf}}. Between $r_2$ and $r_3$ a cycle still attracts. Run it and
+          see which.
+        es: >-
+          Eso ocurre pasado $r_\infty \approx$ {{rInf}}. Entre $r_2$ y $r_3$ todavía atrae un ciclo. Ejecútalo y mira
+          cuál.
+
+# --- Lesson 4: chaos and the Lyapunov exponent -----------------------------------------------------------
+
+- id: logistic-random-which
+  kind: concept
+  type: choice
+  prompt:
+    en: At $r = 3.7$ the generations look erratic. Which statement is true?
+    es: Con $r = 3{,}7$ las generaciones parecen erráticas. ¿Qué afirmación es verdadera?
+  options:
+    - text:
+        en: Each generation is fixed by the one before; the erratic look comes from small differences growing fast
+        es: Cada generación queda fijada por la anterior; el aspecto errático viene de que las diferencias pequeñas crecen rápido
+      correct: true
+      feedback:
+        en: >-
+          Right. The rule is the same exact arithmetic at every step. What chaos adds is sensitivity: two starts that
+          agree to nine decimals stop agreeing within a few dozen generations.
+        es: >-
+          Correcto. La regla es la misma aritmética exacta en cada paso. Lo que agrega el caos es la sensibilidad: dos
+          inicios que coinciden en nueve decimales dejan de coincidir en unas pocas decenas de generaciones.
+    - text:
+        en: The simulation adds random noise at each step
+        es: La simulación agrega ruido aleatorio en cada paso
+      feedback:
+        en: >-
+          Nothing random enters the map: $x_{n+1} = r\,x_n\,(1 - x_n)$, computed exactly as written. Run it twice from
+          the same start and you get the same orbit.
+        es: >-
+          Nada aleatorio entra en el mapa: $x_{n+1} = r\,x_n\,(1 - x_n)$, calculado exactamente como está escrito.
+          Ejecútalo dos veces desde el mismo inicio y obtendrás la misma órbita.
+    - text:
+        en: The orbit is a cycle with a very long period
+        es: La órbita es un ciclo de periodo muy largo
+      feedback:
+        en: >-
+          An attracting cycle, however long, would draw nearby starts together; here they separate. Past
+          $r_\infty$, for most $r$, there is no attracting cycle at all.
+        es: >-
+          Un ciclo que atrae, por largo que sea, juntaría los inicios cercanos; aquí se separan. Pasado $r_\infty$,
+          para la mayoría de los $r$, no hay ningún ciclo que atraiga.
+    - text:
+        en: The computer's rounding errors cause it
+        es: Lo causan los errores de redondeo de la computadora
+      feedback:
+        en: >-
+          Rounding errors do grow, but only because the map makes every small difference grow. Two exact orbits a
+          billionth apart separate the same way: chaos belongs to the map, not to the computer.
+        es: >-
+          Los errores de redondeo sí crecen, pero solo porque el mapa hace crecer toda diferencia pequeña. Dos órbitas
+          exactas a una milmillonésima de distancia se separan igual: el caos es del mapa, no de la computadora.
+
+- id: logistic-lyapunov-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      At $r = 3.2$ the period-2 cycle has multiplier {{cycle32Mult}}. What is the Lyapunov exponent of an orbit that
+      settles on it?
+    es: >-
+      Con $r = 3{,}2$ el ciclo de periodo 2 tiene multiplicador {{cycle32Mult}}. ¿Cuál es el exponente de Lyapunov de
+      una órbita que se asienta en él?
+  answer: lyapCheck
+  correct:
+    en: >-
+      Right. One round of the cycle takes 2 generations and multiplies deviations by 0.16, so
+      $\lambda = \tfrac12 \ln 0.16 =$ {{lyapCheck}}: negative, as for every attracting cycle.
+    es: >-
+      Correcto. Una vuelta del ciclo toma 2 generaciones y multiplica las desviaciones por 0,16, así que
+      $\lambda = \tfrac12 \ln 0{,}16 =$ {{lyapCheck}}: negativo, como en todo ciclo que atrae.
+  mistakes:
+    - answer: lyapCheckNoHalfMistake
+      feedback:
+        en: >-
+          That is the logarithm for a whole round, two generations. The exponent is per generation: divide by the
+          period.
+        es: >-
+          Ese es el logaritmo de una vuelta entera, dos generaciones. El exponente es por generación: divide entre el
+          periodo.
+    - answer: lyapCheckLogTenMistake
+      feedback:
+        en: >-
+          That uses the base-10 logarithm. The exponent uses the natural logarithm, so that separations grow like
+          $e^{\lambda n}$.
+        es: >-
+          Eso usa el logaritmo en base 10. El exponente usa el logaritmo natural, para que las separaciones crezcan
+          como $e^{\lambda n}$.
+  hint:
+    en: On a cycle of period $p$, $\lambda = \frac{1}{p} \ln |\text{multiplier}|$.
+    es: En un ciclo de periodo $p$, $\lambda = \frac{1}{p} \ln |\text{multiplicador}|$.
+  solution:
+    en: $\lambda = \tfrac12 \ln 0.16 =$ {{lyapCheck}}.
+    es: $\lambda = \tfrac12 \ln 0{,}16 =$ {{lyapCheck}}.
+
+- id: logistic-horizon-check
+  kind: problem
+  type: numeric
+  tolerance: 0.05
+  prompt:
+    en: >-
+      At $r = 4$, where $\lambda = \ln 2$, a start is known to within $\delta_0 = 10^{-6}$. About how many generations
+      until the prediction is off by 0.1?
+    es: >-
+      Con $r = 4$, donde $\lambda = \ln 2$, un inicio se conoce con un margen $\delta_0 = 10^{-6}$. ¿Unas cuántas
+      generaciones pasan hasta que la predicción se equivoque en 0,1?
+  answer: horizonCheck
+  correct:
+    en: >-
+      Right. $n \approx \ln(0.1/10^{-6})/\ln 2 = \ln(10^5)/\ln 2 \approx$ {{horizonCheck}}: the error doubles every
+      generation, and $2^{17} \approx 10^5$.
+    es: >-
+      Correcto. $n \approx \ln(0{,}1/10^{-6})/\ln 2 = \ln(10^5)/\ln 2 \approx$ {{horizonCheck}}: el error se duplica en
+      cada generación, y $2^{17} \approx 10^5$.
+  mistakes:
+    - answer: horizonCheckNoTargetMistake
+      feedback:
+        en: >-
+          That is how long the error takes to reach 1, not 0.1: it uses $\ln(1/\delta_0)$. The prediction fails once
+          the error reaches 0.1.
+        es: >-
+          Eso es lo que tarda el error en llegar a 1, no a 0,1: usa $\ln(1/\delta_0)$. La predicción falla cuando el
+          error llega a 0,1.
+    - answer: horizonCheckLogTenMistake
+      feedback:
+        en: >-
+          That mixes logarithms: $\log_{10}$ on top and $\ln$ below. Use the same logarithm in both, the natural one.
+        es: >-
+          Eso mezcla logaritmos: $\log_{10}$ arriba y $\ln$ abajo. Usa el mismo logaritmo en los dos, el natural.
+  hint:
+    en: Solve $e^{\lambda n}\,\delta_0 = 0.1$ for $n$.
+    es: Resuelve $e^{\lambda n}\,\delta_0 = 0{,}1$ para $n$.
+  solution:
+    en: $n \approx \dfrac{1}{\ln 2} \ln \dfrac{0.1}{10^{-6}} = \dfrac{\ln 10^5}{\ln 2} \approx$ {{horizonCheck}}.
+    es: $n \approx \dfrac{1}{\ln 2} \ln \dfrac{0{,}1}{10^{-6}} = \dfrac{\ln 10^5}{\ln 2} \approx$ {{horizonCheck}}.
+
+- id: logistic-window-truefalse
+  kind: concept
+  type: truefalse
+  prompt:
+    en: Once $r$ is past $r_\infty$, every orbit of the logistic map is chaotic.
+    es: Una vez que $r$ pasa de $r_\infty$, toda órbita del mapa logístico es caótica.
+  answer: false
+  correct:
+    en: >-
+      Right. Windows of stable cycles interrupt the chaos; the widest, of period 3, opens at $r = 1 + \sqrt 8$, and
+      inside it the orbit settles on three values with $\lambda < 0$.
+    es: >-
+      Correcto. Ventanas de ciclos estables interrumpen el caos; la más ancha, de periodo 3, se abre en
+      $r = 1 + \sqrt 8$, y dentro de ella la órbita se asienta en tres valores con $\lambda < 0$.
+  incorrect:
+    en: >-
+      Past $r_\infty$ chaos is the rule but not the only case: the white windows in the bifurcation diagram hold
+      stable cycles, the widest of period 3, opening at $r = 1 + \sqrt 8$.
+    es: >-
+      Pasado $r_\infty$ el caos es la regla, pero no el único caso: las ventanas blancas del diagrama de bifurcación
+      contienen ciclos estables, la más ancha de periodo 3, que se abre en $r = 1 + \sqrt 8$.
+
+- id: logistic-three-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run the last setup: $r = 3.835$ is past $r_\infty$, in the widest white window of the bifurcation
+      diagram. What will the orbit do?
+    es: >-
+      Antes de ejecutar la última configuración: $r = 3{,}835$ está pasado $r_\infty$, en la ventana blanca más ancha
+      del diagrama de bifurcación. ¿Qué hará la órbita?
+  options:
+    - text:
+        en: Settle on a cycle of period 3
+        es: Asentarse en un ciclo de periodo 3
+      correct: true
+      feedback:
+        en: >-
+          Right. The window holds a stable cycle of period 3, born at $r = 1 + \sqrt 8$. Run it and look at the
+          exponent too.
+        es: >-
+          Correcto. La ventana contiene un ciclo estable de periodo 3, nacido en $r = 1 + \sqrt 8$. Ejecútalo y mira
+          también el exponente.
+    - text:
+        en: Wander chaotically, like at $r = 3.7$
+        es: Vagar de forma caótica, como con $r = 3{,}7$
+      feedback:
+        en: >-
+          A white window means the orbit visits only a few values there. Run it and count them.
+        es: >-
+          Una ventana blanca significa que ahí la órbita visita solo unos pocos valores. Ejecútalo y cuéntalos.
+    - text:
+        en: Settle on a cycle of period 2
+        es: Asentarse en un ciclo de periodo 2
+      feedback:
+        en: >-
+          The period-2 cycle stopped attracting at $r = 1 + \sqrt 6$, far below. Run it and count the values.
+        es: >-
+          El ciclo de periodo 2 dejó de atraer en $r = 1 + \sqrt 6$, mucho más abajo. Ejecútalo y cuenta los valores.
+    - text:
+        en: Die out
+        es: Extinguirse
+      feedback:
+        en: >-
+          Extinction attracts only for $r < 1$; here a small population grows by almost 4 a generation. Run it and
+          see what it settles on.
+        es: >-
+          La extinción solo atrae para $r < 1$; aquí una población pequeña crece casi por 4 en cada generación.
+          Ejecútalo y mira en qué se asienta.
+
+# --- Lesson 5: the laboratory ----------------------------------------------------------------------------
+
+- id: lab-logistic-sides
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 1: with $r = 2.8$ the fixed point attracts. How will the orbit approach it?
+    es: >-
+      Antes de hacer el experimento 1: con $r = 2{,}8$ el punto fijo atrae. ¿Cómo se le acercará la órbita?
+  options:
+    - text:
+        en: From alternate sides, above and below in turn
+        es: Alternando lados, por encima y por debajo por turnos
+      correct: true
+      feedback:
+        en: >-
+          Right. Its multiplier $2 - r = -0.8$ is negative, so every generation flips the deviation's sign. Run it and
+          watch the cobweb spiral.
+        es: >-
+          Correcto. Su multiplicador $2 - r = -0{,}8$ es negativo, así que cada generación cambia el signo de la
+          desviación. Ejecútalo y mira la telaraña enrollarse.
+    - text:
+        en: From one side, like a staircase
+        es: Por un lado, como una escalera
+      feedback:
+        en: >-
+          That happens when the multiplier is positive, for $1 < r < 2$. At $r = 2.8$ it is $2 - r < 0$. Run it and
+          compare.
+        es: >-
+          Eso ocurre cuando el multiplicador es positivo, para $1 < r < 2$. Con $r = 2{,}8$ es $2 - r < 0$. Ejecútalo y
+          compara.
+    - text:
+        en: It will reach it exactly after a few generations
+        es: Llegará exactamente después de unas pocas generaciones
+      feedback:
+        en: >-
+          A multiplier of $-0.8$ keeps 80% of the deviation each generation: the orbit approaches forever without
+          arriving. Run it and watch the swings in the panel of generations shrink without ever ending.
+        es: >-
+          Un multiplicador de $-0{,}8$ conserva el 80 % de la desviación en cada generación: la órbita se acerca para
+          siempre sin llegar. Ejecútalo y mira cómo las oscilaciones del panel de las generaciones se achican sin terminar nunca.
+    - text:
+        en: It will move away and then come back
+        es: Se alejará y luego volverá
+      feedback:
+        en: >-
+          Near an attracting fixed point every generation is closer than the last. Run it and watch the swings
+          shrink.
+        es: >-
+          Cerca de un punto fijo que atrae cada generación está más cerca que la anterior. Ejecútalo y mira cómo se
+          achican las oscilaciones.
+
+- id: lab-logistic-two
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 2: at $r = 3.2$ the fixed point repels. What will the orbit settle on?
+    es: >-
+      Antes de hacer el experimento 2: con $r = 3{,}2$ el punto fijo repele. ¿En qué se asentará la órbita?
+  options:
+    - text:
+        en: Two values, in turn
+        es: Dos valores, por turnos
+      correct: true
+      feedback:
+        en: >-
+          Right. Just past $r = 3$ a cycle of period 2 is born out of the fixed point, and it attracts up to
+          $1 + \sqrt 6$. Run it and compare the values with lesson 3.
+        es: >-
+          Correcto. Justo pasado $r = 3$ nace del punto fijo un ciclo de periodo 2, que atrae hasta $1 + \sqrt 6$.
+          Ejecútalo y compara los valores con la lección 3.
+    - text:
+        en: The fixed point, slowly
+        es: El punto fijo, despacio
+      feedback:
+        en: >-
+          Its multiplier is $2 - 3.2 = -1.2$: deviations grow. Run it and watch the orbit leave it.
+        es: >-
+          Su multiplicador es $2 - 3{,}2 = -1{,}2$: las desviaciones crecen. Ejecútalo y mira cómo la órbita se aleja.
+    - text:
+        en: Nothing; it wanders forever
+        es: Nada; vaga para siempre
+      feedback:
+        en: >-
+          Wandering comes much later, past $r_\infty$. Just past $r = 3$ something simpler attracts. Run it and see.
+        es: >-
+          Vagar viene mucho después, pasado $r_\infty$. Justo pasado $r = 3$ atrae algo más simple. Ejecútalo y mira.
+    - text:
+        en: Zero
+        es: Cero
+      feedback:
+        en: >-
+          The fixed point 0 has multiplier $r = 3.2$ and repels strongly. Run it and see where the orbit goes instead.
+        es: >-
+          El punto fijo 0 tiene multiplicador $r = 3{,}2$ y repele con fuerza. Ejecútalo y mira a dónde va la órbita.
+
+- id: lab-logistic-cascade
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 3: lesson 3 put $r_3$ at {{r3}} and $r_4$ at {{r4}}. What period will the table give
+      at $r = 3.5$, and at $r = 3.55$?
+    es: >-
+      Antes de hacer el experimento 3: la lección 3 puso $r_3$ en {{r3}} y $r_4$ en {{r4}}. ¿Qué periodo dará la tabla
+      con $r = 3{,}5$, y con $r = 3{,}55$?
+  options:
+    - text:
+        en: 4, then 8
+        es: 4, luego 8
+      correct: true
+      feedback:
+        en: >-
+          Right. $3.5$ lies between $r_2$ and $r_3$, and $3.55$ between $r_3$ and $r_4$. Run it, then try a value past
+          $r_4$.
+        es: >-
+          Correcto. $3{,}5$ está entre $r_2$ y $r_3$, y $3{,}55$ entre $r_3$ y $r_4$. Ejecútalo, y luego prueba un valor
+          pasado $r_4$.
+    - text:
+        en: 4 at both
+        es: 4 en los dos
+      feedback:
+        en: >-
+          $3.55$ is past $r_3 =$ {{r3}}, where the period doubles again. Run both and compare.
+        es: >-
+          $3{,}55$ está pasado $r_3 =$ {{r3}}, donde el periodo se duplica otra vez. Ejecuta los dos y compara.
+    - text:
+        en: 2, then 4
+        es: 2, luego 4
+      feedback:
+        en: >-
+          The period-2 cycle gave way at $r_2 =$ {{r2}}, below both. Run it and count the values.
+        es: >-
+          El ciclo de periodo 2 dio paso en $r_2 =$ {{r2}}, por debajo de los dos. Ejecútalo y cuenta los valores.
+    - text:
+        en: No period at either; both are chaotic
+        es: Ningún periodo en ninguno; los dos son caóticos
+      feedback:
+        en: >-
+          Chaos starts past $r_\infty \approx$ {{rInf}}, above both. Run it and look at the table's period.
+        es: >-
+          El caos empieza pasado $r_\infty \approx$ {{rInf}}, por encima de los dos. Ejecútalo y mira el periodo de la
+          tabla.
+
+- id: lab-logistic-butterfly
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 4: at $r = 3.7$, with the starts $10^{-9}$ apart, when will they first differ by
+      0.1?
+    es: >-
+      Antes de hacer el experimento 4: con $r = 3{,}7$ y los inicios a $10^{-9}$ de distancia, ¿cuándo diferirán en
+      0,1 por primera vez?
+  options:
+    - text:
+        en: After a few dozen generations
+        es: Después de unas pocas decenas de generaciones
+      correct: true
+      feedback:
+        en: >-
+          Right. With $\lambda \approx 0.35$, the gap grows by about $e^{0.35}$ a generation, and
+          $\ln(10^8)/0.35$ is about 50. Run it and compare with the table's prediction.
+        es: >-
+          Correcto. Con $\lambda \approx 0{,}35$, la distancia crece cerca de $e^{0{,}35}$ por generación, y
+          $\ln(10^8)/0{,}35$ es cerca de 50. Ejecútalo y compara con la predicción de la tabla.
+    - text:
+        en: Within a few generations
+        es: En unas pocas generaciones
+      feedback:
+        en: >-
+          The gap has to grow a hundred million times, and each generation multiplies it only by about 1.4 on
+          average. Run it and count.
+        es: >-
+          La distancia tiene que crecer cien millones de veces, y cada generación la multiplica solo por cerca de 1,4
+          en promedio. Ejecútalo y cuenta.
+    - text:
+        en: After thousands of generations
+        es: Después de miles de generaciones
+      feedback:
+        en: >-
+          Exponential growth is faster than that: a factor of 1.4 a generation reaches $10^8$ in about 50. Run it and
+          see.
+        es: >-
+          El crecimiento exponencial es más rápido: un factor de 1,4 por generación llega a $10^8$ en unas 50.
+          Ejecútalo y mira.
+    - text:
+        en: Never; $10^{-9}$ is too small to matter
+        es: Nunca; $10^{-9}$ es demasiado pequeño para importar
+      feedback:
+        en: >-
+          In chaos every difference grows, however small, until it is as large as the orbit's swings. Run it and
+          watch the orange orbit appear.
+        es: >-
+          En el caos toda diferencia crece, por pequeña que sea, hasta ser tan grande como las oscilaciones de la
+          órbita. Ejecútalo y mira aparecer la órbita naranja.
+
+- id: lab-logistic-full
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 5: at $r = 4$ the slope $|f'|$ ranges from 0 at the middle to 4 at the ends. What
+      Lyapunov exponent will the table give?
+    es: >-
+      Antes de hacer el experimento 5: con $r = 4$ la pendiente $|f'|$ va de 0 en el medio a 4 en los extremos. ¿Qué
+      exponente de Lyapunov dará la tabla?
+  options:
+    - text:
+        en: Close to $\ln 2$
+        es: Cerca de $\ln 2$
+      correct: true
+      feedback:
+        en: >-
+          Right. With $x = \sin^2\theta$ the map doubles $\theta$, so separations double on average. Run it and read
+          the table.
+        es: >-
+          Correcto. Con $x = \operatorname{sen}^2\theta$ el mapa duplica $\theta$, así que las separaciones se duplican
+          en promedio. Ejecútalo y mira la tabla.
+    - text:
+        en: Close to $\ln 4$, from the steepest slope
+        es: Cerca de $\ln 4$, por la pendiente mayor
+      feedback:
+        en: >-
+          The exponent averages $\ln |f'|$ along the whole orbit, which also passes where $|f'| < 1$. Run it and
+          compare.
+        es: >-
+          El exponente promedia $\ln |f'|$ a lo largo de toda la órbita, que también pasa por donde $|f'| < 1$.
+          Ejecútalo y compara.
+    - text:
+        en: Close to 0
+        es: Cerca de 0
+      feedback:
+        en: >-
+          An exponent near 0 means separations neither grow nor shrink on average. At $r = 4$ they grow fast. Run it
+          and see.
+        es: >-
+          Un exponente cerca de 0 significa que las separaciones ni crecen ni se achican en promedio. Con $r = 4$
+          crecen rápido. Ejecútalo y mira.
+    - text:
+        en: Negative, because the slope is 0 at the middle
+        es: Negativo, porque la pendiente es 0 en el medio
+      feedback:
+        en: >-
+          A slope of 0 matters only if the orbit lands on $x = \tfrac12$; a chaotic orbit passes near it now and then.
+          Run it and read the sign.
+        es: >-
+          Una pendiente de 0 solo importa si la órbita cae en $x = \tfrac12$; una órbita caótica pasa cerca de vez en
+          cuando. Ejecútalo y mira el signo.
+
+- id: lab-logistic-window
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Before you run experiment 6: at $r = 3.835$, past $r_\infty$, inside the widest white window. Will the two
+      starts, $10^{-9}$ apart, end up together?
+    es: >-
+      Antes de hacer el experimento 6: con $r = 3{,}835$, pasado $r_\infty$, dentro de la ventana blanca más ancha. ¿Los
+      dos inicios, a $10^{-9}$ de distancia, terminarán juntos?
+  options:
+    - text:
+        en: They settle on the same cycle, but possibly out of step
+        es: Se asientan en el mismo ciclo, pero quizá desfasados
+      correct: true
+      feedback:
+        en: >-
+          Right. The window holds one attracting cycle of period 3, and both orbits end on it; nothing makes them reach
+          it at the same point of the cycle. Run it and compare the two in the panel of generations.
+        es: >-
+          Correcto. La ventana contiene un ciclo de periodo 3 que atrae, y las dos órbitas terminan en él; nada hace
+          que lleguen en el mismo punto del ciclo. Ejecútalo y compara las dos en el panel de las generaciones.
+    - text:
+        en: They stay together from start to end
+        es: Se quedan juntos de principio a fin
+      feedback:
+        en: >-
+          Before an orbit is captured by the cycle it can pass through a stretch that behaves chaotically, and there
+          the starts can part. Run it and watch for orange.
+        es: >-
+          Antes de que el ciclo atrape a una órbita, esta puede pasar por un tramo que se comporta de forma caótica, y
+          ahí los inicios pueden separarse. Ejecútalo y busca el naranja.
+    - text:
+        en: They part and stay unrelated, as at $r = 3.7$
+        es: Se separan y quedan sin relación, como con $r = 3{,}7$
+      feedback:
+        en: >-
+          Inside a window the exponent is negative and the orbit settles on a cycle. Run it and see what both end on.
+        es: >-
+          Dentro de una ventana el exponente es negativo y la órbita se asienta en un ciclo. Ejecútalo y mira en qué
+          terminan los dos.
+    - text:
+        en: They both die out
+        es: Los dos se extinguen
+      feedback:
+        en: >-
+          Extinction needs $r < 1$. Run it and see what the orbits settle on.
+        es: >-
+          La extinción necesita $r < 1$. Ejecútalo y mira en qué se asientan las órbitas.
+
+# --- Final assessment ------------------------------------------------------------------------------------
+
+- id: logistic-final-fixed
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the multiplier of the nonzero fixed point of the logistic map at $r = 2.6$?
+    es: ¿Cuál es el multiplicador del punto fijo no nulo del mapa logístico con $r = 2{,}6$?
+  answer: finalFixed
+  correct:
+    en: >-
+      Right. $f'(1 - 1/r) = 2 - r =$ {{finalFixed}}: smaller than 1 in size, so the fixed point attracts, and negative,
+      so the orbit approaches it from alternate sides.
+    es: >-
+      Correcto. $f'(1 - 1/r) = 2 - r =$ {{finalFixed}}: menor que 1 en tamaño, así que el punto fijo atrae, y negativo,
+      así que la órbita se le acerca alternando lados.
+  mistakes:
+    - answer: finalFixedZeroMistake
+      feedback:
+        en: >-
+          That is $f'(0) = r$, the multiplier of the other fixed point, extinction.
+        es: >-
+          Eso es $f'(0) = r$, el multiplicador del otro punto fijo, la extinción.
+    - answer: finalFixedPointMistake
+      feedback:
+        en: >-
+          That is the fixed point itself, $1 - 1/r$. Its multiplier is the derivative there, $r\,(1 - 2x^*)$.
+        es: >-
+          Ese es el punto fijo mismo, $1 - 1/r$. Su multiplicador es la derivada ahí, $r\,(1 - 2x^*)$.
+  hint:
+    en: Evaluate $f'(x) = r\,(1 - 2x)$ at $x^* = 1 - 1/r$.
+    es: Evalúa $f'(x) = r\,(1 - 2x)$ en $x^* = 1 - 1/r$.
+  solution:
+    en: $f'(x^*) = r\,(1 - 2 + 2/r) = 2 - r = 2 - 2.6 =$ {{finalFixed}}.
+    es: $f'(x^*) = r\,(1 - 2 + 2/r) = 2 - r = 2 - 2{,}6 =$ {{finalFixed}}.
+
+- id: logistic-final-period
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: What does the orbit of the logistic map settle on at $r = 3.3$?
+    es: ¿En qué se asienta la órbita del mapa logístico con $r = 3{,}3$?
+  options:
+    - text:
+        en: A cycle of period 2
+        es: Un ciclo de periodo 2
+      correct: true
+      feedback:
+        en: >-
+          Right. $3.3$ lies between $r_1 = 3$ and $r_2 = 1 + \sqrt 6 \approx$ {{r2}}, where the period-2 cycle
+          attracts.
+        es: >-
+          Correcto. $3{,}3$ está entre $r_1 = 3$ y $r_2 = 1 + \sqrt 6 \approx$ {{r2}}, donde atrae el ciclo de periodo 2.
+    - text:
+        en: The fixed point $1 - 1/r$
+        es: El punto fijo $1 - 1/r$
+      feedback:
+        en: >-
+          Its multiplier is $2 - 3.3 = -1.3$, larger than 1 in size: past $r = 3$ it repels.
+        es: >-
+          Su multiplicador es $2 - 3{,}3 = -1{,}3$, mayor que 1 en tamaño: pasado $r = 3$ repele.
+    - text:
+        en: A cycle of period 4
+        es: Un ciclo de periodo 4
+      feedback:
+        en: >-
+          Period 4 takes over only past $r_2 = 1 + \sqrt 6 \approx$ {{r2}}.
+        es: >-
+          El periodo 4 toma el relevo solo pasado $r_2 = 1 + \sqrt 6 \approx$ {{r2}}.
+    - text:
+        en: Nothing; it is chaotic
+        es: Nada; es caótica
+      feedback:
+        en: >-
+          Chaos needs $r$ past $r_\infty \approx$ {{rInf}}. At $3.3$ the cascade has barely begun.
+        es: >-
+          El caos necesita $r$ pasado $r_\infty \approx$ {{rInf}}. En $3{,}3$ la cascada apenas empezó.
+
+- id: logistic-final-cycle
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: What is the multiplier of the period-2 cycle at $r = 3.3$?
+    es: ¿Cuál es el multiplicador del ciclo de periodo 2 con $r = 3{,}3$?
+  answer: finalCycle
+  correct:
+    en: >-
+      Right. $4 + 2 \times 3.3 - 3.3^2 = 4 + 6.6 - 10.89 =$ {{finalCycle}}: the cycle attracts, approached from
+      alternate sides.
+    es: >-
+      Correcto. $4 + 2 \times 3{,}3 - 3{,}3^2 = 4 + 6{,}6 - 10{,}89 =$ {{finalCycle}}: el ciclo atrae, y se le acerca
+      alternando lados.
+  mistakes:
+    - answer: finalCycleFixedMistake
+      feedback:
+        en: >-
+          That is $2 - r$, the multiplier of the fixed point. A cycle's multiplier is the product of $f'$ at both of
+          its values.
+        es: >-
+          Eso es $2 - r$, el multiplicador del punto fijo. El de un ciclo es el producto de $f'$ en sus dos valores.
+  hint:
+    en: The period-2 cycle's multiplier is $f'(p)\,f'(q) = 4 + 2r - r^2$.
+    es: El multiplicador del ciclo de periodo 2 es $f'(p)\,f'(q) = 4 + 2r - r^2$.
+  solution:
+    en: $4 + 2r - r^2 = 4 + 6.6 - 10.89 =$ {{finalCycle}}.
+    es: $4 + 2r - r^2 = 4 + 6{,}6 - 10{,}89 =$ {{finalCycle}}.
+
+- id: logistic-final-feigenbaum
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: What does Feigenbaum's constant $\delta = 4.6692\ldots$ measure?
+    es: ¿Qué mide la constante de Feigenbaum $\delta = 4{,}6692\ldots$?
+  options:
+    - text:
+        en: How many times smaller each gap between period doublings is than the one before
+        es: Cuántas veces menor es cada distancia entre duplicaciones de periodo que la anterior
+      correct: true
+      feedback:
+        en: >-
+          Right. $(r_k - r_{k-1})/(r_{k+1} - r_k) \to \delta$, the same for every map with a single smooth hump.
+        es: >-
+          Correcto. $(r_k - r_{k-1})/(r_{k+1} - r_k) \to \delta$, la misma para todo mapa con una sola joroba suave.
+    - text:
+        en: The value of $r$ where chaos begins
+        es: El valor de $r$ donde empieza el caos
+      feedback:
+        en: >-
+          That is $r_\infty \approx$ {{rInf}}, the limit of the doublings. $\delta$ is a ratio of gaps, and it is
+          the same for other maps whose $r_\infty$ differs.
+        es: >-
+          Ese es $r_\infty \approx$ {{rInf}}, el límite de las duplicaciones. $\delta$ es una razón de distancias, y es
+          la misma para otros mapas cuyo $r_\infty$ es distinto.
+    - text:
+        en: The Lyapunov exponent at $r = 4$
+        es: El exponente de Lyapunov con $r = 4$
+      feedback:
+        en: >-
+          That is $\ln 2 \approx 0.693$. $\delta$ measures how the doublings crowd together, before chaos begins.
+        es: >-
+          Ese es $\ln 2 \approx 0{,}693$. $\delta$ mide cómo se amontonan las duplicaciones, antes de que empiece el
+          caos.
+    - text:
+        en: How many times the period is multiplied at each doubling
+        es: Por cuánto se multiplica el periodo en cada duplicación
+      feedback:
+        en: >-
+          The period is multiplied by 2 every time: that is what doubling means. $\delta$ is about the values of $r$
+          where it happens.
+        es: >-
+          El periodo se multiplica por 2 cada vez: eso significa duplicar. $\delta$ se refiere a los valores de $r$
+          donde ocurre.
+
+- id: logistic-final-lyapunov
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: A negative Lyapunov exponent means the orbit is chaotic.
+    es: Un exponente de Lyapunov negativo significa que la órbita es caótica.
+  answer: false
+  correct:
+    en: >-
+      Right. A negative exponent means nearby starts come together on average: the orbit settles on an attracting
+      cycle. Chaos has $\lambda > 0$.
+    es: >-
+      Correcto. Un exponente negativo significa que los inicios cercanos se juntan en promedio: la órbita se asienta
+      en un ciclo que atrae. El caos tiene $\lambda > 0$.
+  incorrect:
+    en: >-
+      It is the other way round. $|\delta_n| \approx e^{\lambda n}\,|\delta_0|$: with $\lambda < 0$ separations shrink,
+      as on every attracting cycle; chaos needs them to grow, $\lambda > 0$.
+    es: >-
+      Es al revés. $|\delta_n| \approx e^{\lambda n}\,|\delta_0|$: con $\lambda < 0$ las separaciones se achican, como
+      en todo ciclo que atrae; el caos necesita que crezcan, $\lambda > 0$.
+
+- id: logistic-final-horizon
+  final: true
+  kind: problem
+  type: numeric
+  tolerance: 0.05
+  prompt:
+    en: >-
+      At $r = 3.7$ the simulation measures $\lambda =$ {{lambda37}}. A better instrument fixes the start 100 times
+      more precisely. About how many more generations does the prediction last?
+    es: >-
+      Con $r = 3{,}7$ la simulación mide $\lambda =$ {{lambda37}}. Un instrumento mejor fija el inicio con una precisión
+      100 veces mayor. ¿Unas cuántas generaciones más dura la predicción?
+  answer: finalExtra
+  correct:
+    en: >-
+      Right. The horizon is $\ln(0.1/\delta_0)/\lambda$, and dividing $\delta_0$ by 100 adds $\ln 100/\lambda \approx$
+      {{finalExtra}} generations: a hundredfold effort for a dozen more generations.
+    es: >-
+      Correcto. El horizonte es $\ln(0{,}1/\delta_0)/\lambda$, y dividir $\delta_0$ entre 100 suma
+      $\ln 100/\lambda \approx$ {{finalExtra}} generaciones: un esfuerzo cien veces mayor por una docena de
+      generaciones más.
+  mistakes:
+    - answer: finalExtraLogTenMistake
+      feedback:
+        en: >-
+          That uses $\log_{10} 100 = 2$. The exponent is defined with the natural logarithm, so use $\ln 100$.
+        es: >-
+          Eso usa $\log_{10} 100 = 2$. El exponente se define con el logaritmo natural, así que usa $\ln 100$.
+  hint:
+    en: Compare $\ln(0.1/\delta_0)/\lambda$ with $\ln(0.1/(\delta_0/100))/\lambda$.
+    es: Compara $\ln(0{,}1/\delta_0)/\lambda$ con $\ln(0{,}1/(\delta_0/100))/\lambda$.
+  solution:
+    en: The difference is $\ln 100 / \lambda \approx$ {{finalExtra}} generations.
+    es: La diferencia es $\ln 100 / \lambda \approx$ {{finalExtra}} generaciones.
+
+- id: logistic-final-window
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: Between $r_\infty$ and $r = 4$ there are values of $r$ at which the orbit settles on a stable cycle.
+    es: Entre $r_\infty$ y $r = 4$ hay valores de $r$ en los que la órbita se asienta en un ciclo estable.
+  answer: true
+  correct:
+    en: >-
+      Right. These are the windows of the bifurcation diagram; the widest holds a cycle of period 3 and opens at
+      $r = 1 + \sqrt 8 \approx$ {{onset3}}.
+    es: >-
+      Correcto. Son las ventanas del diagrama de bifurcación; la más ancha contiene un ciclo de periodo 3 y se abre en
+      $r = 1 + \sqrt 8 \approx$ {{onset3}}.
+  incorrect:
+    en: >-
+      Chaos is the rule past $r_\infty$, but white windows interrupt it, each holding a stable cycle; the widest, of
+      period 3, opens at $r = 1 + \sqrt 8$.
+    es: >-
+      Pasado $r_\infty$ el caos es la regla, pero lo interrumpen ventanas blancas, cada una con un ciclo estable; la más
+      ancha, de periodo 3, se abre en $r = 1 + \sqrt 8$.
+
+- id: logistic-final-census
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      Yearly counts of an insect population jump up and down with no visible pattern. What can be concluded from
+      that alone?
+    es: >-
+      Los conteos anuales de una población de insectos suben y bajan sin un patrón visible. ¿Qué se puede concluir
+      solo de eso?
+  options:
+    - text:
+        en: Not much; a deterministic rule like the logistic map can produce such counts by itself
+        es: No mucho; una regla determinista como el mapa logístico puede producir esos conteos por sí sola
+      correct: true
+      feedback:
+        en: >-
+          Right. This was May's point: at $r = 3.7$ the logistic map gives erratic counts with nothing random in it.
+          Telling chaos from noise needs more, such as testing whether each count predicts the next.
+        es: >-
+          Correcto. Esa fue la observación de May: con $r = 3{,}7$ el mapa logístico da conteos erráticos sin nada
+          aleatorio. Distinguir el caos del ruido necesita más, como probar si cada conteo predice el siguiente.
+    - text:
+        en: The environment must be random
+        es: El ambiente tiene que ser aleatorio
+      feedback:
+        en: >-
+          It may be, but the counts do not prove it: the logistic map at $r = 3.7$ jumps just as erratically in a
+          perfectly constant environment.
+        es: >-
+          Puede serlo, pero los conteos no lo prueban: el mapa logístico con $r = 3{,}7$ salta igual de errático en un
+          ambiente perfectamente constante.
+    - text:
+        en: The counts must contain measurement errors
+        es: Los conteos tienen que tener errores de medición
+      feedback:
+        en: >-
+          Counting errors could add to it, but exact counts of a population following the logistic map at
+          $r = 3.7$ would jump just the same.
+        es: >-
+          Los errores al contar podrían sumarse, pero los conteos exactos de una población que sigue el mapa logístico
+          con $r = 3{,}7$ saltarían igual.
+    - text:
+        en: The population is about to die out
+        es: La población está por extinguirse
+      feedback:
+        en: >-
+          Erratic swings say nothing about extinction: at $r = 3.7$ the logistic map swings forever without dying out.
+        es: >-
+          Las oscilaciones erráticas no dicen nada de la extinción: con $r = 3{,}7$ el mapa logístico oscila para
+          siempre sin extinguirse.

@@ -8,6 +8,7 @@
     ".": "./src/index.ts",
     "./linear-maps": "./src/linear-maps/index.ts",
     "./linear-plane": "./src/linear-plane/index.ts",
+    "./logistic-map": "./src/logistic-map/index.ts",
     "./lorenz": "./src/lorenz/index.ts",
     "./driven-oscillator": "./src/driven-oscillator/index.ts",
     "./lotka-volterra": "./src/lotka-volterra/index.ts",

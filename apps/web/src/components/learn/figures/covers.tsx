@@ -6,6 +6,7 @@ import { LorenzCoverDrawing } from "./lorenz";
 import { LvCoverDrawing } from "./lv";
 import { MapsCoverDrawing } from "./maps";
 import { ResonanceCoverDrawing } from "./resonance";
+import { LogisticCoverDrawing } from "./logistic";
 import { RiemannCoverDrawing } from "./riemann";
 import { SirCoverDrawing } from "./sir";
 import { TaylorCoverDrawing } from "./taylor";
@@ -62,6 +63,10 @@ const TEXT = {
       label: "The curve y = x³ − 3x from 0 to 2, drawn in ink over sixteen thin rectangles that reach from the axis to the curve at the middle of each. From 0 to about 1.7 the curve is below the axis and its rectangles hang down, in orange; after that it rises above the axis, and the last few rectangles stand up, in blue.",
       caption: "Thin strips under a curve, blue where they add and orange where they subtract: together they close in on the integral. By the end of the unit you can build the sums, say how fast each rule's error falls, and choose the rule that needs the fewest strips.",
     },
+    "logistic-map": {
+      label: "The bifurcation diagram of the logistic map in blue, for growth rates from 2.8 to 4 across and populations from 0 to 1 up. On the left a single curve rises, splits in two, and each branch splits again, faster and faster; past the splittings the points fill bands that widen until they cover the whole height at the right edge, broken by narrow white gaps, the widest holding three thin branches.",
+      caption: "One rule, x ↦ r x (1 − x), and every value of r in one picture: a single value splits into two, four, eight and then into chaos, broken by windows of order. By the end of the unit you can say where each splitting happens, why it happens, and how long a prediction lasts once chaos begins.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -106,6 +111,10 @@ const TEXT = {
     "riemann-sums": {
       label: "La curva y = x³ − 3x de 0 a 2, dibujada en tinta sobre dieciséis rectángulos delgados que van del eje a la curva en el medio de cada uno. De 0 a cerca de 1,7 la curva está bajo el eje y sus rectángulos cuelgan hacia abajo, en naranja; después sube por encima del eje, y los últimos rectángulos se levantan, en azul.",
       caption: "Franjas delgadas bajo una curva, azules donde suman y naranjas donde restan: juntas se acercan a la integral. Al final de la unidad sabrás construir las sumas, decir qué tan rápido cae el error de cada regla y elegir la regla que necesita menos franjas.",
+    },
+    "logistic-map": {
+      label: "El diagrama de bifurcación del mapa logístico en azul, con tasas de crecimiento de 2,8 a 4 en horizontal y poblaciones de 0 a 1 en vertical. A la izquierda sube una sola curva, se divide en dos, y cada rama se vuelve a dividir, cada vez más rápido; pasadas las divisiones los puntos llenan bandas que se ensanchan hasta cubrir toda la altura en el borde derecho, interrumpidas por estrechos huecos blancos, el más ancho con tres ramas delgadas.",
+      caption: "Una regla, x ↦ r x (1 − x), y todos los valores de r en una imagen: un solo valor se divide en dos, cuatro, ocho y luego en caos, interrumpido por ventanas de orden. Al final de la unidad sabrás decir dónde ocurre cada división, por qué ocurre y cuánto dura una predicción una vez que empieza el caos.",
     },
   },
 } as const;
@@ -179,6 +188,11 @@ function MapsCover({ locale }: { locale: Locale }) {
   return <MapsCoverDrawing label={TEXT[locale]["linear-maps"].label} />;
 }
 
+/** The logistic map: its bifurcation diagram, from one value to chaos (the unit's blue). */
+function LogisticCover({ locale }: { locale: Locale }) {
+  return <LogisticCoverDrawing label={TEXT[locale]["logistic-map"].label} />;
+}
+
 /** Riemann sums: midpoint strips under x³ − 3x, adding above the axis and subtracting below (the unit's colours). */
 function RiemannCover({ locale }: { locale: Locale }) {
   return <RiemannCoverDrawing label={TEXT[locale]["riemann-sums"].label} />;
@@ -195,6 +209,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   sir: SirCover,
   "linear-maps": MapsCover,
   "riemann-sums": RiemannCover,
+  "logistic-map": LogisticCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

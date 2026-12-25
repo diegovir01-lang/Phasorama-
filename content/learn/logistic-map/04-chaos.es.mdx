@@ -1,0 +1,101 @@
+{/* El mapa logístico, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Más allá de la cascada">
+
+Pasado $r_\infty \approx$ <Value of="rInf" />, para la mayoría de los $r$, la órbita nunca se asienta en un ciclo. Con $r = 3{,}7$ vaga por una banda de valores sin repetirse nunca, y el diagrama de bifurcación se rellena sobre ese $r$. Nada del mapa ha cambiado: cada generación se sigue calculando exactamente a partir de la anterior. Lo que ha cambiado es cómo trata el mapa a dos inicios casi iguales.
+
+<Figure id="logistic-twins" caption="Dos órbitas de r = 3,7 durante 80 generaciones, desde x₀ = 0,2 en azul y desde x₀ = 0,2 + 10⁻⁹ en naranja. Durante más de cuarenta generaciones no se pueden distinguir y la órbita naranja se esconde bajo la azul. Luego se separan: primero un poco, y desde cerca de la generación sesenta como dos órbitas sin relación." />
+
+<KnowledgeCheck id="logistic-random-which" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué tan rápido se separan inicios cercanos">
+
+Dos inicios a $\delta_0$ de distancia están a cerca de $|f'(x_0)|\,\delta_0$ una generación después, por la aproximación de la recta tangente de la lección 2. Cada generación multiplica la separación por su propio factor, así que después de $n$ generaciones
+
+$$
+|\delta_n| \approx |f'(x_0)|\,|f'(x_1)| \cdots |f'(x_{n-1})|\;|\delta_0| .
+$$
+
+Cerca de un punto fijo todos los factores eran iguales. A lo largo de una órbita errante difieren, unos mayores que 1 y otros menores, y lo que cuenta es su media geométrica, cuyo logaritmo es un promedio.
+
+<Definition term="Exponente de Lyapunov">
+
+El **exponente de Lyapunov** de la órbita de $x_0$ es el promedio del logaritmo del estiramiento:
+
+$$
+\lambda = \lim_{n \to \infty} \frac{1}{n} \sum_{k=0}^{n-1} \ln |f'(x_k)| ,
+$$
+
+de modo que $|\delta_n| \approx e^{\lambda n}\,|\delta_0|$ mientras la separación siga siendo pequeña. Si $\lambda < 0$, los inicios cercanos se juntan; si $\lambda > 0$, se separan exponencialmente, y la órbita es **caótica**.
+
+</Definition>
+
+<WorkedExample title="Exactamente ln 2 con r = 4">
+
+1. Escribe $x = \operatorname{sen}^2\theta$. Entonces $4x(1 - x) = 4 \operatorname{sen}^2\theta \cos^2\theta = \operatorname{sen}^2 2\theta$: con $r = 4$ el mapa duplica el ángulo, $\theta_{n+1} = 2\,\theta_n$.
+2. Dos inicios cuyos ángulos difieren en un $\Delta\theta$ pequeño difieren en $2^n\,\Delta\theta$ después de $n$ generaciones. En promedio la separación se duplica en cada generación, y $\lambda = \ln 2 =$ <Value of="ln2" />.
+3. La simulación promedia $\ln |f'(x_k)|$ durante <Value of="lyapunovN" /> generaciones y obtiene <Value of="lambda4" />.
+
+</WorkedExample>
+
+En un ciclo de periodo $p$ la órbita se repite, y el promedio es sobre una vuelta: $\lambda = \frac{1}{p} \ln |\text{multiplicador}|$. Con $r = 2{,}8$ el multiplicador del punto fijo es $-0{,}8$, así que $\lambda = \ln 0{,}8 =$ <Value of="lambda28" />: todo ciclo que atrae tiene $\lambda < 0$.
+
+<KnowledgeCheck id="logistic-lyapunov-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Cuánto dura una predicción">
+
+Si una medición fija el inicio solo con un margen $\delta_0$, una predicción ya no sirve cuando $|\delta_n|$ es tan grande como las oscilaciones de la población, digamos 0,1. Igualar $e^{\lambda n}\,\delta_0 = 0{,}1$ da el número de generaciones que dura una predicción:
+
+$$
+n \approx \frac{1}{\lambda}\,\ln \frac{0{,}1}{\delta_0} .
+$$
+
+Con $r = 3{,}7$ la simulación mide $\lambda =$ <Value of="lambda37" />, así que inicios a $10^{-9}$ de distancia deberían separarse después de unas <Value of="chaosPredicted9" /> generaciones; difieren en 0,1 por primera vez en la generación <Value of="chaosApart9" />. Desde $10^{-12}$ de distancia, un inicio conocido mil veces mejor, la fórmula da <Value of="chaosPredicted12" /> y la simulación <Value of="chaosApart12" />: una precisión mil veces mayor compra solo unas $\ln 1000 / \lambda \approx$ <Value of="chaosExtra" /> generaciones, porque la precisión entra a través de su logaritmo. La fórmula usa el estiramiento promedio; en unas pocas decenas de generaciones el estiramiento real puede adelantarse o quedarse atrás, y por eso los dos números difieren en unas pocas generaciones.
+
+<KnowledgeCheck id="logistic-horizon-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Ventanas de orden">
+
+El caos más allá de $r_\infty$ no es toda la historia. El diagrama de bifurcación de la lección 3 tiene huecos blancos en sus bandas, y dentro de cada uno la órbita vuelve a asentarse en un ciclo. El más ancho se abre en $r = 1 + \sqrt 8 =$ <Value of="onset3" />, donde un ciclo de periodo 3 aparece de golpe: $f^3$ toca la diagonal y luego la cruza, y crea un ciclo de periodo 3 que atrae y otro que repele. Dentro de la ventana el ciclo se duplica a periodos 6, 12, 24 y más, con la misma razón $\delta$, y vuelve el caos. En 1975 Tien-Yien Li y James Yorke demostraron que un mapa de un intervalo con un ciclo de periodo 3 tiene ciclos de todos los periodos, y titularon su artículo *Period three implies chaos* («periodo tres implica caos»).
+
+<Figure id="logistic-lyapunov" caption="El exponente de Lyapunov λ en función de r de 2,5 a 4, cada punto promediado en 4000 generaciones de una órbita ya asentada. Por debajo de r∞ es negativo y sube hasta 0 en cada duplicación de periodo, donde el multiplicador de un ciclo llega a −1. Más allá de r∞ es casi siempre positivo y sube hasta ln 2 en r = 4, pero baja de 0 en cada ventana de orden; la más ancha, desde 1 + √8, está marcada." />
+
+<KnowledgeCheck id="logistic-window-truefalse" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+El inicio B empieza $10^k$ por encima del inicio A, y la esquina superior derecha de la simulación da su distancia $|\delta|$ en la generación que se muestra.
+
+<Simulation preset="chaos" />
+
+En <Preset name="chaos" />, $r = 3{,}7$ desde $x_0 = 0{,}2$, con B $10^{-9}$ por encima de A: durante unas cuarenta generaciones la órbita naranja se esconde bajo la azul; difieren en 0,1 por primera vez en la generación <Value of="chaosApart9" />, y unas diez generaciones después ya no tienen relación. La línea del diagrama de bifurcación cruza una banda.
+
+<Simulation preset="full" />
+
+En <Preset name="full" />, $r = 4$ desde $x_0 = 0{,}2$, con B $10^{-9}$ por encima de A: la banda cubre todo $[0, 1]$, y los inicios difieren en 0,1 por primera vez en la generación <Value of="fullApart9" />, frente a las <Value of="fullPredicted9" /> que se predicen.
+
+<KnowledgeCheck id="logistic-three-predict" />
+
+<Simulation preset="three" />
+
+En <Preset name="three" />, $r = 3{,}835$ desde $x_0 = 0{,}2$, dentro de la ventana: la órbita se asienta en tres valores, <Value of="three1" />, <Value of="three2" /> y <Value of="three3" />, y su exponente es negativo, <Value of="lambda3835" />.
+
+</ConceptSection>
+
+<Summary>
+
+- Pasado $r_\infty$, para la mayoría de los $r$, la órbita nunca se repite. Cada generación sigue saliendo exactamente de la anterior: el caos no es azar.
+- Dos inicios cercanos se separan como $e^{\lambda n}$, donde el exponente de Lyapunov $\lambda$ es el promedio de $\ln |f'(x_k)|$ a lo largo de la órbita. $\lambda < 0$ en un ciclo que atrae; $\lambda > 0$ significa caos.
+- Con $r = 4$ el mapa duplica un ángulo, y $\lambda = \ln 2$ exactamente.
+- Un inicio conocido con margen $\delta_0$ es predecible durante unas $\ln(0{,}1/\delta_0)/\lambda$ generaciones: cada precisión mil veces mayor suma solo $\ln 1000/\lambda$.
+- Ventanas de orden interrumpen el caos; la más ancha, un ciclo de periodo 3, se abre en $r = 1 + \sqrt 8$.
+
+</Summary>

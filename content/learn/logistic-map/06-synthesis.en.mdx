@@ -1,0 +1,87 @@
+{/* The logistic map, lesson 6: synthesis and final assessment (English). */}
+
+<Summary>
+
+**The unit on one page.**
+
+- A population with separate generations is a map, $x_{n+1} = f(x_n)$. The logistic map $f(x) = r\,x\,(1 - x)$ grows by $r$ while the population is small and is held back by crowding; iterating it gives the orbit, and the cobweb draws it.
+- A fixed point $f(x^*) = x^*$ attracts when its multiplier $f'(x^*)$ is smaller than 1 in size, from one side if the multiplier is positive and from alternate sides if it is negative. The logistic map's nonzero fixed point $1 - 1/r$ has multiplier $2 - r$ and attracts for $1 < r < 3$.
+- At $r = 3$ the multiplier reaches $-1$ and a cycle of period 2 is born, with multiplier $4 + 2r - r^2$; it attracts up to $r = 1 + \sqrt 6$. Each cycle in turn gives way to one of twice the period, at values $r_k$ whose gaps shrink by Feigenbaum's $\delta = 4.6692\ldots$, toward $r_\infty \approx$ <Value of="rInf" />.
+- Past $r_\infty$, for most $r$, the orbit is chaotic: it never repeats, and nearby starts separate like $e^{\lambda n}$. The Lyapunov exponent $\lambda$, the average of $\ln |f'|$ along the orbit, is negative on attracting cycles and positive in chaos; at $r = 4$ it is $\ln 2$.
+- A start known to within $\delta_0$ can be predicted for about $\ln(0.1/\delta_0)/\lambda$ generations. Windows of order interrupt the chaos; the widest holds a cycle of period 3 and opens at $r = 1 + \sqrt 8$.
+
+</Summary>
+
+<KeyEquations>
+
+The map and its derivative:
+
+$$
+\begin{gathered}
+x_{n+1} = r\,x_n\,(1 - x_n) , \\
+f'(x) = r\,(1 - 2x) .
+\end{gathered}
+$$
+
+The fixed points and their multipliers:
+
+$$
+\begin{gathered}
+x^* = 0 ,\ f'(0) = r ; \\
+x^* = 1 - \frac{1}{r} ,\ f'(x^*) = 2 - r .
+\end{gathered}
+$$
+
+The cycle of period 2, for $r > 3$, and its multiplier:
+
+$$
+\begin{gathered}
+p ,\ q = \frac{r + 1 \mp \sqrt{(r + 1)(r - 3)}}{2r} , \\[4pt]
+f'(p)\,f'(q) = 4 + 2r - r^2 .
+\end{gathered}
+$$
+
+Feigenbaum's ratio and the Lyapunov exponent:
+
+$$
+\begin{gathered}
+\delta = \lim_{k \to \infty} \frac{r_k - r_{k-1}}{r_{k+1} - r_k} = 4.6692\ldots , \\[4pt]
+\lambda = \lim_{n \to \infty} \frac{1}{n} \sum_{k=0}^{n-1} \ln |f'(x_k)| .
+\end{gathered}
+$$
+
+The prediction horizon:
+
+$$
+n \approx \frac{1}{\lambda}\,\ln \frac{0.1}{\delta_0} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Testing a map's fixed point by the sign of the derivative.** That is the test for a differential equation. For a map the test is the size: $|f'(x^*)| < 1$. A fixed point with $f'(x^*) = -0.8$ attracts; one with $f'(x^*) = 1.2$ repels.
+- **Reading a fixed point off the curve instead of the diagonal.** A fixed point is where the parabola crosses $y = x$, not where it peaks or where it meets the axis.
+- **Expecting a cycle of period 2 to be two fixed points of $f$.** Its values are fixed points of $f^2$ that $f$ swaps; $f$ sends each to the other.
+- **Taking one factor $f'(p)$ as a cycle's multiplier.** A deviation goes around the whole cycle before it returns, so the multiplier is the product of $f'$ at every point of the cycle.
+- **Using Feigenbaum's ratio on the values of $r$ instead of the gaps.** It is the gaps $r_{k+1} - r_k$ that shrink by $\delta$; the $r_k$ themselves approach $r_\infty$.
+- **Calling chaos randomness.** Every generation follows exactly from the one before; what makes the orbit unpredictable is that the error in the start grows exponentially.
+- **Expecting chaos for every $r$ past $r_\infty$.** Windows of stable cycles, the widest of period 3, interrupt it.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+The logistic map is the simplest member of a family. Maps in two dimensions, such as Hénon's, fold and stretch the plane and have strange attractors like Lorenz's; and a flow can be read as a map, by recording where it crosses a surface, or the height of each peak. Lorenz did exactly that in 1963 with the successive maxima of $z$, and found a map with a single peak whose slope is everywhere steeper than 1 in size, the reason his flow never settles; at larger $\rho$ his equations go through period doublings of their own. The same tools apply to any iterative algorithm, Newton's method included: whether it converges is whether its fixed point is stable.
+
+<NextUnits />
+
+</ConceptSection>

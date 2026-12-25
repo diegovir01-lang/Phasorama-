@@ -957,6 +957,63 @@ it seconds taught a unit the model does not have, and rates in s⁻¹ and the st
 - The pendulum, the driven oscillator, SIR and Lotka–Volterra keep their physical units, because their models
   are written in them.
 
+## ADR-044 · A new unit: the logistic map, from one value to chaos (Pro, first lesson free) · accepted (your instruction) · 2026-12-25
+
+**Context.** After ADR-043 you asked which module came next, and answered "Si, lo primero" to my first proposal:
+the logistic map, the first unit of *Maps and routes to chaos* in *Chaos theory*, which had none. It is the
+simplest system with the whole route from a stable value through period doubling to chaos, it needs only the
+derivative, and it gives the Lorenz unit a discrete counterpart, from which Lorenz himself took his map of
+successive maxima.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: one generation at a time (the model xₙ₊₁ = r xₙ (1 − xₙ), why 0 ≤ r ≤ 4, iterating
+  by hand, the cobweb, extinction for r < 1); fixed points and their stability (0 and 1 − 1/r, the multiplier
+  f′(x*), the tangent-line rule δₙ₊₁ ≈ f′(x*) δₙ, one side or alternate sides, the multipliers r and 2 − r, how many
+  generations a deviation takes to shrink); period doubling (f(f(x)), the period-2 cycle and its multiplier
+  4 + 2r − r², stable up to 1 + √6, the cascade r₁ … r₇, Feigenbaum's δ = 4.6692… and r∞, the bifurcation
+  diagram); chaos and the Lyapunov exponent (two starts 10⁻⁹ apart, λ as the average of ln |f′|, λ on a cycle,
+  exactly ln 2 at r = 4, the horizon ln(0.1/δ₀)/λ, the windows of order and the period-3 window at 1 + √8, Li and
+  Yorke); the laboratory (six experiments, each with a prediction before the explanation); and the synthesis. It
+  points ahead to the Lorenz attractor, equilibria and linearization, and Lotka–Volterra, and closes with the Hénon
+  map, Lorenz's map of maxima and Newton's method as a map.
+- **Its simulation** (`packages/sims/src/logistic-map`, version 1.0.0) is a map, not an ODE: one frame is one
+  generation, and the player's clock reads n (ADR-042). It iterates start A from x₀ and start B from x₀ + 10^k
+  (k from −12 to −1) and draws the cobweb on the parabola and the diagonal, the two orbits against n, and the
+  bifurcation diagram with a line at the current r; the fixed points are filled when they attract and hollow when
+  they repel. Presets: `growth`, `settle`, `two`, `four`, `chaos`, `three`, `full`, `extinction`. The readout
+  (`LogisticReadout`) gives both fixed points with their multipliers and verdicts, the period-2 cycle's multiplier,
+  where r lies in the cascade (r_k ≤ r < r_{k+1}, past r∞, or inside the period-3 window), the period the orbit
+  settles on, the Lyapunov exponent over 24 000 generations with e^λ, and when B first differs from A by 0.1 beside
+  the prediction ln(0.1/|δ₀|)/λ. A superstable cycle, whose orbit passes through x = 1/2, has λ = −∞.
+- **Its references.** `logistic-map.json` holds, from SymPy and 50-digit mpmath: the fixed points and the period-2
+  cycle with their multipliers, the doublings r₁ … r₈ (Newton's method on f^p(x) = x and (f^p)′(x) = −1), their
+  ratios and r∞ by Aitken's extrapolation, the onset 1 + √8, exact exponents on cycles and ln 2 at r = 4, and the
+  first iterates of three orbits. The chaotic exponents at r = 3.7 and 3.9 have no closed form: their reference is
+  a 2-million-step average in Python floats, an implementation independent of the shipped one. The TypeScript
+  tests check the iterates, the doublings to 1e-9, the periods, the exponents and the separation times against it.
+- **Its figures** (`figures/logistic.tsx`, numbers from `figures/logistic-data.ts`): blue, start A, its cobweb and
+  its values; orange, start B; magenta, the map applied twice, f(f(x)); ink for the parabola, the fixed points, the
+  diagram and the exponent; the diagonal dashed. Six figures: the cobweb of r = 2.8, one side against alternate
+  sides (r = 1.8 and 2.8), f(f(x)) at r = 3.2 with the cycle, the bifurcation diagram from 2.5 to 4 with r₁, r₂,
+  r∞ and 1 + √8 marked (drawn as merged vertical runs, a few kilobytes), the twin orbits at r = 3.7, and λ against
+  r. Tests check each against the lessons: the cobweb's corners and its limit, the cycle fixed by f(f(x)) with
+  multiplier 0.16 while the fixed point's is 1.44, one, two, four and three branches where they should be, the
+  twins within 0.01 for forty generations, λ negative on the cascade and in the window and near ln 2 at r = 4.
+- **What a lesson describes, its simulation loads.** `logistic-lessons.test.ts` checks that every simulation and
+  experiment names the r, the x₀ and B's distance its button loads, and that the descriptions in words hold: the
+  staircase and the alternating spiral, the order in which r = 3.5 visits its four values, the twins unrelated ten
+  generations after they first part, the two orbits at r = 3.835 ending on the same 3-cycle one generation out of
+  step, and r = 3.828, just below the window, repeating three values for dozens of generations before breaking
+  away. (r = 3.82, first drafted, barely lingers; the experiment uses 3.828.)
+- **Its laboratory equation** is xₙ₊₁ = r xₙ (1 − xₙ), with A: x₀ and B: x₀ + 10^k, and r, x₀ and k marked
+  (ADR-039).
+
+**Consequences.**
+- *Chaos theory* has two units, and *Maps and routes to chaos* its first. Mathematics and physics are unchanged.
+- Pro gains a unit; the free path is unchanged.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

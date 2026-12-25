@@ -230,6 +230,32 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/riemann-sums/06-synthesis.es.mdx"),
     },
   },
+  "logistic-map": {
+    model: {
+      en: () => import("../../../../../content/learn/logistic-map/01-model.en.mdx"),
+      es: () => import("../../../../../content/learn/logistic-map/01-model.es.mdx"),
+    },
+    fixed: {
+      en: () => import("../../../../../content/learn/logistic-map/02-fixed.en.mdx"),
+      es: () => import("../../../../../content/learn/logistic-map/02-fixed.es.mdx"),
+    },
+    doubling: {
+      en: () => import("../../../../../content/learn/logistic-map/03-doubling.en.mdx"),
+      es: () => import("../../../../../content/learn/logistic-map/03-doubling.es.mdx"),
+    },
+    chaos: {
+      en: () => import("../../../../../content/learn/logistic-map/04-chaos.en.mdx"),
+      es: () => import("../../../../../content/learn/logistic-map/04-chaos.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/logistic-map/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/logistic-map/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/logistic-map/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/logistic-map/06-synthesis.es.mdx"),
+    },
+  },
   sir: {
     model: {
       en: () => import("../../../../../content/learn/sir/01-model.en.mdx"),

@@ -236,6 +236,73 @@
         "exactNote": "relative, over the whole run"
       }
     },
+    "logistic-map": {
+      "title": "The logistic map",
+      "describe": "The logistic map xₙ₊₁ = r xₙ (1 − xₙ) with r = {r}, iterated for {frames} generations from x₀ = {x0} and from a second start {separation} away. {regime, select, extinct {With r at most 1 the population dies out: xₙ falls to 0.} fixed {The orbit settles on the fixed point 1 − 1/r = {fixed}.} cycle {The orbit settles on a cycle of period {period}.} chaos {The orbit never settles: it is chaotic, with Lyapunov exponent λ = {lyapunov}.} other {The orbit settles very slowly, because r is next to a bifurcation.}} {split, select, yes {The two starts first differ by 0.1 at generation {apart}.} other {At the end the two starts are {gap} apart.}} The top plot is the cobweb of start A, the middle one xₙ against n for both starts, and the bottom one the bifurcation diagram, with r marked.",
+      "params": {
+        "r": "r, the growth rate",
+        "separation": "k: start B is 10ᵏ from start A"
+      },
+      "initial": {
+        "x0": "x₀, start A"
+      },
+      "canvas": {
+        "startA": "start A",
+        "startB": "start B (A + δ)"
+      },
+      "presets": {
+        "growth": "Steady growth (r = 1.8)",
+        "settle": "Settles from both sides (r = 2.8)",
+        "two": "Period 2 (r = 3.2)",
+        "four": "Period 4 (r = 3.5)",
+        "chaos": "Chaos (r = 3.7)",
+        "three": "The period-3 window (r = 3.835)",
+        "full": "Full chaos (r = 4)",
+        "extinction": "Extinction (r = 0.8)"
+      },
+      "layers": {
+        "twin": "Start B",
+        "fixed": "Fixed points"
+      },
+      "clock": "n, the generation on show",
+      "readout": {
+        "title": "Results: the theory beside the simulation",
+        "stable": "stable",
+        "unstable": "unstable",
+        "neutral": "neutral (|f′| = 1)",
+        "and": "and",
+        "origin": "Fixed point 0",
+        "originNote": "f′(0) = r = {m}",
+        "fixed": "Fixed point 1 − 1/r",
+        "fixedNote": "f′ = 2 − r = {m}: {verdict}{side, select, alternate {, approached from alternate sides} one {, approached from one side} other {}}",
+        "fixedNone": "not in [0, 1]: it needs r > 1",
+        "cycle2": "Period-2 orbit",
+        "cycle2Note": "multiplier 4 + 2r − r² = {m}: {verdict}",
+        "cycle2None": "none: it needs r > 3",
+        "cascade": "Place in the cascade",
+        "cascadeBelow": "before the first doubling: a fixed point attracts",
+        "cascadeBetween": "period {period} expected, between {lo} and {hi}",
+        "cascadeNear": "period {period} or more: the doublings crowd together here",
+        "cascadePast": "past the cascade: chaos, broken by windows of periodic orbits",
+        "cascadeWindow": "inside the period-3 window, which opens at 1 + √8 ≈ {onset}",
+        "settles": "The orbit settles on",
+        "settleFixed": "a fixed point",
+        "settleFixedNote": "x* = {x}",
+        "settlePeriod": "period {period}",
+        "settlePeriodNote": "{points}",
+        "settleNone": "no period up to {max}",
+        "settleChaos": "and λ > 0: chaos",
+        "settleSlow": "and λ ≤ 0: next to a bifurcation, where the orbit settles very slowly",
+        "lyapunov": "Lyapunov exponent λ",
+        "lyapunovNegative": "averaged over {n} generations: λ < 0, nearby starts come together",
+        "lyapunovPositive": "averaged over {n} generations: λ > 0, nearby starts separate, by e^λ = {factor} a generation on average",
+        "lyapunovSuper": "the orbit passes through x = 1/2, where f′ = 0",
+        "start": "Starting separation |δ₀|",
+        "apart": "B differs from A by 0.1 at",
+        "apartNever": "not within the {frames} generations shown",
+        "apartPredicted": "ln(0.1/|δ₀|)/λ predicts n ≈ {n}"
+      }
+    },
     "lorenz": {
       "title": "Lorenz attractor",
       "describe": "The Lorenz system with σ = {sigma}, ρ = {rho} and β = {beta}, started at ({x0}, {y0}, {z0}) and at a second point {separation} away along x. {regime, select, origin {With ρ at most 1 the origin is the only equilibrium, and every trajectory decays to it.} settle {The equilibria C+ and C− are stable: trajectories that come near them are drawn in.} other {All three equilibria are unstable: none of them draws in the trajectories around it.}} At t = {duration} the two trajectories are {final} apart{grew, select, yes {: the tiny difference has grown.} other {: the difference has shrunk.}}",

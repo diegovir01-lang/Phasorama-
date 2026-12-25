@@ -1,0 +1,101 @@
+{/* The logistic map, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Past the cascade">
+
+Beyond $r_\infty \approx$ <Value of="rInf" />, for most $r$, the orbit never settles on a cycle. At $r = 3.7$ it wanders over a band of values without ever repeating, and the bifurcation diagram fills in above that $r$. Nothing about the map has changed: each generation is still computed exactly from the one before. What has changed is how the map treats two starts that are almost the same.
+
+<Figure id="logistic-twins" caption="Two orbits of r = 3.7 for 80 generations, from x₀ = 0.2 in blue and from x₀ = 0.2 + 10⁻⁹ in orange. For more than forty generations the two cannot be told apart and the orange orbit hides under the blue one. Then they part: by a little at first, and from about the sixtieth generation as two unrelated orbits." />
+
+<KnowledgeCheck id="logistic-random-which" />
+
+</ConceptSection>
+
+<ConceptSection title="How fast nearby starts separate">
+
+Two starts $\delta_0$ apart are about $|f'(x_0)|\,\delta_0$ apart one generation later, by the tangent-line approximation of lesson 2. Every generation multiplies the separation by its own factor, so after $n$ generations
+
+$$
+|\delta_n| \approx |f'(x_0)|\,|f'(x_1)| \cdots |f'(x_{n-1})|\;|\delta_0| .
+$$
+
+Near a fixed point the factors were all the same. Along a wandering orbit they differ, some above 1 and some below, and what counts is their geometric mean, whose logarithm is an average.
+
+<Definition term="Lyapunov exponent">
+
+The **Lyapunov exponent** of the orbit of $x_0$ is the average logarithm of the stretching:
+
+$$
+\lambda = \lim_{n \to \infty} \frac{1}{n} \sum_{k=0}^{n-1} \ln |f'(x_k)| ,
+$$
+
+so that $|\delta_n| \approx e^{\lambda n}\,|\delta_0|$ while the separation stays small. If $\lambda < 0$, nearby starts come together; if $\lambda > 0$, they separate exponentially, and the orbit is **chaotic**.
+
+</Definition>
+
+<WorkedExample title="Exactly ln 2 at r = 4">
+
+1. Write $x = \sin^2\theta$. Then $4x(1 - x) = 4 \sin^2\theta \cos^2\theta = \sin^2 2\theta$: at $r = 4$ the map doubles the angle, $\theta_{n+1} = 2\,\theta_n$.
+2. Two starts whose angles differ by a small $\Delta\theta$ differ by $2^n\,\Delta\theta$ after $n$ generations. On average the separation doubles every generation, and $\lambda = \ln 2 =$ <Value of="ln2" />.
+3. The simulation averages $\ln |f'(x_k)|$ over <Value of="lyapunovN" /> generations and gets <Value of="lambda4" />.
+
+</WorkedExample>
+
+On a cycle of period $p$ the orbit repeats, and the average is over one round: $\lambda = \frac{1}{p} \ln |\text{multiplier}|$. At $r = 2.8$ the fixed point's multiplier is $-0.8$, so $\lambda = \ln 0.8 =$ <Value of="lambda28" />: every attracting cycle has $\lambda < 0$.
+
+<KnowledgeCheck id="logistic-lyapunov-check" />
+
+</ConceptSection>
+
+<ConceptSection title="How long a prediction lasts">
+
+If a measurement fixes the start only to within $\delta_0$, a prediction is useless once $|\delta_n|$ is as large as the population's swings, say 0.1. Setting $e^{\lambda n}\,\delta_0 = 0.1$ gives the number of generations a prediction lasts:
+
+$$
+n \approx \frac{1}{\lambda}\,\ln \frac{0.1}{\delta_0} .
+$$
+
+At $r = 3.7$ the simulation measures $\lambda =$ <Value of="lambda37" />, so starts $10^{-9}$ apart should part after about <Value of="chaosPredicted9" /> generations; they first differ by 0.1 at generation <Value of="chaosApart9" />. From $10^{-12}$ apart, a start known a thousand times better, the formula gives <Value of="chaosPredicted12" /> and the run <Value of="chaosApart12" />: a thousandfold gain in precision buys only about $\ln 1000 / \lambda \approx$ <Value of="chaosExtra" /> generations, because precision enters through its logarithm. The formula uses the average stretching; over a few dozen generations the actual stretching can run ahead of it or fall behind, which is why the two numbers differ by a few generations.
+
+<KnowledgeCheck id="logistic-horizon-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Windows of order">
+
+Chaos past $r_\infty$ is not the whole story. The bifurcation diagram of lesson 3 has white gaps in its bands, and inside each one the orbit settles on a cycle again. The widest opens at $r = 1 + \sqrt 8 =$ <Value of="onset3" />, where a cycle of period 3 appears all at once: $f^3$ touches the diagonal and then crosses it, creating one attracting cycle of period 3 and one repelling. Inside the window the cycle doubles to periods 6, 12, 24 and on, by the same ratio $\delta$, and chaos returns. In 1975 Tien-Yien Li and James Yorke proved that a map of an interval with a cycle of period 3 has cycles of every period, and titled their paper *Period three implies chaos*.
+
+<Figure id="logistic-lyapunov" caption="The Lyapunov exponent λ against r from 2.5 to 4, each point averaged over 4000 generations of a settled orbit. Below r∞ it is negative and climbs to 0 at every period doubling, where a cycle's multiplier reaches −1. Past r∞ it is mostly positive, rising to ln 2 at r = 4, but it drops below 0 in every window of order; the widest, from 1 + √8, is marked." />
+
+<KnowledgeCheck id="logistic-window-truefalse" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+Start B begins $10^k$ above start A, and the top right corner of the simulation gives their gap $|\delta|$ at the generation on show.
+
+<Simulation preset="chaos" />
+
+In <Preset name="chaos" />, $r = 3.7$ from $x_0 = 0.2$, with B $10^{-9}$ above A: for some forty generations the orange orbit hides under the blue one; they first differ by 0.1 at generation <Value of="chaosApart9" />, and about ten generations later they are unrelated. The line on the bifurcation diagram crosses a band.
+
+<Simulation preset="full" />
+
+In <Preset name="full" />, $r = 4$ from $x_0 = 0.2$, with B $10^{-9}$ above A: the band covers all of $[0, 1]$, and the starts first differ by 0.1 at generation <Value of="fullApart9" />, against <Value of="fullPredicted9" /> predicted.
+
+<KnowledgeCheck id="logistic-three-predict" />
+
+<Simulation preset="three" />
+
+In <Preset name="three" />, $r = 3.835$ from $x_0 = 0.2$, inside the window: the orbit settles on three values, <Value of="three1" />, <Value of="three2" /> and <Value of="three3" />, and its exponent is negative, <Value of="lambda3835" />.
+
+</ConceptSection>
+
+<Summary>
+
+- Past $r_\infty$, for most $r$, the orbit never repeats. Each generation still follows exactly from the one before: chaos is not randomness.
+- Two nearby starts separate like $e^{\lambda n}$, where the Lyapunov exponent $\lambda$ is the average of $\ln |f'(x_k)|$ along the orbit. $\lambda < 0$ on an attracting cycle; $\lambda > 0$ means chaos.
+- At $r = 4$ the map doubles an angle, and $\lambda = \ln 2$ exactly.
+- A start known to within $\delta_0$ is predictable for about $\ln(0.1/\delta_0)/\lambda$ generations: each thousandfold gain in precision adds only $\ln 1000/\lambda$.
+- Windows of order interrupt the chaos; the widest, a cycle of period 3, opens at $r = 1 + \sqrt 8$.
+
+</Summary>

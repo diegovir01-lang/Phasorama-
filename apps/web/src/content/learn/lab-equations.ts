@@ -36,6 +36,11 @@ export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
     params: { a: "a", b: "b", c: "c", d: "d" },
     initial: { x0: "x_0", y0: "y_0" },
   },
+  "logistic-map": {
+    tex: String.raw`\begin{gathered} x_{n+1} = \p{r}\, x_n\,(1 - x_n) \\ \text{A}: \p{x_0}, \qquad \text{B}: \p{x_0} + 10^{\p{k}} \end{gathered}`,
+    params: { r: "r", separation: "k" },
+    initial: { x0: "x_0" },
+  },
   "linear-plane": {
     tex: String.raw`\begin{gathered} \begin{pmatrix} \dot x \\ \dot y \end{pmatrix} = \begin{pmatrix} \p{a} & \p{b} \\ \p{c} & \p{d} \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} \\ (x(0),\ y(0)) = (\p{x_0},\ \p{y_0}) \end{gathered}`,
     params: { a: "a", b: "b", c: "c", d: "d" },

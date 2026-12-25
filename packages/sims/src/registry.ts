@@ -2,6 +2,7 @@ import type { AnySimModule } from "@phasorama/sim-core";
 import { drivenOscillator } from "./driven-oscillator";
 import { linearMaps } from "./linear-maps";
 import { linearPlane } from "./linear-plane";
+import { logisticMap } from "./logistic-map";
 import { lorenz } from "./lorenz";
 import { lotkaVolterra } from "./lotka-volterra";
 import { pendulum } from "./pendulum";
@@ -18,6 +19,7 @@ export const registry = {
   "driven-oscillator": drivenOscillator,
   "linear-maps": linearMaps,
   "linear-plane": linearPlane,
+  "logistic-map": logisticMap,
   lorenz,
   "lotka-volterra": lotkaVolterra,
   pendulum,
