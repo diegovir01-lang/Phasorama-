@@ -1,0 +1,117 @@
+{/* Orbits and Kepler's laws, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Fast near the star, slow far from it">
+
+A comet on a long ellipse makes the second law plain. It passes close to the Sun, then swings out far beyond the planets and comes back, and the simulation shades the sector its line from the Sun sweeps in each stretch of equal time.
+
+<KnowledgeCheck id="orbit-areas-predict" />
+
+<Simulation preset="comet" />
+
+In <Preset name="comet" />, the comet starts at its perihelion, $(0.3, 0)$, at 15.8 AU/yr straight across. Its ellipse has $e =$ <Value of="cometE" /> and reaches out to <Value of="cometQ" /> AU, beyond Jupiter's orbit, and one turn takes <Value of="cometPeriod" /> years. The shaded sectors each cover <Value of="cometSpan" /> years of the motion.
+
+Near the Sun the comet rushes through a long, thin sector; far away it crawls through a short, wide one. The results table measures the area of every sector on the path the comet actually followed: all of them are <Value of="cometAreaMin" /> AU², to the last digit shown.
+
+Kepler's **second law** says that the line from the Sun to a planet sweeps equal areas in equal times. Kepler found it in the observations of Mars before he knew the orbit was an ellipse. Newton's law explains it, and the explanation needs only that the force points at the Sun.
+
+</ConceptSection>
+
+<ConceptSection title="Why the areas are equal">
+
+<MathematicalDerivation title="The rate at which area is swept">
+
+<Steps>
+
+<Step n={1} title="A thin triangle" figure="orbit-sweep">
+
+In a short time $dt$ the planet moves from $\mathbf r$ to $\mathbf r + \mathbf v\,dt$, and the line from the star sweeps, to first order, the thin triangle with sides $\mathbf r$ and $\mathbf v\,dt$, whose area is half the cross product of those two sides:
+
+$$
+dA = \tfrac12\,\big|x\,v_y - y\,v_x\big|\,dt .
+$$
+
+So the line sweeps area at the rate $dA/dt = \tfrac12 |L|$, with $L = x\,v_y - y\,v_x$, the planet's **angular momentum** per unit mass.
+
+</Step>
+
+<Step n={2} title="How fast L changes">
+
+Differentiate $L$ with the product rule, using $\dot x = v_x$, $\dot y = v_y$ and the accelerations $a_x = \dot v_x$, $a_y = \dot v_y$:
+
+$$
+\begin{aligned}
+\dot L &= v_x v_y + x\,a_y - v_y v_x - y\,a_x \\
+&= x\,a_y - y\,a_x .
+\end{aligned}
+$$
+
+</Step>
+
+<Step n={3} title="A force toward the star">
+
+Gravity gives $\mathbf a = -k\,\mathbf r$ with $k = GM/r^3$, that is $a_x = -kx$ and $a_y = -ky$, so that:
+
+$$
+\dot L = x\,(-ky) - y\,(-kx) = 0 .
+$$
+
+The angular momentum never changes, and neither does the rate $dA/dt = |L|/2$: equal areas in equal times.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+Step 3 used only that the acceleration points along $-\mathbf r$, never what $k$ is. The second law holds for any force toward a fixed center, whatever its dependence on the distance; the inverse square matters for the shape of the orbit and for its period, not for the areas. In every orbit of the simulation, $L$ is fixed by the start: $L = x_0\,v_0$ for a start $(x_0, 0)$ with velocity $(u_0, v_0)$.
+
+<KnowledgeCheck id="orbit-central-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Speeds at perihelion and aphelion">
+
+At the perihelion and at the aphelion the planet moves at right angles to the line from the star: it is at its nearest or farthest, neither approaching nor receding. There the cross product is just distance times speed, and the constant angular momentum ties the two speeds together:
+
+$$
+|L| = q\,v_q = Q\,v_Q , \qquad \frac{v_q}{v_Q} = \frac{Q}{q} .
+$$
+
+The speed is inversely proportional to the distance at these two points, and only at these two: everywhere else, part of the velocity points toward or away from the star and does not sweep area.
+
+<WorkedExample title="The comet's speed at aphelion">
+
+The comet starts at its perihelion, $q = 0.3$ AU, at $v_q = 15.8$ AU/yr.
+
+1. Its angular momentum: $L = q\,v_q =$ <Value of="cometL" /> AU²/yr.
+2. Its aphelion is $Q =$ <Value of="cometQ" /> AU, so its speed there is $v_Q = L/Q =$ <Value of="cometSlow" /> AU/yr.
+3. The ratio of the two speeds is $Q/q =$ <Value of="cometRatio" />.
+
+In kilometers per second, the comet passes the Sun at <Value of="cometFastKms" /> km/s and crawls around its aphelion at <Value of="cometSlowKms" /> km/s.
+
+</WorkedExample>
+
+<KnowledgeCheck id="orbit-aphelion-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The areas in the simulation">
+
+Every shaded sector spans the same number of frames, a time $\Delta t$, so the second law predicts the same area $|L|\,\Delta t/2$ for each. The sectors alternate in shade, and as many are kept as fit in one turn without overlapping. The results table measures each sector's area on the path itself, adding up thin triangles along the curve between frames, so it tests the law rather than assuming it.
+
+<Simulation preset="areas" />
+
+In <Preset name="areas" />, the planet starts at $(0.5, 0)$, at 11 AU/yr straight across, so $L =$ <Value of="areasL" /> AU²/yr and the area grows at <Value of="areasAreal" /> AU² per year. Each sector lasts <Value of="areasSpan" /> years, and the law predicts <Value of="areasSector" /> AU²; the table measures the smallest and the largest sector at <Value of="areasAreaMin" /> and <Value of="areasAreaMax" />.
+
+In one full turn the line sweeps the whole ellipse, of area $\pi a b$. Dividing it by the constant rate gives the period, $T = 2\pi a b/|L|$: here <Value of="areasEllipseArea" /> AU² over <Value of="areasAreal" /> AU² per year, <Value of="areasPeriod" /> years. Lesson 4 turns this into Kepler's third law.
+
+</ConceptSection>
+
+<Summary>
+
+- Kepler's second law: the line from the star to the planet sweeps equal areas in equal times.
+- The area grows at the rate $dA/dt = |L|/2$, with $L = x v_y - y v_x$ the angular momentum per unit mass. A force toward a fixed center keeps $L$ constant, whatever its strength, so the law holds for any such force.
+- At the perihelion and the aphelion the velocity is perpendicular to the radius, so $q\,v_q = Q\,v_Q = |L|$: the speed there is inversely proportional to the distance.
+- A full turn sweeps the area $\pi a b$ of the ellipse, so the period is $T = 2\pi a b/|L|$.
+
+</Summary>

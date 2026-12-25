@@ -25,13 +25,14 @@ export const CATALOG: readonly DisciplineDef[] = [
           es: "Movimiento, fuerzas, energía y oscilaciones: la física de todo lo que se mueve despacio comparado con la luz.",
         },
         intro: {
-          en: "Classical mechanics starts with describing motion, explains it with Newton's laws, and finds in energy a shortcut that works where forces get complicated. Its oscillations module is open now: it follows a single system, the pendulum, from the definition of a period to the exact solution.",
-          es: "La mecánica clásica empieza por describir el movimiento, lo explica con las leyes de Newton y encuentra en la energía un atajo que funciona donde las fuerzas se complican. Su módulo de oscilaciones ya está abierto: sigue un solo sistema, el péndulo, desde la definición de período hasta la solución exacta.",
+          en: "Classical mechanics starts with describing motion, explains it with Newton's laws, and finds in energy a shortcut that works where forces get complicated. Two of its modules are open now: oscillations follows a single system, the pendulum, from the definition of a period to the exact solution, and gravitation derives Kepler's three laws of planetary motion from Newton's law of gravitation.",
+          es: "La mecánica clásica empieza por describir el movimiento, lo explica con las leyes de Newton y encuentra en la energía un atajo que funciona donde las fuerzas se complican. Dos de sus módulos ya están abiertos: el de oscilaciones sigue un solo sistema, el péndulo, desde la definición de período hasta la solución exacta, y el de gravitación deduce las tres leyes de Kepler del movimiento planetario a partir de la ley de gravitación de Newton.",
         },
         objectives: [
           { en: "Describe motion with position, velocity and acceleration, as numbers and as graphs.", es: "Describir el movimiento con posición, velocidad y aceleración, como números y como gráficas." },
           { en: "Explain motion from forces with Newton's laws, and from energy where that is simpler.", es: "Explicar el movimiento a partir de las fuerzas con las leyes de Newton, y de la energía cuando es más sencillo." },
           { en: "Model oscillations, and know when a linear model is good enough.", es: "Modelar oscilaciones y saber cuándo basta un modelo lineal." },
+          { en: "Derive the orbits of planets, comets and satellites from Newton's law of gravitation.", es: "Deducir las órbitas de planetas, cometas y satélites a partir de la ley de gravitación de Newton." },
         ],
         prerequisites: [
           { en: "Algebra and basic trigonometry.", es: "Álgebra y trigonometría básica." },
@@ -85,7 +86,7 @@ export const CATALOG: readonly DisciplineDef[] = [
             summary: { en: "One law for an apple and for the Moon.", es: "Una sola ley para una manzana y para la Luna." },
             units: [
               { id: "universal-gravitation", title: { en: "Universal gravitation", es: "Gravitación universal" }, status: "planned" },
-              { id: "orbits", title: { en: "Orbits and Kepler's laws", es: "Órbitas y leyes de Kepler" }, status: "planned" },
+              { unit: "orbits-and-keplers-laws" },
             ],
           },
         ],

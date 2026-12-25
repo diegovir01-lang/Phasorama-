@@ -1,0 +1,83 @@
+{/* Órbitas y leyes de Kepler, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Más rápido o más lento que una circunferencia">
+
+Haz partir un planeta a una distancia $r_0$ de la estrella, moviéndose justo de través, a la rapidez $v_0 = f\,v_c$: una fracción $f$ de la rapidez circular. Con $f = 1$ la órbita es la circunferencia de la lección 1. Cualquier otra rapidez rompe el balance entre la atracción y la aceleración centrípeta $v_0^2/r_0$ que necesitaría la circunferencia.
+
+Si $f > 1$, la atracción es demasiado débil para mantener al planeta en la circunferencia, y este se desvía hacia afuera. Al alejarse de la estrella se frena, como se frena una pelota lanzada hacia arriba, hasta que la atracción gana, el planeta da la vuelta y vuelve a caer. El inicio es el punto más cercano de la órbita, el **perihelio**, y la vuelta es el más lejano, el **afelio**. Si $f < 1$, la atracción es demasiado fuerte y el planeta cae hacia adentro, acelerando mientras cae: ahora el inicio es el afelio, y el perihelio queda al otro lado de la estrella.
+
+<Figure id="orbit-family" caption="Órbitas desde un mismo inicio, a 1 UA del Sol y justo de través, a 0,7, 0,85, 1, 1,1 y 1,2 veces la rapidez circular. Más rápido que el circular, el inicio es el punto más cercano y la órbita se extiende hacia afuera; más lento, el inicio es el punto más lejano y la órbita se mete hacia adentro. A √2 veces la rapidez circular, en línea discontinua, la órbita nunca se cierra." />
+
+Cada órbita cerrada de la figura es una elipse, con la estrella fuera de su centro. Solo más allá de $f = \sqrt 2$ el planeta escapa para siempre, como muestra la lección 4.
+
+<KnowledgeCheck id="orbit-slow-predict" />
+
+</ConceptSection>
+
+<ConceptSection title="La elipse">
+
+<Definition term="Elipse">
+
+Una **elipse** es el conjunto de puntos cuyas distancias a dos puntos fijos, los **focos**, suman siempre la misma longitud $2a$. El diámetro más largo, que pasa por ambos focos, mide $2a$, y $a$ es el **semieje mayor**. Si los focos están a una distancia $c$ del centro, la **excentricidad** es $e = c/a$, entre 0 para una circunferencia y casi 1 para una elipse larga y delgada, y el **semieje menor** es $b = a\sqrt{1 - e^2}$.
+
+</Definition>
+
+La **primera ley** de Kepler dice que cada planeta se mueve en una elipse con el Sol en uno de sus focos. El otro foco es un punto vacío del espacio. Medidos desde el Sol, los puntos más cercano y más lejano de la elipse están sobre su eje largo, a
+
+$$
+q = a\,(1 - e) , \qquad Q = a\,(1 + e) .
+$$
+
+Sumándolos y restándolos se recupera la elipse a partir de sus dos distancias extremas: $a = (q + Q)/2$ y $e = (Q - q)/(Q + q)$.
+
+<Figure id="orbit-ellipse" caption="La elipse del preajuste «Una elipse», a escala: el Sol en el foco F, el foco vacío F′, el semieje mayor a y el semieje menor b, la distancia c = ea del centro a cada foco, la distancia del perihelio q y la del afelio Q, y p, la distancia del Sol a la elipse en dirección perpendicular al eje largo." />
+
+Con el ángulo $\theta$ medido en el Sol desde la dirección del perihelio, la distancia al planeta es
+
+$$
+r(\theta) = \frac{p}{1 + e\cos\theta} , \qquad p = a\,(1 - e^2) .
+$$
+
+En $\theta = 0$ esto vale $q$, en $\theta = 180°$ vale $Q$ y en $\theta = 90°$ vale $p$. Esta es la curva que la simulación dibuja en línea discontinua antes de que llegue el planeta.
+
+<WorkedExample title="La elipse desde 1 UA a 7,5 UA por año">
+
+En el preajuste <Preset name="ellipse" />, el planeta parte a 1 UA del Sol a 7,5 UA/año, más rápido que el circular, así que el inicio es el perihelio: $q = 1$. La teoría da $e =$ <Value of="ellipseE" />, como informa la tabla de resultados.
+
+1. El afelio: $Q = q\,(1 + e)/(1 - e) =$ <Value of="ellipseQ" /> UA.
+2. El semieje mayor: $a = (q + Q)/2 =$ <Value of="ellipseA" /> UA.
+3. El semieje menor: $b = a\sqrt{1 - e^2} =$ <Value of="ellipseB" /> UA.
+4. La distancia del Sol a la elipse en perpendicular: $p = a\,(1 - e^2) =$ <Value of="ellipseP" /> UA.
+
+La elipse es más larga que ancha, pero menos de lo que uno supondría: $b/a =$ <Value of="ellipseAspect" /> aun con $e$ por encima de 0,4.
+
+</WorkedExample>
+
+<KnowledgeCheck id="orbit-ecc-check" />
+
+Para un inicio justo de través, la lección 4 deduce una regla corta: $e = |f^2 - 1|$. Aquí $f =$ <Value of="ellipseRatio" />, y $f^2 - 1$ es en efecto <Value of="ellipseE" />.
+
+</ConceptSection>
+
+<ConceptSection title="Elipses giradas">
+
+Un inicio que no es ni justo de través ni justo hacia afuera no es ni el perihelio ni el afelio. La órbita sigue siendo una elipse con la estrella en un foco, pero su eje largo apunta a otra parte, a un ángulo $\omega$, y la ecuación polar pasa a ser $r = p/[1 + e\cos(\theta - \omega)]$. La simulación encuentra $\omega$ a partir del inicio, y la tabla de resultados da $q$ y $Q$ junto a las distancias mínima y máxima medidas en la corrida.
+
+<Simulation preset="oblique" />
+
+En <Preset name="oblique" />, el planeta parte de $(1;\ 0)$ con velocidad $(3;\ 6)$ UA/año: 3 UA/año alejándose de la estrella y 6 UA/año de través. Ya se está alejando, así que ya pasó por su perihelio: la elipse tiene $e =$ <Value of="obliqueE" />, su perihelio a <Value of="obliqueQ" /> UA de la estrella, <Value of="obliqueAngle" />° en sentido horario desde el inicio, y su afelio a <Value of="obliqueFar" /> UA del otro lado. Una vuelta tarda <Value of="obliquePeriod" /> años.
+
+Los planetas reales tienen excentricidades pequeñas. La de la Tierra es de unos 0,017, así que su distancia al Sol varía cerca de un 3 % a lo largo del año, y su órbita dibujada a escala no se distingue de una circunferencia. La de Marte, de unos 0,093, es una de las mayores entre los planetas, y por eso fue Marte el que le dejó ver la elipse a Kepler. Los cometas son otra historia: el cometa Halley tiene una excentricidad de unos 0,967.
+
+<KnowledgeCheck id="orbit-seasons-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Un inicio justo de través a la rapidez circular da una circunferencia. Más rápido, el inicio es el perihelio, el punto más cercano; más lento, es el afelio, el más lejano.
+- Una elipse tiene semieje mayor $a$ y excentricidad $e$; desde la estrella en uno de sus focos, sus distancias mínima y máxima son $q = a(1 - e)$ y $Q = a(1 + e)$.
+- La primera ley de Kepler: un planeta se mueve en una elipse con la estrella en uno de sus focos, $r = p/[1 + e\cos(\theta - \omega)]$ con $p = a(1 - e^2)$.
+- Para un inicio justo de través a $f$ veces la rapidez circular, $e = |f^2 - 1|$. Un inicio con cualquier otro ángulo gira la elipse, pero sigue siendo una elipse con la estrella en un foco.
+
+</Summary>

@@ -5,6 +5,7 @@ import { LinearCoverDrawing } from "./linear";
 import { LorenzCoverDrawing } from "./lorenz";
 import { LvCoverDrawing } from "./lv";
 import { MapsCoverDrawing } from "./maps";
+import { OrbitCoverDrawing } from "./orbit";
 import { ResonanceCoverDrawing } from "./resonance";
 import { LogisticCoverDrawing } from "./logistic";
 import { RiemannCoverDrawing } from "./riemann";
@@ -72,6 +73,10 @@ const TEXT = {
       label: "The plane of a ball in a double well with friction, position across and velocity up. Two filled dots, the bottoms of the two valleys, sit left and right of a half-filled dot at the center, the top of the hump between them. Solid orange curves come into the center from the upper left and the lower right and wind outward around the valleys; dashed orange curves leave the center toward each valley. Blue trajectories start near the edges, swing across, and spiral into one valley or the other.",
       caption: "Every start of a ball in a double well ends in one of two valleys, and the orange curves through the hump decide which. By the end of the unit you can find the resting states, say from two numbers how each attracts or repels, tell when that verdict can be trusted, and draw the border between the valleys.",
     },
+    "orbits-and-keplers-laws": {
+      label: "A long, thin blue ellipse, a comet's orbit, stretching far to the left of an orange Sun near its right end, with the gray circles of Venus, the Earth and Mars around the Sun. Twelve wedges from the Sun to the comet's path, shaded alternately dark and light, split the orbit into twelve equal times: near the Sun they are long, thin slivers; far away they are short and wide.",
+      caption: "A comet through the inner planets, its orbit cut into twelve wedges of equal time: thin and fast near the Sun, wide and slow far away, all of the same area. By the end of the unit you can say why the orbit is an ellipse, why the areas are equal, how long the comet takes to come back, and how fast it would need to go to never return.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -124,6 +129,10 @@ const TEXT = {
     "equilibria-and-linearization": {
       label: "El plano de una bola en un pozo doble con fricción, la posición en horizontal y la velocidad en vertical. Dos puntos llenos, los fondos de los dos valles, a izquierda y derecha de un punto medio lleno en el centro, la cima de la loma entre ellos. Curvas naranjas continuas llegan al centro desde arriba a la izquierda y desde abajo a la derecha y se enrollan hacia fuera alrededor de los valles; curvas naranjas a trazos salen del centro hacia cada valle. Trayectorias azules parten cerca de los bordes, cruzan el plano y entran en espiral a un valle o al otro.",
       caption: "Todo inicio de una bola en un pozo doble termina en uno de dos valles, y las curvas naranjas que pasan por la loma deciden cuál. Al final de la unidad sabrás encontrar los estados de reposo, decir con dos números cómo atrae o repele cada uno, saber cuándo se puede confiar en ese veredicto y dibujar la frontera entre los valles.",
+    },
+    "orbits-and-keplers-laws": {
+      label: "Una elipse azul larga y delgada, la órbita de un cometa, que se extiende lejos a la izquierda de un Sol naranja cerca de su extremo derecho, con las circunferencias grises de Venus, la Tierra y Marte alrededor del Sol. Doce cuñas del Sol al camino del cometa, sombreadas alternando oscuro y claro, dividen la órbita en doce tiempos iguales: cerca del Sol son astillas largas y delgadas; lejos son cortas y anchas.",
+      caption: "Un cometa entre los planetas interiores, con su órbita cortada en doce cuñas de tiempo igual: delgadas y rápidas cerca del Sol, anchas y lentas lejos, todas de la misma área. Al final de la unidad sabrás decir por qué la órbita es una elipse, por qué las áreas son iguales, cuánto tarda el cometa en volver y qué tan rápido tendría que ir para no regresar nunca.",
     },
   },
 } as const;
@@ -212,6 +221,11 @@ function WellCover({ locale }: { locale: Locale }) {
   return <WellCoverDrawing label={TEXT[locale]["equilibria-and-linearization"].label} />;
 }
 
+/** Orbits: a comet's ellipse through the inner planets, cut into sectors of equal time (the unit's colours). */
+function OrbitCover({ locale }: { locale: Locale }) {
+  return <OrbitCoverDrawing label={TEXT[locale]["orbits-and-keplers-laws"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -225,6 +239,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "riemann-sums": RiemannCover,
   "logistic-map": LogisticCover,
   "equilibria-and-linearization": WellCover,
+  "orbits-and-keplers-laws": OrbitCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

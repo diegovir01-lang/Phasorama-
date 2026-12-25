@@ -1,0 +1,995 @@
+# Orbits and Kepler's laws: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The masses, distances and speeds a question chooses are inputs, not results.
+
+# --- Lesson 1: falling around the Sun ---------------------------------------------------------------------
+
+- id: orbit-mass-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A pebble and a planet ten thousand times heavier are at the same distance from the Sun, with the same velocity.
+      Which one falls toward the Sun with the larger acceleration?
+    es: >-
+      Una piedrita y un planeta diez mil veces más pesado están a la misma distancia del Sol, con la misma velocidad.
+      ¿Cuál cae hacia el Sol con mayor aceleración?
+  options:
+    - text:
+        en: Neither; both have the same acceleration and follow the same path
+        es: Ninguno; los dos tienen la misma aceleración y siguen el mismo camino
+      correct: true
+      feedback:
+        en: >-
+          Right. The planet feels ten thousand times the force, but it has ten thousand times the mass to move:
+          $a = F/m = GM/r^2$, whatever $m$ is.
+        es: >-
+          Correcto. El planeta siente diez mil veces la fuerza, pero tiene diez mil veces la masa que mover:
+          $a = F/m = GM/r^2$, sea cual sea $m$.
+    - text:
+        en: The planet, because the Sun pulls on it with a larger force
+        es: El planeta, porque el Sol lo atrae con una fuerza mayor
+      feedback:
+        en: >-
+          The force is larger, ten thousand times, but so is the mass it has to accelerate. The two cancel in
+          $a = F/m$.
+        es: >-
+          La fuerza es mayor, diez mil veces, pero también lo es la masa que debe acelerar. Las dos se cancelan en
+          $a = F/m$.
+    - text:
+        en: The pebble, because it is lighter and easier to move
+        es: La piedrita, porque es más ligera y más fácil de mover
+      feedback:
+        en: >-
+          It is easier to move, but the Sun also pulls on it ten thousand times less. Lighter and pulled less, it
+          ends up with the same acceleration.
+        es: >-
+          Es más fácil de mover, pero el Sol también la atrae diez mil veces menos. Más ligera y atraída con menos
+          fuerza, termina con la misma aceleración.
+
+- id: orbit-speed-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A planet goes around the Sun ($M = 1$) on a circle of radius 4 AU. What is its speed, in AU per year?
+    es: >-
+      Un planeta da la vuelta al Sol ($M = 1$) en una circunferencia de radio 4 UA. ¿Cuál es su rapidez, en UA por
+      año?
+  answer: speedCheck
+  correct:
+    en: >-
+      Right. $v_c = 2\pi\sqrt{M/r} = 2\pi/\sqrt 4 = \pi$, about {{speedCheck}} AU/yr: half the Earth's speed.
+    es: >-
+      Correcto. $v_c = 2\pi\sqrt{M/r} = 2\pi/\sqrt 4 = \pi$, unas {{speedCheck}} UA/año: la mitad de la rapidez de la
+      Tierra.
+  mistakes:
+    - answer: speedCheckLinearMistake
+      feedback:
+        en: >-
+          That is $2\pi r$, the length of the circle, not the speed. The speed falls with the distance, as
+          $1/\sqrt r$.
+        es: >-
+          Eso es $2\pi r$, la longitud de la circunferencia, no la rapidez. La rapidez baja con la distancia, como
+          $1/\sqrt r$.
+    - answer: speedCheckInverseMistake
+      feedback:
+        en: >-
+          That divides by $r$ instead of by $\sqrt r$. From $v^2/r = GM/r^2$, $v^2 = GM/r$: the square root covers
+          the whole fraction.
+        es: >-
+          Eso divide entre $r$ en lugar de entre $\sqrt r$. De $v^2/r = GM/r^2$ sale $v^2 = GM/r$: la raíz cubre toda
+          la fracción.
+  hint:
+    en: Use $v_c = 2\pi\sqrt{M/r}$, with the distance in AU and the mass in Suns.
+    es: Usa $v_c = 2\pi\sqrt{M/r}$, con la distancia en UA y la masa en soles.
+  solution:
+    en: $v_c = 2\pi\sqrt{1/4} = 2\pi \times \tfrac12 = \pi \approx$ {{speedCheck}} AU/yr.
+    es: $v_c = 2\pi\sqrt{1/4} = 2\pi \times \tfrac12 = \pi \approx$ {{speedCheck}} UA/año.
+
+- id: orbit-period-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: How many years does the planet on the circle of radius 4 AU take to go once around the Sun?
+    es: ¿Cuántos años tarda el planeta en la circunferencia de radio 4 UA en dar una vuelta al Sol?
+  answer: periodCheck
+  correct:
+    en: >-
+      Right. $T = \sqrt{r^3/M} = \sqrt{64} =$ {{periodCheck}} years: a path four times as long at half the speed.
+    es: >-
+      Correcto. $T = \sqrt{r^3/M} = \sqrt{64} =$ {{periodCheck}} años: un camino cuatro veces más largo a la mitad de
+      la rapidez.
+  mistakes:
+    - answer: periodCheckSquareMistake
+      feedback:
+        en: >-
+          That is $r^2$. The square of the period is the cube of the radius, $T^2 = r^3$, so $T = r^{3/2}$.
+        es: >-
+          Eso es $r^2$. El cuadrado del periodo es el cubo del radio, $T^2 = r^3$, así que $T = r^{3/2}$.
+    - answer: periodCheckLinearMistake
+      feedback:
+        en: >-
+          That would be the period if the planet kept the Earth's speed. It moves at half of it, along a path four
+          times as long.
+        es: >-
+          Ese sería el periodo si el planeta conservara la rapidez de la Tierra. Se mueve a la mitad de ella, por un
+          camino cuatro veces más largo.
+  hint:
+    en: Divide the length of the circle by the speed, or use $T^2 = r^3/M$.
+    es: Divide la longitud de la circunferencia entre la rapidez, o usa $T^2 = r^3/M$.
+  solution:
+    en: $T = 2\pi r/v_c = 8\pi/\pi = 8$, or $T = \sqrt{4^3} = \sqrt{64} =$ {{periodCheck}} years.
+    es: $T = 2\pi r/v_c = 8\pi/\pi = 8$, o $T = \sqrt{4^3} = \sqrt{64} =$ {{periodCheck}} años.
+
+- id: orbit-faster-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The next simulation starts the planet at the Earth's place, straight across, but at 7.5 AU/yr instead of
+      $2\pi \approx 6.28$. What will it do?
+    es: >-
+      La siguiente simulación hace partir al planeta del lugar de la Tierra, justo de través, pero a 7,5 UA/año en
+      lugar de $2\pi \approx 6{,}28$. ¿Qué hará?
+  options:
+    - text:
+        en: Swing out farther from the star, turn and come back to where it started
+        es: Alejarse más de la estrella, dar la vuelta y regresar a donde empezó
+      correct: true
+      feedback:
+        en: >-
+          Right. The pull is too weak to hold it on the circle, so it drifts outward, slows as it climbs, and the pull
+          brings it back on a closed curve.
+        es: >-
+          Correcto. La atracción es demasiado débil para mantenerlo en la circunferencia, así que se desvía hacia
+          afuera, se frena al subir, y la atracción lo trae de vuelta por una curva cerrada.
+    - text:
+        en: Move on a bigger circle, at the higher speed
+        es: Moverse en una circunferencia más grande, a la rapidez mayor
+      feedback:
+        en: >-
+          A bigger circle would need a smaller speed, not a larger one: $v_c$ falls with the distance. And a start
+          that is not at the circular speed cannot be on a circle through that point.
+        es: >-
+          Una circunferencia más grande necesitaría una rapidez menor, no mayor: $v_c$ baja con la distancia. Y un
+          inicio que no está a la rapidez circular no puede estar en una circunferencia que pase por ese punto.
+    - text:
+        en: Fly off in a straight line and never come back
+        es: Salir disparado en línea recta y nunca regresar
+      feedback:
+        en: >-
+          The pull is still there, and 7.5 AU/yr is less than the escape speed of lesson 4, {{escapeSpeed}}: the planet
+          slows as it climbs and falls back.
+        es: >-
+          La atracción sigue ahí, y 7,5 UA/año es menos que la rapidez de escape de la lección 4, {{escapeSpeed}}: el planeta
+          se frena al subir y vuelve a caer.
+
+# --- Lesson 2: the first law ------------------------------------------------------------------------------
+
+- id: orbit-slow-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      A planet starts straight across at 0.85 times the circular speed. Where is the nearest point of its orbit to
+      the star?
+    es: >-
+      Un planeta parte justo de través a 0,85 veces la rapidez circular. ¿Dónde está el punto de su órbita más
+      cercano a la estrella?
+  options:
+    - text:
+        en: On the far side of the star, half a turn after the start
+        es: Del otro lado de la estrella, media vuelta después del inicio
+      correct: true
+      feedback:
+        en: >-
+          Right. Too slow for a circle, it falls inward from the start, which is its aphelion; the perihelion is at the
+          opposite end of the long axis.
+        es: >-
+          Correcto. Demasiado lento para una circunferencia, cae hacia adentro desde el inicio, que es su afelio; el
+          perihelio está en el extremo opuesto del eje largo.
+    - text:
+        en: At the start
+        es: En el inicio
+      feedback:
+        en: >-
+          That is the faster case. Slower than circular, the pull wins at the start and the planet comes closer
+          afterward: the start is the farthest point.
+        es: >-
+          Ese es el caso más rápido. Más lento que el circular, la atracción gana en el inicio y el planeta se acerca
+          después: el inicio es el punto más lejano.
+    - text:
+        en: Nowhere; it falls straight into the star
+        es: En ningún lugar; cae directo a la estrella
+      feedback:
+        en: >-
+          It has a velocity across, so it misses the star: it falls toward it and swings around, unless it is very
+          much slower than circular.
+        es: >-
+          Tiene velocidad de través, así que no le acierta a la estrella: cae hacia ella y la rodea, salvo que sea
+          muchísimo más lento que el circular.
+
+- id: orbit-ecc-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A comet's nearest distance to the Sun is $q = 1$ AU and its farthest is $Q = 3$ AU. What is the eccentricity of
+      its orbit?
+    es: >-
+      La distancia mínima de un cometa al Sol es $q = 1$ UA y la máxima es $Q = 3$ UA. ¿Cuál es la excentricidad de
+      su órbita?
+  answer: eccCheck
+  correct:
+    en: >-
+      Right. $e = (Q - q)/(Q + q) = 2/4 =$ {{eccCheck}}; the semi-major axis is $a = 2$ AU, and the Sun is 1 AU from
+      the center.
+    es: >-
+      Correcto. $e = (Q - q)/(Q + q) = 2/4 =$ {{eccCheck}}; el semieje mayor es $a = 2$ UA, y el Sol está a 1 UA del
+      centro.
+  mistakes:
+    - answer: eccCheckFocusMistake
+      feedback:
+        en: >-
+          That is $c$, the distance from the center to the Sun, in AU. The eccentricity is $c$ divided by $a$, a pure
+          number.
+        es: >-
+          Eso es $c$, la distancia del centro al Sol, en UA. La excentricidad es $c$ dividida entre $a$, un número
+          puro.
+    - answer: eccCheckOverQMistake
+      feedback:
+        en: >-
+          That divides by $Q$; divide by $Q + q = 2a$ instead, since $e = c/a$ with $c = (Q - q)/2$.
+        es: >-
+          Eso divide entre $Q$; divide entre $Q + q = 2a$, ya que $e = c/a$ con $c = (Q - q)/2$.
+  hint:
+    en: Find $a = (q + Q)/2$ first, then $c = a - q$ and $e = c/a$.
+    es: Encuentra primero $a = (q + Q)/2$, luego $c = a - q$ y $e = c/a$.
+  solution:
+    en: $a = (1 + 3)/2 = 2$, $c = a - q = 1$, $e = c/a =$ {{eccCheck}}.
+    es: $a = (1 + 3)/2 = 2$, $c = a - q = 1$, $e = c/a =$ {{eccCheck}}.
+
+- id: orbit-seasons-check
+  kind: interpretation
+  type: truefalse
+  prompt:
+    en: >-
+      Summer is warmer than winter because the Earth is much closer to the Sun in summer.
+    es: >-
+      El verano es más cálido que el invierno porque la Tierra está mucho más cerca del Sol en verano.
+  answer: false
+  correct:
+    en: >-
+      Right. With $e \approx 0.017$ the Earth's distance changes by only about 3% over the year, and the nearest point
+      comes in early January, during the northern winter. The seasons come from the tilt of the Earth's axis.
+    es: >-
+      Correcto. Con $e \approx 0{,}017$ la distancia de la Tierra cambia solo cerca de un 3 % a lo largo del año, y
+      el punto más cercano llega a principios de enero, en el invierno del norte. Las estaciones vienen de la
+      inclinación del eje de la Tierra.
+  incorrect:
+    en: >-
+      The Earth's orbit is almost a circle, $e \approx 0.017$, and its distance changes by only about 3%. The nearest
+      point comes in early January, winter in the north and summer in the south: the seasons come from the tilt of the
+      axis.
+    es: >-
+      La órbita de la Tierra es casi una circunferencia, $e \approx 0{,}017$, y su distancia cambia solo cerca de un
+      3 %. El punto más cercano llega a principios de enero, invierno en el norte y verano en el sur: las estaciones
+      vienen de la inclinación del eje.
+
+# --- Lesson 3: the second law -----------------------------------------------------------------------------
+
+- id: orbit-areas-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The simulation shades the sector swept by the comet's line from the Sun during each stretch of equal time.
+      How will the sector swept near the Sun compare with one swept far away?
+    es: >-
+      La simulación sombrea el sector que barre la línea del Sol al cometa en cada tramo de tiempo igual. ¿Cómo será
+      el sector barrido cerca del Sol comparado con uno barrido lejos?
+  options:
+    - text:
+        en: Long and thin near the Sun, short and wide far away, with the same area
+        es: Largo y delgado cerca del Sol, corto y ancho lejos, con la misma área
+      correct: true
+      feedback:
+        en: >-
+          Right. That is Kepler's second law: near the Sun the comet travels far in that time along a short line, far
+          away it travels little along a long one.
+        es: >-
+          Correcto. Esa es la segunda ley de Kepler: cerca del Sol el cometa recorre mucho en ese tiempo con una línea
+          corta, lejos recorre poco con una línea larga.
+    - text:
+        en: The same shape everywhere, since the times are equal
+        es: La misma forma en todas partes, ya que los tiempos son iguales
+      feedback:
+        en: >-
+          The comet moves much faster near the Sun than far away, so in equal times it covers very different stretches
+          of its path.
+        es: >-
+          El cometa se mueve mucho más rápido cerca del Sol que lejos, así que en tiempos iguales recorre tramos muy
+          distintos de su camino.
+    - text:
+        en: A larger area near the Sun, where the comet moves fastest
+        es: Un área mayor cerca del Sol, donde el cometa se mueve más rápido
+      feedback:
+        en: >-
+          It moves fastest there, but the line from the Sun is short. Speed and distance compensate exactly, and the
+          areas come out equal.
+        es: >-
+          Ahí se mueve más rápido, pero la línea desde el Sol es corta. La rapidez y la distancia se compensan
+          exactamente, y las áreas resultan iguales.
+
+- id: orbit-central-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A ball tied to a fixed post by a spring moves in a plane; the spring pulls it toward the post with a force
+      proportional to the distance. Does its line from the post sweep equal areas in equal times?
+    es: >-
+      Una bola atada a un poste fijo con un resorte se mueve en un plano; el resorte la atrae hacia el poste con una
+      fuerza proporcional a la distancia. ¿Su línea desde el poste barre áreas iguales en tiempos iguales?
+  options:
+    - text:
+        en: Yes, because the force always points at the post
+        es: Sí, porque la fuerza siempre apunta hacia el poste
+      correct: true
+      feedback:
+        en: >-
+          Right. The derivation used only $\mathbf a = -k\,\mathbf r$; here $k$ is the spring's constant over the mass
+          instead of $GM/r^3$, and $\dot L = 0$ all the same.
+        es: >-
+          Correcto. La deducción solo usó $\mathbf a = -k\,\mathbf r$; aquí $k$ es la constante del resorte entre la
+          masa en lugar de $GM/r^3$, y $\dot L = 0$ igual.
+    - text:
+        en: No, the second law needs an inverse-square force
+        es: No, la segunda ley necesita una fuerza del inverso del cuadrado
+      feedback:
+        en: >-
+          The inverse square shapes the orbit and sets the period, but step 3 of the derivation never used it: any
+          force toward a fixed center keeps $L$ constant.
+        es: >-
+          El inverso del cuadrado da forma a la órbita y fija el periodo, pero el paso 3 de la deducción nunca lo usó:
+          cualquier fuerza hacia un centro fijo mantiene $L$ constante.
+    - text:
+        en: Only if the ball moves on a circle
+        es: Solo si la bola se mueve en una circunferencia
+      feedback:
+        en: >-
+          On a circle it holds trivially, but it holds on every path: the force has no component across the line from
+          the post, so nothing changes $L$.
+        es: >-
+          En una circunferencia vale trivialmente, pero vale en cualquier camino: la fuerza no tiene componente de
+          través a la línea desde el poste, así que nada cambia $L$.
+
+- id: orbit-aphelion-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      A planet passes its perihelion, $q = 0.5$ AU, at $v_q = 10$ AU/yr. Its aphelion is $Q = 2$ AU. How fast does it
+      move there, in AU per year?
+    es: >-
+      Un planeta pasa por su perihelio, $q = 0{,}5$ UA, a $v_q = 10$ UA/año. Su afelio está en $Q = 2$ UA. ¿Qué tan
+      rápido se mueve allí, en UA por año?
+  answer: aphelionCheck
+  correct:
+    en: >-
+      Right. $L = q\,v_q = 5$ AU²/yr, so $v_Q = L/Q =$ {{aphelionCheck}} AU/yr: four times as far, four times as slow.
+    es: >-
+      Correcto. $L = q\,v_q = 5$ UA²/año, así que $v_Q = L/Q =$ {{aphelionCheck}} UA/año: cuatro veces más lejos,
+      cuatro veces más lento.
+  mistakes:
+    - answer: aphelionCheckInvertedMistake
+      feedback:
+        en: >-
+          That multiplies by $Q/q$; the planet is slower far away, not faster. From $q\,v_q = Q\,v_Q$, divide by $Q$.
+        es: >-
+          Eso multiplica por $Q/q$; el planeta es más lento lejos, no más rápido. De $q\,v_q = Q\,v_Q$, divide entre
+          $Q$.
+    - answer: aphelionCheckRootMistake
+      feedback:
+        en: >-
+          That divides by $\sqrt{Q/q}$, as for circles of different radii. At the two extremes of one ellipse the speed
+          is inversely proportional to the distance itself.
+        es: >-
+          Eso divide entre $\sqrt{Q/q}$, como para circunferencias de radios distintos. En los dos extremos de una
+          elipse la rapidez es inversamente proporcional a la distancia misma.
+  hint:
+    en: The angular momentum $|L| = q\,v_q$ is the same at the aphelion, where $|L| = Q\,v_Q$.
+    es: El momento angular $|L| = q\,v_q$ es el mismo en el afelio, donde $|L| = Q\,v_Q$.
+  solution:
+    en: $v_Q = q\,v_q/Q = 0.5 \times 10/2 =$ {{aphelionCheck}} AU/yr.
+    es: $v_Q = q\,v_q/Q = 0{,}5 \times 10/2 =$ {{aphelionCheck}} UA/año.
+
+# --- Lesson 4: energy, the third law and escape -----------------------------------------------------------
+
+- id: orbit-third-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      The comet with $q = 1$ AU and $Q = 3$ AU goes around the Sun. How many years does one turn take?
+    es: >-
+      El cometa con $q = 1$ UA y $Q = 3$ UA da vueltas al Sol. ¿Cuántos años tarda una vuelta?
+  answer: thirdCheck
+  correct:
+    en: >-
+      Right. $a = (q + Q)/2 = 2$ AU and $T = a^{3/2} = 2\sqrt 2 \approx$ {{thirdCheck}} years, the same as a circle of
+      radius 2 AU.
+    es: >-
+      Correcto. $a = (q + Q)/2 = 2$ UA y $T = a^{3/2} = 2\sqrt 2 \approx$ {{thirdCheck}} años, lo mismo que una
+      circunferencia de radio 2 UA.
+  mistakes:
+    - answer: thirdCheckFarMistake
+      feedback:
+        en: >-
+          That uses the aphelion distance $Q$. The third law uses the semi-major axis, half the long diameter:
+          $a = (q + Q)/2$.
+        es: >-
+          Eso usa la distancia del afelio $Q$. La tercera ley usa el semieje mayor, la mitad del diámetro largo:
+          $a = (q + Q)/2$.
+    - answer: thirdCheckLinearMistake
+      feedback:
+        en: >-
+          That is $a$ itself. The period grows faster than the size: $T^2 = a^3$, so $T = a^{3/2}$.
+        es: >-
+          Eso es $a$ mismo. El periodo crece más rápido que el tamaño: $T^2 = a^3$, así que $T = a^{3/2}$.
+  hint:
+    en: Find the semi-major axis first; then use $T^2 = a^3/M$ with $M = 1$.
+    es: Encuentra primero el semieje mayor; luego usa $T^2 = a^3/M$ con $M = 1$.
+  solution:
+    en: $a = (1 + 3)/2 = 2$, $T = \sqrt{2^3} = \sqrt 8 \approx$ {{thirdCheck}} years.
+    es: $a = (1 + 3)/2 = 2$, $T = \sqrt{2^3} = \sqrt 8 \approx$ {{thirdCheck}} años.
+
+- id: orbit-escape-direction
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      Two probes leave the Earth's orbit at 1 AU from the Sun with the same speed, the escape speed: one straight away
+      from the Sun, the other straight across. Which escape?
+    es: >-
+      Dos sondas salen de la órbita de la Tierra a 1 UA del Sol con la misma rapidez, la de escape: una justo
+      alejándose del Sol, la otra justo de través. ¿Cuáles escapan?
+  options:
+    - text:
+        en: Both
+        es: Las dos
+      correct: true
+      feedback:
+        en: >-
+          Right. Escape depends on the energy $v^2/2 - GM/r$, which is zero for both: the direction changes the shape
+          of the path, a straight line or a parabola, not whether it comes back.
+        es: >-
+          Correcto. El escape depende de la energía $v^2/2 - GM/r$, que vale cero para las dos: la dirección cambia la
+          forma del camino, una recta o una parábola, no si regresa.
+    - text:
+        en: Only the one going straight away from the Sun
+        es: Solo la que va justo alejándose del Sol
+      feedback:
+        en: >-
+          Going straight out, it fights the pull head on, but going across it climbs too, on a parabola. Both have zero
+          energy, and neither comes back.
+        es: >-
+          Yendo justo hacia afuera lucha de frente contra la atracción, pero yendo de través también sube, por una
+          parábola. Las dos tienen energía cero, y ninguna regresa.
+    - text:
+        en: Only the one going across, because it does not have to climb against the pull
+        es: Solo la que va de través, porque no tiene que subir contra la atracción
+      feedback:
+        en: >-
+          Both climb away from the Sun, and both lose the same kinetic energy doing it; the energy alone decides, and
+          it is zero for both.
+        es: >-
+          Las dos se alejan del Sol, y las dos pierden la misma energía cinética al hacerlo; solo la energía decide, y
+          es cero para las dos.
+
+- id: orbit-potential-check
+  kind: graph
+  type: choice
+  prompt:
+    en: >-
+      In the effective potential $U(r)$ for a given angular momentum, which energy gives a circular orbit?
+    es: >-
+      En el potencial efectivo $U(r)$ para un momento angular dado, ¿qué energía da una órbita circular?
+  options:
+    - text:
+        en: The minimum of $U$, at the bottom of the well
+        es: El mínimo de $U$, en el fondo del pozo
+      correct: true
+      feedback:
+        en: >-
+          Right. There the energy line touches the curve at one point, so $\dot r = 0$ always: the distance never
+          changes.
+        es: >-
+          Correcto. Ahí la recta de la energía toca la curva en un solo punto, así que $\dot r = 0$ siempre: la
+          distancia nunca cambia.
+    - text:
+        en: $E = 0$, where the energy line meets the curve only once
+        es: $E = 0$, donde la recta de la energía corta la curva una sola vez
+      feedback:
+        en: >-
+          At $E = 0$ the line meets the curve at the perihelion only, and the planet recedes forever: that is the
+          parabola.
+        es: >-
+          Con $E = 0$ la recta corta la curva solo en el perihelio, y el planeta se aleja para siempre: esa es la
+          parábola.
+    - text:
+        en: Any energy below zero
+        es: Cualquier energía bajo cero
+      feedback:
+        en: >-
+          Below zero but above the minimum, $r$ swings between two turning points: an ellipse. Only at the very bottom
+          does it stay put.
+        es: >-
+          Bajo cero pero por encima del mínimo, $r$ oscila entre dos puntos de retorno: una elipse. Solo en el fondo
+          mismo se queda quieta.
+
+# --- Lesson 5: the laboratory -----------------------------------------------------------------------------
+
+- id: lab-orbit-slow
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You slow the start from 7.5 to $v_0 = 5$ AU/yr, still straight across at 1 AU. What happens to the orbit?
+    es: >-
+      Frenas el inicio de 7,5 a $v_0 = 5$ UA/año, aún justo de través a 1 UA. ¿Qué le pasa a la órbita?
+  options:
+    - text:
+        en: It shrinks, the start becomes its farthest point, and a turn takes less than a year
+        es: Se encoge, el inicio pasa a ser su punto más lejano, y una vuelta tarda menos de un año
+      correct: true
+      feedback:
+        en: >-
+          Right. Below the circular $2\pi$ the planet falls inward; the semi-major axis is under 1 AU, so the period is
+          under a year.
+        es: >-
+          Correcto. Por debajo del circular $2\pi$ el planeta cae hacia adentro; el semieje mayor es menor que 1 UA, así
+          que el periodo es menor que un año.
+    - text:
+        en: It becomes a circle, since 5 is closer to the circular speed
+        es: Se vuelve una circunferencia, ya que 5 está más cerca de la rapidez circular
+      feedback:
+        en: >-
+          The circular speed at 1 AU is $2\pi \approx 6.28$, and 5 is farther below it than 7.5 is above it: the orbit
+          is still an ellipse.
+        es: >-
+          La rapidez circular a 1 UA es $2\pi \approx 6{,}28$, y 5 está más por debajo de ella que 7,5 por encima: la
+          órbita sigue siendo una elipse.
+    - text:
+        en: The planet falls into the star
+        es: El planeta cae en la estrella
+      feedback:
+        en: >-
+          It falls toward the star but keeps enough speed across to miss it: its nearest point is still well outside
+          the star.
+        es: >-
+          Cae hacia la estrella pero conserva suficiente rapidez de través para no acertarle: su punto más cercano sigue
+          bien fuera de la estrella.
+
+- id: lab-orbit-sector
+  kind: prediction
+  type: numeric
+  tolerance: 0.02
+  prompt:
+    en: >-
+      The planet starts at 0.5 AU at 11 AU/yr straight across, and each shaded sector lasts {{areasSpan}} years. What
+      area does the second law predict for every sector, in AU²?
+    es: >-
+      El planeta parte a 0,5 UA a 11 UA/año justo de través, y cada sector sombreado dura {{areasSpan}} años. ¿Qué
+      área predice la segunda ley para cada sector, en UA²?
+  answer: sectorCheck
+  correct:
+    en: >-
+      Right. $|L| = 0.5 \times 11 = 5.5$ AU²/yr, the area grows at $|L|/2$, and a sector has
+      {{sectorCheck}} AU².
+    es: >-
+      Correcto. $|L| = 0{,}5 \times 11 = 5{,}5$ UA²/año, el área crece a $|L|/2$, y un sector mide
+      {{sectorCheck}} UA².
+  mistakes:
+    - answer: sectorCheckWholeMistake
+      feedback:
+        en: >-
+          That is $|L|\,\Delta t$. The swept region is a triangle, half the cross product: the rate is $|L|/2$.
+        es: >-
+          Eso es $|L|\,\Delta t$. La región barrida es un triángulo, la mitad del producto cruz: el ritmo es $|L|/2$.
+    - answer: sectorCheckArcMistake
+      feedback:
+        en: >-
+          That is $v\,\Delta t$, the length of the arc, not an area. Multiply by the distance and halve.
+        es: >-
+          Eso es $v\,\Delta t$, la longitud del arco, no un área. Multiplica por la distancia y divide entre dos.
+  hint:
+    en: The area grows at the rate $|L|/2$, with $L = x_0\,v_0$ for a start straight across.
+    es: El área crece al ritmo $|L|/2$, con $L = x_0\,v_0$ para un inicio justo de través.
+  solution:
+    en: $\tfrac12 \times 0.5 \times 11 \times$ {{areasSpan}} $=$ {{sectorCheck}} AU².
+    es: $\tfrac12 \times 0{,}5 \times 11 \times$ {{areasSpan}} $=$ {{sectorCheck}} UA².
+
+- id: lab-orbit-far
+  kind: prediction
+  type: numeric
+  prompt:
+    en: >-
+      You move the Earth to $x_0 = 2.5$ AU, on a circle around the Sun. How many years will one turn take?
+    es: >-
+      Mueves la Tierra a $x_0 = 2{,}5$ UA, en una circunferencia alrededor del Sol. ¿Cuántos años tardará una vuelta?
+  answer: farCheck
+  correct:
+    en: >-
+      Right. $T = 2.5^{3/2} \approx$ {{farCheck}} years, almost four years for a circle two and a half times as large.
+    es: >-
+      Correcto. $T = 2{,}5^{3/2} \approx$ {{farCheck}} años, casi cuatro años para una circunferencia dos veces y media
+      más grande.
+  mistakes:
+    - answer: farCheckSquareMistake
+      feedback:
+        en: >-
+          That is $r^2$. The third law squares the period, not the distance: $T^2 = r^3$.
+        es: >-
+          Eso es $r^2$. La tercera ley eleva al cuadrado el periodo, no la distancia: $T^2 = r^3$.
+    - answer: farCheckLinearMistake
+      feedback:
+        en: >-
+          That assumes the Earth's speed. Farther out the speed is lower, as $1/\sqrt r$, so the period grows faster
+          than $r$.
+        es: >-
+          Eso supone la rapidez de la Tierra. Más lejos la rapidez es menor, como $1/\sqrt r$, así que el periodo
+          crece más rápido que $r$.
+  hint:
+    en: Use $T^2 = r^3/M$ with $M = 1$.
+    es: Usa $T^2 = r^3/M$ con $M = 1$.
+  solution:
+    en: $T = \sqrt{2.5^3} = \sqrt{15.625} \approx$ {{farCheck}} years.
+    es: $T = \sqrt{2{,}5^3} = \sqrt{15{,}625} \approx$ {{farCheck}} años.
+
+- id: lab-orbit-turn
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You keep the speed, $\sqrt{45} \approx 6.71$ AU/yr, but point it straight across: $u_0 = 0$, $v_0 = 6.71$.
+      Compared with the turned ellipse, the period will be:
+    es: >-
+      Conservas la rapidez, $\sqrt{45} \approx 6{,}71$ UA/año, pero la apuntas justo de través: $u_0 = 0$,
+      $v_0 = 6{,}71$. Comparado con la elipse girada, el periodo será:
+  options:
+    - text:
+        en: The same
+        es: El mismo
+      correct: true
+      feedback:
+        en: >-
+          Right. Same speed and distance, same energy, same semi-major axis: the third law gives the same period,
+          though the shape changes.
+        es: >-
+          Correcto. Misma rapidez y distancia, misma energía, mismo semieje mayor: la tercera ley da el mismo periodo,
+          aunque la forma cambie.
+    - text:
+        en: Longer, because the ellipse is rounder and its path is longer
+        es: Más largo, porque la elipse es más redonda y su camino más largo
+      feedback:
+        en: >-
+          A rounder ellipse with the same $a$ is a little longer around, but the planet also moves faster on average:
+          the period depends on $a$ alone.
+        es: >-
+          Una elipse más redonda con el mismo $a$ es un poco más larga de recorrer, pero el planeta también va más
+          rápido en promedio: el periodo depende solo de $a$.
+    - text:
+        en: Shorter, because none of the speed is wasted moving away from the star
+        es: Más corto, porque nada de la rapidez se pierde alejándose de la estrella
+      feedback:
+        en: >-
+          The part of the velocity away from the star is not wasted: it is part of the kinetic energy, and the energy
+          alone sets $a$ and so the period.
+        es: >-
+          La parte de la velocidad que se aleja de la estrella no se pierde: es parte de la energía cinética, y solo la
+          energía fija $a$ y por tanto el periodo.
+
+- id: lab-orbit-mass
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The star now has twice the Sun's mass, $M = 2$, and the planet starts like the Earth: at 1 AU, at $2\pi$ AU/yr
+      straight across. What orbit does it follow?
+    es: >-
+      La estrella tiene ahora el doble de la masa del Sol, $M = 2$, y el planeta parte como la Tierra: a 1 UA, a
+      $2\pi$ UA/año justo de través. ¿Qué órbita sigue?
+  options:
+    - text:
+        en: An ellipse whose farthest point is the start
+        es: Una elipse cuyo punto más lejano es el inicio
+      correct: true
+      feedback:
+        en: >-
+          Right. The circular speed is now $2\pi\sqrt 2$, so $2\pi$ is too slow for a circle: the planet falls inward
+          from its aphelion.
+        es: >-
+          Correcto. La rapidez circular es ahora $2\pi\sqrt 2$, así que $2\pi$ es demasiado lento para una
+          circunferencia: el planeta cae hacia adentro desde su afelio.
+    - text:
+        en: The same circle as the Earth's, but twice as fast
+        es: La misma circunferencia que la de la Tierra, pero el doble de rápido
+      feedback:
+        en: >-
+          The start sets the speed, and $2\pi$ is no longer the circular speed: with $M = 2$ a circle at 1 AU needs
+          $2\pi\sqrt 2$.
+        es: >-
+          El inicio fija la rapidez, y $2\pi$ ya no es la rapidez circular: con $M = 2$ una circunferencia a 1 UA
+          necesita $2\pi\sqrt 2$.
+    - text:
+        en: An ellipse whose nearest point is the start
+        es: Una elipse cuyo punto más cercano es el inicio
+      feedback:
+        en: >-
+          That needs a start faster than circular. A heavier star raises the circular speed, so the same start is now
+          slower than circular.
+        es: >-
+          Eso necesita un inicio más rápido que el circular. Una estrella más pesada sube la rapidez circular, así que
+          el mismo inicio es ahora más lento que el circular.
+
+- id: lab-orbit-escape
+  kind: prediction
+  type: numeric
+  prompt:
+    en: >-
+      What is the escape speed from the Sun at $x_0 = 2$ AU, in AU per year?
+    es: >-
+      ¿Cuál es la rapidez de escape del Sol a $x_0 = 2$ UA, en UA por año?
+  answer: escapeCheck
+  correct:
+    en: >-
+      Right. $v_{\text{esc}} = \sqrt{2GM/r} = \sqrt{8\pi^2/2} = 2\pi \approx$ {{escapeCheck}} AU/yr, less than at 1 AU.
+    es: >-
+      Correcto. $v_{\text{esc}} = \sqrt{2GM/r} = \sqrt{8\pi^2/2} = 2\pi \approx$ {{escapeCheck}} UA/año, menos que a
+      1 UA.
+  mistakes:
+    - answer: escapeCheckSameMistake
+      feedback:
+        en: >-
+          That is the escape speed at 1 AU. Farther out the star holds less tightly, so the escape speed is lower.
+        es: >-
+          Esa es la rapidez de escape a 1 UA. Más lejos la estrella sujeta con menos fuerza, así que la rapidez de
+          escape es menor.
+    - answer: escapeCheckHalfMistake
+      feedback:
+        en: >-
+          That divides the escape speed at 1 AU by 2; it falls as $1/\sqrt r$, so divide by $\sqrt 2$. Your number is
+          also the circular speed at 2 AU.
+        es: >-
+          Eso divide entre 2 la rapidez de escape a 1 UA; baja como $1/\sqrt r$, así que divide entre $\sqrt 2$. Tu
+          número es también la rapidez circular a 2 UA.
+  hint:
+    en: Use $v_{\text{esc}} = \sqrt{2GM/r}$ with $GM = 4\pi^2$.
+    es: Usa $v_{\text{esc}} = \sqrt{2GM/r}$ con $GM = 4\pi^2$.
+  solution:
+    en: $v_{\text{esc}} = \sqrt{2 \times 4\pi^2/2} = 2\pi \approx$ {{escapeCheck}} AU/yr.
+    es: $v_{\text{esc}} = \sqrt{2 \times 4\pi^2/2} = 2\pi \approx$ {{escapeCheck}} UA/año.
+
+# --- Final assessment -------------------------------------------------------------------------------------
+
+- id: final-orbit-focus
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: Where is the star on a planet's elliptical orbit?
+    es: ¿Dónde está la estrella en la órbita elíptica de un planeta?
+  options:
+    - text:
+        en: At one focus, off the center along the long axis
+        es: En uno de los focos, fuera del centro sobre el eje largo
+      correct: true
+      feedback:
+        en: >-
+          Right. That is Kepler's first law; the center and the other focus are empty points of space.
+        es: >-
+          Correcto. Esa es la primera ley de Kepler; el centro y el otro foco son puntos vacíos del espacio.
+    - text:
+        en: At the center of the ellipse
+        es: En el centro de la elipse
+      feedback:
+        en: >-
+          At the center the planet would be equally far at both ends of the long axis. It is not: $q = a(1 - e)$ and
+          $Q = a(1 + e)$.
+        es: >-
+          En el centro el planeta estaría igual de lejos en los dos extremos del eje largo. No lo está: $q = a(1 - e)$
+          y $Q = a(1 + e)$.
+    - text:
+        en: On the ellipse itself, at the perihelion
+        es: Sobre la propia elipse, en el perihelio
+      feedback:
+        en: >-
+          The perihelion is the point of the orbit nearest the star, at a distance $q$ from it, not the star itself.
+        es: >-
+          El perihelio es el punto de la órbita más cercano a la estrella, a una distancia $q$ de ella, no la estrella
+          misma.
+
+- id: final-orbit-speed
+  kind: problem
+  type: numeric
+  final: true
+  prompt:
+    en: >-
+      Saturn goes around the Sun on a nearly circular orbit of radius about 9 AU. What is its speed, in AU per year?
+    es: >-
+      Saturno da la vuelta al Sol en una órbita casi circular de radio cercano a 9 UA. ¿Cuál es su rapidez, en UA por
+      año?
+  answer: finalSpeed
+  correct:
+    en: >-
+      Right. $v_c = 2\pi/\sqrt 9 = 2\pi/3 \approx$ {{finalSpeed}} AU/yr, a third of the Earth's speed.
+    es: >-
+      Correcto. $v_c = 2\pi/\sqrt 9 = 2\pi/3 \approx$ {{finalSpeed}} UA/año, un tercio de la rapidez de la Tierra.
+  mistakes:
+    - answer: finalSpeedLinearMistake
+      feedback:
+        en: >-
+          That is the length of the orbit, $2\pi r$. The speed is $2\pi\sqrt{M/r}$, lower farther out.
+        es: >-
+          Esa es la longitud de la órbita, $2\pi r$. La rapidez es $2\pi\sqrt{M/r}$, menor más lejos.
+    - answer: finalSpeedSquareMistake
+      feedback:
+        en: >-
+          That divides by $r$; the speed falls as $1/\sqrt r$, so divide $2\pi$ by $\sqrt 9 = 3$.
+        es: >-
+          Eso divide entre $r$; la rapidez baja como $1/\sqrt r$, así que divide $2\pi$ entre $\sqrt 9 = 3$.
+  hint:
+    en: Use $v_c = 2\pi\sqrt{M/r}$ in AU and years.
+    es: Usa $v_c = 2\pi\sqrt{M/r}$ en UA y años.
+  solution:
+    en: $v_c = 2\pi\sqrt{1/9} = 2\pi/3 \approx$ {{finalSpeed}} AU/yr.
+    es: $v_c = 2\pi\sqrt{1/9} = 2\pi/3 \approx$ {{finalSpeed}} UA/año.
+
+- id: final-orbit-period
+  kind: problem
+  type: numeric
+  final: true
+  prompt:
+    en: How many years does that orbit of radius 9 AU take?
+    es: ¿Cuántos años tarda esa órbita de radio 9 UA?
+  answer: finalPeriod
+  correct:
+    en: >-
+      Right. $T = 9^{3/2} =$ {{finalPeriod}} years, close to Saturn's 29.5.
+    es: >-
+      Correcto. $T = 9^{3/2} =$ {{finalPeriod}} años, cerca de los 29,5 de Saturno.
+  mistakes:
+    - answer: finalPeriodLinearMistake
+      feedback:
+        en: >-
+          That keeps the Earth's speed. At a third of it, along a path nine times as long, the turn takes {{finalPeriod}} years.
+        es: >-
+          Eso conserva la rapidez de la Tierra. A un tercio de ella, por un camino nueve veces más largo, la vuelta
+          tarda {{finalPeriod}} años.
+    - answer: finalPeriodSquareMistake
+      feedback:
+        en: >-
+          That is $r^2$. The third law reads $T^2 = r^3$: $T = r^{3/2} = 3^3$.
+        es: >-
+          Eso es $r^2$. La tercera ley dice $T^2 = r^3$: $T = r^{3/2} = 3^3$.
+  hint:
+    en: Use $T^2 = a^3/M$, or divide the length of the circle by the speed.
+    es: Usa $T^2 = a^3/M$, o divide la longitud de la circunferencia entre la rapidez.
+  solution:
+    en: $T = \sqrt{9^3} = \sqrt{729} =$ {{finalPeriod}} years.
+    es: $T = \sqrt{9^3} = \sqrt{729} =$ {{finalPeriod}} años.
+
+- id: final-orbit-areas
+  kind: interpretation
+  type: truefalse
+  final: true
+  prompt:
+    en: >-
+      A comet covers the same distance along its orbit in every month of its journey.
+    es: >-
+      Un cometa recorre la misma distancia a lo largo de su órbita en cada mes de su viaje.
+  answer: false
+  correct:
+    en: >-
+      Right. It sweeps the same area every month, not the same distance: near the Sun it moves much faster, along a
+      much shorter line from the Sun.
+    es: >-
+      Correcto. Barre la misma área cada mes, no la misma distancia: cerca del Sol se mueve mucho más rápido, con una
+      línea desde el Sol mucho más corta.
+  incorrect:
+    en: >-
+      The second law makes the areas equal, not the distances. At the two ends of the orbit the speeds are in the
+      ratio $Q/q$, which for a comet can be twenty or more.
+    es: >-
+      La segunda ley iguala las áreas, no las distancias. En los dos extremos de la órbita las rapideces están en la
+      proporción $Q/q$, que para un cometa puede ser veinte o más.
+
+- id: final-orbit-same-a
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      Two bodies orbit the same star: one on a circle of radius 3 AU, the other on an ellipse with $q = 1$ AU and
+      $Q = 5$ AU. Which takes longer to go around?
+    es: >-
+      Dos cuerpos orbitan la misma estrella: uno en una circunferencia de radio 3 UA, el otro en una elipse con
+      $q = 1$ UA y $Q = 5$ UA. ¿Cuál tarda más en dar la vuelta?
+  options:
+    - text:
+        en: Neither; they take the same time
+        es: Ninguno; tardan lo mismo
+      correct: true
+      feedback:
+        en: >-
+          Right. The ellipse has $a = (1 + 5)/2 = 3$ AU, the radius of the circle, and the period depends on $a$ alone.
+        es: >-
+          Correcto. La elipse tiene $a = (1 + 5)/2 = 3$ UA, el radio de la circunferencia, y el periodo depende solo
+          de $a$.
+    - text:
+        en: The body on the ellipse, because it goes out to 5 AU
+        es: El de la elipse, porque llega hasta 5 UA
+      feedback:
+        en: >-
+          It goes out to 5 AU but also comes in to 1 AU, where it moves fast. Its semi-major axis is 3 AU, like the
+          circle's radius.
+        es: >-
+          Llega hasta 5 UA pero también baja hasta 1 UA, donde se mueve rápido. Su semieje mayor es 3 UA, como el
+          radio de la circunferencia.
+    - text:
+        en: The body on the circle, because it never speeds up near the star
+        es: El de la circunferencia, porque nunca acelera cerca de la estrella
+      feedback:
+        en: >-
+          The ellipse's fast passage near the star is balanced by its slow crawl far away. The third law depends on
+          $a$, which is 3 AU for both.
+        es: >-
+          El paso rápido de la elipse cerca de la estrella se compensa con su lento avance lejos. La tercera ley
+          depende de $a$, que vale 3 UA para los dos.
+
+- id: final-orbit-escape
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      A probe at 1 AU from the Sun moves at 1.2 times the circular speed there. What does it do?
+    es: >-
+      Una sonda a 1 UA del Sol se mueve a 1,2 veces la rapidez circular de allí. ¿Qué hace?
+  options:
+    - text:
+        en: Stays bound on an ellipse, since 1.2 is less than $\sqrt 2$
+        es: Sigue ligada en una elipse, ya que 1,2 es menos que $\sqrt 2$
+      correct: true
+      feedback:
+        en: >-
+          Right. The escape speed is $\sqrt 2 \approx 1.41$ times the circular speed; below it the energy is negative
+          and the orbit closes.
+        es: >-
+          Correcto. La rapidez de escape es $\sqrt 2 \approx 1{,}41$ veces la rapidez circular; por debajo de ella la
+          energía es negativa y la órbita se cierra.
+    - text:
+        en: Escapes, because it is faster than circular
+        es: Escapa, porque va más rápido que el circular
+      feedback:
+        en: >-
+          Faster than circular stretches the orbit into an ellipse; escaping needs $\sqrt 2$ times the circular speed,
+          where the energy reaches zero.
+        es: >-
+          Más rápido que el circular estira la órbita en una elipse; escapar necesita $\sqrt 2$ veces la rapidez
+          circular, donde la energía llega a cero.
+    - text:
+        en: It depends on the direction it is moving in
+        es: Depende de la dirección en que se mueve
+      feedback:
+        en: >-
+          The direction sets the shape and the turn of the orbit, but whether it closes depends on the energy, which
+          depends only on speed and distance.
+        es: >-
+          La dirección fija la forma y el giro de la órbita, pero si se cierra depende de la energía, que solo depende
+          de la rapidez y la distancia.

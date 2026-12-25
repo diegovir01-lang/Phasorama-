@@ -1074,6 +1074,69 @@ show all of it: a ball in a double well with friction and a sideways push, ẍ =
 - *Dynamical systems* gains its first unit in *Equilibria and stability*; twelve units in all.
 - Pro gains a unit; the free path is unchanged.
 
+## ADR-046 · A new unit: orbits and Kepler's laws, a planet around a star (Pro, first lesson free) · accepted (your instruction) · 2026-12-25
+
+**Context.** After the double well (ADR-045) the standing instruction is to keep building the modules marked
+"coming soon", in the style of the others. *Classical mechanics* listed *Gravitation* with no unit, and every unit
+so far in physics is an oscillator. Orbits are the classic first use of Newton's laws beyond the pendulum and the
+spring, and they reuse what earlier units teach: conserved quantities, an energy landscape and the phase of a
+periodic motion.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: falling around the Sun (the law of gravitation, the planet's mass cancelling,
+  Newton's cannon, the circular speed and period, the Earth's year measuring GM, astronomical units and years with
+  GM = 4π²M); the first law (faster or slower than circular, the ellipse, its foci, q and Q, the polar equation,
+  turned ellipses, real eccentricities); the second law (the swept triangle, L constant for any central force,
+  q v_q = Q v_Q, T = 2πab/|L|); energy, the third law and escape (E = −GM/2a and vis-viva by the roots of a
+  quadratic, the rule e = |f² − 1|, T² = a³/M with the six planets Kepler knew, a heavier star, the escape speed, the
+  parabola and the hyperbola, the effective potential); the laboratory (six experiments, each with a prediction
+  before the explanation); and the synthesis. It points ahead to the pendulum, the double well and Lotka–Volterra.
+- **Units.** Astronomical units and years throughout, so the Earth has r = 1, T = 1 and v = 2π, and a star of M
+  Suns has GM = 4π²M. The lessons convert once to SI (29.8 km/s, GM = 1.327 × 10²⁰ m³/s²) from the AU and the Julian
+  year, both exact by definition.
+- **Its simulation** (`packages/sims/src/orbits`, version 1.0.0) integrates r̈ = −GM r/r³ by RK4 with dt = 0.0005
+  and twenty substeps a frame (0.01 years), half that step for the heavy star, from up to four starts (x₀, 0) with
+  velocity (u₀, v₀); a start that falls within 0.05 AU of the star stops there. It draws the plane, scaled to the
+  orbits, and beside it the effective potential U(r) = −GM/r + L²/2r² of the followed planet with its energy, and
+  has four layers: the predicted conic, the sectors swept in equal times (as many as fit in one turn), the velocity
+  and the star's pull, and the potential panel. Presets: `planets`, `ellipse`, `areas`, `comet`, `oblique`, `heavy`,
+  `escape`. The scene carries each start's conic (kind, energy, angular momentum, eccentricity, perihelion
+  direction, p, a, q, Q, period, speeds at both ends). Between frames the module interpolates with a quintic
+  Hermite curve that uses the accelerations, so the areas, the nearest and farthest points and the period it
+  measures on the run agree with the theory to 1e-7 or better. The readout (`OrbitReadout`) gives the starting speed
+  against the circular and escape speeds, the kind of orbit, E and L at the start and the end, q and Q and the speeds
+  there against the run, every sector's area against |L|Δt/2, the period against the time of one turn on the run,
+  and T²/a³ = 1/M.
+- **Its references** (`science/phasorama_science/orbits.py`). `orbits-structure.json`: SymPy derives the conserved
+  quantities and checks that they are conserved; mpmath at 40 digits gives the conic elements of every preset and of
+  a grid of 45 starts, and Kepler's solution at fixed times; SciPy's DOP853 at rtol = atol = 1e-12 times the period
+  by its crossing events. `orbits.json` and `orbits-oblique.json` are two runs for the integrator's cross-check. The
+  TypeScript tests check the module against all of them and test each law on the runs: the first to 1e-7, the
+  areas to 1e-7, the periods to 1e-7, the nearest and farthest points to 1e-7 (1e-6 for the comet).
+- **Its figures** (`figures/orbit.tsx`, numbers from `figures/orbit-data.ts`): blue, the paths of planets and the
+  areas they sweep; orange, the star; magenta, the pull; ink for velocities, the geometry of the ellipse and the
+  potential; dashed for open orbits and energies. Seven figures: Newton's cannon (integrated, three balls landing,
+  the circle and a wider ellipse), Venus, the Earth and Mars to scale with their speeds, one start at five speeds
+  with the parabola at √2, the preset's ellipse with F, F′, a, b, c, p, q and Q, the swept triangle (a derivation
+  step), the six planets Kepler knew on log–log axes with T = a^(3/2) (measured periods; a hidden table for screen
+  readers), and the effective potential with the energies of the four kinds of orbit. The cover is the comet's
+  ellipse through the inner planets' orbits, cut into twelve wedges of equal time. Tests check each against the
+  lessons: the balls that land and the one that returns, the eccentricities e = |f² − 1|, the distances the ellipse
+  names, every planet within 1 % of the line, the bottom of the well and the turning points, and equal wedges.
+- **What a lesson describes, its simulation loads.** `orbits-lessons.test.ts` checks that every simulation and
+  experiment names the star's mass (when it is not the Sun's), the followed start and its speed or velocity, that
+  every other point it names is one of the preset's, and that the descriptions in words hold: four, six and a half
+  and two turns in the four-year run, the start as perihelion or aphelion, the comet beyond Jupiter, equal sectors to
+  the digits shown, the parabola and the hyperbola, and what each experiment's changes do.
+- **Its laboratory equation** is r̈ = −4π²M r/r³ with r(0) = (x₀, 0) and ṙ(0) = (u₀, v₀), and M, x₀, u₀ and v₀
+  marked (ADR-039). The clock reads t in years ("años").
+
+**Consequences.**
+- *Classical mechanics* gains its second open module, *Gravitation*; thirteen units in all.
+- Pro gains a unit; the free path is unchanged.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

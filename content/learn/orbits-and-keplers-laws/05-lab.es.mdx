@@ -1,0 +1,113 @@
+{/* Órbitas y leyes de Kepler, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El primer panel es el plano de la órbita, en unidades astronómicas, con la estrella como un disco naranja en el centro: el planeta seguido es azul, los demás grises, y las curvas discontinuas son las cónicas que la teoría predice desde cada inicio. Las cuñas sombreadas son las áreas que barre en tiempos iguales la línea de la estrella al planeta seguido, con tonos alternos, y las flechas sobre él son su velocidad, en tinta, y la atracción de la estrella, en magenta. El segundo panel es el potencial efectivo $U(r)$ del planeta seguido, con su energía $E$ en línea discontinua y una bola en su distancia actual. En una pantalla ancha el plano está a la izquierda; en un teléfono, arriba. Los controles fijan la masa $M$ de la estrella, en soles, y el inicio del planeta seguido: la distancia $x_0$ sobre el eje $x$, la rapidez $u_0$ alejándose de la estrella y la rapidez $v_0$ de través, en UA por año. El contador junto al botón de reproducir marca el tiempo $t$ en años.
+
+Debajo de los controles, la tabla de **resultados** pone la teoría de las lecciones 1 a 4 junto a la corrida: la rapidez inicial frente a las rapideces circular y de escape; el tipo de órbita y su excentricidad; la energía y el momento angular al inicio y al final; las distancias mínima y máxima $q$ y $Q$, y las rapideces allí, frente a las medidas sobre el camino; el área de cada sector sombreado frente a la segunda ley; el periodo $T = 2\pi\sqrt{a^3/GM}$ frente al tiempo de una vuelta en la corrida; y el cociente $T^2/a^3$ de la tercera ley.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, ejecútala y compara. Qué buscar, y por qué ocurre, se abre al responder; el botón debajo del experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Más lento que una circunferencia" preset="ellipse">
+
+Una estrella de $M = 1$, el planeta en $(1;\ 0)$ a 7,5 UA/año justo de través, más rápido que el circular $2\pi$: el inicio es el perihelio, y la elipse llega hasta <Value of="ellipseQ" /> UA. Luego frenarás el inicio a $v_0 = 5$. Predice primero.
+
+<KnowledgeCheck id="lab-orbit-slow" />
+
+<Reveal after="lab-orbit-slow">
+
+- **Observa.** A 7,5 UA/año el planeta se aleja, da la vuelta a <Value of="ellipseQ" /> UA y regresa <Value of="ellipseTimed" /> años después, el periodo que da la teoría.
+- **Luego.** Pon $v_0$ en 5: el planeta cae hacia adentro de inmediato, pasa junto a la estrella a <Value of="slowQ" /> UA, del otro lado, y vuelve al inicio, ahora su punto más lejano. La tabla informa $e =$ <Value of="slowE" /> y un periodo de <Value of="slowPeriod" /> años, medido en la corrida en <Value of="slowTimed" />.
+- **Explica.** Por debajo de la rapidez circular la atracción es demasiado fuerte para una circunferencia, así que el inicio es el afelio. La excentricidad sigue la regla de la lección 4, $e = 1 - f^2$ con $f = 5/2\pi$, y la órbita más pequeña tarda menos: $a$ bajó de <Value of="ellipseA" /> a menos de 0,75 UA.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Áreas iguales, medidas" preset="areas">
+
+Una estrella de $M = 1$, el planeta en $(0{,}5;\ 0)$ a 11 UA/año justo de través, así que $L = 5{,}5$ UA²/año. Cada sector sombreado dura <Value of="areasSpan" /> años. Predice primero.
+
+<KnowledgeCheck id="lab-orbit-sector" />
+
+<Reveal after="lab-orbit-sector">
+
+- **Observa.** Los sectores cerca de la estrella son largos y delgados, los lejanos cortos y anchos, y la tabla mide cada uno entre <Value of="areasAreaMin" /> y <Value of="areasAreaMax" /> UA². Las rapideces en el perihelio y el afelio difieren en un factor de <Value of="areasRatio" />, el cociente $Q/q$.
+- **Luego.** Pon $v_0$ en 10: la elipse es más redonda, $e =$ <Value of="areas10E" /> con $Q =$ <Value of="areas10Q" /> UA, las dos rapideces ahora difieren solo en un factor de <Value of="areas10Ratio" />, y los sectores siguen siendo iguales entre sí, ahora a $|L|\,\Delta t/2$ con $L = 5$.
+- **Explica.** El área crece al ritmo constante $|L|/2$ sea cual sea la forma de la órbita. Cerca de la estrella la línea es corta, así que el planeta debe moverse rápido para barrer la misma área; lejos, la línea es larga y un planeta lento barre lo mismo.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Un planeta más lejano" preset="planets">
+
+Una estrella de $M = 1$ y tres planetas en circunferencias: la Tierra seguida en $(1;\ 0)$ a $2\pi$ UA/año, Venus y Marte a sus rapideces circulares. Moverás la Tierra hasta $x_0 = 2{,}5$. Predice primero.
+
+<KnowledgeCheck id="lab-orbit-far" />
+
+<Reveal after="lab-orbit-far">
+
+- **Observa.** La Tierra le saca vueltas a Marte, y Venus a la Tierra: cuanto más interior es un planeta, más corta es su circunferencia y más rápido se mueve.
+- **Luego.** Pon $x_0$ en 2,5 y $v_0$ en 3,97, la rapidez circular allí, $2\pi/\sqrt{2{,}5}$ redondeada al paso del control. La órbita es una circunferencia salvo por $e =$ <Value of="farE" />, y su vuelta, medida en la corrida en <Value of="farTimed" /> años, ocupa casi toda la corrida. Si en cambio dejas $v_0$ en $2\pi$: a 2,5 UA eso es más de $\sqrt 2$ veces la rapidez circular, y el planeta escapa por una hipérbola.
+- **Explica.** El periodo de una circunferencia crece como $r^{3/2}$, más rápido que la distancia: dos veces y media más lejos, el planeta se mueve a $1/\sqrt{2{,}5}$ de la rapidez por un camino dos veces y media más largo.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="La dirección no cambia el periodo" preset="oblique">
+
+Una estrella de $M = 1$, el planeta en $(1;\ 0)$ con velocidad $(3;\ 6)$ UA/año, a $\sqrt{45} \approx 6{,}71$ UA/año en total, en parte alejándose de la estrella. Luego le darás la misma rapidez justo de través. Predice primero.
+
+<KnowledgeCheck id="lab-orbit-turn" />
+
+<Reveal after="lab-orbit-turn">
+
+- **Observa.** La elipse está girada: su perihelio queda detrás del inicio, y la tabla da $e =$ <Value of="obliqueE" /> y un periodo de <Value of="obliquePeriod" /> años, medido en la corrida en <Value of="obliqueTimed" />.
+- **Luego.** Pon $u_0$ en 0 y $v_0$ en 6,71: el inicio es ahora el perihelio, la elipse es mucho más redonda, $e =$ <Value of="turnedE" />, y aun así su periodo es de <Value of="turnedPeriod" /> años, medido en <Value of="turnedTimed" />.
+- **Explica.** La energía $v^2/2 - GM/r$ depende de la rapidez y la distancia, no de la dirección; fija el semieje mayor, $a = -GM/(2E)$, y mediante la tercera ley el periodo. La dirección fija solo el momento angular, y con él la forma.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Cambia la estrella" preset="heavy">
+
+Una estrella de $M = 2$, el planeta seguido en $(1;\ 0)$ a $2\pi$ UA/año justo de través, el inicio de la Tierra; el segundo inicio está en la circunferencia para esta estrella. Luego harás la estrella más ligera y más pesada. Predice primero.
+
+<KnowledgeCheck id="lab-orbit-mass" />
+
+<Reveal after="lab-orbit-mass">
+
+- **Observa.** El inicio de la Tierra cae hacia adentro: es el afelio de una elipse con $e =$ <Value of="heavyE" />, su perihelio está a <Value of="heavyQ" /> UA, y una vuelta tarda <Value of="heavyPeriod" /> años. La tercera ley de la tabla marca $T^2/a^3 = 1/M = 0{,}5$ para ambas órbitas.
+- **Luego.** Pon $M$ en 0,5: $2\pi$ UA/año es ahora $\sqrt 2$ veces la rapidez circular, la rapidez de escape, y el planeta se va por una parábola. Pon $M$ en 4: el inicio vuelve a ser el afelio, de una elipse con $e =$ <Value of="heavy4E" /> que se mete hasta <Value of="heavy4Q" /> UA, y una vuelta tarda <Value of="heavy4Period" /> años.
+- **Explica.** La rapidez circular es $2\pi\sqrt{M/r}$, así que el mismo inicio solo es circular con $M = 1$. Una estrella más pesada lo vuelve más lento que el circular, $f = 1/\sqrt M$, y la regla $e = 1 - f^2$ da $1/2$ y $3/4$; una estrella más ligera lo vuelve más rápido.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Rapidez de escape" preset="escape">
+
+Una estrella de $M = 1$, dos inicios en $(1;\ 0)$ justo de través: el seguido a la rapidez de escape, <Value of="escapeSpeed" /> UA/año, y el otro a 10 UA/año. Luego moverás el inicio seguido hasta $x_0 = 2$. Predice primero.
+
+<KnowledgeCheck id="lab-orbit-escape" />
+
+<Reveal after="lab-orbit-escape">
+
+- **Observa.** El planeta seguido se va por una parábola, frenándose hacia cero mientras se aleja, y el otro por una hipérbola con $e =$ <Value of="hyperbolaE" />, alejándose a unas <Value of="hyperbolaFar" /> UA/año constantes. La tabla da cero como energía de la parábola, y ningún periodo.
+- **Luego.** Pon $x_0$ en 2, sin cambiar $v_0$: al doble de la rapidez circular de allí, la órbita es una hipérbola con $e =$ <Value of="wideE" />. Vuelve a poner $x_0$ en 1 y $v_0$ en 8,8, justo por debajo de la rapidez de escape: la órbita es una elipse, $e =$ <Value of="nearEscapeE" />, que llega a <Value of="nearEscapeQ" /> UA y tarda <Value of="nearEscapePeriod" /> años, mucho más que la corrida.
+- **Explica.** La rapidez de escape $\sqrt{2GM/r}$ baja con la distancia, así que una rapidez que apenas escapa a 1 UA escapa con holgura desde 2 UA. Justo por debajo de ella la energía es apenas negativa, y $a = -GM/(2E)$ es enorme: el planeta sí regresa, después de mucho tiempo.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

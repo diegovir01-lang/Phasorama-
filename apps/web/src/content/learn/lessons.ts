@@ -308,4 +308,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/sir/06-synthesis.es.mdx"),
     },
   },
+  "orbits-and-keplers-laws": {
+    circular: {
+      en: () => import("../../../../../content/learn/orbits-and-keplers-laws/01-circular.en.mdx"),
+      es: () => import("../../../../../content/learn/orbits-and-keplers-laws/01-circular.es.mdx"),
+    },
+    ellipses: {
+      en: () => import("../../../../../content/learn/orbits-and-keplers-laws/02-ellipses.en.mdx"),
+      es: () => import("../../../../../content/learn/orbits-and-keplers-laws/02-ellipses.es.mdx"),
+    },
+    areas: {
+      en: () => import("../../../../../content/learn/orbits-and-keplers-laws/03-areas.en.mdx"),
+      es: () => import("../../../../../content/learn/orbits-and-keplers-laws/03-areas.es.mdx"),
+    },
+    energy: {
+      en: () => import("../../../../../content/learn/orbits-and-keplers-laws/04-energy.en.mdx"),
+      es: () => import("../../../../../content/learn/orbits-and-keplers-laws/04-energy.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/orbits-and-keplers-laws/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/orbits-and-keplers-laws/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/orbits-and-keplers-laws/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/orbits-and-keplers-laws/06-synthesis.es.mdx"),
+    },
+  },
 };

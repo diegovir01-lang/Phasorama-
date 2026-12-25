@@ -210,5 +210,6 @@ capacity), `resonance-lessons.test.ts` for the resonance unit (its ω₀, γ, F,
 `sir-lessons.test.ts` for the epidemic unit (its β, γ, s₀, i₀ and starts), `maps-lessons.test.ts` for the matrix
 unit (its matrices and vectors) and `riemann-lessons.test.ts` for the integration unit (its function, rule and n,
 and the comparisons its lessons state in words), `logistic-lessons.test.ts` for the logistic map (its r, x₀ and
-separation, and the behaviour its lessons describe in words) and `equilibria-lessons.test.ts` for the double well
-(its γ, F and every start a setup names, and where its balls end).
+separation, and the behaviour its lessons describe in words) `equilibria-lessons.test.ts` for the double well
+(its γ, F and every start a setup names, and where its balls end) and `orbits-lessons.test.ts` for the orbits
+unit (its star's mass, its starts and their velocities, and the orbits its lessons describe in words).

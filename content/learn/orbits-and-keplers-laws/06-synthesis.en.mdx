@@ -1,0 +1,90 @@
+{/* Orbits and Kepler's laws, lesson 6: synthesis and final assessment (English). */}
+
+<Summary>
+
+**The unit on one page.**
+
+- A planet around a star of mass $M$ obeys $\ddot{\mathbf r} = -GM\,\mathbf r/r^3$, Newton's law of gravitation with the star fixed. The planet's own mass cancels. In astronomical units and years, $GM = 4\pi^2 M$.
+- At the circular speed $v_c = \sqrt{GM/r}$, straight across, the orbit is a circle of period $2\pi\sqrt{r^3/GM}$. Faster, the start is the perihelion of an ellipse; slower, the aphelion.
+- **First law.** Every bound orbit is an ellipse with the star at one focus, $r = p/[1 + e\cos(\theta - \omega)]$, with nearest and farthest distances $q = a(1 - e)$ and $Q = a(1 + e)$.
+- **Second law.** The line from the star sweeps area at the constant rate $|L|/2$, because a force toward a fixed center keeps the angular momentum $L = x v_y - y v_x$ constant. At the two extremes, $q\,v_q = Q\,v_Q$.
+- **Third law.** The energy $E = v^2/2 - GM/r$ is conserved and fixes the semi-major axis, $E = -GM/(2a)$; the period depends on $a$ alone, $T^2 = 4\pi^2 a^3/GM$.
+- With $E \ge 0$, at speeds of at least $\sqrt 2\,v_c$, the planet escapes: on a parabola at exactly the escape speed, on a hyperbola above it. The radial motion is a ball in the effective potential $U(r) = -GM/r + L^2/(2r^2)$.
+
+</Summary>
+
+<KeyEquations>
+
+The equation of motion, and the star in AU and years:
+
+$$
+\ddot{\mathbf r} = -\frac{GM}{r^3}\,\mathbf r , \qquad GM = 4\pi^2 M .
+$$
+
+The circular and escape speeds at distance $r$:
+
+$$
+v_c = \sqrt{\frac{GM}{r}} , \quad v_{\text{esc}} = \sqrt{\frac{2GM}{r}} = \sqrt 2\,v_c .
+$$
+
+The ellipse, with the star at a focus:
+
+$$
+\begin{gathered}
+r = \frac{p}{1 + e\cos(\theta - \omega)} , \\[4pt]
+p = a\,(1 - e^2) , \\[4pt]
+q = a\,(1 - e) , \qquad Q = a\,(1 + e) .
+\end{gathered}
+$$
+
+The two conserved quantities, and what they fix:
+
+$$
+\begin{gathered}
+L = x\,v_y - y\,v_x , \qquad \frac{dA}{dt} = \frac{|L|}{2} , \\[4pt]
+q\,v_q = Q\,v_Q = |L| , \\[4pt]
+E = \frac{v^2}{2} - \frac{GM}{r} = -\frac{GM}{2a} .
+\end{gathered}
+$$
+
+The third law, in general and in AU and years:
+
+$$
+T = 2\pi\sqrt{\frac{a^3}{GM}} , \qquad T^2 = \frac{a^3}{M} .
+$$
+
+The effective potential:
+
+$$
+U(r) = -\frac{GM}{r} + \frac{L^2}{2r^2} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Thinking that a heavier planet falls faster.** The planet's mass cancels: a pebble and a planet at the same place and speed follow the same orbit.
+- **Putting the star at the center of the ellipse.** It sits at a focus; the center is an empty point, and so is the other focus.
+- **Expecting the same speed at both ends of the long axis.** The ellipse is symmetric, but the star is not at its center: the planet is fastest at the perihelion, near the star, and slowest at the aphelion, far from it.
+- **Reading the second law as equal distances in equal times.** It is the areas that are equal; near the star the planet covers much more distance in the same time.
+- **Making the period depend on the eccentricity.** It depends on the semi-major axis alone: a circle and a long ellipse with the same $a$ take the same time.
+- **Thinking that the escape speed depends on the direction.** It depends only on the distance: at $\sqrt{2GM/r}$, in any direction that does not hit the star, the planet never comes back.
+- **Taking speeds and periods to scale with the distance.** The circular speed falls as $1/\sqrt r$ and the period grows as $r^{3/2}$.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+The model of this unit leaves out what makes real orbits drift. The planets pull on each other, so their ellipses turn slowly and their eccentricities change over thousands of years; the star itself moves around the common center of mass, which is how astronomers find planets around other stars by the wobble they cause; and close to a very heavy star, general relativity makes Mercury's ellipse turn by a tiny extra amount each orbit, one of the first tests of Einstein's theory. With three bodies or more there is in general no formula at all, and the motion can be chaotic, as in Lorenz's equations. The tools carry over all the same: conserved quantities, the effective potential and the linearization around a circular orbit, whose small oscillations are harmonic, like a pendulum's.
+
+<NextUnits />
+
+</ConceptSection>

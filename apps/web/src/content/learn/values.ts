@@ -52,6 +52,7 @@ import type { RunConfig } from "@phasorama/sim-core";
 import { linearMaps, mapsApply, mapsEllipseArea, mapsMeasureVector, type MapParams } from "@phasorama/sims";
 import { LYAPUNOV_N } from "@phasorama/sims/logistic-map";
 import { doubleWell, wellEnergy, wellEquilibria, wellMeasurePeriod, wellTrappedFrame, WELL_CRITICAL_FORCE, type WellParams } from "@phasorama/sims";
+import { orbitCircularSpeed, orbitEscapeSpeed, orbitGM, orbitMeasurePeriod, orbitOf, orbits, orbitSweptArea, type OrbitParams } from "@phasorama/sims";
 import { RIEMANN_DEFS, riemannLeadingError, riemannMeasuredOrder, riemannSum, type RiemannFunction, type RiemannRule } from "@phasorama/sims";
 import {
   LOGISTIC_DOUBLINGS,
@@ -2029,6 +2030,219 @@ function wellValues(decimal: "." | ","): UnitValues {
   return values;
 }
 
+/** A run of the orbits laboratory: a preset, with the star's mass and the followed start changed as an experiment asks. */
+export function orbitRun(preset: string, params: Partial<OrbitParams> = {}, start?: readonly number[]) {
+  const p = orbits.presets[preset]!;
+  const initial = start ? [[...start], ...(p.initial ?? []).slice(1)] : p.initial!;
+  const config = parseRunConfig(orbits, {
+    simId: orbits.id,
+    simVersion: orbits.version,
+    seed: 0,
+    ...p,
+    params: { ...orbits.defaults, ...p.params, ...params },
+    initial,
+  });
+  return orbits.simulate(config);
+}
+
+/** One astronomical unit in meters (exact, by definition) and one Julian year in seconds. */
+const AU_M = 149_597_870_700;
+const YEAR_S = 365.25 * 86_400;
+
+/**
+ * The orbits unit's numbers, from the module the laboratory runs: each preset's orbit (energy, angular momentum,
+ * eccentricity, perihelion, aphelion, period), the laboratory's runs measured as the results table measures them, and
+ * the checks' answers. Distances print with three decimals, speeds and periods with two.
+ */
+const orbitCache = new Map<string, UnitValues>();
+function orbitValues(decimal: "." | ","): UnitValues {
+  const cached = orbitCache.get(decimal);
+  if (cached) return cached;
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const run = orbitRun;
+  const SUN: OrbitParams = { mass: 1 };
+  const elementsOf = (r: ReturnType<typeof run>, i = 0) => r.scene.orbits[i]!;
+  const timed = (r: ReturnType<typeof run>, i = 0) => orbitMeasurePeriod(r.config, r.timeline[i]!) ?? Number.NaN;
+  const areasOf = (r: ReturnType<typeof run>) => {
+    const span = r.scene.sectorFrames[0]!;
+    const out: number[] = [];
+    for (let s = 0; (s + 1) * span <= r.config.frames; s++) out.push(orbitSweptArea(r.config, r.timeline[0]!, s * span, (s + 1) * span));
+    return out;
+  };
+  const vc = (r: number, M = 1) => orbitCircularSpeed({ mass: M }, r);
+  const across = (r: number, v: number, M = 1) => orbitOf({ mass: M }, r, 0, 0, v);
+
+  const planets = run("planets");
+  const ellipse = run("ellipse");
+  const areas = run("areas");
+  const comet = run("comet");
+  const oblique = run("oblique");
+  const heavy = run("heavy");
+  const escape = run("escape");
+  const eO = elementsOf(ellipse);
+  const aO = elementsOf(areas);
+  const cO = elementsOf(comet);
+  const oO = elementsOf(oblique);
+  const hO = elementsOf(heavy);
+  const xO = elementsOf(escape, 1);
+  const earthSpeedSI = (2 * Math.PI * AU_M) / YEAR_S;
+  const areaSpan = areas.scene.sectorFrames[0]! * areas.config.dt * areas.config.substeps;
+  const areaList = areasOf(areas);
+  const cometAreas = areasOf(comet);
+
+  // The laboratory's variations.
+  const slow = run("ellipse", {}, [1, 0, 0, 5]);
+  const slowO = elementsOf(slow);
+  const areas10 = elementsOf(run("areas", {}, [0.5, 0, 0, 10]));
+  const far = run("planets", {}, [2.5, 0, 0, 3.97]);
+  const turned = run("oblique", {}, [1, 0, 0, 6.71]);
+  const heavy4 = run("heavy", { mass: 4 });
+  const nearEscape = across(1, 8.8);
+  const wide = across(2, orbitEscapeSpeed(SUN, 1));
+
+  const numbers: Record<string, number> = {
+    // Lesson 1: circular orbits, the Earth in SI units and in AU and years, Venus and Mars.
+    earthSpeedKms: earthSpeedSI / 1000,
+    gmSunSI: (earthSpeedSI * earthSpeedSI * AU_M) / 1e20,
+    gmSun: orbitGM(SUN),
+    earthSpeed: vc(1),
+    venusSpeed: vc(0.723),
+    marsSpeed: vc(1.524),
+    venusPeriod: elementsOf(planets, 1).period,
+    marsPeriod: elementsOf(planets, 2).period,
+    venusTimed: timed(planets, 1),
+    marsTimed: timed(planets, 2),
+    earthAreal: elementsOf(planets).arealVelocity,
+    speedCheck: vc(4),
+    speedCheckLinearMistake: 2 * Math.PI * 4,
+    speedCheckInverseMistake: (2 * Math.PI) / 4,
+    periodCheck: Math.pow(4, 1.5),
+    periodCheckSquareMistake: 16,
+    periodCheckLinearMistake: 4,
+    // Lesson 2: the ellipse from 1 AU at 7.5 AU/yr; the slow start; the turned ellipse; the check.
+    ellipseRatio: 7.5 / vc(1),
+    ellipseE: eO.eccentricity,
+    ellipseQ: eO.apoapsis,
+    ellipseA: eO.semiMajor,
+    ellipseB: eO.semiMajor * Math.sqrt(1 - eO.eccentricity * eO.eccentricity),
+    ellipseP: eO.semiLatus,
+    ellipseAspect: Math.sqrt(1 - eO.eccentricity * eO.eccentricity),
+    ellipsePeriod: eO.period,
+    obliqueE: oO.eccentricity,
+    obliqueQ: oO.periapsis,
+    obliqueFar: oO.apoapsis,
+    obliqueAngle: (-oO.periapsisAngle * 180) / Math.PI,
+    obliquePeriod: oO.period,
+    eccCheck: 0.5,
+    eccCheckFocusMistake: 1,
+    eccCheckOverQMistake: 2 / 3,
+    // Lesson 3: the comet, the sectors of equal time, the check.
+    cometL: cO.angularMomentum,
+    cometQ: cO.apoapsis,
+    cometA: cO.semiMajor,
+    cometE: cO.eccentricity,
+    cometSlow: cO.speedApoapsis,
+    cometFastKms: (cO.speedPeriapsis * AU_M) / YEAR_S / 1000,
+    cometSlowKms: (cO.speedApoapsis * AU_M) / YEAR_S / 1000,
+    cometRatio: cO.speedPeriapsis / cO.speedApoapsis,
+    cometPeriod: cO.period,
+    cometSpan: comet.scene.sectorFrames[0]! * comet.config.dt * comet.config.substeps,
+    cometSector: cO.arealVelocity * comet.scene.sectorFrames[0]! * comet.config.dt * comet.config.substeps,
+    cometAreaMin: Math.min(...cometAreas),
+    cometAreaMax: Math.max(...cometAreas),
+    areasL: aO.angularMomentum,
+    areasAreal: aO.arealVelocity,
+    areasSpan: areaSpan,
+    areasSector: aO.arealVelocity * areaSpan,
+    areasAreaMin: Math.min(...areaList),
+    areasAreaMax: Math.max(...areaList),
+    areasQ: aO.apoapsis,
+    areasE: aO.eccentricity,
+    areasSlow: aO.speedApoapsis,
+    areasPeriod: aO.period,
+    areasEllipseArea: Math.PI * aO.semiMajor * aO.semiMajor * Math.sqrt(1 - aO.eccentricity * aO.eccentricity),
+    aphelionCheck: 2.5,
+    aphelionCheckInvertedMistake: 40,
+    aphelionCheckRootMistake: 5,
+    // Lesson 4: energy, the third law, escape, the effective potential.
+    ellipseEnergy: eO.energy,
+    ellipseL: eO.angularMomentum,
+    ellipseCircleR: eO.semiLatus,
+    ellipseUmin: -(orbitGM(SUN) ** 2) / (2 * eO.angularMomentum * eO.angularMomentum),
+    escapeSpeed: orbitEscapeSpeed(SUN, 1),
+    escapeSpeedKms: (Math.SQRT2 * earthSpeedSI) / 1000,
+    hyperbolaE: xO.eccentricity,
+    hyperbolaEnergy: xO.energy,
+    hyperbolaFar: Math.sqrt(2 * xO.energy),
+    heavyE: hO.eccentricity,
+    heavyQ: hO.periapsis,
+    heavyPeriod: hO.period,
+    heavyCirclePeriod: elementsOf(heavy, 1).period,
+    thirdCheck: Math.pow(2, 1.5),
+    thirdCheckFarMistake: Math.pow(3, 1.5),
+    thirdCheckLinearMistake: 2,
+    // Laboratory.
+    slowE: slowO.eccentricity,
+    slowQ: slowO.periapsis,
+    slowPeriod: slowO.period,
+    slowTimed: timed(slow),
+    ellipseTimed: timed(ellipse),
+    areasRatio: aO.apoapsis / aO.periapsis,
+    sectorCheck: aO.arealVelocity * areaSpan,
+    sectorCheckWholeMistake: aO.angularMomentum * areaSpan,
+    sectorCheckArcMistake: 11 * areaSpan,
+    areas10E: areas10.eccentricity,
+    areas10Q: areas10.apoapsis,
+    areas10Ratio: areas10.apoapsis / areas10.periapsis,
+    farCheck: Math.pow(2.5, 1.5),
+    farCheckSquareMistake: 2.5 * 2.5,
+    farCheckLinearMistake: 2.5,
+    farTimed: timed(far),
+    farE: elementsOf(far).eccentricity,
+    turnedE: elementsOf(turned).eccentricity,
+    turnedPeriod: elementsOf(turned).period,
+    turnedTimed: timed(turned),
+    obliqueTimed: timed(oblique),
+    heavy4E: elementsOf(heavy4).eccentricity,
+    heavy4Q: elementsOf(heavy4).periapsis,
+    heavy4Period: elementsOf(heavy4).period,
+    heavy4Timed: timed(heavy4),
+    escapeCheck: orbitEscapeSpeed(SUN, 2),
+    escapeCheckSameMistake: orbitEscapeSpeed(SUN, 1),
+    escapeCheckHalfMistake: orbitEscapeSpeed(SUN, 1) / 2,
+    nearEscapeE: nearEscape.eccentricity,
+    nearEscapeQ: nearEscape.apoapsis,
+    nearEscapePeriod: nearEscape.period,
+    wideE: wide.eccentricity,
+    // Final assessment.
+    finalSpeed: vc(9, 1),
+    finalSpeedLinearMistake: 2 * Math.PI * 9,
+    finalSpeedSquareMistake: (2 * Math.PI) / 9,
+    finalPeriod: Math.pow(9, 1.5),
+    finalPeriodLinearMistake: 9,
+    finalPeriodSquareMistake: 81,
+  };
+  // Decimals per value: three for distances and eccentricities, two for speeds, periods and energies.
+  const DIGITS: Record<string, number> = {
+    earthSpeedKms: 1, gmSunSI: 3, gmSun: 2, earthSpeed: 2, venusSpeed: 2, marsSpeed: 2, venusPeriod: 3, marsPeriod: 3, venusTimed: 3, marsTimed: 3,
+    earthAreal: 2, speedCheck: 2, speedCheckLinearMistake: 2, speedCheckInverseMistake: 2, periodCheck: 0, periodCheckSquareMistake: 0, periodCheckLinearMistake: 0,
+    ellipseRatio: 3, ellipsePeriod: 2, obliqueAngle: 1, obliquePeriod: 2, eccCheck: 1, eccCheckFocusMistake: 0, eccCheckOverQMistake: 2,
+    cometL: 2, cometSlow: 2, cometFastKms: 0, cometSlowKms: 1, ellipseAspect: 2, cometRatio: 1, cometPeriod: 2, cometSpan: 2, cometSector: 3, cometAreaMin: 3, cometAreaMax: 3,
+    areasL: 1, areasAreal: 2, areasSpan: 2, areasSector: 4, areasAreaMin: 4, areasAreaMax: 4, areasSlow: 2, areasPeriod: 2, areasEllipseArea: 2,
+    aphelionCheck: 1, aphelionCheckInvertedMistake: 0, aphelionCheckRootMistake: 0,
+    ellipseEnergy: 2, ellipseL: 2, ellipseUmin: 2, escapeSpeed: 2, escapeSpeedKms: 1, hyperbolaEnergy: 2, hyperbolaFar: 2,
+    heavyE: 2, heavyPeriod: 3, heavyCirclePeriod: 3, thirdCheck: 2, thirdCheckFarMistake: 2, thirdCheckLinearMistake: 0,
+    slowPeriod: 3, slowTimed: 3, ellipseTimed: 2, areasRatio: 2, sectorCheck: 4, sectorCheckWholeMistake: 3, sectorCheckArcMistake: 2, areas10Ratio: 2, farCheck: 2, farCheckSquareMistake: 2, farCheckLinearMistake: 1, farTimed: 2, farE: 4,
+    turnedPeriod: 3, turnedTimed: 3, obliqueTimed: 3, heavy4E: 2, heavy4Period: 3, heavy4Timed: 3,
+    escapeCheck: 2, escapeCheckSameMistake: 2, escapeCheckHalfMistake: 2, nearEscapeE: 3, nearEscapeQ: 0, nearEscapePeriod: 0, wideE: 0,
+    finalSpeed: 2, finalSpeedLinearMistake: 2, finalSpeedSquareMistake: 2, finalPeriod: 0, finalPeriodLinearMistake: 0, finalPeriodSquareMistake: 0,
+  };
+  const text = Object.fromEntries(Object.entries(numbers).map(([name, x]) => [name, (x < 0 ? "−" : "") + f(Math.abs(x), DIGITS[name] ?? 3)]));
+  const values = { text, numbers };
+  orbitCache.set(decimal, values);
+  return values;
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -2043,4 +2257,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "riemann-sums": riemannValues,
   "logistic-map": logisticValues,
   "equilibria-and-linearization": wellValues,
+  "orbits-and-keplers-laws": orbitValues,
 };

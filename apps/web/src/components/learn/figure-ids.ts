@@ -128,4 +128,12 @@ export const FIGURE_IDS = [
   "well-fold",
   "well-energy",
   "well-basins",
+  // Orbits and Kepler's laws
+  "orbit-cannon",
+  "orbit-planets",
+  "orbit-family",
+  "orbit-ellipse",
+  "orbit-sweep",
+  "orbit-third-law",
+  "orbit-potential",
 ] as const;

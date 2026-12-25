@@ -78,6 +78,20 @@ import { at, det, eigenpairs, NODE, nodeSplit, PK_MATRIX, pkPhases, SADDLE, SPRI
 import { closedOrbit, exampleV, periodBySize } from "../src/components/learn/figures/lv-data";
 import { cubic as vdpCubic, energyRate as vdpEnergyRate, gainPerTurn, lienard, limitCycle, periodCurve, settledCycle, vdpRun as vdpFigureRun } from "../src/components/learn/figures/vdp-data";
 import { basins, endsRight, energyCurve, foldBranches, polar, separatrices, ZOOMS, zoomPair } from "../src/components/learn/figures/well-data";
+import {
+  CANNON,
+  cannonball,
+  cometArc,
+  cometCover,
+  family,
+  familyParabola,
+  KEPLER_PLANETS,
+  MOUNTAIN,
+  potentialAt,
+  potentialEnergies,
+  turningPoints,
+  wellBottom,
+} from "../src/components/learn/figures/orbit-data";
 import { LN_TARGET, UNIT_VALUES, wellRun as wellModuleRun } from "../src/content/learn/values";
 import { LOCALES } from "../src/lib/learn/model";
 
@@ -125,6 +139,7 @@ describe("the figure registry", () => {
         ...UNIT_VALUES["riemann-sums"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["logistic-map"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["equilibria-and-linearization"]!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES["orbits-and-keplers-laws"]!(DECIMAL[locale]).numbers,
       };
       for (const id of FIGURE_IDS) {
         const html = renderToStaticMarkup(createElement(FIGURES[id], { locale, numbers }));
@@ -1152,5 +1167,66 @@ describe("double-well figures agree with the lessons' equations", () => {
       expect(stable).toHaveLength(2);
       for (const branch of stable) expect(Math.hypot(branch[0]![0], branch[0]![1])).toBeLessThan(1e-9);
     }
+  });
+});
+
+describe("orbit figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES["orbits-and-keplers-laws"]!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["orbits-and-keplers-laws"]!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+  /** The area of a closed polygon (the shoelace formula). */
+  const area = (pts: readonly (readonly [number, number])[]) =>
+    Math.abs(pts.reduce((s, [x, y], i) => s + x * pts[(i + 1) % pts.length]![1] - pts[(i + 1) % pts.length]![0] * y, 0)) / 2;
+
+  it("orbit-cannon: the three slower balls land, the circle keeps its height, and the faster ball comes back to the mountain", () => {
+    for (const f of CANNON) {
+      const { points, lands } = cannonball(f);
+      expect(lands, `${f}`).toBe(f < 1);
+      if (f === 1) for (const [x, y] of points) expect(Math.hypot(x, y)).toBeCloseTo(MOUNTAIN, 6);
+      if (f > 1) {
+        const [x, y] = points[points.length - 1]!;
+        expect(Math.hypot(x, y - MOUNTAIN)).toBeLessThan(0.05);
+      }
+    }
+  });
+
+  it("orbit-family: every orbit passes through the start, the middle one is a circle, and √2 times circular is a parabola", () => {
+    for (const o of family()) {
+      expect(o.points.some(([x, y]) => Math.hypot(x - 1, y) < 1e-9), `${o.f}`).toBe(true);
+      expect(o.orbit.eccentricity).toBeCloseTo(Math.abs(o.f * o.f - 1), 12);
+    }
+    expect(familyParabola().orbit.kind).toBe("parabola");
+  });
+
+  it("orbit-ellipse: names the perihelion and aphelion distances the lesson computes", () => {
+    expect(label("orbit-ellipse", "en")).toContain(`Q, ${n.ellipseQ!.toFixed(3)} AU`);
+    expect(label("orbit-ellipse", "es")).toContain(`Q, ${n.ellipseQ!.toFixed(3).replace(".", ",")} UA`);
+  });
+
+  it("orbit-third-law: every planet Kepler knew is within 1 % of T = a^(3/2)", () => {
+    for (const pl of KEPLER_PLANETS) expect(Math.abs(pl.T / pl.a ** 1.5 - 1), pl.name.en).toBeLessThan(0.01);
+  });
+
+  it("orbit-potential: the bottom is the circle of lesson 4, and the preset's energy turns at q = 1 and Q", () => {
+    const bottom = wellBottom();
+    expect(bottom.r).toBeCloseTo(n.ellipseCircleR!, 9);
+    expect(bottom.U).toBeCloseTo(n.ellipseUmin!, 9);
+    const E = potentialEnergies();
+    expect(E.ellipse).toBeCloseTo(n.ellipseEnergy!, 9);
+    const [q, Q] = turningPoints(E.ellipse);
+    expect(q).toBeCloseTo(1, 9);
+    expect(Q).toBeCloseTo(n.ellipseQ!, 9);
+    for (const r of [q!, Q!, ...turningPoints(E.parabola), ...turningPoints(E.hyperbola)]) expect(potentialAt(r)).toBeLessThan(Math.max(E.hyperbola, 0) + 1e-9);
+    expect(turningPoints(E.parabola)).toHaveLength(1);
+    expect(turningPoints(E.hyperbola)).toHaveLength(1);
+  });
+
+  it("cover: the comet's twelve wedges of equal time have equal areas, |L| T/24 each", () => {
+    const { orbit } = cometCover();
+    const T = orbit.period;
+    const expected = (orbit.arealVelocity * T) / 12;
+    for (let k = 0; k < 12; k++) expect(area([[0, 0], ...cometArc((k * T) / 12, ((k + 1) * T) / 12, 400)])).toBeCloseTo(expected, 3);
   });
 });

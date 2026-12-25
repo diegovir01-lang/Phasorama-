@@ -1,0 +1,136 @@
+{/* Órbitas y leyes de Kepler, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="La energía de una órbita">
+
+Por unidad de masa, un planeta tiene la energía cinética $v^2/2$ y la energía potencial gravitatoria $-GM/r$, medida desde cero lejos de la estrella: cuanto más cerca de la estrella, más negativa. Su suma
+
+$$
+E = \frac{v^2}{2} - \frac{GM}{r}
+$$
+
+se mantiene igual a lo largo de la órbita. Al acercarse a la estrella al ritmo $\dot r$, el planeta gana rapidez exactamente tan rápido como pierde energía potencial: la componente de la atracción a lo largo del movimiento es $-GM\,\dot r/r^2$, el ritmo de cambio de $v^2/2$, y el potencial cambia al ritmo $+GM\,\dot r/r^2$. La energía y el momento angular juntos fijan el tamaño de la órbita.
+
+<MathematicalDerivation title="La energía fija el semieje mayor">
+
+<Steps>
+
+<Step n={1} title="La energía en los dos extremos">
+
+En el perihelio y en el afelio la velocidad es perpendicular al radio, así que allí $v = |L|/r$ y $E = L^2/(2r^2) - GM/r$, lo que hace de las dos distancias $q$ y $Q$ raíces de una misma cuadrática:
+
+$$
+E\,r^2 + GM\,r - \frac{L^2}{2} = 0 .
+$$
+
+</Step>
+
+<Step n={2} title="La suma de las raíces">
+
+Como las raíces de una cuadrática $A r^2 + B r + C$ suman $-B/A$ y su producto es $C/A$:
+
+$$
+q + Q = -\frac{GM}{E} , \qquad q\,Q = -\frac{L^2}{2E} .
+$$
+
+</Step>
+
+<Step n={3} title="Energía y semieje mayor">
+
+Como $q + Q = 2a$, la energía de una órbita cerrada depende solo de su semieje mayor, y al despejar $v^2$ de $E = v^2/2 - GM/r$ se obtiene la ecuación **vis-viva**:
+
+$$
+E = -\frac{GM}{2a} , \qquad v^2 = GM\left(\frac{2}{r} - \frac{1}{a}\right) .
+$$
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+Una órbita cerrada tiene energía negativa, y cuanto más grande es la elipse, más cerca de cero. Dos inicios a la misma distancia y con la misma rapidez tienen la misma energía y por tanto el mismo semieje mayor, sea cual sea la dirección de sus velocidades; solo la excentricidad depende de la dirección.
+
+<WorkedExample title="La regla e = |f² − 1|">
+
+Un inicio justo de través a la distancia $r_0$ con $f$ veces la rapidez circular tiene $v^2 = f^2\,GM/r_0$.
+
+1. Su energía: $E = \dfrac{GM}{r_0}\Big(\dfrac{f^2}{2} - 1\Big)$, así que $a = -\dfrac{GM}{2E} = \dfrac{r_0}{2 - f^2}$.
+2. Con $f > 1$ el inicio es el perihelio, $q = r_0$, y $Q = 2a - r_0 = r_0\,f^2/(2 - f^2)$.
+3. Entonces $e = \dfrac{Q - q}{Q + q} = f^2 - 1$. Con $f < 1$ el inicio es el afelio, y los mismos pasos dan $e = 1 - f^2$.
+
+En el preajuste <Preset name="ellipse" />, $E =$ <Value of="ellipseEnergy" /> UA²/año², y $a = -GM/(2E) =$ <Value of="ellipseA" /> UA, como en la lección 2.
+
+</WorkedExample>
+
+</ConceptSection>
+
+<ConceptSection title="La tercera ley">
+
+La lección 3 encontró el periodo a partir de las áreas, $T = 2\pi a b/|L|$. El paso 2 de arriba da $L^2 = -2E\,qQ = GM\,qQ/a$, y con $qQ = a^2(1 - e^2) = b^2$ esto es $L^2 = GM\,b^2/a$. Al sustituir:
+
+$$
+T = \frac{2\pi a b}{b\sqrt{GM/a}} = 2\pi\sqrt{\frac{a^3}{GM}} .
+$$
+
+Esta es la **tercera ley** de Kepler: el cuadrado del periodo es proporcional al cubo del semieje mayor, $T^2 = 4\pi^2 a^3/GM$, con la misma constante para todo cuerpo que orbita la misma estrella. La excentricidad desapareció: una circunferencia y una elipse alargada con el mismo $a$ tardan lo mismo. En unidades astronómicas y años, con $GM = 4\pi^2 M$,
+
+$$
+T^2 = \frac{a^3}{M} .
+$$
+
+<Figure id="orbit-third-law" caption="Los periodos de los seis planetas que conocía Kepler frente a sus semiejes mayores, en escalas logarítmicas: Mercurio, Venus, la Tierra, Marte, Júpiter y Saturno. Los seis caen sobre la recta T = a^(3/2) de la tercera ley, de tres meses a casi treinta años." />
+
+<KnowledgeCheck id="orbit-third-check" />
+
+Una estrella más pesada atrae con más fuerza, así que sus órbitas son más rápidas: con $M = 2$, $T^2/a^3 = 1/2$.
+
+<Simulation preset="heavy" />
+
+En <Preset name="heavy" />, la estrella tiene $M = 2$, y el inicio de la Tierra, $(1;\ 0)$ a $2\pi$ UA/año justo de través, queda ahora por debajo de la rapidez circular, $2\pi\sqrt 2$: el inicio se vuelve el afelio de una elipse con $e =$ <Value of="heavyE" /> y perihelio a <Value of="heavyQ" /> UA, y una vuelta tarda <Value of="heavyPeriod" /> años. El segundo inicio, a la nueva rapidez circular, da la vuelta en <Value of="heavyCirclePeriod" /> años, $1/\sqrt 2$ de año.
+
+</ConceptSection>
+
+<ConceptSection title="El escape">
+
+La energía también decide si el planeta regresa alguna vez. Lejos de la estrella la energía potencial tiende a cero, y la cinética no puede ser negativa, así que un planeta con $E < 0$ nunca puede llegar lejos: da la vuelta en su afelio. Con $E \ge 0$ nada lo detiene. La **rapidez de escape** es la rapidez que hace $E = 0$:
+
+$$
+\frac{v_{\text{esc}}^2}{2} = \frac{GM}{r} , \qquad v_{\text{esc}} = \sqrt{\frac{2GM}{r}} = \sqrt 2\,v_c .
+$$
+
+A la distancia de la Tierra al Sol vale <Value of="escapeSpeed" /> UA/año, <Value of="escapeSpeedKms" /> km/s. A exactamente la rapidez de escape la órbita es una **parábola**, con $e = 1$, y el planeta se frena hacia rapidez cero mientras se aleja. Más rápido, la órbita es una **hipérbola**, con $e > 1$, y lejos de la estrella el planeta conserva la rapidez $\sqrt{2E}$.
+
+<Simulation preset="escape" />
+
+En <Preset name="escape" />, los dos inicios están en $(1;\ 0)$, justo de través. El seguido tiene exactamente la rapidez de escape, <Value of="escapeSpeed" /> UA/año, y se va por una parábola; el otro, a 10 UA/año, tiene $E =$ <Value of="hyperbolaEnergy" /> UA²/año² y se va por una hipérbola con $e =$ <Value of="hyperbolaE" />, alejándose a <Value of="hyperbolaFar" /> UA/año una vez lejos de la estrella. La tabla de resultados no da periodo ni afelio: no los hay.
+
+<KnowledgeCheck id="orbit-escape-direction" />
+
+</ConceptSection>
+
+<ConceptSection title="El potencial efectivo">
+
+El momento angular constante convierte la órbita en un problema de una sola variable, la distancia $r$. Se separa la velocidad en una parte a lo largo del radio, $\dot r$, y una parte de través, $|L|/r$; entonces $v^2 = \dot r^2 + L^2/r^2$, y la energía queda
+
+$$
+E = \frac{\dot r^2}{2} + U(r) , \qquad U(r) = -\frac{GM}{r} + \frac{L^2}{2r^2} .
+$$
+
+Esta es la energía de una bola que rueda a lo largo de una recta en el paisaje $U(r)$, el **potencial efectivo**. La bola solo puede estar donde $U(r) \le E$, y da la vuelta donde $U = E$: en el perihelio y en el afelio. El término $L^2/(2r^2)$ sube abruptamente cerca de la estrella e impide que caiga un planeta con cualquier momento angular.
+
+<Figure id="orbit-potential" caption="El potencial efectivo U(r) = −GM/r + L²/(2r²) para el momento angular del preajuste «Una elipse», con cuatro energías. En el fondo del pozo, la circunferencia: r nunca cambia. Por encima pero bajo cero, una elipse: r oscila entre q y Q, donde la recta de la energía corta la curva. En cero, una parábola, y por encima de cero, una hipérbola: la recta corta la curva una sola vez, en el perihelio, y r crece para siempre." />
+
+El fondo del pozo está en $r = L^2/GM$, donde la bola puede quedarse quieta: $r$ se mantiene constante, y la órbita es una circunferencia. Para el preajuste <Preset name="ellipse" />, $L =$ <Value of="ellipseL" /> UA²/año pone el fondo en $r =$ <Value of="ellipseCircleR" /> UA, con $U =$ <Value of="ellipseUmin" />; la energía, <Value of="ellipseEnergy" />, está por encima, y la recta $E$ corta la curva en 1 y en <Value of="ellipseQ" /> UA. El segundo panel de la simulación dibuja este paisaje para el planeta seguido, con $E$ en línea discontinua y la bola en $(r;\ U(r))$.
+
+<KnowledgeCheck id="orbit-potential-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- La energía por unidad de masa, $E = v^2/2 - GM/r$, se conserva. Para una órbita cerrada $E = -GM/(2a)$: el tamaño de la elipse depende solo de la energía, y la dirección del inicio fija solo su forma.
+- La tercera ley de Kepler: $T^2 = 4\pi^2 a^3/GM$, el mismo cociente para toda órbita alrededor de una estrella; en UA y años, $T^2 = a^3/M$.
+- Un planeta escapa cuando $E \ge 0$, a rapideces de al menos $v_{\text{esc}} = \sqrt{2GM/r} = \sqrt 2\,v_c$: por una parábola a exactamente esa rapidez, por una hipérbola por encima de ella.
+- El movimiento radial es una bola en el potencial efectivo $U(r) = -GM/r + L^2/(2r^2)$ con energía $E$: sus puntos de retorno son el perihelio y el afelio, y su fondo es la circunferencia.
+
+</Summary>

@@ -1120,6 +1120,102 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["lorenz-attractor", "van-der-pol", "lotka-volterra"],
   },
+  {
+    id: "orbits-and-keplers-laws",
+    slug: { en: "orbits-and-keplers-laws", es: "orbitas-y-leyes-de-kepler" },
+    title: { en: "Orbits and Kepler's laws", es: "Órbitas y leyes de Kepler" },
+    summary: {
+      en: "Why planets move on ellipses, sweep equal areas in equal times and take longer the farther out they are, all from Newton's law of gravitation, and when an orbit never closes.",
+      es: "Por qué los planetas se mueven en elipses, barren áreas iguales en tiempos iguales y tardan más cuanto más lejos están, todo a partir de la ley de gravitación de Newton, y cuándo una órbita no se cierra.",
+    },
+    intro: {
+      en: "Kepler found three rules in years of careful observations of Mars: the planets move on ellipses with the Sun at one focus, the line from the Sun to a planet sweeps equal areas in equal times, and the square of a planet's period grows as the cube of its distance. Newton showed that all three follow from a single law, a pull toward the Sun that weakens as the square of the distance. This unit derives each rule from that law, in astronomical units and years, where the Earth's numbers are 1. A simulation integrates Newton's law from any start and draws the ellipse the theory predicts, the areas swept in equal times and the energy that decides whether the planet ever comes back.",
+      es: "Kepler encontró tres reglas en años de observaciones cuidadosas de Marte: los planetas se mueven en elipses con el Sol en uno de sus focos, la línea del Sol a un planeta barre áreas iguales en tiempos iguales, y el cuadrado del periodo de un planeta crece como el cubo de su distancia. Newton mostró que las tres se siguen de una sola ley, una atracción hacia el Sol que se debilita con el cuadrado de la distancia. Esta unidad deduce cada regla de esa ley, en unidades astronómicas y años, donde los números de la Tierra valen 1. Una simulación integra la ley de Newton desde cualquier inicio y dibuja la elipse que predice la teoría, las áreas barridas en tiempos iguales y la energía que decide si el planeta regresa algún día.",
+    },
+    access: "pro",
+    sim: { id: "orbits", preset: "planets", presets: ["planets", "ellipse", "areas", "comet", "oblique", "heavy", "escape"] },
+    applications: [
+      {
+        en: "Space flight: a spacecraft between planets coasts on an ellipse around the Sun. A transfer from the Earth to Mars is half an ellipse with its perihelion at the Earth's orbit and its aphelion at Mars's, and the third law gives the months it takes.",
+        es: "Los vuelos espaciales: una nave entre planetas viaja sin motor en una elipse alrededor del Sol. Una transferencia de la Tierra a Marte es media elipse con su perihelio en la órbita de la Tierra y su afelio en la de Marte, y la tercera ley da los meses que tarda.",
+      },
+      {
+        en: "Weighing the sky: the third law turns a period and a distance into a mass. It gives the mass of the Sun from the Earth's year, of Jupiter from its moons, and of the black hole at the center of our galaxy from the stars that orbit it.",
+        es: "Pesar el cielo: la tercera ley convierte un periodo y una distancia en una masa. Da la masa del Sol a partir del año terrestre, la de Júpiter a partir de sus lunas y la del agujero negro del centro de nuestra galaxia a partir de las estrellas que lo orbitan.",
+      },
+      {
+        en: "Satellites and comets: a satellite's height fixes its period, which is why communication satellites that hover over one spot all sit at the same height. A comet's long ellipse tells when it comes back, and an orbit with too much energy says it will never return.",
+        es: "Satélites y cometas: la altura de un satélite fija su periodo, y por eso los satélites de comunicaciones que se quedan sobre un mismo punto están todos a la misma altura. La elipse alargada de un cometa dice cuándo regresa, y una órbita con demasiada energía dice que no regresará nunca.",
+      },
+    ],
+    objectives: [
+      { en: "Derive the circular speed √(GM/r) and the period of a circular orbit from Newton's law of gravitation, and use astronomical units and years, where GM = 4π² for the Sun.", es: "Deducir la rapidez circular √(GM/r) y el periodo de una órbita circular a partir de la ley de gravitación de Newton, y usar unidades astronómicas y años, donde GM = 4π² para el Sol." },
+      { en: "Describe an ellipse by its semi-major axis and eccentricity, locate its perihelion and aphelion, and predict from the starting speed whether a start is one or the other.", es: "Describir una elipse por su semieje mayor y su excentricidad, ubicar su perihelio y su afelio, y predecir a partir de la rapidez inicial si un inicio es uno u otro." },
+      { en: "Prove the law of equal areas from the conservation of angular momentum, and use it to relate the speeds at perihelion and aphelion.", es: "Demostrar la ley de las áreas iguales a partir de la conservación del momento angular, y usarla para relacionar las rapideces en el perihelio y el afelio." },
+      { en: "Relate the energy of an orbit to its semi-major axis, derive the third law T² = 4π² a³/GM, and find the escape speed.", es: "Relacionar la energía de una órbita con su semieje mayor, deducir la tercera ley T² = 4π² a³/GM y encontrar la rapidez de escape." },
+      { en: "Read the radial motion in the effective potential, and tell a closed orbit from an open one by the sign of its energy.", es: "Leer el movimiento radial en el potencial efectivo, y distinguir una órbita cerrada de una abierta por el signo de su energía." },
+    ],
+    prerequisites: {
+      units: ["universal-gravitation", "newtons-laws"],
+      concepts: [
+        { en: "Newton's second law, and uniform circular motion with its centripetal acceleration v²/r.", es: "La segunda ley de Newton, y el movimiento circular uniforme con su aceleración centrípeta v²/r." },
+        { en: "Kinetic and potential energy, and the conservation of energy.", es: "La energía cinética y la potencial, y la conservación de la energía." },
+        { en: "Vectors in the plane: components, length, and the area of a triangle from two sides.", es: "Los vectores en el plano: componentes, longitud y el área de un triángulo a partir de dos lados." },
+      ],
+    },
+    lessons: [
+      {
+        id: "circular",
+        slug: { en: "falling-around-the-sun", es: "cayendo-alrededor-del-sol" },
+        title: { en: "Falling around the Sun", es: "Cayendo alrededor del Sol" },
+        summary: { en: "Newton's law of gravitation, the speed and period of a circular orbit, and the units in which the Earth's numbers are 1.", es: "La ley de gravitación de Newton, la rapidez y el periodo de una órbita circular, y las unidades en que los números de la Tierra valen 1." },
+        kind: "concepts",
+        minutes: 20,
+        preview: true,
+      },
+      {
+        id: "ellipses",
+        slug: { en: "the-first-law-ellipses", es: "la-primera-ley-elipses" },
+        title: { en: "The first law: ellipses", es: "La primera ley: elipses" },
+        summary: { en: "What a start faster or slower than circular does, the geometry of the ellipse, and the Sun at one of its foci.", es: "Qué hace un inicio más rápido o más lento que el circular, la geometría de la elipse y el Sol en uno de sus focos." },
+        kind: "concepts",
+        minutes: 20,
+      },
+      {
+        id: "areas",
+        slug: { en: "the-second-law-equal-areas", es: "la-segunda-ley-areas-iguales" },
+        title: { en: "The second law: equal areas", es: "La segunda ley: áreas iguales" },
+        summary: { en: "The area swept by the line from the Sun, the angular momentum that keeps its rate constant, and the speeds at perihelion and aphelion.", es: "El área que barre la línea desde el Sol, el momento angular que mantiene constante su ritmo y las rapideces en el perihelio y el afelio." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "energy",
+        slug: { en: "energy-the-third-law-and-escape", es: "energia-tercera-ley-y-escape" },
+        title: { en: "Energy, the third law and escape", es: "Energía, tercera ley y escape" },
+        summary: { en: "The energy of an orbit and its semi-major axis, the third law, the escape speed, and the effective potential.", es: "La energía de una órbita y su semieje mayor, la tercera ley, la rapidez de escape y el potencial efectivo." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: faster or slower than circular, unequal speeds, the third law, same energy and same period, a heavier star, and escape.", es: "Seis experimentos: más rápido o más lento que el circular, rapideces desiguales, la tercera ley, misma energía y mismo periodo, una estrella más pesada y el escape." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["simple-pendulum", "equilibria-and-linearization", "lotka-volterra"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

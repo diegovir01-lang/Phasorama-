@@ -291,6 +291,27 @@ the γ, F and starts it loads, and where its balls end.
 | 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the plane, the landscape and the readout; lessons 1–4 explain them | — | not needed |
 | Unit page | — | What the unit is about | Cover: the separatrices with trajectories settling in both valleys | Cover (data) | done |
 
+## Orbits and Kepler's laws (done)
+
+Every figure is drawn from the unit's own model (`orbit-data.ts`, which calls the simulation's `orbitOf`, `conic`,
+`kepler`, `circularSpeed` and `effectivePotential`; Newton's cannon is integrated there with RK4 on the same law).
+Colors, as in the simulation: blue, the paths of planets and the areas they sweep; orange, the star; magenta, the
+star's pull; ink, velocities, the geometry of the ellipse and the effective potential; dashed, open orbits and
+energies. Tests check each figure's numbers against the lesson; `orbits-lessons.test.ts` checks that each
+simulation's description names the star's mass, the start and its velocity, and the orbits its lessons describe.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 Falling around the Sun | Falling around the star | That an orbit is a fall that keeps missing | `orbit-cannon`: Newton's cannon, three balls landing, the circle and a wider ellipse | Diagram (data) | done |
+| 1 | Astronomical units and years | How speed and path length change with distance | `orbit-planets`: Venus, the Earth and Mars to scale with their speeds | Diagram (data) | done |
+| 2 The first law | Faster or slower than a circle | Where the start sits on the orbit | `orbit-family`: one start at 0.7 to 1.2 times circular, and the parabola at √2 | Diagram (data) | done |
+| 2 | The ellipse | What a, b, c, p, q and Q measure | `orbit-ellipse`: the preset's ellipse with both foci and every length | Annotated (data) | done |
+| 3 The second law | Why the areas are equal | The thin triangle swept in dt | `orbit-sweep`: r, v dt and dA (a derivation step) | Diagram | done |
+| 4 Energy, the third law and escape | The third law | That real planets obey it | `orbit-third-law`: the six planets Kepler knew on log–log axes with T = a^(3/2) | Data (measured) | done |
+| 4 | The effective potential | Turning points and the four kinds of orbit | `orbit-potential`: U(r) for the preset's L with four energies | Diagram (data) | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the plane, the potential and the readout; lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: a comet's ellipse through the inner planets, twelve wedges of equal time | Cover (data) | done |
+
 No more than three paragraphs in a row without a figure, a graph, a question, an example, a simulation or an
 illustrated derivation step. A test enforces it in every unit (`learn-content.test.ts`, `proseRuns`). Display equations neither count nor break a run, and neither does the one-sentence line that
 leads into one. Reference blocks (summary, key equations, common mistakes, assumptions, how we tested) and the

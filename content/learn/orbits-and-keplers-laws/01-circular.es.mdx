@@ -1,0 +1,110 @@
+{/* Órbitas y leyes de Kepler, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Una sola ley para una manzana y un planeta">
+
+La ley de gravitación universal de Newton dice que dos cuerpos se atraen con una fuerza proporcional al producto de sus masas e inversamente proporcional al cuadrado de la distancia entre ellos. Para un planeta de masa $m$ a una distancia $r$ de una estrella de masa $M$, la fuerza apunta hacia la estrella y su tamaño es
+
+$$
+F = \frac{G M m}{r^2} ,
+$$
+
+donde $G$ es la constante de Newton. Por la segunda ley de Newton, la aceleración del planeta es $F/m = GM/r^2$: la masa del propio planeta se cancela. Una manzana y la Luna a la misma distancia de la Tierra caen con la misma aceleración, y una piedrita y un planeta a la misma distancia del Sol siguen el mismo camino.
+
+<KnowledgeCheck id="orbit-mass-check" />
+
+Con la estrella en el origen y el planeta en $\mathbf r = (x, y)$, la aceleración tiene tamaño $GM/r^2$ y apunta en la dirección de $-\mathbf r/r$, hacia la estrella. Esa es la ecuación de toda la unidad:
+
+$$
+\ddot{\mathbf r} = -\frac{GM}{r^3}\,\mathbf r , \qquad r = \sqrt{x^2 + y^2} .
+$$
+
+Lleva incorporadas tres simplificaciones. La estrella se queda quieta: el Sol tiene unas 333 000 veces la masa de la Tierra, así que la atracción que mueve a la Tierra apenas mueve al Sol. Los planetas no se atraen entre sí, lo que desplaza sus órbitas solo un poco a lo largo de siglos. Y el movimiento se queda en un plano, el del inicio y la velocidad inicial, porque la fuerza nunca apunta fuera de él.
+
+</ConceptSection>
+
+<ConceptSection title="Cayendo alrededor de la estrella">
+
+Newton imaginó un cañón en una montaña altísima que dispara en horizontal. Una bala lenta cae al suelo cerca; una más rápida cae más lejos, porque el suelo se curva bajo ella mientras cae. A la rapidez justa, el suelo se curva exactamente tan rápido como cae la bala, y la bala nunca toca tierra: cae alrededor del planeta para siempre. Una órbita es una caída que nunca acierta.
+
+<Figure id="orbit-cannon" caption="El cañón de Newton, calculado con la ley de gravitación: las balas disparadas en horizontal desde la cima de una montaña a 0,6, 0,8 y 0,9 veces la rapidez circular caen sobre el planeta; a la rapidez circular la bala da la vuelta en una circunferencia, y más rápido aún se aleja en una elipse y regresa a la montaña." />
+
+En una circunferencia de radio $r$ a rapidez constante $v$, un cuerpo acelera hacia el centro a $v^2/r$, la aceleración centrípeta del movimiento circular uniforme. La gravedad aporta justo eso cuando
+
+$$
+\frac{v^2}{r} = \frac{GM}{r^2} , \qquad \text{así que} \qquad v_c = \sqrt{\frac{GM}{r}} .
+$$
+
+Esta es la **rapidez circular** a la distancia $r$. Una circunferencia de longitud $2\pi r$ recorrida a esa rapidez tarda el periodo
+
+$$
+T = \frac{2\pi r}{v_c} = 2\pi \sqrt{\frac{r^3}{GM}} .
+$$
+
+Cuanto más lejos, más lento se mueve el planeta y más largo es su camino, así que el periodo crece más rápido que la distancia: como $r^{3/2}$.
+
+<WorkedExample title="La rapidez de la Tierra y el GM del Sol">
+
+La Tierra da la vuelta al Sol en una órbita casi circular de radio $1{,}496 \times 10^{11}$ m, la **unidad astronómica** (UA), en un año, $3{,}156 \times 10^7$ s.
+
+1. Su rapidez es la longitud de la circunferencia entre el año: $v = 2\pi r/T =$ <Value of="earthSpeedKms" /> km/s.
+2. Esa tiene que ser la rapidez circular, así que $GM = v^2 r =$ <Value of="gmSunSI" /> $\times 10^{20}$ m³/s².
+
+No hace falta conocer por separado $G$ ni la masa del Sol: toda órbita alrededor del Sol depende de su producto, y el año terrestre lo mide.
+
+</WorkedExample>
+
+</ConceptSection>
+
+<ConceptSection title="Unidades astronómicas y años">
+
+Números como $10^{20}$ esconden el patrón. Medida en unidades astronómicas y años, la órbita de la Tierra tiene $r = 1$ y $T = 1$, su rapidez es $2\pi$ UA por año, y el producto $GM$ del Sol es
+
+$$
+\begin{gathered}
+GM_\odot = v^2 r = 4\pi^2 \ \text{UA}^3/\text{año}^2 \\[4pt]
+\approx 39{,}48 \ \text{UA}^3/\text{año}^2 .
+\end{gathered}
+$$
+
+Una estrella de $M$ masas solares tiene $GM = 4\pi^2 M$. La simulación y el resto de la unidad usan estas unidades, en las que la rapidez circular y el periodo de una circunferencia son
+
+$$
+v_c = 2\pi \sqrt{\frac{M}{r}} , \qquad T = \sqrt{\frac{r^3}{M}} .
+$$
+
+Alrededor del Sol, $M = 1$ y $T^2 = r^3$. Venus, a 0,723 UA, se mueve a <Value of="venusSpeed" /> UA/año y tarda <Value of="venusPeriod" /> años; Marte, a 1,524 UA, se mueve a <Value of="marsSpeed" /> UA/año y tarda <Value of="marsPeriod" /> años. Ambos periodos quedan a menos de un día de los 225 y 687 días que miden los astrónomos.
+
+<Figure id="orbit-planets" caption="Venus, la Tierra y Marte en circunferencias a escala, con sus rapideces circulares en UA por año: el planeta interior es el más rápido y su circunferencia es la más corta, así que su año es el más corto de los tres." />
+
+<KnowledgeCheck id="orbit-speed-check" />
+
+La rapidez baja como $1/\sqrt r$ y el periodo crece como $r^{3/2}$: ninguno es proporcional a la distancia. Un planeta cuatro veces más lejos que la Tierra se mueve a la mitad de la rapidez de la Tierra por un camino cuatro veces más largo.
+
+<KnowledgeCheck id="orbit-period-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La simulación integra $\ddot{\mathbf r} = -GM\,\mathbf r/r^3$ en UA y años desde hasta cuatro inicios. Su primer panel, a la izquierda o arriba, es el plano de la órbita, $x$ a lo ancho e $y$ hacia arriba, con la estrella como un disco naranja en el centro; el planeta seguido es azul y los demás grises. La curva discontinua es la órbita que la teoría predice desde cada inicio, dibujada antes de que el planeta llegue. Las cuñas sombreadas son las áreas que barre la línea desde la estrella en tiempos iguales, que explica la lección 3, y las dos flechas sobre el planeta seguido son su velocidad, en tinta, y la atracción de la estrella, en magenta. El segundo panel es el potencial efectivo, el tema de la lección 4. El contador junto al botón de reproducir marca el tiempo $t$ en años.
+
+<Simulation preset="planets" />
+
+En <Preset name="planets" />, se sigue a la Tierra desde $(1;\ 0)$ a $2\pi$ UA/año, justo de través; Venus y Marte parten de la misma recta a sus rapideces circulares. Todas las órbitas siguen siendo circunferencias, los planetas interiores les sacan vueltas a los exteriores, y en los cuatro años de la corrida la Tierra da cuatro vueltas, Venus seis y media y Marte poco más de dos. La tabla de resultados mide la vuelta de Venus en la corrida: <Value of="venusTimed" /> años.
+
+<KnowledgeCheck id="orbit-faster-predict" />
+
+<Simulation preset="ellipse" />
+
+En <Preset name="ellipse" />, el planeta parte del mismo punto, $(1;\ 0)$, justo de través pero más rápido: a 7,5 UA/año, <Value of="ellipseRatio" /> veces la rapidez circular. La atracción ya no alcanza para curvar el camino en una circunferencia: el planeta se aleja de la estrella, se frena mientras sube, da la vuelta a <Value of="ellipseQ" /> UA y vuelve a caer hasta donde empezó, <Value of="ellipsePeriod" /> años después. La curva cerrada que traza es una elipse, el tema de la próxima lección.
+
+</ConceptSection>
+
+<Summary>
+
+- Una estrella de masa $M$ atrae a un planeta con una aceleración $GM/r^2$ que no depende de la masa del planeta: $\ddot{\mathbf r} = -GM\,\mathbf r/r^3$.
+- Una órbita es una caída que nunca acierta. A la rapidez circular $v_c = \sqrt{GM/r}$, justo de través, la caída curva el camino en una circunferencia de periodo $T = 2\pi\sqrt{r^3/GM}$.
+- En unidades astronómicas y años la Tierra tiene $r = 1$, $T = 1$ y rapidez $2\pi$, y una estrella de $M$ masas solares tiene $GM = 4\pi^2 M$. Alrededor del Sol, $T^2 = r^3$ para toda órbita circular.
+- Un inicio más rápido que el circular no sale disparado de inmediato: sube, se frena, da la vuelta y regresa por una curva cerrada.
+
+</Summary>

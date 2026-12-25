@@ -218,13 +218,17 @@ export interface OrbitScene {
   sectorFrames: number[];
 }
 
-/** The half-width of the view: the farthest aphelion or start, with a margin, between 1.2 and 8 AU. */
+/**
+ * The half-width of the view: the farthest aphelion or start, with a margin, between 1.2 and 8 AU. An open orbit has
+ * no aphelion; it gets four times its perihelion distance, so the planet is seen leaving.
+ */
 export function reachOf(orbits: readonly Orbit[], starts: readonly number[][]): number {
   let far = 0;
   orbits.forEach((o, i) => {
     const s = starts[i]!;
     far = Math.max(far, dmath.hypot(s[0]!, s[1]!));
     if (Number.isFinite(o.apoapsis)) far = Math.max(far, o.apoapsis);
+    else if (o.kind !== "crash") far = Math.max(far, 4 * o.periapsis);
   });
   return Math.min(8, Math.max(1.2, 1.12 * far));
 }

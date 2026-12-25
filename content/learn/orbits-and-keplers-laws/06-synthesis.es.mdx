@@ -1,0 +1,90 @@
+{/* Órbitas y leyes de Kepler, lección 6: síntesis y evaluación final (español). */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Un planeta alrededor de una estrella de masa $M$ obedece $\ddot{\mathbf r} = -GM\,\mathbf r/r^3$, la ley de gravitación de Newton con la estrella fija. La masa del propio planeta se cancela. En unidades astronómicas y años, $GM = 4\pi^2 M$.
+- A la rapidez circular $v_c = \sqrt{GM/r}$, justo de través, la órbita es una circunferencia de periodo $2\pi\sqrt{r^3/GM}$. Más rápido, el inicio es el perihelio de una elipse; más lento, el afelio.
+- **Primera ley.** Toda órbita ligada es una elipse con la estrella en uno de sus focos, $r = p/[1 + e\cos(\theta - \omega)]$, con distancias mínima y máxima $q = a(1 - e)$ y $Q = a(1 + e)$.
+- **Segunda ley.** La línea desde la estrella barre área al ritmo constante $|L|/2$, porque una fuerza dirigida hacia un centro fijo mantiene constante el momento angular $L = x v_y - y v_x$. En los dos extremos, $q\,v_q = Q\,v_Q$.
+- **Tercera ley.** La energía $E = v^2/2 - GM/r$ se conserva y fija el semieje mayor, $E = -GM/(2a)$; el periodo depende solo de $a$, $T^2 = 4\pi^2 a^3/GM$.
+- Con $E \ge 0$, a rapideces de al menos $\sqrt 2\,v_c$, el planeta escapa: por una parábola a exactamente la rapidez de escape, por una hipérbola por encima de ella. El movimiento radial es una bola en el potencial efectivo $U(r) = -GM/r + L^2/(2r^2)$.
+
+</Summary>
+
+<KeyEquations>
+
+La ecuación de movimiento, y la estrella en UA y años:
+
+$$
+\ddot{\mathbf r} = -\frac{GM}{r^3}\,\mathbf r , \qquad GM = 4\pi^2 M .
+$$
+
+Las rapideces circular y de escape a la distancia $r$:
+
+$$
+v_c = \sqrt{\frac{GM}{r}} , \quad v_{\text{esc}} = \sqrt{\frac{2GM}{r}} = \sqrt 2\,v_c .
+$$
+
+La elipse, con la estrella en un foco:
+
+$$
+\begin{gathered}
+r = \frac{p}{1 + e\cos(\theta - \omega)} , \\[4pt]
+p = a\,(1 - e^2) , \\[4pt]
+q = a\,(1 - e) , \qquad Q = a\,(1 + e) .
+\end{gathered}
+$$
+
+Las dos cantidades conservadas, y lo que fijan:
+
+$$
+\begin{gathered}
+L = x\,v_y - y\,v_x , \qquad \frac{dA}{dt} = \frac{|L|}{2} , \\[4pt]
+q\,v_q = Q\,v_Q = |L| , \\[4pt]
+E = \frac{v^2}{2} - \frac{GM}{r} = -\frac{GM}{2a} .
+\end{gathered}
+$$
+
+La tercera ley, en general y en UA y años:
+
+$$
+T = 2\pi\sqrt{\frac{a^3}{GM}} , \qquad T^2 = \frac{a^3}{M} .
+$$
+
+El potencial efectivo:
+
+$$
+U(r) = -\frac{GM}{r} + \frac{L^2}{2r^2} .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Pensar que un planeta más pesado cae más rápido.** La masa del planeta se cancela: una piedrita y un planeta en el mismo lugar y con la misma velocidad siguen la misma órbita.
+- **Poner la estrella en el centro de la elipse.** Está en un foco; el centro es un punto vacío, y también lo es el otro foco.
+- **Esperar la misma rapidez en los dos extremos del eje largo.** La elipse es simétrica, pero la estrella no está en su centro: el planeta es más rápido en el perihelio, cerca de la estrella, y más lento en el afelio, lejos de ella.
+- **Leer la segunda ley como distancias iguales en tiempos iguales.** Lo que es igual son las áreas; cerca de la estrella el planeta recorre mucha más distancia en el mismo tiempo.
+- **Hacer que el periodo dependa de la excentricidad.** Depende solo del semieje mayor: una circunferencia y una elipse alargada con el mismo $a$ tardan lo mismo.
+- **Pensar que la rapidez de escape depende de la dirección.** Depende solo de la distancia: a $\sqrt{2GM/r}$, en cualquier dirección que no choque con la estrella, el planeta nunca regresa.
+- **Suponer que las rapideces y los periodos son proporcionales a la distancia.** La rapidez circular baja como $1/\sqrt r$ y el periodo crece como $r^{3/2}$.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas abarcan toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva esto">
+
+El modelo de esta unidad deja fuera lo que hace derivar a las órbitas reales. Los planetas se atraen entre sí, así que sus elipses giran lentamente y sus excentricidades cambian a lo largo de miles de años; la propia estrella se mueve alrededor del centro de masa común, y así es como los astrónomos encuentran planetas alrededor de otras estrellas, por el bamboleo que causan; y cerca de una estrella muy pesada, la relatividad general hace girar la elipse de Mercurio un poquito más en cada órbita, una de las primeras pruebas de la teoría de Einstein. Con tres cuerpos o más, en general no hay fórmula alguna, y el movimiento puede ser caótico, como en las ecuaciones de Lorenz. Las herramientas se trasladan de todos modos: las cantidades conservadas, el potencial efectivo y la linealización alrededor de una órbita circular, cuyas oscilaciones pequeñas son armónicas, como las de un péndulo.
+
+<NextUnits />
+
+</ConceptSection>

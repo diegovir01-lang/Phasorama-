@@ -1,0 +1,117 @@
+{/* Órbitas y leyes de Kepler, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Rápido cerca de la estrella, lento lejos de ella">
+
+Un cometa en una elipse alargada hace evidente la segunda ley. Pasa cerca del Sol, luego se aleja mucho más allá de los planetas y regresa, y la simulación sombrea el sector que barre su línea desde el Sol en cada tramo de tiempo igual.
+
+<KnowledgeCheck id="orbit-areas-predict" />
+
+<Simulation preset="comet" />
+
+En <Preset name="comet" />, el cometa parte de su perihelio, $(0{,}3;\ 0)$, a 15,8 UA/año justo de través. Su elipse tiene $e =$ <Value of="cometE" /> y llega hasta <Value of="cometQ" /> UA, más allá de la órbita de Júpiter, y una vuelta tarda <Value of="cometPeriod" /> años. Cada sector sombreado abarca <Value of="cometSpan" /> años del movimiento.
+
+Cerca del Sol el cometa cruza a toda prisa un sector largo y delgado; lejos, se arrastra por uno corto y ancho. La tabla de resultados mide el área de cada sector sobre el camino que el cometa siguió de verdad: todos miden <Value of="cometAreaMin" /> UA², hasta la última cifra que se muestra.
+
+La **segunda ley** de Kepler dice que la línea del Sol a un planeta barre áreas iguales en tiempos iguales. Kepler la encontró en las observaciones de Marte antes de saber que la órbita era una elipse. La ley de Newton la explica, y la explicación solo necesita que la fuerza apunte hacia el Sol.
+
+</ConceptSection>
+
+<ConceptSection title="Por qué las áreas son iguales">
+
+<MathematicalDerivation title="El ritmo al que se barre el área">
+
+<Steps>
+
+<Step n={1} title="Un triángulo delgado" figure="orbit-sweep">
+
+En un tiempo corto $dt$ el planeta pasa de $\mathbf r$ a $\mathbf r + \mathbf v\,dt$, y la línea desde la estrella barre, a primer orden, el triángulo delgado de lados $\mathbf r$ y $\mathbf v\,dt$, cuya área es la mitad del producto cruz de esos dos lados:
+
+$$
+dA = \tfrac12\,\big|x\,v_y - y\,v_x\big|\,dt .
+$$
+
+Así que la línea barre área al ritmo $dA/dt = \tfrac12 |L|$, con $L = x\,v_y - y\,v_x$, el **momento angular** del planeta por unidad de masa.
+
+</Step>
+
+<Step n={2} title="Qué tan rápido cambia L">
+
+Se deriva $L$ con la regla del producto, usando $\dot x = v_x$, $\dot y = v_y$ y las aceleraciones $a_x = \dot v_x$, $a_y = \dot v_y$:
+
+$$
+\begin{aligned}
+\dot L &= v_x v_y + x\,a_y - v_y v_x - y\,a_x \\
+&= x\,a_y - y\,a_x .
+\end{aligned}
+$$
+
+</Step>
+
+<Step n={3} title="Una fuerza hacia la estrella">
+
+La gravedad da $\mathbf a = -k\,\mathbf r$ con $k = GM/r^3$, es decir $a_x = -kx$ y $a_y = -ky$, de modo que:
+
+$$
+\dot L = x\,(-ky) - y\,(-kx) = 0 .
+$$
+
+El momento angular nunca cambia, y tampoco el ritmo $dA/dt = |L|/2$: áreas iguales en tiempos iguales.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+El paso 3 solo usó que la aceleración apunta en la dirección de $-\mathbf r$, nunca cuánto vale $k$. La segunda ley vale para cualquier fuerza dirigida hacia un centro fijo, dependa como dependa de la distancia; el inverso del cuadrado importa para la forma de la órbita y para su periodo, no para las áreas. En cada órbita de la simulación, $L$ queda fijado por el inicio: $L = x_0\,v_0$ para un inicio $(x_0;\ 0)$ con velocidad $(u_0;\ v_0)$.
+
+<KnowledgeCheck id="orbit-central-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Rapideces en el perihelio y el afelio">
+
+En el perihelio y en el afelio el planeta se mueve en ángulo recto con la línea desde la estrella: está en su punto más cercano o más lejano, sin acercarse ni alejarse. Allí el producto cruz es simplemente distancia por rapidez, y el momento angular constante liga las dos rapideces:
+
+$$
+|L| = q\,v_q = Q\,v_Q , \qquad \frac{v_q}{v_Q} = \frac{Q}{q} .
+$$
+
+La rapidez es inversamente proporcional a la distancia en estos dos puntos, y solo en ellos: en cualquier otro lugar, parte de la velocidad apunta hacia la estrella o en dirección contraria y no barre área.
+
+<WorkedExample title="La rapidez del cometa en el afelio">
+
+El cometa parte de su perihelio, $q = 0{,}3$ UA, a $v_q = 15{,}8$ UA/año.
+
+1. Su momento angular: $L = q\,v_q =$ <Value of="cometL" /> UA²/año.
+2. Su afelio está en $Q =$ <Value of="cometQ" /> UA, así que su rapidez allí es $v_Q = L/Q =$ <Value of="cometSlow" /> UA/año.
+3. El cociente de las dos rapideces es $Q/q =$ <Value of="cometRatio" />.
+
+En kilómetros por segundo, el cometa pasa junto al Sol a <Value of="cometFastKms" /> km/s y se arrastra alrededor de su afelio a <Value of="cometSlowKms" /> km/s.
+
+</WorkedExample>
+
+<KnowledgeCheck id="orbit-aphelion-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Las áreas en la simulación">
+
+Cada sector sombreado abarca el mismo número de cuadros, un tiempo $\Delta t$, así que la segunda ley predice la misma área $|L|\,\Delta t/2$ para todos. Los sectores alternan su tono, y se conservan tantos como caben en una vuelta sin superponerse. La tabla de resultados mide el área de cada sector sobre el propio camino, sumando triángulos delgados a lo largo de la curva entre cuadros, así que pone a prueba la ley en lugar de suponerla.
+
+<Simulation preset="areas" />
+
+En <Preset name="areas" />, el planeta parte de $(0{,}5;\ 0)$, a 11 UA/año justo de través, así que $L =$ <Value of="areasL" /> UA²/año y el área crece a <Value of="areasAreal" /> UA² por año. Cada sector dura <Value of="areasSpan" /> años, y la ley predice <Value of="areasSector" /> UA²; la tabla mide el sector más pequeño y el más grande en <Value of="areasAreaMin" /> y <Value of="areasAreaMax" />.
+
+En una vuelta completa la línea barre toda la elipse, de área $\pi a b$. Al dividirla entre el ritmo constante se obtiene el periodo, $T = 2\pi a b/|L|$: aquí <Value of="areasEllipseArea" /> UA² entre <Value of="areasAreal" /> UA² por año, <Value of="areasPeriod" /> años. La lección 4 convierte esto en la tercera ley de Kepler.
+
+</ConceptSection>
+
+<Summary>
+
+- La segunda ley de Kepler: la línea de la estrella al planeta barre áreas iguales en tiempos iguales.
+- El área crece al ritmo $dA/dt = |L|/2$, con $L = x v_y - y v_x$ el momento angular por unidad de masa. Una fuerza dirigida hacia un centro fijo mantiene $L$ constante, sea cual sea su intensidad, así que la ley vale para cualquier fuerza así.
+- En el perihelio y el afelio la velocidad es perpendicular al radio, así que $q\,v_q = Q\,v_Q = |L|$: allí la rapidez es inversamente proporcional a la distancia.
+- Una vuelta completa barre el área $\pi a b$ de la elipse, así que el periodo es $T = 2\pi a b/|L|$.
+
+</Summary>

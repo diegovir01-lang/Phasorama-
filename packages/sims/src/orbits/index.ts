@@ -82,7 +82,7 @@ export const orbits: SimModule<OrbitParams, OrbitScene> = {
     // second start, √2 times faster, is the circle at 1 AU for this star.
     heavy: preset(2, [across(1, circularSpeed(SUN, 1)), across(1, circularSpeed({ mass: 2 }, 1))], 200, FINE),
     // At the escape speed 2π√2 AU/yr the orbit is a parabola and the planet never returns; faster, a hyperbola.
-    escape: preset(1, [across(1, escapeSpeed(SUN, 1)), across(1, 10)], 300),
+    escape: preset(1, [across(1, escapeSpeed(SUN, 1)), across(1, 10)], 200),
   },
   simulate: (config) => simulateOde(config, derivative(config.params), 4, sceneFor(config)),
   createRunner: (config) => createOdeRunner(config, derivative(config.params), 4, sceneFor(config)),

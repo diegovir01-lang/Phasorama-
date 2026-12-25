@@ -1,0 +1,136 @@
+{/* Orbits and Kepler's laws, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The energy of an orbit">
+
+Per unit mass, a planet has the kinetic energy $v^2/2$ and the gravitational potential energy $-GM/r$, measured from zero far away from the star: the closer to the star, the more negative. Their sum
+
+$$
+E = \frac{v^2}{2} - \frac{GM}{r}
+$$
+
+stays the same along the orbit. Moving toward the star at the rate $\dot r$, the planet gains speed exactly as fast as it loses potential energy: the pull's component along the motion is $-GM\,\dot r/r^2$, the rate of change of $v^2/2$, and the potential changes at the rate $+GM\,\dot r/r^2$. Energy and angular momentum together fix the size of the orbit.
+
+<MathematicalDerivation title="The energy sets the semi-major axis">
+
+<Steps>
+
+<Step n={1} title="The energy at the two extremes">
+
+At the perihelion and the aphelion the velocity is perpendicular to the radius, so $v = |L|/r$ and $E = L^2/(2r^2) - GM/r$ there, which makes both distances $q$ and $Q$ roots of one quadratic:
+
+$$
+E\,r^2 + GM\,r - \frac{L^2}{2} = 0 .
+$$
+
+</Step>
+
+<Step n={2} title="The sum of the roots">
+
+Since the roots of a quadratic $A r^2 + B r + C$ add up to $-B/A$ and multiply to $C/A$:
+
+$$
+q + Q = -\frac{GM}{E} , \qquad q\,Q = -\frac{L^2}{2E} .
+$$
+
+</Step>
+
+<Step n={3} title="Energy and semi-major axis">
+
+Since $q + Q = 2a$, the energy of a closed orbit depends on its semi-major axis alone, and solving $E = v^2/2 - GM/r$ for $v^2$ gives the **vis-viva** equation:
+
+$$
+E = -\frac{GM}{2a} , \qquad v^2 = GM\left(\frac{2}{r} - \frac{1}{a}\right) .
+$$
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+A closed orbit has negative energy, and the larger the ellipse, the closer to zero. Two starts at the same distance and the same speed have the same energy and so the same semi-major axis, whatever the direction of their velocities; only the eccentricity depends on the direction.
+
+<WorkedExample title="The rule e = |f² − 1|">
+
+A start straight across at distance $r_0$ with $f$ times the circular speed has $v^2 = f^2\,GM/r_0$.
+
+1. Its energy: $E = \dfrac{GM}{r_0}\Big(\dfrac{f^2}{2} - 1\Big)$, so $a = -\dfrac{GM}{2E} = \dfrac{r_0}{2 - f^2}$.
+2. For $f > 1$ the start is the perihelion, $q = r_0$, and $Q = 2a - r_0 = r_0\,f^2/(2 - f^2)$.
+3. Then $e = \dfrac{Q - q}{Q + q} = f^2 - 1$. For $f < 1$ the start is the aphelion, and the same steps give $e = 1 - f^2$.
+
+In the preset <Preset name="ellipse" />, $E =$ <Value of="ellipseEnergy" /> AU²/yr², and $a = -GM/(2E) =$ <Value of="ellipseA" /> AU, as in lesson 2.
+
+</WorkedExample>
+
+</ConceptSection>
+
+<ConceptSection title="The third law">
+
+Lesson 3 found the period from the areas, $T = 2\pi a b/|L|$. Step 2 above gives $L^2 = -2E\,qQ = GM\,qQ/a$, and with $qQ = a^2(1 - e^2) = b^2$ this is $L^2 = GM\,b^2/a$. Substituting:
+
+$$
+T = \frac{2\pi a b}{b\sqrt{GM/a}} = 2\pi\sqrt{\frac{a^3}{GM}} .
+$$
+
+This is Kepler's **third law**: the square of the period is proportional to the cube of the semi-major axis, $T^2 = 4\pi^2 a^3/GM$, with the same constant for every body orbiting the same star. The eccentricity has dropped out: a circle and a long ellipse with the same $a$ take the same time. In astronomical units and years, with $GM = 4\pi^2 M$,
+
+$$
+T^2 = \frac{a^3}{M} .
+$$
+
+<Figure id="orbit-third-law" caption="The periods of the six planets known to Kepler against their semi-major axes, on logarithmic scales: Mercury, Venus, the Earth, Mars, Jupiter and Saturn. All six lie on the line T = a^(3/2) of the third law, from three months to almost thirty years." />
+
+<KnowledgeCheck id="orbit-third-check" />
+
+A heavier star pulls harder, so its orbits are faster: with $M = 2$, $T^2/a^3 = 1/2$.
+
+<Simulation preset="heavy" />
+
+In <Preset name="heavy" />, the star has $M = 2$, and the Earth's start, $(1, 0)$ at $2\pi$ AU/yr straight across, is now below the circular speed, $2\pi\sqrt 2$: the start becomes the aphelion of an ellipse with $e =$ <Value of="heavyE" /> and perihelion <Value of="heavyQ" /> AU, and one turn takes <Value of="heavyPeriod" /> years. The second start, at the new circular speed, goes around in <Value of="heavyCirclePeriod" /> years, $1/\sqrt 2$ of a year.
+
+</ConceptSection>
+
+<ConceptSection title="Escape">
+
+The energy also decides whether the planet ever comes back. Far from the star the potential energy goes to zero, and the kinetic energy cannot be negative, so a planet with $E < 0$ can never get far: it turns around at its aphelion. With $E \ge 0$ nothing stops it. The **escape speed** is the speed that makes $E = 0$:
+
+$$
+\frac{v_{\text{esc}}^2}{2} = \frac{GM}{r} , \qquad v_{\text{esc}} = \sqrt{\frac{2GM}{r}} = \sqrt 2\,v_c .
+$$
+
+At the Earth's distance from the Sun it is <Value of="escapeSpeed" /> AU/yr, <Value of="escapeSpeedKms" /> km/s. At exactly the escape speed the orbit is a **parabola**, with $e = 1$, and the planet slows toward zero speed as it recedes. Faster, the orbit is a **hyperbola**, with $e > 1$, and far away the planet keeps the speed $\sqrt{2E}$.
+
+<Simulation preset="escape" />
+
+In <Preset name="escape" />, both starts are at $(1, 0)$, straight across. The followed one has exactly the escape speed, <Value of="escapeSpeed" /> AU/yr, and leaves on a parabola; the other, at 10 AU/yr, has $E =$ <Value of="hyperbolaEnergy" /> AU²/yr² and leaves on a hyperbola with $e =$ <Value of="hyperbolaE" />, heading out at <Value of="hyperbolaFar" /> AU/yr once far from the star. The results table gives no period and no aphelion: there are none.
+
+<KnowledgeCheck id="orbit-escape-direction" />
+
+</ConceptSection>
+
+<ConceptSection title="The effective potential">
+
+The constant angular momentum turns the orbit into a problem in one variable, the distance $r$. Split the velocity into a part along the radius, $\dot r$, and a part across it, $|L|/r$; then $v^2 = \dot r^2 + L^2/r^2$, and the energy reads
+
+$$
+E = \frac{\dot r^2}{2} + U(r) , \qquad U(r) = -\frac{GM}{r} + \frac{L^2}{2r^2} .
+$$
+
+This is the energy of a ball rolling along a line in the landscape $U(r)$, the **effective potential**. The ball can only be where $U(r) \le E$, and it turns around where $U = E$: at the perihelion and the aphelion. The term $L^2/(2r^2)$ rises steeply near the star and keeps a planet with any angular momentum from falling in.
+
+<Figure id="orbit-potential" caption="The effective potential U(r) = −GM/r + L²/(2r²) for the angular momentum of the preset 'An ellipse', with four energies. At the bottom of the well, the circle: r never changes. Above it but below zero, an ellipse: r swings between q and Q, where the energy line meets the curve. At zero, a parabola, and above zero, a hyperbola: the line meets the curve only once, at the perihelion, and r grows forever." />
+
+The bottom of the well is at $r = L^2/GM$, where the ball can rest: $r$ stays constant, and the orbit is a circle. For the preset <Preset name="ellipse" />, $L =$ <Value of="ellipseL" /> AU²/yr puts the bottom at $r =$ <Value of="ellipseCircleR" /> AU, with $U =$ <Value of="ellipseUmin" />; the energy, <Value of="ellipseEnergy" />, is above it, and the line $E$ meets the curve at 1 and <Value of="ellipseQ" /> AU. The simulation's second panel draws this landscape for the followed planet, with $E$ dashed and the ball at $(r, U(r))$.
+
+<KnowledgeCheck id="orbit-potential-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- The energy per unit mass, $E = v^2/2 - GM/r$, is conserved. For a closed orbit $E = -GM/(2a)$: the size of the ellipse depends on the energy alone, and the direction of the start sets only its shape.
+- Kepler's third law: $T^2 = 4\pi^2 a^3/GM$, the same ratio for every orbit around one star; in AU and years, $T^2 = a^3/M$.
+- A planet escapes when $E \ge 0$, at speeds of at least $v_{\text{esc}} = \sqrt{2GM/r} = \sqrt 2\,v_c$: on a parabola at exactly that speed, on a hyperbola above it.
+- The radial motion is a ball in the effective potential $U(r) = -GM/r + L^2/(2r^2)$ with energy $E$: its turning points are the perihelion and the aphelion, and its bottom is the circle.
+
+</Summary>

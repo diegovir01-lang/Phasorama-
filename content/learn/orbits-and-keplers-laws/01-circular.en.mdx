@@ -1,0 +1,110 @@
+{/* Orbits and Kepler's laws, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="One law for an apple and a planet">
+
+Newton's law of universal gravitation says that two bodies attract each other with a force proportional to the product of their masses and inversely proportional to the square of the distance between them. For a planet of mass $m$ at a distance $r$ from a star of mass $M$, the force points toward the star and has size
+
+$$
+F = \frac{G M m}{r^2} ,
+$$
+
+where $G$ is Newton's constant. By Newton's second law, the planet's acceleration is $F/m = GM/r^2$: the planet's own mass cancels. An apple and the Moon at the same distance from the Earth fall with the same acceleration, and a pebble and a planet at the same distance from the Sun follow the same path.
+
+<KnowledgeCheck id="orbit-mass-check" />
+
+With the star at the origin and the planet at $\mathbf r = (x, y)$, the acceleration has size $GM/r^2$ and points along $-\mathbf r/r$, toward the star. That is the equation of the whole unit:
+
+$$
+\ddot{\mathbf r} = -\frac{GM}{r^3}\,\mathbf r , \qquad r = \sqrt{x^2 + y^2} .
+$$
+
+Three simplifications are built into it. The star stays put: the Sun is about 333 000 times as massive as the Earth, so the pull that moves the Earth barely moves the Sun. The planets do not pull on each other, which shifts their orbits only slightly over centuries. And the motion stays in one plane, the plane of the start and the starting velocity, because the force never points out of it.
+
+</ConceptSection>
+
+<ConceptSection title="Falling around the star">
+
+Newton pictured a cannon on a very tall mountain firing horizontally. A slow ball falls to the ground close by; a faster one lands farther away, because the ground curves away beneath it as it falls. At just the right speed, the ground curves away exactly as fast as the ball falls, and the ball never lands: it falls around the planet forever. An orbit is a fall that keeps missing.
+
+<Figure id="orbit-cannon" caption="Newton's cannon, computed with the law of gravitation: balls fired horizontally from the top of a mountain at 0.6, 0.8 and 0.9 times the circular speed land on the planet; at the circular speed the ball goes around on a circle, and faster still it climbs away on an ellipse and comes back to the mountain." />
+
+On a circle of radius $r$ at constant speed $v$, a body accelerates toward the center at $v^2/r$, the centripetal acceleration of uniform circular motion. Gravity supplies exactly that when
+
+$$
+\frac{v^2}{r} = \frac{GM}{r^2} , \qquad \text{so} \qquad v_c = \sqrt{\frac{GM}{r}} .
+$$
+
+This is the **circular speed** at distance $r$. A circle of length $2\pi r$ at that speed takes the period
+
+$$
+T = \frac{2\pi r}{v_c} = 2\pi \sqrt{\frac{r^3}{GM}} .
+$$
+
+The farther out, the slower the planet moves and the longer its path, so the period grows faster than the distance: as $r^{3/2}$.
+
+<WorkedExample title="The Earth's speed and the Sun's GM">
+
+The Earth goes around the Sun on a nearly circular orbit of radius $1.496 \times 10^{11}$ m, the **astronomical unit** (AU), in one year, $3.156 \times 10^7$ s.
+
+1. Its speed is the length of the circle over the year: $v = 2\pi r/T =$ <Value of="earthSpeedKms" /> km/s.
+2. That must be the circular speed, so $GM = v^2 r =$ <Value of="gmSunSI" /> $\times 10^{20}$ m³/s².
+
+Neither $G$ nor the Sun's mass is needed separately: every orbit around the Sun depends on their product, and the Earth's year measures it.
+
+</WorkedExample>
+
+</ConceptSection>
+
+<ConceptSection title="Astronomical units and years">
+
+Numbers like $10^{20}$ hide the pattern. Measured in astronomical units and years, the Earth's orbit has $r = 1$ and $T = 1$, its speed is $2\pi$ AU per year, and the Sun's product $GM$ is
+
+$$
+\begin{gathered}
+GM_\odot = v^2 r = 4\pi^2 \ \text{AU}^3/\text{yr}^2 \\[4pt]
+\approx 39.48 \ \text{AU}^3/\text{yr}^2 .
+\end{gathered}
+$$
+
+A star of $M$ solar masses has $GM = 4\pi^2 M$. The simulation and the rest of the unit use these units, where the circular speed and the period of a circle are
+
+$$
+v_c = 2\pi \sqrt{\frac{M}{r}} , \qquad T = \sqrt{\frac{r^3}{M}} .
+$$
+
+Around the Sun, $M = 1$ and $T^2 = r^3$. Venus, at 0.723 AU, moves at <Value of="venusSpeed" /> AU/yr and takes <Value of="venusPeriod" /> years; Mars, at 1.524 AU, moves at <Value of="marsSpeed" /> AU/yr and takes <Value of="marsPeriod" /> years. Both periods are within a day of the 225 and 687 days astronomers measure.
+
+<Figure id="orbit-planets" caption="Venus, the Earth and Mars on circles to scale, with their circular speeds in AU per year: the inner planet is the fastest, and its circle is the shortest, so its year is the shortest of the three." />
+
+<KnowledgeCheck id="orbit-speed-check" />
+
+The speed falls as $1/\sqrt r$, the period grows as $r^{3/2}$: neither is proportional to the distance. A planet four times as far as the Earth moves at half the Earth's speed along a path four times as long.
+
+<KnowledgeCheck id="orbit-period-check" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The simulation integrates $\ddot{\mathbf r} = -GM\,\mathbf r/r^3$ in AU and years from up to four starts. Its first panel, on the left or on top, is the plane of the orbit, $x$ across and $y$ up, with the star as an orange disk at the center; the followed planet is blue and the others gray. The dashed curve is the orbit the theory predicts from each start, drawn before the planet gets there. The shaded wedges are the areas the line from the star sweeps in equal times, which lesson 3 explains, and the two arrows on the followed planet are its velocity, in ink, and the star's pull, in magenta. The second panel is the effective potential, the subject of lesson 4. The counter beside the play button reads the time $t$ in years.
+
+<Simulation preset="planets" />
+
+In <Preset name="planets" />, the Earth is followed from $(1, 0)$ at $2\pi$ AU/yr, straight across; Venus and Mars start on the same line at their circular speeds. Every orbit stays a circle, the inner planets lap the outer ones, and in the four years of the run the Earth goes around four times, Venus six and a half and Mars just over twice. The results table times Venus's turn on the run: <Value of="venusTimed" /> years.
+
+<KnowledgeCheck id="orbit-faster-predict" />
+
+<Simulation preset="ellipse" />
+
+In <Preset name="ellipse" />, the planet starts at the same point, $(1, 0)$, straight across but faster: 7.5 AU/yr, <Value of="ellipseRatio" /> times the circular speed. The pull is now too weak to bend the path into a circle: the planet climbs away from the star, slows down as it climbs, turns at <Value of="ellipseQ" /> AU and falls back to where it started, <Value of="ellipsePeriod" /> years later. The closed curve it traces is an ellipse, the subject of the next lesson.
+
+</ConceptSection>
+
+<Summary>
+
+- A star of mass $M$ pulls a planet toward it with an acceleration $GM/r^2$ that does not depend on the planet's mass: $\ddot{\mathbf r} = -GM\,\mathbf r/r^3$.
+- An orbit is a fall that keeps missing. At the circular speed $v_c = \sqrt{GM/r}$, straight across, the fall bends the path into a circle of period $T = 2\pi\sqrt{r^3/GM}$.
+- In astronomical units and years the Earth has $r = 1$, $T = 1$ and speed $2\pi$, and a star of $M$ solar masses has $GM = 4\pi^2 M$. Around the Sun, $T^2 = r^3$ for every circular orbit.
+- A start faster than circular does not fly off at once: it climbs, slows, turns and comes back on a closed curve.
+
+</Summary>

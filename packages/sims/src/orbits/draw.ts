@@ -19,7 +19,7 @@ import {
   type View,
   type Viewport,
 } from "@phasorama/sim-core";
-import { effectivePotential, gm, type Orbit, type OrbitParams, type OrbitScene } from "./model";
+import { CRASH_RADIUS, effectivePotential, gm, type Orbit, type OrbitParams, type OrbitScene } from "./model";
 
 type OrbitRun = Run<OrbitParams, OrbitScene>;
 
@@ -76,17 +76,20 @@ function strokePolyline(ctx: Ctx2D, vp: Viewport, pts: Float64Array): void {
 
 /**
  * Kepler's second law: the sectors the line from the star sweeps in equal times, shaded in the first series color,
- * alternately darker and lighter. The last twelve completed sectors and the one being swept are shown, so a closed
- * orbit shows one period's worth.
+ * alternately darker and lighter. The sector being swept and the completed ones before it are shown, as many as fit
+ * in one period without overlapping (twelve on an open orbit), so the shading never covers the same ground twice.
  */
 function drawSectors(ctx: Ctx2D, vp: Viewport, run: OrbitRun, k: number, theme: Theme): void {
   const tl = run.timeline[0]!;
   const span = run.scene.sectorFrames[0]!;
+  const o = run.scene.orbits[0]!;
+  const frameDt = run.config.dt * run.config.substeps;
+  const fit = Number.isFinite(o.period) ? Math.max(1, Math.floor(o.period / (span * frameDt))) : 13;
   const current = Math.floor(k / span);
   ctx.save();
   clipTo(ctx, vp.rect);
   ctx.fillStyle = theme.series[0];
-  for (let s = Math.max(0, current - 12); s <= current; s++) {
+  for (let s = Math.max(0, current - fit + 1); s <= current; s++) {
     const a = s * span;
     const b = Math.min(k, (s + 1) * span);
     if (b <= a) continue;
@@ -117,8 +120,9 @@ function drawConics(ctx: Ctx2D, vp: Viewport, scene: OrbitScene, theme: Theme): 
 }
 
 /**
- * The followed planet's velocity (first series color, along the path) and the star's pull on it (third series
- * color, toward the star). Lengths are proportional within a run; the pull never reaches past the star.
+ * The followed planet's velocity (ink, along the path) and the star's pull on it (third series color, toward the
+ * star). Each is drawn in proportion to its largest value on the run: the fastest speed draws 30% of the view's
+ * half-width, the strongest pull 25% (never past the star), so the arrows compare perihelion with aphelion.
  */
 function drawVectors(ctx: Ctx2D, vp: Viewport, run: OrbitRun, k: number, theme: Theme): void {
   const tl = run.timeline[0]!;
@@ -127,16 +131,21 @@ function drawVectors(ctx: Ctx2D, vp: Viewport, run: OrbitRun, k: number, theme: 
   const vx = tl[4 * k + 2]!;
   const vy = tl[4 * k + 3]!;
   const r = Math.sqrt(x * x + y * y);
-  if (!(r > 0)) return;
+  if (!(r > CRASH_RADIUS)) return;
+  let vMax = 0;
+  let rMin = Infinity;
+  for (let j = 0; j <= run.config.frames; j++) {
+    const a = 4 * j;
+    vMax = Math.max(vMax, Math.sqrt(tl[a + 2]! * tl[a + 2]! + tl[a + 3]! * tl[a + 3]!));
+    rMin = Math.min(rMin, Math.sqrt(tl[a]! * tl[a]! + tl[a + 1]! * tl[a + 1]!));
+  }
   const reach = (vp.window.x1 - vp.window.x0) / 2;
   const px = vp.x(x);
   const py = vp.y(y);
-  // reach/25 AU per AU/yr: the Earth's 2π AU/yr in a view 1.7 AU wide draws about 0.4 AU; never more than half the view.
-  const v = Math.sqrt(vx * vx + vy * vy);
-  const vs = v > 0 ? Math.min(reach / 25, (0.5 * reach) / v) : 0;
-  drawArrow(ctx, px, py, vp.x(x + vs * vx), vp.y(y + vs * vy), { color: theme.series[0], width: 2, head: 9 });
-  const a = gm(run.config.params) / (r * r);
-  const len = Math.min(0.8 * r, (a * reach) / 150);
+  const vs = vMax > 0 ? (0.3 * reach) / vMax : 0;
+  drawArrow(ctx, px, py, vp.x(x + vs * vx), vp.y(y + vs * vy), { color: theme.ink, width: 2, head: 9 });
+  // The pull GM/r² against its largest value GM/r_min², as a length.
+  const len = Math.min(0.8 * r, 0.25 * reach * ((rMin * rMin) / (r * r)));
   drawArrow(ctx, px, py, vp.x(x - (len * x) / r), vp.y(y - (len * y) / r), { color: theme.series[2], width: 2, head: 9 });
 }
 
@@ -211,7 +220,7 @@ function drawPotential(ctx: Ctx2D, r: Rect, run: OrbitRun, k: number, view: View
   const rMax = 1.05 * (w.x1 - w.x0) / 2;
   const [lo, hi] = potentialRange(p, o, r0);
   const vp = createViewport({ x0: 0, x1: rMax, y0: lo, y1: hi }, plot);
-  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "r", yLabel: "U", xSpacing: 60, ySpacing: Math.min(34, plot.height / 3), fontSize: 11, edges: true });
+  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "r", yLabel: "U", xSpacing: 60, ySpacing: Math.max(30, Math.min(70, plot.height / 5)), fontSize: 11, edges: true });
 
   const L = o.angularMomentum;
   ctx.save();
@@ -257,7 +266,7 @@ function drawPotential(ctx: Ctx2D, r: Rect, run: OrbitRun, k: number, view: View
 
 /**
  * One frame: the orbit's plane (the sectors of equal time, the predicted conics, every trajectory up to frame k, the
- * star, the followed planet's velocity and the star's pull) and beside it the effective potential with the followed
+ * star, the followed planet's velocity in ink and the star's pull in the third series color) and beside it the effective potential with the followed
  * planet's energy. Layers: `conic`, `sectors`, `vectors`, `potential` (all default on).
  */
 export function draw(ctx: Ctx2D, run: OrbitRun, k: number, view: View, theme: Theme): void {

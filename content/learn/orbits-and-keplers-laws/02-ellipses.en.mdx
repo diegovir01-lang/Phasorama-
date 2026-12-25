@@ -1,0 +1,83 @@
+{/* Orbits and Kepler's laws, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Faster or slower than a circle">
+
+Start a planet at a distance $r_0$ from the star, moving straight across, at the speed $v_0 = f\,v_c$: a fraction $f$ of the circular speed. At $f = 1$ the orbit is the circle of lesson 1. Any other speed breaks the balance between the pull and the centripetal acceleration $v_0^2/r_0$ the circle would need.
+
+If $f > 1$, the pull is too weak to hold the planet on the circle, and it drifts outward. Climbing away from the star, it slows down, the way a ball thrown upward slows, until the pull wins, the planet turns and falls back. The start is the nearest point of the orbit, the **perihelion**, and the turn is the farthest, the **aphelion**. If $f < 1$, the pull is too strong and the planet falls inward, speeding up as it falls: the start is now the aphelion, and the perihelion is on the far side of the star.
+
+<Figure id="orbit-family" caption="Orbits from one start, 1 AU from the Sun and straight across, at 0.7, 0.85, 1, 1.1 and 1.2 times the circular speed. Faster than circular, the start is the nearest point and the orbit reaches out; slower, the start is the farthest point and the orbit dips in. At √2 times the circular speed, dashed, the orbit never closes." />
+
+Each closed orbit in the figure is an ellipse, with the star off its center. Only beyond $f = \sqrt 2$ does the planet escape for good, as lesson 4 shows.
+
+<KnowledgeCheck id="orbit-slow-predict" />
+
+</ConceptSection>
+
+<ConceptSection title="The ellipse">
+
+<Definition term="Ellipse">
+
+An **ellipse** is the set of points whose distances to two fixed points, the **foci**, add up to the same length $2a$. The longest diameter, through both foci, has length $2a$, and $a$ is the **semi-major axis**. If the foci are a distance $c$ from the center, the **eccentricity** is $e = c/a$, between 0 for a circle and almost 1 for a long thin ellipse, and the **semi-minor axis** is $b = a\sqrt{1 - e^2}$.
+
+</Definition>
+
+Kepler's **first law** says that each planet moves on an ellipse with the Sun at one focus. The other focus is an empty point of space. Measured from the Sun, the nearest and the farthest points of the ellipse lie on its long axis, at
+
+$$
+q = a\,(1 - e) , \qquad Q = a\,(1 + e) .
+$$
+
+Adding and subtracting them gives the ellipse back from its two extreme distances: $a = (q + Q)/2$ and $e = (Q - q)/(Q + q)$.
+
+<Figure id="orbit-ellipse" caption="The ellipse of the preset 'An ellipse', drawn to scale: the Sun at the focus F, the empty focus F′, the semi-major axis a and the semi-minor axis b, the distance c = ea from the center to each focus, the perihelion distance q and the aphelion distance Q, and p, the distance from the Sun across to the ellipse." />
+
+With the angle $\theta$ measured at the Sun from the direction of the perihelion, the distance to the planet is
+
+$$
+r(\theta) = \frac{p}{1 + e\cos\theta} , \qquad p = a\,(1 - e^2) .
+$$
+
+At $\theta = 0$ this is $q$, at $\theta = 180°$ it is $Q$, and at $\theta = 90°$ it is $p$. This is the curve the simulation draws dashed before the planet gets there.
+
+<WorkedExample title="The ellipse from 1 AU at 7.5 AU per year">
+
+In the preset <Preset name="ellipse" />, the planet starts 1 AU from the Sun at 7.5 AU/yr, faster than circular, so the start is the perihelion: $q = 1$. The theory gives $e =$ <Value of="ellipseE" />, as the results table reports.
+
+1. The aphelion: $Q = q\,(1 + e)/(1 - e) =$ <Value of="ellipseQ" /> AU.
+2. The semi-major axis: $a = (q + Q)/2 =$ <Value of="ellipseA" /> AU.
+3. The semi-minor axis: $b = a\sqrt{1 - e^2} =$ <Value of="ellipseB" /> AU.
+4. The distance across from the Sun: $p = a\,(1 - e^2) =$ <Value of="ellipseP" /> AU.
+
+The ellipse is longer than it is wide, but by less than one might guess: $b/a =$ <Value of="ellipseAspect" /> even with $e$ over 0.4.
+
+</WorkedExample>
+
+<KnowledgeCheck id="orbit-ecc-check" />
+
+For a start straight across, lesson 4 derives a short rule: $e = |f^2 - 1|$. Here $f =$ <Value of="ellipseRatio" />, and $f^2 - 1$ is indeed <Value of="ellipseE" />.
+
+</ConceptSection>
+
+<ConceptSection title="Turned ellipses">
+
+A start that is neither straight across nor straight out is neither the perihelion nor the aphelion. The orbit is still an ellipse with the star at a focus, but its long axis points somewhere else, at an angle $\omega$, and the polar equation becomes $r = p/[1 + e\cos(\theta - \omega)]$. The simulation finds $\omega$ from the start, and the results table gives $q$ and $Q$ beside the nearest and farthest distances measured on the run.
+
+<Simulation preset="oblique" />
+
+In <Preset name="oblique" />, the planet starts at $(1, 0)$ with velocity $(3, 6)$ AU/yr: 3 AU/yr away from the star and 6 AU/yr across. It is already moving outward, so it has passed its perihelion: the ellipse has $e =$ <Value of="obliqueE" />, its perihelion <Value of="obliqueQ" /> AU from the star, <Value of="obliqueAngle" />° clockwise from the start, and its aphelion <Value of="obliqueFar" /> AU away on the other side. One turn takes <Value of="obliquePeriod" /> years.
+
+Real planets have small eccentricities. The Earth's is about 0.017, so its distance from the Sun varies by about 3% over the year, and its orbit drawn to scale is indistinguishable from a circle. Mars's, about 0.093, is one of the largest among the planets, which is why it was Mars that let Kepler see the ellipse. Comets are another matter: Halley's comet has an eccentricity of about 0.967.
+
+<KnowledgeCheck id="orbit-seasons-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- A start straight across at the circular speed gives a circle. Faster, the start is the perihelion, the nearest point; slower, it is the aphelion, the farthest.
+- An ellipse has semi-major axis $a$ and eccentricity $e$; from the star at one focus, its nearest and farthest distances are $q = a(1 - e)$ and $Q = a(1 + e)$.
+- Kepler's first law: a planet moves on an ellipse with the star at one focus, $r = p/[1 + e\cos(\theta - \omega)]$ with $p = a(1 - e^2)$.
+- For a start straight across at $f$ times the circular speed, $e = |f^2 - 1|$. A start at any other angle turns the ellipse, but it stays an ellipse with the star at a focus.
+
+</Summary>

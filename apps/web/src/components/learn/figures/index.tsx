@@ -6,6 +6,7 @@ import { LOGISTIC_FIGURES } from "./logistic";
 import { LORENZ_FIGURES } from "./lorenz";
 import { LV_FIGURES } from "./lv";
 import { MAPS_FIGURES } from "./maps";
+import { ORBIT_FIGURES } from "./orbit";
 import { PENDULUM_FIGURES } from "./pendulum";
 import { RESONANCE_FIGURES } from "./resonance";
 import { RIEMANN_FIGURES } from "./riemann";
@@ -34,6 +35,7 @@ export const FIGURES: Record<(typeof FIGURE_IDS)[number], (props: FigureProps) =
   ...RIEMANN_FIGURES,
   ...LOGISTIC_FIGURES,
   ...WELL_FIGURES,
+  ...ORBIT_FIGURES,
 };
 
 /**

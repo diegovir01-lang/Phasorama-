@@ -1,0 +1,113 @@
+{/* Orbits and Kepler's laws, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The first panel is the plane of the orbit, in astronomical units, with the star as an orange disk at the center: the followed planet is blue, the others gray, and the dashed curves are the conics the theory predicts from each start. The shaded wedges are the areas the followed planet's line from the star sweeps in equal times, alternating in shade, and the arrows on it are its velocity, in ink, and the star's pull, in magenta. The second panel is the effective potential $U(r)$ of the followed planet, with its energy $E$ dashed and a ball at its current distance. On a wide screen the plane is on the left; on a phone it is on top. The controls set the star's mass $M$, in Suns, and the followed planet's start: the distance $x_0$ on the $x$ axis, the speed $u_0$ away from the star and the speed $v_0$ across, in AU per year. The counter beside the play button reads the time $t$ in years.
+
+Under the controls, the **results** table puts the theory of lessons 1 to 4 beside the run: the starting speed against the circular and escape speeds; the kind of orbit and its eccentricity; the energy and angular momentum at the start and at the end; the nearest and farthest distances $q$ and $Q$, and the speeds there, against the ones measured on the path; the area of every shaded sector against the second law; the period $T = 2\pi\sqrt{a^3/GM}$ against the time of one turn on the run; and the ratio $T^2/a^3$ of the third law.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="Slower than a circle" preset="ellipse">
+
+A star of $M = 1$, the planet at $(1, 0)$ at 7.5 AU/yr straight across, faster than the circular $2\pi$: the start is the perihelion, and the ellipse reaches out to <Value of="ellipseQ" /> AU. You will then slow the start to $v_0 = 5$. Predict first.
+
+<KnowledgeCheck id="lab-orbit-slow" />
+
+<Reveal after="lab-orbit-slow">
+
+- **Observe.** At 7.5 AU/yr the planet climbs out, turns at <Value of="ellipseQ" /> AU and is back <Value of="ellipseTimed" /> years later, the period the theory gives.
+- **Then.** Set $v_0$ to 5: the planet falls inward at once, passes the star at <Value of="slowQ" /> AU, on the far side, and comes back to the start, now its farthest point. The table reports $e =$ <Value of="slowE" /> and a period of <Value of="slowPeriod" /> years, timed on the run at <Value of="slowTimed" />.
+- **Explain.** Below the circular speed the pull is too strong for a circle, so the start is the aphelion. The eccentricity follows the rule of lesson 4, $e = 1 - f^2$ with $f = 5/2\pi$, and the smaller orbit takes less time: $a$ fell from <Value of="ellipseA" /> to under 0.75 AU.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Equal areas, measured" preset="areas">
+
+A star of $M = 1$, the planet at $(0.5, 0)$ at 11 AU/yr straight across, so $L = 5.5$ AU²/yr. Each shaded sector lasts <Value of="areasSpan" /> years. Predict first.
+
+<KnowledgeCheck id="lab-orbit-sector" />
+
+<Reveal after="lab-orbit-sector">
+
+- **Observe.** The sectors near the star are long and thin, the ones far from it short and wide, and the table measures every one between <Value of="areasAreaMin" /> and <Value of="areasAreaMax" /> AU². The speeds at perihelion and aphelion differ by a factor of <Value of="areasRatio" />, the ratio $Q/q$.
+- **Then.** Set $v_0$ to 10: the ellipse is rounder, $e =$ <Value of="areas10E" /> with $Q =$ <Value of="areas10Q" /> AU, the two speeds now differ only by a factor of <Value of="areas10Ratio" />, and the sectors are still equal to each other, now at $|L|\,\Delta t/2$ with $L = 5$.
+- **Explain.** The area grows at the constant rate $|L|/2$ whatever the shape of the orbit. Near the star the line is short, so the planet must move fast to sweep the same area; far away, the line is long and a slow planet sweeps as much.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="A planet farther out" preset="planets">
+
+A star of $M = 1$ and three planets on circles: the followed Earth at $(1, 0)$ at $2\pi$ AU/yr, Venus and Mars at their circular speeds. You will move the Earth out to $x_0 = 2.5$. Predict first.
+
+<KnowledgeCheck id="lab-orbit-far" />
+
+<Reveal after="lab-orbit-far">
+
+- **Observe.** The Earth laps Mars, and Venus laps the Earth: the inner a planet, the shorter its circle and the faster it moves.
+- **Then.** Set $x_0$ to 2.5 and $v_0$ to 3.97, the circular speed there, $2\pi/\sqrt{2.5}$ rounded to the control's step. The orbit is a circle to within $e =$ <Value of="farE" />, and its turn, timed on the run at <Value of="farTimed" /> years, takes almost the whole run. Leave $v_0$ at $2\pi$ instead: at 2.5 AU that is more than $\sqrt 2$ times the circular speed, and the planet escapes on a hyperbola.
+- **Explain.** The period of a circle grows as $r^{3/2}$, faster than the distance: two and a half times as far, the planet moves at $1/\sqrt{2.5}$ of the speed along a path two and a half times as long.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="The direction does not change the period" preset="oblique">
+
+A star of $M = 1$, the planet at $(1, 0)$ with velocity $(3, 6)$ AU/yr, at $\sqrt{45} \approx 6.71$ AU/yr in all, partly away from the star. You will then give it the same speed straight across. Predict first.
+
+<KnowledgeCheck id="lab-orbit-turn" />
+
+<Reveal after="lab-orbit-turn">
+
+- **Observe.** The ellipse is turned: its perihelion is behind the start, and the table gives $e =$ <Value of="obliqueE" /> and a period of <Value of="obliquePeriod" /> years, timed on the run at <Value of="obliqueTimed" />.
+- **Then.** Set $u_0$ to 0 and $v_0$ to 6.71: the start is now the perihelion, the ellipse is much rounder, $e =$ <Value of="turnedE" />, and yet its period is <Value of="turnedPeriod" /> years, timed at <Value of="turnedTimed" />.
+- **Explain.** The energy $v^2/2 - GM/r$ depends on the speed and the distance, not on the direction; it fixes the semi-major axis, $a = -GM/(2E)$, and through the third law the period. The direction sets only the angular momentum, and with it the shape.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Change the star" preset="heavy">
+
+A star of $M = 2$, the followed planet at $(1, 0)$ at $2\pi$ AU/yr straight across, the Earth's start; the second start is on the circle for this star. You will then make the star lighter and heavier. Predict first.
+
+<KnowledgeCheck id="lab-orbit-mass" />
+
+<Reveal after="lab-orbit-mass">
+
+- **Observe.** The Earth's start falls inward: it is the aphelion of an ellipse with $e =$ <Value of="heavyE" />, its perihelion is at <Value of="heavyQ" /> AU, and a turn takes <Value of="heavyPeriod" /> years. The table's third law reads $T^2/a^3 = 1/M = 0.5$ for both orbits.
+- **Then.** Set $M$ to 0.5: $2\pi$ AU/yr is now $\sqrt 2$ times the circular speed, the escape speed, and the planet leaves on a parabola. Set $M$ to 4: the start is again the aphelion, of an ellipse with $e =$ <Value of="heavy4E" /> that dives to <Value of="heavy4Q" /> AU, and a turn takes <Value of="heavy4Period" /> years.
+- **Explain.** The circular speed is $2\pi\sqrt{M/r}$, so the same start is circular only for $M = 1$. A heavier star makes it slower than circular, $f = 1/\sqrt M$, and the rule $e = 1 - f^2$ gives $1/2$ and $3/4$; a lighter star makes it faster.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Escape speed" preset="escape">
+
+A star of $M = 1$, two starts at $(1, 0)$ straight across: the followed one at the escape speed, <Value of="escapeSpeed" /> AU/yr, and the other at 10 AU/yr. You will then move the followed start out to $x_0 = 2$. Predict first.
+
+<KnowledgeCheck id="lab-orbit-escape" />
+
+<Reveal after="lab-orbit-escape">
+
+- **Observe.** The followed planet leaves on a parabola, slowing toward zero as it recedes, and the other on a hyperbola with $e =$ <Value of="hyperbolaE" />, heading out at a steady <Value of="hyperbolaFar" /> AU/yr. The table gives the energy of the parabola as zero, and no period.
+- **Then.** Set $x_0$ to 2, keeping $v_0$: twice the circular speed there, the orbit is a hyperbola with $e =$ <Value of="wideE" />. Set $x_0$ back to 1 and $v_0$ to 8.8, just under the escape speed: the orbit is an ellipse, $e =$ <Value of="nearEscapeE" />, that reaches <Value of="nearEscapeQ" /> AU and takes <Value of="nearEscapePeriod" /> years, far longer than the run.
+- **Explain.** The escape speed $\sqrt{2GM/r}$ falls with the distance, so a speed that only just escapes at 1 AU escapes easily from 2 AU. Just under it the energy is barely negative, and $a = -GM/(2E)$ is huge: the planet does come back, after a long time.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>
