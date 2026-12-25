@@ -257,6 +257,32 @@ def write_logistic_map(check: bool) -> int:
     return 0
 
 
+def write_double_well(check: bool) -> int:
+    from .double_well import build as build_double_well
+
+    data = build_double_well()
+    path = path_for("double-well-structure")
+    if check:
+        stored = json.loads(path.read_text())
+        ok = _close(data, stored, 1e-10)
+        print(f"double-well-structure: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"double-well-structure: wrote {path.name} ({len(data['equilibria'])} cases, {len(data['fates'])} fates)")
+    return 0
+
+
+def _close(a, b, rel: float) -> bool:
+    """Same structure and strings, and every number within rel (relative, or absolute below 1)."""
+    if isinstance(a, dict):
+        return isinstance(b, dict) and a.keys() == b.keys() and all(_close(a[k], b[k], rel) for k in a if k != "reference")
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(_close(x, y, rel) for x, y in zip(a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        return abs(a - b) <= rel * max(1.0, abs(b))
+    return a == b
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     FIXTURES.mkdir(exist_ok=True)
@@ -271,6 +297,7 @@ def main(argv: list[str]) -> int:
     status |= write_linear_maps(check)
     status |= write_riemann(check)
     status |= write_logistic_map(check)
+    status |= write_double_well(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

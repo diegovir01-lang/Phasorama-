@@ -230,6 +230,32 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/riemann-sums/06-synthesis.es.mdx"),
     },
   },
+  "equilibria-and-linearization": {
+    equilibria: {
+      en: () => import("../../../../../content/learn/equilibria-and-linearization/01-equilibria.en.mdx"),
+      es: () => import("../../../../../content/learn/equilibria-and-linearization/01-equilibria.es.mdx"),
+    },
+    jacobian: {
+      en: () => import("../../../../../content/learn/equilibria-and-linearization/02-jacobian.en.mdx"),
+      es: () => import("../../../../../content/learn/equilibria-and-linearization/02-jacobian.es.mdx"),
+    },
+    truth: {
+      en: () => import("../../../../../content/learn/equilibria-and-linearization/03-truth.en.mdx"),
+      es: () => import("../../../../../content/learn/equilibria-and-linearization/03-truth.es.mdx"),
+    },
+    basins: {
+      en: () => import("../../../../../content/learn/equilibria-and-linearization/04-basins.en.mdx"),
+      es: () => import("../../../../../content/learn/equilibria-and-linearization/04-basins.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/equilibria-and-linearization/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/equilibria-and-linearization/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/equilibria-and-linearization/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/equilibria-and-linearization/06-synthesis.es.mdx"),
+    },
+  },
   "logistic-map": {
     model: {
       en: () => import("../../../../../content/learn/logistic-map/01-model.en.mdx"),

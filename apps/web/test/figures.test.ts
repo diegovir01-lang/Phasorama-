@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { ellipticK, formatFixed, formatScientific } from "@phasorama/sim-core";
-import { energy, linearPlane, lorenzDerivative, lorenzJacobian, lotkaVolterra, lvEquilibria, lvJacobian, swingPeriod, taylorCoefficients } from "@phasorama/sims";
+import { energy, linearPlane, wellFate, lorenzDerivative, lorenzJacobian, lotkaVolterra, lvEquilibria, lvJacobian, swingPeriod, taylorCoefficients } from "@phasorama/sims";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { response as drivenResponse } from "@phasorama/sims/driven-oscillator";
@@ -77,7 +77,8 @@ import {
 import { at, det, eigenpairs, NODE, nodeSplit, PK_MATRIX, pkPhases, SADDLE, SPRING, springInstants, trace } from "../src/components/learn/figures/linear-data";
 import { closedOrbit, exampleV, periodBySize } from "../src/components/learn/figures/lv-data";
 import { cubic as vdpCubic, energyRate as vdpEnergyRate, gainPerTurn, lienard, limitCycle, periodCurve, settledCycle, vdpRun as vdpFigureRun } from "../src/components/learn/figures/vdp-data";
-import { LN_TARGET, UNIT_VALUES } from "../src/content/learn/values";
+import { basins, endsRight, energyCurve, foldBranches, polar, separatrices, ZOOMS, zoomPair } from "../src/components/learn/figures/well-data";
+import { LN_TARGET, UNIT_VALUES, wellRun as wellModuleRun } from "../src/content/learn/values";
 import { LOCALES } from "../src/lib/learn/model";
 
 /**
@@ -123,6 +124,7 @@ describe("the figure registry", () => {
         ...UNIT_VALUES["linear-maps"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["riemann-sums"]!(DECIMAL[locale]).numbers,
         ...UNIT_VALUES["logistic-map"]!(DECIMAL[locale]).numbers,
+        ...UNIT_VALUES["equilibria-and-linearization"]!(DECIMAL[locale]).numbers,
       };
       for (const id of FIGURE_IDS) {
         const html = renderToStaticMarkup(createElement(FIGURES[id], { locale, numbers }));
@@ -1082,6 +1084,73 @@ describe("logistic map figures agree with the lessons' equations", () => {
       expect(s.r).toBeGreaterThan(r0);
       expect(s.r).toBeLessThan(r1);
       expect(s.x0).toBeLessThan(s.x1);
+    }
+  });
+});
+
+describe("double-well figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES["equilibria-and-linearization"]!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["equilibria-and-linearization"]!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+
+  it("well-landscape: names the flat points of the tilted landscape the lesson computes", () => {
+    for (const name of ["tiltLeft", "tiltHump", "tiltRight"]) {
+      const v = n[name]!;
+      const text = `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(3)}`;
+      expect(label("well-landscape", "en")).toContain(text);
+      expect(label("well-landscape", "es")).toContain(text.replace(".", ","));
+    }
+  });
+
+  it("well-zoom: the linearization parts from the double well in the widest window and matches it in the narrowest", () => {
+    const gap = (half: number) => {
+      const { nonlinear, linear } = zoomPair(half);
+      return Math.max(...nonlinear.map((q, i) => Math.hypot(q[0] - linear[i]![0], q[1] - linear[i]![1]))) / half;
+    };
+    expect(gap(ZOOMS[0])).toBeGreaterThan(0.15);
+    // In the narrowest a few hundredths of the window: about two pixels of a panel some 150 wide.
+    expect(gap(ZOOMS[2])).toBeLessThan(0.04);
+  });
+
+  it("well-borderline: ṙ = −r³ spirals in and ṙ = r³ spirals out, from the circles drawn", () => {
+    const radius = (q: readonly [number, number]) => Math.hypot(q[0], q[1]);
+    const inward = polar(-1).points;
+    const outward = polar(1).points;
+    expect(radius(inward[0]!)).toBeCloseTo(1, 12);
+    expect(radius(outward[0]!)).toBeCloseTo(0.3, 12);
+    for (let i = 1; i < inward.length; i++) expect(radius(inward[i]!)).toBeLessThan(radius(inward[i - 1]!));
+    for (let i = 1; i < outward.length; i++) expect(radius(outward[i]!)).toBeGreaterThan(radius(outward[i - 1]!));
+  });
+
+  it("well-fold: the hump meets a valley at F = ±2/(3√3), and the branches are roots of x − x³ + F", () => {
+    const { left, hump, right } = foldBranches();
+    for (const [F, x] of [...left, ...hump, ...right]) expect(x - x * x * x + F).toBeCloseTo(0, 12);
+    expect(Math.max(...left.map(([F]) => F))).toBeCloseTo(n.criticalForce!, 9);
+    expect(Math.min(...right.map(([F]) => F))).toBeCloseTo(-n.criticalForce!, 9);
+    expect(hump[0]![0]).toBeCloseTo(n.criticalForce!, 9);
+  });
+
+  it("well-energy: the energy never rises and falls below the hump when the lesson says", () => {
+    const { curve, trapped } = energyCurve();
+    for (let i = 1; i < curve.length; i++) expect(curve[i]![1]).toBeLessThanOrEqual(curve[i - 1]![1] + 1e-12);
+    expect(trapped).toBeCloseTo(n.wellsTrapped!, 9);
+  });
+
+  it("well-basins: the starts of the basins preset end where the module says, and the separatrices start at the saddle", () => {
+    for (const [gamma, x] of [[0.15, -1.9], [0.15, -1.8], [0.15, -1.6], [0.3, -1.9], [0.3, -1.8], [0.3, -1.6], [0.15, -1.7]] as const) {
+      const run = wellModuleRun("basins", { gamma }, [x, 0]);
+      const tl = run.timeline[0]!;
+      const k = run.config.frames;
+      expect(endsRight(gamma, x, 0), `γ = ${gamma}, x = ${x}`).toBe(wellFate(run.config.params, tl[2 * k]!, tl[2 * k + 1]!) === "right");
+    }
+    const rows = basins(0.15);
+    expect(rows).toHaveLength(64);
+    for (const gamma of [0.3, 0.15]) {
+      const { stable } = separatrices(gamma);
+      expect(stable).toHaveLength(2);
+      for (const branch of stable) expect(Math.hypot(branch[0]![0], branch[0]![1])).toBeLessThan(1e-9);
     }
   });
 });

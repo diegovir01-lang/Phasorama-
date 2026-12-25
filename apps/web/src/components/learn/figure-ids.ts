@@ -119,4 +119,13 @@ export const FIGURE_IDS = [
   "logistic-bifurcation",
   "logistic-twins",
   "logistic-lyapunov",
+  // Equilibria and linearization
+  "well-landscape",
+  "well-nullclines",
+  "well-zoom",
+  "well-trace-det",
+  "well-borderline",
+  "well-fold",
+  "well-energy",
+  "well-basins",
 ] as const;

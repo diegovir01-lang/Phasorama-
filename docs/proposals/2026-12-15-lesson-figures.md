@@ -24,6 +24,7 @@ builds up to, on its front page.
 | Van der Pol oscillator | other solutions, from inside and outside the cycle (in `period-growth`: the small-μ estimate) | the limit cycle (in `period-growth`: the large-μ estimate) | the cubic w = x³/3 − x and the borders of the trace–determinant map | the equilibrium, the limit μ → ∞, measurements; a grey band where the friction feeds energy in |
 | Predator and prey | the prey x(t), solid, and the orbits of the phase plane (dashed: with fishing) | the predators y(t), dashed | the nullclines, dashed, and the borders of the trace–determinant map | the equilibria, the averages, the theory's lines and measured periods |
 | The logistic map | start A: its cobweb and its values | start B, 10^k above A | the map applied twice, f(f(x)) | the parabola, the fixed points (filled when they attract, hollow when they repel), the bifurcation diagram and the Lyapunov exponent; the diagonal y = x dashed |
+| Equilibria and linearization | trajectories: the followed ball and the others | the saddle's separatrices: stable solid, unstable dashed | the nullclines, dashed | the landscape V(x), the equilibria (filled when they attract, half filled at a saddle, hollow at a fold), the linearization (dashed), the trace–determinant plane, the branches of equilibria against F, the energy, the shaded basin |
 
 Question figures use ink and grey only, so that colour never gives the answer away. The simulations keep
 their own colours, chosen per trajectory; they are a known exception, because changing them would change
@@ -266,6 +267,29 @@ names the r, x₀ and separation it loads, and the behaviour it describes in wor
 | 4 | Windows of order | Where the exponent is negative | `logistic-lyapunov`: λ against r, with the period-3 window marked | Data | done |
 | 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the three panels and the readout; lessons 1–4 explain them | — | not needed |
 | Unit page | — | What the unit is about | Cover: the bifurcation diagram from 2.8 to 4 in blue | Cover (data) | done |
+
+## Equilibria and linearization (done)
+
+Every figure is drawn from the unit's own model (`well-data.ts`, which calls the simulation's `vectorField`,
+`equilibria`, `energy` and `potential`, and takes the separatrices from its scene). Colors, as in the simulation:
+blue, trajectories; orange, the saddle's separatrices, stable solid and unstable dashed; magenta, the nullclines;
+ink, the landscape, the equilibria, the linearization (dashed) and everything read off a plane of parameters. The
+basins are drawn as merged horizontal runs, one per row of starts, with each border bisected. Tests check each
+figure's numbers against the lesson; `equilibria-lessons.test.ts` checks that each simulation's description names
+the γ, F and starts it loads, and where its balls end.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 Where motion stops | Equilibria | Why the equilibria are the flat points, and how a push moves them | `well-landscape`: V(x) with F = 0 and F = 0.3, the flat points marked | Comparison (data) | done |
+| 1 | Nullclines | Where the arrows turn vertical or horizontal | `well-nullclines`: both nullclines, the three crossings and the trajectory from (−1.7, 1) | Diagram (data) | done |
+| 2 The Jacobian | Zooming in on an equilibrium | That close to an equilibrium the system is its linearization | `well-zoom`: three starts nearer and nearer the right valley, the double well against its linearization | Sequence (data) | done |
+| 2 | What the trace and the determinant say | Where the hump and the valleys sit, and how friction moves the valleys | `well-trace-det`: the plane with the hump at Δ = −1 and the valleys at Δ = 2 for γ = 0.3, 2√2 and 3 | Diagram (data) | done |
+| 3 When linearization tells the truth | A center decides nothing | Two systems with one linearization and opposite fates | `well-borderline`: ṙ = −r³ spiralling in and ṙ = r³ spiralling out, with the linear circle | Comparison (exact) | done |
+| 3 | A zero eigenvalue: the saddle-node | How two equilibria meet and vanish | `well-fold`: x* against F, valleys solid, hump dashed, the folds at ±2/(3√3) | Diagram (data) | done |
+| 4 Separatrices and basins | Trapped by energy | When the ball can no longer change valleys | `well-energy`: E(t) of the followed ball against the hump's level | Data | done |
+| 4 | Winding basins | Where every start ends | `well-basins`: the basins for γ = 0.3 and 0.15, with the stable separatrices | Comparison (data) | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the plane, the landscape and the readout; lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: the separatrices with trajectories settling in both valleys | Cover (data) | done |
 
 No more than three paragraphs in a row without a figure, a graph, a question, an example, a simulation or an
 illustrated derivation step. A test enforces it in every unit (`learn-content.test.ts`, `proseRuns`). Display equations neither count nor break a run, and neither does the one-sentence line that

@@ -1,0 +1,58 @@
+{/* Equilibrios y linealización, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Atrapada por la energía">
+
+Con fricción los dos valles atraen, y todo inicio que no cae justo sobre la curva de entrada de la loma termina en uno de ellos. En cuál es una pregunta global, sobre la trayectoria entera, y las linealizaciones, que solo ven los alrededores de cada equilibrio, no pueden responderla. La energía puede, en parte. Baja según $dE/dt = -\gamma y^2$ siempre que la bola se mueve, y una bola cuya energía está por debajo de la cima de la loma, el valor de $V$ en el punto de silla, no puede pasar al otro lado. Desde entonces queda atrapada en su lado y, como la energía sigue bajando, termina en ese valle.
+
+<Figure id="well-energy" caption="La energía del inicio seguido del ajuste «Dos valles» (γ = 0,3, F = 0), desde (−1,7; 1), en azul. Baja por escalones: rápido mientras la bola se mueve deprisa, por los valles, y casi nada en los puntos de retorno, donde y = 0. La línea a trazos es la cima de la loma, V = 0. Una vez que la energía está por debajo, la bola ya no puede cambiar de valle." />
+
+La bola de <Preset name="wells" /> parte con energía <Value of="wellsE0" />, cruza la loma una vez y baja de su cima en $t =$ <Value of="wellsTrapped" />, en el valle derecho. La energía decide el final en cuanto baja de la loma; antes, solo la simulación misma puede decidirlo.
+
+<KnowledgeCheck id="well-start-energy" />
+
+</ConceptSection>
+
+<ConceptSection title="Las separatrices">
+
+La lección 2 encontró las dos direcciones del punto de silla, y la lección 3 las curvas en que Hartman–Grobman las convierte. La curva de entrada, formada por las dos trayectorias que terminan en la cima de la loma, es la **variedad estable** del punto de silla; la de salida, formada por las dos trayectorias que salen de él, una hacia cada valle, es su **variedad inestable**. Ninguna se puede escribir con una fórmula, pero las dos se pueden dibujar: se parte muy cerca del punto de silla a lo largo de un vector propio y se integra, hacia adelante en el tiempo para las ramas de salida y hacia atrás para las de entrada.
+
+<Definition term="Cuenca de atracción">
+
+La **cuenca de atracción** de un equilibrio estable es el conjunto de inicios cuyas trayectorias terminan en él.
+
+</Definition>
+
+Una trayectoria no puede cruzar a otra, así que ningún inicio puede cruzar la variedad estable del punto de silla camino de un valle. Los inicios justo a un lado de ella suben hasta la loma, se demoran cerca de su cima y salen por una rama de la variedad inestable; los inicios justo al otro lado salen por la otra rama, hacia el otro valle. La variedad estable es la frontera entre las dos cuencas, y por eso sus dos ramas se llaman **separatrices**.
+
+<KnowledgeCheck id="well-separatrix-side" />
+
+<Simulation preset="saddle" />
+
+En <Preset name="saddle" />, $\gamma = 0{,}3$ y $F = 0$, y el inicio seguido es $(-1{,}5;\ 0{,}5)$; el segundo inicio es $(-1{,}5;\ 0{,}55)$. La separatriz que llega desde arriba a la izquierda, la curva naranja continua, cruza $x = -1{,}5$ en $y =$ <Value of="sepCross" />, entre los dos. Las dos bolas suben hasta la loma y se frenan ahí, y sus estados pasan a <Value of="saddleClosest0" /> y <Value of="saddleClosest1" /> del punto de silla en el plano. Luego se separan: la primera vuelve al valle izquierdo, la segunda pasa al derecho. Las curvas naranjas a trazos son la variedad inestable, los caminos por los que se van.
+
+</ConceptSection>
+
+<ConceptSection title="Cuencas que se enrollan">
+
+Cada separatriz, seguida hacia atrás en el tiempo, gana energía: sale de la loma, rodea un valle, vuelve a pasar la loma, rodea el otro valle, cada vez más ancha. Con poca fricción pierde poca energía en cada oscilación, así que hacia atrás también gana poca, y las dos separatrices dan muchas vueltas antes de salir de la ventana. Las cuencas entre ellas se vuelven dos bandas enrolladas una alrededor de la otra.
+
+<Figure id="well-basins" caption="Las cuencas del pozo doble con F = 0, para γ = 0,3 y γ = 0,15: x en horizontal de −2 a 2, y en vertical de −1,6 a 1,6. Los inicios sombreados terminan en el valle derecho, los claros en el izquierdo. Las curvas naranjas continuas son las separatrices, la frontera entre las dos cuencas. Con menos fricción las bandas son más delgadas y dan más vueltas alrededor de los valles." />
+
+Sobre el eje $y = 0$ con $\gamma = 0{,}15$, por ejemplo, una bola soltada en reposo termina a la derecha desde cualquier punto a la izquierda de <Value of="basinEdgeOuter" />, a la izquierda desde ahí hasta <Value of="basinEdgeInner" />, otra vez a la derecha desde ahí hasta <Value of="basinEdgeThird" />, y a la izquierda más adentro. Aquí nada es caótico: los inicios cercanos se mantienen cerca hasta que llegan a la loma. Pero más afuera las bandas son aún más delgadas, y un inicio que solo se conoce aproximadamente podría estar en cualquiera de las dos cuencas.
+
+<KnowledgeCheck id="well-basins-predict" />
+
+<Simulation preset="basins" />
+
+En <Preset name="basins" />, $\gamma = 0{,}15$ y $F = 0$, y el inicio seguido es $(-1{,}9;\ 0)$; los otros son $(-1{,}8;\ 0)$ y $(-1{,}6;\ 0)$, todos en reposo en la pared exterior del valle izquierdo. Sus energías son <Value of="basinsE0" />, <Value of="basinsE1" /> y <Value of="basinsE2" />, todas por encima de la loma. El primero cruza la loma tres veces y termina a la derecha, atrapado desde $t =$ <Value of="basinsTrapped0" />; el segundo cruza dos veces y termina a la izquierda, desde $t =$ <Value of="basinsTrapped1" />; el tercero cruza una vez y termina a la derecha, desde $t =$ <Value of="basinsTrapped2" />.
+
+</ConceptSection>
+
+<Summary>
+
+- Con fricción, la energía baja según $dE/dt = -\gamma y^2$. Una bola cuya energía está por debajo de la cima de la loma queda atrapada en su valle y termina ahí.
+- El punto de silla tiene una variedad estable, las dos trayectorias que terminan en él, y una variedad inestable, las dos que salen de él. Las dos se dibujan integrando desde puntos junto al punto de silla a lo largo de sus vectores propios, hacia atrás y hacia adelante en el tiempo.
+- La cuenca de atracción de un valle es el conjunto de inicios que terminan en él. Las dos ramas de la variedad estable, las separatrices, son la frontera entre las cuencas.
+- Cuanto menor la fricción, más se enrollan las separatrices, y más delgadas se vuelven las bandas de las dos cuencas lejos de los valles.
+
+</Summary>

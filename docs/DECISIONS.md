@@ -1014,6 +1014,64 @@ successive maxima.
 - *Chaos theory* has two units, and *Maps and routes to chaos* its first. Mathematics and physics are unchanged.
 - Pro gains a unit; the free path is unchanged.
 
+## ADR-045 · A new unit: equilibria and linearization, a ball in a double well (Pro, first lesson free) · accepted (your instruction) · 2026-12-25
+
+**Context.** With the logistic map published (ADR-044), you answered "Hazlo" to building *Equilibria and
+linearization*, the first unit of *Equilibria and stability* in *Dynamical systems*, which had none. Every
+nonlinear unit so far (pendulum, Lorenz, Van der Pol, Lotka–Volterra, SIR) finds equilibria and reads them from a
+Jacobian; this unit teaches that method on its own, after the linear-systems unit, on one system rich enough to
+show all of it: a ball in a double well with friction and a sideways push, ẍ = x − x³ − γẋ + F.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: where motion stops (the landscape V(x) = x⁴/4 − x²/2 − Fx, the system ẋ = y,
+  ẏ = x − x³ − γy + F, equilibria as the flat points, the barrier, nullclines); the Jacobian (the derivation from
+  Taylor's theorem, J = [[0, 1], [1 − 3x*², −γ]], τ = −γ and Δ = 3x*² − 1, the trace–determinant plane, spiral or
+  node at γ = 2√2, the saddle's directions); when linearization tells the truth (hyperbolic equilibria and
+  Hartman–Grobman, the center as a counterexample with ṙ = ∓r³, dE/dt = −γy², the period of large swings, the
+  saddle-node at F_c = 2/(3√3), negative friction); separatrices and basins (trapped by energy, the stable and
+  unstable manifolds, basins that wind more tightly as friction falls); the laboratory (six experiments, each with a
+  prediction before the explanation); and the synthesis. It points ahead to the Lorenz attractor, Van der Pol and
+  Lotka–Volterra.
+- **Its simulation** (`packages/sims/src/double-well`, version 1.0.0) integrates the system by RK4 with dt = 0.005
+  and ten substeps a frame, and draws the plane (x from −2 to 2, y from −1.6 to 1.6) with five layers: the
+  direction field, the nullclines, the saddle's separatrices (stable solid, unstable dashed), the eigen-directions
+  of the linearization at every equilibrium, and the landscape V(x) beside the plane with the followed ball's
+  energy. Presets: `wells`, `spiral`, `node`, `saddle`, `center`, `basins`, `tilt`, `snap`, `pumped`. The scene
+  carries the theory: each equilibrium with its Jacobian, eigenvalues, kind and directions, and the separatrices
+  integrated from 10⁻⁶ along the saddle's eigenvectors. The readout (`WellReadout`) gives how many equilibria there
+  are against 2/(3√3), each with its eigenvalues, trace and determinant, whether the followed ball's valley is a
+  spiral or a node (γ against 2√Δ), its energy from start to end against the hump's, where it ends and when that
+  was decided (the moment its energy fell below the hump's), and its last turn beside the linearization's 2π/ω.
+- **Its references.** `double-well-structure.json`, from SymPy, NumPy and SciPy's DOP853 at rtol = atol = 1e-12:
+  the equilibria, Jacobians and eigenvalues for a grid of (γ, F), the saddle-node and the spiral–node threshold
+  exactly, every branch of the saddle's manifolds, where a grid of starts ends (judged when its energy first falls
+  below the hump's, confirmed to t = 200) and the energy balance E(T) − E(0) = −γ∫y² dt. `double-well.json` and
+  `double-well-snap.json` are two runs for the integrator's cross-check. The TypeScript tests check the module
+  against all of them.
+- **Its figures** (`figures/well.tsx`, numbers from `figures/well-data.ts`): blue, trajectories; orange, the
+  saddle's separatrices; magenta, the nullclines; ink for the landscape, the equilibria, the linearization (dashed)
+  and every plane of parameters. Eight figures: the landscape with and without the push, the nullclines with a
+  trajectory, three zooms on a valley where the double well and its linearization part, then match, the
+  trace–determinant plane with the hump and the valleys placed, ṙ = −r³ against ṙ = r³, the fold of equilibria
+  against F, the energy of the followed ball falling below the hump's, and the basins for γ = 0.3 and 0.15 (merged
+  horizontal runs, borders bisected). Tests check each against the lessons: the flat points, the gap between the
+  curves in the widest and narrowest zoom, the radii growing or shrinking, the branches solving x − x³ + F = 0 and
+  meeting at ±F_c, the energy never rising and trapped when the lesson says, and the basins agreeing with the
+  module's runs.
+- **What a lesson describes, its simulation loads.** `equilibria-lessons.test.ts` checks that every simulation and
+  experiment names the γ, the F and the start its button loads, that every other start it names is one of the
+  preset's, and that the descriptions in words hold: the followed ball of *Two valleys* crossing the hump once, the
+  spiral overshooting and the node not, the energy level without friction, the separatrix passing between the two
+  starts of *Past the saddle*, the basins ending right, left, right, and just below and above the critical push.
+- **Its laboratory equation** is ẋ = y, ẏ = x − x³ − γy + F with (x(0), y(0)) = (x₀, y₀), and γ, F, x₀ and y₀
+  marked (ADR-039).
+
+**Consequences.**
+- *Dynamical systems* gains its first unit in *Equilibria and stability*; twelve units in all.
+- Pro gains a unit; the free path is unchanged.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

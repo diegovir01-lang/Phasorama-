@@ -124,6 +124,16 @@ def sir(beta: float, gamma: float) -> RHS:
     return f
 
 
+def double_well(gamma: float, force: float) -> RHS:
+    """x' = y, y' = x - x^3 - gamma y + F, state [x, y]. Same as packages/sims/src/double-well/model.ts."""
+
+    def f(_t: float, u: np.ndarray) -> np.ndarray:
+        x, y = u[0], u[1]
+        return np.array([y, x - x * x * x - gamma * y + force])
+
+    return f
+
+
 SYSTEMS: dict[str, System] = {
     "damped-oscillator": System(
         id="damped-oscillator",
@@ -268,5 +278,29 @@ SYSTEMS: dict[str, System] = {
         frames=500,
         rhs=lorenz(10.0, 28.0, 8.0 / 3.0),
         tolerance=1e-8,
+    ),
+    # The double well's laboratory preset: friction 0.3, no push; the start crosses the hump before it settles.
+    "double-well": System(
+        id="double-well",
+        description="Double well with friction, gamma = 0.3, F = 0, state [x, y], 40 time units",
+        params={"gamma": 0.3, "force": 0.0},
+        initial=(-1.7, 1.0),
+        t0=0.0,
+        dt=0.005,
+        substeps=10,
+        frames=800,
+        rhs=double_well(0.3, 0.0),
+    ),
+    # Tilted past the saddle-node (F = 0.4 > 2/(3 sqrt 3)): from rest at x = -1 the ball snaps through to the right.
+    "double-well-snap": System(
+        id="double-well-snap",
+        description="Double well tilted past the saddle-node, gamma = 0.3, F = 0.4, from rest at x = -1, 40 time units",
+        params={"gamma": 0.3, "force": 0.4},
+        initial=(-1.0, 0.0),
+        t0=0.0,
+        dt=0.005,
+        substeps=10,
+        frames=800,
+        rhs=double_well(0.3, 0.4),
     ),
 }

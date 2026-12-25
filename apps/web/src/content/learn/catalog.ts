@@ -290,7 +290,8 @@ export const CATALOG: readonly DisciplineDef[] = [
           {
             id: "stability",
             title: { en: "Equilibria and stability", es: "Equilibrios y estabilidad" },
-            units: [{ id: "equilibria-and-linearization", title: { en: "Equilibria and linearization", es: "Equilibrios y linealización" }, status: "planned" }],
+            summary: { en: "Where a system can rest, and what the matrix of derivatives says about it.", es: "Dónde puede reposar un sistema y qué dice de ello la matriz de derivadas." },
+            units: [{ unit: "equilibria-and-linearization" }],
           },
         ],
       },

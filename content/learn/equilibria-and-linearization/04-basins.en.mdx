@@ -1,0 +1,58 @@
+{/* Equilibria and linearization, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Trapped by energy">
+
+With friction both valleys attract, and every start that does not land exactly on the hump's incoming curve ends in one of them. Which one is a global question, about the whole trajectory, and the linearizations, which see only the neighborhood of each equilibrium, cannot answer it. The energy can, in part. It falls by $dE/dt = -\gamma y^2$ whenever the ball moves, and a ball whose energy is below the top of the hump, $V$ at the saddle, cannot climb over it. From then on it is trapped on its side, and since the energy keeps falling, it ends in that valley.
+
+<Figure id="well-energy" caption="The energy of the followed start of the preset “Two valleys” (γ = 0.3, F = 0), from (−1.7, 1), in blue. It falls in steps: fast while the ball moves fast, through the valleys, and hardly at all at the turning points, where y = 0. The dashed line is the top of the hump, V = 0. Once the energy is below it the ball can no longer change valleys." />
+
+The ball of <Preset name="wells" /> starts with energy <Value of="wellsE0" />, crosses the hump once, and drops below its top at $t =$ <Value of="wellsTrapped" />, in the right valley. Energy settles the ending as soon as it falls below the hump; before that, only the run itself can.
+
+<KnowledgeCheck id="well-start-energy" />
+
+</ConceptSection>
+
+<ConceptSection title="The separatrices">
+
+Lesson 2 found the two directions of the saddle, and lesson 3 the curves that Hartman–Grobman bends them into. The incoming curve, made of the two trajectories that end on top of the hump, is the **stable manifold** of the saddle; the outgoing one, made of the two trajectories that leave it, one toward each valley, is its **unstable manifold**. Neither can be written down, but both can be drawn: start very close to the saddle along an eigenvector and integrate, forward in time for the outgoing branches and backward for the incoming ones.
+
+<Definition term="Basin of attraction">
+
+The **basin of attraction** of a stable equilibrium is the set of starts whose trajectories end at it.
+
+</Definition>
+
+A trajectory cannot cross another, so no start can cross the stable manifold of the saddle on its way to a valley. Starts just on one side of it come up to the hump, linger near its top, and leave along one branch of the unstable manifold; starts just on the other side leave along the other branch, toward the other valley. The stable manifold is the border between the two basins, and for that reason its two branches are called **separatrices**.
+
+<KnowledgeCheck id="well-separatrix-side" />
+
+<Simulation preset="saddle" />
+
+In <Preset name="saddle" />, $\gamma = 0.3$ and $F = 0$, and the followed start is $(-1.5, 0.5)$; the second start is $(-1.5, 0.55)$. The separatrix that comes from the upper left, the solid orange curve, crosses $x = -1.5$ at $y =$ <Value of="sepCross" />, between the two. Both balls roll up to the hump and slow down there, their states passing within <Value of="saddleClosest0" /> and <Value of="saddleClosest1" /> of the saddle in the plane. Then they part: the first falls back to the left valley, the second goes over to the right one. The dashed orange curves are the unstable manifold, the paths they leave along.
+
+</ConceptSection>
+
+<ConceptSection title="Basins that wind">
+
+Each separatrix, followed backward in time, gains energy: it swings out of the hump, around one valley, over the hump again, around the other valley, wider every time. With little friction it loses little energy a swing, so followed backward it gains little too, and the two separatrices make many turns before leaving the window. The basins between them become two bands wound around each other.
+
+<Figure id="well-basins" caption="The basins of the double well with F = 0, for γ = 0.3 and γ = 0.15: x across from −2 to 2, y up from −1.6 to 1.6. The shaded starts end in the right valley, the clear ones in the left. The solid orange curves are the separatrices, the border between the two basins. With less friction the bands are thinner and wind more times around the valleys." />
+
+Along the axis $y = 0$ with $\gamma = 0.15$, for instance, a ball released at rest ends on the right from anywhere left of <Value of="basinEdgeOuter" />, on the left from there to <Value of="basinEdgeInner" />, on the right again from there to <Value of="basinEdgeThird" />, and on the left closer in. Nothing here is chaotic: nearby starts stay close until they come up to the hump. But farther out the bands are thinner still, and a start known only roughly could be in either basin.
+
+<KnowledgeCheck id="well-basins-predict" />
+
+<Simulation preset="basins" />
+
+In <Preset name="basins" />, $\gamma = 0.15$ and $F = 0$, and the followed start is $(-1.9, 0)$; the others are $(-1.8, 0)$ and $(-1.6, 0)$, all at rest on the outer wall of the left valley. Their energies are <Value of="basinsE0" />, <Value of="basinsE1" /> and <Value of="basinsE2" />, all above the hump. The first crosses the hump three times and ends on the right, trapped from $t =$ <Value of="basinsTrapped0" />; the second crosses twice and ends on the left, from $t =$ <Value of="basinsTrapped1" />; the third crosses once and ends on the right, from $t =$ <Value of="basinsTrapped2" />.
+
+</ConceptSection>
+
+<Summary>
+
+- With friction, the energy falls by $dE/dt = -\gamma y^2$. A ball whose energy is below the top of the hump is trapped in its valley and ends there.
+- The saddle has a stable manifold, the two trajectories that end on it, and an unstable manifold, the two that leave it. Both are drawn by integrating from points next to the saddle along its eigenvectors, backward and forward in time.
+- The basin of attraction of a valley is the set of starts that end in it. The two branches of the stable manifold, the separatrices, are the border between the basins.
+- The less the friction, the more the separatrices wind, and the thinner the bands of the two basins become far from the valleys.
+
+</Summary>

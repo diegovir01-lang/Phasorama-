@@ -1,0 +1,77 @@
+{/* Equilibrios y linealización, lección 6: síntesis y evaluación final (español). */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Una partícula en el pozo doble $V(x) = x^4/4 - x^2/2 - Fx$ con fricción $\gamma$ es el sistema $\dot x = y$, $\dot y = x - x^3 - \gamma y + F$. Sus equilibrios son los estados de reposo donde las fuerzas se equilibran, las raíces de $x - x^3 + F = 0$: los puntos planos del paisaje, donde se cruzan las nulclinas.
+- Cerca de un equilibrio un sistema suave es aproximadamente su linealización $\dot u = J u$, con $J$ la matriz jacobiana ahí. Para el pozo doble $J$ tiene traza $-\gamma$ y determinante $3x^{*2} - 1$: la loma es un punto de silla, y con fricción los valles son espirales estables por debajo de $\gamma = 2\sqrt 2$ y nodos estables por encima.
+- En un equilibrio hiperbólico, sin valores propios de parte real nula, el teorema de Hartman–Grobman garantiza que la imagen de la linealización es la verdadera, salvo una deformación continua. Un centro, o un valor propio nulo, no decide nada.
+- La energía $E = y^2/2 + V$ cumple $dE/dt = -\gamma y^2$. Resuelve el centro sin fricción, donde se conserva y los valles están rodeados de órbitas cerradas, y atrapa a una bola en un valle cuando baja de la cima de la loma.
+- En $F = \pm 2/(3\sqrt 3)$ un valle y la loma chocan en un nodo-silla y desaparecen, y una bola en reposo en ese valle salta al otro.
+- Las separatrices, las trayectorias que terminan en el punto de silla, son la frontera entre las cuencas de los dos valles. Cuanto menor la fricción, más se enrollan.
+
+</Summary>
+
+<KeyEquations>
+
+El sistema y su energía:
+
+$$
+\begin{gathered}
+\dot x = y , \qquad \dot y = x - x^3 - \gamma\,y + F , \\[4pt]
+E = \frac{y^2}{2} + \frac{x^4}{4} - \frac{x^2}{2} - Fx , \\[4pt]
+\frac{dE}{dt} = -\gamma\,y^2 .
+\end{gathered}
+$$
+
+El jacobiano en un equilibrio $(x^*, 0)$, su traza y su determinante:
+
+$$
+\begin{gathered} J = \begin{pmatrix} 0 & 1 \\ 1 - 3x^{*2} & -\gamma \end{pmatrix} , \\[4pt] \tau = -\gamma , \qquad \Delta = 3x^{*2} - 1 . \end{gathered}
+$$
+
+Los valores propios, y la vuelta de un valle en espiral sin empuje:
+
+$$
+\begin{gathered}
+\lambda = \frac{\tau}{2} \pm \sqrt{\frac{\tau^2}{4} - \Delta} , \\[4pt]
+\omega = \sqrt{2 - \frac{\gamma^2}{4}} , \qquad T \approx \frac{2\pi}{\omega} .
+\end{gathered}
+$$
+
+El empuje crítico del nodo-silla:
+
+$$
+F_c = \frac{2}{3\sqrt 3} \approx 0{,}385 .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Olvidar que un equilibrio necesita que se anulen todas las tasas.** Un punto donde solo $\dot y = 0$ está sobre una nulclina, no en un equilibrio; la trayectoria solo la cruza en horizontal.
+- **Evaluar el jacobiano en un punto que no es el equilibrio.** Sus entradas son derivadas en el equilibrio; en otro punto no describen nada en particular.
+- **Confiar en la linealización de un centro.** Los valores propios $\pm i\omega$ dicen que la parte lineal ni atrae ni repele; el sistema verdadero puede hacer cualquiera de las dos cosas. Aquí decide la energía.
+- **Llamar espiral a todo equilibrio estable con fricción.** Con $\gamma > 2\sqrt 2$ los valles son nodos, y la bola llega al fondo sin rebasarlo.
+- **Esperar que una bola con energía por encima de la loma termine en el valle de enfrente.** Puede cruzar varias veces, o ninguna, antes de que la fricción la atrape; solo la simulación, o las cuencas, pueden decir dónde termina.
+- **Leer la variedad estable como una trayectoria que hay que evitar.** Es la frontera de las cuencas: un inicio a un lado termina en un valle, y al otro lado en el otro.
+- **Pensar que un empuje pequeño produce un cambio pequeño.** Pasado $F_c$, un cambio pequeño del empuje elimina un equilibrio por completo.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación todas las veces que quieras.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Hacia dónde lleva esto">
+
+Las herramientas de esta unidad sirven para cualquier sistema en el plano: encontrar los equilibrios donde se cruzan las nulclinas, linealizar, leer la traza y el determinante, y recurrir a una cantidad conservada o decreciente donde la linealización calla. Una cantidad así, cuando siempre decrece, es una **función de Lyapunov**, y prueba la estabilidad sin resolver nada. En tres dimensiones la misma linealización clasifica los equilibrios de las ecuaciones de Lorenz, cuyos puntos de silla y espirales inestables no dejan a una trayectoria ningún lugar donde asentarse; en el plano, una espiral inestable rodeada de una región de la que las trayectorias no pueden salir contiene un ciclo límite, como en el oscilador de Van der Pol; y el nodo-silla de esta unidad es la primera de las bifurcaciones, las maneras en que un sistema cambia todo su comportamiento cuando un parámetro cruza un umbral.
+
+<NextUnits />
+
+</ConceptSection>

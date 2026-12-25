@@ -209,5 +209,6 @@ unit (its μ and its starts), `lv-lessons.test.ts` for the predator–prey unit 
 capacity), `resonance-lessons.test.ts` for the resonance unit (its ω₀, γ, F, ω and starts),
 `sir-lessons.test.ts` for the epidemic unit (its β, γ, s₀, i₀ and starts), `maps-lessons.test.ts` for the matrix
 unit (its matrices and vectors) and `riemann-lessons.test.ts` for the integration unit (its function, rule and n,
-and the comparisons its lessons state in words) and `logistic-lessons.test.ts` for the logistic map (its r, x₀ and
-separation, and the behaviour its lessons describe in words).
+and the comparisons its lessons state in words), `logistic-lessons.test.ts` for the logistic map (its r, x₀ and
+separation, and the behaviour its lessons describe in words) and `equilibria-lessons.test.ts` for the double well
+(its γ, F and every start a setup names, and where its balls end).

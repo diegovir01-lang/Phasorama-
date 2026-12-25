@@ -24,6 +24,7 @@ describe("every simulation has a clock in its lessons' notation", () => {
     "linear-maps": { symbol: "s" },
     riemann: { symbol: "n" },
     "logistic-map": { symbol: "n" },
+    "double-well": { symbol: "t" },
   };
 
   it("covers the whole catalogue", () => {

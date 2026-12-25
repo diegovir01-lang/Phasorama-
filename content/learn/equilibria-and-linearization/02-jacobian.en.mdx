@@ -1,0 +1,124 @@
+{/* Equilibria and linearization, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Zooming in on an equilibrium">
+
+Lesson 1 found where the ball can rest. Whether it stays there after a nudge is a question about the neighborhood of each equilibrium, and very close to an equilibrium a smooth system is almost linear: zoom in far enough on any smooth curve and it looks straight. The linear system it looks like is the subject of this lesson.
+
+<Figure id="well-zoom" caption="Three zooms on the right valley, with γ = 0.3 and F = 0. In each, the blue curve is a trajectory of the double well from rest at x₀, closer to the valley each time, and the dashed ink curve is the trajectory of the linear system derived below from the same start; each window is sized to its start. From x₀ = 1.32 the two part within a turn; from x₀ = 1.032 they are indistinguishable." />
+
+<MathematicalDerivation title="The linear part of a system">
+
+<Steps>
+
+<Step n={1} title="Measure from the equilibrium">
+
+Let $(x^*, y^*)$ be an equilibrium of $\dot x = f(x, y)$, $\dot y = g(x, y)$, and write a nearby state as $x = x^* + u$, $y = y^* + v$, with $u$ and $v$ small. Since $x^*$ and $y^*$ are constants, $\dot u = \dot x$ and $\dot v = \dot y$.
+
+</Step>
+
+<Step n={2} title="Expand to first order">
+
+Taylor's theorem in two variables, with the partial derivatives taken at $(x^*, y^*)$:
+
+$$
+\begin{aligned} f(x^* + u, y^* + v) &= f(x^*, y^*) \\ &\quad + \frac{\partial f}{\partial x}\,u + \frac{\partial f}{\partial y}\,v + \cdots \end{aligned}
+$$
+
+The first term is 0, because the point is an equilibrium, and the dots are terms of order $u^2$, $uv$ and $v^2$, negligible next to $u$ and $v$ when both are small. The same holds for $g$.
+
+</Step>
+
+<Step n={3} title="Keep the linear part">
+
+Dropping the small terms leaves a linear system for the deviation:
+
+$$
+\begin{gathered} \begin{pmatrix} \dot u \\ \dot v \end{pmatrix} = J \begin{pmatrix} u \\ v \end{pmatrix} , \\[4pt] J = \begin{pmatrix} \partial f/\partial x & \partial f/\partial y \\ \partial g/\partial x & \partial g/\partial y \end{pmatrix} . \end{gathered}
+$$
+
+The matrix $J$ of partial derivatives at the equilibrium is the **Jacobian matrix**, and the linear system is the **linearization** of the system there.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+For the double well, $f = y$ and $g = x - x^3 - \gamma y + F$, and the push $F$, a constant, drops out of every derivative:
+
+$$
+\begin{gathered} J = \begin{pmatrix} 0 & 1 \\ 1 - 3x^{*2} & -\gamma \end{pmatrix} , \\[4pt] \tau = -\gamma , \qquad \Delta = 3x^{*2} - 1 . \end{gathered}
+$$
+
+<KnowledgeCheck id="well-det-check" />
+
+Its trace $\tau$ is the same at every equilibrium, and its determinant $\Delta$ depends only on where the equilibrium is. Without the push, the valleys at $x^* = \pm 1$ have $\Delta = 2$ and the hump at $x^* = 0$ has $\Delta = -1$.
+
+</ConceptSection>
+
+<ConceptSection title="What the trace and the determinant say">
+
+The unit on linear systems read every linear system in the plane from two numbers, the trace and the determinant of its matrix. Its eigenvalues are the roots of $\lambda^2 - \tau\lambda + \Delta = 0$,
+
+$$
+\lambda = \frac{\tau}{2} \pm \sqrt{\frac{\tau^2}{4} - \Delta} ,
+$$
+
+and they settle the picture. A negative determinant gives two real eigenvalues of opposite signs: a **saddle**. A positive determinant gives a spiral if $\tau^2 < 4\Delta$, because the root is then imaginary, and a node if $\tau^2 > 4\Delta$; either is stable when $\tau < 0$ and unstable when $\tau > 0$.
+
+<Figure id="well-trace-det" caption="The trace–determinant plane. Below the axis Δ = 0, saddles; above it, spirals inside the dashed parabola Δ = τ²/4 and nodes outside, stable on the left and unstable on the right. The hump of the double well sits at Δ = −1, a saddle for every γ. Its valleys, at Δ = 2, slide left as the friction γ grows: spirals until γ = 2√2, where they cross the parabola, and nodes beyond." />
+
+The hump is a saddle whatever the friction, because its determinant is $-1$. The valleys, with $\Delta = 2$ and $\tau = -\gamma$, are stable for every $\gamma > 0$, and the friction decides how they attract: as a spiral while $\gamma^2 < 8$, that is for $\gamma <$ <Value of="nodeFriction" />, and as a node beyond.
+
+<WorkedExample title="The valley with γ = 0.3">
+
+1. The eigenvalues: $\lambda = -0.15 \pm \sqrt{0.0225 - 2} = -0.15 \pm i\,\omega$, with $\omega = \sqrt{2 - \gamma^2/4} =$ <Value of="omega03" />.
+2. A deviation turns around the valley with angular frequency $\omega$: one turn takes $2\pi/\omega =$ <Value of="turn03" /> time units.
+3. Its size shrinks like $e^{-\gamma t/2}$: each turn multiplies it by $e^{-0.15 \times 4.47} =$ <Value of="shrink03" />.
+
+The simulation's run of <Preset name="wells" />, measured between two maxima of $x$ once the ball is in the valley, gives a turn of <Value of="wellsPeriod" />.
+
+</WorkedExample>
+
+<KnowledgeCheck id="well-valley-kind" />
+
+</ConceptSection>
+
+<ConceptSection title="The two directions of a saddle">
+
+At the hump, with $\Delta = -1$, the eigenvalues are real and of opposite signs:
+
+$$
+\lambda_\pm = -\frac{\gamma}{2} \pm \sqrt{\frac{\gamma^2}{4} + 1} .
+$$
+
+For $\gamma = 0.3$ they are <Value of="saddlePlus03" /> and <Value of="saddleMinus03" />. Each has an eigenvector $(1, \lambda)$, because the first row of $J$ says $\dot u = v$: along a straight-line solution the velocity is $\lambda$ times the displacement. Along the direction of $\lambda_+$ a deviation grows like $e^{\lambda_+ t}$, and the ball leaves the hump; along that of $\lambda_-$ it shrinks, and the ball comes to rest on top. Every other start near the hump arrives roughly along the second direction and leaves along the first.
+
+<KnowledgeCheck id="well-saddle-direction" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The layer **linearization** draws, at every equilibrium with real eigenvalues, a short ink segment along each eigenvector, with arrowheads pointing in for a negative eigenvalue and out for a positive one. Under the controls, the **results** table gives every equilibrium with its kind, its eigenvalues, its trace and its determinant, and the measured turn of the followed start beside $2\pi/\omega$.
+
+<Simulation preset="spiral" />
+
+In <Preset name="spiral" />, $\gamma = 0.5$ and $F = 0$, and the followed start is $(1.4, 0)$. The valleys have eigenvalues $-0.25 \pm$ <Value of="spiralOmega" />$\,i$, and the ball overshoots the bottom again and again: $x$ crosses 1 <Value of="spiralCrossings" /> times in 25 time units, a turn every <Value of="spiralPeriod" />, as the linearization's $2\pi/\omega =$ <Value of="spiralLinear" /> predicts.
+
+<KnowledgeCheck id="well-node-predict" />
+
+<Simulation preset="node" />
+
+In <Preset name="node" />, $\gamma = 3$ and $F = 0$, and the followed start is again $(1.4, 0)$. Past $2\sqrt 2$ the valleys are stable nodes, with eigenvalues $-1$ and $-2$: the ball creeps into the bottom and crosses $x = 1$ <Value of="nodeCrossings" /> times. At the hump the eigenvalues are now <Value of="nodeSaddlePlus" /> and <Value of="nodeSaddleMinus" />, and the linearization layer draws the two directions of the node as well as those of the saddle.
+
+</ConceptSection>
+
+<Summary>
+
+- Near an equilibrium, a smooth system is approximately the linear system $\dot u = J u$, where $J$ is the Jacobian matrix of partial derivatives there and $u$ the deviation from the equilibrium.
+- For the double well $J$ has trace $\tau = -\gamma$ and determinant $\Delta = 3x^{*2} - 1$; the push $F$ enters only through $x^*$.
+- The eigenvalues $\tau/2 \pm \sqrt{\tau^2/4 - \Delta}$ classify the equilibrium: a saddle for $\Delta < 0$; for $\Delta > 0$ a spiral when $\tau^2 < 4\Delta$ and a node when $\tau^2 > 4\Delta$, stable when $\tau < 0$.
+- Without the push the hump is a saddle for every $\gamma$; the valleys are stable spirals for $0 < \gamma < 2\sqrt 2$ and stable nodes beyond. A spiral turns with angular frequency $\omega = \sqrt{2 - \gamma^2/4}$.
+
+</Summary>

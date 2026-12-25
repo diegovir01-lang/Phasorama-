@@ -1,0 +1,105 @@
+{/* Equilibria and linearization, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="When the zoom can be trusted">
+
+The linearization drops the terms of second order and keeps the rest. Near the equilibrium those terms are much smaller than the linear ones, so when the linear part is decisive, attracting or repelling at a definite exponential rate, they cannot overturn it. The linear part fails to be decisive in exactly one way: when an eigenvalue has zero real part, and the linear system neither grows nor shrinks along it.
+
+<Definition term="Hyperbolic equilibrium">
+
+An equilibrium is **hyperbolic** when no eigenvalue of its Jacobian has zero real part. In the plane this rules out two cases: a zero determinant, which gives a zero eigenvalue, and a zero trace with a positive determinant, which gives a pair $\pm i\omega$, a **center**.
+
+</Definition>
+
+The **Hartman–Grobman theorem** makes the first paragraph precise: near a hyperbolic equilibrium, the trajectories of the nonlinear system are those of its linearization, deformed by a continuous change of coordinates. A stable equilibrium of the linearization is stable for the system, an unstable one unstable, and a saddle is a saddle: a curve of trajectories comes into it, tangent to the linearization's incoming line, and one leaves, tangent to the outgoing line. For the double well, every equilibrium is hyperbolic except at $\gamma = 0$, where the valleys become centers, and at a push where $\Delta = 0$, which this lesson finds in its third section.
+
+<KnowledgeCheck id="well-hyperbolic-check" />
+
+</ConceptSection>
+
+<ConceptSection title="A center decides nothing">
+
+Without friction the valleys have $\tau = 0$ and $\Delta = 2$, eigenvalues $\pm i\sqrt 2$: the linearization is a center, closed ellipses around the valley. A center is not robust. The terms the linearization drops can make the trajectories spiral in, very slowly, or spiral out; the linear part cannot tell which. In polar coordinates the system $\dot r = a\,r^3$, $\dot\theta = 1$ has, for every $a$, the same linearization at the origin, the center $\dot x = -y$, $\dot y = x$, yet its origin attracts for $a < 0$ and repels for $a > 0$.
+
+<Figure id="well-borderline" caption="Two systems with the same linearization at the origin, a center. With ṙ = −r³ the trajectory from r = 1 spirals in, more and more slowly; with ṙ = r³, from r = 0.3, it spirals out, faster and faster. The dashed ink circle is the closed orbit of the linearization through the same start." />
+
+For the double well, energy decides. Its energy $E = y^2/2 + V(x)$, with $V$ including the push, changes along a trajectory at the rate
+
+$$
+\begin{aligned} \frac{dE}{dt} &= y\,\dot y + V'(x)\,\dot x \\ &= y\,(x - x^3 - \gamma y + F) + (x^3 - x - F)\,y \\ &= -\gamma\,y^2 . \end{aligned}
+$$
+
+Friction drains energy whenever the ball moves, and with $\gamma = 0$ nothing drains it: every trajectory stays on a level curve of $E$. Near a valley those curves are closed, so the valleys of the frictionless well are true centers, surrounded by closed orbits.
+
+<KnowledgeCheck id="well-energy-rate" />
+
+The linearization still says something about small swings: their period is close to $2\pi/\sqrt 2 =$ <Value of="centerLinear" />. Larger swings feel the cubic term, which makes the walls of the valley steeper on the outside than a parabola and flatter on the hump side, and their periods depart from it: from rest at $x = 1.05$ the period is <Value of="centerPeriod105" />, at $x = 1.1$ it is <Value of="centerPeriod11" />, and at $x = 1.3$ it is <Value of="centerPeriod13" />.
+
+<Simulation preset="center" />
+
+In <Preset name="center" />, $\gamma = 0$ and $F = 0$, and the followed start is $(1.3, 0)$, with energy <Value of="centerE13" />. Its dashed energy line stays level, the ball swings forever between the same two points, and its period is <Value of="centerPeriod13" />. The start $(-0.6, 0)$ does the same in the left valley. The start $(1.6, 0)$ has energy above the hump's and swings over it, through both valleys, along one closed curve around the whole figure eight.
+
+</ConceptSection>
+
+<ConceptSection title="A zero eigenvalue: the saddle-node">
+
+Push to the right and the left valley grows shallower, its bottom and the hump drawing together. They meet where the equilibrium is also a flat point of $V'$, so that $\Delta = 3x^{*2} - 1 = 0$.
+
+<Figure id="well-fold" caption="The equilibria of the double well against the push F, from −0.5 to 0.5. The valleys are the solid ink branches and the hump the dashed one. At F = ±2/(3√3) the hump meets a valley and both disappear: between those two values there are three equilibria, outside them one." />
+
+<MathematicalDerivation title="The critical push">
+
+<Steps>
+
+<Step n={1} title="The two conditions">
+
+The equilibrium solves $x - x^3 + F = 0$, and the zero eigenvalue needs $1 - 3x^2 = 0$, that is $x = \pm 1/\sqrt 3$.
+
+</Step>
+
+<Step n={2} title="The push">
+
+On the left, $x = -1/\sqrt 3$, the first condition gives:
+
+$$
+F_c = x^3 - x = -\frac{1}{3\sqrt 3} + \frac{1}{\sqrt 3} = \frac{2}{3\sqrt 3} .
+$$
+
+That is <Value of="criticalForce" />, at the position $x =$ <Value of="foldX" />. On the right, $x = 1/\sqrt 3$, the same steps give $-F_c$.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+As $F$ rises toward $F_c$, the left valley and the hump approach, merge into one equilibrium with a zero eigenvalue, and vanish; for $F > F_c$ only the right valley is left. This is a **saddle-node bifurcation**, the simplest way equilibria are born or destroyed: the saddle and the node (or spiral) that collide come in a pair. At the moment of collision the equilibrium is not hyperbolic, and the linearization cannot say whether it attracts; it attracts from one side and repels on the other.
+
+<KnowledgeCheck id="well-fold-direction" />
+
+<Simulation preset="snap" />
+
+In <Preset name="snap" />, $\gamma = 0.3$ and $F = 0.4$, just past $F_c$, and the followed start is $(-1, 0)$, where the left valley was before the push. Nothing holds it there now. The single equilibrium is the right valley, at $x =$ <Value of="snapRight" />, and the ball rolls all the way to it and settles at <Value of="snapEnd" />.
+
+</ConceptSection>
+
+<ConceptSection title="Negative friction">
+
+With $\gamma < 0$ the "friction" pushes the ball along its motion instead of against it, as a swing pumped at the right moment or an amplifier does. The trace $-\gamma$ is then positive, the valleys are unstable spirals, and the energy grows by $dE/dt = -\gamma y^2 > 0$. Linearization and energy agree.
+
+<KnowledgeCheck id="well-pumped-predict" />
+
+<Simulation preset="pumped" />
+
+In <Preset name="pumped" />, $\gamma = -0.1$ and $F = 0$, and the followed start is $(1.1, 0)$, close to the right valley with energy <Value of="pumpedE0" />. Each swing is larger than the last: by $t = 40$ the energy is <Value of="pumpedE1" />, above the hump's, and the ball has begun to swing over the hump, from one valley to the other.
+
+</ConceptSection>
+
+<Summary>
+
+- An equilibrium is hyperbolic when no eigenvalue of its Jacobian has zero real part. By the Hartman–Grobman theorem, near a hyperbolic equilibrium the system's trajectories are a continuous deformation of the linearization's: same stability, and a saddle stays a saddle.
+- A center (zero trace, positive determinant) is not hyperbolic: the dropped terms can make the true system spiral in or out, and the linearization cannot tell.
+- For the double well the energy $E = y^2/2 + V(x)$ decides, since $dE/dt = -\gamma y^2$. Without friction it is conserved and the valleys are true centers; small swings have period close to $2\pi/\sqrt 2$, large ones longer.
+- A zero eigenvalue marks a saddle-node: at $F = \pm 2/(3\sqrt 3)$ the hump and a valley collide and vanish.
+- With negative friction the valleys are unstable spirals and the energy grows.
+
+</Summary>

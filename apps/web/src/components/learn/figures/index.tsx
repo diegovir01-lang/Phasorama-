@@ -12,6 +12,7 @@ import { RIEMANN_FIGURES } from "./riemann";
 import { SIR_FIGURES } from "./sir";
 import { TAYLOR_FIGURES } from "./taylor";
 import { VDP_FIGURES } from "./vdp";
+import { WELL_FIGURES } from "./well";
 
 export type { FigureProps } from "./kit";
 
@@ -32,6 +33,7 @@ export const FIGURES: Record<(typeof FIGURE_IDS)[number], (props: FigureProps) =
   ...MAPS_FIGURES,
   ...RIEMANN_FIGURES,
   ...LOGISTIC_FIGURES,
+  ...WELL_FIGURES,
 };
 
 /**

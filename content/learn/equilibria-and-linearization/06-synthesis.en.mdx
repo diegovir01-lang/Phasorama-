@@ -1,0 +1,77 @@
+{/* Equilibria and linearization, lesson 6: synthesis and final assessment (English). */}
+
+<Summary>
+
+**The unit on one page.**
+
+- A particle in the double well $V(x) = x^4/4 - x^2/2 - Fx$ with friction $\gamma$ is the system $\dot x = y$, $\dot y = x - x^3 - \gamma y + F$. Its equilibria are the states of rest where the forces balance, the roots of $x - x^3 + F = 0$: the flat points of the landscape, where the nullclines cross.
+- Near an equilibrium a smooth system is approximately its linearization $\dot u = J u$, with $J$ the Jacobian matrix there. For the double well $J$ has trace $-\gamma$ and determinant $3x^{*2} - 1$: the hump is a saddle, and with friction the valleys are stable spirals below $\gamma = 2\sqrt 2$ and stable nodes above.
+- At a hyperbolic equilibrium, one with no eigenvalue of zero real part, the Hartman–Grobman theorem guarantees that the linearization's picture is the true one, up to a continuous deformation. A center, or a zero eigenvalue, decides nothing.
+- The energy $E = y^2/2 + V$ obeys $dE/dt = -\gamma y^2$. It settles the frictionless center, where it is conserved and the valleys are surrounded by closed orbits, and it traps a ball in a valley once it falls below the top of the hump.
+- At $F = \pm 2/(3\sqrt 3)$ a valley and the hump collide in a saddle-node and vanish, and a ball resting in that valley snaps through to the other.
+- The separatrices, the trajectories that end at the saddle, are the border between the basins of the two valleys. The less the friction, the more they wind.
+
+</Summary>
+
+<KeyEquations>
+
+The system and its energy:
+
+$$
+\begin{gathered}
+\dot x = y , \qquad \dot y = x - x^3 - \gamma\,y + F , \\[4pt]
+E = \frac{y^2}{2} + \frac{x^4}{4} - \frac{x^2}{2} - Fx , \\[4pt]
+\frac{dE}{dt} = -\gamma\,y^2 .
+\end{gathered}
+$$
+
+The Jacobian at an equilibrium $(x^*, 0)$, its trace and its determinant:
+
+$$
+\begin{gathered} J = \begin{pmatrix} 0 & 1 \\ 1 - 3x^{*2} & -\gamma \end{pmatrix} , \\[4pt] \tau = -\gamma , \qquad \Delta = 3x^{*2} - 1 . \end{gathered}
+$$
+
+The eigenvalues, and the turn of a spiral valley without the push:
+
+$$
+\begin{gathered}
+\lambda = \frac{\tau}{2} \pm \sqrt{\frac{\tau^2}{4} - \Delta} , \\[4pt]
+\omega = \sqrt{2 - \frac{\gamma^2}{4}} , \qquad T \approx \frac{2\pi}{\omega} .
+\end{gathered}
+$$
+
+The critical push of the saddle-node:
+
+$$
+F_c = \frac{2}{3\sqrt 3} \approx 0.385 .
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Forgetting that an equilibrium needs every rate to vanish.** A point where only $\dot y = 0$ lies on a nullcline, not at an equilibrium; the trajectory just crosses it horizontally.
+- **Evaluating the Jacobian anywhere but at the equilibrium.** Its entries are derivatives at the equilibrium; at another point they describe nothing in particular.
+- **Trusting the linearization of a center.** Eigenvalues $\pm i\omega$ say that the linear part neither attracts nor repels; the true system may do either. Here the energy decides.
+- **Calling every stable equilibrium with friction a spiral.** With $\gamma > 2\sqrt 2$ the valleys are nodes, and the ball creeps in without overshooting.
+- **Expecting a ball whose energy is above the hump to end in the far valley.** It can cross several times, or none, before friction traps it; only the run, or the basins, can say where it ends.
+- **Reading the stable manifold as a trajectory to avoid.** It is the border of the basins: a start on one side ends in one valley, on the other side in the other.
+- **Thinking a small push makes a small change.** Past $F_c$, a small change of the push removes an equilibrium altogether.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>
+
+<ConceptSection title="Where this leads">
+
+The tools of this unit carry over to any system in the plane: find the equilibria where the nullclines cross, linearize, read the trace and the determinant, and fall back on a conserved or decreasing quantity where the linearization is silent. Such a quantity, when it always decreases, is a **Lyapunov function**, and it proves stability without solving anything. In three dimensions the same linearization classifies the equilibria of Lorenz's equations, whose saddles and unstable spirals leave nowhere for a trajectory to settle; in the plane, an unstable spiral surrounded by a region trajectories cannot leave holds a limit cycle, as in Van der Pol's oscillator; and the saddle-node of this unit is the first of the bifurcations, the ways a system changes its whole behavior as a parameter crosses a threshold.
+
+<NextUnits />
+
+</ConceptSection>

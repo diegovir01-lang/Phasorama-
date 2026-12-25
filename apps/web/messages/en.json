@@ -40,6 +40,79 @@
     "show": "Show"
   },
   "sims": {
+    "double-well": {
+      "title": "A ball in a double well",
+      "describe": "Phase portrait of a ball in a double well with friction γ = {gamma} and a sideways push F = {force}: position x across, velocity y up, and beside it the landscape V(x) with the ball on it. {count, select, 3 {There are three equilibria: two valleys and the hump between them, a saddle.} other {The push has left a single equilibrium, a valley.}} {valley, select, stable_focus {The ball's valley is a stable spiral: the ball overshoots the bottom before it settles.} stable_node {The ball's valley is a stable node: the ball creeps into the bottom without overshooting.} center {Without friction the valleys are centers: the ball circles for ever on its own orbit.} unstable_focus {With negative friction the valleys are unstable spirals: the ball is pushed out of them.} other {The valleys push the ball away.}} {fate, select, left {The followed ball ends in the left valley.} right {The followed ball ends in the right valley.} other {By the end of the run, which valley the followed ball ends in is not decided.}}",
+      "params": {
+        "gamma": "γ, friction (negative pumps energy in)",
+        "force": "F, sideways push (tilts the landscape)"
+      },
+      "initial": {
+        "x0": "x₀, position of the followed ball",
+        "y0": "y₀, velocity of the followed ball"
+      },
+      "presets": {
+        "wells": "Two valleys (γ = 0.3)",
+        "spiral": "Spiral (γ = 0.5)",
+        "node": "Node (γ = 3)",
+        "saddle": "Past the saddle",
+        "center": "No friction (γ = 0)",
+        "basins": "Basins (γ = 0.15)",
+        "tilt": "Tilted (F = 0.3)",
+        "snap": "Snap-through (F = 0.4)",
+        "pumped": "Negative friction (γ = −0.1)"
+      },
+      "layers": {
+        "field": "Direction field",
+        "nullclines": "Nullclines",
+        "separatrices": "The saddle's separatrices",
+        "linear": "Eigen-directions (linearization)",
+        "landscape": "Landscape V(x) beside the plane"
+      },
+      "kinds": {
+        "center": "center",
+        "stable-focus": "stable spiral",
+        "stable-node": "stable node",
+        "saddle": "saddle",
+        "unstable-focus": "unstable spiral",
+        "unstable-node": "unstable node",
+        "saddle-focus": "saddle",
+        "non-hyperbolic": "borderline case"
+      },
+      "readout": {
+        "title": "Results: the theory beside the simulation",
+        "count": "Equilibria",
+        "countThree": "|F| = {force} < 2/(3√3) ≈ {critical}: two valleys and a hump",
+        "countOne": "|F| = {force} > 2/(3√3) ≈ {critical}: a valley and the hump have met and vanished",
+        "role": {
+          "left": "Left valley, x* = {x}",
+          "hump": "Hump, x* = {x}",
+          "right": "Right valley, x* = {x}"
+        },
+        "eqNote": "trace τ = {trace}, determinant Δ = {det}",
+        "threshold": "Spiral or node at x* = {x}",
+        "thresholdSpiral": "below 2√Δ: complex eigenvalues, the ball overshoots",
+        "thresholdNode": "at or above 2√Δ: real eigenvalues, no overshoot",
+        "thresholdPumped": "negative friction: the valley repels",
+        "energy": "Energy E = y²/2 + V(x) of the followed ball, start → end",
+        "energyHump": "the hump's energy is {hump}: below it the ball cannot cross",
+        "energyNoHump": "no hump left to cross",
+        "fate": "The followed ball ends in",
+        "fates": {
+          "left": "the left valley",
+          "right": "the right valley",
+          "undecided": "not decided"
+        },
+        "fateAt": "decided at t = {t}, when E fell below the hump's energy",
+        "fateFromStart": "decided from the start: E is already below the hump's energy",
+        "fateCircles": "trapped below the hump's energy, it circles that valley for ever",
+        "fateOpen": "its energy is still above the hump's",
+        "fatePumped": "negative friction keeps raising its energy",
+        "period": "Last turn of the followed ball",
+        "periodNote": "between its last two peaks of x; the linearization at x* = {x} predicts 2π/ω = {linear}",
+        "periodNode": "no turns: the eigenvalues there are real"
+      }
+    },
     "driven-oscillator": {
       "title": "Driven oscillator and resonance",
       "describe": "Displacement x of a damped spring pushed by a force F cos ωt, against time, beside its resonance curve. Its natural angular frequency is ω₀ = {omega0} rad/s and the drive's is ω = {omega} rad/s. {steady, select, yes {Once the start is forgotten it swings with amplitude {amplitude} m, {phase}° behind the drive.} other {Without damping and driven exactly at ω₀, the swing grows without limit.}} The run lasts {duration} s.",

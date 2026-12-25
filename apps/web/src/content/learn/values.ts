@@ -51,6 +51,7 @@ import {
 import type { RunConfig } from "@phasorama/sim-core";
 import { linearMaps, mapsApply, mapsEllipseArea, mapsMeasureVector, type MapParams } from "@phasorama/sims";
 import { LYAPUNOV_N } from "@phasorama/sims/logistic-map";
+import { doubleWell, wellEnergy, wellEquilibria, wellMeasurePeriod, wellTrappedFrame, WELL_CRITICAL_FORCE, type WellParams } from "@phasorama/sims";
 import { RIEMANN_DEFS, riemannLeadingError, riemannMeasuredOrder, riemannSum, type RiemannFunction, type RiemannRule } from "@phasorama/sims";
 import {
   LOGISTIC_DOUBLINGS,
@@ -1829,6 +1830,205 @@ function logisticValues(decimal: "." | ","): UnitValues {
   return { text, numbers };
 }
 
+/** A run of the double-well laboratory: a preset, with parameters and the followed start changed as an experiment asks. */
+export function wellRun(preset: string, params: Partial<WellParams> = {}, start?: readonly [number, number]) {
+  const p = doubleWell.presets[preset]!;
+  const initial = start ? [[start[0], start[1]], ...(p.initial ?? []).slice(1)] : p.initial!;
+  const config = parseRunConfig(doubleWell, {
+    simId: doubleWell.id,
+    simVersion: doubleWell.version,
+    seed: 0,
+    ...p,
+    params: { ...doubleWell.defaults, ...p.params, ...params },
+    initial,
+  });
+  return doubleWell.simulate(config);
+}
+
+/**
+ * The double-well unit's numbers, from the module the laboratory runs: its equilibria, eigenvalues, separatrices and
+ * the runs of its presets, timed and measured as the results table does. Positions print with three decimals, energies
+ * with three or four, eigenvalues and determinants with two or three, times with two.
+ */
+const wellCache = new Map<string, UnitValues>();
+function wellValues(decimal: "." | ","): UnitValues {
+  const cached = wellCache.get(decimal);
+  if (cached) return cached;
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const run = wellRun;
+  const tl0 = (r: ReturnType<typeof run>, i = 0) => r.timeline[i]!;
+  const energyOf = (r: ReturnType<typeof run>, i: number, k: number) => wellEnergy(r.config.params, tl0(r, i)[2 * k]!, tl0(r, i)[2 * k + 1]!);
+  const trapped = (r: ReturnType<typeof run>, i = 0) => frameTime(r.config, wellTrappedFrame(r.config.params, tl0(r, i), r.config.frames));
+  const period = (r: ReturnType<typeof run>, i = 0) => wellMeasurePeriod(r.config.params, tl0(r, i), r.config).period;
+  const crossings = (r: ReturnType<typeof run>, x: number, i = 0) => {
+    const tl = tl0(r, i);
+    let n = 0;
+    for (let k = 1; k <= r.config.frames; k++) if (Math.sign(tl[2 * k]! - x) !== Math.sign(tl[2 * k - 2]! - x)) n++;
+    return n;
+  };
+  const closest = (r: ReturnType<typeof run>, i = 0) => {
+    const tl = tl0(r, i);
+    let d = Infinity;
+    for (let k = 0; k <= r.config.frames; k++) d = Math.min(d, Math.hypot(tl[2 * k]! - (r.scene.saddle?.x ?? 0), tl[2 * k + 1]!));
+    return d;
+  };
+  const V = (F: number, x: number) => (x * x * x * x) / 4 - (x * x) / 2 - F * x;
+
+  const wells = run("wells");
+  const tilt = run("tilt");
+  const [tL, tH, tR] = tilt.scene.equilibria as [typeof tilt.scene.equilibria[0], typeof tilt.scene.equilibria[0], typeof tilt.scene.equilibria[0]];
+  const spiral = run("spiral");
+  const node = run("node");
+  const center = run("center");
+  const saddle = run("saddle");
+  const basins = run("basins");
+  const snap = run("snap");
+  const pumped = run("pumped");
+  const omega = (g: number) => Math.sqrt(2 - (g * g) / 4);
+  const plus = (g: number) => (-g + Math.sqrt(g * g + 4)) / 2;
+  const minusEig = (g: number) => (-g - Math.sqrt(g * g + 4)) / 2;
+
+  // Where the saddle's incoming separatrix crosses x = −1.5 above the axis closest to it (its first turn), by linear interpolation.
+  let sepCross = Infinity;
+  for (const b of saddle.scene.stable) {
+    for (let i = 2; i < b.length; i += 2) {
+      const xa = b[i - 2]!;
+      const xb = b[i]!;
+      if ((xa + 1.5) * (xb + 1.5) > 0 || xa === xb) continue;
+      const y = b[i - 1]! + ((b[i + 1]! - b[i - 1]!) * (-1.5 - xa)) / (xb - xa);
+      if (y > 0) sepCross = Math.min(sepCross, y);
+    }
+  }
+  const tiltRightX = tR.x;
+  // The borders between the basins along the axis y = 0 with γ = 0.15, found by bisection on the ending of a start at rest.
+  const endsRight = (x: number) => {
+    const r = run("basins", {}, [x, 0]);
+    return tl0(r)[2 * r.config.frames]! > 0;
+  };
+  const edge = (a: number, b: number) => {
+    const right = endsRight(a);
+    for (let k = 0; k < 14; k++) {
+      const m = (a + b) / 2;
+      if (endsRight(m) === right) a = m;
+      else b = m;
+    }
+    return (a + b) / 2;
+  };
+  const numbers: Record<string, number> = {
+    // Lesson 1: the equilibria with and without the push; the barrier; the check.
+    tiltLeft: tL.x,
+    tiltHump: tH.x,
+    tiltRight: tiltRightX,
+    tiltLeftV: tL.energy,
+    tiltHumpV: tH.energy,
+    tiltRightV: tR.energy,
+    tiltBarrier: tH.energy - tL.energy,
+    barrierZero: V(0, 0) - V(0, 1),
+    barrierZeroSignMistake: V(0, 1) - V(0, 0),
+    barrierZeroHalfMistake: 0.5,
+    wellsE0: energyOf(wells, 0, 0),
+    // Lesson 2: the linearization at the valleys and the hump; the measured turn; the checks.
+    omega03: omega(0.3),
+    turn03: (2 * Math.PI) / omega(0.3),
+    shrink03: Math.exp(-0.15 * ((2 * Math.PI) / omega(0.3))),
+    wellsPeriod: period(wells),
+    saddlePlus03: plus(0.3),
+    saddleMinus03: minusEig(0.3),
+    saddleNoFrictionMistake: 1,
+    nodeFriction: 2 * Math.SQRT2,
+    detCheck: 3 * tiltRightX * tiltRightX - 1,
+    detCheckSignMistake: 1 - 3 * tiltRightX * tiltRightX,
+    detCheckNoThreeMistake: tiltRightX * tiltRightX - 1,
+    tiltRightNode: 2 * Math.sqrt(3 * tiltRightX * tiltRightX - 1),
+    spiralOmega: omega(0.5),
+    spiralCrossings: crossings(spiral, 1),
+    spiralPeriod: period(spiral),
+    spiralLinear: (2 * Math.PI) / omega(0.5),
+    nodeCrossings: crossings(node, 1),
+    // Lesson 3: the center; the energy balance; the saddle-node.
+    centerLinear: (2 * Math.PI) / Math.SQRT2,
+    centerPeriod13: period(center),
+    centerPeriod105: period(run("center", {}, [1.05, 0])),
+    centerPeriod11: period(run("center", {}, [1.1, 0])),
+    centerE13: energyOf(center, 0, 0),
+    energyRateCheck: -0.3 * 0.8 * 0.8,
+    energyRateCheckLinearMistake: -0.3 * 0.8,
+    energyRateCheckSignMistake: 0.3 * 0.8 * 0.8,
+    criticalForce: WELL_CRITICAL_FORCE,
+    criticalForceXMistake: 1 / Math.sqrt(3),
+    criticalForceNoRootMistake: 2 / 3,
+    foldX: -1 / Math.sqrt(3),
+    foldV: V(WELL_CRITICAL_FORCE, -1 / Math.sqrt(3)),
+    snapRight: snap.scene.equilibria[0]!.x,
+    snapEnd: tl0(snap)[2 * snap.config.frames]!,
+    tiltEscapeE: energyOf(tilt, 0, 0),
+    tiltStayE: energyOf(tilt, 1, 0),
+    pumpedE0: energyOf(pumped, 0, 0),
+    pumpedE1: energyOf(pumped, 0, pumped.config.frames),
+    nodeSaddlePlus: plus(3),
+    nodeSaddleMinus: minusEig(3),
+    centerPeriod16: period(run("center", {}, [1.6, 0])),
+    tilt038Left: wellEquilibria({ gamma: 0.3, force: 0.38 })[0]!.x,
+    pumpedGrowth: Math.exp(0.05 * ((2 * Math.PI) / omega(-0.1))),
+    // Lesson 4: the separatrix and the two starts beside it; the basins preset; the checks.
+    wellsTrapped: trapped(wells),
+    basinEdgeOuter: edge(-1.86, -1.85),
+    basinEdgeInner: edge(-1.67, -1.66),
+    basinEdgeThird: edge(-1.49, -1.48),
+    sepCross,
+    saddleClosest0: closest(saddle, 0),
+    saddleClosest1: closest(saddle, 1),
+    saddleTrapped0: trapped(saddle, 0),
+    saddleTrapped1: trapped(saddle, 1),
+    basinsE0: energyOf(basins, 0, 0),
+    basinsE1: energyOf(basins, 1, 0),
+    basinsE2: energyOf(basins, 2, 0),
+    basinsTrapped0: trapped(basins, 0),
+    basinsTrapped1: trapped(basins, 1),
+    basinsTrapped2: trapped(basins, 2),
+    startEnergyCheck: V(0, -1.9),
+    startEnergyCheckQuarterMistake: (-1.9) ** 4 - 1.9 ** 2 / 2,
+    startEnergyCheckSignMistake: (-1.9) ** 4 / 4 + 1.9 ** 2 / 2,
+    // Laboratory.
+    gamma28Crossings: crossings(run("spiral", { gamma: 2.8 }), 1),
+    gamma28Re: -1.4,
+    gamma28Im: Math.sqrt(2 - 1.96),
+    basins17Trapped: trapped(run("basins", {}, [-1.7, 0])),
+    saddle52Closest: closest(run("saddle", {}, [-1.5, 0.52])),
+    saddle52Trapped: trapped(run("saddle", {}, [-1.5, 0.52])),
+    tilt04End: tl0(run("tilt", { force: 0.4 }), 1)[2 * tilt.config.frames]!,
+    // Final assessment: friction 1.5 in a valley and at the hump; the energy rate at γ = 0.5, y = 1.2.
+    finalOmega: omega(1.5),
+    finalOmegaNoFrictionMistake: Math.SQRT2,
+    finalOmegaRealMistake: 0.75,
+    finalSaddle: plus(1.5),
+    finalSaddleSignMistake: (1.5 + Math.sqrt(1.5 * 1.5 + 4)) / 2,
+    finalSaddleOtherMistake: minusEig(1.5),
+    finalRate: -0.5 * 1.2 * 1.2,
+    finalRateLinearMistake: -0.5 * 1.2,
+    finalRateSignMistake: 0.5 * 1.2 * 1.2,
+  };
+  // Decimals per value: three for positions and most energies, two for times and eigenvalue parts.
+  const DIGITS: Record<string, number> = {
+    tiltLeftV: 4, tiltHumpV: 4, tiltRightV: 4, tiltBarrier: 4, barrierZero: 2, barrierZeroSignMistake: 2, barrierZeroHalfMistake: 1,
+    omega03: 3, turn03: 2, shrink03: 2, wellsPeriod: 2, saddlePlus03: 3, saddleMinus03: 3, saddleNoFrictionMistake: 0, nodeFriction: 2,
+    detCheck: 2, detCheckSignMistake: 2, detCheckNoThreeMistake: 2, tiltRightNode: 2, spiralOmega: 3, spiralCrossings: 0, spiralPeriod: 2, spiralLinear: 2, nodeCrossings: 0,
+    centerLinear: 2, centerPeriod13: 2, centerPeriod105: 2, centerPeriod11: 2,
+    energyRateCheck: 3, energyRateCheckLinearMistake: 2, energyRateCheckSignMistake: 3,
+    nodeSaddlePlus: 3, nodeSaddleMinus: 3, centerPeriod16: 2, tilt038Left: 3, pumpedGrowth: 2, wellsTrapped: 2, basinEdgeOuter: 3, basinEdgeInner: 3, basinEdgeThird: 3,
+    foldV: 4, snapRight: 3, snapEnd: 2, tiltEscapeE: 3, tiltStayE: 4,
+    saddleClosest0: 2, saddleClosest1: 2, saddleTrapped0: 2, saddleTrapped1: 2,
+    basinsTrapped0: 2, basinsTrapped1: 2, basinsTrapped2: 2, startEnergyCheckQuarterMistake: 2, startEnergyCheckSignMistake: 2,
+    gamma28Crossings: 0, gamma28Re: 1, gamma28Im: 1, basins17Trapped: 2, saddle52Closest: 3, saddle52Trapped: 2, tilt04End: 2,
+    finalOmega: 3, finalOmegaNoFrictionMistake: 3, finalOmegaRealMistake: 2, finalSaddle: 1, finalSaddleSignMistake: 1, finalSaddleOtherMistake: 1,
+    finalRate: 2, finalRateLinearMistake: 1, finalRateSignMistake: 2,
+  };
+  const text = Object.fromEntries(Object.entries(numbers).map(([name, x]) => [name, (x < 0 ? "−" : "") + f(Math.abs(x), DIGITS[name] ?? 3)]));
+  const values = { text, numbers };
+  wellCache.set(decimal, values);
+  return values;
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -1842,4 +2042,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "linear-maps": mapsValues,
   "riemann-sums": riemannValues,
   "logistic-map": logisticValues,
+  "equilibria-and-linearization": wellValues,
 };

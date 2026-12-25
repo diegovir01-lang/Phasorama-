@@ -1,0 +1,1117 @@
+# Equilibria and linearization: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The friction, push and starts a question chooses are inputs, not results.
+
+# --- Lesson 1: where motion stops ------------------------------------------------------------------------
+
+- id: well-force-sign
+  kind: concept
+  type: choice
+  prompt:
+    en: With no push and no friction, the ball is released at rest at $x = 0.5$, between the hump and the right valley. Which way does it start to move?
+    es: Sin empuje ni fricción, la bola se suelta en reposo en $x = 0{,}5$, entre la loma y el valle derecho. ¿Hacia dónde empieza a moverse?
+  options:
+    - text:
+        en: To the right, toward the bottom of the right valley
+        es: Hacia la derecha, hacia el fondo del valle derecho
+      correct: true
+      feedback:
+        en: >-
+          Right. At $y = 0$ the velocity changes at the rate $\dot y = x - x^3 = 0.5 - 0.125 = 0.375 > 0$: the force
+          $-V'(x)$ points downhill, away from the hump and toward the valley at $x = 1$.
+        es: >-
+          Correcto. Con $y = 0$ la velocidad cambia al ritmo $\dot y = x - x^3 = 0{,}5 - 0{,}125 = 0{,}375 > 0$: la
+          fuerza $-V'(x)$ apunta cuesta abajo, lejos de la loma y hacia el valle en $x = 1$.
+    - text:
+        en: To the left, back over the hump
+        es: Hacia la izquierda, de vuelta sobre la loma
+      feedback:
+        en: >-
+          The hump is uphill from $x = 0.5$, and a ball at rest starts downhill. Compute $\dot y = x - x^3$ at
+          $x = 0.5$: it is positive, so the velocity becomes positive.
+        es: >-
+          La loma queda cuesta arriba desde $x = 0{,}5$, y una bola en reposo arranca cuesta abajo. Calcula
+          $\dot y = x - x^3$ en $x = 0{,}5$: es positivo, así que la velocidad se vuelve positiva.
+    - text:
+        en: It stays where it is, because its velocity is zero
+        es: Se queda donde está, porque su velocidad es cero
+      feedback:
+        en: >-
+          A zero velocity is not enough: an equilibrium also needs $\dot y = 0$, a balance of forces. At $x = 0.5$ the
+          force $x - x^3 = 0.375$ does not vanish.
+        es: >-
+          Una velocidad nula no basta: un equilibrio también necesita $\dot y = 0$, un balance de fuerzas. En
+          $x = 0{,}5$ la fuerza $x - x^3 = 0{,}375$ no se anula.
+
+- id: well-barrier-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: Without the push, $V(x) = x^4/4 - x^2/2$. How high is the hump above the valleys, $V(0) - V(1)$?
+    es: Sin el empuje, $V(x) = x^4/4 - x^2/2$. ¿Qué tan alta es la loma sobre los valles, $V(0) - V(1)$?
+  answer: barrierZero
+  correct:
+    en: >-
+      Right. $V(1) = \tfrac14 - \tfrac12 = -\tfrac14$ and $V(0) = 0$, so the barrier is {{barrierZero}}: a ball at rest
+      in a valley needs that much energy to get over the hump.
+    es: >-
+      Correcto. $V(1) = \tfrac14 - \tfrac12 = -\tfrac14$ y $V(0) = 0$, así que la barrera es {{barrierZero}}: una bola
+      en reposo en un valle necesita esa energía para pasar la loma.
+  mistakes:
+    - answer: barrierZeroSignMistake
+      feedback:
+        en: >-
+          That is $V(1) - V(0)$, the valley measured from the hump. The hump is the higher of the two, so the
+          barrier is positive.
+        es: >-
+          Eso es $V(1) - V(0)$, el valle medido desde la loma. La loma es la más alta de las dos, así que la
+          barrera es positiva.
+    - answer: barrierZeroHalfMistake
+      feedback:
+        en: >-
+          That leaves out the term $x^4/4$, which at $x = 1$ is $\tfrac14$. With it, $V(1) = \tfrac14 - \tfrac12$.
+        es: >-
+          Eso deja fuera el término $x^4/4$, que en $x = 1$ vale $\tfrac14$. Con él, $V(1) = \tfrac14 - \tfrac12$.
+  hint:
+    en: Evaluate $V$ at both points; $V(0) = 0$.
+    es: Evalúa $V$ en los dos puntos; $V(0) = 0$.
+  solution:
+    en: $V(1) = \tfrac14 - \tfrac12 = -\tfrac14$, so $V(0) - V(1) =$ {{barrierZero}}.
+    es: $V(1) = \tfrac14 - \tfrac12 = -\tfrac14$, así que $V(0) - V(1) =$ {{barrierZero}}.
+
+- id: well-nullcline-horizontal
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A trajectory crosses the curve $y = (x - x^3 + F)/\gamma$ at a point where $y > 0$. In which direction is it
+      moving there?
+    es: >-
+      Una trayectoria cruza la curva $y = (x - x^3 + F)/\gamma$ en un punto donde $y > 0$. ¿En qué dirección se mueve
+      ahí?
+  options:
+    - text:
+        en: Horizontally, to the right
+        es: Horizontalmente, hacia la derecha
+      correct: true
+      feedback:
+        en: >-
+          Right. On that curve $\dot y = 0$, so the motion has no vertical part, and $\dot x = y > 0$ sends it to the
+          right.
+        es: >-
+          Correcto. Sobre esa curva $\dot y = 0$, así que el movimiento no tiene parte vertical, y $\dot x = y > 0$ lo
+          lleva hacia la derecha.
+    - text:
+        en: Vertically, upward
+        es: Verticalmente, hacia arriba
+      feedback:
+        en: >-
+          A vertical crossing happens on the other nullcline, $y = 0$, where $\dot x = 0$. On this curve it is
+          $\dot y$ that vanishes.
+        es: >-
+          Un cruce vertical ocurre en la otra nulclina, $y = 0$, donde $\dot x = 0$. Sobre esta curva es $\dot y$ el
+          que se anula.
+    - text:
+        en: It does not move, because it is at an equilibrium
+        es: No se mueve, porque está en un equilibrio
+      feedback:
+        en: >-
+          An equilibrium needs both rates to vanish. Here $\dot y = 0$ but $\dot x = y > 0$; the equilibria are only
+          where this curve meets $y = 0$.
+        es: >-
+          Un equilibrio necesita que se anulen las dos tasas. Aquí $\dot y = 0$ pero $\dot x = y > 0$; los equilibrios
+          están solo donde esta curva corta a $y = 0$.
+
+- id: well-tilt-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      With $\gamma = 0.3$ and the push $F = 0.3$, the left valley is shallow. A ball is released at rest at
+      $x = -1.3$, on the far wall of the left valley. Where does it end?
+    es: >-
+      Con $\gamma = 0{,}3$ y el empuje $F = 0{,}3$, el valle izquierdo es poco profundo. Una bola se suelta en reposo en
+      $x = -1{,}3$, en la pared exterior del valle izquierdo. ¿Dónde termina?
+  options:
+    - text:
+        en: In the right valley
+        es: En el valle derecho
+      correct: true
+      feedback:
+        en: >-
+          Right. Its energy, {{tiltEscapeE}}, is well above the top of the hump, {{tiltHumpV}}, and one pass through
+          the left valley does not cost it enough to stay; the push helps it over.
+        es: >-
+          Correcto. Su energía, {{tiltEscapeE}}, está muy por encima de la cima de la loma, {{tiltHumpV}}, y una
+          pasada por el valle izquierdo no le cuesta lo suficiente para quedarse; el empuje la ayuda a pasar.
+    - text:
+        en: In the left valley, the one it starts in
+        es: En el valle izquierdo, donde parte
+      feedback:
+        en: >-
+          It would, if its energy were below the hump's. Released at $x = -1.3$ it starts with {{tiltEscapeE}},
+          against {{tiltHumpV}} at the hump: it has energy to spare.
+        es: >-
+          Así sería si su energía estuviera por debajo de la de la loma. Soltada en $x = -1{,}3$ parte con
+          {{tiltEscapeE}}, contra {{tiltHumpV}} en la loma: le sobra energía.
+    - text:
+        en: On top of the hump
+        es: En la cima de la loma
+      feedback:
+        en: >-
+          Only a start exactly on the curve of trajectories that end at the hump stops there, and the hump repels
+          everything else.
+        es: >-
+          Solo un inicio justo sobre la curva de trayectorias que terminan en la loma se detiene ahí, y la loma
+          repele todo lo demás.
+
+# --- Lesson 2: the Jacobian ------------------------------------------------------------------------------
+
+- id: well-det-check
+  kind: problem
+  type: numeric
+  prompt:
+    en: With $F = 0.3$ the right valley is at $x^* =$ {{tiltRight}}. What is the determinant of the Jacobian there?
+    es: Con $F = 0{,}3$ el valle derecho está en $x^* =$ {{tiltRight}}. ¿Cuánto vale ahí el determinante del jacobiano?
+  answer: detCheck
+  correct:
+    en: >-
+      Right. $\Delta = 3x^{*2} - 1 =$ {{detCheck}}, larger than the 2 of the valleys without the push: the deeper valley
+      is also the steeper one, and it turns faster.
+    es: >-
+      Correcto. $\Delta = 3x^{*2} - 1 =$ {{detCheck}}, mayor que el 2 de los valles sin empuje: el valle más hondo es
+      también el más empinado, y gira más rápido.
+  mistakes:
+    - answer: detCheckSignMistake
+      feedback:
+        en: >-
+          The determinant of $\begin{pmatrix} 0 & 1 \\ 1 - 3x^{*2} & -\gamma \end{pmatrix}$ is
+          $0 \cdot (-\gamma) - 1 \cdot (1 - 3x^{*2})$: the product of the off-diagonal entries is subtracted.
+        es: >-
+          El determinante de $\begin{pmatrix} 0 & 1 \\ 1 - 3x^{*2} & -\gamma \end{pmatrix}$ es
+          $0 \cdot (-\gamma) - 1 \cdot (1 - 3x^{*2})$: el producto de las entradas fuera de la diagonal se resta.
+    - answer: detCheckNoThreeMistake
+      feedback:
+        en: >-
+          The derivative of $x - x^3$ is $1 - 3x^2$; the factor 3 comes from the cube.
+        es: >-
+          La derivada de $x - x^3$ es $1 - 3x^2$; el factor 3 viene del cubo.
+  hint:
+    en: The determinant is $3x^{*2} - 1$; the push enters only through $x^*$.
+    es: El determinante es $3x^{*2} - 1$; el empuje entra solo a través de $x^*$.
+  solution:
+    en: With $x^* =$ {{tiltRight}}, $\Delta = 3x^{*2} - 1 =$ {{detCheck}}.
+    es: Con $x^* =$ {{tiltRight}}, $\Delta = 3x^{*2} - 1 =$ {{detCheck}}.
+
+- id: well-valley-kind
+  kind: concept
+  type: choice
+  prompt:
+    en: Without the push and with $\gamma = 1$, what kind of equilibrium is a valley?
+    es: Sin empuje y con $\gamma = 1$, ¿qué tipo de equilibrio es un valle?
+  options:
+    - text:
+        en: A stable spiral
+        es: Una espiral estable
+      correct: true
+      feedback:
+        en: >-
+          Right. $\tau = -1$ and $\Delta = 2$, so $\tau^2 = 1 < 4\Delta = 8$: complex eigenvalues
+          $-0.5 \pm i\sqrt{1.75}$, with a negative real part.
+        es: >-
+          Correcto. $\tau = -1$ y $\Delta = 2$, así que $\tau^2 = 1 < 4\Delta = 8$: valores propios complejos
+          $-0{,}5 \pm i\sqrt{1{,}75}$, con parte real negativa.
+    - text:
+        en: A stable node
+        es: Un nodo estable
+      feedback:
+        en: >-
+          A node needs $\tau^2 > 4\Delta$, that is $\gamma^2 > 8$. With $\gamma = 1$ the friction is far below
+          $2\sqrt 2$, and the ball overshoots.
+        es: >-
+          Un nodo necesita $\tau^2 > 4\Delta$, es decir $\gamma^2 > 8$. Con $\gamma = 1$ la fricción está muy por debajo
+          de $2\sqrt 2$, y la bola se pasa del fondo.
+    - text:
+        en: A saddle
+        es: Un punto de silla
+      feedback:
+        en: >-
+          A saddle needs a negative determinant. At a valley $\Delta = 3 \cdot 1 - 1 = 2 > 0$; the saddle is the hump,
+          with $\Delta = -1$.
+        es: >-
+          Un punto de silla necesita un determinante negativo. En un valle $\Delta = 3 \cdot 1 - 1 = 2 > 0$; el punto
+          de silla es la loma, con $\Delta = -1$.
+    - text:
+        en: A center
+        es: Un centro
+      feedback:
+        en: >-
+          A center needs $\tau = 0$, which here means no friction. With $\gamma = 1$ the trace is $-1$.
+        es: >-
+          Un centro necesita $\tau = 0$, lo que aquí significa sin fricción. Con $\gamma = 1$ la traza es $-1$.
+
+- id: well-saddle-direction
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      With $\gamma = 0.3$, the hump's eigenvalues are {{saddlePlus03}} and {{saddleMinus03}}. Along which direction
+      does a ball leave the hump?
+    es: >-
+      Con $\gamma = 0{,}3$, los valores propios de la loma son {{saddlePlus03}} y {{saddleMinus03}}. ¿En qué dirección
+      sale una bola de la loma?
+  options:
+    - text:
+        en: Along $(1, \lambda_+)$, moving away from the hump in the direction it is displaced
+        es: A lo largo de $(1, \lambda_+)$, alejándose de la loma en el sentido en que está desplazada
+      correct: true
+      feedback:
+        en: >-
+          Right. Along the eigenvector of the positive eigenvalue a deviation grows like $e^{\lambda_+ t}$, and its
+          velocity is $\lambda_+ > 0$ times its displacement: it rolls away from the top.
+        es: >-
+          Correcto. A lo largo del vector propio del valor propio positivo una desviación crece como $e^{\lambda_+ t}$,
+          y su velocidad es $\lambda_+ > 0$ veces su desplazamiento: rueda alejándose de la cima.
+    - text:
+        en: Along $(1, \lambda_-)$
+        es: A lo largo de $(1, \lambda_-)$
+      feedback:
+        en: >-
+          Along that direction the deviation shrinks like $e^{\lambda_- t}$: it is how a ball arrives at the top, not
+          how it leaves.
+        es: >-
+          En esa dirección la desviación se encoge como $e^{\lambda_- t}$: es como una bola llega a la cima, no como
+          sale de ella.
+    - text:
+        en: Along the axis $y = 0$, at rest
+        es: A lo largo del eje $y = 0$, en reposo
+      feedback:
+        en: >-
+          A ball moving along $y = 0$ would have no velocity and could not move. The directions of a saddle are its
+          eigenvectors $(1, \lambda)$, tilted by $\lambda$.
+        es: >-
+          Una bola que se moviera a lo largo de $y = 0$ no tendría velocidad y no podría moverse. Las direcciones de un
+          punto de silla son sus vectores propios $(1, \lambda)$, inclinados según $\lambda$.
+
+- id: well-node-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The friction goes from $\gamma = 0.5$ to $\gamma = 3$, past $2\sqrt 2$. From $(1.4, 0)$, how will the ball reach
+      the bottom of the right valley?
+    es: >-
+      La fricción pasa de $\gamma = 0{,}5$ a $\gamma = 3$, más allá de $2\sqrt 2$. Desde $(1{,}4;\ 0)$, ¿cómo llegará la
+      bola al fondo del valle derecho?
+  options:
+    - text:
+        en: It creeps in from one side, without overshooting
+        es: Se acerca por un lado, sin pasarse del fondo
+      correct: true
+      feedback:
+        en: >-
+          Right. Past $2\sqrt 2$ the eigenvalues, $-1$ and $-2$, are real: no turning, only two rates of decay. The
+          ball slides down and stops at the bottom.
+        es: >-
+          Correcto. Más allá de $2\sqrt 2$ los valores propios, $-1$ y $-2$, son reales: no hay giro, solo dos ritmos
+          de decaimiento. La bola baja y se detiene en el fondo.
+    - text:
+        en: It overshoots a few times, more slowly than with $\gamma = 0.5$
+        es: Se pasa del fondo algunas veces, más despacio que con $\gamma = 0{,}5$
+      feedback:
+        en: >-
+          Overshooting needs complex eigenvalues, $\gamma^2 < 8$. With $\gamma = 3$ the discriminant
+          $\gamma^2/4 - 2$ is positive.
+        es: >-
+          Pasarse del fondo necesita valores propios complejos, $\gamma^2 < 8$. Con $\gamma = 3$ el discriminante
+          $\gamma^2/4 - 2$ es positivo.
+    - text:
+        en: It never reaches the bottom; the friction holds it on the wall
+        es: Nunca llega al fondo; la fricción la retiene en la pared
+      feedback:
+        en: >-
+          This friction is proportional to the velocity, so it vanishes when the ball stops; only at the bottom do
+          the forces balance. The valley still attracts, both eigenvalues being negative.
+        es: >-
+          Esta fricción es proporcional a la velocidad, así que se anula cuando la bola se detiene; solo en el fondo
+          se equilibran las fuerzas. El valle sigue atrayendo, pues los dos valores propios son negativos.
+
+# --- Lesson 3: when the linearization tells the truth ----------------------------------------------------
+
+- id: well-hyperbolic-check
+  kind: concept
+  type: choice
+  prompt:
+    en: Without the push, which of these equilibria is not hyperbolic?
+    es: Sin empuje, ¿cuál de estos equilibrios no es hiperbólico?
+  options:
+    - text:
+        en: A valley with $\gamma = 0$
+        es: Un valle con $\gamma = 0$
+      correct: true
+      feedback:
+        en: >-
+          Right. Its eigenvalues are $\pm i\sqrt 2$, with zero real part: a center, where the linearization does not
+          decide.
+        es: >-
+          Correcto. Sus valores propios son $\pm i\sqrt 2$, con parte real nula: un centro, donde la linealización no
+          decide.
+    - text:
+        en: The hump with $\gamma = 0$
+        es: La loma con $\gamma = 0$
+      feedback:
+        en: >-
+          With $\gamma = 0$ the hump has eigenvalues $\pm 1$, real and nonzero: a hyperbolic saddle, whatever the
+          friction.
+        es: >-
+          Con $\gamma = 0$ la loma tiene valores propios $\pm 1$, reales y no nulos: un punto de silla hiperbólico,
+          sea cual sea la fricción.
+    - text:
+        en: A valley with $\gamma = 3$
+        es: Un valle con $\gamma = 3$
+      feedback:
+        en: >-
+          Its eigenvalues, $-1$ and $-2$, have nonzero real parts: a hyperbolic stable node.
+        es: >-
+          Sus valores propios, $-1$ y $-2$, tienen parte real no nula: un nodo estable hiperbólico.
+    - text:
+        en: A valley with $\gamma = -0.1$
+        es: Un valle con $\gamma = -0{,}1$
+      feedback:
+        en: >-
+          Its eigenvalues are $0.05 \pm 1.413\,i$, with a positive real part: a hyperbolic unstable spiral.
+        es: >-
+          Sus valores propios son $0{,}05 \pm 1{,}413\,i$, con parte real positiva: una espiral inestable hiperbólica.
+
+- id: well-energy-rate
+  kind: problem
+  type: numeric
+  prompt:
+    en: With $\gamma = 0.3$, at an instant when the ball's velocity is $y = 0.8$, at what rate is its energy changing?
+    es: Con $\gamma = 0{,}3$, en un instante en que la velocidad de la bola es $y = 0{,}8$, ¿a qué ritmo cambia su energía?
+  answer: energyRateCheck
+  correct:
+    en: >-
+      Right. $dE/dt = -\gamma y^2 = -0.3 \times 0.64 =$ {{energyRateCheck}}: friction drains energy at a rate that
+      grows with the square of the speed.
+    es: >-
+      Correcto. $dE/dt = -\gamma y^2 = -0{,}3 \times 0{,}64 =$ {{energyRateCheck}}: la fricción drena energía a un ritmo
+      que crece con el cuadrado de la rapidez.
+  mistakes:
+    - answer: energyRateCheckLinearMistake
+      feedback:
+        en: >-
+          That is $-\gamma y$, the friction force. Its power, the rate at which it drains energy, is force times
+          velocity: $-\gamma y \cdot y$.
+        es: >-
+          Eso es $-\gamma y$, la fuerza de fricción. Su potencia, el ritmo al que drena energía, es fuerza por
+          velocidad: $-\gamma y \cdot y$.
+    - answer: energyRateCheckSignMistake
+      feedback:
+        en: >-
+          Friction takes energy away: with $\gamma > 0$ the rate $-\gamma y^2$ is negative.
+        es: >-
+          La fricción quita energía: con $\gamma > 0$ el ritmo $-\gamma y^2$ es negativo.
+  hint:
+    en: The lesson found $dE/dt = -\gamma y^2$.
+    es: La lección encontró $dE/dt = -\gamma y^2$.
+  solution:
+    en: $dE/dt = -0.3 \times 0.8^2 =$ {{energyRateCheck}}.
+    es: $dE/dt = -0{,}3 \times 0{,}8^2 =$ {{energyRateCheck}}.
+
+- id: well-fold-direction
+  kind: concept
+  type: choice
+  prompt:
+    en: The push goes from $F = 0$ down to $F = -0.5$, to the left. What happens to the equilibria?
+    es: El empuje va de $F = 0$ a $F = -0{,}5$, hacia la izquierda. ¿Qué les pasa a los equilibrios?
+  options:
+    - text:
+        en: The right valley and the hump merge at $F = -2/(3\sqrt 3)$ and vanish, leaving only the left valley
+        es: El valle derecho y la loma se juntan en $F = -2/(3\sqrt 3)$ y desaparecen, y queda solo el valle izquierdo
+      correct: true
+      feedback:
+        en: >-
+          Right. The system is symmetric: $F \to -F$ with $x \to -x$. A push to the left makes the right valley
+          shallow, and at $-F_c$ it collides with the hump, at $x = 1/\sqrt 3$.
+        es: >-
+          Correcto. El sistema es simétrico: $F \to -F$ con $x \to -x$. Un empuje hacia la izquierda vuelve poco
+          profundo el valle derecho, y en $-F_c$ choca con la loma, en $x = 1/\sqrt 3$.
+    - text:
+        en: The left valley and the hump merge and vanish
+        es: El valle izquierdo y la loma se juntan y desaparecen
+      feedback:
+        en: >-
+          That happens with a push to the right. A push to the left deepens the left valley and raises the right
+          one.
+        es: >-
+          Eso pasa con un empuje hacia la derecha. Un empuje hacia la izquierda ahonda el valle izquierdo y levanta el
+          derecho.
+    - text:
+        en: Nothing changes but their positions; there are always three
+        es: Solo cambian sus posiciones; siempre hay tres
+      feedback:
+        en: >-
+          The cubic $x - x^3 + F$ has three real roots only while $|F| < 2/(3\sqrt 3) \approx 0.385$. At $F = -0.5$ it
+          has one.
+        es: >-
+          La cúbica $x - x^3 + F$ tiene tres raíces reales solo mientras $|F| < 2/(3\sqrt 3) \approx 0{,}385$. En
+          $F = -0{,}5$ tiene una.
+
+- id: well-pumped-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      With negative friction, $\gamma = -0.1$, the ball is released at rest at $x = 1.1$, near the bottom of the right
+      valley. What happens?
+    es: >-
+      Con fricción negativa, $\gamma = -0{,}1$, la bola se suelta en reposo en $x = 1{,}1$, cerca del fondo del valle
+      derecho. ¿Qué ocurre?
+  options:
+    - text:
+        en: Its swings grow until it rolls over the hump
+        es: Sus oscilaciones crecen hasta que pasa sobre la loma
+      correct: true
+      feedback:
+        en: >-
+          Right. The valley is an unstable spiral and the energy rises by $-\gamma y^2 > 0$; once it passes the
+          hump's, the ball swings from one valley to the other.
+        es: >-
+          Correcto. El valle es una espiral inestable y la energía sube según $-\gamma y^2 > 0$; cuando supera la de la
+          loma, la bola oscila de un valle al otro.
+    - text:
+        en: It settles at the bottom of the valley
+        es: Se asienta en el fondo del valle
+      feedback:
+        en: >-
+          With $\gamma < 0$ the trace $-\gamma$ is positive: the valley repels. The ball is pushed along its motion,
+          not slowed.
+        es: >-
+          Con $\gamma < 0$ la traza $-\gamma$ es positiva: el valle repele. La bola es empujada en el sentido de su
+          movimiento, no frenada.
+    - text:
+        en: It swings forever with the same amplitude
+        es: Oscila para siempre con la misma amplitud
+      feedback:
+        en: >-
+          That is the frictionless case. With $\gamma \neq 0$ the energy changes on every swing; here it grows.
+        es: >-
+          Ese es el caso sin fricción. Con $\gamma \neq 0$ la energía cambia en cada oscilación; aquí crece.
+
+# --- Lesson 4: separatrices and basins -------------------------------------------------------------------
+
+- id: well-start-energy
+  kind: problem
+  type: numeric
+  prompt:
+    en: Without the push, a ball is released at rest at $x = -1.9$. What is its energy $E = y^2/2 + V(x)$?
+    es: Sin empuje, una bola se suelta en reposo en $x = -1{,}9$. ¿Cuánto vale su energía $E = y^2/2 + V(x)$?
+  answer: startEnergyCheck
+  correct:
+    en: >-
+      Right. At rest $E = V(-1.9) = 1.9^4/4 - 1.9^2/2 =$ {{startEnergyCheck}}, well above the hump's 0: energy alone
+      cannot tell which valley it ends in.
+    es: >-
+      Correcto. En reposo $E = V(-1{,}9) = 1{,}9^4/4 - 1{,}9^2/2 =$ {{startEnergyCheck}}, muy por encima del 0 de la
+      loma: la energía sola no puede decir en qué valle termina.
+  mistakes:
+    - answer: startEnergyCheckQuarterMistake
+      feedback:
+        en: >-
+          That leaves out the $\tfrac14$ of $x^4/4$: $1.9^4 = 13.03$, and a quarter of it is $3.26$.
+        es: >-
+          Eso deja fuera el $\tfrac14$ de $x^4/4$: $1{,}9^4 = 13{,}03$, y su cuarta parte es $3{,}26$.
+    - answer: startEnergyCheckSignMistake
+      feedback:
+        en: >-
+          The term $-x^2/2$ is subtracted: it is what dips the landscape into two valleys.
+        es: >-
+          El término $-x^2/2$ se resta: es el que hunde el paisaje en dos valles.
+  hint:
+    en: At rest $y = 0$, so $E = V(x) = x^4/4 - x^2/2$.
+    es: En reposo $y = 0$, así que $E = V(x) = x^4/4 - x^2/2$.
+  solution:
+    en: $E = 13.03/4 - 3.61/2 = 3.258 - 1.805 =$ {{startEnergyCheck}}.
+    es: $E = 13{,}03/4 - 3{,}61/2 = 3{,}258 - 1{,}805 =$ {{startEnergyCheck}}.
+
+- id: well-separatrix-side
+  kind: concept
+  type: truefalse
+  prompt:
+    en: With friction, two starts very close together but on opposite sides of a separatrix end in different valleys.
+    es: Con fricción, dos inicios muy cercanos pero a lados opuestos de una separatriz terminan en valles distintos.
+  answer: true
+  correct:
+    en: >-
+      Right. The separatrix is the border between the basins: both starts come up to the hump, and each leaves it
+      along the branch of the unstable manifold on its own side.
+    es: >-
+      Correcto. La separatriz es la frontera entre las cuencas: los dos inicios suben hasta la loma, y cada uno sale
+      de ella por la rama de la variedad inestable de su propio lado.
+  incorrect:
+    en: >-
+      A separatrix is the trajectory that ends at the saddle, and no trajectory can cross it. Starts on its two sides
+      reach the hump and leave it in opposite directions, toward opposite valleys.
+    es: >-
+      Una separatriz es la trayectoria que termina en el punto de silla, y ninguna trayectoria puede cruzarla. Los
+      inicios a sus dos lados llegan a la loma y salen de ella en sentidos opuestos, hacia valles opuestos.
+
+- id: well-basins-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      With little friction, $\gamma = 0.15$, three balls are released at rest at $x = -1.9$, $-1.8$ and $-1.6$, on
+      the outer wall of the left valley. Where do they end?
+    es: >-
+      Con poca fricción, $\gamma = 0{,}15$, se sueltan tres bolas en reposo en $x = -1{,}9$, $-1{,}8$ y $-1{,}6$, en la
+      pared exterior del valle izquierdo. ¿Dónde terminan?
+  options:
+    - text:
+        en: Not all in the same valley, even though they start a tenth or two apart
+        es: No todas en el mismo valle, aunque parten a una o dos décimas de distancia
+      correct: true
+      feedback:
+        en: >-
+          Right. They end right, left and right: at this friction the basins are thin bands, and these starts fall in
+          three of them.
+        es: >-
+          Correcto. Terminan a la derecha, a la izquierda y a la derecha: con esta fricción las cuencas son bandas
+          delgadas, y estos inicios caen en tres de ellas.
+    - text:
+        en: All in the left valley, where they start
+        es: Todas en el valle izquierdo, donde parten
+      feedback:
+        en: >-
+          Their energies are all above the hump's, so they can cross it; how many times depends on how much energy
+          each swing costs.
+        es: >-
+          Sus energías están todas por encima de la de la loma, así que pueden cruzarla; cuántas veces depende de
+          cuánta energía cueste cada oscilación.
+    - text:
+        en: All in the right valley, because they have the energy to cross
+        es: Todas en el valle derecho, porque tienen energía para cruzar
+      feedback:
+        en: >-
+          Having the energy to cross once does not decide the ending: a ball may cross, come back and cross again
+          before friction traps it.
+        es: >-
+          Tener energía para cruzar una vez no decide el final: una bola puede cruzar, volver y cruzar de nuevo antes
+          de que la fricción la atrape.
+
+# --- Lesson 5: the laboratory ----------------------------------------------------------------------------
+
+- id: lab-well-node
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You raise the friction to $\gamma = 2.8$, just under $2\sqrt 2$. How many times will $x$ cross 1 on the way into
+      the valley, compared with $\gamma = 0.5$?
+    es: >-
+      Subes la fricción a $\gamma = 2{,}8$, justo por debajo de $2\sqrt 2$. ¿Cuántas veces cruzará $x$ el valor 1 al
+      entrar al valle, comparado con $\gamma = 0{,}5$?
+  options:
+    - text:
+        en: >-
+          Only once or twice: the spiral turns so slowly that the swing dies out first
+        es: >-
+          Solo una o dos: la espiral gira tan despacio que la oscilación se apaga antes
+      correct: true
+      feedback:
+        en: >-
+          Right. The eigenvalues are $-1.4 \pm 0.2\,i$: a turn would take $2\pi/0.2 \approx 31$ time units, while the
+          deviation shrinks by $e^{-1.4}$ every time unit.
+        es: >-
+          Correcto. Los valores propios son $-1{,}4 \pm 0{,}2\,i$: un giro tardaría $2\pi/0{,}2 \approx 31$ unidades de
+          tiempo, mientras la desviación se encoge en $e^{-1{,}4}$ cada unidad de tiempo.
+    - text:
+        en: As many times as with $\gamma = 0.5$, because it is still a spiral
+        es: Tantas como con $\gamma = 0{,}5$, porque sigue siendo una espiral
+      feedback:
+        en: >-
+          It is still a spiral, but its angular frequency $\sqrt{2 - \gamma^2/4}$ is only 0.2, and the decay rate
+          $\gamma/2 = 1.4$ is seven times larger.
+        es: >-
+          Sigue siendo una espiral, pero su frecuencia angular $\sqrt{2 - \gamma^2/4}$ es solo 0,2, y el ritmo de
+          decaimiento $\gamma/2 = 1{,}4$ es siete veces mayor.
+    - text:
+        en: More times, because the friction makes it oscillate faster
+        es: Más veces, porque la fricción la hace oscilar más rápido
+      feedback:
+        en: >-
+          Friction slows the turning: $\omega = \sqrt{2 - \gamma^2/4}$ falls as $\gamma$ grows, and reaches 0 at
+          $2\sqrt 2$.
+        es: >-
+          La fricción hace más lento el giro: $\omega = \sqrt{2 - \gamma^2/4}$ baja cuando $\gamma$ crece, y llega a 0
+          en $2\sqrt 2$.
+
+- id: lab-well-period
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Without friction, the linearization at the valley predicts a period of {{centerLinear}}. Released at rest at
+      $x = 1.3$, is the ball's period longer, shorter or the same?
+    es: >-
+      Sin fricción, la linealización en el valle predice un periodo de {{centerLinear}}. Soltada en reposo en
+      $x = 1{,}3$, ¿el periodo de la bola es más largo, más corto o igual?
+  options:
+    - text:
+        en: Longer
+        es: Más largo
+      correct: true
+      feedback:
+        en: >-
+          Right. It is {{centerPeriod13}}. The valley's wall toward the hump is flatter than a parabola, and a large
+          swing spends longer there.
+        es: >-
+          Correcto. Es {{centerPeriod13}}. La pared del valle hacia la loma es más plana que una parábola, y una
+          oscilación grande pasa más tiempo ahí.
+    - text:
+        en: Shorter
+        es: Más corto
+      feedback:
+        en: >-
+          The outer wall is steeper than a parabola, which would shorten it, but the inner wall, toward the hump, is
+          flatter, and that wins: the ball slows down near the hump.
+        es: >-
+          La pared exterior es más empinada que una parábola, lo que lo acortaría, pero la interior, hacia la loma,
+          es más plana, y esa gana: la bola se frena cerca de la loma.
+    - text:
+        en: The same, because without friction the swing is periodic
+        es: El mismo, porque sin fricción la oscilación es periódica
+      feedback:
+        en: >-
+          It is periodic, but its period depends on the amplitude. Only the linearization, a parabola, has the same
+          period for every swing.
+        es: >-
+          Es periódica, pero su periodo depende de la amplitud. Solo la linealización, una parábola, tiene el mismo
+          periodo para toda oscilación.
+
+- id: lab-well-linger
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You move the followed start from $(-1.5, 0.5)$ to $(-1.5, 0.52)$, closer to the separatrix, which crosses
+      $x = -1.5$ at $y =$ {{sepCross}}. What changes?
+    es: >-
+      Mueves el inicio seguido de $(-1{,}5;\ 0{,}5)$ a $(-1{,}5;\ 0{,}52)$, más cerca de la separatriz, que cruza
+      $x = -1{,}5$ en $y =$ {{sepCross}}. ¿Qué cambia?
+  options:
+    - text:
+        en: It lingers longer near the hump, then still falls back to the left
+        es: Se queda más tiempo cerca de la loma, y luego igual vuelve a la izquierda
+      correct: true
+      feedback:
+        en: >-
+          Right. It is still below the separatrix, on the side of the left basin, but closer to it: the saddle needs
+          longer to push it off.
+        es: >-
+          Correcto. Sigue por debajo de la separatriz, del lado de la cuenca izquierda, pero más cerca de ella: al
+          punto de silla le cuesta más tiempo apartarla.
+    - text:
+        en: It goes over to the right valley
+        es: Pasa al valle derecho
+      feedback:
+        en: >-
+          Not yet: $0.52$ is still below the separatrix, which crosses at {{sepCross}}. Only a start above it goes
+          to the right.
+        es: >-
+          Todavía no: $0{,}52$ sigue por debajo de la separatriz, que cruza en {{sepCross}}. Solo un inicio por encima
+          de ella va a la derecha.
+    - text:
+        en: It stops on top of the hump
+        es: Se detiene en la cima de la loma
+      feedback:
+        en: >-
+          Only a start exactly on the separatrix ends on the hump. Close to it, the ball lingers but leaves.
+        es: >-
+          Solo un inicio justo sobre la separatriz termina en la loma. Cerca de ella, la bola se demora pero sale.
+
+- id: lab-well-winding
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      With $\gamma = 0.15$, the starts at rest at $x = -1.8$ and $x = -1.6$ end in the left and the right valley. Where
+      does a ball released at rest at $x = -1.7$ end?
+    es: >-
+      Con $\gamma = 0{,}15$, los inicios en reposo en $x = -1{,}8$ y $x = -1{,}6$ terminan en el valle izquierdo y en el
+      derecho. ¿Dónde termina una bola soltada en reposo en $x = -1{,}7$?
+  options:
+    - text:
+        en: In the left valley
+        es: En el valle izquierdo
+      correct: true
+      feedback:
+        en: >-
+          Right. The border between the two bands is at {{basinEdgeInner}}, and $-1.7$ is on the side of $-1.8$.
+        es: >-
+          Correcto. La frontera entre las dos bandas está en {{basinEdgeInner}}, y $-1{,}7$ queda del lado de $-1{,}8$.
+    - text:
+        en: In the right valley
+        es: En el valle derecho
+      feedback:
+        en: >-
+          The start between them falls in one band or the other; here the border is at {{basinEdgeInner}}, closer to
+          $-1.6$.
+        es: >-
+          El inicio entre ellos cae en una banda o en la otra; aquí la frontera está en {{basinEdgeInner}}, más cerca de
+          $-1{,}6$.
+    - text:
+        en: On top of the hump, halfway between the two endings
+        es: En la cima de la loma, a mitad de camino entre los dos finales
+      feedback:
+        en: >-
+          Endings do not average: a start ends in one valley or the other, unless it lies exactly on a separatrix.
+        es: >-
+          Los finales no se promedian: un inicio termina en un valle o en el otro, salvo que esté justo sobre una
+          separatriz.
+
+- id: lab-well-snap
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You raise the push from $F = 0.3$ to $F = 0.4$, past $F_c \approx 0.385$. What happens to the second ball,
+      resting near the bottom of the left valley at $x = -0.75$?
+    es: >-
+      Subes el empuje de $F = 0{,}3$ a $F = 0{,}4$, más allá de $F_c \approx 0{,}385$. ¿Qué le pasa a la segunda bola, en
+      reposo cerca del fondo del valle izquierdo en $x = -0{,}75$?
+  options:
+    - text:
+        en: It rolls all the way to the right valley
+        es: Rueda hasta el valle derecho
+      correct: true
+      feedback:
+        en: >-
+          Right. Past $F_c$ the left valley and the hump are gone; nothing holds the ball, and it ends in the only
+          valley left.
+        es: >-
+          Correcto. Más allá de $F_c$ el valle izquierdo y la loma ya no existen; nada retiene a la bola, y termina
+          en el único valle que queda.
+    - text:
+        en: It moves a little to the right and stays in the left valley
+        es: Se corre un poco a la derecha y se queda en el valle izquierdo
+      feedback:
+        en: >-
+          That is what happens below $F_c$. Past it the cubic $x - x^3 + F$ has a single root, the right valley.
+        es: >-
+          Eso pasa por debajo de $F_c$. Más allá, la cúbica $x - x^3 + F$ tiene una sola raíz, el valle derecho.
+    - text:
+        en: It stays where it is, because it starts at rest
+        es: Se queda donde está, porque parte en reposo
+      feedback:
+        en: >-
+          Rest is not enough: the forces must balance. At $F = 0.4$ there is no equilibrium near $x = -0.75$.
+        es: >-
+          El reposo no basta: las fuerzas deben equilibrarse. Con $F = 0{,}4$ no hay ningún equilibrio cerca de
+          $x = -0{,}75$.
+
+- id: lab-well-pump
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      With $\gamma = -0.1$ the ball starts at rest at $x = 1.1$, with energy {{pumpedE0}}. What will its energy be
+      after 40 time units?
+    es: >-
+      Con $\gamma = -0{,}1$ la bola parte en reposo en $x = 1{,}1$, con energía {{pumpedE0}}. ¿Cuál será su energía
+      después de 40 unidades de tiempo?
+  options:
+    - text:
+        en: Larger, high enough to swing over the hump
+        es: Mayor, lo bastante alta para oscilar sobre la loma
+      correct: true
+      feedback:
+        en: >-
+          Right. It reaches {{pumpedE1}}, above the hump's 0: the energy grows by $-\gamma y^2 > 0$ on every swing.
+        es: >-
+          Correcto. Llega a {{pumpedE1}}, por encima del 0 de la loma: la energía crece según $-\gamma y^2 > 0$ en
+          cada oscilación.
+    - text:
+        en: The same, because the ball keeps swinging
+        es: La misma, porque la bola sigue oscilando
+      feedback:
+        en: >-
+          Only with $\gamma = 0$ is the energy constant. Here $dE/dt = -\gamma y^2 = 0.1\,y^2$, positive whenever the
+          ball moves.
+        es: >-
+          Solo con $\gamma = 0$ la energía es constante. Aquí $dE/dt = -\gamma y^2 = 0{,}1\,y^2$, positiva siempre que la
+          bola se mueve.
+    - text:
+        en: Smaller, the minimum of the valley
+        es: Menor, el mínimo del valle
+      feedback:
+        en: >-
+          That is what positive friction would do. A negative $\gamma$ feeds energy in.
+        es: >-
+          Eso haría una fricción positiva. Un $\gamma$ negativo inyecta energía.
+
+# --- Final assessment ------------------------------------------------------------------------------------
+
+- id: well-final-omega
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: >-
+      Without the push and with $\gamma = 1.5$, the valleys are stable spirals. What is their angular frequency
+      $\omega$?
+    es: >-
+      Sin empuje y con $\gamma = 1{,}5$, los valles son espirales estables. ¿Cuál es su frecuencia angular $\omega$?
+  answer: finalOmega
+  correct:
+    en: >-
+      Right. $\omega = \sqrt{2 - \gamma^2/4} = \sqrt{2 - 0.5625} =$ {{finalOmega}}, the imaginary part of the
+      eigenvalues $-0.75 \pm i\omega$.
+    es: >-
+      Correcto. $\omega = \sqrt{2 - \gamma^2/4} = \sqrt{2 - 0{,}5625} =$ {{finalOmega}}, la parte imaginaria de los
+      valores propios $-0{,}75 \pm i\omega$.
+  mistakes:
+    - answer: finalOmegaNoFrictionMistake
+      feedback:
+        en: >-
+          That is $\sqrt 2$, the frequency without friction. Friction slows the turning: subtract $\gamma^2/4$ under
+          the root.
+        es: >-
+          Eso es $\sqrt 2$, la frecuencia sin fricción. La fricción hace más lento el giro: resta $\gamma^2/4$ bajo la
+          raíz.
+    - answer: finalOmegaRealMistake
+      feedback:
+        en: >-
+          That is $\gamma/2$, the size of the real part, which sets how fast the spiral shrinks, not how fast it
+          turns.
+        es: >-
+          Eso es $\gamma/2$, el tamaño de la parte real, que fija qué tan rápido se encoge la espiral, no qué tan
+          rápido gira.
+  hint:
+    en: The eigenvalues are $\tau/2 \pm \sqrt{\tau^2/4 - \Delta}$, with $\tau = -\gamma$ and $\Delta = 2$.
+    es: Los valores propios son $\tau/2 \pm \sqrt{\tau^2/4 - \Delta}$, con $\tau = -\gamma$ y $\Delta = 2$.
+  solution:
+    en: $\tau^2/4 - \Delta = 0.5625 - 2 < 0$, so $\omega = \sqrt{2 - 0.5625} =$ {{finalOmega}}.
+    es: $\tau^2/4 - \Delta = 0{,}5625 - 2 < 0$, así que $\omega = \sqrt{2 - 0{,}5625} =$ {{finalOmega}}.
+
+- id: well-final-saddle
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: Without the push and with $\gamma = 1.5$, what is the positive eigenvalue of the hump?
+    es: Sin empuje y con $\gamma = 1{,}5$, ¿cuál es el valor propio positivo de la loma?
+  answer: finalSaddle
+  correct:
+    en: >-
+      Right. $\lambda_+ = -0.75 + \sqrt{0.5625 + 1} = -0.75 + 1.25 =$ {{finalSaddle}}: a deviation along its
+      eigenvector grows like $e^{0.5 t}$.
+    es: >-
+      Correcto. $\lambda_+ = -0{,}75 + \sqrt{0{,}5625 + 1} = -0{,}75 + 1{,}25 =$ {{finalSaddle}}: una desviación a lo
+      largo de su vector propio crece como $e^{0{,}5 t}$.
+  mistakes:
+    - answer: finalSaddleSignMistake
+      feedback:
+        en: >-
+          That uses $+\gamma/2$. The trace is $-\gamma$, so the eigenvalues are centered on $-\gamma/2 = -0.75$.
+        es: >-
+          Eso usa $+\gamma/2$. La traza es $-\gamma$, así que los valores propios están centrados en
+          $-\gamma/2 = -0{,}75$.
+    - answer: finalSaddleOtherMistake
+      feedback:
+        en: >-
+          That is $\lambda_-$, the negative one, along which trajectories arrive at the hump.
+        es: >-
+          Ese es $\lambda_-$, el negativo, por el que las trayectorias llegan a la loma.
+  hint:
+    en: At the hump $\Delta = -1$, so $\lambda = -\gamma/2 \pm \sqrt{\gamma^2/4 + 1}$.
+    es: En la loma $\Delta = -1$, así que $\lambda = -\gamma/2 \pm \sqrt{\gamma^2/4 + 1}$.
+  solution:
+    en: $\lambda_+ = -0.75 + \sqrt{1.5625} = -0.75 + 1.25 =$ {{finalSaddle}}.
+    es: $\lambda_+ = -0{,}75 + \sqrt{1{,}5625} = -0{,}75 + 1{,}25 =$ {{finalSaddle}}.
+
+- id: well-final-center
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      The linearization of the frictionless valley is a center. Why does that alone not prove that the valley is
+      surrounded by closed orbits?
+    es: >-
+      La linealización del valle sin fricción es un centro. ¿Por qué eso solo no prueba que el valle esté rodeado de
+      órbitas cerradas?
+  options:
+    - text:
+        en: The terms the linearization drops could make trajectories spiral slowly in or out
+        es: Los términos que la linealización descarta podrían hacer que las trayectorias entren o salgan en espiral lentamente
+      correct: true
+      feedback:
+        en: >-
+          Right. A center is not hyperbolic, and $\dot r = a r^3$ shows that the dropped terms can tip it either way.
+          Here the conserved energy settles it: the orbits are closed.
+        es: >-
+          Correcto. Un centro no es hiperbólico, y $\dot r = a r^3$ muestra que los términos descartados pueden
+          inclinarlo hacia cualquier lado. Aquí la energía conservada lo decide: las órbitas son cerradas.
+    - text:
+        en: Because the eigenvalues of a center are real
+        es: Porque los valores propios de un centro son reales
+      feedback:
+        en: >-
+          They are purely imaginary, $\pm i\omega$. The trouble is their zero real part, which leaves the question of
+          growth or decay to the dropped terms.
+        es: >-
+          Son imaginarios puros, $\pm i\omega$. El problema es su parte real nula, que deja la cuestión de crecer o
+          decaer a los términos descartados.
+    - text:
+        en: Because the Jacobian is only defined at the hump
+        es: Porque el jacobiano solo está definido en la loma
+      feedback:
+        en: >-
+          The Jacobian can be evaluated at any equilibrium, the valleys included. What fails at a center is not the
+          computation but the conclusion.
+        es: >-
+          El jacobiano se puede evaluar en cualquier equilibrio, también en los valles. Lo que falla en un centro no es
+          el cálculo sino la conclusión.
+
+- id: well-final-trapped
+  final: true
+  kind: concept
+  type: truefalse
+  prompt:
+    en: With friction, a ball whose energy has fallen below the top of the hump ends in the valley it is in.
+    es: Con fricción, una bola cuya energía ha caído por debajo de la cima de la loma termina en el valle en que está.
+  answer: true
+  correct:
+    en: >-
+      Right. To change valleys it would have to reach the top of the hump, which takes at least that much energy, and
+      its energy only goes down.
+    es: >-
+      Correcto. Para cambiar de valle tendría que llegar a la cima de la loma, lo que exige al menos esa energía, y
+      su energía solo baja.
+  incorrect:
+    en: >-
+      With $\gamma > 0$ the energy never increases, $dE/dt = -\gamma y^2$, and crossing the hump needs at least the
+      energy of its top. Below it, the ball is trapped.
+    es: >-
+      Con $\gamma > 0$ la energía nunca aumenta, $dE/dt = -\gamma y^2$, y cruzar la loma exige al menos la energía de
+      su cima. Por debajo, la bola queda atrapada.
+
+- id: well-final-fold
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: How many equilibria does the double well have with the push $F = 0.5$?
+    es: ¿Cuántos equilibrios tiene el pozo doble con el empuje $F = 0{,}5$?
+  options:
+    - text:
+        en: One, a valley on the right
+        es: Uno, un valle a la derecha
+      correct: true
+      feedback:
+        en: >-
+          Right. $0.5$ is past $F_c = 2/(3\sqrt 3) \approx 0.385$: the left valley and the hump have collided and
+          vanished.
+        es: >-
+          Correcto. $0{,}5$ está más allá de $F_c = 2/(3\sqrt 3) \approx 0{,}385$: el valle izquierdo y la loma ya
+          chocaron y desaparecieron.
+    - text:
+        en: Three, moved to the right
+        es: Tres, corridos a la derecha
+      feedback:
+        en: >-
+          Three exist only while $|F| < 2/(3\sqrt 3) \approx 0.385$.
+        es: >-
+          Tres existen solo mientras $|F| < 2/(3\sqrt 3) \approx 0{,}385$.
+    - text:
+        en: Two, a valley and the hump
+        es: Dos, un valle y la loma
+      feedback:
+        en: >-
+          Two equilibria exist only at exactly $F = \pm F_c$, where a valley and the hump coincide. Past it, both are
+          gone.
+        es: >-
+          Dos equilibrios existen solo justo en $F = \pm F_c$, donde un valle y la loma coinciden. Más allá, los dos
+          desaparecen.
+
+- id: well-final-rate
+  final: true
+  kind: problem
+  type: numeric
+  prompt:
+    en: With $\gamma = 0.5$, at an instant when the ball moves with velocity $y = -1.2$, at what rate is its energy changing?
+    es: Con $\gamma = 0{,}5$, en un instante en que la bola se mueve con velocidad $y = -1{,}2$, ¿a qué ritmo cambia su energía?
+  answer: finalRate
+  correct:
+    en: >-
+      Right. $dE/dt = -0.5 \times (-1.2)^2 =$ {{finalRate}}: the sign of the velocity does not matter, friction
+      drains energy either way.
+    es: >-
+      Correcto. $dE/dt = -0{,}5 \times (-1{,}2)^2 =$ {{finalRate}}: el signo de la velocidad no importa, la fricción
+      drena energía en cualquier sentido.
+  mistakes:
+    - answer: finalRateLinearMistake
+      feedback:
+        en: >-
+          That is $\gamma y = 0.5 \times (-1.2)$, the velocity not squared. The rate is $-\gamma y^2$: the friction
+          force $-\gamma y$ times the velocity $y$.
+        es: >-
+          Eso es $\gamma y = 0{,}5 \times (-1{,}2)$, la velocidad sin elevar al cuadrado. El ritmo es $-\gamma y^2$: la
+          fuerza de fricción $-\gamma y$ por la velocidad $y$.
+    - answer: finalRateSignMistake
+      feedback:
+        en: >-
+          With $\gamma > 0$ friction always removes energy: $-\gamma y^2 \le 0$.
+        es: >-
+          Con $\gamma > 0$ la fricción siempre quita energía: $-\gamma y^2 \le 0$.
+  hint:
+    en: Square the velocity before multiplying by $-\gamma$.
+    es: Eleva la velocidad al cuadrado antes de multiplicar por $-\gamma$.
+  solution:
+    en: $dE/dt = -0.5 \times 1.44 =$ {{finalRate}}.
+    es: $dE/dt = -0{,}5 \times 1{,}44 =$ {{finalRate}}.
+
+- id: well-final-basins
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: What happens to the basins of the two valleys, far from them, as the friction decreases toward 0?
+    es: ¿Qué les pasa a las cuencas de los dos valles, lejos de ellos, cuando la fricción disminuye hacia 0?
+  options:
+    - text:
+        en: They become thinner bands, wound more times around each other
+        es: Se vuelven bandas más delgadas, enrolladas más veces una alrededor de la otra
+      correct: true
+      feedback:
+        en: >-
+          Right. Each swing costs less energy, so a start crosses the hump more times before it is trapped, and the
+          separatrices that bound the basins make more turns.
+        es: >-
+          Correcto. Cada oscilación cuesta menos energía, así que un inicio cruza la loma más veces antes de quedar
+          atrapado, y las separatrices que limitan las cuencas dan más vueltas.
+    - text:
+        en: Each becomes one half of the plane, split by the axis $x = 0$
+        es: Cada una se vuelve una mitad del plano, separadas por el eje $x = 0$
+      feedback:
+        en: >-
+          That would make the ending depend only on the side of the start, which is true only for starts whose
+          energy is already below the hump's.
+        es: >-
+          Eso haría que el final dependiera solo del lado del inicio, lo que vale solo para inicios cuya energía ya está
+          por debajo de la de la loma.
+    - text:
+        en: They do not change; only the time to reach the valleys does
+        es: No cambian; solo cambia el tiempo para llegar a los valles
+      feedback:
+        en: >-
+          The friction decides how much energy each swing costs, and so how many times a start crosses the hump, which
+          is what decides its valley.
+        es: >-
+          La fricción decide cuánta energía cuesta cada oscilación, y por tanto cuántas veces cruza un inicio la loma,
+          que es lo que decide su valle.

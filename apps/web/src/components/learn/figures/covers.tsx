@@ -11,6 +11,7 @@ import { RiemannCoverDrawing } from "./riemann";
 import { SirCoverDrawing } from "./sir";
 import { TaylorCoverDrawing } from "./taylor";
 import { VdpCoverDrawing } from "./vdp";
+import { WellCoverDrawing } from "./well";
 import { EARTH, portrait } from "./pendulum-data";
 
 /**
@@ -67,6 +68,10 @@ const TEXT = {
       label: "The bifurcation diagram of the logistic map in blue, for growth rates from 2.8 to 4 across and populations from 0 to 1 up. On the left a single curve rises, splits in two, and each branch splits again, faster and faster; past the splittings the points fill bands that widen until they cover the whole height at the right edge, broken by narrow white gaps, the widest holding three thin branches.",
       caption: "One rule, x ↦ r x (1 − x), and every value of r in one picture: a single value splits into two, four, eight and then into chaos, broken by windows of order. By the end of the unit you can say where each splitting happens, why it happens, and how long a prediction lasts once chaos begins.",
     },
+    "equilibria-and-linearization": {
+      label: "The plane of a ball in a double well with friction, position across and velocity up. Two filled dots, the bottoms of the two valleys, sit left and right of a half-filled dot at the center, the top of the hump between them. Solid orange curves come into the center from the upper left and the lower right and wind outward around the valleys; dashed orange curves leave the center toward each valley. Blue trajectories start near the edges, swing across, and spiral into one valley or the other.",
+      caption: "Every start of a ball in a double well ends in one of two valleys, and the orange curves through the hump decide which. By the end of the unit you can find the resting states, say from two numbers how each attracts or repels, tell when that verdict can be trusted, and draw the border between the valleys.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -115,6 +120,10 @@ const TEXT = {
     "logistic-map": {
       label: "El diagrama de bifurcación del mapa logístico en azul, con tasas de crecimiento de 2,8 a 4 en horizontal y poblaciones de 0 a 1 en vertical. A la izquierda sube una sola curva, se divide en dos, y cada rama se vuelve a dividir, cada vez más rápido; pasadas las divisiones los puntos llenan bandas que se ensanchan hasta cubrir toda la altura en el borde derecho, interrumpidas por estrechos huecos blancos, el más ancho con tres ramas delgadas.",
       caption: "Una regla, x ↦ r x (1 − x), y todos los valores de r en una imagen: un solo valor se divide en dos, cuatro, ocho y luego en caos, interrumpido por ventanas de orden. Al final de la unidad sabrás decir dónde ocurre cada división, por qué ocurre y cuánto dura una predicción una vez que empieza el caos.",
+    },
+    "equilibria-and-linearization": {
+      label: "El plano de una bola en un pozo doble con fricción, la posición en horizontal y la velocidad en vertical. Dos puntos llenos, los fondos de los dos valles, a izquierda y derecha de un punto medio lleno en el centro, la cima de la loma entre ellos. Curvas naranjas continuas llegan al centro desde arriba a la izquierda y desde abajo a la derecha y se enrollan hacia fuera alrededor de los valles; curvas naranjas a trazos salen del centro hacia cada valle. Trayectorias azules parten cerca de los bordes, cruzan el plano y entran en espiral a un valle o al otro.",
+      caption: "Todo inicio de una bola en un pozo doble termina en uno de dos valles, y las curvas naranjas que pasan por la loma deciden cuál. Al final de la unidad sabrás encontrar los estados de reposo, decir con dos números cómo atrae o repele cada uno, saber cuándo se puede confiar en ese veredicto y dibujar la frontera entre los valles.",
     },
   },
 } as const;
@@ -198,6 +207,11 @@ function RiemannCover({ locale }: { locale: Locale }) {
   return <RiemannCoverDrawing label={TEXT[locale]["riemann-sums"].label} />;
 }
 
+/** Equilibria and linearization: trajectories settling in the two valleys, with the saddle's separatrices (the unit's colours). */
+function WellCover({ locale }: { locale: Locale }) {
+  return <WellCoverDrawing label={TEXT[locale]["equilibria-and-linearization"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -210,6 +224,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "linear-maps": MapsCover,
   "riemann-sums": RiemannCover,
   "logistic-map": LogisticCover,
+  "equilibria-and-linearization": WellCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

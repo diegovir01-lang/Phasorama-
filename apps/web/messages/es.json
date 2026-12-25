@@ -40,6 +40,79 @@
     "show": "Mostrar"
   },
   "sims": {
+    "double-well": {
+      "title": "Una bola en un pozo doble",
+      "describe": "Retrato de fase de una bola en un pozo doble con fricción γ = {gamma} y un empuje lateral F = {force}: la posición x en horizontal, la velocidad y en vertical y, al lado, el paisaje V(x) con la bola sobre él. {count, select, 3 {Hay tres equilibrios: dos valles y la loma entre ellos, un punto de silla.} other {El empuje ha dejado un solo equilibrio, un valle.}} {valley, select, stable_focus {El valle de la bola es una espiral estable: la bola rebasa el fondo antes de asentarse.} stable_node {El valle de la bola es un nodo estable: la bola se acerca al fondo sin rebasarlo.} center {Sin fricción los valles son centros: la bola gira para siempre en su propia órbita.} unstable_focus {Con fricción negativa los valles son espirales inestables: la bola es expulsada de ellos.} other {Los valles repelen a la bola.}} {fate, select, left {La bola seguida termina en el valle izquierdo.} right {La bola seguida termina en el valle derecho.} other {Al final de la corrida no está decidido en qué valle termina la bola seguida.}}",
+      "params": {
+        "gamma": "γ, fricción (negativa: bombea energía)",
+        "force": "F, empuje lateral (inclina el paisaje)"
+      },
+      "initial": {
+        "x0": "x₀, posición de la bola seguida",
+        "y0": "y₀, velocidad de la bola seguida"
+      },
+      "presets": {
+        "wells": "Dos valles (γ = 0,3)",
+        "spiral": "Espiral (γ = 0,5)",
+        "node": "Nodo (γ = 3)",
+        "saddle": "Junto al punto de silla",
+        "center": "Sin fricción (γ = 0)",
+        "basins": "Cuencas (γ = 0,15)",
+        "tilt": "Inclinado (F = 0,3)",
+        "snap": "El salto (F = 0,4)",
+        "pumped": "Fricción negativa (γ = −0,1)"
+      },
+      "layers": {
+        "field": "Campo de direcciones",
+        "nullclines": "Nulclinas",
+        "separatrices": "Las separatrices del punto de silla",
+        "linear": "Direcciones propias (linealización)",
+        "landscape": "Paisaje V(x) junto al plano"
+      },
+      "kinds": {
+        "center": "centro",
+        "stable-focus": "espiral estable",
+        "stable-node": "nodo estable",
+        "saddle": "punto de silla",
+        "unstable-focus": "espiral inestable",
+        "unstable-node": "nodo inestable",
+        "saddle-focus": "punto de silla",
+        "non-hyperbolic": "caso límite"
+      },
+      "readout": {
+        "title": "Resultados: teoría frente a simulación",
+        "count": "Equilibrios",
+        "countThree": "|F| = {force} < 2/(3√3) ≈ {critical}: dos valles y una loma",
+        "countOne": "|F| = {force} > 2/(3√3) ≈ {critical}: un valle y la loma se encontraron y desaparecieron",
+        "role": {
+          "left": "Valle izquierdo, x* = {x}",
+          "hump": "Loma, x* = {x}",
+          "right": "Valle derecho, x* = {x}"
+        },
+        "eqNote": "traza τ = {trace}, determinante Δ = {det}",
+        "threshold": "Espiral o nodo en x* = {x}",
+        "thresholdSpiral": "por debajo de 2√Δ: valores propios complejos, la bola rebasa el fondo",
+        "thresholdNode": "en 2√Δ o por encima: valores propios reales, sin rebasar",
+        "thresholdPumped": "fricción negativa: el valle repele",
+        "energy": "Energía E = y²/2 + V(x) de la bola seguida, inicio → final",
+        "energyHump": "la energía de la loma es {hump}: por debajo, la bola no puede cruzarla",
+        "energyNoHump": "ya no hay loma que cruzar",
+        "fate": "La bola seguida termina en",
+        "fates": {
+          "left": "el valle izquierdo",
+          "right": "el valle derecho",
+          "undecided": "sin decidir"
+        },
+        "fateAt": "decidido en t = {t}, cuando E bajó de la energía de la loma",
+        "fateFromStart": "decidido desde el inicio: E ya está por debajo de la energía de la loma",
+        "fateCircles": "atrapada por debajo de la energía de la loma, gira para siempre en ese valle",
+        "fateOpen": "su energía sigue por encima de la de la loma",
+        "fatePumped": "la fricción negativa sigue subiendo su energía",
+        "period": "Última vuelta de la bola seguida",
+        "periodNote": "entre sus dos últimos máximos de x; la linealización en x* = {x} predice 2π/ω = {linear}",
+        "periodNode": "no hay vueltas: ahí los valores propios son reales"
+      }
+    },
     "driven-oscillator": {
       "title": "Oscilador forzado y resonancia",
       "describe": "Desplazamiento x de un resorte amortiguado empujado por una fuerza F cos ωt, en función del tiempo, junto a su curva de resonancia. Su frecuencia angular natural es ω₀ = {omega0} rad/s y la del forzamiento es ω = {omega} rad/s. {steady, select, yes {Cuando olvida el inicio, oscila con amplitud {amplitude} m, {phase}° por detrás del forzamiento.} other {Sin amortiguamiento y forzado justo en ω₀, la oscilación crece sin límite.}} La simulación dura {duration} s.",

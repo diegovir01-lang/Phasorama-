@@ -1,0 +1,124 @@
+{/* Equilibrios y linealización, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="De cerca, en un equilibrio">
+
+La lección 1 encontró dónde puede reposar la bola. Si se queda ahí después de un empujoncito es una pregunta sobre los alrededores de cada equilibrio, y muy cerca de un equilibrio un sistema suave es casi lineal: con suficiente aumento, cualquier curva suave parece recta. El sistema lineal al que se parece es el tema de esta lección.
+
+<Figure id="well-zoom" caption="Tres acercamientos al valle derecho, con γ = 0,3 y F = 0. En cada uno, la curva azul es una trayectoria del pozo doble desde el reposo en x₀, cada vez más cerca del valle, y la curva en tinta a trazos es la trayectoria del sistema lineal que se deduce abajo desde el mismo inicio; cada ventana tiene el tamaño de su inicio. Desde x₀ = 1,32 las dos se separan antes de una vuelta; desde x₀ = 1,032 no se distinguen." />
+
+<MathematicalDerivation title="La parte lineal de un sistema">
+
+<Steps>
+
+<Step n={1} title="Medir desde el equilibrio">
+
+Sea $(x^*, y^*)$ un equilibrio de $\dot x = f(x, y)$, $\dot y = g(x, y)$, y escribe un estado cercano como $x = x^* + u$, $y = y^* + v$, con $u$ y $v$ pequeños. Como $x^*$ e $y^*$ son constantes, $\dot u = \dot x$ y $\dot v = \dot y$.
+
+</Step>
+
+<Step n={2} title="Desarrollar a primer orden">
+
+El teorema de Taylor en dos variables, con las derivadas parciales tomadas en $(x^*, y^*)$:
+
+$$
+\begin{aligned} f(x^* + u, y^* + v) &= f(x^*, y^*) \\ &\quad + \frac{\partial f}{\partial x}\,u + \frac{\partial f}{\partial y}\,v + \cdots \end{aligned}
+$$
+
+El primer término es 0, porque el punto es un equilibrio, y los puntos suspensivos son términos de orden $u^2$, $uv$ y $v^2$, despreciables frente a $u$ y $v$ cuando los dos son pequeños. Lo mismo vale para $g$.
+
+</Step>
+
+<Step n={3} title="Quedarse con la parte lineal">
+
+Al descartar los términos pequeños queda un sistema lineal para la desviación:
+
+$$
+\begin{gathered} \begin{pmatrix} \dot u \\ \dot v \end{pmatrix} = J \begin{pmatrix} u \\ v \end{pmatrix} , \\[4pt] J = \begin{pmatrix} \partial f/\partial x & \partial f/\partial y \\ \partial g/\partial x & \partial g/\partial y \end{pmatrix} . \end{gathered}
+$$
+
+La matriz $J$ de derivadas parciales en el equilibrio es la **matriz jacobiana**, y el sistema lineal es la **linealización** del sistema ahí.
+
+</Step>
+
+</Steps>
+
+</MathematicalDerivation>
+
+Para el pozo doble, $f = y$ y $g = x - x^3 - \gamma y + F$, y el empuje $F$, una constante, desaparece de todas las derivadas:
+
+$$
+\begin{gathered} J = \begin{pmatrix} 0 & 1 \\ 1 - 3x^{*2} & -\gamma \end{pmatrix} , \\[4pt] \tau = -\gamma , \qquad \Delta = 3x^{*2} - 1 . \end{gathered}
+$$
+
+<KnowledgeCheck id="well-det-check" />
+
+Su traza $\tau$ es la misma en todos los equilibrios, y su determinante $\Delta$ depende solo de dónde está el equilibrio. Sin el empuje, los valles en $x^* = \pm 1$ tienen $\Delta = 2$ y la loma en $x^* = 0$ tiene $\Delta = -1$.
+
+</ConceptSection>
+
+<ConceptSection title="Lo que dicen la traza y el determinante">
+
+La unidad de sistemas lineales leyó todo sistema lineal en el plano a partir de dos números, la traza y el determinante de su matriz. Sus valores propios son las raíces de $\lambda^2 - \tau\lambda + \Delta = 0$,
+
+$$
+\lambda = \frac{\tau}{2} \pm \sqrt{\frac{\tau^2}{4} - \Delta} ,
+$$
+
+y deciden la imagen. Un determinante negativo da dos valores propios reales de signos opuestos: un **punto de silla**. Un determinante positivo da una espiral si $\tau^2 < 4\Delta$, porque la raíz es entonces imaginaria, y un nodo si $\tau^2 > 4\Delta$; cualquiera de los dos es estable cuando $\tau < 0$ e inestable cuando $\tau > 0$.
+
+<Figure id="well-trace-det" caption="El plano traza–determinante. Bajo el eje Δ = 0, puntos de silla; por encima, espirales dentro de la parábola a trazos Δ = τ²/4 y nodos fuera de ella, estables a la izquierda e inestables a la derecha. La loma del pozo doble está en Δ = −1, un punto de silla para todo γ. Sus valles, en Δ = 2, se deslizan hacia la izquierda a medida que crece la fricción γ: espirales hasta γ = 2√2, donde cruzan la parábola, y nodos más allá." />
+
+La loma es un punto de silla con cualquier fricción, porque su determinante es $-1$. Los valles, con $\Delta = 2$ y $\tau = -\gamma$, son estables para todo $\gamma > 0$, y la fricción decide cómo atraen: como espiral mientras $\gamma^2 < 8$, es decir para $\gamma <$ <Value of="nodeFriction" />, y como nodo más allá.
+
+<WorkedExample title="El valle con γ = 0,3">
+
+1. Los valores propios: $\lambda = -0{,}15 \pm \sqrt{0{,}0225 - 2} = -0{,}15 \pm i\,\omega$, con $\omega = \sqrt{2 - \gamma^2/4} =$ <Value of="omega03" />.
+2. Una desviación gira alrededor del valle con frecuencia angular $\omega$: una vuelta tarda $2\pi/\omega =$ <Value of="turn03" /> unidades de tiempo.
+3. Su tamaño se encoge como $e^{-\gamma t/2}$: cada vuelta lo multiplica por $e^{-0{,}15 \times 4{,}47} =$ <Value of="shrink03" />.
+
+La simulación de <Preset name="wells" />, medida entre dos máximos de $x$ una vez que la bola está en el valle, da una vuelta de <Value of="wellsPeriod" />.
+
+</WorkedExample>
+
+<KnowledgeCheck id="well-valley-kind" />
+
+</ConceptSection>
+
+<ConceptSection title="Las dos direcciones de un punto de silla">
+
+En la loma, con $\Delta = -1$, los valores propios son reales y de signos opuestos:
+
+$$
+\lambda_\pm = -\frac{\gamma}{2} \pm \sqrt{\frac{\gamma^2}{4} + 1} .
+$$
+
+Para $\gamma = 0{,}3$ valen <Value of="saddlePlus03" /> y <Value of="saddleMinus03" />. Cada uno tiene un vector propio $(1, \lambda)$, porque la primera fila de $J$ dice $\dot u = v$: a lo largo de una solución en línea recta la velocidad es $\lambda$ veces el desplazamiento. En la dirección de $\lambda_+$ una desviación crece como $e^{\lambda_+ t}$, y la bola se aleja de la loma; en la de $\lambda_-$ se encoge, y la bola llega al reposo en la cima. Cualquier otro inicio cerca de la loma llega aproximadamente por la segunda dirección y se va por la primera.
+
+<KnowledgeCheck id="well-saddle-direction" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La capa **linealización** dibuja, en cada equilibrio con valores propios reales, un segmento corto en tinta a lo largo de cada vector propio, con puntas de flecha hacia dentro para un valor propio negativo y hacia fuera para uno positivo. Bajo los controles, la tabla de **resultados** da cada equilibrio con su tipo, sus valores propios, su traza y su determinante, y la vuelta medida del inicio seguido junto a $2\pi/\omega$.
+
+<Simulation preset="spiral" />
+
+En <Preset name="spiral" />, $\gamma = 0{,}5$ y $F = 0$, y el inicio seguido es $(1{,}4;\ 0)$. Los valles tienen valores propios $-0{,}25 \pm$ <Value of="spiralOmega" />$\,i$, y la bola rebasa el fondo una y otra vez: $x$ cruza el 1 <Value of="spiralCrossings" /> veces en 25 unidades de tiempo, una vuelta cada <Value of="spiralPeriod" />, como predice el $2\pi/\omega =$ <Value of="spiralLinear" /> de la linealización.
+
+<KnowledgeCheck id="well-node-predict" />
+
+<Simulation preset="node" />
+
+En <Preset name="node" />, $\gamma = 3$ y $F = 0$, y el inicio seguido es otra vez $(1{,}4;\ 0)$. Más allá de $2\sqrt 2$ los valles son nodos estables, con valores propios $-1$ y $-2$: la bola se acerca al fondo y cruza $x = 1$ <Value of="nodeCrossings" /> veces. En la loma los valores propios son ahora <Value of="nodeSaddlePlus" /> y <Value of="nodeSaddleMinus" />, y la capa de linealización dibuja las dos direcciones del nodo además de las del punto de silla.
+
+</ConceptSection>
+
+<Summary>
+
+- Cerca de un equilibrio, un sistema suave es aproximadamente el sistema lineal $\dot u = J u$, donde $J$ es la matriz jacobiana de derivadas parciales ahí y $u$ la desviación respecto del equilibrio.
+- Para el pozo doble $J$ tiene traza $\tau = -\gamma$ y determinante $\Delta = 3x^{*2} - 1$; el empuje $F$ entra solo a través de $x^*$.
+- Los valores propios $\tau/2 \pm \sqrt{\tau^2/4 - \Delta}$ clasifican el equilibrio: un punto de silla si $\Delta < 0$; si $\Delta > 0$, una espiral cuando $\tau^2 < 4\Delta$ y un nodo cuando $\tau^2 > 4\Delta$, estables cuando $\tau < 0$.
+- Sin el empuje la loma es un punto de silla para todo $\gamma$; los valles son espirales estables para $0 < \gamma < 2\sqrt 2$ y nodos estables más allá. Una espiral gira con frecuencia angular $\omega = \sqrt{2 - \gamma^2/4}$.
+
+</Summary>

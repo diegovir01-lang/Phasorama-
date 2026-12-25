@@ -1024,6 +1024,102 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["lorenz-attractor", "equilibria-and-linearization", "lotka-volterra"],
   },
+  {
+    id: "equilibria-and-linearization",
+    slug: { en: "equilibria-and-linearization", es: "equilibrios-y-linealizacion" },
+    title: { en: "Equilibria and linearization", es: "Equilibrios y linealización" },
+    summary: {
+      en: "Where a nonlinear system can rest, what the matrix of its derivatives says about each resting state, when that verdict can be trusted, and which resting state a start ends in.",
+      es: "Dónde puede reposar un sistema no lineal, qué dice la matriz de sus derivadas sobre cada estado de reposo, cuándo se puede confiar en ese veredicto y en qué estado de reposo termina cada inicio.",
+    },
+    intro: {
+      en: "A ball rolling on a track with two valleys, slowed by friction and pushed sideways, follows two equations no formula solves. Yet the most useful questions about it have answers on paper: where it can rest, which resting places attract it and which repel it, whether it overshoots the bottom or creeps into it, and which valley it ends in. The tool is linearization: near a resting state, replace the equations by their linear part, the Jacobian matrix, and read its trace and determinant. This unit builds that tool, shows when it tells the truth and when it cannot decide, and settles the rest with energy, on a simulation that draws the equilibria, the separatrices and the landscape the ball rolls on.",
+      es: "Una bola que rueda por una pista con dos valles, frenada por la fricción y empujada de lado, sigue dos ecuaciones que ninguna fórmula resuelve. Aun así, las preguntas más útiles sobre ella tienen respuesta en papel: dónde puede reposar, qué lugares de reposo la atraen y cuáles la repelen, si rebasa el fondo o se acerca a él sin rebasarlo, y en qué valle termina. La herramienta es la linealización: cerca de un estado de reposo, se reemplazan las ecuaciones por su parte lineal, la matriz jacobiana, y se leen su traza y su determinante. Esta unidad construye esa herramienta, muestra cuándo dice la verdad y cuándo no puede decidir, y resuelve el resto con la energía, en una simulación que dibuja los equilibrios, las separatrices y el paisaje por el que rueda la bola.",
+    },
+    access: "pro",
+    sim: { id: "double-well", preset: "wells", presets: ["wells", "spiral", "node", "saddle", "center", "basins", "tilt", "snap", "pumped"] },
+    applications: [
+      {
+        en: "Engineering: a beam or a shallow arch squeezed until it buckles has two bent shapes to choose from, and a sideways load makes it snap from one to the other at a critical value, the saddle-node of this unit. Bistable switches and the clicking lid of a jar work the same way.",
+        es: "La ingeniería: una viga o un arco rebajado comprimido hasta que se pandea tiene dos formas dobladas entre las que elegir, y una carga lateral lo hace saltar de una a la otra en un valor crítico, el nodo-silla de esta unidad. Los interruptores biestables y la tapa de un frasco que hace clic funcionan igual.",
+      },
+      {
+        en: "Chemistry and biology: a reaction or a gene circuit with two stable states and a barrier between them is a double well. Which state a cell ends in depends on which side of the separatrix it starts, and a push that tilts the landscape can erase one state altogether.",
+        es: "La química y la biología: una reacción o un circuito genético con dos estados estables y una barrera entre ellos es un pozo doble. En qué estado termina una célula depende del lado de la separatriz en que empieza, y un empuje que inclina el paisaje puede borrar por completo uno de los estados.",
+      },
+      {
+        en: "Control and design: the first check of any controller, circuit or orbit is the linearization at its operating point. Its eigenvalues say whether a small disturbance dies out, oscillates or grows, and how fast.",
+        es: "El control y el diseño: la primera prueba de cualquier controlador, circuito u órbita es la linealización en su punto de operación. Sus valores propios dicen si una perturbación pequeña se apaga, oscila o crece, y con qué rapidez.",
+      },
+    ],
+    objectives: [
+      { en: "Find the equilibria of a system in the plane as the crossings of its nullclines, and relate them to the flat points of a landscape.", es: "Encontrar los equilibrios de un sistema en el plano como los cruces de sus nulclinas, y relacionarlos con los puntos planos de un paisaje." },
+      { en: "Compute the Jacobian matrix at an equilibrium and classify it from its trace and determinant.", es: "Calcular la matriz jacobiana en un equilibrio y clasificarlo con su traza y su determinante." },
+      { en: "State when the linearization predicts the local picture (hyperbolic equilibria) and recognize the two borderline cases, a center and a zero eigenvalue.", es: "Enunciar cuándo la linealización predice la imagen local (equilibrios hiperbólicos) y reconocer los dos casos límite, un centro y un valor propio nulo." },
+      { en: "Use the energy to decide stability where the linearization cannot, and to tell which valley a start ends in.", es: "Usar la energía para decidir la estabilidad donde la linealización no puede, y para saber en qué valle termina un inicio." },
+      { en: "Draw the separatrices of a saddle and explain how they divide the plane into basins of attraction.", es: "Dibujar las separatrices de un punto de silla y explicar cómo dividen el plano en cuencas de atracción." },
+    ],
+    prerequisites: {
+      units: ["linear-systems-plane"],
+      concepts: [
+        { en: "Eigenvalues of a 2 × 2 matrix, and the trace–determinant map of linear systems.", es: "Los valores propios de una matriz 2 × 2 y el mapa traza–determinante de los sistemas lineales." },
+        { en: "Partial derivatives, and the first-order Taylor approximation.", es: "Las derivadas parciales y la aproximación de Taylor de primer orden." },
+        { en: "Kinetic and potential energy.", es: "La energía cinética y la potencial." },
+      ],
+    },
+    lessons: [
+      {
+        id: "equilibria",
+        slug: { en: "where-motion-stops", es: "donde-se-detiene-el-movimiento" },
+        title: { en: "Where motion stops", es: "Donde se detiene el movimiento" },
+        summary: { en: "A ball in a double well as a system in the plane, its equilibria, the nullclines that cross at them, and the landscape whose flat points they are.", es: "Una bola en un pozo doble como sistema en el plano, sus equilibrios, las nulclinas que se cruzan en ellos y el paisaje cuyos puntos planos son." },
+        kind: "concepts",
+        minutes: 20,
+        preview: true,
+      },
+      {
+        id: "jacobian",
+        slug: { en: "the-jacobian", es: "el-jacobiano" },
+        title: { en: "Zooming in: the Jacobian", es: "De cerca: el jacobiano" },
+        summary: { en: "The linear part of a system at an equilibrium, its trace and determinant, and what they predict: saddle, spiral or node.", es: "La parte lineal de un sistema en un equilibrio, su traza y su determinante, y lo que predicen: punto de silla, espiral o nodo." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "truth",
+        slug: { en: "when-linearization-tells-the-truth", es: "cuando-la-linealizacion-dice-la-verdad" },
+        title: { en: "When the linearization tells the truth", es: "Cuándo dice la verdad la linealización" },
+        summary: { en: "Hyperbolic equilibria and the Hartman–Grobman theorem, centers decided by energy, and the saddle-node where an equilibrium disappears.", es: "Los equilibrios hiperbólicos y el teorema de Hartman–Grobman, los centros que decide la energía y el nodo-silla donde un equilibrio desaparece." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "basins",
+        slug: { en: "separatrices-and-basins", es: "separatrices-y-cuencas" },
+        title: { en: "Which valley? Separatrices and basins", es: "¿Qué valle? Separatrices y cuencas" },
+        summary: { en: "The trajectories that end at the saddle, the basins of attraction they separate, and why they wind around each other when friction is low.", es: "Las trayectorias que terminan en el punto de silla, las cuencas de atracción que separan y por qué se enrollan una alrededor de la otra cuando la fricción es baja." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: spiral or node, the period of the linearization, past the saddle, winding basins, snap-through and negative friction.", es: "Seis experimentos: espiral o nodo, el periodo de la linealización, junto al punto de silla, cuencas enrolladas, el salto y la fricción negativa." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["lorenz-attractor", "van-der-pol", "lotka-volterra"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

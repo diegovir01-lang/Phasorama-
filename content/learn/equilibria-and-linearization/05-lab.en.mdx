@@ -1,0 +1,113 @@
+{/* Equilibria and linearization, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The first panel is the plane of position $x$ and velocity $y$: the arrows of the field, the nullclines dashed in magenta, and the trajectories, the followed start in blue and the others in gray. The equilibria are filled when they attract, hollow when they repel and half filled for a saddle. The separatrices of the saddle are orange, solid where trajectories come in and dashed where they leave, and the linearization layer draws short ink segments along the eigenvectors of every equilibrium with real eigenvalues. The second panel is the landscape $V(x) = x^4/4 - x^2/2 - Fx$, with a ball for each start and the energy of the followed one dashed in blue. On a wide screen the plane is on the left; on a phone it is on top. The controls set $\gamma$, $F$ and the start $(x_0, y_0)$ of the followed trajectory; the counter beside the play button reads $t$.
+
+Under the controls, the **results** table puts the theory of lessons 1 to 4 beside the run: how many equilibria there are; each one with its kind, its eigenvalues, its trace and its determinant; where $\gamma$ stands against the spiral-or-node threshold $2\sqrt\Delta$ of the valley the ball is in; the energy at the start and at the end against the hump's; the valley the ball ends in and when its energy fell below the hump; and its measured period beside the linearization's $2\pi/\omega$.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="Spiral or node" preset="spiral">
+
+The double well with $\gamma = 0.5$ and $F = 0$, from $(1.4, 0)$. The valleys have $\Delta = 2$, so the threshold between spiral and node is $\gamma = 2\sqrt 2 =$ <Value of="nodeFriction" />. Predict first.
+
+<KnowledgeCheck id="lab-well-node" />
+
+<Reveal after="lab-well-node">
+
+- **Observe.** The ball overshoots the bottom of the right valley again and again: $x$ crosses 1 <Value of="spiralCrossings" /> times, and the table gives a measured period of <Value of="spiralPeriod" /> against $2\pi/\omega =$ <Value of="spiralLinear" />.
+- **Then.** Set $\gamma$ to 2.8, just under the threshold: the eigenvalues are <Value of="gamma28Re" /> $\pm$ <Value of="gamma28Im" />$\,i$, a turn would take over 30 time units, and $x$ crosses 1 only <Value of="gamma28Crossings" /> times before the swing has died out. Set $\gamma$ to 3: the valley is a node, with eigenvalues $-1$ and $-2$, and $x$ crosses 1 <Value of="nodeCrossings" /> times.
+- **Explain.** The discriminant $\gamma^2/4 - 2$ changes sign at $\gamma = 2\sqrt 2$. Below it the eigenvalues are complex and the ball turns around the valley; just below it the turn is so slow that the decay, at rate $\gamma/2$, wins long before a turn is complete, and the spiral already looks like a node.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="The period of a swing" preset="center">
+
+The double well without friction, $\gamma = 0$ and $F = 0$, from $(1.3, 0)$. The linearization at the valley is a center with $\omega = \sqrt 2$, a period of <Value of="centerLinear" />. Predict first.
+
+<KnowledgeCheck id="lab-well-period" />
+
+<Reveal after="lab-well-period">
+
+- **Observe.** The energy line stays level at <Value of="centerE13" />, the ball swings between the same two points forever, and the table gives a period of <Value of="centerPeriod13" />.
+- **Then.** Set $x_0$ to 1.05: the swing is small, and its period, <Value of="centerPeriod105" />, is within a hundredth of the linearization's. Set $x_0$ to 1.6: the energy is above the hump's, the ball swings through both valleys, and the period jumps to <Value of="centerPeriod16" />.
+- **Explain.** The valley's walls are not a parabola: $V(1 + u) = -\tfrac14 + u^2 + u^3 + u^4/4$, flatter toward the hump than outside. A large swing spends longer on the flat side, and a swing over the hump slows down near its top, where the force is almost zero. The linearization knows only the $u^2$ term.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="On either side of the separatrix" preset="saddle">
+
+The double well with $\gamma = 0.3$ and $F = 0$, from $(-1.5, 0.5)$, with a second start at $(-1.5, 0.55)$. The incoming separatrix crosses $x = -1.5$ at $y =$ <Value of="sepCross" />, between them. Predict first.
+
+<KnowledgeCheck id="lab-well-linger" />
+
+<Reveal after="lab-well-linger">
+
+- **Observe.** Both balls roll up to the hump and slow down near its top. Then they part: the followed one falls back to the left valley, trapped from $t =$ <Value of="saddleTrapped0" />, and the other goes over to the right, trapped from $t =$ <Value of="saddleTrapped1" />.
+- **Then.** Set $y_0$ to 0.52, closer to the separatrix: the state passes within <Value of="saddle52Closest" /> of the saddle, lingers longer on top, and still ends on the left, trapped from $t =$ <Value of="saddle52Trapped" />. Set $y_0$ to 0.53, just past the separatrix: it ends on the right.
+- **Explain.** Near the saddle, the distance from the incoming separatrix grows like $e^{\lambda_+ t}$, with $\lambda_+ =$ <Value of="saddlePlus03" />. A start that is closer needs longer to be pushed off, and the side it is pushed to is the side of the separatrix it started on.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Winding basins" preset="basins">
+
+The double well with $\gamma = 0.15$ and $F = 0$, from $(-1.9, 0)$, with starts at $(-1.8, 0)$ and $(-1.6, 0)$. Predict first.
+
+<KnowledgeCheck id="lab-well-winding" />
+
+<Reveal after="lab-well-winding">
+
+- **Observe.** The three balls, released at rest a tenth or two apart, end right, left and right, after crossing the hump three times, twice and once.
+- **Then.** Set $x_0$ to $-1.7$: it ends on the left, trapped from $t =$ <Value of="basins17Trapped" />. Set $\gamma$ to 0.3: all three end on the right, because each swing now costs more energy and the separatrices wind less. Set $\gamma$ to 0.1: all three switch valleys from where they ended with $\gamma = 0.15$.
+- **Explain.** Each start's ending is fixed by the band of the basins it lies in. The less the friction, the more turns the separatrices make before reaching the outer wall, so the thinner the bands and the smaller the change of start or of $\gamma$ that moves a start from one band to the next.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Snap-through" preset="tilt">
+
+The double well with $\gamma = 0.3$ and $F = 0.3$, from $(-1.3, 0)$, with a second start at rest at $(-0.75, 0)$, near the bottom of the left valley. The critical push is $F_c = 2/(3\sqrt 3) =$ <Value of="criticalForce" />. Predict first.
+
+<KnowledgeCheck id="lab-well-snap" />
+
+<Reveal after="lab-well-snap">
+
+- **Observe.** The followed ball climbs over the hump and ends on the right, while the second stays in the left valley: the table lists three equilibria, and the second ball's energy, <Value of="tiltStayE" />, is below the hump's <Value of="tiltHumpV" />.
+- **Then.** Set $F$ to 0.38, just under $F_c$: the left valley survives, very shallow, at $x =$ <Value of="tilt038Left" />, beside the hump, and the second ball still ends in it. Set $F$ to 0.4, just past $F_c$: the table lists one equilibrium, and the second ball rolls all the way to the right valley, ending at <Value of="tilt04End" />.
+- **Explain.** At $F_c$ the left valley and the hump merge in a saddle-node and vanish. Below $F_c$ a ball in the left valley stays there however small the barrier; above it there is no barrier and no valley, and a ball resting where the valley was snaps through to the other side.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Negative friction" preset="pumped">
+
+The double well with $\gamma = -0.1$ and $F = 0$, from $(1.1, 0)$, near the bottom of the right valley. Predict first.
+
+<KnowledgeCheck id="lab-well-pump" />
+
+<Reveal after="lab-well-pump">
+
+- **Observe.** The swings grow. The table classifies the valleys as unstable spirals, with eigenvalues $0.05 \pm 1.413\,i$, and the energy rises from <Value of="pumpedE0" /> to <Value of="pumpedE1" />, above the hump's: by the end the ball is swinging from one valley to the other.
+- **Then.** Set $\gamma$ to 0: the energy line stays level and the ball swings forever in the right valley. Set $\gamma$ to 0.1: the mirror image, a stable spiral, and the swing dies out.
+- **Explain.** The energy changes at the rate $-\gamma y^2$, and the eigenvalues have real part $-\gamma/2$: both change sign with $\gamma$. While the swing is small each turn multiplies it by about $e^{0.05 \times 4.45} =$ <Value of="pumpedGrowth" />.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

@@ -1,0 +1,113 @@
+{/* Equilibrios y linealización, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El primer panel es el plano de la posición $x$ y la velocidad $y$: las flechas del campo, las nulclinas a trazos en magenta y las trayectorias, el inicio seguido en azul y los demás en gris. Los equilibrios van llenos cuando atraen, huecos cuando repelen y medio llenos si son puntos de silla. Las separatrices del punto de silla van en naranja, continuas donde las trayectorias llegan y a trazos donde salen, y la capa de linealización dibuja segmentos cortos en tinta a lo largo de los vectores propios de cada equilibrio con valores propios reales. El segundo panel es el paisaje $V(x) = x^4/4 - x^2/2 - Fx$, con una bola por cada inicio y la energía del seguido a trazos en azul. En una pantalla ancha el plano está a la izquierda; en un teléfono, arriba. Los controles fijan $\gamma$, $F$ y el inicio $(x_0, y_0)$ de la trayectoria seguida; el contador junto al botón de reproducir indica $t$.
+
+Bajo los controles, la tabla de **resultados** pone la teoría de las lecciones 1 a 4 junto a la simulación: cuántos equilibrios hay; cada uno con su tipo, sus valores propios, su traza y su determinante; dónde está $\gamma$ frente al umbral $2\sqrt\Delta$ entre espiral y nodo del valle en que está la bola; la energía al inicio y al final frente a la de la loma; el valle en que termina la bola y cuándo su energía bajó de la de la loma; y su periodo medido junto al $2\pi/\omega$ de la linealización.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, ejecútala y compara. Qué buscar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Espiral o nodo" preset="spiral">
+
+El pozo doble con $\gamma = 0{,}5$ y $F = 0$, desde $(1{,}4;\ 0)$. Los valles tienen $\Delta = 2$, así que el umbral entre espiral y nodo es $\gamma = 2\sqrt 2 =$ <Value of="nodeFriction" />. Predice primero.
+
+<KnowledgeCheck id="lab-well-node" />
+
+<Reveal after="lab-well-node">
+
+- **Observa.** La bola rebasa el fondo del valle derecho una y otra vez: $x$ cruza el 1 <Value of="spiralCrossings" /> veces, y la tabla da un periodo medido de <Value of="spiralPeriod" /> frente a $2\pi/\omega =$ <Value of="spiralLinear" />.
+- **Después.** Pon $\gamma$ en 2,8, justo bajo el umbral: los valores propios son <Value of="gamma28Re" /> $\pm$ <Value of="gamma28Im" />$\,i$, una vuelta tardaría más de 30 unidades de tiempo, y $x$ cruza el 1 solo <Value of="gamma28Crossings" /> veces antes de que la oscilación se apague. Pon $\gamma$ en 3: el valle es un nodo, con valores propios $-1$ y $-2$, y $x$ cruza el 1 <Value of="nodeCrossings" /> veces.
+- **Explica.** El discriminante $\gamma^2/4 - 2$ cambia de signo en $\gamma = 2\sqrt 2$. Por debajo, los valores propios son complejos y la bola gira alrededor del valle; justo por debajo el giro es tan lento que el decaimiento, a ritmo $\gamma/2$, gana mucho antes de completar una vuelta, y la espiral ya parece un nodo.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="El periodo de una oscilación" preset="center">
+
+El pozo doble sin fricción, $\gamma = 0$ y $F = 0$, desde $(1{,}3;\ 0)$. La linealización en el valle es un centro con $\omega = \sqrt 2$, un periodo de <Value of="centerLinear" />. Predice primero.
+
+<KnowledgeCheck id="lab-well-period" />
+
+<Reveal after="lab-well-period">
+
+- **Observa.** La línea de energía se mantiene a nivel en <Value of="centerE13" />, la bola oscila para siempre entre los mismos dos puntos, y la tabla da un periodo de <Value of="centerPeriod13" />.
+- **Después.** Pon $x_0$ en 1,05: la oscilación es pequeña, y su periodo, <Value of="centerPeriod105" />, está a menos de una centésima del de la linealización. Pon $x_0$ en 1,6: la energía supera la de la loma, la bola oscila por los dos valles, y el periodo salta a <Value of="centerPeriod16" />.
+- **Explica.** Las paredes del valle no son una parábola: $V(1 + u) = -\tfrac14 + u^2 + u^3 + u^4/4$, más plana hacia la loma que por fuera. Una oscilación grande pasa más tiempo del lado plano, y una oscilación sobre la loma se frena cerca de su cima, donde la fuerza es casi nula. La linealización solo conoce el término $u^2$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="A cada lado de la separatriz" preset="saddle">
+
+El pozo doble con $\gamma = 0{,}3$ y $F = 0$, desde $(-1{,}5;\ 0{,}5)$, con un segundo inicio en $(-1{,}5;\ 0{,}55)$. La separatriz de entrada cruza $x = -1{,}5$ en $y =$ <Value of="sepCross" />, entre los dos. Predice primero.
+
+<KnowledgeCheck id="lab-well-linger" />
+
+<Reveal after="lab-well-linger">
+
+- **Observa.** Las dos bolas suben hasta la loma y se frenan cerca de su cima. Luego se separan: la seguida vuelve al valle izquierdo, atrapada desde $t =$ <Value of="saddleTrapped0" />, y la otra pasa al derecho, atrapada desde $t =$ <Value of="saddleTrapped1" />.
+- **Después.** Pon $y_0$ en 0,52, más cerca de la separatriz: el estado pasa a <Value of="saddle52Closest" /> del punto de silla, se demora más en la cima, y aun así termina a la izquierda, atrapado desde $t =$ <Value of="saddle52Trapped" />. Pon $y_0$ en 0,53, justo al otro lado de la separatriz: termina a la derecha.
+- **Explica.** Cerca del punto de silla, la distancia a la separatriz de entrada crece como $e^{\lambda_+ t}$, con $\lambda_+ =$ <Value of="saddlePlus03" />. Un inicio más cercano necesita más tiempo para ser apartado, y el lado hacia el que se aparta es el lado de la separatriz en que empezó.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Cuencas enrolladas" preset="basins">
+
+El pozo doble con $\gamma = 0{,}15$ y $F = 0$, desde $(-1{,}9;\ 0)$, con inicios en $(-1{,}8;\ 0)$ y $(-1{,}6;\ 0)$. Predice primero.
+
+<KnowledgeCheck id="lab-well-winding" />
+
+<Reveal after="lab-well-winding">
+
+- **Observa.** Las tres bolas, soltadas en reposo a una o dos décimas de distancia, terminan a la derecha, a la izquierda y a la derecha, después de cruzar la loma tres veces, dos y una.
+- **Después.** Pon $x_0$ en $-1{,}7$: termina a la izquierda, atrapada desde $t =$ <Value of="basins17Trapped" />. Pon $\gamma$ en 0,3: las tres terminan a la derecha, porque cada oscilación cuesta ahora más energía y las separatrices se enrollan menos. Pon $\gamma$ en 0,1: las tres cambian de valle respecto de donde terminaban con $\gamma = 0{,}15$.
+- **Explica.** El final de cada inicio lo fija la banda de las cuencas en que está. Cuanto menor la fricción, más vueltas dan las separatrices antes de llegar a la pared exterior, así que más delgadas son las bandas y menor el cambio de inicio o de $\gamma$ que lleva un inicio de una banda a la siguiente.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="El salto" preset="tilt">
+
+El pozo doble con $\gamma = 0{,}3$ y $F = 0{,}3$, desde $(-1{,}3;\ 0)$, con un segundo inicio en reposo en $(-0{,}75;\ 0)$, cerca del fondo del valle izquierdo. El empuje crítico es $F_c = 2/(3\sqrt 3) =$ <Value of="criticalForce" />. Predice primero.
+
+<KnowledgeCheck id="lab-well-snap" />
+
+<Reveal after="lab-well-snap">
+
+- **Observa.** La bola seguida sube por encima de la loma y termina a la derecha, mientras la segunda se queda en el valle izquierdo: la tabla lista tres equilibrios, y la energía de la segunda bola, <Value of="tiltStayE" />, está por debajo de la de la loma, <Value of="tiltHumpV" />.
+- **Después.** Pon $F$ en 0,38, justo bajo $F_c$: el valle izquierdo sobrevive, muy poco profundo, en $x =$ <Value of="tilt038Left" />, junto a la loma, y la segunda bola sigue terminando en él. Pon $F$ en 0,4, justo más allá de $F_c$: la tabla lista un solo equilibrio, y la segunda bola rueda hasta el valle derecho y termina en <Value of="tilt04End" />.
+- **Explica.** En $F_c$ el valle izquierdo y la loma se funden en un nodo-silla y desaparecen. Por debajo de $F_c$ una bola en el valle izquierdo se queda ahí por pequeña que sea la barrera; por encima no hay barrera ni valle, y una bola en reposo donde estaba el valle salta al otro lado.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Fricción negativa" preset="pumped">
+
+El pozo doble con $\gamma = -0{,}1$ y $F = 0$, desde $(1{,}1;\ 0)$, cerca del fondo del valle derecho. Predice primero.
+
+<KnowledgeCheck id="lab-well-pump" />
+
+<Reveal after="lab-well-pump">
+
+- **Observa.** Las oscilaciones crecen. La tabla clasifica los valles como espirales inestables, con valores propios $0{,}05 \pm 1{,}413\,i$, y la energía sube de <Value of="pumpedE0" /> a <Value of="pumpedE1" />, por encima de la de la loma: al final la bola oscila de un valle al otro.
+- **Después.** Pon $\gamma$ en 0: la línea de energía se mantiene a nivel y la bola oscila para siempre en el valle derecho. Pon $\gamma$ en 0,1: la imagen especular, una espiral estable, y la oscilación se apaga.
+- **Explica.** La energía cambia al ritmo $-\gamma y^2$, y los valores propios tienen parte real $-\gamma/2$: los dos cambian de signo con $\gamma$. Mientras la oscilación es pequeña, cada vuelta la multiplica por cerca de $e^{0{,}05 \times 4{,}45} =$ <Value of="pumpedGrowth" />.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>
