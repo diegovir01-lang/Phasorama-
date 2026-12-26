@@ -300,3 +300,13 @@ export {
   type ProjectileScene,
   type Shot as ProjectileShot,
 } from "./projectile";
+export {
+  acceleratedMotion,
+  exact as motionExact,
+  pieces as motionPieces,
+  sceneFor as motionScene,
+  type MotionParams,
+  type MotionScene,
+  type Mover as MotionMover,
+  type Piece as MotionPiece,
+} from "./accelerated-motion";

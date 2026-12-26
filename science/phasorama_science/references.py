@@ -333,6 +333,21 @@ def write_projectile(check: bool) -> int:
     return 0
 
 
+def write_accelerated_motion(check: bool) -> int:
+    from .accelerated_motion import build as build_motion
+
+    data = build_motion()
+    path = path_for("accelerated-motion-structure")
+    if check:
+        stored = json.loads(path.read_text())
+        ok = _close(data, stored, 1e-9)
+        print(f"accelerated-motion-structure: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"accelerated-motion-structure: wrote {path.name} ({len(data['presets'])} presets, {len(data['grid'])} random runs)")
+    return 0
+
+
 def _close(a, b, rel: float) -> bool:
     """Same structure and strings, and every number within rel (relative, or absolute below 1)."""
     if isinstance(a, dict):
@@ -363,6 +378,7 @@ def main(argv: list[str]) -> int:
     status |= write_coupled(check)
     status |= write_string(check)
     status |= write_projectile(check)
+    status |= write_accelerated_motion(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

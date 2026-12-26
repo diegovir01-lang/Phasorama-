@@ -1,4 +1,5 @@
 import type { AnySimModule } from "@phasorama/sim-core";
+import { acceleratedMotion } from "./accelerated-motion";
 import { coupledOscillators } from "./coupled-oscillators";
 import { doubleWell } from "./double-well";
 import { drivenOscillator } from "./driven-oscillator";
@@ -21,6 +22,7 @@ import { vibratingString } from "./vibrating-string";
  * the repository changes. Keys are the modules' ids.
  */
 export const registry = {
+  "accelerated-motion": acceleratedMotion,
   "coupled-oscillators": coupledOscillators,
   "double-well": doubleWell,
   "driven-oscillator": drivenOscillator,
