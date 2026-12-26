@@ -1067,6 +1067,82 @@
         "energyNoneNote": "the same at the launch and the landing: without air only gravity acts",
         "energyDragNote": "the air took {lost} of it"
       }
+    },
+    "accelerated-motion": {
+      "title": "Motion with constant acceleration",
+      "describe": "Motion along a straight line, drawn as the position x against the time t, with the velocity v and the acceleration a below it. A starts at x₀ = {x0} m with v₀ = {v0} m/s and accelerates at a = {a} m/s²{delayed, select, yes { after a reaction time tᵣ = {reaction} s} other {}}. {second, select, yes {B starts at {xB} m with {vB} m/s and accelerates at {aB} m/s². } other {}}{stops, select, yes {A mover that comes to rest stays at rest.} other {A mover that comes to rest turns back.}} {end, select, ground {After {time} s a mover is back at x = 0 and the run ends; A is at x = {x} m with v = {v} m/s.} other {After {time} s, A is at x = {x} m with v = {v} m/s.}}{met, select, yes { A and B meet at t = {meet} s, at x = {meetX} m.} other {}}",
+      "params": {
+        "x0": "x₀, A's start position (m)",
+        "v0": "v₀, A's start velocity (m/s)",
+        "a": "a, A's acceleration (m/s²)",
+        "reaction": "tᵣ, A's reaction time before it accelerates (s)",
+        "stops": "v = 0 ⇒ a = 0: a mover that comes to rest stays at rest",
+        "second": "B: a second mover on the same line",
+        "xB": "x_B(0), B's start position (m)",
+        "vB": "v_B(0), B's start velocity (m/s)",
+        "aB": "a_B, B's acceleration (m/s²)",
+        "duration": "tₘₐₓ, longest run (s)"
+      },
+      "presets": {
+        "start": "From rest",
+        "moving": "Speeding up from 10 m/s",
+        "brake": "Braking to a stop",
+        "reaction": "Reaction time, then braking",
+        "ramp": "Up a ramp and back",
+        "drop": "Dropped from 45 m",
+        "throw": "Thrown up at 15 m/s",
+        "chase": "Catching up"
+      },
+      "layers": {
+        "strobe": "The movers at equal time steps",
+        "tangent": "The tangent, whose slope is v",
+        "area": "The area under v(t)",
+        "accel": "The acceleration a(t)"
+      },
+      "canvas": {
+        "position": "position x (m) against time t (s)",
+        "velocity": "velocity v (m/s)",
+        "acceleration": "acceleration a (m/s²)",
+        "area": "area"
+      },
+      "readout": {
+        "title": "Results: the formulas beside the simulation",
+        "time": "Time t",
+        "timeValue": "t = {t} s",
+        "timeEnd": "the run's longest time, tₘₐₓ",
+        "timeGround": "a mover is back at x = 0",
+        "position": "A's position x",
+        "positionNote": "x₀ + v₀t + ½at² gives {x} m",
+        "positionDelayNote": "x₀ + v₀t + ½a(t − tᵣ)² gives {x} m",
+        "positionRestNote": "at rest since t = {t} s",
+        "velocity": "A's velocity v",
+        "velocityNote": "v₀ + at gives {v} m/s",
+        "velocityDelayNote": "v₀ + a(t − tᵣ) gives {v} m/s",
+        "velocityRestNote": "v = 0 and a = 0 once at rest",
+        "average": "A's average velocity",
+        "averageValue": "(x − x₀)/t = {v} m/s",
+        "averageNote": "(v₀ + v)/2 gives {v} m/s",
+        "timeless": "v² against the distance",
+        "timelessValue": "v² = {v2} m²/s²",
+        "timelessNote": "v₀² + 2a(x − x₀) gives {v2} m²/s²",
+        "stop": "Where A stops",
+        "stopValue": "at rest at t = {t} s, x = {x} m",
+        "stopNote": "{reaction, select, yes {v₀tᵣ + v₀²/2|a| = {d} m from the start} other {v₀/|a| = {tb} s and v₀²/2|a| = {d} m}}",
+        "turn": "Where A turns back",
+        "turnValue": "v = 0 at t = {t} s, x = {x} m",
+        "turnNote": "{reaction, select, yes {v₀tᵣ + v₀²/2|a| = {d} m from the start} other {v₀/|a| = {tb} s and v₀²/2|a| = {d} m}}",
+        "noStop": "Does A stop?",
+        "noStopValue": "no",
+        "noStopNote": "it stops only if a points against v₀",
+        "meet": "A and B meet",
+        "meetValue": "at t = {t} s, x = {x} m",
+        "meetNote": "where x_A = x_B",
+        "noMeet": "they do not meet in this run",
+        "equal": "A and B at the same velocity",
+        "equalValue": "at t = {t} s, x_B − x_A = {gap} m",
+        "equalNote": "the gap between them is greatest or least at that moment",
+        "noEqual": "not in this run"
+      }
     }
   },
   "privacy": {

@@ -63,7 +63,7 @@ export const acceleratedMotion: SimModule<MotionParams, MotionScene> = {
   simulate,
   draw,
   clock,
-  /** `stops`, `second`: "yes" or "no"; `end`: "time" or "ground"; positions in m, velocities in m/s, accelerations in m/s², times in s. */
+  /** `delayed`, `stops`, `second`, `met`: "yes" or "no"; `end`: "time" or "ground"; positions in m, velocities in m/s, accelerations in m/s², times in s. */
   describe: (run, number) => {
     const p = run.config.params;
     const s = run.scene;
@@ -76,6 +76,7 @@ export const acceleratedMotion: SimModule<MotionParams, MotionScene> = {
       v0: n(p.v0, 1),
       a: n(p.a, 2),
       reaction: n(p.reaction, 1),
+      delayed: p.reaction > 0 ? "yes" : "no",
       stops: p.stops ? "yes" : "no",
       second: p.second ? "yes" : "no",
       xB: n(p.xB, 1),
@@ -86,6 +87,7 @@ export const acceleratedMotion: SimModule<MotionParams, MotionScene> = {
       end: s.endReason === "ground" ? "ground" : "time",
       x: n(tl[last + 1]!),
       v: n(tl[last + 2]!),
+      met: meet ? "yes" : "no",
       meet: meet ? n(meet.time) : "",
       meetX: meet ? n(meet.x) : "",
     };

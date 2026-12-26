@@ -412,4 +412,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/projectile-motion/06-synthesis.es.mdx"),
     },
   },
+  "uniform-acceleration": {
+    velocity: {
+      en: () => import("../../../../../content/learn/uniform-acceleration/01-velocity.en.mdx"),
+      es: () => import("../../../../../content/learn/uniform-acceleration/01-velocity.es.mdx"),
+    },
+    position: {
+      en: () => import("../../../../../content/learn/uniform-acceleration/02-position.en.mdx"),
+      es: () => import("../../../../../content/learn/uniform-acceleration/02-position.es.mdx"),
+    },
+    stopping: {
+      en: () => import("../../../../../content/learn/uniform-acceleration/03-stopping.en.mdx"),
+      es: () => import("../../../../../content/learn/uniform-acceleration/03-stopping.es.mdx"),
+    },
+    falling: {
+      en: () => import("../../../../../content/learn/uniform-acceleration/04-falling.en.mdx"),
+      es: () => import("../../../../../content/learn/uniform-acceleration/04-falling.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/uniform-acceleration/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/uniform-acceleration/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/uniform-acceleration/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/uniform-acceleration/06-synthesis.es.mdx"),
+    },
+  },
 };

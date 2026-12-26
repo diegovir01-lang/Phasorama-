@@ -1,0 +1,115 @@
+{/* Uniformly accelerated motion, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The top panel shows the position $x$, in meters, against the time $t$, in seconds: mover A in blue and, when it is on, mover B in orange. At the right, a strip stands for the road, upright at the same scale as the $x$ axis, with each mover's dot on it. Hollow dots mark where each mover was at equal time steps, on its curve and on the road, every second in a long run and more often in a short one. A black line touches A's curve at the present moment; its slope is A's velocity, which it prints. The middle panel shows the velocities $v$, in m/s, with the area under A's shaded and read out as $x - x_0$, and the bottom panel the accelerations $a$, in m/s².
+
+The controls set A's start position $x_0$, start velocity $v_0$ and acceleration $a$, and a reaction time $t_r$ during which A keeps its start velocity before it accelerates; whether a mover that comes to rest stays at rest ($v = 0 \Rightarrow a = 0$) or turns back; whether B is on the road, with its own start position, start velocity and acceleration; and the longest the run lasts, $t_{\max}$. A run also ends when a mover comes back to $x = 0$. The equation above the controls shows how each one enters. The counter beside the play button reads the time $t$ in seconds.
+
+Under the controls, the **results** table reads the run's last moment: A's position and velocity beside the formulas of lessons 1 and 2, its average velocity and $v^2$ beside $(v_0 + v)/2$ and $v_0^2 + 2a(x - x_0)$ while the acceleration has held throughout, where A stops or turns back beside $v_0^2/2|a|$, and, with B on, when the two meet and when their velocities are equal.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="The odd numbers" preset="start">
+
+A starts at $x_0 = 0$ m with $v_0 = 0$ m/s and $a = 2$ m/s², for up to $t_{\max} = 10$ s. In 10 s it covers <Value of="startX" /> m. You will then double the acceleration. Predict first.
+
+<KnowledgeCheck id="lab-accel-double" />
+
+<Reveal after="lab-accel-double">
+
+- **Observe.** The dots on the road are <Value of="startGap1" />, <Value of="startGap2" />, <Value of="startGap3" /> and <Value of="startGap4" /> m apart in the first four seconds, and at the end the shaded area under $v(t)$ reads the same <Value of="startX" /> m as the position.
+- **Then.** Set $a$ to 4 m/s²: A covers <Value of="labDoubleX" /> m in the 10 s, with gaps of <Value of="labDoubleGap1" />, <Value of="labDoubleGap2" />, <Value of="labDoubleGap3" /> and <Value of="labDoubleGap4" /> m.
+- **Explain.** From rest $x - x_0 = \tfrac12 a t^2$: at a fixed time the distance is proportional to $a$, and every gap doubles. Doubling the time instead would have quadrupled it.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="The triangle under v(t)" preset="moving">
+
+A starts at $x_0 = 0$ m with $v_0 = 10$ m/s and $a = 1.5$ m/s², for up to $t_{\max} = 8$ s. It covers <Value of="movingX" /> m. You will then start it from rest. Predict first.
+
+<KnowledgeCheck id="lab-accel-triangle" />
+
+<Reveal after="lab-accel-triangle">
+
+- **Observe.** The shaded area is a trapezoid of <Value of="movingX" /> m: a rectangle of <Value of="movingRect" /> m under the starting velocity and a triangle of <Value of="movingTriangle" /> m above it.
+- **Then.** Set $v_0$ to 0 m/s: A covers <Value of="labTriangleX" /> m and ends at <Value of="labTriangleV" /> m/s; the area under $v(t)$ is now the triangle alone.
+- **Explain.** $v_0 t$ is the starting velocity's share and $\tfrac12 a t^2$ the acceleration's, and the two simply add: the acceleration adds the same distance whatever the body was already doing.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Half the speed" preset="brake">
+
+A starts at $x_0 = 0$ m with $v_0 = 20$ m/s and $a = -5$ m/s², staying at rest once it stops, for up to $t_{\max} = 6$ s. It stops <Value of="brakeX" /> m on. You will then halve the speed. Predict first.
+
+<KnowledgeCheck id="lab-accel-half" />
+
+<Reveal after="lab-accel-half">
+
+- **Observe.** A stops after <Value of="brakeTime" /> s; the table gives $v_0^2/2|a|$ beside the place it stops, and the position curve is flat from then on.
+- **Then.** Set $v_0$ to 10 m/s: A stops after <Value of="labHalfTime" /> s, only <Value of="labHalfX" /> m on.
+- **Explain.** Half the speed takes half the time to lose at the same rate, and covers that time at half the average speed: a quarter of the distance, $v_0^2/2|a|$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="A slower reaction" preset="reaction">
+
+A starts at $x_0 = 0$ m with $v_0 = 25$ m/s and $a = -5$ m/s² from $t_r = 1$ s on, staying at rest once it stops, for up to $t_{\max} = 8$ s. It stops <Value of="reactionX" /> m on. You will then double the reaction time. Predict first.
+
+<KnowledgeCheck id="lab-accel-reaction" />
+
+<Reveal after="lab-accel-reaction">
+
+- **Observe.** For the first second the velocity line is flat at 25 m/s and the acceleration is zero; then the line falls to zero at <Value of="reactionTime" /> s.
+- **Then.** Set $t_r$ to 2 s: A stops <Value of="labReactionX" /> m on, at <Value of="labReactionTime" /> s.
+- **Explain.** The extra second at full speed adds $25 \times 1 = 25$ m; the braking that follows is the same as before. At highway speeds a second of distraction costs as much road as a good part of the braking.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Thrown up or down" preset="drop">
+
+A starts at $x_0 = 45$ m with $v_0 = 0$ m/s and $a = -9.81$ m/s², for up to $t_{\max} = 5$ s. It lands at <Value of="dropV" /> m/s. You will then throw it up at 10 m/s, and down at 10 m/s. Predict first.
+
+<KnowledgeCheck id="lab-accel-updown" />
+
+<Reveal after="lab-accel-updown">
+
+- **Observe.** Let go from rest, A lands after <Value of="dropTime" /> s.
+- **Then.** Set $v_0$ to 10 m/s: A rises, turns and lands after <Value of="labUpTime" /> s at <Value of="labUpV" /> m/s. Set $v_0$ to −10 m/s: it lands after <Value of="labDownTime" /> s, at the same <Value of="labDownV" /> m/s.
+- **Explain.** $v^2 = v_0^2 + 2g h$ has $v_0^2$, the same for both throws. The ball thrown up comes back past 45 m at 10 m/s downward, and from there falls exactly as the one thrown down.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="A slower truck" preset="chase">
+
+A starts at $x_0 = 0$ m with $v_0 = 0$ m/s and $a = 3$ m/s²; B starts at $x_{\mathrm B}(0) = 0$ m with $v_{\mathrm B}(0) = 24$ m/s and $a_{\mathrm B} = 0$ m/s², for up to $t_{\max} = 20$ s. They meet at <Value of="chaseMeet" /> s. You will then halve B's speed. Predict first.
+
+<KnowledgeCheck id="lab-accel-chase" />
+
+<Reveal after="lab-accel-chase">
+
+- **Observe.** The curves cross at <Value of="chaseMeet" /> s and <Value of="chaseMeetX" /> m; the velocity lines cross at <Value of="chaseEqual" /> s, when B leads by the most, <Value of="chaseGap" /> m.
+- **Then.** Set $v_{\mathrm B}(0)$ to 12 m/s: they meet at <Value of="labChaseMeet" /> s, <Value of="labChaseMeetX" /> m on, and B leads by the most at <Value of="labChaseEqual" /> s, by <Value of="labChaseGap" /> m.
+- **Explain.** $\tfrac12 a t^2 = v_{\mathrm B}(0)\, t$ gives $t = 2 v_{\mathrm B}(0)/a$: the meeting time is proportional to B's speed, and the widest gap, $v_{\mathrm B}(0)^2/2a$, to its square.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

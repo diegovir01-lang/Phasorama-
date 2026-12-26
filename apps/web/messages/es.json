@@ -1067,6 +1067,82 @@
         "energyNoneNote": "la misma en el lanzamiento y en la caída: sin aire solo actúa la gravedad",
         "energyDragNote": "el aire se llevó {lost} de ella"
       }
+    },
+    "accelerated-motion": {
+      "title": "Movimiento con aceleración constante",
+      "describe": "Movimiento a lo largo de una recta, dibujado como la posición x frente al tiempo t, con la velocidad v y la aceleración a debajo. A parte de x₀ = {x0} m con v₀ = {v0} m/s y acelera con a = {a} m/s²{delayed, select, yes { después de un tiempo de reacción tᵣ = {reaction} s} other {}}. {second, select, yes {B parte de {xB} m con {vB} m/s y acelera con {aB} m/s². } other {}}{stops, select, yes {Un móvil que llega al reposo se queda en reposo.} other {Un móvil que llega al reposo da la vuelta.}} {end, select, ground {A los {time} s un móvil vuelve a x = 0 y la corrida termina; A está en x = {x} m con v = {v} m/s.} other {A los {time} s, A está en x = {x} m con v = {v} m/s.}}{met, select, yes { A y B se encuentran en t = {meet} s, en x = {meetX} m.} other {}}",
+      "params": {
+        "x0": "x₀, posición inicial de A (m)",
+        "v0": "v₀, velocidad inicial de A (m/s)",
+        "a": "a, aceleración de A (m/s²)",
+        "reaction": "tᵣ, tiempo de reacción de A antes de acelerar (s)",
+        "stops": "v = 0 ⇒ a = 0: un móvil que llega al reposo se queda en reposo",
+        "second": "B: un segundo móvil en la misma recta",
+        "xB": "x_B(0), posición inicial de B (m)",
+        "vB": "v_B(0), velocidad inicial de B (m/s)",
+        "aB": "a_B, aceleración de B (m/s²)",
+        "duration": "tₘₐₓ, duración máxima (s)"
+      },
+      "presets": {
+        "start": "Desde el reposo",
+        "moving": "Acelerando desde 10 m/s",
+        "brake": "Frenando hasta parar",
+        "reaction": "Tiempo de reacción y frenado",
+        "ramp": "Rampa arriba y de vuelta",
+        "drop": "Soltada desde 45 m",
+        "throw": "Lanzada hacia arriba a 15 m/s",
+        "chase": "La persecución"
+      },
+      "layers": {
+        "strobe": "Los móviles a intervalos iguales",
+        "tangent": "La tangente, cuya pendiente es v",
+        "area": "El área bajo v(t)",
+        "accel": "La aceleración a(t)"
+      },
+      "canvas": {
+        "position": "posición x (m) frente al tiempo t (s)",
+        "velocity": "velocidad v (m/s)",
+        "acceleration": "aceleración a (m/s²)",
+        "area": "área"
+      },
+      "readout": {
+        "title": "Resultados: las fórmulas junto a la simulación",
+        "time": "Tiempo t",
+        "timeValue": "t = {t} s",
+        "timeEnd": "la duración máxima de la corrida, tₘₐₓ",
+        "timeGround": "un móvil volvió a x = 0",
+        "position": "Posición x de A",
+        "positionNote": "x₀ + v₀t + ½at² da {x} m",
+        "positionDelayNote": "x₀ + v₀t + ½a(t − tᵣ)² da {x} m",
+        "positionRestNote": "en reposo desde t = {t} s",
+        "velocity": "Velocidad v de A",
+        "velocityNote": "v₀ + at da {v} m/s",
+        "velocityDelayNote": "v₀ + a(t − tᵣ) da {v} m/s",
+        "velocityRestNote": "v = 0 y a = 0 una vez en reposo",
+        "average": "Velocidad media de A",
+        "averageValue": "(x − x₀)/t = {v} m/s",
+        "averageNote": "(v₀ + v)/2 da {v} m/s",
+        "timeless": "v² frente a la distancia",
+        "timelessValue": "v² = {v2} m²/s²",
+        "timelessNote": "v₀² + 2a(x − x₀) da {v2} m²/s²",
+        "stop": "Dónde se detiene A",
+        "stopValue": "en reposo en t = {t} s, x = {x} m",
+        "stopNote": "{reaction, select, yes {v₀tᵣ + v₀²/2|a| = {d} m desde el inicio} other {v₀/|a| = {tb} s y v₀²/2|a| = {d} m}}",
+        "turn": "Dónde da la vuelta A",
+        "turnValue": "v = 0 en t = {t} s, x = {x} m",
+        "turnNote": "{reaction, select, yes {v₀tᵣ + v₀²/2|a| = {d} m desde el inicio} other {v₀/|a| = {tb} s y v₀²/2|a| = {d} m}}",
+        "noStop": "¿Se detiene A?",
+        "noStopValue": "no",
+        "noStopNote": "solo se detiene si a apunta en contra de v₀",
+        "meet": "A y B se encuentran",
+        "meetValue": "en t = {t} s, x = {x} m",
+        "meetNote": "donde x_A = x_B",
+        "noMeet": "no se encuentran en esta corrida",
+        "equal": "A y B con la misma velocidad",
+        "equalValue": "en t = {t} s, x_B − x_A = {gap} m",
+        "equalNote": "en ese instante la distancia entre ellos es máxima o mínima",
+        "noEqual": "no en esta corrida"
+      }
     }
   },
   "privacy": {

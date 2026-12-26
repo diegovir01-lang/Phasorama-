@@ -7,6 +7,7 @@ import { response as drivenResponse } from "@phasorama/sims/driven-oscillator";
 import { describe, expect, it } from "vitest";
 import { ANGLES as PROJ_ANGLES, BASIC as PROJ_BASIC, CLIFF as PROJ_CLIFF, flight as projFlight, LIGHT as PROJ_LIGHT, LINEAR as PROJ_LINEAR, preset as projPreset, rangeCurve as projRangeCurve, RANGE_TERMINALS, stateAt as projStateAt, trace as projTrace } from "../src/components/learn/figures/projectile-data";
 import { FIGURE_IDS } from "../src/components/learn/figure-ids";
+import { CHASE as AM_CHASE, curve as amCurve, MOVING as AM_MOVING, scene as amScene, START as AM_START, stateA as amStateA, stateB as amStateB, STOP_SPEEDS, stopping as amStopping, THROW as AM_THROW, MIRROR_OFFSETS } from "../src/components/learn/figures/motion-data";
 import { FIGURES } from "../src/components/learn/figures";
 import { COVER_UNITS, UnitCover } from "../src/components/learn/figures/covers";
 import { curve, motion, peaks, QUIZ_DRIVES } from "../src/components/learn/figures/resonance-data";
@@ -1579,5 +1580,81 @@ describe("projectile figures agree with the lessons' equations", () => {
     expect(best[0]!.angle).toBeLessThan(45);
     expect(best[2]!.angle).toBeCloseTo(n.lightBest!, 9);
     both("projectile-ranges", `for vₜ = 10 m/s the best angle is ${n.lightBest!.toFixed(1)}°`, `para vₜ = 10 m/s el mejor ángulo es ${n.lightBest!.toFixed(1).replace(".", ",")}°`);
+  });
+});
+
+describe("uniformly accelerated motion figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES["uniform-acceleration"]!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["uniform-acceleration"]!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+  const both = (id: string, en: string, es: string) => {
+    expect(label(id, "en")).toContain(en);
+    expect(label(id, "es")).toContain(es);
+  };
+  const g = 9.81;
+
+  it("accel-strobe: from rest at 2 m/s² the car is at t² every second, and the gaps are the odd numbers", () => {
+    for (let t = 0; t <= 5; t++) expect(amStateA(AM_START, t)[0]).toBeCloseTo(t * t, 12);
+    both("accel-strobe", "at 0, 1, 4, 9, 16 and 25 m", "a 0, 1, 4, 9, 16 y 25 m");
+    both("accel-strobe", "1, 3, 5, 7 and 9 m", "1, 3, 5, 7 y 9 m");
+  });
+
+  it("accel-velocity: the ramp turns at 3 s and is back at 6 s, the braking car stops at 4 s", () => {
+    both("accel-velocity", "zero at 3 s", "cero a los 3 s");
+    both("accel-velocity", "bottom at 6 s", "rampa a los 6 s");
+    both("accel-velocity", "zero at 4 s", "cero a los 4 s");
+    both("accel-velocity", "10 + 1.5t", "10 + 1,5t");
+  });
+
+  it("accel-area: the rectangle v₀t and the triangle ½at² add up to the distance", () => {
+    expect(10 * 8 + 0.5 * 1.5 * 64).toBeCloseTo(amStateA(AM_MOVING, 8)[0], 12);
+    expect(n.movingRect).toBe(80);
+    expect(n.movingTriangle).toBe(48);
+    both("accel-area", "128 m", "128 m");
+    both("accel-area", "v₀t = 80 m", "v₀t = 80 m");
+    both("accel-area", "½at² = 48 m", "½at² = 48 m");
+  });
+
+  it("accel-tangent: the slope of x = t² at t is 2t", () => {
+    for (const t of [2, 5, 8]) {
+      const h = 1e-4;
+      const slope = (amStateA(AM_START, t + h)[0] - amStateA(AM_START, t - h)[0]) / (2 * h);
+      expect(slope).toBeCloseTo(2 * t, 6);
+      expect(amStateA(AM_START, t)[1]).toBe(2 * t);
+    }
+    both("accel-tangent", "at 8 s, where x = 64 m, with slope 16 m/s", "a los 8 s, donde x = 64 m, con pendiente 16 m/s");
+  });
+
+  it("accel-stopping: d = v₀t_r + v₀²/2|a| for every speed", () => {
+    for (const v of STOP_SPEEDS) {
+      const s = amStopping(v);
+      expect(s.reaction).toBeCloseTo(v, 12);
+      expect(s.total).toBeCloseTo(v + (v * v) / 10, 9);
+    }
+    expect(amStopping(25).total).toBeCloseTo(n.reactionX!, 9);
+    both("accel-stopping", "from 30 m/s, 30 m and then 90 m", "desde 30 m/s, 30 m y luego 90 m");
+    both("accel-stopping", "from 15 m/s, 15 m and then 22.5 m", "desde 15 m/s, 15 m y luego 22,5 m");
+  });
+
+  it("accel-chase: they meet at 16 s, 384 m on, and the gap is widest, 96 m, at 8 s, where the tangent is parallel to the truck", () => {
+    const s = amScene(AM_CHASE);
+    const meet = s.meetings[s.meetings.length - 1]!;
+    expect(meet.time).toBeCloseTo(n.chaseMeet!, 9);
+    expect(s.equalSpeeds[0]!.gap).toBeCloseTo(n.chaseGap!, 9);
+    expect(amStateA(AM_CHASE, 8)[1]).toBeCloseTo(amStateB(AM_CHASE, 8)[1], 12);
+    expect(amCurve(AM_CHASE, 0, { mover: "B" }).every(([t, x]) => Math.abs(x - 24 * t) < 1e-9)).toBe(true);
+    both("accel-chase", "meet again at 16 s, 384 m on", "se encuentran otra vez a los 16 s, a 384 m");
+    both("accel-chase", "the widest gap, 96 m", "la mayor separación, 96 m");
+  });
+
+  it("accel-throw: the top at v₀/g and v₀²/2g, the pairs before and after it at the same height, and the landing at −v₀", () => {
+    const s = amScene(AM_THROW);
+    expect(s.turnA!.time).toBeCloseTo(15 / g, 12);
+    for (const d of MIRROR_OFFSETS) expect(amStateA(AM_THROW, s.turnA!.time - d)[0]).toBeCloseTo(amStateA(AM_THROW, s.turnA!.time + d)[0], 9);
+    both("accel-throw", "H = 11.47 m at t = 1.53 s", "H = 11,47 m en t = 1,53 s");
+    both("accel-throw", "ground at 3.06 s", "suelo a los 3,06 s");
+    both("accel-throw", "down to −15 m/s", "hasta −15 m/s");
   });
 });

@@ -378,6 +378,28 @@ landings, tops and best angles its lessons state.
 | 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the flight, the dots, the arrows, the range panel and the readout; lessons 1–4 explain them | — | not needed |
 | Unit page | — | What the unit is about | Cover: the fast ball's flight beside its parabola without air, with its velocity, above its range for every angle | Cover (data) | done |
 
+## Uniformly accelerated motion (done)
+
+Every figure is drawn from the unit's own model (`motion-data.ts`, which calls the simulation's `pieces`, `exact` and
+`sceneFor`, the formulas the laboratory evaluates at every frame). Colors, as in the simulation: blue, mover A, the body
+each figure follows; orange, mover B, a second body on the same road; ink, the tangents and the theory's guides (the
+top of a throw, the widest gap, the meeting); gray, the rectangle v₀t and the part of a stop before the brakes act.
+Tests check each figure's numbers against the lesson; `uniform-acceleration-lessons.test.ts` checks that each
+simulation's description names A's start, velocity and acceleration, its reaction time and rule at rest, B and the
+duration, and the gaps, stops, turns, meetings and falls its lessons state.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 A velocity that changes steadily | What you are looking at | Why the steps grow | `accel-strobe`: the car from rest every second on the road, the gaps 1, 3, 5, 7, 9 m | Sequence (exact) | done |
+| 1 | Slowing down, stopping and turning back | Turning back against staying at rest | `accel-velocity`: four velocities against time, each labelled with its formula, the ramp's turn and the car's stop marked | Comparison (exact) | done |
+| 2 The position, the area under v | The distance is the area under v(t) | The two pieces of the area | `accel-area`: the rectangle v₀t and the triangle ½at² under the velocity | Diagram (exact) | done |
+| 2 | The slope of x(t) is the velocity | The tangent's slope | `accel-tangent`: x = t² with its tangents at 2, 5 and 8 s and their slopes | Data (exact) | done |
+| 3 Braking, turning back and catching up | Reaction time | Which part of a stop grows faster | `accel-stopping`: stopping distances from 10 to 30 m/s split into reaction and braking | Data (exact) | done |
+| 3 | Catching up | The widest gap and the meeting | `accel-chase`: car and truck against time, the gap at equal speeds with a parallel tangent, the meeting | Comparison (exact) | done |
+| 4 Free fall | The way down mirrors the way up | The symmetry, and a ≠ 0 at the top | `accel-throw`: the height with mirrored pairs and the top, and the velocity crossing zero with the same slope | Data (exact) | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the panels, the road, the dots, the tangent, the area and the readout; lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: the chase, positions above with the dots and the parallel tangent, velocities below with the area | Cover (data) | done |
+
 No more than three paragraphs in a row without a figure, a graph, a question, an example, a simulation or an
 illustrated derivation step. A test enforces it in every unit (`learn-content.test.ts`, `proseRuns`). Display equations neither count nor break a run, and neither does the one-sentence line that
 leads into one. Reference blocks (summary, key equations, common mistakes, assumptions, how we tested) and the

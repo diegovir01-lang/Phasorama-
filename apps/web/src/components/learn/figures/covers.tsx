@@ -17,6 +17,7 @@ import { WellCoverDrawing } from "./well";
 import { EARTH, portrait } from "./pendulum-data";
 import { StringCoverDrawing } from "./string";
 import { ProjectileCoverDrawing } from "./projectile";
+import { MotionCoverDrawing } from "./motion";
 
 /**
  * Unit covers (ADR-033): the one picture a unit builds up to, computed from the unit's own model and shown on its
@@ -92,6 +93,10 @@ const TEXT = {
       label: "A ball's flight through air, drawn in blue at the same scale across and up, with hollow dots every 0.4 s: it rises to about 23 m and comes down steeply, landing about 87 m away, inside a dashed gray parabola that, without air, would have landed about 161 m away. At one point on the way up, three arrows leave the ball: an orange one across, a magenta one up, and a black one, their sum, along the path. Below, the range against the launch angle: a dashed gray hump symmetric about 45° without air, and a lower blue hump with drag, its highest point, marked with a dot, a little below 45°.",
       caption: "A fast ball through air, beside the parabola it would follow without it, and the range it reaches at every angle. By the end of the unit you can say why the parabola is a parabola, which angle throws farthest, and what the air changes: how high, how far, how steep, and at which angle.",
     },
+    "uniform-acceleration": {
+      label: "Above, the positions against time of a car that sets off from rest, a blue curve bending up, and a truck that passes it at a steady speed, an orange straight line, both with hollow dots every 2 s. The truck leads at first; a dashed black line touching the car's curve where it runs parallel to the truck's line marks the moment the gap is widest, and a black dot marks where the car catches up. Below, their velocities: the car's a rising blue line, with the area under it shaded up to the moment it reaches the truck's speed, and the truck's a flat orange line, crossing at a black dot.",
+      caption: "A car that sets off from rest as a truck passes it: positions above, velocities below. By the end of the unit you can say where the car catches up, when the truck leads by the most, why the distance is the area under the velocity, how far a car needs to stop, and how high a ball thrown up will rise.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -160,6 +165,10 @@ const TEXT = {
     "projectile-motion": {
       label: "El vuelo de una bola en el aire, dibujado en azul con la misma escala en horizontal y en vertical, con puntos huecos cada 0,4 s: sube hasta unos 23 m y baja empinada, cayendo a unos 87 m, dentro de una parábola gris discontinua que, sin aire, habría caído a unos 161 m. En un punto de la subida salen tres flechas de la bola: una naranja horizontal, una magenta hacia arriba y una negra, su suma, a lo largo de la trayectoria. Abajo, el alcance frente al ángulo de lanzamiento: una joroba gris discontinua simétrica respecto a 45° sin aire, y una joroba azul más baja con arrastre, con su punto más alto, marcado con un punto, un poco por debajo de 45°.",
       caption: "Una bola rápida en el aire, junto a la parábola que seguiría sin él, y el alcance que logra con cada ángulo. Al final de la unidad sabrás decir por qué la parábola es una parábola, qué ángulo lanza más lejos y qué cambia el aire: qué tan alto, qué tan lejos, qué tan empinado y con qué ángulo.",
+    },
+    "uniform-acceleration": {
+      label: "Arriba, las posiciones contra el tiempo de un auto que arranca desde el reposo, una curva azul que se dobla hacia arriba, y de un camión que lo rebasa a rapidez constante, una recta naranja, los dos con puntos huecos cada 2 s. Al principio el camión va adelante; una recta negra discontinua que toca la curva del auto donde es paralela a la recta del camión marca el instante de mayor separación, y un punto negro marca dónde lo alcanza el auto. Abajo, sus velocidades: la del auto, una recta azul que sube, con el área bajo ella sombreada hasta que alcanza la rapidez del camión, y la del camión, una recta naranja plana, que se cruzan en un punto negro.",
+      caption: "Un auto que arranca desde el reposo cuando un camión lo rebasa: las posiciones arriba, las velocidades abajo. Al final de la unidad sabrás decir dónde lo alcanza el auto, cuándo lleva el camión la mayor ventaja, por qué la distancia es el área bajo la velocidad, cuánto necesita un auto para detenerse y qué tan alto sube una bola lanzada hacia arriba.",
     },
   },
 } as const;
@@ -268,6 +277,11 @@ function ProjectileCover({ locale }: { locale: Locale }) {
   return <ProjectileCoverDrawing label={TEXT[locale]["projectile-motion"].label} />;
 }
 
+/** Uniformly accelerated motion: the chase, positions above and velocities below (the unit's colours). */
+function MotionCover({ locale }: { locale: Locale }) {
+  return <MotionCoverDrawing label={TEXT[locale]["uniform-acceleration"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -285,6 +299,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "coupled-oscillators-and-normal-modes": CoupledCover,
   "waves-on-a-string": StringCover,
   "projectile-motion": ProjectileCover,
+  "uniform-acceleration": MotionCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

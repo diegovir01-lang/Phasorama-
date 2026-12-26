@@ -640,7 +640,8 @@ export const UNITS: readonly UnitDef[] = [
       },
     ],
     next: ["coupled-oscillators-and-normal-modes", "van-der-pol", "waves-on-a-string"],
-  },  {
+  },
+  {
     id: "sir",
     slug: { en: "the-sir-model-of-an-epidemic", es: "el-modelo-sir-de-una-epidemia" },
     title: { en: "The SIR model of an epidemic", es: "El modelo SIR de una epidemia" },
@@ -1407,7 +1408,8 @@ export const UNITS: readonly UnitDef[] = [
       },
     ],
     next: ["coupled-oscillators-and-normal-modes", "resonance", "taylor-polynomials"],
-  },  {
+  },
+  {
     id: "projectile-motion",
     slug: { en: "projectile-motion", es: "movimiento-parabolico" },
     title: { en: "Projectile motion", es: "Movimiento parabólico" },
@@ -1502,6 +1504,102 @@ export const UNITS: readonly UnitDef[] = [
       },
     ],
     next: ["orbits-and-keplers-laws", "newtons-laws", "simple-pendulum"],
+  },
+  {
+    id: "uniform-acceleration",
+    slug: { en: "uniformly-accelerated-motion", es: "movimiento-uniformemente-acelerado" },
+    title: { en: "Uniformly accelerated motion", es: "Movimiento uniformemente acelerado" },
+    summary: {
+      en: "Velocity that changes by the same amount every second: the formulas for velocity and position, the area under v(t), stopping distances and reaction time, catching up, and free fall.",
+      es: "Una velocidad que cambia lo mismo cada segundo: las fórmulas de la velocidad y la posición, el área bajo v(t), las distancias de frenado y el tiempo de reacción, la persecución y la caída libre.",
+    },
+    intro: {
+      en: "A car pulls away from a traffic light, a cyclist brakes, a stone falls into a well: in each, the velocity changes by the same amount every second. That is constant acceleration, the simplest motion that is not steady, and it answers real questions: how far a car travels before it stops, why a driver's second of reaction matters as much as the brakes, when a car starting from rest catches a truck that passes it, and how long a stone takes to fall. The velocity is a straight line in time; the distance covered is the area under that line, which gives x = x₀ + v₀t + ½at², a parabola, and v² = v₀² + 2a(x − x₀), a formula without the time. A simulation draws the position, the velocity and the acceleration of one mover or two, with the tangent whose slope is the velocity and the area that is the distance.",
+      es: "Un auto arranca en un semáforo, una ciclista frena, una piedra cae a un pozo: en cada caso, la velocidad cambia lo mismo cada segundo. Eso es la aceleración constante, el movimiento más sencillo que no es uniforme, y responde preguntas reales: cuánto recorre un auto antes de detenerse, por qué un segundo de reacción importa tanto como los frenos, cuándo un auto que arranca desde el reposo alcanza a un camión que lo rebasa, y cuánto tarda en caer una piedra. La velocidad es una recta en el tiempo; la distancia recorrida es el área bajo esa recta, de donde salen x = x₀ + v₀t + ½at², una parábola, y v² = v₀² + 2a(x − x₀), una fórmula sin el tiempo. Una simulación dibuja la posición, la velocidad y la aceleración de uno o dos móviles, con la tangente cuya pendiente es la velocidad y el área que es la distancia.",
+    },
+    access: "pro",
+    sim: { id: "accelerated-motion", preset: "start", presets: ["start", "moving", "brake", "reaction", "ramp", "drop", "throw", "chase"] },
+    applications: [
+      {
+        en: "Road safety: a car's stopping distance is the distance covered during the driver's reaction, v₀tᵣ, plus the braking distance, v₀²/2|a|. The second part grows as the square of the speed, which is why speed limits near schools are low.",
+        es: "La seguridad vial: la distancia de detención de un auto es la recorrida durante la reacción del conductor, v₀tᵣ, más la distancia de frenado, v₀²/2|a|. La segunda parte crece con el cuadrado de la rapidez, y por eso los límites de velocidad cerca de las escuelas son bajos.",
+      },
+      {
+        en: "Falling bodies: without air every body falls with the same acceleration, 9.81 m/s²; timing a stone dropped into a well gives its depth, and drop towers use the same formulas to time their falls.",
+        es: "Los cuerpos que caen: sin aire todo cuerpo cae con la misma aceleración, 9,81 m/s²; medir el tiempo que tarda una piedra en caer a un pozo da su profundidad, y las torres de caída usan las mismas fórmulas para medir sus caídas.",
+      },
+      {
+        en: "Engineering: a runway must be long enough for a plane to reach its take-off speed, v² = 2a d; trains, elevators and lifts are designed with gentle, constant accelerations, and crash tests measure decelerations.",
+        es: "La ingeniería: una pista debe ser lo bastante larga para que un avión alcance su rapidez de despegue, v² = 2a d; los trenes y los elevadores se diseñan con aceleraciones suaves y constantes, y las pruebas de choque miden desaceleraciones.",
+      },
+    ],
+    objectives: [
+      { en: "Define acceleration as the rate at which velocity changes, and read its sign along a line, including when a body slows down.", es: "Definir la aceleración como el ritmo al que cambia la velocidad, y leer su signo a lo largo de una recta, también cuando un cuerpo frena." },
+      { en: "Use v = v₀ + at and read a velocity–time graph: its slope is the acceleration and the area under it the distance covered.", es: "Usar v = v₀ + at y leer una gráfica de velocidad contra tiempo: su pendiente es la aceleración y el área bajo ella la distancia recorrida." },
+      { en: "Derive x = x₀ + v₀t + ½at² and v² = v₀² + 2a(x − x₀), and choose the one a problem needs.", es: "Deducir x = x₀ + v₀t + ½at² y v² = v₀² + 2a(x − x₀), y elegir la que necesita un problema." },
+      { en: "Compute stopping distances with a reaction time, turning points, and when two bodies meet or are farthest apart.", es: "Calcular distancias de detención con un tiempo de reacción, puntos de retorno, y cuándo dos cuerpos se encuentran o están más separados." },
+      { en: "Describe free fall with x measured upward: drops, throws upward and why the way down mirrors the way up.", es: "Describir la caída libre con x medida hacia arriba: caídas, lanzamientos hacia arriba y por qué la bajada refleja la subida." },
+    ],
+    prerequisites: {
+      units: ["uniform-motion"],
+      concepts: [
+        { en: "Motion at constant velocity: distance equals velocity times time.", es: "El movimiento con velocidad constante: la distancia es la velocidad por el tiempo." },
+        { en: "Straight lines and their slopes, and the area of a rectangle, a triangle and a trapezoid.", es: "Las rectas y sus pendientes, y el área de un rectángulo, un triángulo y un trapecio." },
+        { en: "Solving a quadratic equation, for lessons 3 and 4.", es: "Resolver una ecuación cuadrática, para las lecciones 3 y 4." },
+      ],
+    },
+    lessons: [
+      {
+        id: "velocity",
+        slug: { en: "velocity-that-changes-steadily", es: "una-velocidad-que-cambia-uniformemente" },
+        title: { en: "Velocity that changes steadily", es: "Una velocidad que cambia uniformemente" },
+        summary: { en: "Acceleration and its sign, the velocity as a straight line in time, and the distances in successive seconds from rest.", es: "La aceleración y su signo, la velocidad como una recta en el tiempo, y las distancias en segundos sucesivos desde el reposo." },
+        kind: "concepts",
+        minutes: 20,
+        preview: true,
+      },
+      {
+        id: "position",
+        slug: { en: "position-the-area-under-v", es: "la-posicion-el-area-bajo-v" },
+        title: { en: "Position: the area under v(t)", es: "La posición: el área bajo v(t)" },
+        summary: { en: "The distance as the area under the velocity, the position as a parabola whose slope is the velocity, and a formula without the time.", es: "La distancia como el área bajo la velocidad, la posición como una parábola cuya pendiente es la velocidad, y una fórmula sin el tiempo." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "stopping",
+        slug: { en: "braking-turning-back-and-catching-up", es: "frenar-dar-la-vuelta-y-alcanzar" },
+        title: { en: "Braking, turning back and catching up", es: "Frenar, dar la vuelta y alcanzar" },
+        summary: { en: "Braking distances, the reaction time, a body that turns back, and two bodies on the same road.", es: "Las distancias de frenado, el tiempo de reacción, un cuerpo que da la vuelta, y dos cuerpos en el mismo camino." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "falling",
+        slug: { en: "free-fall", es: "caida-libre" },
+        title: { en: "Free fall", es: "Caída libre" },
+        summary: { en: "The same acceleration for every body, a drop from a height, a throw upward and the symmetry of the way up and the way down.", es: "La misma aceleración para todo cuerpo, una caída desde una altura, un lanzamiento hacia arriba y la simetría entre la subida y la bajada." },
+        kind: "analysis",
+        minutes: 20,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: the odd numbers, the triangle under v(t), half the speed, a slower reaction, thrown up or down, and a slower truck.", es: "Seis experimentos: los números impares, el triángulo bajo v(t), la mitad de la rapidez, una reacción más lenta, lanzada hacia arriba o hacia abajo, y un camión más lento." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["projectile-motion", "newtons-laws", "riemann-sums"],
   },
 ];
 

@@ -25,8 +25,8 @@ export const CATALOG: readonly DisciplineDef[] = [
           es: "Movimiento, fuerzas, energía y oscilaciones: la física de todo lo que se mueve despacio comparado con la luz.",
         },
         intro: {
-          en: "Classical mechanics starts with describing motion, explains it with Newton's laws, and finds in energy a shortcut that works where forces get complicated. Two of its modules are open now: oscillations follows a single system, the pendulum, from the definition of a period to the exact solution, and gravitation derives Kepler's three laws of planetary motion from Newton's law of gravitation.",
-          es: "La mecánica clásica empieza por describir el movimiento, lo explica con las leyes de Newton y encuentra en la energía un atajo que funciona donde las fuerzas se complican. Dos de sus módulos ya están abiertos: el de oscilaciones sigue un solo sistema, el péndulo, desde la definición de período hasta la solución exacta, y el de gravitación deduce las tres leyes de Kepler del movimiento planetario a partir de la ley de gravitación de Newton.",
+          en: "Classical mechanics starts with describing motion, explains it with Newton's laws, and finds in energy a shortcut that works where forces get complicated. Three of its modules are open now: kinematics follows motion with constant acceleration along a line and then a ball thrown through the air, oscillations follows a single system, the pendulum, from the definition of a period to the exact solution, and gravitation derives Kepler's three laws of planetary motion from Newton's law of gravitation.",
+          es: "La mecánica clásica empieza por describir el movimiento, lo explica con las leyes de Newton y encuentra en la energía un atajo que funciona donde las fuerzas se complican. Tres de sus módulos ya están abiertos: el de cinemática sigue el movimiento con aceleración constante a lo largo de una recta y luego una bola lanzada por el aire, el de oscilaciones sigue un solo sistema, el péndulo, desde la definición de período hasta la solución exacta, y el de gravitación deduce las tres leyes de Kepler del movimiento planetario a partir de la ley de gravitación de Newton.",
         },
         objectives: [
           { en: "Describe motion with position, velocity and acceleration, as numbers and as graphs.", es: "Describir el movimiento con posición, velocidad y aceleración, como números y como gráficas." },
@@ -45,7 +45,7 @@ export const CATALOG: readonly DisciplineDef[] = [
             summary: { en: "Describing motion before explaining it.", es: "Describir el movimiento antes de explicarlo." },
             units: [
               { id: "uniform-motion", title: { en: "Uniform straight-line motion", es: "Movimiento rectilíneo uniforme" }, status: "planned" },
-              { id: "uniform-acceleration", title: { en: "Uniformly accelerated motion", es: "Movimiento uniformemente acelerado" }, status: "planned" },
+              { unit: "uniform-acceleration" },
               { unit: "projectile-motion" },
             ],
           },

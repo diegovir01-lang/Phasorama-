@@ -1,0 +1,76 @@
+{/* Movimiento uniformemente acelerado, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Todo cuerpo cae igual">
+
+Suelta una piedra y una hoja de papel y la piedra llega primero; arruga el papel en una bola y las dos llegan juntas. El aire frenaba la hoja extendida. Galileo sostuvo, y todos los experimentos desde entonces lo han confirmado, que sin aire todo cuerpo cae con la misma aceleración, sea cual sea su masa o su material. En 1971 un astronauta en la Luna, donde no hay aire, soltó juntos un martillo y una pluma, y llegaron juntos al suelo.
+
+<Definition term="Caída libre">
+
+Un cuerpo en **caída libre** se mueve solo bajo la gravedad. Cerca de la superficie de la Tierra tiene la aceleración $g = 9{,}81$ m/s², hacia abajo. Medimos $x$ hacia arriba desde el suelo, así que la aceleración es $a = -g$ todo el tiempo: mientras el cuerpo sube, en lo más alto y mientras cae.
+
+</Definition>
+
+Todo lo de las lecciones 1 a 3 vale, con $a = -g$:
+
+$$
+x = x_0 + v_0\, t - \tfrac12\, g\, t^2 , \qquad v = v_0 - g\, t
+$$
+
+<KnowledgeCheck id="accel-together-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Soltado desde una altura">
+
+Soltado desde el reposo a una altura $h$, de modo que $x_0 = h$ y $v_0 = 0$, un cuerpo llega al suelo, $x = 0$, cuando $h = \tfrac12 g t^2$; entonces $v^2 = 2 g h$, y su velocidad apunta hacia abajo:
+
+$$
+t = \sqrt{\frac{2h}{g}} , \qquad v = -\sqrt{2 g h}
+$$
+
+<Simulation preset="drop" />
+
+En <Preset name="drop" />, A parte de $x_0 = 45$ m con $v_0 = 0$ m/s y $a = -9{,}81$ m/s², durante como máximo $t_{\max} = 5$ s. Llega al suelo después de <Value of="dropTime" /> s, a <Value of="dropV" /> m/s, y la corrida termina.
+
+La curva de posición se dobla hacia abajo cada vez más empinada, y los puntos sobre la franja de la derecha se separan al bajar. En el primer segundo la piedra cae <Value of="fallFirst" /> m, en el siguiente <Value of="fallSecond" /> m y en el tercero <Value of="fallThird" /> m: otra vez los números impares, ahora 1, 3, 5 veces $\tfrac12 g \times (1\ \text{s})^2$.
+
+<KnowledgeCheck id="accel-drop-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Lanzado hacia arriba">
+
+Una bola lanzada hacia arriba a $v_0$ pierde 9,81 m/s cada segundo, como si frenara. Queda en reposo arriba después de $v_0/g$, tras subir la distancia de frenado, y luego vuelve a caer:
+
+$$
+t_\uparrow = \frac{v_0}{g} , \qquad H = \frac{v_0^2}{2g}
+$$
+
+<Simulation preset="throw" />
+
+En <Preset name="throw" />, A parte de $x_0 = 0$ m con $v_0 = 15$ m/s y $a = -9{,}81$ m/s², y da la vuelta al llegar al reposo, durante como máximo $t_{\max} = 5$ s. Sube durante <Value of="throwTopTime" /> s hasta <Value of="throwTop" /> m, y vuelve al suelo después de <Value of="throwTime" /> s, a <Value of="throwV" /> m/s.
+
+<KnowledgeCheck id="accel-throw-check" />
+
+</ConceptSection>
+
+<ConceptSection title="La bajada refleja la subida">
+
+La bola tarda lo mismo en bajar que en subir, dos veces <Value of="throwTopTime" /> s en total, y pasa por cada altura a la misma rapidez en los dos viajes, en sentidos opuestos. La fórmula sin el tiempo dice por qué: $v^2 = v_0^2 - 2g(x - x_0)$ da el mismo $v^2$ a la misma altura, así que la rapidez ahí es la misma, al subir o al bajar.
+
+<Figure id="accel-throw" caption="La bola lanzada hacia arriba a 15 m/s. Arriba, su altura contra el tiempo, una parábola cuyas dos mitades se reflejan respecto al punto más alto, a 1,53 s y 11,47 m. Abajo, su velocidad: una recta de 15 a −15 m/s, que cruza el cero en lo más alto con la misma pendiente, −9,81 m/s², que en cualquier otro punto." />
+
+En lo más alto la velocidad es cero pero la aceleración no: la velocidad cambia ahí tan rápido como en cualquier otro punto, de hacia arriba a hacia abajo. El panel de la aceleración de la simulación muestra $-g$ todo el tiempo, del lanzamiento a la llegada.
+
+<KnowledgeCheck id="accel-mirror-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Sin aire todo cuerpo cae con la misma aceleración, $g = 9{,}81$ m/s². Con $x$ medida hacia arriba, $a = -g$ en cada instante del vuelo.
+- Soltado desde una altura $h$, un cuerpo llega al suelo después de $\sqrt{2h/g}$ con la rapidez $\sqrt{2gh}$.
+- Lanzado hacia arriba a $v_0$, sube durante $v_0/g$ hasta $v_0^2/2g$, y tarda lo mismo en volver a bajar.
+- A la misma altura la rapidez es la misma al subir y al bajar; en lo más alto $v = 0$ pero $a = -g$.
+
+</Summary>

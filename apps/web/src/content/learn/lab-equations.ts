@@ -51,6 +51,22 @@ export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
     params: { speed: "v_0", angle: String.raw`\theta`, height: "h_0", gravity: "g", law: "D", terminal: "v_t" },
     initial: {},
   },
+  "accelerated-motion": {
+    tex: String.raw`\begin{gathered} x = \p{x_0} + \p{v_0}\,t + \tfrac12\,\p{a}\,\tau^2 \\ v = \p{v_0} + \p{a}\,\tau, \qquad \tau = \max(0,\ t - \p{t_r}) \\[4pt] \p{\mathrm B}: \ x_{\mathrm B} = \p{x_{\mathrm B}(0)} + \p{v_{\mathrm B}(0)}\,t + \tfrac12\,\p{a_{\mathrm B}}\,t^2 \\[4pt] \p{v = 0 \Rightarrow a = 0} \\ 0 \le t \le \p{t_{\max}}, \qquad x \ge 0 \end{gathered}`,
+    params: {
+      x0: "x_0",
+      v0: "v_0",
+      a: "a",
+      reaction: "t_r",
+      stops: String.raw`v = 0 \Rightarrow a = 0`,
+      second: String.raw`\mathrm B`,
+      xB: String.raw`x_{\mathrm B}(0)`,
+      vB: String.raw`v_{\mathrm B}(0)`,
+      aB: String.raw`a_{\mathrm B}`,
+      duration: String.raw`t_{\max}`,
+    },
+    initial: {},
+  },
   "double-well": {
     tex: String.raw`\begin{gathered} \dot x = y \\ \dot y = x - x^3 - \p{\gamma}\, y + \p{F} \\ (x(0),\ y(0)) = (\p{x_0},\ \p{y_0}) \end{gathered}`,
     params: { gamma: String.raw`\gamma`, force: "F" },

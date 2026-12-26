@@ -128,7 +128,7 @@ function drawPosition(ctx: Ctx2D, r: Rect, run: MotionRun, k: number, view: View
   const [t0, t1] = timeWindow(run);
   const [y0, y1] = span([...column(run, 1), ...(two ? column(run, 4) : [])]);
   const vp = createViewport({ x0: t0, x1: t1, y0, y1 }, plot);
-  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t", yLabel: "x", xSpacing: 64, ySpacing: 40, fontSize: 11, edges: true });
+  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t", xSpacing: 64, ySpacing: 40, fontSize: 11, edges: true });
   drawLabel(ctx, text(view, "position", "position x (m) against time t (s)"), r.x, r.y + 5, { color: theme.ink, font, baseline: "middle" });
 
   const tl = run.timeline[0]!;
@@ -182,10 +182,35 @@ function drawPosition(ctx: Ctx2D, r: Rect, run: MotionRun, k: number, view: View
     ctx.lineTo(vp.x(tNow + w), vp.y(x + v * w));
     ctx.stroke();
     ctx.restore();
-    const label = `v = ${formatFixed(v, 1, view.number.decimal)} m/s`;
+    // The curve bends away from its tangent toward the side of a, so the label starts on the other side, where the
+    // tangent runs away from it; of the spots around the point, it takes the first inside the plot that no curve or
+    // the tangent crosses (11 px text, about 6.2 px a character).
+    const acc = tl[kk * DIM + 3]!;
+    const above = acc < 0 || (acc === 0 && v < 0);
+    const prefer = above ? v <= 0 : v >= 0;
     const X = vp.x(tNow);
-    const right = X < plot.x + plot.width - 90;
-    drawLabel(ctx, label, right ? X + 8 : X - 8, vp.y(x) + (v >= 0 ? 12 : -12), {
+    const Y = vp.y(x);
+    const label = `v = ${formatFixed(v, 1, view.number.decimal)} m/s`;
+    const width = label.length * 6.2;
+    const points: [number, number][] = [];
+    const step = Math.max(1, Math.floor(kk / 240));
+    for (let j = 0; j <= kk; j += step) for (const [c] of lanes) points.push([vp.x(tl[j * DIM]!), vp.y(tl[j * DIM + c]!)]);
+    for (let s = -1; s <= 1.001; s += 0.05) points.push([vp.x(tNow + s * w), vp.y(x + v * s * w)]);
+    const spots: [boolean, boolean, number][] = [];
+    for (const dy of [13, 28, 46]) for (const [side, up] of [[prefer, above], [!prefer, above], [prefer, !above], [!prefer, !above]] as const) spots.push([side, up, dy]);
+    // How many points of a curve or the tangent a spot covers, or Infinity when it is not inside the plot.
+    const covered = ([side, up, dy]: [boolean, boolean, number]) => {
+      const left = side ? X + 8 : X - 8 - width;
+      const cy = Y + (up ? -dy : dy);
+      if (left < plot.x + 2 || left + width > plot.x + plot.width - 2 || cy - 7 < plot.y || cy + 7 > plot.y + plot.height) return Infinity;
+      return points.filter(([px, py]) => px > left - 3 && px < left + width + 3 && py > cy - 10 && py < cy + 10).length;
+    };
+    // The first free spot; failing that, the inside spot that covers the fewest points (the halo keeps it legible).
+    const scores = spots.map(covered);
+    const free = scores.indexOf(0);
+    const best = scores.reduce((b, c, i) => (c < scores[b]! ? i : b), 0);
+    const [right, up, dy] = spots[free >= 0 ? free : Number.isFinite(scores[best]!) ? best : 0]!;
+    drawLabel(ctx, label, right ? X + 8 : X - 8, Y + (up ? -dy : dy), {
       color: theme.ink,
       font,
       align: right ? "left" : "right",
@@ -222,7 +247,7 @@ function drawVelocity(ctx: Ctx2D, r: Rect, run: MotionRun, k: number, view: View
   const [t0, t1] = timeWindow(run);
   const [y0, y1] = span([...column(run, 2), ...(two ? column(run, 5) : [])], 0.12);
   const vp = createViewport({ x0: t0, x1: t1, y0, y1 }, plot);
-  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t", yLabel: "v", xSpacing: 64, ySpacing: 30, fontSize: 11, edges: true });
+  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t", xSpacing: 64, ySpacing: 30, fontSize: 11, edges: true });
   drawLabel(ctx, text(view, "velocity", "velocity v (m/s)"), r.x, r.y + 5, { color: theme.ink, font, baseline: "middle" });
 
   const tl = run.timeline[0]!;
@@ -259,7 +284,7 @@ function drawAcceleration(ctx: Ctx2D, r: Rect, run: MotionRun, k: number, view: 
   const values = [...run.scene.a.map((p) => p.a), ...(run.scene.b ?? []).map((p) => p.a)];
   const [y0, y1] = span(values, 0.25);
   const vp = createViewport({ x0: t0, x1: t1, y0, y1 }, plot);
-  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t", yLabel: "a", xSpacing: 64, ySpacing: 24, fontSize: 11, edges: true });
+  drawAxes(ctx, vp, theme, { number: view.number, xLabel: "t", xSpacing: 64, ySpacing: 24, fontSize: 11, edges: true });
   drawLabel(ctx, text(view, "acceleration", "acceleration a (m/s²)"), r.x, r.y + 5, { color: theme.ink, font, baseline: "middle" });
   const kk = Math.max(0, Math.min(k, run.frameCount - 1));
   nowLine(ctx, vp, run.timeline[0]![kk * DIM]!, theme);

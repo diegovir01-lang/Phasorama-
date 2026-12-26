@@ -72,6 +72,7 @@ import {
   type StringParams,
 } from "@phasorama/sims";
 import { exact as projExact, launch as projLaunch, projectile, vacuumBest as projVacuumBest, type ProjectileParams } from "@phasorama/sims/projectile";
+import { acceleratedMotion, type MotionParams } from "@phasorama/sims/accelerated-motion";
 import {
   LOGISTIC_DOUBLINGS,
   LOGISTIC_ONSET_3,
@@ -2783,6 +2784,192 @@ function projectileValues(decimal: "." | ","): UnitValues {
   return values;
 }
 
+/** A run of the accelerated-motion laboratory: a preset, with parameters changed as an experiment asks. */
+export function motionRun(preset: string, params: Partial<MotionParams> = {}) {
+  const p = acceleratedMotion.presets[preset]!;
+  const config = parseRunConfig(acceleratedMotion, {
+    simId: acceleratedMotion.id,
+    simVersion: acceleratedMotion.version,
+    seed: 0,
+    ...p,
+    params: { ...acceleratedMotion.defaults, ...p.params, ...params },
+  });
+  return acceleratedMotion.simulate(config);
+}
+
+/**
+ * The uniformly accelerated motion unit's numbers, from the module the laboratory runs: each preset's state at the
+ * times the lessons read (A's position x and velocity v), where A stops or turns, when A and B meet and when their
+ * velocities are equal, the laboratory's variations, and the checks' answers. Each prints with the decimals its
+ * lesson uses: whole meters where the motion makes them whole, two decimals for falls.
+ */
+const motionCache = new Map<string, UnitValues>();
+function motionValues(decimal: "." | ","): UnitValues {
+  const cached = motionCache.get(decimal);
+  if (cached) return cached;
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const g = 9.81;
+  type MRun = ReturnType<typeof motionRun>;
+  /** A's state [t, x, v, a] at time t, read from the frame there (frames are 0.02 s apart). */
+  const at = (run: MRun, t: number) => {
+    const k = Math.min(run.frameCount - 1, Math.round(t / 0.02));
+    return Array.from(run.timeline[0]!.subarray(k * run.dim, k * run.dim + 4));
+  };
+  const end = (run: MRun) => Array.from(run.timeline[0]!.subarray((run.frameCount - 1) * run.dim, run.frameCount * run.dim));
+
+  const start = motionRun("start");
+  const moving = motionRun("moving");
+  const brake = motionRun("brake").scene;
+  const reaction = motionRun("reaction").scene;
+  const ramp = motionRun("ramp");
+  const drop = motionRun("drop");
+  const thrown = motionRun("throw");
+  const chase = motionRun("chase").scene;
+  const startX = (t: number) => at(start, t)[1]!;
+  const fall = motionRun("drop", { duration: 3 });
+  const fallX = (t: number) => 45 - at(fall, t)[1]!;
+  const double = motionRun("start", { a: 4 });
+  const doubleX = (t: number) => at(double, t)[1]!;
+  const triangle = end(motionRun("moving", { v0: 0 }));
+  const half = motionRun("brake", { v0: 10 }).scene;
+  const slow = motionRun("reaction", { reaction: 2 }).scene;
+  const up = motionRun("drop", { v0: 10 });
+  const down = motionRun("drop", { v0: -10 });
+  const slowTruck = motionRun("chase", { vB: 12 }).scene;
+
+  const numbers: Record<string, number> = {
+    // Lesson 1: velocity that changes steadily.
+    startV: end(start)[2]!,
+    startX: end(start)[1]!,
+    movingV4: at(moving, 4)[2]!,
+    movingV: end(moving)[2]!,
+    velocityCheck: 4 + 2.5 * 6,
+    velocityCheckNoStart: 2.5 * 6,
+    velocityCheckNoTime: 4 + 2.5,
+    velocityCheckSquare: 4 + 2.5 * 36,
+    startGap1: startX(1) - startX(0),
+    startGap2: startX(2) - startX(1),
+    startGap3: startX(3) - startX(2),
+    startGap4: startX(4) - startX(3),
+    startGapStep: startX(2) - 2 * startX(1) + startX(0),
+    gapsCheck: 0.5 * 9,
+    gapsCheckTotal: 0.5 * 25,
+    gapsCheckLinear: 0.5 * 5,
+    gapsCheckFourth: 0.5 * 7,
+    rampTurnTime: ramp.scene.turnA!.time,
+    // Lesson 2: position, the area under v(t).
+    movingX: end(moving)[1]!,
+    movingRect: 10 * 8,
+    movingTriangle: end(moving)[1]! - 10 * 8,
+    movingAverage: end(moving)[1]! / 8,
+    startX1: startX(1),
+    startX2: startX(2),
+    startX3: startX(3),
+    startX4: startX(4),
+    areaCheck: ((6 + 14) / 2) * 4,
+    areaCheckTop: 14 * 4,
+    areaCheckBottom: 6 * 4,
+    areaCheckSum: (6 + 14) * 4,
+    runwayLength: (80 * 80) / (2 * 2),
+    runwayTime: 80 / 2,
+    timelessCheck: (30 * 30 - 10 * 10) / (2 * 100),
+    timelessCheckNoTwo: (30 * 30 - 10 * 10) / 100,
+    timelessCheckLinear: (30 - 10) / 100,
+    // Lesson 3: braking, turning back and catching up.
+    brakeTime: brake.stopA!.time,
+    brakeX: brake.stopA!.x,
+    brakeCheck: (30 * 30) / (2 * 6),
+    brakeCheckNoTwo: (30 * 30) / 6,
+    brakeCheckTime: 30 / 6,
+    reactionThinking: 25 * 1,
+    reactionBraking: reaction.stopA!.x - 25 * 1,
+    reactionX: reaction.stopA!.x,
+    reactionTime: reaction.stopA!.time,
+    rampTurnX: ramp.scene.turnA!.x,
+    rampBackTime: ramp.scene.end,
+    rampBackV: end(ramp)[2]!,
+    rampCheck: (4 * 4) / (2 * 0.5),
+    rampCheckTime: 4 / 0.5,
+    rampCheckNoTwo: (4 * 4) / 0.5,
+    chaseMeet: chase.meetings[0]!.time,
+    chaseMeetX: chase.meetings[0]!.x,
+    chaseMeetV: 3 * chase.meetings[0]!.time,
+    chaseEqual: chase.equalSpeeds[0]!.time,
+    chaseGap: chase.equalSpeeds[0]!.gap,
+    chaseCheck: (2 * 20) / 2,
+    chaseCheckEqual: 20 / 2,
+    chaseCheckX: 20 * ((2 * 20) / 2),
+    // Lesson 4: free fall.
+    dropTime: drop.scene.end,
+    dropV: end(drop)[2]!,
+    fallFirst: fallX(1) - fallX(0),
+    fallSecond: fallX(2) - fallX(1),
+    fallThird: fallX(3) - fallX(2),
+    dropCheck: 0.5 * g * 9,
+    dropCheckNoHalf: g * 9,
+    dropCheckSpeed: g * 3,
+    dropCheckLinear: 0.5 * g * 3,
+    throwTopTime: thrown.scene.turnA!.time,
+    throwTop: thrown.scene.turnA!.x,
+    throwTime: thrown.scene.end,
+    throwV: end(thrown)[2]!,
+    throwCheck: (20 * 20) / (2 * g),
+    throwCheckNoTwo: (20 * 20) / g,
+    throwCheckTime: 20 / g,
+    // Lesson 5: the laboratory.
+    labDoubleX: doubleX(10),
+    labDoubleGap1: doubleX(1) - doubleX(0),
+    labDoubleGap2: doubleX(2) - doubleX(1),
+    labDoubleGap3: doubleX(3) - doubleX(2),
+    labDoubleGap4: doubleX(4) - doubleX(3),
+    labTriangleX: triangle[1]!,
+    labTriangleV: triangle[2]!,
+    labTriangleNoHalf: 2 * triangle[1]!,
+    labHalfTime: half.stopA!.time,
+    labHalfX: half.stopA!.x,
+    labReactionX: slow.stopA!.x,
+    labReactionTime: slow.stopA!.time,
+    labReactionAll: 2 * reaction.stopA!.x,
+    labReactionDouble: reaction.stopA!.x + 2 * 25,
+    labUpTime: up.scene.end,
+    labDownTime: down.scene.end,
+    labUpV: end(up)[2]!,
+    labDownV: end(down)[2]!,
+    labChaseMeet: slowTruck.meetings[0]!.time,
+    labChaseMeetX: slowTruck.meetings[0]!.x,
+    labChaseEqual: slowTruck.equalSpeeds[0]!.time,
+    labChaseGap: slowTruck.equalSpeeds[0]!.gap,
+    labChaseRoot: chase.meetings[0]!.time / Math.SQRT2,
+    // Lesson 6: the final assessment.
+    finalDistance: 5 * 4 + 0.5 * 3 * 16,
+    finalDistanceNoHalf: 5 * 4 + 3 * 16,
+    finalDistanceV: 5 + 3 * 4,
+    finalDistanceAccel: 0.5 * 3 * 16,
+    finalStopping: 15 * 0.8 + (15 * 15) / (2 * 7.5),
+    finalStoppingBraking: (15 * 15) / (2 * 7.5),
+    finalStoppingReaction: 15 * 0.8,
+    finalStoppingNoHalf: 15 * 0.8 + (15 * 15) / 7.5,
+    finalTimeless: (20 * 20 - 8 * 8) / (2 * 56),
+    finalTimelessNoTwo: (20 * 20 - 8 * 8) / 56,
+    finalTimelessLinear: (20 - 8) / 56,
+    finalThrow: (2 * 12) / g,
+    finalThrowTop: 12 / g,
+    finalThrowHeight: (12 * 12) / (2 * g),
+  };
+  // Whole numbers where the motion makes them whole; one decimal for halves; two for falls and divisions by g.
+  const ONE = new Set(["velocityCheckNoTime", "gapsCheck", "gapsCheckTotal", "gapsCheckLinear", "gapsCheckFourth", "reactionBraking", "reactionX", "labReactionX", "labReactionDouble", "timelessCheckLinear"]);
+  const TWO = new Set([
+    "dropTime", "dropV", "fallFirst", "fallSecond", "fallThird", "dropCheck", "dropCheckNoHalf", "dropCheckSpeed", "dropCheckLinear",
+    "throwTopTime", "throwTop", "throwTime", "throwCheck", "throwCheckNoTwo", "throwCheckTime",
+    "labUpTime", "labDownTime", "labUpV", "labDownV", "labChaseRoot", "finalTimelessLinear", "finalThrow", "finalThrowTop", "finalThrowHeight",
+  ]);
+  const digits = (name: string) => (TWO.has(name) ? 2 : ONE.has(name) ? 1 : 0);
+  const text = Object.fromEntries(Object.entries(numbers).map(([name, x]) => [name, (x < -1e-12 ? "−" : "") + f(Math.abs(x), digits(name))]));
+  const values = { text, numbers };
+  motionCache.set(decimal, values);
+  return values;
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -2801,4 +2988,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "coupled-oscillators-and-normal-modes": coupledValues,
   "waves-on-a-string": stringValues,
   "projectile-motion": projectileValues,
+  "uniform-acceleration": motionValues,
 };

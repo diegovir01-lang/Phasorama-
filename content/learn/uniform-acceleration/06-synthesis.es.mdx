@@ -1,0 +1,72 @@
+{/* Movimiento uniformemente acelerado, lección 6: síntesis y evaluación final (español). */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- La **aceleración** es el ritmo al que cambia la velocidad. Una aceleración constante cambia la velocidad en $a$ cada segundo: $v = v_0 + a t$, una recta en el tiempo cuya pendiente es $a$.
+- El signo de $a$ es la dirección en que cambia la velocidad. Un cuerpo acelera cuando $v$ y $a$ tienen el mismo signo y frena cuando son distintos.
+- La distancia recorrida es el **área bajo $v(t)$**: un trapecio, $x - x_0 = \tfrac{v_0 + v}{2}\, t$, de donde sale $x = x_0 + v_0 t + \tfrac12 a t^2$, una parábola cuya pendiente es la velocidad.
+- Sin el tiempo, $v^2 = v_0^2 + 2a(x - x_0)$.
+- Al frenar desde $v_0$, un cuerpo se detiene en $v_0^2/2|a|$; un tiempo de reacción agrega $v_0 t_r$. La primera parte crece con el cuadrado de la rapidez.
+- Un cuerpo al que nada sostiene en reposo da la vuelta, y su regreso repite su ida.
+- Dos cuerpos se encuentran donde $x_{\mathrm A}(t) = x_{\mathrm B}(t)$, y están más separados cuando sus velocidades son iguales.
+- Sin aire todo cuerpo cae con $g = 9{,}81$ m/s². Con $x$ medida hacia arriba, $a = -g$ en cada instante, también en lo más alto.
+
+</Summary>
+
+<KeyEquations>
+
+La velocidad y la posición con aceleración constante:
+
+$$
+\begin{gathered}
+v = v_0 + a\, t , \\[4pt]
+x = x_0 + v_0\, t + \tfrac12\, a\, t^2 .
+\end{gathered}
+$$
+
+El área bajo $v(t)$, y la fórmula sin el tiempo:
+
+$$
+\begin{gathered}
+x - x_0 = \frac{v_0 + v}{2}\; t , \\[4pt]
+v^2 = v_0^2 + 2a\,(x - x_0) .
+\end{gathered}
+$$
+
+La detención, con un tiempo de reacción $t_r$:
+
+$$
+d = v_0\, t_r + \frac{v_0^2}{2\,|a|}
+$$
+
+La caída libre, con $x$ medida hacia arriba:
+
+$$
+\begin{gathered}
+x = x_0 + v_0\, t - \tfrac12\, g\, t^2 , \\[4pt]
+t = \sqrt{\frac{2h}{g}} , \qquad H = \frac{v_0^2}{2g} .
+\end{gathered}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Leer una aceleración negativa como frenado.** $a < 0$ significa que la velocidad cambia hacia valores negativos; un cuerpo que se mueve hacia $x$ menores con $a < 0$ va cada vez más rápido.
+- **Pensar que la aceleración es cero cuando el cuerpo está en reposo.** En lo más alto de un lanzamiento $v = 0$ pero $a = -g$; por eso el cuerpo da la vuelta.
+- **Escribir $x = v t$ cuando la velocidad cambia.** Usa el área bajo $v(t)$: $x - x_0 = v_0 t + \tfrac12 a t^2$, o la velocidad media $(v_0 + v)/2$ por el tiempo.
+- **Olvidar el ½ o el 2.** $\tfrac12 a t^2$ es un triángulo, la mitad de un rectángulo; en $v^2 = v_0^2 + 2a(x - x_0)$ el 2 hace falta.
+- **Esperar que el doble de rapidez necesite el doble de distancia de frenado.** Necesita cuatro veces más: $v_0^2/2|a|$.
+- **Confundir rapideces iguales con encontrarse.** Cuando un auto que parte del reposo alcanza la rapidez del camión que va adelante, el camión lleva la mayor ventaja; se encuentran después.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>

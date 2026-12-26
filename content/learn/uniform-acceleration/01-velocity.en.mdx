@@ -1,0 +1,79 @@
+{/* Uniformly accelerated motion, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Faster by the same amount every second">
+
+A car waits at a traffic light. When the light turns green it pulls away, and a passenger reads the speedometer once a second: 0, 2, 4, 6, 8 m/s. The speed is not steady, but the way it changes is: it grows by 2 m/s in every second. Motion along a straight line whose velocity changes by the same amount in every equal interval of time is **uniformly accelerated**, and that amount per second is its acceleration.
+
+<Definition term="Acceleration">
+
+The **acceleration** of a body moving along a line is the rate at which its velocity changes, $a = \Delta v / \Delta t$, in meters per second per second, m/s². We measure the position $x$ along the line, in meters, from a chosen origin; the velocity $v$ is positive when the body moves toward larger $x$ and negative when it moves toward smaller $x$. A constant acceleration $a$ changes the velocity by $a$ in every second.
+
+</Definition>
+
+The sign of $a$ says which way the velocity changes, not whether the body speeds up. A car moving toward larger $x$ that brakes has $v > 0$ and $a < 0$; one moving toward smaller $x$ that brakes has $v < 0$ and $a > 0$. A body speeds up when $v$ and $a$ have the same sign, and slows down when their signs differ.
+
+<KnowledgeCheck id="accel-sign-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The velocity is a straight line in time">
+
+A body that starts with velocity $v_0$ and gains $a$ every second has gained $a t$ after $t$ seconds:
+
+$$
+v = v_0 + a\, t
+$$
+
+Drawn against time, the velocity is a straight line. It starts at $v_0$ when $t = 0$, and its slope, the rise in $v$ for each second, is the acceleration: steep for a hard acceleration, flat when $a = 0$, sloping down when $a < 0$.
+
+<WorkedExample title="Speeding up from 10 m/s">
+
+A car moving at $v_0 = 10$ m/s speeds up at $a = 1.5$ m/s².
+
+1. Every second it gains 1.5 m/s: after 4 s it moves at $10 + 1.5 \times 4 =$ <Value of="movingV4" /> m/s.
+2. After 8 s it moves at $10 + 1.5 \times 8 =$ <Value of="movingV" /> m/s.
+3. On a graph of $v$ against $t$ these points lie on one line, which starts at 10 m/s and rises 1.5 m/s for every second.
+
+</WorkedExample>
+
+<KnowledgeCheck id="accel-velocity-check" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The simulation draws three graphs against the time $t$, in seconds. At the top is the position $x$, in meters, of a mover called A, in blue; beside it, at the right, a strip stands for the road, upright at the same scale as the $x$ axis, with A's dot on it. Hollow dots mark where A was at equal time steps, on the curve and on the road. A black line touches the curve at the present moment: its slope is the velocity, which it prints. In the middle is the velocity $v$, in m/s, with the area under it shaded, and at the bottom the acceleration $a$, in m/s². A dotted line marks the present moment in all three. The counter beside the play button reads the time $t$ in seconds.
+
+<Simulation preset="start" />
+
+In <Preset name="start" />, A starts at $x_0 = 0$ m with $v_0 = 0$ m/s and $a = 2$ m/s², for up to $t_{\max} = 10$ s. After 10 s it moves at <Value of="startV" /> m/s and is <Value of="startX" /> m from the start.
+
+<Figure id="accel-strobe" caption="The car that pulls away from rest at 2 m/s², every second for 5 s. It covers 1 m in the first second, 3 m in the second, then 5, 7 and 9 m: each second 2 m more than the one before." />
+
+The dots on the road spread out. In the first second A covers <Value of="startGap1" /> m, in the second <Value of="startGap2" /> m, then <Value of="startGap3" /> m and <Value of="startGap4" /> m: the odd numbers, each <Value of="startGapStep" /> m more than the one before. Each second A starts faster than it started the last, so it covers more ground. Lesson 2 shows why the steps come out as exactly 1, 3, 5, 7.
+
+<KnowledgeCheck id="accel-gaps-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Slowing down, stopping and turning back">
+
+A ball rolled up a ramp at 6 m/s slows down by 2 m/s every second: $v = 6 - 2t$. After <Value of="rampTurnTime" /> s its velocity is zero, and for an instant the ball is at rest. But the ramp keeps pulling it down, so its velocity keeps changing at the same rate, now to negative values: the ball rolls back down, faster and faster. On the velocity graph the line simply carries on through zero.
+
+<Figure id="accel-velocity" caption="Four velocities against time, each labelled with its formula. From rest at 2 m/s², 2t, and from 10 m/s at 1.5 m/s², 10 + 1.5t, both speeding up. The ball on the ramp, 6 − 2t, crosses zero at 3 s and turns back. A braking car, 20 − 5t, stops at 4 s and stays at rest." />
+
+A braking car is different. Its brakes can slow it down but cannot push it backward, so once it is at rest it stays at rest, with $v = 0$ and $a = 0$. The simulation has a switch for each case: with $v = 0 \Rightarrow a = 0$ on, a mover that comes to rest stays there, like the car; with it off, it turns back, like the ball.
+
+<KnowledgeCheck id="accel-rest-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- The acceleration is the rate at which the velocity changes, $a = \Delta v / \Delta t$, in m/s²; with constant acceleration the velocity changes by $a$ every second.
+- $v = v_0 + a t$: against time the velocity is a straight line whose slope is $a$.
+- The sign of $a$ is the direction in which the velocity changes. A body speeds up when $v$ and $a$ have the same sign and slows down when they differ.
+- From rest, the distances in successive seconds grow as 1, 3, 5, 7, …
+- A body can be at rest for an instant while its acceleration is not zero: then it turns back.
+
+</Summary>

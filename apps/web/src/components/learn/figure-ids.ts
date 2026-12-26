@@ -162,4 +162,12 @@ export const FIGURE_IDS = [
   "projectile-linear",
   "projectile-steps",
   "projectile-ranges",
+  // Uniformly accelerated motion
+  "accel-strobe",
+  "accel-velocity",
+  "accel-area",
+  "accel-tangent",
+  "accel-stopping",
+  "accel-chase",
+  "accel-throw",
 ] as const;

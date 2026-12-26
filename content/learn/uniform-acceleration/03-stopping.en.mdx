@@ -1,0 +1,74 @@
+{/* Uniformly accelerated motion, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Braking distance">
+
+A car moving at $v_0$ brakes with an acceleration of size $|a|$ against its motion. It loses $|a|$ every second, so it stops after $v_0/|a|$; setting $v = 0$ in $v^2 = v_0^2 + 2a(x - x_0)$ gives how far it slides. Both are the triangle under $v(t)$:
+
+$$
+t = \frac{v_0}{|a|} , \qquad x - x_0 = \frac{v_0^2}{2\,|a|}
+$$
+
+The braking distance grows as the square of the speed: twice as fast, four times as far. A car at 100 km/h needs four times the road that it needs at 50 km/h, with the same brakes.
+
+<Simulation preset="brake" />
+
+In <Preset name="brake" />, A starts at $x_0 = 0$ m with $v_0 = 20$ m/s and $a = -5$ m/s², staying at rest once it stops, for up to $t_{\max} = 6$ s. It stops after <Value of="brakeTime" /> s, <Value of="brakeX" /> m on, and stays there: from then on its velocity and its acceleration are zero, and its position curve is flat.
+
+<KnowledgeCheck id="accel-brake-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Reaction time">
+
+A driver does not brake the moment a danger appears. It takes a reaction time $t_r$, about a second, to see, decide and move the foot, and during it the car keeps its speed and covers $v_0 t_r$. The whole stopping distance is that plus the braking distance:
+
+$$
+d = v_0\, t_r + \frac{v_0^2}{2\,|a|}
+$$
+
+<Simulation preset="reaction" />
+
+In <Preset name="reaction" />, A starts at $x_0 = 0$ m with $v_0 = 25$ m/s and $a = -5$ m/s² from $t_r = 1$ s on, staying at rest once it stops, for up to $t_{\max} = 8$ s. It covers <Value of="reactionThinking" /> m before the brakes act and <Value of="reactionBraking" /> m braking, <Value of="reactionX" /> m in all, and stops at <Value of="reactionTime" /> s.
+
+<Figure id="accel-stopping" caption="Stopping distances from 10 to 30 m/s with a reaction time of 1 s and braking at 5 m/s². The distance during the reaction (gray) grows in proportion to the speed; the braking distance (blue) grows as its square, and soon dominates." />
+
+<KnowledgeCheck id="accel-reaction-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Turning back">
+
+Not everything that comes to rest stays at rest. A ball rolled up a ramp slows down just as a braking car does, and reaches its highest point after $v_0/|a|$, at $v_0^2/2|a|$ from the bottom. There nothing holds it, so it rolls back, and its way down replays its way up backward: it takes as long and passes every point at the same speed. In the simulation, switching $v = 0 \Rightarrow a = 0$ off lets a mover turn back.
+
+<Simulation preset="ramp" />
+
+In <Preset name="ramp" />, A starts at $x_0 = 0$ m with $v_0 = 6$ m/s and $a = -2$ m/s², turning back when it comes to rest, for up to $t_{\max} = 8$ s. It turns after <Value of="rampTurnTime" /> s, <Value of="rampTurnX" /> m up the ramp, and is back at the bottom at <Value of="rampBackTime" /> s, moving at <Value of="rampBackV" /> m/s. The run ends there, as every run does when a mover comes back to $x = 0$.
+
+<KnowledgeCheck id="accel-ramp-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Catching up">
+
+Two bodies on the same road meet when they are at the same place at the same time, $x_{\mathrm A}(t) = x_{\mathrm B}(t)$. A car waits at a light as a truck passes it at a steady 24 m/s, and at that moment the car sets off at 3 m/s². Measuring $x$ from the light, the car is at $\tfrac12 \times 3\, t^2$ and the truck at $24\, t$. They are together at $t = 0$, and again when $1.5\, t = 24$.
+
+<Simulation preset="chase" />
+
+In <Preset name="chase" />, A starts at $x_0 = 0$ m with $v_0 = 0$ m/s and $a = 3$ m/s²; B starts at $x_{\mathrm B}(0) = 0$ m with $v_{\mathrm B}(0) = 24$ m/s and $a_{\mathrm B} = 0$ m/s², for up to $t_{\max} = 20$ s. They meet at <Value of="chaseMeet" /> s, <Value of="chaseMeetX" /> m from the light, when the car is moving at <Value of="chaseMeetV" /> m/s, twice the truck's speed.
+
+Until then the truck leads. The gap grows while the truck is the faster and shrinks once the car is, so it is widest when their velocities are equal: at <Value of="chaseEqual" /> s, when the truck leads by <Value of="chaseGap" /> m. On the position graph that is where the two curves are farthest apart and parallel.
+
+<Figure id="accel-chase" caption="The car from rest at 3 m/s² (blue) and the truck at 24 m/s (orange). The truck leads by the most, 96 m, at 8 s, when both move at 24 m/s; the car catches it at 16 s, 384 m from the light." />
+
+<KnowledgeCheck id="accel-chase-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Braking from $v_0$ at $|a|$, a body stops after $v_0/|a|$, in $v_0^2/2|a|$: twice the speed, four times the distance.
+- With a reaction time, the stopping distance is $v_0 t_r + v_0^2/2|a|$; the first part grows with the speed, the second with its square.
+- A body that nothing holds at rest turns back, and its way down replays its way up.
+- Two bodies meet where $x_{\mathrm A}(t) = x_{\mathrm B}(t)$, and are farthest apart, or closest, when their velocities are equal.
+
+</Summary>

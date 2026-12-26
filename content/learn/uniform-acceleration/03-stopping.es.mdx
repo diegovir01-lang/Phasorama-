@@ -1,0 +1,74 @@
+{/* Movimiento uniformemente acelerado, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="La distancia de frenado">
+
+Un auto que va a $v_0$ frena con una aceleración de tamaño $|a|$ en contra de su movimiento. Pierde $|a|$ cada segundo, así que se detiene después de $v_0/|a|$; poner $v = 0$ en $v^2 = v_0^2 + 2a(x - x_0)$ da cuánto se desliza. Las dos cosas son el triángulo bajo $v(t)$:
+
+$$
+t = \frac{v_0}{|a|} , \qquad x - x_0 = \frac{v_0^2}{2\,|a|}
+$$
+
+La distancia de frenado crece con el cuadrado de la rapidez: el doble de rápido, cuatro veces más lejos. Un auto a 100 km/h necesita cuatro veces el camino que necesita a 50 km/h, con los mismos frenos.
+
+<Simulation preset="brake" />
+
+En <Preset name="brake" />, A parte de $x_0 = 0$ m con $v_0 = 20$ m/s y $a = -5$ m/s², y se queda en reposo al detenerse, durante como máximo $t_{\max} = 6$ s. Se detiene después de <Value of="brakeTime" /> s, <Value of="brakeX" /> m más adelante, y se queda ahí: desde entonces su velocidad y su aceleración son cero, y su curva de posición es plana.
+
+<KnowledgeCheck id="accel-brake-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El tiempo de reacción">
+
+Un conductor no frena en el instante en que aparece un peligro. Tarda un tiempo de reacción $t_r$, cerca de un segundo, en ver, decidir y mover el pie, y durante él el auto conserva su rapidez y recorre $v_0 t_r$. La distancia total de detención es eso más la distancia de frenado:
+
+$$
+d = v_0\, t_r + \frac{v_0^2}{2\,|a|}
+$$
+
+<Simulation preset="reaction" />
+
+En <Preset name="reaction" />, A parte de $x_0 = 0$ m con $v_0 = 25$ m/s y $a = -5$ m/s² desde $t_r = 1$ s, y se queda en reposo al detenerse, durante como máximo $t_{\max} = 8$ s. Recorre <Value of="reactionThinking" /> m antes de que actúen los frenos y <Value of="reactionBraking" /> m frenando, <Value of="reactionX" /> m en total, y se detiene a los <Value of="reactionTime" /> s.
+
+<Figure id="accel-stopping" caption="Distancias de detención de 10 a 30 m/s con un tiempo de reacción de 1 s y un frenado de 5 m/s². La distancia durante la reacción (gris) crece en proporción a la rapidez; la distancia de frenado (azul) crece con su cuadrado, y pronto domina." />
+
+<KnowledgeCheck id="accel-reaction-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Dar la vuelta">
+
+No todo lo que llega al reposo se queda en reposo. Una bola lanzada rampa arriba frena igual que un auto, y llega a su punto más alto después de $v_0/|a|$, a $v_0^2/2|a|$ del pie de la rampa. Ahí nada la sostiene, así que vuelve a bajar, y su bajada repite su subida al revés: tarda lo mismo y pasa por cada punto a la misma rapidez. En la simulación, desactivar $v = 0 \Rightarrow a = 0$ deja que un móvil dé la vuelta.
+
+<Simulation preset="ramp" />
+
+En <Preset name="ramp" />, A parte de $x_0 = 0$ m con $v_0 = 6$ m/s y $a = -2$ m/s², y da la vuelta al llegar al reposo, durante como máximo $t_{\max} = 8$ s. Da la vuelta después de <Value of="rampTurnTime" /> s, <Value of="rampTurnX" /> m rampa arriba, y vuelve al pie de la rampa a los <Value of="rampBackTime" /> s, a <Value of="rampBackV" /> m/s. La corrida termina ahí, como toda corrida en que un móvil vuelve a $x = 0$.
+
+<KnowledgeCheck id="accel-ramp-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Alcanzar">
+
+Dos cuerpos en el mismo camino se encuentran cuando están en el mismo lugar al mismo tiempo, $x_{\mathrm A}(t) = x_{\mathrm B}(t)$. Un auto espera en un semáforo cuando un camión lo rebasa a 24 m/s constantes, y en ese instante el auto arranca a 3 m/s². Midiendo $x$ desde el semáforo, el auto está en $\tfrac12 \times 3\, t^2$ y el camión en $24\, t$. Están juntos en $t = 0$, y otra vez cuando $1{,}5\, t = 24$.
+
+<Simulation preset="chase" />
+
+En <Preset name="chase" />, A parte de $x_0 = 0$ m con $v_0 = 0$ m/s y $a = 3$ m/s²; B parte de $x_{\mathrm B}(0) = 0$ m con $v_{\mathrm B}(0) = 24$ m/s y $a_{\mathrm B} = 0$ m/s², durante como máximo $t_{\max} = 20$ s. Se encuentran a los <Value of="chaseMeet" /> s, a <Value of="chaseMeetX" /> m del semáforo, cuando el auto va a <Value of="chaseMeetV" /> m/s, el doble que el camión.
+
+Hasta entonces el camión va adelante. La distancia entre ellos crece mientras el camión es el más rápido y se reduce cuando lo es el auto, así que es máxima cuando sus velocidades son iguales: a los <Value of="chaseEqual" /> s, cuando el camión lleva <Value of="chaseGap" /> m de ventaja. En la gráfica de posición es donde las dos curvas están más separadas y son paralelas.
+
+<Figure id="accel-chase" caption="El auto desde el reposo a 3 m/s² (azul) y el camión a 24 m/s (naranja). El camión lleva la mayor ventaja, 96 m, a los 8 s, cuando los dos van a 24 m/s; el auto lo alcanza a los 16 s, a 384 m del semáforo." />
+
+<KnowledgeCheck id="accel-chase-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Al frenar desde $v_0$ a $|a|$, un cuerpo se detiene después de $v_0/|a|$, en $v_0^2/2|a|$: el doble de rapidez, cuatro veces la distancia.
+- Con un tiempo de reacción, la distancia de detención es $v_0 t_r + v_0^2/2|a|$; la primera parte crece con la rapidez, la segunda con su cuadrado.
+- Un cuerpo al que nada sostiene en reposo da la vuelta, y su bajada repite su subida.
+- Dos cuerpos se encuentran donde $x_{\mathrm A}(t) = x_{\mathrm B}(t)$, y están más separados, o más cerca, cuando sus velocidades son iguales.
+
+</Summary>

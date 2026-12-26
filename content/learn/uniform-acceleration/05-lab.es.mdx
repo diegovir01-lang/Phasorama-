@@ -1,0 +1,115 @@
+{/* Movimiento uniformemente acelerado, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Lo que estás viendo">
+
+El panel de arriba muestra la posición $x$, en metros, contra el tiempo $t$, en segundos: el móvil A en azul y, cuando está activado, el móvil B en naranja. A la derecha, una franja representa el camino, vertical y a la misma escala que el eje $x$, con el punto de cada móvil sobre ella. Puntos huecos marcan dónde estaba cada móvil a intervalos de tiempo iguales, sobre su curva y sobre el camino, cada segundo en una corrida larga y más seguido en una corta. Una línea negra toca la curva de A en el instante presente; su pendiente es la velocidad de A, que imprime. El panel de en medio muestra las velocidades $v$, en m/s, con el área bajo la de A sombreada y leída como $x - x_0$, y el de abajo las aceleraciones $a$, en m/s².
+
+Los controles fijan la posición inicial $x_0$ de A, su velocidad inicial $v_0$ y su aceleración $a$, y un tiempo de reacción $t_r$ durante el cual A conserva su velocidad inicial antes de acelerar; si un móvil que llega al reposo se queda en reposo ($v = 0 \Rightarrow a = 0$) o da la vuelta; si B está en el camino, con su propia posición inicial, velocidad inicial y aceleración; y la duración máxima de la corrida, $t_{\max}$. Una corrida también termina cuando un móvil vuelve a $x = 0$. La ecuación sobre los controles muestra cómo entra cada uno. El contador junto al botón de reproducir marca el tiempo $t$ en segundos.
+
+Bajo los controles, la tabla de **resultados** lee el último instante de la corrida: la posición y la velocidad de A junto a las fórmulas de las lecciones 1 y 2, su velocidad media y $v^2$ junto a $(v_0 + v)/2$ y $v_0^2 + 2a(x - x_0)$ mientras la aceleración se ha mantenido todo el tiempo, dónde se detiene o da la vuelta A junto a $v_0^2/2|a|$, y, con B activado, cuándo se encuentran los dos y cuándo sus velocidades son iguales.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre al responder; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Los números impares" preset="start">
+
+A parte de $x_0 = 0$ m con $v_0 = 0$ m/s y $a = 2$ m/s², durante como máximo $t_{\max} = 10$ s. En 10 s recorre <Value of="startX" /> m. Después duplicarás la aceleración. Predice primero.
+
+<KnowledgeCheck id="lab-accel-double" />
+
+<Reveal after="lab-accel-double">
+
+- **Observa.** Los puntos sobre el camino están separados <Value of="startGap1" />, <Value of="startGap2" />, <Value of="startGap3" /> y <Value of="startGap4" /> m en los primeros cuatro segundos, y al final el área sombreada bajo $v(t)$ marca los mismos <Value of="startX" /> m que la posición.
+- **Después.** Pon $a$ en 4 m/s²: A recorre <Value of="labDoubleX" /> m en los 10 s, con separaciones de <Value of="labDoubleGap1" />, <Value of="labDoubleGap2" />, <Value of="labDoubleGap3" /> y <Value of="labDoubleGap4" /> m.
+- **Explica.** Desde el reposo $x - x_0 = \tfrac12 a t^2$: a tiempo fijo la distancia es proporcional a $a$, y cada separación se duplica. Duplicar el tiempo, en cambio, la habría cuadruplicado.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="El triángulo bajo v(t)" preset="moving">
+
+A parte de $x_0 = 0$ m con $v_0 = 10$ m/s y $a = 1{,}5$ m/s², durante como máximo $t_{\max} = 8$ s. Recorre <Value of="movingX" /> m. Después lo harás partir del reposo. Predice primero.
+
+<KnowledgeCheck id="lab-accel-triangle" />
+
+<Reveal after="lab-accel-triangle">
+
+- **Observa.** El área sombreada es un trapecio de <Value of="movingX" /> m: un rectángulo de <Value of="movingRect" /> m bajo la velocidad inicial y un triángulo de <Value of="movingTriangle" /> m encima.
+- **Después.** Pon $v_0$ en 0 m/s: A recorre <Value of="labTriangleX" /> m y termina a <Value of="labTriangleV" /> m/s; el área bajo $v(t)$ es ahora solo el triángulo.
+- **Explica.** $v_0 t$ es la parte de la velocidad inicial y $\tfrac12 a t^2$ la de la aceleración, y las dos simplemente se suman: la aceleración agrega la misma distancia sea lo que sea que el cuerpo ya estuviera haciendo.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="La mitad de la rapidez" preset="brake">
+
+A parte de $x_0 = 0$ m con $v_0 = 20$ m/s y $a = -5$ m/s², y se queda en reposo al detenerse, durante como máximo $t_{\max} = 6$ s. Se detiene <Value of="brakeX" /> m más adelante. Después reducirás la rapidez a la mitad. Predice primero.
+
+<KnowledgeCheck id="lab-accel-half" />
+
+<Reveal after="lab-accel-half">
+
+- **Observa.** A se detiene después de <Value of="brakeTime" /> s; la tabla da $v_0^2/2|a|$ junto al lugar donde se detiene, y la curva de posición es plana desde entonces.
+- **Después.** Pon $v_0$ en 10 m/s: A se detiene después de <Value of="labHalfTime" /> s, solo <Value of="labHalfX" /> m más adelante.
+- **Explica.** La mitad de la rapidez tarda la mitad del tiempo en perderse al mismo ritmo, y recorre ese tiempo a la mitad de la rapidez media: la cuarta parte de la distancia, $v_0^2/2|a|$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Una reacción más lenta" preset="reaction">
+
+A parte de $x_0 = 0$ m con $v_0 = 25$ m/s y $a = -5$ m/s² desde $t_r = 1$ s, y se queda en reposo al detenerse, durante como máximo $t_{\max} = 8$ s. Se detiene <Value of="reactionX" /> m más adelante. Después duplicarás el tiempo de reacción. Predice primero.
+
+<KnowledgeCheck id="lab-accel-reaction" />
+
+<Reveal after="lab-accel-reaction">
+
+- **Observa.** Durante el primer segundo la recta de la velocidad es plana en 25 m/s y la aceleración es cero; luego la recta baja hasta cero a los <Value of="reactionTime" /> s.
+- **Después.** Pon $t_r$ en 2 s: A se detiene <Value of="labReactionX" /> m más adelante, a los <Value of="labReactionTime" /> s.
+- **Explica.** El segundo extra a toda velocidad agrega $25 \times 1 = 25$ m; el frenado que sigue es el mismo de antes. A velocidades de carretera un segundo de distracción cuesta tanto camino como buena parte del frenado.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Lanzada hacia arriba o hacia abajo" preset="drop">
+
+A parte de $x_0 = 45$ m con $v_0 = 0$ m/s y $a = -9{,}81$ m/s², durante como máximo $t_{\max} = 5$ s. Llega al suelo a <Value of="dropV" /> m/s. Después la lanzarás hacia arriba a 10 m/s, y hacia abajo a 10 m/s. Predice primero.
+
+<KnowledgeCheck id="lab-accel-updown" />
+
+<Reveal after="lab-accel-updown">
+
+- **Observa.** Soltada desde el reposo, A llega al suelo después de <Value of="dropTime" /> s.
+- **Después.** Pon $v_0$ en 10 m/s: A sube, da la vuelta y llega al suelo después de <Value of="labUpTime" /> s a <Value of="labUpV" /> m/s. Pon $v_0$ en −10 m/s: llega después de <Value of="labDownTime" /> s, a los mismos <Value of="labDownV" /> m/s.
+- **Explica.** $v^2 = v_0^2 + 2g h$ tiene $v_0^2$, el mismo para los dos lanzamientos. La bola lanzada hacia arriba vuelve a pasar por 45 m a 10 m/s hacia abajo, y desde ahí cae exactamente como la lanzada hacia abajo.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Un camión más lento" preset="chase">
+
+A parte de $x_0 = 0$ m con $v_0 = 0$ m/s y $a = 3$ m/s²; B parte de $x_{\mathrm B}(0) = 0$ m con $v_{\mathrm B}(0) = 24$ m/s y $a_{\mathrm B} = 0$ m/s², durante como máximo $t_{\max} = 20$ s. Se encuentran a los <Value of="chaseMeet" /> s. Después reducirás la rapidez de B a la mitad. Predice primero.
+
+<KnowledgeCheck id="lab-accel-chase" />
+
+<Reveal after="lab-accel-chase">
+
+- **Observa.** Las curvas se cruzan a los <Value of="chaseMeet" /> s y <Value of="chaseMeetX" /> m; las rectas de la velocidad se cruzan a los <Value of="chaseEqual" /> s, cuando B lleva la mayor ventaja, <Value of="chaseGap" /> m.
+- **Después.** Pon $v_{\mathrm B}(0)$ en 12 m/s: se encuentran a los <Value of="labChaseMeet" /> s, a <Value of="labChaseMeetX" /> m, y B lleva la mayor ventaja a los <Value of="labChaseEqual" /> s, de <Value of="labChaseGap" /> m.
+- **Explica.** $\tfrac12 a t^2 = v_{\mathrm B}(0)\, t$ da $t = 2 v_{\mathrm B}(0)/a$: el tiempo del encuentro es proporcional a la rapidez de B, y la mayor ventaja, $v_{\mathrm B}(0)^2/2a$, a su cuadrado.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

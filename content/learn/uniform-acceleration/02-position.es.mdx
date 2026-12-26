@@ -1,0 +1,88 @@
+{/* Movimiento uniformemente acelerado, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="La distancia es el área bajo v(t)">
+
+A velocidad constante $v$, un cuerpo recorre $v t$ en un tiempo $t$. En una gráfica de velocidad contra tiempo ese producto es el área de un rectángulo de altura $v$ y ancho $t$. Cuando la velocidad cambia, corta el tiempo en rebanadas cortas: en cada una la velocidad casi no cambia, así que la distancia recorrida es casi un rectángulo delgado, y sumar las rebanadas da el área bajo la gráfica. Cuanto más delgadas, mejor la suma, y en el límite es exacta: la distancia recorrida es el área bajo $v(t)$.
+
+Con aceleración constante $v(t)$ es una recta, y el área bajo ella de 0 a $t$ es un trapecio cuyos lados paralelos son $v_0$ y $v$:
+
+$$
+x - x_0 = \frac{v_0 + v}{2}\; t
+$$
+
+Así que la velocidad media es el promedio de la primera y la última, $(v_0 + v)/2$. Eso vale porque la velocidad crece de manera uniforme; para cualquier otro movimiento la velocidad media es la distancia dividida entre el tiempo, dé lo que dé.
+
+<Figure id="accel-area" caption="La velocidad del auto que acelera desde 10 m/s a 1,5 m/s² durante 8 s. El área bajo ella, 128 m, es un rectángulo de 10 × 8 = 80 m, la distancia a la rapidez inicial, y un triángulo de ½ × 8 × 12 = 48 m, lo que agrega la aceleración." />
+
+<KnowledgeCheck id="accel-area-check" />
+
+</ConceptSection>
+
+<ConceptSection title="La posición en función del tiempo">
+
+Poner $v = v_0 + a t$ en el trapecio da la posición en cualquier instante:
+
+$$
+x = x_0 + v_0\, t + \tfrac12\, a\, t^2
+$$
+
+Sus dos términos son las dos piezas del área: el rectángulo $v_0 t$, donde estaría el cuerpo a su velocidad inicial, y el triángulo $\tfrac12 a t^2$, lo que agrega la aceleración. Desde el reposo solo queda el triángulo, $x - x_0 = \tfrac12 a t^2$: el doble de tiempo, cuatro veces la distancia.
+
+<Simulation preset="moving" />
+
+En <Preset name="moving" />, A parte de $x_0 = 0$ m con $v_0 = 10$ m/s y $a = 1{,}5$ m/s², durante como máximo $t_{\max} = 8$ s. Después de 8 s va a <Value of="movingV" /> m/s y está a <Value of="movingX" /> m del inicio, a un promedio de <Value of="movingAverage" /> m/s; la etiqueta del panel de la velocidad marca el área sombreada, los mismos <Value of="movingX" /> m.
+
+De ahí vienen también los números impares de la lección 1. Desde el reposo a 2 m/s², $x = t^2$: después de 1, 2, 3 y 4 s el auto está a <Value of="startX1" />, <Value of="startX2" />, <Value of="startX3" /> y <Value of="startX4" /> m del inicio. Las diferencias entre cuadrados sucesivos son los números impares, $(n + 1)^2 - n^2 = 2n + 1$.
+
+<WorkedExample title="¿Dónde está después de 4 s?">
+
+Un auto a $v_0 = 10$ m/s acelera a $a = 1{,}5$ m/s².
+
+1. El rectángulo: a su rapidez inicial recorrería $10 \times 4 = 40$ m.
+2. El triángulo: la aceleración agrega $\tfrac12 \times 1{,}5 \times 4^2 = 12$ m.
+3. Así que $x - x_0 = 52$ m, y su velocidad es <Value of="movingV4" /> m/s; el trapecio coincide, $\tfrac{10 + 16}{2} \times 4 = 52$ m.
+
+</WorkedExample>
+
+</ConceptSection>
+
+<ConceptSection title="La pendiente de x(t) es la velocidad">
+
+Dibujada contra el tiempo, $x = x_0 + v_0 t + \tfrac12 a t^2$ es una parábola, que se curva hacia arriba cuando $a > 0$ y hacia abajo cuando $a < 0$. Su pendiente en un instante, la pendiente de la recta que la toca ahí, es la velocidad en ese instante: empinada donde el cuerpo va rápido, plana donde está en reposo, hacia abajo donde se mueve hacia $x$ menores. Eso es lo que significa la velocidad, $v = dx/dt$; derivar $x(t)$ devuelve $v_0 + a t$.
+
+<Figure id="accel-tangent" caption="La posición del auto que arranca desde el reposo a 2 m/s², con las rectas que la tocan a los 2, 5 y 8 s. Sus pendientes, 4, 10 y 16 m/s, son la velocidad del auto en esos instantes." />
+
+<KnowledgeCheck id="accel-slope-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Una fórmula sin el tiempo">
+
+Muchas preguntas involucran rapideces y distancias pero no el tiempo: qué tan larga debe ser una pista, cuánto se desliza un auto. Despejar $t = (v - v_0)/a$ de la velocidad y ponerlo en el trapecio, $x - x_0 = \tfrac{v_0 + v}{2} \cdot \tfrac{v - v_0}{a}$, da:
+
+$$
+v^2 = v_0^2 + 2a\,(x - x_0)
+$$
+
+<WorkedExample title="Una pista">
+
+Un avión parte del reposo, acelera a $a = 2$ m/s² y necesita 80 m/s para despegar.
+
+1. No se pregunta el tiempo, así que usa $v^2 = v_0^2 + 2a(x - x_0)$ con $v_0 = 0$.
+2. $x - x_0 = v^2 / 2a = 6400 / 4 =$ <Value of="runwayLength" /> m de pista.
+3. Tarda $v/a =$ <Value of="runwayTime" /> s; $x = \tfrac12 a t^2 = 1600$ m coincide.
+
+</WorkedExample>
+
+<KnowledgeCheck id="accel-timeless-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- La distancia recorrida es el área bajo $v(t)$. Con aceleración constante es un trapecio: $x - x_0 = \tfrac{v_0 + v}{2}\, t$.
+- $x = x_0 + v_0 t + \tfrac12 a t^2$: el rectángulo $v_0 t$ más el triángulo $\tfrac12 a t^2$. Desde el reposo, el doble de tiempo es cuatro veces la distancia.
+- Contra el tiempo, $x$ es una parábola cuya pendiente en cada instante es la velocidad.
+- Sin el tiempo: $v^2 = v_0^2 + 2a(x - x_0)$.
+
+</Summary>

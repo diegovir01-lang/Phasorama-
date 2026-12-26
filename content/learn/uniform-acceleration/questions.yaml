@@ -1,0 +1,1055 @@
+# Uniformly accelerated motion: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The speeds, accelerations and times a question chooses are inputs, not results.
+
+# --- Lesson 1: velocity that changes steadily -------------------------------------------------------------
+
+- id: accel-sign-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A car moves toward smaller $x$, so its velocity is negative, and it is braking. What is the sign of its
+      acceleration?
+    es: >-
+      Un auto se mueve hacia $x$ menores, así que su velocidad es negativa, y está frenando. ¿Qué signo tiene su
+      aceleración?
+  options:
+    - text:
+        en: Positive
+        es: Positiva
+      correct: true
+      feedback:
+        en: >-
+          Right. Its velocity is, say, −20 m/s and rising toward 0: it changes toward positive values, so $a > 0$. It
+          slows down because $a$ and $v$ have opposite signs.
+        es: >-
+          Correcto. Su velocidad es, digamos, −20 m/s y sube hacia 0: cambia hacia valores positivos, así que $a > 0$.
+          Frena porque $a$ y $v$ tienen signos opuestos.
+    - text:
+        en: Negative
+        es: Negativa
+      feedback:
+        en: >-
+          A negative acceleration would make the velocity more negative, so the car would go faster toward smaller
+          $x$. Braking brings −20 m/s up toward 0: a change in the positive direction.
+        es: >-
+          Una aceleración negativa haría la velocidad más negativa, así que el auto iría más rápido hacia $x$ menores.
+          Frenar lleva −20 m/s hacia 0: un cambio en la dirección positiva.
+    - text:
+        en: Zero, because it is slowing down
+        es: Cero, porque está frenando
+      feedback:
+        en: >-
+          Zero acceleration means a velocity that does not change. Braking changes the velocity, so the acceleration
+          is not zero; its sign is the direction of the change.
+        es: >-
+          Una aceleración cero significa una velocidad que no cambia. Frenar cambia la velocidad, así que la aceleración
+          no es cero; su signo es la dirección del cambio.
+
+- id: accel-velocity-check
+  kind: problem
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      A cyclist moving at $v_0 = 4$ m/s speeds up at $a = 2.5$ m/s². How fast does she move after 6 s, in m/s?
+    es: >-
+      Una ciclista que va a $v_0 = 4$ m/s acelera a $a = 2{,}5$ m/s². ¿Qué tan rápido va después de 6 s, en m/s?
+  answer: velocityCheck
+  correct:
+    en: Right. $v = v_0 + a t = 4 + 2.5 \times 6 =$ {{velocityCheck}} m/s.
+    es: Correcto. $v = v_0 + a t = 4 + 2{,}5 \times 6 =$ {{velocityCheck}} m/s.
+  mistakes:
+    - answer: velocityCheckNoStart
+      feedback:
+        en: That is $a t$, what she gained. She was already moving at 4 m/s, so add $v_0$.
+        es: Eso es $a t$, lo que ganó. Ya iba a 4 m/s, así que suma $v_0$.
+    - answer: velocityCheckNoTime
+      feedback:
+        en: That is her velocity after one second. She gains 2.5 m/s in every one of the 6 seconds.
+        es: Esa es su velocidad después de un segundo. Gana 2,5 m/s en cada uno de los 6 segundos.
+    - answer: velocityCheckSquare
+      feedback:
+        en: >-
+          That uses $t^2$. The velocity changes by the same amount every second, so it grows in proportion to $t$, not
+          $t^2$.
+        es: >-
+          Eso usa $t^2$. La velocidad cambia lo mismo cada segundo, así que crece en proporción a $t$, no a $t^2$.
+  hint:
+    en: The velocity grows by $a$ every second. Start from $v_0$.
+    es: La velocidad crece $a$ cada segundo. Empieza desde $v_0$.
+  solution:
+    en: $v = 4 + 2.5 \times 6 = 4 + 15 =$ {{velocityCheck}} m/s.
+    es: $v = 4 + 2{,}5 \times 6 = 4 + 15 =$ {{velocityCheck}} m/s.
+
+- id: accel-gaps-check
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A cart starts from rest with constant acceleration and covers 0.5 m in its first second. How far does it go
+      during its fifth second, in meters?
+    es: >-
+      Un carrito parte del reposo con aceleración constante y recorre 0,5 m en su primer segundo. ¿Cuánto avanza
+      durante su quinto segundo, en metros?
+  answer: gapsCheck
+  correct:
+    en: >-
+      Right. From rest the distances in successive seconds go as 1, 3, 5, 7, 9: the fifth is $9 \times 0.5 =$
+      {{gapsCheck}} m.
+    es: >-
+      Correcto. Desde el reposo las distancias en segundos sucesivos van como 1, 3, 5, 7, 9: la quinta es
+      $9 \times 0{,}5 =$ {{gapsCheck}} m.
+  mistakes:
+    - answer: gapsCheckTotal
+      feedback:
+        en: >-
+          That is the whole distance after 5 s, 25 times the first second's. The fifth second alone is what it adds
+          between $t = 4$ s and $t = 5$ s.
+        es: >-
+          Esa es la distancia total después de 5 s, 25 veces la del primer segundo. El quinto segundo es solo lo que
+          agrega entre $t = 4$ s y $t = 5$ s.
+    - answer: gapsCheckLinear
+      feedback:
+        en: >-
+          That makes the distances grow as 1, 2, 3, 4, 5. They grow faster: each second the cart is faster than in
+          the last, and the gaps go as the odd numbers.
+        es: >-
+          Eso hace crecer las distancias como 1, 2, 3, 4, 5. Crecen más rápido: cada segundo el carrito va más rápido
+          que en el anterior, y las distancias van como los números impares.
+    - answer: gapsCheckFourth
+      feedback:
+        en: That is the fourth second's distance, 7 times the first. The fifth second goes with the next odd number, 9.
+        es: Esa es la distancia del cuarto segundo, 7 veces la primera. Al quinto segundo le toca el siguiente impar, 9.
+  hint:
+    en: The distances in successive seconds go as 1, 3, 5, 7, … times the first.
+    es: Las distancias en segundos sucesivos van como 1, 3, 5, 7, … veces la primera.
+  solution:
+    en: The fifth odd number is 9, so the fifth second covers $9 \times 0.5 =$ {{gapsCheck}} m.
+    es: El quinto número impar es 9, así que el quinto segundo cubre $9 \times 0{,}5 =$ {{gapsCheck}} m.
+
+- id: accel-rest-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A ball rolled up a ramp at 6 m/s slows down at 2 m/s² and comes back down. What is its acceleration at the
+      instant it is at rest, at the top of its path?
+    es: >-
+      Una bola lanzada rampa arriba a 6 m/s frena a 2 m/s² y vuelve a bajar. ¿Cuál es su aceleración en el instante
+      en que está en reposo, en lo más alto de su recorrido?
+  options:
+    - text:
+        en: −2 m/s², as before and after
+        es: −2 m/s², igual que antes y después
+      correct: true
+      feedback:
+        en: >-
+          Right. Its velocity goes from +2 to 0 to −2 m/s in two seconds: it is changing at the same rate at the top
+          as anywhere else. Being at rest for an instant does not mean the velocity has stopped changing.
+        es: >-
+          Correcto. Su velocidad pasa de +2 a 0 a −2 m/s en dos segundos: cambia al mismo ritmo arriba que en cualquier
+          otro punto. Estar en reposo un instante no significa que la velocidad haya dejado de cambiar.
+    - text:
+        en: Zero, since it is at rest
+        es: Cero, ya que está en reposo
+      feedback:
+        en: >-
+          If the acceleration were zero at that instant, the velocity would stay zero and the ball would stay at the
+          top. It rolls back because its velocity keeps changing, at −2 m/s every second.
+        es: >-
+          Si la aceleración fuera cero en ese instante, la velocidad seguiría en cero y la bola se quedaría arriba.
+          Vuelve porque su velocidad sigue cambiando, −2 m/s cada segundo.
+    - text:
+        en: +2 m/s², since it turns back
+        es: +2 m/s², ya que da la vuelta
+      feedback:
+        en: >-
+          Turning back is the velocity changing sign, not the acceleration. The ramp pulls the ball down the whole
+          time, so the acceleration keeps its sign.
+        es: >-
+          Dar la vuelta es que la velocidad cambie de signo, no la aceleración. La rampa tira de la bola hacia abajo
+          todo el tiempo, así que la aceleración conserva su signo.
+
+# --- Lesson 2: position, the area under v(t) --------------------------------------------------------------
+
+- id: accel-area-check
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A runner's velocity grows steadily from 6 m/s to 14 m/s in 4 s. How far does she run in those 4 s, in meters?
+    es: >-
+      La velocidad de una corredora crece uniformemente de 6 m/s a 14 m/s en 4 s. ¿Cuánto corre en esos 4 s, en
+      metros?
+  answer: areaCheck
+  correct:
+    en: >-
+      Right. The area under $v(t)$ is a trapezoid: $\tfrac{6 + 14}{2} \times 4 =$ {{areaCheck}} m, the average
+      velocity times the time.
+    es: >-
+      Correcto. El área bajo $v(t)$ es un trapecio: $\tfrac{6 + 14}{2} \times 4 =$ {{areaCheck}} m, la velocidad
+      media por el tiempo.
+  mistakes:
+    - answer: areaCheckTop
+      feedback:
+        en: That is $14 \times 4$, as if she had run at her final speed the whole time. She started slower.
+        es: Eso es $14 \times 4$, como si hubiera corrido a su rapidez final todo el tiempo. Empezó más despacio.
+    - answer: areaCheckBottom
+      feedback:
+        en: That is $6 \times 4$, the rectangle at her starting speed. The triangle above it is missing.
+        es: Eso es $6 \times 4$, el rectángulo a su rapidez inicial. Falta el triángulo de encima.
+    - answer: areaCheckSum
+      feedback:
+        en: That is $(6 + 14) \times 4$. The area of a trapezoid takes half the sum of the parallel sides.
+        es: Eso es $(6 + 14) \times 4$. El área de un trapecio lleva la mitad de la suma de los lados paralelos.
+  hint:
+    en: Under a straight $v(t)$, the area is a trapezoid with parallel sides $v_0$ and $v$ and width $t$.
+    es: Bajo una $v(t)$ recta, el área es un trapecio de lados paralelos $v_0$ y $v$ y ancho $t$.
+  solution:
+    en: $x - x_0 = \tfrac{v_0 + v}{2}\, t = 10 \times 4 =$ {{areaCheck}} m.
+    es: $x - x_0 = \tfrac{v_0 + v}{2}\, t = 10 \times 4 =$ {{areaCheck}} m.
+
+- id: accel-slope-check
+  kind: interpretation
+  type: choice
+  prompt:
+    en: On a graph of position $x$ against time $t$, how do you see the instant at which a body is at rest?
+    es: En una gráfica de la posición $x$ frente al tiempo $t$, ¿cómo se ve el instante en que un cuerpo está en reposo?
+  options:
+    - text:
+        en: The curve is flat there; its tangent is horizontal
+        es: La curva es plana ahí; su tangente es horizontal
+      correct: true
+      feedback:
+        en: >-
+          Right. The slope of $x(t)$ is the velocity, so $v = 0$ where the tangent is horizontal, at the top or the
+          bottom of a curve, or along a flat stretch.
+        es: >-
+          Correcto. La pendiente de $x(t)$ es la velocidad, así que $v = 0$ donde la tangente es horizontal, en lo alto
+          o lo bajo de una curva, o a lo largo de un tramo plano.
+    - text:
+        en: The curve crosses the time axis, where $x = 0$
+        es: La curva cruza el eje del tiempo, donde $x = 0$
+      feedback:
+        en: >-
+          $x = 0$ says where the body is, at the origin, not how fast it moves. It can pass the origin at any speed.
+        es: >-
+          $x = 0$ dice dónde está el cuerpo, en el origen, no qué tan rápido se mueve. Puede pasar por el origen a
+          cualquier rapidez.
+    - text:
+        en: The curve is at its steepest
+        es: La curva está en su punto más empinado
+      feedback:
+        en: >-
+          The steepest part of $x(t)$ is where the body moves fastest: the slope is the velocity. At rest the slope is
+          zero.
+        es: >-
+          La parte más empinada de $x(t)$ es donde el cuerpo va más rápido: la pendiente es la velocidad. En reposo la
+          pendiente es cero.
+
+- id: accel-timeless-check
+  kind: problem
+  type: numeric
+  unit: m/s²
+  prompt:
+    en: >-
+      A car brakes steadily from 30 m/s to 10 m/s over 100 m. How strongly does it brake: what is the size $|a|$ of
+      its acceleration, in m/s²?
+    es: >-
+      Un auto frena uniformemente de 30 m/s a 10 m/s en 100 m. ¿Con qué intensidad frena? ¿Cuál es el tamaño $|a|$ de
+      su aceleración, en m/s²?
+  answer: timelessCheck
+  correct:
+    en: >-
+      Right. With no time given, $v^2 = v_0^2 + 2a(x - x_0)$: $100 = 900 + 200\,a$, so $a = -4$ m/s², a size of
+      {{timelessCheck}} m/s².
+    es: >-
+      Correcto. Sin el tiempo, $v^2 = v_0^2 + 2a(x - x_0)$: $100 = 900 + 200\,a$, así que $a = -4$ m/s², de tamaño
+      {{timelessCheck}} m/s².
+  mistakes:
+    - answer: timelessCheckNoTwo
+      feedback:
+        en: >-
+          That is $(v_0^2 - v^2)/d$. The formula has $2a$: divide by $2d$.
+        es: >-
+          Eso es $(v_0^2 - v^2)/d$. La fórmula tiene $2a$: divide entre $2d$.
+    - answer: timelessCheckLinear
+      feedback:
+        en: >-
+          That is the change of velocity divided by the distance, which has units of 1/s, not m/s². Acceleration is
+          the change of velocity per unit time.
+        es: >-
+          Eso es el cambio de velocidad entre la distancia, con unidades de 1/s, no de m/s². La aceleración es el
+          cambio de velocidad por unidad de tiempo.
+  hint:
+    en: The time is not given. Use the formula that relates $v$, $v_0$, $a$ and the distance.
+    es: No se da el tiempo. Usa la fórmula que relaciona $v$, $v_0$, $a$ y la distancia.
+  solution:
+    en: $a = (v^2 - v_0^2)/(2d) = (100 - 900)/200 = -4$ m/s², so $|a| =$ {{timelessCheck}} m/s².
+    es: $a = (v^2 - v_0^2)/(2d) = (100 - 900)/200 = -4$ m/s², así que $|a| =$ {{timelessCheck}} m/s².
+
+# --- Lesson 3: braking, turning back and catching up ------------------------------------------------------
+
+- id: accel-brake-check
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A car at $v_0 = 30$ m/s (108 km/h) brakes at $|a| = 6$ m/s² until it stops. How far does it travel while
+      braking, in meters?
+    es: >-
+      Un auto a $v_0 = 30$ m/s (108 km/h) frena a $|a| = 6$ m/s² hasta detenerse. ¿Cuánto recorre mientras frena, en
+      metros?
+  answer: brakeCheck
+  correct:
+    en: Right. $d = v_0^2 / 2|a| = 900 / 12 =$ {{brakeCheck}} m, covered in $30/6 = 5$ s.
+    es: Correcto. $d = v_0^2 / 2|a| = 900 / 12 =$ {{brakeCheck}} m, recorridos en $30/6 = 5$ s.
+  mistakes:
+    - answer: brakeCheckNoTwo
+      feedback:
+        en: >-
+          That is $v_0^2/|a|$, or $v_0$ times the 5 s it takes to stop, as if it kept its speed. It slows down evenly,
+          so its average speed is half of 30 m/s.
+        es: >-
+          Eso es $v_0^2/|a|$, o $v_0$ por los 5 s que tarda en detenerse, como si conservara su rapidez. Frena de manera
+          uniforme, así que su rapidez media es la mitad de 30 m/s.
+    - answer: brakeCheckTime
+      feedback:
+        en: That is the time to stop, $v_0/|a|$, in seconds. The distance is the area of the triangle under $v(t)$.
+        es: Ese es el tiempo para detenerse, $v_0/|a|$, en segundos. La distancia es el área del triángulo bajo $v(t)$.
+  hint:
+    en: At rest $v = 0$. Use $v^2 = v_0^2 + 2a(x - x_0)$ with $a = -6$ m/s².
+    es: En reposo $v = 0$. Usa $v^2 = v_0^2 + 2a(x - x_0)$ con $a = -6$ m/s².
+  solution:
+    en: $0 = 900 - 12\,(x - x_0)$, so $x - x_0 =$ {{brakeCheck}} m.
+    es: $0 = 900 - 12\,(x - x_0)$, así que $x - x_0 =$ {{brakeCheck}} m.
+
+- id: accel-reaction-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A driver reacts in 1 s and then brakes at 5 m/s². If the car goes twice as fast, how does its whole stopping
+      distance, reaction plus braking, change?
+    es: >-
+      Un conductor reacciona en 1 s y luego frena a 5 m/s². Si el auto va al doble de rapidez, ¿cómo cambia su
+      distancia total de detención, reacción más frenado?
+  options:
+    - text:
+        en: It grows by more than twice but less than four times
+        es: Crece más del doble pero menos del cuádruple
+      correct: true
+      feedback:
+        en: >-
+          Right. The distance covered during the reaction, $v_0 t_r$, doubles; the braking distance, $v_0^2/2|a|$,
+          quadruples. The sum grows by a factor between the two, nearer 4 at high speed.
+        es: >-
+          Correcto. La distancia recorrida durante la reacción, $v_0 t_r$, se duplica; la distancia de frenado,
+          $v_0^2/2|a|$, se cuadruplica. La suma crece por un factor entre los dos, más cerca de 4 a gran rapidez.
+    - text:
+        en: It doubles
+        es: Se duplica
+      feedback:
+        en: >-
+          Only the reaction part doubles. The braking part goes as the square of the speed, so it grows four times.
+        es: >-
+          Solo la parte de la reacción se duplica. La parte del frenado va con el cuadrado de la rapidez, así que crece
+          cuatro veces.
+    - text:
+        en: It grows exactly four times
+        es: Crece exactamente cuatro veces
+      feedback:
+        en: >-
+          The braking part grows four times, but the reaction part, $v_0 t_r$, only twice, so the sum grows by less
+          than four.
+        es: >-
+          La parte del frenado crece cuatro veces, pero la de la reacción, $v_0 t_r$, solo el doble, así que la suma
+          crece menos de cuatro veces.
+
+- id: accel-ramp-check
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A ball is rolled up a long ramp at 4 m/s and slows down at 0.5 m/s². How far up the ramp does it get before
+      it rolls back, in meters?
+    es: >-
+      Se lanza una bola rampa arriba a 4 m/s y frena a 0,5 m/s². ¿Hasta qué distancia rampa arriba llega antes de
+      volver, en metros?
+  answer: rampCheck
+  correct:
+    en: >-
+      Right. It turns where $v = 0$: $v_0^2 / 2|a| = 16 / 1 =$ {{rampCheck}} m, after $4/0.5 = 8$ s.
+    es: >-
+      Correcto. Da la vuelta donde $v = 0$: $v_0^2 / 2|a| = 16 / 1 =$ {{rampCheck}} m, después de $4/0{,}5 = 8$ s.
+  mistakes:
+    - answer: rampCheckTime
+      feedback:
+        en: That is the time to the top, $v_0/|a|$, in seconds. The distance is the area under $v(t)$ up to then.
+        es: Ese es el tiempo hasta arriba, $v_0/|a|$, en segundos. La distancia es el área bajo $v(t)$ hasta entonces.
+    - answer: rampCheckNoTwo
+      feedback:
+        en: That is $v_0^2/|a|$. The formula $v^2 = v_0^2 + 2a(x - x_0)$ has a 2.
+        es: Eso es $v_0^2/|a|$. La fórmula $v^2 = v_0^2 + 2a(x - x_0)$ tiene un 2.
+  hint:
+    en: At the turning point $v = 0$. It is the braking distance of a car, with the ramp doing the braking.
+    es: En el punto de retorno $v = 0$. Es la distancia de frenado de un auto, con la rampa haciendo el frenado.
+  solution:
+    en: $x - x_0 = v_0^2 / 2|a| = 4^2 / (2 \times 0.5) =$ {{rampCheck}} m.
+    es: $x - x_0 = v_0^2 / 2|a| = 4^2 / (2 \times 0{,}5) =$ {{rampCheck}} m.
+
+- id: accel-chase-check
+  kind: problem
+  type: numeric
+  unit: s
+  prompt:
+    en: >-
+      A truck passes a parked car at a steady 20 m/s. At that instant the car sets off after it at 2 m/s². After how
+      many seconds does the car catch the truck?
+    es: >-
+      Un camión pasa junto a un auto estacionado a 20 m/s constantes. En ese instante el auto sale tras él a 2 m/s².
+      ¿Después de cuántos segundos alcanza el auto al camión?
+  answer: chaseCheck
+  correct:
+    en: >-
+      Right. $\tfrac12 \times 2\, t^2 = 20\, t$ gives $t = 2 \times 20 / 2 =$ {{chaseCheck}} s, when the car moves at
+      40 m/s, twice the truck's speed.
+    es: >-
+      Correcto. $\tfrac12 \times 2\, t^2 = 20\, t$ da $t = 2 \times 20 / 2 =$ {{chaseCheck}} s, cuando el auto va a
+      40 m/s, el doble que el camión.
+  mistakes:
+    - answer: chaseCheckEqual
+      feedback:
+        en: >-
+          After 10 s the car only matches the truck's speed; the truck is still ahead, as far ahead as it will ever
+          be. The car catches up when they are at the same place, not at the same speed.
+        es: >-
+          A los 10 s el auto solo iguala la rapidez del camión; el camión sigue adelante, lo más adelante que estará.
+          El auto lo alcanza cuando están en el mismo lugar, no a la misma rapidez.
+    - answer: chaseCheckX
+      feedback:
+        en: That is where they meet, in meters. The question asks when.
+        es: Ese es dónde se encuentran, en metros. La pregunta es cuándo.
+  hint:
+    en: Write both positions from the same origin and set them equal; one solution is $t = 0$.
+    es: Escribe las dos posiciones desde el mismo origen e iguálalas; una solución es $t = 0$.
+  solution:
+    en: $t^2 = 20\, t$, so $t = 0$ or $t =$ {{chaseCheck}} s.
+    es: $t^2 = 20\, t$, así que $t = 0$ o $t =$ {{chaseCheck}} s.
+
+# --- Lesson 4: free fall ----------------------------------------------------------------------------------
+
+- id: accel-together-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A heavy steel ball and a light wooden ball of the same size are dropped together from 20 m. Ignoring the air,
+      which lands first?
+    es: >-
+      Una bola pesada de acero y una ligera de madera del mismo tamaño se sueltan juntas desde 20 m. Sin tomar en
+      cuenta el aire, ¿cuál cae primero?
+  options:
+    - text:
+        en: They land together
+        es: Caen juntas
+      correct: true
+      feedback:
+        en: >-
+          Right. Without air every body falls with the same acceleration, $g$, so the same height takes the same time,
+          whatever the mass.
+        es: >-
+          Correcto. Sin aire todo cuerpo cae con la misma aceleración, $g$, así que la misma altura toma el mismo
+          tiempo, sea cual sea la masa.
+    - text:
+        en: The steel ball
+        es: La de acero
+      feedback:
+        en: >-
+          Gravity pulls harder on the heavier ball, but it is also harder to set moving, by exactly as much. The two
+          effects cancel and the acceleration is the same.
+        es: >-
+          La gravedad tira más de la bola pesada, pero también cuesta más ponerla en movimiento, exactamente en la
+          misma proporción. Los dos efectos se compensan y la aceleración es la misma.
+    - text:
+        en: The wooden ball
+        es: La de madera
+      feedback:
+        en: >-
+          Nothing makes a lighter body fall faster. Without air, both have the acceleration $g$ and land together.
+        es: >-
+          Nada hace que un cuerpo más ligero caiga más rápido. Sin aire, las dos tienen la aceleración $g$ y caen
+          juntas.
+
+- id: accel-drop-check
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A stone is dropped into a well and hits the water 3 s later. Ignoring the air and the time the sound takes to
+      come back, how deep is the water's surface, in meters?
+    es: >-
+      Se suelta una piedra en un pozo y llega al agua 3 s después. Sin tomar en cuenta el aire ni el tiempo que tarda
+      el sonido en volver, ¿a qué profundidad está la superficie del agua, en metros?
+  answer: dropCheck
+  correct:
+    en: Right. $h = \tfrac12 g t^2 = \tfrac12 \times 9.81 \times 9 \approx$ {{dropCheck}} m.
+    es: Correcto. $h = \tfrac12 g t^2 = \tfrac12 \times 9{,}81 \times 9 \approx$ {{dropCheck}} m.
+  mistakes:
+    - answer: dropCheckNoHalf
+      feedback:
+        en: That is $g t^2$. From rest the distance is $\tfrac12 g t^2$, the area of the triangle under $v(t)$.
+        es: Eso es $g t^2$. Desde el reposo la distancia es $\tfrac12 g t^2$, el área del triángulo bajo $v(t)$.
+    - answer: dropCheckSpeed
+      feedback:
+        en: That is $g t$, the speed at which it hits the water, in m/s. The depth is the area under $v(t)$.
+        es: Eso es $g t$, la rapidez con la que llega al agua, en m/s. La profundidad es el área bajo $v(t)$.
+    - answer: dropCheckLinear
+      feedback:
+        en: That is $\tfrac12 g t$. The distance from rest grows as $t^2$.
+        es: Eso es $\tfrac12 g t$. La distancia desde el reposo crece como $t^2$.
+  hint:
+    en: Dropped means $v_0 = 0$. The distance fallen in a time $t$ is $\tfrac12 g t^2$.
+    es: Soltada significa $v_0 = 0$. La distancia que cae en un tiempo $t$ es $\tfrac12 g t^2$.
+  solution:
+    en: $h = 4.905 \times 3^2 \approx$ {{dropCheck}} m.
+    es: $h = 4{,}905 \times 3^2 \approx$ {{dropCheck}} m.
+
+- id: accel-throw-check
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: A ball is thrown straight up at 20 m/s. Ignoring the air, how high does it rise above the hand, in meters?
+    es: Se lanza una bola hacia arriba a 20 m/s. Sin tomar en cuenta el aire, ¿cuánto sube por encima de la mano, en metros?
+  answer: throwCheck
+  correct:
+    en: Right. At the top $v = 0$, so $H = v_0^2 / 2g = 400 / 19.62 \approx$ {{throwCheck}} m.
+    es: Correcto. Arriba $v = 0$, así que $H = v_0^2 / 2g = 400 / 19{,}62 \approx$ {{throwCheck}} m.
+  mistakes:
+    - answer: throwCheckNoTwo
+      feedback:
+        en: That is $v_0^2/g$. From $v^2 = v_0^2 - 2gH$ with $v = 0$, the height is $v_0^2/2g$.
+        es: Eso es $v_0^2/g$. De $v^2 = v_0^2 - 2gH$ con $v = 0$, la altura es $v_0^2/2g$.
+    - answer: throwCheckTime
+      feedback:
+        en: That is the time to the top, $v_0/g$, in seconds. The height is the area under $v(t)$ up to then.
+        es: Ese es el tiempo hasta arriba, $v_0/g$, en segundos. La altura es el área bajo $v(t)$ hasta entonces.
+  hint:
+    en: At the highest point the velocity is zero. Use the formula without the time.
+    es: En el punto más alto la velocidad es cero. Usa la fórmula sin el tiempo.
+  solution:
+    en: $0 = 20^2 - 2 \times 9.81 \times H$, so $H \approx$ {{throwCheck}} m.
+    es: $0 = 20^2 - 2 \times 9{,}81 \times H$, así que $H \approx$ {{throwCheck}} m.
+
+- id: accel-mirror-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A ball thrown straight up at 15 m/s comes back down past the hand that threw it. Ignoring the air, how fast is
+      it moving then?
+    es: >-
+      Una bola lanzada hacia arriba a 15 m/s vuelve a pasar por la mano que la lanzó. Sin tomar en cuenta el aire,
+      ¿qué tan rápido se mueve entonces?
+  options:
+    - text:
+        en: At 15 m/s, downward
+        es: A 15 m/s, hacia abajo
+      correct: true
+      feedback:
+        en: >-
+          Right. $v^2 = v_0^2 - 2g(x - x_0)$ is the same at the same height, so the speed is the same; only the
+          direction has changed. The way down is the way up played backward.
+        es: >-
+          Correcto. $v^2 = v_0^2 - 2g(x - x_0)$ es el mismo a la misma altura, así que la rapidez es la misma; solo ha
+          cambiado la dirección. La bajada es la subida al revés.
+    - text:
+        en: Slower than 15 m/s, since it stopped at the top
+        es: A menos de 15 m/s, ya que se detuvo arriba
+      feedback:
+        en: >-
+          It stopped for an instant, but it falls back as far as it rose, gaining 9.81 m/s every second for as long
+          as it lost it on the way up.
+        es: >-
+          Se detuvo un instante, pero cae lo mismo que subió, ganando 9,81 m/s cada segundo durante tanto tiempo como
+          los perdió al subir.
+    - text:
+        en: Faster than 15 m/s, since gravity has pulled on it all along
+        es: A más de 15 m/s, ya que la gravedad ha tirado de ella todo el tiempo
+      feedback:
+        en: >-
+          Gravity slowed it on the way up for exactly as long as it speeds it up on the way down, so it gets back
+          exactly the speed it lost.
+        es: >-
+          La gravedad la frenó al subir exactamente tanto tiempo como la acelera al bajar, así que recupera
+          exactamente la rapidez que perdió.
+
+# --- Lesson 5: laboratory ---------------------------------------------------------------------------------
+
+- id: lab-accel-double
+  kind: prediction
+  type: choice
+  prompt:
+    en: You double the acceleration, from 2 to 4 m/s², still from rest. How far does A go in the same 10 s?
+    es: Duplicas la aceleración, de 2 a 4 m/s², todavía desde el reposo. ¿Cuánto avanza A en los mismos 10 s?
+  options:
+    - text:
+        en: Twice as far
+        es: El doble
+      correct: true
+      feedback:
+        en: >-
+          Right. From rest $x - x_0 = \tfrac12 a t^2$: at a fixed time the distance is proportional to $a$. It is the
+          time that enters squared.
+        es: >-
+          Correcto. Desde el reposo $x - x_0 = \tfrac12 a t^2$: a tiempo fijo la distancia es proporcional a $a$. Es el
+          tiempo el que entra al cuadrado.
+    - text:
+        en: Four times as far
+        es: Cuatro veces más
+      feedback:
+        en: >-
+          Four times as far would be twice the time. Doubling $a$ doubles every velocity, and so the area under
+          $v(t)$.
+        es: >-
+          Cuatro veces más sería el doble de tiempo. Duplicar $a$ duplica cada velocidad, y con ello el área bajo
+          $v(t)$.
+    - text:
+        en: Just as far, since the time is the same
+        es: Lo mismo, ya que el tiempo es el mismo
+      feedback:
+        en: >-
+          The same time at a higher velocity covers more ground: every velocity along the way is doubled.
+        es: >-
+          El mismo tiempo a mayor velocidad cubre más terreno: cada velocidad del camino se duplica.
+
+- id: lab-accel-triangle
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      Now A starts from rest, $v_0 = 0$, with the same $a = 1.5$ m/s² for the same 8 s. How far does it go, in
+      meters?
+    es: >-
+      Ahora A parte del reposo, $v_0 = 0$, con la misma $a = 1{,}5$ m/s² durante los mismos 8 s. ¿Cuánto avanza, en
+      metros?
+  answer: labTriangleX
+  correct:
+    en: >-
+      Right. $\tfrac12 \times 1.5 \times 8^2 =$ {{labTriangleX}} m: the triangle under $v(t)$, the part of the
+      {{movingX}} m that the acceleration added.
+    es: >-
+      Correcto. $\tfrac12 \times 1{,}5 \times 8^2 =$ {{labTriangleX}} m: el triángulo bajo $v(t)$, la parte de los
+      {{movingX}} m que agregó la aceleración.
+  mistakes:
+    - answer: labTriangleNoHalf
+      feedback:
+        en: >-
+          That is $a t^2$. The triangle under $v(t)$ has half the area of its rectangle: $\tfrac12 a t^2$.
+        es: >-
+          Eso es $a t^2$. El triángulo bajo $v(t)$ tiene la mitad del área de su rectángulo: $\tfrac12 a t^2$.
+    - answer: movingRect
+      feedback:
+        en: That is $10 \times 8$, the distance at the old starting speed. Starting from rest, that rectangle is gone.
+        es: Eso es $10 \times 8$, la distancia a la antigua rapidez inicial. Desde el reposo, ese rectángulo desaparece.
+    - answer: labTriangleV
+      feedback:
+        en: That is the velocity after 8 s, $a t$, in m/s. The distance is the area under $v(t)$.
+        es: Esa es la velocidad después de 8 s, $a t$, en m/s. La distancia es el área bajo $v(t)$.
+  hint:
+    en: From rest the area under $v(t)$ is a triangle of base $t$ and height $a t$.
+    es: Desde el reposo el área bajo $v(t)$ es un triángulo de base $t$ y altura $a t$.
+  solution:
+    en: $x - x_0 = \tfrac12 \times 8 \times 12 =$ {{labTriangleX}} m.
+    es: $x - x_0 = \tfrac12 \times 8 \times 12 =$ {{labTriangleX}} m.
+
+- id: lab-accel-half
+  kind: prediction
+  type: choice
+  prompt:
+    en: You halve the speed, from 20 to 10 m/s, with the same braking. How far does A go before it stops?
+    es: Reduces la rapidez a la mitad, de 20 a 10 m/s, con el mismo frenado. ¿Cuánto avanza A antes de detenerse?
+  options:
+    - text:
+        en: A quarter as far
+        es: La cuarta parte
+      correct: true
+      feedback:
+        en: >-
+          Right. The braking distance is $v_0^2/2|a|$: half the speed, a quarter of the distance, in half the time.
+        es: >-
+          Correcto. La distancia de frenado es $v_0^2/2|a|$: la mitad de la rapidez, la cuarta parte de la distancia,
+          en la mitad del tiempo.
+    - text:
+        en: Half as far
+        es: La mitad
+      feedback:
+        en: >-
+          It stops in half the time, and it also moves at half the speed on average: half of a half.
+        es: >-
+          Se detiene en la mitad del tiempo, y además se mueve a la mitad de la rapidez en promedio: la mitad de la
+          mitad.
+    - text:
+        en: Just as far, since it brakes the same
+        es: Lo mismo, ya que frena igual
+      feedback:
+        en: >-
+          Braking the same means losing 5 m/s every second. With less speed to lose, it stops sooner and nearer.
+        es: >-
+          Frenar igual significa perder 5 m/s cada segundo. Con menos rapidez que perder, se detiene antes y más cerca.
+
+- id: lab-accel-reaction
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      The driver now takes $t_r = 2$ s to react, with the same 25 m/s and the same braking. How far does the car go
+      before it stops, in meters?
+    es: >-
+      Ahora el conductor tarda $t_r = 2$ s en reaccionar, con los mismos 25 m/s y el mismo frenado. ¿Cuánto recorre
+      el auto antes de detenerse, en metros?
+  answer: labReactionX
+  correct:
+    en: >-
+      Right. $25 \times 2 + 62.5 =$ {{labReactionX}} m: the extra second at full speed adds 25 m, and the braking
+      distance does not change.
+    es: >-
+      Correcto. $25 \times 2 + 62{,}5 =$ {{labReactionX}} m: el segundo extra a toda velocidad agrega 25 m, y la
+      distancia de frenado no cambia.
+  mistakes:
+    - answer: labReactionAll
+      feedback:
+        en: That doubles the whole distance. Only the reaction part depends on $t_r$; the braking part stays 62.5 m.
+        es: Eso duplica toda la distancia. Solo la parte de la reacción depende de $t_r$; la del frenado sigue en 62,5 m.
+    - answer: reactionX
+      feedback:
+        en: That is the distance with $t_r = 1$ s. During the extra second the car still moves at 25 m/s.
+        es: Esa es la distancia con $t_r = 1$ s. Durante el segundo extra el auto sigue a 25 m/s.
+    - answer: labReactionDouble
+      feedback:
+        en: That adds 50 m. One extra second at 25 m/s adds 25 m.
+        es: Eso agrega 50 m. Un segundo extra a 25 m/s agrega 25 m.
+  hint:
+    en: The stopping distance is $v_0 t_r + v_0^2/2|a|$. Only the first term changes.
+    es: La distancia de detención es $v_0 t_r + v_0^2/2|a|$. Solo cambia el primer término.
+  solution:
+    en: $25 \times 2 + 625/10 = 50 + 62.5 =$ {{labReactionX}} m.
+    es: $25 \times 2 + 625/10 = 50 + 62{,}5 =$ {{labReactionX}} m.
+
+- id: lab-accel-updown
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      From the same 45 m, you throw the ball up at 10 m/s, then down at 10 m/s. Which one reaches the ground at the
+      higher speed?
+    es: >-
+      Desde los mismos 45 m, lanzas la bola hacia arriba a 10 m/s, y luego hacia abajo a 10 m/s. ¿Cuál llega al suelo
+      con mayor rapidez?
+  options:
+    - text:
+        en: Neither; both land at the same speed
+        es: Ninguna; las dos llegan con la misma rapidez
+      correct: true
+      feedback:
+        en: >-
+          Right. $v^2 = v_0^2 + 2g h$ depends on $v_0^2$ and the height, not on the direction of the throw. The one
+          thrown up comes back past 45 m at 10 m/s downward, and from there repeats the other's fall.
+        es: >-
+          Correcto. $v^2 = v_0^2 + 2g h$ depende de $v_0^2$ y de la altura, no de la dirección del lanzamiento. La
+          lanzada hacia arriba vuelve a pasar por 45 m a 10 m/s hacia abajo, y desde ahí repite la caída de la otra.
+    - text:
+        en: The one thrown down
+        es: La lanzada hacia abajo
+      feedback:
+        en: >-
+          It lands sooner, but not faster. The one thrown up rises, stops, and passes the starting height on the way
+          down at 10 m/s, exactly like the one thrown down.
+        es: >-
+          Llega antes, pero no más rápido. La lanzada hacia arriba sube, se detiene y pasa por la altura inicial de
+          bajada a 10 m/s, exactamente como la lanzada hacia abajo.
+    - text:
+        en: The one thrown up, which falls from higher
+        es: La lanzada hacia arriba, que cae desde más alto
+      feedback:
+        en: >-
+          It does fall from higher, but from rest at the top; the one thrown down starts lower already moving at
+          10 m/s. The two make up for each other exactly.
+        es: >-
+          Sí cae desde más alto, pero desde el reposo arriba; la lanzada hacia abajo empieza más abajo y ya moviéndose a
+          10 m/s. Las dos cosas se compensan exactamente.
+
+- id: lab-accel-chase
+  kind: prediction
+  type: numeric
+  unit: s
+  prompt:
+    en: >-
+      B now passes at half the speed, $v_{\mathrm B}(0) = 12$ m/s, and A sets off at the same 3 m/s². After how many
+      seconds does A catch B?
+    es: >-
+      Ahora B pasa a la mitad de la rapidez, $v_{\mathrm B}(0) = 12$ m/s, y A sale con los mismos 3 m/s². ¿Después
+      de cuántos segundos alcanza A a B?
+  answer: labChaseMeet
+  correct:
+    en: >-
+      Right. They meet at $t = 2 v_{\mathrm B}(0)/a = 24/3 =$ {{labChaseMeet}} s: half the speed, half the time.
+    es: >-
+      Correcto. Se encuentran en $t = 2 v_{\mathrm B}(0)/a = 24/3 =$ {{labChaseMeet}} s: la mitad de la rapidez, la
+      mitad del tiempo.
+  mistakes:
+    - answer: chaseMeet
+      feedback:
+        en: That was the time at 24 m/s. A slower B is caught sooner.
+        es: Ese era el tiempo a 24 m/s. A un B más lento se le alcanza antes.
+    - answer: labChaseEqual
+      feedback:
+        en: At 4 s A only matches B's speed, when B leads by the most. They meet later, at the same place.
+        es: A los 4 s A solo iguala la rapidez de B, cuando B va más adelante. Se encuentran después, en el mismo lugar.
+    - answer: labChaseRoot
+      feedback:
+        en: >-
+          That divides the time by $\sqrt2$. Setting $\tfrac12 a t^2 = v_{\mathrm B}(0)\, t$ gives a time proportional to
+          $v_{\mathrm B}(0)$ itself.
+        es: >-
+          Eso divide el tiempo entre $\sqrt2$. Igualar $\tfrac12 a t^2 = v_{\mathrm B}(0)\, t$ da un tiempo
+          proporcional a $v_{\mathrm B}(0)$ misma.
+  hint:
+    en: Set $\tfrac12 a t^2$ equal to $v_{\mathrm B}(0)\, t$ and solve for the time that is not zero.
+    es: Iguala $\tfrac12 a t^2$ con $v_{\mathrm B}(0)\, t$ y despeja el tiempo que no es cero.
+  solution:
+    en: $1.5\, t^2 = 12\, t$, so $t =$ {{labChaseMeet}} s.
+    es: $1{,}5\, t^2 = 12\, t$, así que $t =$ {{labChaseMeet}} s.
+
+# --- Lesson 6: final assessment ---------------------------------------------------------------------------
+
+- id: final-accel-graph
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      A body's velocity–time graph is a straight line from $v = 8$ m/s at $t = 0$ to $v = -4$ m/s at $t = 6$ s.
+      What does the body do?
+    es: >-
+      La gráfica de velocidad contra tiempo de un cuerpo es una recta desde $v = 8$ m/s en $t = 0$ hasta $v = -4$ m/s
+      en $t = 6$ s. ¿Qué hace el cuerpo?
+  options:
+    - text:
+        en: It slows down, is at rest for an instant at $t = 4$ s, then moves back faster and faster
+        es: Frena, está en reposo un instante en $t = 4$ s, y luego se mueve hacia atrás cada vez más rápido
+      correct: true
+      feedback:
+        en: >-
+          Right. The slope is $a = -12/6 = -2$ m/s² throughout; $v = 8 - 2t$ is zero at 4 s and negative after it.
+        es: >-
+          Correcto. La pendiente es $a = -12/6 = -2$ m/s² todo el tiempo; $v = 8 - 2t$ es cero a los 4 s y negativa
+          después.
+    - text:
+        en: It slows down and comes to rest at $t = 6$ s
+        es: Frena y queda en reposo en $t = 6$ s
+      feedback:
+        en: >-
+          At 6 s the velocity is −4 m/s, not zero: the body is already moving back. It was at rest for an instant
+          where the line crosses $v = 0$.
+        es: >-
+          A los 6 s la velocidad es −4 m/s, no cero: el cuerpo ya se mueve hacia atrás. Estuvo en reposo un instante
+          donde la recta cruza $v = 0$.
+    - text:
+        en: It goes down a slope, since the graph goes down
+        es: Baja una pendiente, ya que la gráfica baja
+      feedback:
+        en: >-
+          A velocity graph is not a picture of the path. A line going down means the velocity decreasing, here
+          through zero to negative values.
+        es: >-
+          Una gráfica de velocidad no es un dibujo del camino. Una recta que baja significa que la velocidad
+          disminuye, aquí a través del cero hacia valores negativos.
+
+- id: final-accel-distance
+  final: true
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A body moving at $v_0 = 5$ m/s speeds up at $a = 3$ m/s². How far does it go in the next 4 s, in meters?
+    es: >-
+      Un cuerpo que va a $v_0 = 5$ m/s acelera a $a = 3$ m/s². ¿Cuánto avanza en los siguientes 4 s, en metros?
+  answer: finalDistance
+  correct:
+    en: Right. $x - x_0 = v_0 t + \tfrac12 a t^2 = 20 + 24 =$ {{finalDistance}} m.
+    es: Correcto. $x - x_0 = v_0 t + \tfrac12 a t^2 = 20 + 24 =$ {{finalDistance}} m.
+  mistakes:
+    - answer: finalDistanceNoHalf
+      feedback:
+        en: That uses $a t^2$. The acceleration adds the triangle under $v(t)$, $\tfrac12 a t^2$.
+        es: Eso usa $a t^2$. La aceleración agrega el triángulo bajo $v(t)$, $\tfrac12 a t^2$.
+    - answer: finalDistanceV
+      feedback:
+        en: That is the velocity after 4 s, in m/s. The distance is the area under $v(t)$.
+        es: Esa es la velocidad después de 4 s, en m/s. La distancia es el área bajo $v(t)$.
+    - answer: finalDistanceAccel
+      feedback:
+        en: That is only $\tfrac12 a t^2$. The body was already moving, so add $v_0 t$.
+        es: Eso es solo $\tfrac12 a t^2$. El cuerpo ya se movía, así que suma $v_0 t$.
+  hint:
+    en: The distance is the rectangle $v_0 t$ plus the triangle $\tfrac12 a t^2$.
+    es: La distancia es el rectángulo $v_0 t$ más el triángulo $\tfrac12 a t^2$.
+  solution:
+    en: $5 \times 4 + \tfrac12 \times 3 \times 16 = 20 + 24 =$ {{finalDistance}} m.
+    es: $5 \times 4 + \tfrac12 \times 3 \times 16 = 20 + 24 =$ {{finalDistance}} m.
+
+- id: final-accel-stopping
+  final: true
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A driver at 15 m/s (54 km/h) sees a child step into the road, reacts in 0.8 s and then brakes at 7.5 m/s². How
+      far does the car travel from the moment the child appears until it stops, in meters?
+    es: >-
+      Una conductora a 15 m/s (54 km/h) ve a un niño cruzar la calle, reacciona en 0,8 s y luego frena a 7,5 m/s².
+      ¿Cuánto recorre el auto desde que aparece el niño hasta que se detiene, en metros?
+  answer: finalStopping
+  correct:
+    en: Right. $v_0 t_r + v_0^2/2|a| = 15 \times 0.8 + 225/15 = 12 + 15 =$ {{finalStopping}} m.
+    es: Correcto. $v_0 t_r + v_0^2/2|a| = 15 \times 0{,}8 + 225/15 = 12 + 15 =$ {{finalStopping}} m.
+  mistakes:
+    - answer: finalStoppingBraking
+      feedback:
+        en: That is the braking distance alone. During the 0.8 s of reaction the car still moves at 15 m/s.
+        es: Esa es solo la distancia de frenado. Durante los 0,8 s de reacción el auto sigue a 15 m/s.
+    - answer: finalStoppingReaction
+      feedback:
+        en: That is the distance during the reaction alone. Then the car still has to brake to a stop.
+        es: Esa es solo la distancia durante la reacción. Luego el auto todavía tiene que frenar hasta detenerse.
+    - answer: finalStoppingNoHalf
+      feedback:
+        en: The braking part is $v_0^2/2|a|$, not $v_0^2/|a|$.
+        es: La parte del frenado es $v_0^2/2|a|$, no $v_0^2/|a|$.
+  hint:
+    en: Add the distance covered at full speed during the reaction to the braking distance.
+    es: Suma la distancia recorrida a toda velocidad durante la reacción y la distancia de frenado.
+  solution:
+    en: $12 + 15 =$ {{finalStopping}} m.
+    es: $12 + 15 =$ {{finalStopping}} m.
+
+- id: final-accel-timeless
+  final: true
+  kind: problem
+  type: numeric
+  unit: m/s²
+  prompt:
+    en: >-
+      A train speeds up steadily from 8 m/s to 20 m/s over 56 m of track. What is its acceleration, in m/s²?
+    es: >-
+      Un tren acelera uniformemente de 8 m/s a 20 m/s a lo largo de 56 m de vía. ¿Cuál es su aceleración, en m/s²?
+  answer: finalTimeless
+  correct:
+    en: Right. $a = (v^2 - v_0^2)/2(x - x_0) = (400 - 64)/112 =$ {{finalTimeless}} m/s².
+    es: Correcto. $a = (v^2 - v_0^2)/2(x - x_0) = (400 - 64)/112 =$ {{finalTimeless}} m/s².
+  mistakes:
+    - answer: finalTimelessNoTwo
+      feedback:
+        en: That divides by the distance, not twice the distance. The formula is $v^2 = v_0^2 + 2a(x - x_0)$.
+        es: Eso divide entre la distancia, no entre el doble. La fórmula es $v^2 = v_0^2 + 2a(x - x_0)$.
+    - answer: finalTimelessLinear
+      feedback:
+        en: That is the change of velocity per meter, in 1/s. Acceleration is the change of velocity per second.
+        es: Ese es el cambio de velocidad por metro, en 1/s. La aceleración es el cambio de velocidad por segundo.
+  hint:
+    en: No time is given. Use the formula that relates the velocities and the distance.
+    es: No se da el tiempo. Usa la fórmula que relaciona las velocidades y la distancia.
+  solution:
+    en: $400 = 64 + 2a \times 56$, so $a = 336/112 =$ {{finalTimeless}} m/s².
+    es: $400 = 64 + 2a \times 56$, así que $a = 336/112 =$ {{finalTimeless}} m/s².
+
+- id: final-accel-throw
+  final: true
+  kind: problem
+  type: numeric
+  unit: s
+  prompt:
+    en: >-
+      A ball is thrown straight up at 12 m/s. Ignoring the air, after how many seconds is it back at the hand?
+    es: >-
+      Se lanza una bola hacia arriba a 12 m/s. Sin tomar en cuenta el aire, ¿después de cuántos segundos vuelve a la
+      mano?
+  answer: finalThrow
+  correct:
+    en: >-
+      Right. It rises for $v_0/g \approx 1.22$ s and takes as long to come down: $2 v_0/g \approx$ {{finalThrow}} s.
+    es: >-
+      Correcto. Sube durante $v_0/g \approx 1{,}22$ s y tarda lo mismo en bajar: $2 v_0/g \approx$ {{finalThrow}} s.
+  mistakes:
+    - answer: finalThrowTop
+      feedback:
+        en: That is the time to the top. The way down takes as long again.
+        es: Ese es el tiempo hasta arriba. La bajada tarda otro tanto.
+    - answer: finalThrowHeight
+      feedback:
+        en: That is the greatest height, $v_0^2/2g$, in meters. The question asks for the time.
+        es: Esa es la altura máxima, $v_0^2/2g$, en metros. La pregunta pide el tiempo.
+  hint:
+    en: Set $x = v_0 t - \tfrac12 g t^2$ back to zero, or double the time to the top.
+    es: Iguala $x = v_0 t - \tfrac12 g t^2$ a cero, o duplica el tiempo hasta arriba.
+  solution:
+    en: $t\,(12 - 4.905\, t) = 0$, so $t = 12/4.905 \approx$ {{finalThrow}} s.
+    es: $t\,(12 - 4{,}905\, t) = 0$, así que $t = 12/4{,}905 \approx$ {{finalThrow}} s.
+
+- id: final-accel-chase
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A car starts from rest at a traffic light just as a bus passes it at a steady speed; the car catches the bus
+      later. When is the bus farthest ahead?
+    es: >-
+      Un auto arranca desde el reposo en un semáforo justo cuando un autobús lo rebasa a rapidez constante; el auto
+      alcanza al autobús más tarde. ¿Cuándo va el autobús más adelante?
+  options:
+    - text:
+        en: When the car's speed equals the bus's
+        es: Cuando la rapidez del auto iguala la del autobús
+      correct: true
+      feedback:
+        en: >-
+          Right. While the bus is faster the gap grows; once the car is faster it shrinks. It is greatest at the
+          instant the speeds are equal, halfway to the meeting.
+        es: >-
+          Correcto. Mientras el autobús es más rápido la distancia crece; cuando el auto es más rápido se reduce. Es
+          máxima en el instante en que las rapideces son iguales, a la mitad del tiempo del encuentro.
+    - text:
+        en: Just before the car catches it
+        es: Justo antes de que el auto lo alcance
+      feedback:
+        en: >-
+          Just before the meeting the gap is nearly zero. The car is already faster then and closing in.
+        es: >-
+          Justo antes del encuentro la distancia es casi cero. Entonces el auto ya es más rápido y se acerca.
+    - text:
+        en: When the car has reached half the bus's speed
+        es: Cuando el auto alcanza la mitad de la rapidez del autobús
+      feedback:
+        en: >-
+          At half the bus's speed the car is still slower, so the bus is still pulling away. The gap keeps growing
+          until the speeds are equal.
+        es: >-
+          A la mitad de la rapidez del autobús el auto todavía es más lento, así que el autobús sigue alejándose. La
+          distancia crece hasta que las rapideces son iguales.

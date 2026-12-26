@@ -1,0 +1,88 @@
+{/* Uniformly accelerated motion, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The distance is the area under v(t)">
+
+At a constant velocity $v$, a body covers $v t$ in a time $t$. On a graph of velocity against time that product is the area of a rectangle of height $v$ and width $t$. When the velocity changes, cut the time into short slices: in each, the velocity hardly changes, so the distance covered is nearly a thin rectangle, and adding the slices gives the area under the graph. The thinner the slices, the better the sum, and in the limit it is exact: the distance covered is the area under $v(t)$.
+
+With constant acceleration $v(t)$ is a straight line, and the area under it from 0 to $t$ is a trapezoid whose parallel sides are $v_0$ and $v$:
+
+$$
+x - x_0 = \frac{v_0 + v}{2}\; t
+$$
+
+So the average velocity is the average of the first and the last, $(v_0 + v)/2$. That holds because the velocity grows evenly; for any other motion the average velocity is the distance divided by the time, whatever it comes to.
+
+<Figure id="accel-area" caption="The velocity of the car that speeds up from 10 m/s at 1.5 m/s² for 8 s. The area under it, 128 m, is a rectangle of 10 × 8 = 80 m, the distance at the starting speed, and a triangle of ½ × 8 × 12 = 48 m, what the acceleration adds." />
+
+<KnowledgeCheck id="accel-area-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Position as a function of time">
+
+Putting $v = v_0 + a t$ into the trapezoid gives the position at any time:
+
+$$
+x = x_0 + v_0\, t + \tfrac12\, a\, t^2
+$$
+
+Its two terms are the two pieces of the area: the rectangle $v_0 t$, where the body would be at its starting velocity, and the triangle $\tfrac12 a t^2$, what the acceleration adds. From rest only the triangle is left, $x - x_0 = \tfrac12 a t^2$: twice the time, four times the distance.
+
+<Simulation preset="moving" />
+
+In <Preset name="moving" />, A starts at $x_0 = 0$ m with $v_0 = 10$ m/s and $a = 1.5$ m/s², for up to $t_{\max} = 8$ s. After 8 s it moves at <Value of="movingV" /> m/s and is <Value of="movingX" /> m from the start, an average of <Value of="movingAverage" /> m/s; the label of the velocity panel reads the shaded area, the same <Value of="movingX" /> m.
+
+That is also where the odd numbers of lesson 1 come from. From rest at 2 m/s², $x = t^2$: after 1, 2, 3 and 4 s the car is <Value of="startX1" />, <Value of="startX2" />, <Value of="startX3" /> and <Value of="startX4" /> m from the start. The differences between successive squares are the odd numbers, $(n + 1)^2 - n^2 = 2n + 1$.
+
+<WorkedExample title="Where is it after 4 s?">
+
+A car at $v_0 = 10$ m/s speeds up at $a = 1.5$ m/s².
+
+1. The rectangle: at its starting speed it would cover $10 \times 4 = 40$ m.
+2. The triangle: the acceleration adds $\tfrac12 \times 1.5 \times 4^2 = 12$ m.
+3. So $x - x_0 = 52$ m, and its velocity is <Value of="movingV4" /> m/s; the trapezoid agrees, $\tfrac{10 + 16}{2} \times 4 = 52$ m.
+
+</WorkedExample>
+
+</ConceptSection>
+
+<ConceptSection title="The slope of x(t) is the velocity">
+
+Drawn against time, $x = x_0 + v_0 t + \tfrac12 a t^2$ is a parabola, curving up when $a > 0$ and down when $a < 0$. Its slope at a moment, the slope of the line that touches it there, is the velocity at that moment: steep where the body is fast, flat where it is at rest, sloping down where it moves toward smaller $x$. That is what velocity means, $v = dx/dt$; differentiating $x(t)$ gives back $v_0 + a t$.
+
+<Figure id="accel-tangent" caption="The position of the car that pulls away from rest at 2 m/s², with the lines that touch it at 2, 5 and 8 s. Their slopes, 4, 10 and 16 m/s, are the car's velocity at those moments." />
+
+<KnowledgeCheck id="accel-slope-check" />
+
+</ConceptSection>
+
+<ConceptSection title="A formula without the time">
+
+Many questions involve speeds and distances but not the time: how long a runway must be, how far a car slides. Taking $t = (v - v_0)/a$ from the velocity and putting it into the trapezoid, $x - x_0 = \tfrac{v_0 + v}{2} \cdot \tfrac{v - v_0}{a}$, gives:
+
+$$
+v^2 = v_0^2 + 2a\,(x - x_0)
+$$
+
+<WorkedExample title="A runway">
+
+A plane starts from rest, speeds up at $a = 2$ m/s² and needs 80 m/s to take off.
+
+1. No time is asked for, so use $v^2 = v_0^2 + 2a(x - x_0)$ with $v_0 = 0$.
+2. $x - x_0 = v^2 / 2a = 6400 / 4 =$ <Value of="runwayLength" /> m of runway.
+3. It takes $v/a =$ <Value of="runwayTime" /> s; $x = \tfrac12 a t^2 = 1600$ m agrees.
+
+</WorkedExample>
+
+<KnowledgeCheck id="accel-timeless-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- The distance covered is the area under $v(t)$. With constant acceleration it is a trapezoid: $x - x_0 = \tfrac{v_0 + v}{2}\, t$.
+- $x = x_0 + v_0 t + \tfrac12 a t^2$: the rectangle $v_0 t$ plus the triangle $\tfrac12 a t^2$. From rest, twice the time is four times the distance.
+- Against time, $x$ is a parabola whose slope at each moment is the velocity.
+- Without the time: $v^2 = v_0^2 + 2a(x - x_0)$.
+
+</Summary>

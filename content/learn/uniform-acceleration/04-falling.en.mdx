@@ -1,0 +1,76 @@
+{/* Uniformly accelerated motion, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Every body falls alike">
+
+Drop a stone and a sheet of paper and the stone lands first; crumple the paper into a ball and the two land together. The air held the flat sheet back. Galileo argued, and every experiment since has confirmed, that without air every body falls with the same acceleration, whatever its mass or what it is made of. In 1971 an astronaut on the Moon, where there is no air, dropped a hammer and a feather together, and they landed together.
+
+<Definition term="Free fall">
+
+A body in **free fall** moves under gravity alone. Near the Earth's surface it has the acceleration $g = 9.81$ m/s², downward. We measure $x$ up from the ground, so the acceleration is $a = -g$ the whole time: while the body rises, at the top and while it falls.
+
+</Definition>
+
+Everything in lessons 1 to 3 applies, with $a = -g$:
+
+$$
+x = x_0 + v_0\, t - \tfrac12\, g\, t^2 , \qquad v = v_0 - g\, t
+$$
+
+<KnowledgeCheck id="accel-together-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Dropped from a height">
+
+Let go from rest at a height $h$, so that $x_0 = h$ and $v_0 = 0$, a body reaches the ground, $x = 0$, when $h = \tfrac12 g t^2$; then $v^2 = 2 g h$, and its velocity points down:
+
+$$
+t = \sqrt{\frac{2h}{g}} , \qquad v = -\sqrt{2 g h}
+$$
+
+<Simulation preset="drop" />
+
+In <Preset name="drop" />, A starts at $x_0 = 45$ m with $v_0 = 0$ m/s and $a = -9.81$ m/s², for up to $t_{\max} = 5$ s. It reaches the ground after <Value of="dropTime" /> s, moving at <Value of="dropV" /> m/s, and the run ends.
+
+The position curve bends down ever more steeply, and the dots on the strip at the right spread out going down. In the first second the stone falls <Value of="fallFirst" /> m, in the next <Value of="fallSecond" /> m and in the third <Value of="fallThird" /> m: the odd numbers again, now 1, 3, 5 times $\tfrac12 g \times (1\ \text{s})^2$.
+
+<KnowledgeCheck id="accel-drop-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Thrown upward">
+
+A ball thrown straight up at $v_0$ slows down by 9.81 m/s every second, as if it were braking. It is at rest at the top after $v_0/g$, having risen the braking distance, and then falls back:
+
+$$
+t_\uparrow = \frac{v_0}{g} , \qquad H = \frac{v_0^2}{2g}
+$$
+
+<Simulation preset="throw" />
+
+In <Preset name="throw" />, A starts at $x_0 = 0$ m with $v_0 = 15$ m/s and $a = -9.81$ m/s², turning back when it comes to rest, for up to $t_{\max} = 5$ s. It rises for <Value of="throwTopTime" /> s to <Value of="throwTop" /> m, and is back at the ground after <Value of="throwTime" /> s, moving at <Value of="throwV" /> m/s.
+
+<KnowledgeCheck id="accel-throw-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The way down mirrors the way up">
+
+The ball takes as long to come down as to go up, twice <Value of="throwTopTime" /> s in all, and passes every height at the same speed on both trips, in opposite directions. The formula without the time says why: $v^2 = v_0^2 - 2g(x - x_0)$ gives the same $v^2$ at the same height, so the speed there is the same, going up or coming down.
+
+<Figure id="accel-throw" caption="The ball thrown up at 15 m/s. Above, its height against time, a parabola whose two halves mirror each other about the top, at 1.53 s and 11.47 m. Below, its velocity: a straight line from 15 to −15 m/s, crossing zero at the top with the same slope, −9.81 m/s², as everywhere else." />
+
+At the top the velocity is zero but the acceleration is not: the velocity is changing there as fast as anywhere, from upward to downward. The acceleration panel of the simulation shows $-g$ the whole time, from the throw to the landing.
+
+<KnowledgeCheck id="accel-mirror-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Without air every body falls with the same acceleration, $g = 9.81$ m/s². With $x$ measured upward, $a = -g$ at every moment of the flight.
+- Dropped from a height $h$, a body lands after $\sqrt{2h/g}$ at the speed $\sqrt{2gh}$.
+- Thrown up at $v_0$, it rises for $v_0/g$ to $v_0^2/2g$, and takes as long to come back down.
+- At the same height the speed is the same going up and coming down; at the top $v = 0$ but $a = -g$.
+
+</Summary>

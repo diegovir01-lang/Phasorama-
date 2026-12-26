@@ -1,0 +1,79 @@
+{/* Movimiento uniformemente acelerado, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Más rápido, lo mismo cada segundo">
+
+Un auto espera en un semáforo. Cuando se pone en verde arranca, y un pasajero lee el velocímetro una vez por segundo: 0, 2, 4, 6, 8 m/s. La rapidez no es constante, pero su manera de cambiar sí lo es: crece 2 m/s en cada segundo. Un movimiento en línea recta cuya velocidad cambia lo mismo en cada intervalo de tiempo igual es **uniformemente acelerado**, y ese cambio por segundo es su aceleración.
+
+<Definition term="Aceleración">
+
+La **aceleración** de un cuerpo que se mueve a lo largo de una recta es el ritmo al que cambia su velocidad, $a = \Delta v / \Delta t$, en metros por segundo por segundo, m/s². Medimos la posición $x$ a lo largo de la recta, en metros, desde un origen elegido; la velocidad $v$ es positiva cuando el cuerpo se mueve hacia $x$ mayores y negativa cuando se mueve hacia $x$ menores. Una aceleración constante $a$ cambia la velocidad en $a$ cada segundo.
+
+</Definition>
+
+El signo de $a$ dice hacia dónde cambia la velocidad, no si el cuerpo va más rápido. Un auto que se mueve hacia $x$ mayores y frena tiene $v > 0$ y $a < 0$; uno que se mueve hacia $x$ menores y frena tiene $v < 0$ y $a > 0$. Un cuerpo acelera cuando $v$ y $a$ tienen el mismo signo, y frena cuando sus signos son distintos.
+
+<KnowledgeCheck id="accel-sign-check" />
+
+</ConceptSection>
+
+<ConceptSection title="La velocidad es una recta en el tiempo">
+
+Un cuerpo que empieza con velocidad $v_0$ y gana $a$ cada segundo ha ganado $a t$ después de $t$ segundos:
+
+$$
+v = v_0 + a\, t
+$$
+
+Dibujada contra el tiempo, la velocidad es una recta. Empieza en $v_0$ cuando $t = 0$, y su pendiente, lo que sube $v$ en cada segundo, es la aceleración: empinada para una aceleración fuerte, plana cuando $a = 0$, hacia abajo cuando $a < 0$.
+
+<WorkedExample title="Acelerando desde 10 m/s">
+
+Un auto que va a $v_0 = 10$ m/s acelera a $a = 1{,}5$ m/s².
+
+1. Cada segundo gana 1,5 m/s: después de 4 s va a $10 + 1{,}5 \times 4 =$ <Value of="movingV4" /> m/s.
+2. Después de 8 s va a $10 + 1{,}5 \times 8 =$ <Value of="movingV" /> m/s.
+3. En una gráfica de $v$ contra $t$ estos puntos están en una sola recta, que empieza en 10 m/s y sube 1,5 m/s por cada segundo.
+
+</WorkedExample>
+
+<KnowledgeCheck id="accel-velocity-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Lo que estás viendo">
+
+La simulación dibuja tres gráficas contra el tiempo $t$, en segundos. Arriba está la posición $x$, en metros, de un móvil llamado A, en azul; a su lado, a la derecha, una franja representa el camino, vertical y a la misma escala que el eje $x$, con el punto de A sobre ella. Puntos huecos marcan dónde estaba A a intervalos de tiempo iguales, sobre la curva y sobre el camino. Una línea negra toca la curva en el instante presente: su pendiente es la velocidad, que imprime. En medio está la velocidad $v$, en m/s, con el área bajo ella sombreada, y abajo la aceleración $a$, en m/s². Una línea punteada marca el instante presente en las tres. El contador junto al botón de reproducir marca el tiempo $t$ en segundos.
+
+<Simulation preset="start" />
+
+En <Preset name="start" />, A parte de $x_0 = 0$ m con $v_0 = 0$ m/s y $a = 2$ m/s², durante como máximo $t_{\max} = 10$ s. Después de 10 s va a <Value of="startV" /> m/s y está a <Value of="startX" /> m del inicio.
+
+<Figure id="accel-strobe" caption="El auto que arranca desde el reposo a 2 m/s², cada segundo durante 5 s. Recorre 1 m en el primer segundo, 3 m en el segundo, luego 5, 7 y 9 m: cada segundo 2 m más que en el anterior." />
+
+Los puntos sobre el camino se separan. En el primer segundo A recorre <Value of="startGap1" /> m, en el segundo <Value of="startGap2" /> m, luego <Value of="startGap3" /> m y <Value of="startGap4" /> m: los números impares, cada uno <Value of="startGapStep" /> m más que el anterior. Cada segundo A empieza más rápido que el anterior, así que avanza más. La lección 2 muestra por qué los pasos salen exactamente 1, 3, 5, 7.
+
+<KnowledgeCheck id="accel-gaps-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Frenar, detenerse y dar la vuelta">
+
+Una bola lanzada rampa arriba a 6 m/s frena 2 m/s cada segundo: $v = 6 - 2t$. Después de <Value of="rampTurnTime" /> s su velocidad es cero, y por un instante la bola está en reposo. Pero la rampa sigue tirando de ella hacia abajo, así que su velocidad sigue cambiando al mismo ritmo, ahora hacia valores negativos: la bola vuelve a bajar, cada vez más rápido. En la gráfica de la velocidad la recta simplemente sigue a través del cero.
+
+<Figure id="accel-velocity" caption="Cuatro velocidades contra el tiempo, cada una marcada con su fórmula. Desde el reposo a 2 m/s², 2t, y desde 10 m/s a 1,5 m/s², 10 + 1,5t, las dos acelerando. La bola en la rampa, 6 − 2t, cruza el cero a los 3 s y da la vuelta. Un auto que frena, 20 − 5t, se detiene a los 4 s y se queda en reposo." />
+
+Un auto que frena es distinto. Sus frenos pueden reducir su velocidad pero no empujarlo hacia atrás, así que una vez en reposo se queda en reposo, con $v = 0$ y $a = 0$. La simulación tiene un interruptor para cada caso: con $v = 0 \Rightarrow a = 0$ activado, un móvil que llega al reposo se queda ahí, como el auto; desactivado, da la vuelta, como la bola.
+
+<KnowledgeCheck id="accel-rest-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- La aceleración es el ritmo al que cambia la velocidad, $a = \Delta v / \Delta t$, en m/s²; con aceleración constante la velocidad cambia en $a$ cada segundo.
+- $v = v_0 + a t$: contra el tiempo la velocidad es una recta cuya pendiente es $a$.
+- El signo de $a$ es la dirección en que cambia la velocidad. Un cuerpo acelera cuando $v$ y $a$ tienen el mismo signo y frena cuando son distintos.
+- Desde el reposo, las distancias en segundos sucesivos crecen como 1, 3, 5, 7, …
+- Un cuerpo puede estar en reposo un instante sin que su aceleración sea cero: entonces da la vuelta.
+
+</Summary>

@@ -1321,6 +1321,63 @@ formula for its solution, and why a laboratory computes in small steps. It prepa
 - *Kinematics* gains its first module; sixteen units in all.
 - Pro gains a unit; the free path is unchanged.
 
+## ADR-050 · A new unit: uniformly accelerated motion, along a straight line (Pro, first lesson free) · accepted (your instruction) · 2026-12-26
+
+**Context.** After projectile motion (ADR-049) the standing instruction is to keep building the modules marked "coming
+soon", in the style of the others. *Kinematics* listed *Uniformly accelerated motion* as planned, and the projectile
+unit already pointed back to it. It is where kinematics starts: velocity that changes, the distance as the area under
+v(t), braking, catching up and free fall, the ideas every later unit of mechanics takes for granted.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: a velocity that changes steadily (a = Δv/Δt, the sign of a against the sign of v,
+  v = v₀ + at as a line, the odd numbers 1, 3, 5, 7 from rest, turning back against staying at rest); the position as
+  the area under v (the trapezoid, x = x₀ + v₀t + ½at², the slope of x(t), v² = v₀² + 2a(x − x₀)); braking, turning
+  back and catching up (v₀²/2|a|, the reaction time, the ramp's way down replaying its way up, the meeting and the
+  widest gap at equal speeds); free fall (a = −g with x measured up, a drop from a height, a throw up, the way down
+  mirroring the way up); the laboratory (six experiments, each with a prediction before the explanation); and the
+  synthesis. It points back to uniform motion and on to projectile motion, Newton's laws and Riemann sums.
+- **Its simulation** (`packages/sims/src/accelerated-motion`, version 1.0.0) integrates nothing: each mover's motion is
+  a few stretches of constant acceleration (`pieces`: before the reaction time t_r, accelerating, and at rest once a
+  mover that stops comes to rest), evaluated exactly every 0.02 s (`exact`). Mover A has x₀, v₀, a and t_r; an
+  optional mover B has its own x_B(0), v_B(0) and a_B; a switch sets whether a mover that comes to rest stays there
+  (v = 0 ⇒ a = 0) or turns back; t_max bounds the run, which also ends when a mover comes back to x = 0, with its last
+  frame there exactly. The scene gives the stops, the turns, the meetings and the moments of equal speed, each from the
+  formulas. It draws three panels against time: x(t) with an upright strip at its right for the road, hollow dots every
+  1, 0.5 or 0.25 s by the run's length, and the tangent at the present moment labelled with v (on the first spot around
+  the point that no curve crosses, else the one that covers fewest points); v(t) with the area under A's shaded and read
+  as x − x₀; and a(t). Presets: `start`, `moving`, `brake`, `reaction`, `ramp`, `drop`, `throw`, `chase`. The readout
+  (`AcceleratedMotionReadout`) gives the time, A's position and velocity beside v₀ + at and x₀ + v₀t + ½at², the
+  average velocity and v² beside (v₀ + v)/2 and v₀² + 2a(x − x₀) while the acceleration has held, the stop or the turn
+  beside v₀²/2|a| (with v₀t_r when there is a reaction time), and with B the meeting and the moment of equal speeds.
+- **Its references** (`science/phasorama_science/accelerated_motion.py`, `accelerated-motion-structure.json`). SciPy's
+  DOP853 integrates every preset and 60 random runs stretch by stretch, with events for the stops, the meetings and the
+  ground; SymPy derives the position, the formula without the time, the average velocity, the odd numbers, braking,
+  the reaction distance, four times the distance at twice the speed, the turn and the way back, the fall and the
+  chase. The TypeScript tests check the runs against DOP853 to 1e-9 (1e-8 over the grid), the formulas at every frame,
+  the ground and frame limits, and what the lessons state.
+- **Its figures** (`figures/motion.tsx`, numbers from `figures/motion-data.ts`, the module's own `pieces`, `exact` and
+  scene): blue, mover A, the body each figure follows; orange, mover B; ink, the tangents and the guides of the theory;
+  gray, the rectangle v₀t and the part of a stop before the brakes act. Seven figures: the car from rest every second
+  on the road with the gaps 1, 3, 5, 7, 9 m; four velocities against time, each labelled with its formula; the area
+  under v(t) as a rectangle and a triangle; x = t² with its tangents at 2, 5 and 8 s; stopping distances from 10 to
+  30 m/s split into reaction and braking; the chase with its widest gap and its meeting; and the throw up, its height
+  with mirrored pairs and its velocity. The cover is the chase, positions above and velocities below. Tests check each
+  against the lessons and the formulas.
+- **What a lesson describes, its simulation loads.** `uniform-acceleration-lessons.test.ts` checks that every
+  simulation and experiment names A's x₀, v₀ and a, the reaction time when there is one, the rule at rest when the
+  acceleration works against the velocity, B when it is on and t_max, and that the descriptions in words hold: the
+  odd numbers, the car staying at rest with a = 0, the trapezoid, the braking distance and the reaction's share, the
+  ramp's way back, the widest gap at equal speeds, the fall's 1, 3, 5, the throw's symmetry with a = −g at every
+  frame, and every experiment's comparison.
+- **Its laboratory equation** shows x and v with τ = max(0, t − t_r), B's line, the rule v = 0 ⇒ a = 0 and
+  0 ≤ t ≤ t_max with x ≥ 0, every control marked (ADR-039). The clock reads t in seconds.
+
+**Consequences.**
+- *Kinematics* gains its second module; seventeen units in all.
+- Pro gains a unit; the free path is unchanged.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |
