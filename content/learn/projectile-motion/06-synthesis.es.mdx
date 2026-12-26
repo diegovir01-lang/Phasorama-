@@ -1,0 +1,84 @@
+{/* Movimiento parabólico, lección 6: síntesis y evaluación final (español). */}
+
+<Summary>
+
+**La unidad en una página.**
+
+- Sin aire, un proyectil se mueve en horizontal con la rapidez constante $v_0 \cos\theta$ y en vertical en caída libre con aceleración $g$; los dos movimientos son independientes.
+- Su trayectoria es una **parábola**. Desde el suelo cae tras $T = 2 v_0 \sin\theta / g$, en $R = v_0^2 \sin 2\theta / g$, después de subir hasta $H = v_0^2 \sin^2\theta / 2g$.
+- El alcance es máximo a 45°, e igual para ángulos complementarios. Desde una altura $h_0$ el mejor ángulo es menor, $\tan\theta^* = v_0 / \sqrt{v_0^2 + 2 g h_0}$.
+- La resistencia del aire frena la bola contra su velocidad, y la **rapidez terminal** $v_t$, donde el arrastre equilibra el peso, describe cuán fuerte es.
+- Un arrastre proporcional a $v$ mantiene independientes los movimientos: las velocidades decaen como $e^{-kt}$ hacia 0 en horizontal y $-v_t$ en vertical, con $k = g/v_t$, y la caída necesita la W de Lambert.
+- Un arrastre que crece como $v^2$, la ley para bolas en el aire, acopla los dos movimientos; la trayectoria se calcula paso a paso. Hacia arriba en vertical tiene fórmula, con una caída más larga que la subida.
+- Con arrastre la trayectoria es más baja, más corta y más empinada al final, el mejor ángulo es menor que 45°, y la bola cae con menos energía de la que tenía al lanzarse.
+
+</Summary>
+
+<KeyEquations>
+
+El vuelo sin aire, desde una altura $h_0$:
+
+$$
+\begin{gathered}
+x = v_0 \cos\theta\; t , \\[4pt]
+y = h_0 + v_0 \sin\theta\; t - \tfrac12 g t^2 , \\[4pt]
+y = h_0 + x \tan\theta - \frac{g\, x^2}{2 v_0^2 \cos^2\theta} .
+\end{gathered}
+$$
+
+Desde el suelo: el tiempo de vuelo, la altura máxima y el alcance.
+
+$$
+\begin{gathered}
+T = \frac{2 v_0 \sin\theta}{g} , \qquad H = \frac{v_0^2 \sin^2\theta}{2g} , \\[4pt]
+R = \frac{v_0^2 \sin 2\theta}{g} .
+\end{gathered}
+$$
+
+Las dos leyes del aire, con la tasa de frenado $D$:
+
+$$
+\begin{gathered}
+\ddot x = -D\, \dot x , \qquad \ddot y = -g - D\, \dot y , \\[4pt]
+D = \frac{g}{v_t} \ \ (\propto v) , \qquad D = \frac{g\, v}{v_t^2} \ \ (\propto v^2) .
+\end{gathered}
+$$
+
+Arrastre proporcional a la rapidez, con $k = g/v_t$:
+
+$$
+\begin{aligned}
+x(t) &= \frac{v_0 \cos\theta}{k}\, \big(1 - e^{-kt}\big) , \\
+y(t) &= h_0 + \frac{v_0 \sin\theta + v_t}{k}\, \big(1 - e^{-kt}\big) - v_t\, t .
+\end{aligned}
+$$
+
+Hacia arriba en vertical con arrastre que crece como $v^2$:
+
+$$
+\begin{gathered}
+t_\uparrow = \frac{v_t}{g} \arctan\frac{v_0}{v_t} , \\[4pt]
+H = \frac{v_t^2}{2g} \ln\!\Big(1 + \frac{v_0^2}{v_t^2}\Big) .
+\end{gathered}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Pensar que la bola se detiene en el punto más alto.** Ahí solo la velocidad vertical es cero; la bola sigue moviéndose en horizontal a $v_0 \cos\theta$, y la gravedad sigue tirando de ella hacia abajo con $g$.
+- **Esperar que un tiro más rápido caiga más despacio.** Lanzada en horizontal desde una altura, toda bola cae tras $\sqrt{2 h_0/g}$, sea cual sea su rapidez.
+- **Escribir $\sin\theta$ en lugar de $\sin 2\theta$.** El alcance es $v_0^2 \sin 2\theta / g$: tiene el producto del tiempo, $\propto \sin\theta$, y la rapidez horizontal, $\propto \cos\theta$.
+- **Usar 45° desde una altura, o con aire.** 45° es el mejor solo desde el suelo y sin aire; una altura o un arrastre bajan los dos el mejor ángulo.
+- **Esperar que la trayectoria con arrastre sea simétrica.** Alcanza su punto más alto pasada la mitad y baja más empinada de lo que subió, más lenta y más tarde.
+- **Usar $D = g/v_t$ para una bola.** Para el arrastre del aire sobre una bola, que crece como $v^2$, la tasa de frenado $g\, v/v_t^2$ cambia a lo largo del vuelo.
+
+</CommonMistakes>
+
+<ConceptSection title="Evaluación final">
+
+Estas preguntas cubren toda la unidad. Cada respuesta se explica, correcta o no, y puedes repetir la evaluación tantas veces como quieras.
+
+<FinalAssessment />
+
+</ConceptSection>

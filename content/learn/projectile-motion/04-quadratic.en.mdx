@@ -1,0 +1,83 @@
+{/* Projectile motion, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Drag that grows as the square of the speed">
+
+A ball, a stone or a raindrop pushes air out of its way, and the air it sets moving carries momentum away from it. For such bodies the drag is close to $\tfrac12 \rho\, C_d A\, v^2$, with $\rho$ the density of the air, $A$ the area the body shows to it and $C_d$ a number near 0.5 for a smooth ball: it grows as the square of the speed and points against the velocity. Per unit mass that is an acceleration $c\, v^2$, and falling it balances the weight when $c\, v_t^2 = g$, so again one terminal speed $v_t$ describes the air, now with $c = g/v_t^2$.
+
+Lessons 3 and 4 can then be written alike, with a **braking rate** $D$ that multiplies each component of the velocity:
+
+$$
+\ddot x = -D\, \dot x , \qquad \ddot y = -g - D\, \dot y .
+$$
+
+With drag proportional to the speed, $D = g/v_t$, the constant $k$ of lesson 3. With drag that grows as $v^2$, $D = g\, v / v_t^2$, where $v = \sqrt{\dot x^2 + \dot y^2}$ is the speed, and $D$ changes along the flight. These are the equations the laboratory shows and runs, with $D = 0$ without air.
+
+<Definition term="Coupled motions">
+
+With $D = g\, v/v_t^2$, the speed $v$ contains both parts of the velocity, so the horizontal braking depends on how fast the ball moves up or down, and the other way round. The two motions are **coupled**: what lesson 1 relied on, that each one ignores the other, is gone.
+
+</Definition>
+
+<KnowledgeCheck id="proj-coupled-check" />
+
+</ConceptSection>
+
+<ConceptSection title="No formula, so steps">
+
+Coupled and nonlinear, these equations have no solution in elementary functions, or even with Lambert's W. The laboratory solves them as a computer solves most equations of motion: it starts from the launch and takes steps of a thousandth of a second, each one computed with the fourth-order Runge–Kutta method, which samples the derivatives four times per step. Once the steps are small, halving them divides the error by about sixteen. The landing is found inside the last step, at the moment where $y = 0$.
+
+<Figure id="projectile-steps" caption="The light ball's flight computed with steps of 0.5 s, 0.25 s and the laboratory's 0.001 s. Half-second steps are too coarse for drag this strong, and the flight lands nearly 2 m short; quarter-second steps already land within 6 cm of the laboratory's." />
+
+The method can be checked where a formula exists. Without air it reproduces lesson 2's parabola, and with drag proportional to the speed, lesson 3's exponentials; the results table prints the formula beside the run. The tests of this site also compare it with an independent solver to 9 digits.
+
+</ConceptSection>
+
+<ConceptSection title="Straight up and back down">
+
+One throw does have a formula: straight up, with $\dot x = 0$, where $v = |\dot y|$. On the way up gravity and drag both point down, $\dot v = -g\,(1 + v^2/v_t^2)$, and on the way down drag points up, $\dot v = g\,(1 - v^2/v_t^2)$. Their solutions use tangents and hyperbolic tangents. The ball rises for a time $t_\uparrow$ to a height $H$,
+
+$$
+t_\uparrow = \frac{v_t}{g} \arctan\frac{v_0}{v_t} , \qquad H = \frac{v_t^2}{2g} \ln\!\Big(1 + \frac{v_0^2}{v_t^2}\Big) ,
+$$
+
+then falls a distance $(v_t^2/g) \ln\cosh(g t/v_t)$ in a time $t$, at a speed $v_t \tanh(g t/v_t)$ that tends to $v_t$. It lands at $v = v_0 v_t / \sqrt{v_0^2 + v_t^2}$, less than both the launch speed and the terminal speed.
+
+<Simulation preset="vertical" />
+
+In <Preset name="vertical" />, $v_0 = 30$ m/s at $\theta = 90^\circ$ from $h_0 = 0$ m, with $g = 9.81$ m/s², with drag that grows as $v^2$, $v_t = 20$ m/s. It rises for <Value of="verticalUp" /> s to <Value of="verticalTop" /> m, falls for <Value of="verticalDown" /> s and lands at <Value of="verticalImpact" /> m/s. Without air it would rise for <Value of="verticalVacuumUp" /> s to <Value of="verticalVacuumTop" /> m.
+
+<KnowledgeCheck id="proj-vertical-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The best angle moves down">
+
+Drag takes away speed in proportion to the time spent in the air, and a steep throw spends long in the air for the distance it covers. So with drag a lower throw gives up less, and the best angle drops below 45°: the more drag, the lower it goes. The range panel of the laboratory, drawn with the same drag, shows the hump shifted to the left and lowered, beside the dashed one without air.
+
+<Figure id="projectile-ranges" caption="The range against the angle for a throw at 25 m/s from the ground: without air (dashed gray), and with drag that grows as v², for terminal speeds of 30, 20 and 10 m/s. The dot on each curve is its best angle: 45° without air, lower as the drag grows." />
+
+<Simulation preset="light" />
+
+In <Preset name="light" />, $v_0 = 25$ m/s at $\theta = 45^\circ$ from $h_0 = 0$ m, with $g = 9.81$ m/s², with drag that grows as $v^2$, $v_t = 10$ m/s, like a light plastic ball. It lands only <Value of="lightRange" /> m away, against <Value of="lightVacuumRange" /> m without air, coming down at <Value of="lightImpactAngle" />° at <Value of="lightImpact" /> m/s. The range panel puts its best angle at <Value of="lightBest" />°, for <Value of="lightBestRange" /> m.
+
+<KnowledgeCheck id="proj-best-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Where the energy goes">
+
+Per unit mass, a ball's energy is $\tfrac12 v^2 + g y$. Without air it stays the same all through the flight; with drag the air takes some of it at every moment, and the ball lands with less kinetic energy than it was thrown with, even when it lands at the height it started from. In <Preset name="fast" />, a ball thrown at $v_0 = 40$ m/s and $\theta = 40^\circ$ through air with $v_t = 35$ m/s, about a baseball's, lands at <Value of="fastImpact" /> m/s after <Value of="fastRange" /> m, instead of <Value of="fastVacuumRange" /> m without air.
+
+<KnowledgeCheck id="proj-energy-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Drag on a ball grows as $v^2$; per unit mass it is $g v^2 / v_t^2$, against the velocity.
+- Both laws read $\ddot x = -D\, \dot x$, $\ddot y = -g - D\, \dot y$, with $D = g/v_t$ (proportional to $v$) or $D = g\, v/v_t^2$ (proportional to $v^2$).
+- With $v^2$ drag the two motions are coupled, and the path has no formula: it is computed step by step.
+- Straight up: $t_\uparrow = (v_t/g) \arctan(v_0/v_t)$, $H = (v_t^2/2g) \ln(1 + v_0^2/v_t^2)$; the fall takes longer and lands slower than the launch.
+- With drag the best angle is below 45°, and the ball lands with less energy than it was thrown with.
+
+</Summary>

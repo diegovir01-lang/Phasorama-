@@ -985,6 +985,88 @@
         "energyNote": "en los 199 puntos: {start} mJ al inicio, {end} mJ al final",
         "energyDampedNote": "en los 199 puntos: {start} mJ al inicio, {end} mJ al final; e^(−γt) predice {predicted} mJ"
       }
+    },
+    "projectile": {
+      "title": "Una bola lanzada por el aire",
+      "describe": "Una bola lanzada a v₀ = {speed} m/s y θ = {angle}° desde una altura h₀ = {height} m, con g = {gravity} m/s², mostrada como su altura y frente a la distancia x con la misma escala, con el alcance para cada ángulo de lanzamiento debajo. {law, select, none {No hay resistencia del aire, así que la trayectoria es una parábola.} linear {La resistencia del aire es proporcional a la rapidez, con rapidez terminal vₜ = {terminal} m/s.} other {La resistencia del aire crece con el cuadrado de la rapidez, con rapidez terminal vₜ = {terminal} m/s.}} {landed, select, yes {Cae tras {time} s, a {range} m, después de subir hasta {top} m.} other {Sigue en el aire al final de la simulación, después de subir hasta {top} m.}} Con este aire, el ángulo que lanza más lejos es θ* = {best}°.",
+      "params": {
+        "speed": "v₀, rapidez de lanzamiento (m/s)",
+        "angle": "θ, ángulo de lanzamiento (°)",
+        "height": "h₀, altura de lanzamiento (m)",
+        "gravity": "g, gravedad (m/s²)",
+        "law": "D, resistencia del aire",
+        "terminal": "vₜ, rapidez terminal (m/s)"
+      },
+      "options": {
+        "law": {
+          "none": "Ninguna (D = 0)",
+          "linear": "Proporcional a v (D = g/vₜ)",
+          "quadratic": "Proporcional a v² (D = gv/vₜ²)"
+        }
+      },
+      "presets": {
+        "basic": "Pateada a 45°",
+        "cliff": "Lanzada en horizontal desde un acantilado",
+        "moon": "Pateada a 45° en la Luna",
+        "linear": "Arrastre proporcional a v",
+        "fast": "Una bola rápida, arrastre ∝ v²",
+        "light": "Una bola ligera, arrastre ∝ v²",
+        "vertical": "Hacia arriba, arrastre ∝ v²"
+      },
+      "layers": {
+        "vacuum": "El vuelo sin aire, discontinuo",
+        "strobe": "La bola cada 0,2 s",
+        "vectors": "La velocidad y sus dos partes",
+        "range": "El alcance para cada ángulo"
+      },
+      "canvas": {
+        "noAir": "sin aire",
+        "linearDrag": "arrastre ∝ v",
+        "quadraticDrag": "arrastre ∝ v²",
+        "vacuum": "sin aire",
+        "rangeTitle": "alcance R (m) frente al ángulo de lanzamiento θ (°)"
+      },
+      "readout": {
+        "title": "Resultados: la teoría junto a la simulación",
+        "time": "Tiempo de vuelo T",
+        "inAir": "sigue en el aire",
+        "inAirNote": "la simulación terminó en t = {duration} s antes de que la bola cayera",
+        "timeFormula": "la fórmula da {t} s",
+        "timeLambert": "la W de Lambert da {t} s",
+        "timeVacuum": "no hay fórmula con este aire; sin aire, {t} s",
+        "range": "Alcance R",
+        "rangeFormula": "la fórmula da {r} m",
+        "rangeLambert": "la fórmula da {r} m",
+        "rangeVacuum": "sin aire, {r} m",
+        "top": "Punto más alto H",
+        "topValue": "H = {h} m en t = {t} s",
+        "topFormula": "la fórmula da {h} m en {t} s",
+        "topLambert": "la fórmula da {h} m en {t} s",
+        "topVacuum": "sin aire, {h} m en {t} s",
+        "updown": "Tiempo de subida, tiempo de bajada",
+        "updownValue": "{up} s de subida, {down} s de bajada",
+        "updownFormula": "la fórmula da {up} s y {down} s",
+        "updownLambert": "las fórmulas dan {up} s y {down} s",
+        "updownVacuum": "sin aire, {up} s y {down} s",
+        "landing": "Rapidez y ángulo de caída",
+        "landingValue": "{v} m/s, {a}° bajo la horizontal",
+        "landingFormula": "la fórmula da {v} m/s a {a}°",
+        "landingLambert": "la fórmula da {v} m/s a {a}°",
+        "landingVacuum": "sin aire, {v} m/s a {a}°",
+        "best": "Mejor ángulo con este aire θ*",
+        "bestValue": "θ* = {a}°, R = {r} m",
+        "bestNote": "sin aire, θ* = {a}° y R = {r} m",
+        "bestNoteNone": "tan θ* = v₀/√(v₀² + 2gh₀): 45° desde el suelo",
+        "drag": "Tasa de frenado D",
+        "dragNoneNote": "sin aire: solo actúa la gravedad",
+        "dragLinearNote": "constante; en horizontal, la bola nunca pasa de x∞ = v₀ cos θ/D = {x} m",
+        "dragQuadraticValue": "D = gv/vₜ²: {start} s⁻¹ en el lanzamiento, {end} s⁻¹ en la caída",
+        "dragQuadraticNote": "cambia con la rapidez v, así que los dos movimientos están acoplados",
+        "dragQuadraticAirNote": "cambia con la rapidez v, así que los dos movimientos están acoplados; el segundo valor es al final de la simulación",
+        "energy": "Energía por kilogramo, ½v² + gy",
+        "energyNoneNote": "la misma en el lanzamiento y en la caída: sin aire solo actúa la gravedad",
+        "energyDragNote": "el aire se llevó {lost} de ella"
+      }
     }
   },
   "privacy": {

@@ -1,0 +1,79 @@
+{/* Movimiento parabólico, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Una bola que cae y otra lanzada">
+
+Haz rodar una bola fuera del borde de una mesa y, en el mismo instante, deja caer una segunda bola desde el mismo borde. La que rueda cae más lejos, y aun así las dos llegan juntas al suelo. La gravedad tira de cada una hacia abajo y les hace exactamente lo mismo; la rapidez de la primera sobre la mesa no cambia en nada lo rápido que cae.
+
+Sin aire, entonces, el vuelo de un objeto lanzado son dos movimientos que no se afectan entre sí: uno horizontal, a rapidez constante, y otro vertical, la misma caída libre que la de un objeto que se suelta. Esa sola idea, que se remonta a Galileo, es toda esta lección.
+
+<Definition term="Proyectil">
+
+Un **proyectil** es un cuerpo que, una vez lanzado, se mueve solo bajo la gravedad. Cerca de la superficie de la Tierra la gravedad da a todos los cuerpos la misma aceleración hacia abajo, $g = 9{,}81$ m/s². Medimos $x$ en horizontal desde el pie del punto de lanzamiento e $y$ hacia arriba desde el suelo, ambas en metros. Las lecciones 3 y 4 añaden el aire.
+
+</Definition>
+
+<KnowledgeCheck id="proj-together-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Las ecuaciones del movimiento">
+
+Sin aire la única fuerza es el peso, así que la aceleración es $\ddot x = 0$ en horizontal y $\ddot y = -g$ en vertical. Una bola lanzada con rapidez $v_0$ y ángulo $\theta$ sobre la horizontal, desde una altura $h_0$, empieza con una velocidad cuya parte horizontal es $v_0 \cos\theta$ y cuya parte vertical es $v_0 \sin\theta$. Integrar cada aceleración dos veces da su posición:
+
+$$
+\begin{aligned}
+x(t) &= v_0 \cos\theta\; t , \\
+y(t) &= h_0 + v_0 \sin\theta\; t - \tfrac12\, g\, t^2 .
+\end{aligned}
+$$
+
+Su velocidad tiene una parte horizontal $\dot x = v_0 \cos\theta$ que nunca cambia, y una parte vertical $\dot y = v_0 \sin\theta - g t$ que baja $g$, 9,81 m/s, cada segundo.
+
+<WorkedExample title="Una patada a 45°">
+
+Se patea una bola desde el suelo a $v_0 = 20$ m/s con $\theta = 45^\circ$.
+
+1. Las dos partes de la velocidad empiezan en $20 \times \cos 45^\circ = 20 \times \sin 45^\circ \approx$ <Value of="basicVx" /> m/s.
+2. Tras 1 s está a <Value of="oneSecondX" /> m en horizontal, y a $14{,}14 - \tfrac12 \times 9{,}81 \times 1^2 \approx$ <Value of="oneSecondY" /> m de altura.
+3. Su velocidad horizontal sigue siendo <Value of="basicVx" /> m/s; su velocidad vertical es $14{,}14 - 9{,}81 \approx$ <Value of="oneSecondVy" /> m/s, así que todavía sube, más despacio.
+
+</WorkedExample>
+
+<KnowledgeCheck id="proj-components-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La simulación dibuja la altura $y$ de la bola frente a la distancia $x$, en metros, con la misma escala en los dos ejes, para que los ángulos se vean como son. La bola es azul, con la trayectoria que ha seguido. Unos puntos huecos marcan dónde estaba cada 0,2 s, cada uno con una marca en el suelo debajo. Unas flechas en la bola muestran su velocidad (negro) y las dos partes de la velocidad, horizontal (naranja) y vertical (magenta). Una curva gris discontinua muestra el vuelo sin aire, que en esta lección es la propia trayectoria. El panel de abajo muestra hasta dónde llegaría el mismo tiro con cada ángulo, el tema de la lección 2. El contador junto al botón de reproducir marca el tiempo $t$ en segundos.
+
+<Simulation preset="cliff" />
+
+En <Preset name="cliff" />, la bola se lanza en horizontal, $v_0 = 10$ m/s con $\theta = 0^\circ$ desde $h_0 = 20$ m, con $g = 9{,}81$ m/s², sin resistencia del aire. Cae tras <Value of="cliffTime" /> s, a <Value of="cliffRange" /> m del pie del acantilado, a <Value of="cliffImpact" /> m/s.
+
+<Figure id="projectile-strobe" caption="Una bola que se suelta desde 20 m (izquierda) y otra lanzada en horizontal a 10 m/s desde la misma altura (derecha), cada 0,2 s. En cada instante las dos están a la misma altura; la lanzada además avanza, la misma distancia en cada intervalo." />
+
+Las marcas en el suelo están igual de separadas: en horizontal, la bola recorre 2 m cada 0,2 s, desde el lanzamiento hasta la caída. Los puntos, en cambio, se separan al bajar, como en cualquier caída. El tiempo hasta caer, $\sqrt{2 h_0 / g}$, es el tiempo de caer $h_0$, sea cual sea la rapidez del lanzamiento.
+
+<KnowledgeCheck id="proj-cliff-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Una parte constante, otra que cambia">
+
+En horizontal, la velocidad conserva su valor de lanzamiento, $v_0 \cos\theta$. En vertical, empieza en $v_0 \sin\theta$, baja a cero en el punto más alto y sigue bajando, ya hacia abajo, hasta la caída. Así que en el punto más alto la bola no está en reposo: se mueve en horizontal a $v_0 \cos\theta$, lo más lento que va en todo el vuelo, y la gravedad sigue tirando de ella hacia abajo con $g$.
+
+<Figure id="projectile-velocity" caption="La bola pateada a 20 m/s y 45°, en nueve instantes igualmente espaciados desde la patada hasta la caída, con su velocidad (negro) y las dos partes de la velocidad. La parte naranja nunca cambia. La parte magenta se acorta lo mismo en cada intervalo, se anula en el punto más alto y luego crece hacia abajo." />
+
+<KnowledgeCheck id="proj-top-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Sin aire, un cuerpo lanzado se mueve en horizontal con la rapidez constante $v_0 \cos\theta$ y en vertical en caída libre, con aceleración $g$ hacia abajo; los dos movimientos no se afectan entre sí.
+- $x = v_0 \cos\theta\; t$ e $y = h_0 + v_0 \sin\theta\; t - \tfrac12 g t^2$.
+- Una bola lanzada en horizontal y otra que se suelta desde la misma altura caen juntas: el tiempo de caída depende solo de la altura.
+- En el punto más alto la velocidad vertical es cero pero la horizontal no; la aceleración es $g$ hacia abajo durante todo el vuelo.
+
+</Summary>

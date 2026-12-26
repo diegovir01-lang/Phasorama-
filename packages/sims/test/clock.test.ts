@@ -28,6 +28,7 @@ describe("every simulation has a clock in its lessons' notation", () => {
     orbits: { symbol: "t", unit: "years" },
     "coupled-oscillators": { symbol: "t", unit: "s" },
     "vibrating-string": { symbol: "t", unit: "s" },
+    projectile: { symbol: "t", unit: "s" },
   };
 
   it("covers the whole catalogue", () => {

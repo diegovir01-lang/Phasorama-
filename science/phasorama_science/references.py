@@ -318,6 +318,21 @@ def write_string(check: bool) -> int:
     return 0
 
 
+def write_projectile(check: bool) -> int:
+    from .projectile import build as build_projectile
+
+    data = build_projectile()
+    path = path_for("projectile-structure")
+    if check:
+        stored = json.loads(path.read_text())
+        ok = _close(data, stored, 1e-9)
+        print(f"projectile-structure: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"projectile-structure: wrote {path.name} ({len(data['presets'])} presets, {len(data['linearGrid'])} linear and {len(data['verticalGrid'])} vertical launches)")
+    return 0
+
+
 def _close(a, b, rel: float) -> bool:
     """Same structure and strings, and every number within rel (relative, or absolute below 1)."""
     if isinstance(a, dict):
@@ -347,6 +362,7 @@ def main(argv: list[str]) -> int:
     status |= write_orbits(check)
     status |= write_coupled(check)
     status |= write_string(check)
+    status |= write_projectile(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

@@ -1,0 +1,94 @@
+{/* Projectile motion, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The path is a parabola">
+
+Lesson 1 gave the position as two functions of time. To see the shape of the path, take the time out: the first equation gives $t = x / (v_0 \cos\theta)$, and putting it into the second leaves $y$ as a function of $x$:
+
+$$
+y = h_0 + x \tan\theta - \frac{g}{2 v_0^2 \cos^2\theta}\, x^2 .
+$$
+
+This is a quadratic in $x$ whose $x^2$ term is negative: the path is a parabola that opens downward, symmetric about its highest point. Galileo showed it in 1638; it holds for every throw, as long as the air can be ignored.
+
+<Figure id="projectile-parabola" caption="The throw at 20 m/s and 45° from the ground. It reaches its greatest height H halfway through the flight, above the middle of its range R, and the path is symmetric about that top." />
+
+</ConceptSection>
+
+<ConceptSection title="Time, height and range">
+
+Take a throw from the ground, $h_0 = 0$. It is back on the ground when $y = 0$, that is when $t\,(v_0 \sin\theta - \tfrac12 g t) = 0$: at the launch, and again at the **time of flight**
+
+$$
+T = \frac{2 v_0 \sin\theta}{g} .
+$$
+
+The ball is highest halfway, at $T/2 = v_0 \sin\theta / g$, where $\dot y = 0$. Putting that time into $y$ gives the **greatest height**, and the time of flight into $x$ gives the **range**, using $2 \sin\theta \cos\theta = \sin 2\theta$:
+
+$$
+\begin{gathered}
+H = \frac{v_0^2 \sin^2\theta}{2g} , \\[4pt]
+R = v_0 \cos\theta\; T = \frac{v_0^2 \sin 2\theta}{g} .
+\end{gathered}
+$$
+
+<WorkedExample title="The 45° throw">
+
+The ball of lesson 1, kicked from the ground at $v_0 = 20$ m/s and $\theta = 45^\circ$.
+
+1. $T = 2 \times 20 \times \sin 45^\circ / 9.81 \approx$ <Value of="basicTime" /> s.
+2. It is highest at $T/2 \approx$ <Value of="basicTopTime" /> s, at $H = 20^2 \times \sin^2 45^\circ / (2 \times 9.81) \approx$ <Value of="basicTop" /> m.
+3. It lands at $R = 20^2 \times \sin 90^\circ / 9.81 \approx$ <Value of="basicRange" /> m.
+
+</WorkedExample>
+
+<KnowledgeCheck id="proj-range-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Which angle goes farthest">
+
+For a given speed, $R = v_0^2 \sin 2\theta / g$ is largest when $\sin 2\theta = 1$, at $\theta = 45^\circ$. And because $\sin 2\theta = \sin(180^\circ - 2\theta)$, the angles $\theta$ and $90^\circ - \theta$ give the same range: a throw at 30° and one at 60° land at the same place, the steeper one higher and later.
+
+<Figure id="projectile-angles" caption="Throws at 20 m/s from the ground at 15°, 30°, 45°, 60° and 75°. The throw at 45° lands farthest. The throws at 30° and 60° land together, and so do those at 15° and 75°, the steeper one of each pair higher and later." />
+
+The lower panel of the simulation draws the range $R$ against the angle $\theta$ for the throw's speed and height: without air, a hump symmetric about 45°, with the throw's own angle as a dot on it and the best angle marked $\theta^*$.
+
+<Simulation preset="basic" />
+
+In <Preset name="basic" />, $v_0 = 20$ m/s at $\theta = 45^\circ$ from $h_0 = 0$ m, with $g = 9.81$ m/s², without air resistance: the ball lands <Value of="basicRange" /> m away after <Value of="basicTime" /> s, farther than at any other angle at that speed.
+
+<KnowledgeCheck id="proj-complement-predict" />
+
+</ConceptSection>
+
+<ConceptSection title="From a height, and on other worlds">
+
+From a height $h_0$, the landing is the positive root of $y = 0$:
+
+$$
+T = \frac{v_0 \sin\theta + \sqrt{v_0^2 \sin^2\theta + 2 g h_0}}{g} .
+$$
+
+The ball now spends longer falling, and a flatter throw, which moves faster across, makes better use of that time: the best angle drops below 45°. Setting $dR/d\theta = 0$ gives
+
+$$
+\tan\theta^* = \frac{v_0}{\sqrt{v_0^2 + 2 g h_0}} .
+$$
+
+From the 20 m cliff of lesson 1 at 10 m/s, $\theta^* \approx$ <Value of="cliffBest" />°, and the ball reaches <Value of="cliffBestRange" /> m.
+
+Every time, height and range above has $g$ in the denominator. On the Moon, where $g = 1.62$ m/s², <Value of="moonRatio" /> times less than on Earth, the same throw stays <Value of="moonRatio" /> times as long in the air and goes that many times higher and farther: <Value of="moonRange" /> m instead of <Value of="basicRange" /> m.
+
+<KnowledgeCheck id="proj-mars-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Without air the path is a parabola, $y = h_0 + x \tan\theta - g x^2 / (2 v_0^2 \cos^2\theta)$.
+- From the ground: $T = 2 v_0 \sin\theta / g$, $H = v_0^2 \sin^2\theta / 2g$ and $R = v_0^2 \sin 2\theta / g$.
+- The range is greatest at 45°, and the same for $\theta$ and $90^\circ - \theta$.
+- From a height the best angle is below 45°: $\tan\theta^* = v_0 / \sqrt{v_0^2 + 2 g h_0}$.
+- Times, heights and ranges all go as $1/g$.
+
+</Summary>

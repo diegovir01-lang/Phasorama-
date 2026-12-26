@@ -1,0 +1,83 @@
+{/* Movimiento parabólico, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Un arrastre que crece con el cuadrado de la rapidez">
+
+Una bola, una piedra o una gota de lluvia empujan el aire fuera de su camino, y el aire que ponen en movimiento se lleva parte de su momento. Para esos cuerpos el arrastre es cercano a $\tfrac12 \rho\, C_d A\, v^2$, con $\rho$ la densidad del aire, $A$ el área que el cuerpo le presenta y $C_d$ un número cercano a 0,5 para una bola lisa: crece con el cuadrado de la rapidez y apunta contra la velocidad. Por unidad de masa es una aceleración $c\, v^2$, y al caer equilibra el peso cuando $c\, v_t^2 = g$, así que de nuevo una rapidez terminal $v_t$ describe el aire, ahora con $c = g/v_t^2$.
+
+Las lecciones 3 y 4 pueden entonces escribirse igual, con una **tasa de frenado** $D$ que multiplica cada componente de la velocidad:
+
+$$
+\ddot x = -D\, \dot x , \qquad \ddot y = -g - D\, \dot y .
+$$
+
+Con arrastre proporcional a la rapidez, $D = g/v_t$, la constante $k$ de la lección 3. Con arrastre que crece como $v^2$, $D = g\, v / v_t^2$, donde $v = \sqrt{\dot x^2 + \dot y^2}$ es la rapidez, y $D$ cambia a lo largo del vuelo. Estas son las ecuaciones que el laboratorio muestra y resuelve, con $D = 0$ sin aire.
+
+<Definition term="Movimientos acoplados">
+
+Con $D = g\, v/v_t^2$, la rapidez $v$ contiene las dos partes de la velocidad, así que el frenado horizontal depende de lo rápido que la bola sube o baja, y al revés. Los dos movimientos están **acoplados**: aquello en lo que se apoyaba la lección 1, que cada uno ignora al otro, ya no vale.
+
+</Definition>
+
+<KnowledgeCheck id="proj-coupled-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Sin fórmula, por pasos">
+
+Acopladas y no lineales, estas ecuaciones no tienen solución en funciones elementales, ni siquiera con la W de Lambert. El laboratorio las resuelve como una computadora resuelve la mayoría de las ecuaciones del movimiento: parte del lanzamiento y avanza en pasos de una milésima de segundo, cada uno calculado con el método de Runge–Kutta de cuarto orden, que evalúa las derivadas cuatro veces por paso. Cuando los pasos ya son pequeños, reducirlos a la mitad divide el error entre cerca de dieciséis. La caída se encuentra dentro del último paso, en el instante en que $y = 0$.
+
+<Figure id="projectile-steps" caption="El vuelo de la bola ligera calculado con pasos de 0,5 s, 0,25 s y los 0,001 s del laboratorio. Los pasos de medio segundo son demasiado gruesos para un arrastre tan fuerte, y el vuelo cae casi 2 m antes; los pasos de un cuarto de segundo ya caen a menos de 6 cm del laboratorio." />
+
+El método puede comprobarse donde existe una fórmula. Sin aire reproduce la parábola de la lección 2, y con arrastre proporcional a la rapidez, las exponenciales de la lección 3; la tabla de resultados imprime la fórmula junto a la simulación. Las pruebas de este sitio también lo comparan con un resolvedor independiente hasta 9 cifras.
+
+</ConceptSection>
+
+<ConceptSection title="Hacia arriba y de vuelta abajo">
+
+Un tiro sí tiene fórmula: hacia arriba en vertical, con $\dot x = 0$, donde $v = |\dot y|$. Al subir la gravedad y el arrastre apuntan los dos hacia abajo, $\dot v = -g\,(1 + v^2/v_t^2)$, y al bajar el arrastre apunta hacia arriba, $\dot v = g\,(1 - v^2/v_t^2)$. Sus soluciones usan tangentes y tangentes hiperbólicas. La bola sube durante un tiempo $t_\uparrow$ hasta una altura $H$,
+
+$$
+t_\uparrow = \frac{v_t}{g} \arctan\frac{v_0}{v_t} , \qquad H = \frac{v_t^2}{2g} \ln\!\Big(1 + \frac{v_0^2}{v_t^2}\Big) ,
+$$
+
+y luego cae una distancia $(v_t^2/g) \ln\cosh(g t/v_t)$ en un tiempo $t$, a una rapidez $v_t \tanh(g t/v_t)$ que tiende a $v_t$. Llega al suelo a $v = v_0 v_t / \sqrt{v_0^2 + v_t^2}$, menos que la rapidez de lanzamiento y que la rapidez terminal.
+
+<Simulation preset="vertical" />
+
+En <Preset name="vertical" />, $v_0 = 30$ m/s con $\theta = 90^\circ$ desde $h_0 = 0$ m, con $g = 9{,}81$ m/s², con arrastre que crece como $v^2$, $v_t = 20$ m/s. Sube durante <Value of="verticalUp" /> s hasta <Value of="verticalTop" /> m, baja durante <Value of="verticalDown" /> s y cae a <Value of="verticalImpact" /> m/s. Sin aire subiría durante <Value of="verticalVacuumUp" /> s hasta <Value of="verticalVacuumTop" /> m.
+
+<KnowledgeCheck id="proj-vertical-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El mejor ángulo baja">
+
+El arrastre quita rapidez en proporción al tiempo en el aire, y un tiro empinado pasa mucho tiempo en el aire para la distancia que recorre. Así que con arrastre un tiro más bajo pierde menos, y el mejor ángulo baja de 45°: cuanto más arrastre, más baja. El panel de alcances del laboratorio, dibujado con el mismo arrastre, muestra la joroba desplazada a la izquierda y más baja, junto a la discontinua sin aire.
+
+<Figure id="projectile-ranges" caption="El alcance frente al ángulo para un tiro a 25 m/s desde el suelo: sin aire (gris discontinuo), y con arrastre que crece como v², para rapideces terminales de 30, 20 y 10 m/s. El punto de cada curva es su mejor ángulo: 45° sin aire, más bajo cuanto más arrastre." />
+
+<Simulation preset="light" />
+
+En <Preset name="light" />, $v_0 = 25$ m/s con $\theta = 45^\circ$ desde $h_0 = 0$ m, con $g = 9{,}81$ m/s², con arrastre que crece como $v^2$, $v_t = 10$ m/s, como una bola ligera de plástico. Cae a solo <Value of="lightRange" /> m, frente a <Value of="lightVacuumRange" /> m sin aire, bajando a <Value of="lightImpactAngle" />° a <Value of="lightImpact" /> m/s. El panel de alcances pone su mejor ángulo en <Value of="lightBest" />°, para <Value of="lightBestRange" /> m.
+
+<KnowledgeCheck id="proj-best-check" />
+
+</ConceptSection>
+
+<ConceptSection title="A dónde va la energía">
+
+Por unidad de masa, la energía de una bola es $\tfrac12 v^2 + g y$. Sin aire se mantiene igual durante todo el vuelo; con arrastre el aire se lleva parte de ella en cada instante, y la bola cae con menos energía cinética de la que tenía al lanzarse, aun cuando cae a la altura desde la que salió. En <Preset name="fast" />, una bola lanzada a $v_0 = 40$ m/s con $\theta = 40^\circ$ en un aire con $v_t = 35$ m/s, cercana a la de una pelota de béisbol, cae a <Value of="fastImpact" /> m/s tras <Value of="fastRange" /> m, en lugar de <Value of="fastVacuumRange" /> m sin aire.
+
+<KnowledgeCheck id="proj-energy-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- El arrastre sobre una bola crece como $v^2$; por unidad de masa es $g v^2 / v_t^2$, contra la velocidad.
+- Las dos leyes se escriben $\ddot x = -D\, \dot x$, $\ddot y = -g - D\, \dot y$, con $D = g/v_t$ (proporcional a $v$) o $D = g\, v/v_t^2$ (proporcional a $v^2$).
+- Con arrastre $v^2$ los dos movimientos están acoplados, y la trayectoria no tiene fórmula: se calcula paso a paso.
+- Hacia arriba en vertical: $t_\uparrow = (v_t/g) \arctan(v_0/v_t)$, $H = (v_t^2/2g) \ln(1 + v_0^2/v_t^2)$; la caída dura más y llega más lenta que el lanzamiento.
+- Con arrastre el mejor ángulo es menor que 45°, y la bola cae con menos energía de la que tenía al lanzarse.
+
+</Summary>

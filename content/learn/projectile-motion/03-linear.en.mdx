@@ -1,0 +1,99 @@
+{/* Projectile motion, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A force against the motion">
+
+Air pushes against a moving body, opposite to its velocity. For very small or very slow bodies, a speck of dust or a fine droplet, the push is proportional to the speed, $\mathbf F = -b\, \mathbf v$. Per unit mass that adds an acceleration $-k\, \mathbf v$, with $k = b/m$ in s⁻¹, and Newton's law for each component reads
+
+$$
+\ddot x = -k\, \dot x , \qquad \ddot y = -g - k\, \dot y .
+$$
+
+The two equations are still separate: each component of the velocity is braked in proportion to itself. Falling straight down, the drag grows with the speed until it balances the weight, $\ddot y = 0$, at a speed $v_t = g/k$.
+
+<Definition term="Terminal speed">
+
+The **terminal speed** $v_t$ is the speed at which drag balances gravity: the speed a body dropped from rest approaches and never exceeds. With drag proportional to the speed, $k = g/v_t$, so the air is described by one speed whose meaning is easy to picture. Below, $v_t$ is how the air is set, as in the laboratory.
+
+</Definition>
+
+<KnowledgeCheck id="proj-terminal-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Solving the equations">
+
+Each equation is first order in its velocity, and its solution decays exponentially toward a constant: zero across, and $-v_t$ up and down.
+
+$$
+\begin{aligned}
+\dot x &= v_0 \cos\theta\; e^{-kt} , \\
+\dot y &= (v_0 \sin\theta + v_t)\, e^{-kt} - v_t .
+\end{aligned}
+$$
+
+Integrating once more, from $x = 0$ and $y = h_0$:
+
+$$
+\begin{aligned}
+x(t) &= \frac{v_0 \cos\theta}{k}\, \big(1 - e^{-kt}\big) , \\
+y(t) &= h_0 + \frac{v_0 \sin\theta + v_t}{k}\, \big(1 - e^{-kt}\big) - v_t\, t .
+\end{aligned}
+$$
+
+Across, the ball slows forever and never passes $x_\infty = v_0 \cos\theta / k$: had the ground been far below, it would end up falling straight down along that vertical line, at the terminal speed. Early on, while $kt$ is small, $1 - e^{-kt} \approx kt - \tfrac12 k^2 t^2$ and the equations are lesson 1's to first order: with little drag, the throw is nearly a parabola.
+
+<Figure id="projectile-linear" caption="The throw at 20 m/s and 45° without air (dashed gray) and with drag proportional to the speed, terminal speed 20 m/s (blue). With drag the ball rises less, peaks past the middle of its range and comes down more steeply, toward the dotted vertical line x∞ that it never passes." />
+
+<WorkedExample title="The 45° throw with drag">
+
+The throw of lesson 2, $v_0 = 20$ m/s at 45°, with $v_t = 20$ m/s.
+
+1. $k = g/v_t = 9.81/20 \approx$ <Value of="linearK" /> s⁻¹.
+2. Across it never passes $x_\infty = 14.14/0.4905 \approx$ <Value of="linearAsymptote" /> m.
+3. It is highest when $\dot y = 0$, that is $e^{-kt} = v_t/(v_0 \sin\theta + v_t)$: at $t = \ln(1 + v_0 \sin\theta / v_t)/k \approx$ <Value of="linearTopTime" /> s, at <Value of="linearTop" /> m.
+
+</WorkedExample>
+
+</ConceptSection>
+
+<ConceptSection title="When does it land?">
+
+Landing means $y(T) = 0$. From the ground, with $a = 1 + v_0 \sin\theta / v_t$, that condition reads
+
+$$
+a\, \big(1 - e^{-kT}\big) = kT ,
+$$
+
+an equation with $T$ both inside and outside an exponential, which no combination of elementary functions solves. Its solution is written with **Lambert's W function**, the inverse of $w\, e^{w}$:
+
+$$
+kT = a + W_0\big(-a\, e^{-a}\big) .
+$$
+
+Software evaluates $W_0$ as it evaluates a sine. The laboratory does not use it: it finds the landing by stepping the equations, and its results table puts the two side by side.
+
+<Simulation preset="linear" />
+
+In <Preset name="linear" />, $v_0 = 20$ m/s at $\theta = 45^\circ$ from $h_0 = 0$ m, with $g = 9.81$ m/s², with drag proportional to the speed, $v_t = 20$ m/s. It lands after <Value of="linearTime" /> s, <Value of="linearRange" /> m away, about half of the <Value of="basicRange" /> m it would reach without air.
+
+<KnowledgeCheck id="proj-drag-predict" />
+
+</ConceptSection>
+
+<ConceptSection title="Up fast, down steep">
+
+Drag spoils the parabola's symmetry. Going up, gravity and drag both slow the ball; coming down, drag pushes against gravity, so the ball falls with less than $g$. It rises for <Value of="linearTopTime" /> s and falls for <Value of="linearDown" /> s; it peaks at $x =$ <Value of="linearTopX" /> m, past the middle of its range at <Value of="linearHalfRange" /> m; and it lands at <Value of="linearImpact" /> m/s, <Value of="linearImpactAngle" />° below the horizontal, slower and steeper than it left.
+
+<KnowledgeCheck id="proj-asymmetry-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Drag proportional to the speed adds $-k\, \mathbf v$ per unit mass; falling, it balances gravity at the terminal speed $v_t = g/k$.
+- The components stay independent: $x = (v_0 \cos\theta / k)(1 - e^{-kt})$ and $y = h_0 + ((v_0 \sin\theta + v_t)/k)(1 - e^{-kt}) - v_t t$.
+- The ball never passes $x_\infty = v_0 \cos\theta / k$.
+- The landing time has no elementary formula; it is $kT = a + W_0(-a e^{-a})$ with Lambert's W.
+- With drag the path is lower and shorter, peaks past its middle, takes longer to come down than to go up, and lands slower and steeper.
+
+</Summary>

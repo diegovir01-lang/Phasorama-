@@ -284,3 +284,19 @@ export {
   type StringScene,
   type Timing as StringTiming,
 } from "./vibrating-string";
+export {
+  bestAngle as projectileBestAngle,
+  energy as projectileEnergy,
+  exact as projectileExact,
+  fly as projectileFly,
+  layout as projectileLayout,
+  linearShot as projectileLinearShot,
+  projectile,
+  theory as projectileTheory,
+  vacuum as projectileVacuum,
+  vertical as projectileVertical,
+  type Flight as ProjectileFlight,
+  type ProjectileParams,
+  type ProjectileScene,
+  type Shot as ProjectileShot,
+} from "./projectile";

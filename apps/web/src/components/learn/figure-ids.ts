@@ -154,4 +154,12 @@ export const FIGURE_IDS = [
   "string-pluck-sum",
   "string-spectrum",
   "string-fade",
+  // Projectile motion
+  "projectile-strobe",
+  "projectile-velocity",
+  "projectile-parabola",
+  "projectile-angles",
+  "projectile-linear",
+  "projectile-steps",
+  "projectile-ranges",
 ] as const;

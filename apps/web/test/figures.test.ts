@@ -5,6 +5,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { response as drivenResponse } from "@phasorama/sims/driven-oscillator";
 import { describe, expect, it } from "vitest";
+import { ANGLES as PROJ_ANGLES, BASIC as PROJ_BASIC, CLIFF as PROJ_CLIFF, flight as projFlight, LIGHT as PROJ_LIGHT, LINEAR as PROJ_LINEAR, preset as projPreset, rangeCurve as projRangeCurve, RANGE_TERMINALS, stateAt as projStateAt, trace as projTrace } from "../src/components/learn/figures/projectile-data";
 import { FIGURE_IDS } from "../src/components/learn/figure-ids";
 import { FIGURES } from "../src/components/learn/figures";
 import { COVER_UNITS, UnitCover } from "../src/components/learn/figures/covers";
@@ -1493,5 +1494,90 @@ describe("waves-on-a-string figures agree with the lessons' equations", () => {
       expect(Math.exp(-STRING_DAMPED.gamma * t).toFixed(t === 10 ? 3 : 2)).toBe(v.toString());
       both("string-fade", `${v} at ${t} s`, `${String(v).replace(".", ",")} en ${t} s`);
     }
+  });
+});
+
+describe("projectile figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES["projectile-motion"]!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["projectile-motion"]!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+  const both = (id: string, en: string, es: string) => {
+    expect(label(id, "en")).toContain(en);
+    expect(label(id, "es")).toContain(es);
+  };
+  const g = 9.81;
+
+  it("projectile-strobe: the thrown ball is level with the dropped one at every moment, and its ticks are 2 m apart", () => {
+    const dropped = projPreset("cliff", { speed: 0 });
+    for (let k = 0; k <= 10; k++) {
+      const t = 0.2 * k;
+      expect(projStateAt(PROJ_CLIFF, t)[1]).toBeCloseTo(projStateAt(dropped, t)[1], 12);
+      expect(projStateAt(PROJ_CLIFF, t)[0]).toBeCloseTo(2 * k, 12);
+    }
+    expect(projFlight(PROJ_CLIFF).time).toBeCloseTo(Math.sqrt(40 / g), 9);
+    both("projectile-strobe", `lands ${n.cliffRange!.toFixed(2)} m away after ${n.cliffTime!.toFixed(2)} s`, `llega al suelo a ${n.cliffRange!.toFixed(2).replace(".", ",")} m`);
+  });
+
+  it("projectile-velocity: the part across never changes, the part up vanishes at the top, and the velocity is their sum along the path", () => {
+    const T = projFlight(PROJ_BASIC).time;
+    for (let k = 0; k <= 8; k++) expect(projStateAt(PROJ_BASIC, (k * T) / 8)[2]).toBeCloseTo(20 * Math.SQRT1_2, 12);
+    expect(projStateAt(PROJ_BASIC, T / 2)[3]).toBeCloseTo(0, 9);
+    expect(projStateAt(PROJ_BASIC, T)[3]).toBeCloseTo(-20 * Math.SQRT1_2, 9);
+    both("projectile-velocity", "14.14 m/s", "14,14 m/s");
+    both("projectile-velocity", `at ${n.basicTopTime!.toFixed(2)} s and ${n.basicTop!.toFixed(2)} m`, `en ${n.basicTopTime!.toFixed(2).replace(".", ",")} s y ${n.basicTop!.toFixed(2).replace(".", ",")} m`);
+  });
+
+  it("projectile-parabola: the top is halfway, at H = v₀² sin²θ/2g, and the ball lands at R = v₀² sin 2θ/g", () => {
+    const f = projFlight(PROJ_BASIC);
+    expect(f.apexX).toBeCloseTo(f.range / 2, 9);
+    expect(f.apexHeight).toBeCloseTo(400 / 2 / (2 * g), 9);
+    expect(f.range).toBeCloseTo(400 / g, 9);
+    both("projectile-parabola", "H = 10.19 m", "H = 10,19 m");
+    both("projectile-parabola", "R = 40.77 m after T = 2.88 s", "R = 40,77 m tras T = 2,88 s");
+  });
+
+  it("projectile-angles: complementary throws land together, 45° farthest", () => {
+    const r = PROJ_ANGLES.map((a) => projFlight(projPreset("basic", { angle: a })).range);
+    expect(r[0]).toBeCloseTo(r[4]!, 9);
+    expect(r[1]).toBeCloseTo(r[3]!, 9);
+    expect(Math.max(...r)).toBe(r[2]);
+    both("projectile-angles", "at 75°, 19.02 m high, landing at 20.39 m", "a 75°, de 19,02 m de alto, que cae en 20,39 m");
+  });
+
+  it("projectile-linear: the top is past the middle and the path never passes x∞ = v₀ cos θ/k", () => {
+    const f = projFlight(PROJ_LINEAR);
+    const asym = projStateAt(PROJ_LINEAR, 0)[2] / (g / 20);
+    expect(f.apexX).toBeGreaterThan(f.range / 2);
+    expect(f.apexX).toBeCloseTo(n.linearTopX!, 9);
+    expect(asym).toBeCloseTo(n.linearAsymptote!, 12);
+    for (const { u } of projTrace(PROJ_LINEAR)) expect(u[0]).toBeLessThan(asym);
+    both("projectile-linear", "x∞ = 28.83 m", "x∞ = 28,83 m");
+    both("projectile-linear", "7.03 m high landing at 20.02 m", "7,03 m de alto que cae en 20,02 m");
+  });
+
+  it("projectile-steps: coarse steps land short, quarter-second steps within 6 cm, and the laboratory's steps where the results table says", () => {
+    const fine = projFlight(PROJ_LIGHT);
+    const coarse = projFlight(PROJ_LIGHT, 0.5);
+    const quarter = projFlight(PROJ_LIGHT, 0.25);
+    expect(fine.range).toBeCloseTo(n.lightRange!, 12);
+    expect(fine.range - coarse.range).toBeGreaterThan(1.5);
+    expect(fine.range - coarse.range).toBeLessThan(2);
+    expect(Math.abs(fine.range - quarter.range)).toBeLessThan(0.06);
+    expect(Math.abs(fine.range - projFlight(PROJ_LIGHT, 0.0005).range)).toBeLessThan(1e-9);
+    both("projectile-steps", `lands ${coarse.range.toFixed(2)} m away`, `cae a ${coarse.range.toFixed(2).replace(".", ",")} m`);
+  });
+
+  it("projectile-ranges: more drag lowers the hump and moves its best angle further below 45°", () => {
+    const base = projPreset("light", { speed: 25, angle: 45, law: "quadratic" });
+    const best = RANGE_TERMINALS.map((vt) => projRangeCurve({ ...base, terminal: vt }).best);
+    for (let i = 1; i < best.length; i++) {
+      expect(best[i]!.angle).toBeLessThan(best[i - 1]!.angle);
+      expect(best[i]!.range).toBeLessThan(best[i - 1]!.range);
+    }
+    expect(best[0]!.angle).toBeLessThan(45);
+    expect(best[2]!.angle).toBeCloseTo(n.lightBest!, 9);
+    both("projectile-ranges", `for vₜ = 10 m/s the best angle is ${n.lightBest!.toFixed(1)}°`, `para vₜ = 10 m/s el mejor ángulo es ${n.lightBest!.toFixed(1).replace(".", ",")}°`);
   });
 });

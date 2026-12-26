@@ -1256,6 +1256,71 @@ modes, Fourier series and traveling waves meet. It reuses what the pendulum, res
 - *Mechanical waves* gains its second module; fifteen units in all.
 - Pro gains a unit; the free path is unchanged.
 
+## ADR-049 · A new unit: projectile motion with air resistance, a ball thrown through the air (Pro, first lesson free) · accepted (your instruction) · 2026-12-26
+
+**Context.** After waves on a string (ADR-048) the standing instruction is to keep building the modules marked "coming
+soon", in the style of the others. *Kinematics* listed *Projectile motion* as planned. A thrown ball is the first
+motion in two dimensions most students meet; with air it is also the plainest place to see an equation with no
+formula for its solution, and why a laboratory computes in small steps. It prepares orbits and Newton's laws.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: two motions at once (a dropped and a thrown ball land together, the velocity's parts
+  across and up, only the part up changes); the parabola, the range and the angle (the time of flight, the height and
+  R = v₀² sin 2θ/g, complementary angles, 45°, a launch from a height, the Moon and Mars); drag proportional to the
+  speed (the terminal speed, D = g/vₜ, the exact solution, the landing by Lambert's W, the asymmetric path and its
+  vertical asymptote); drag that grows as v² (the braking rate D = gv/vₜ² that couples the two motions, no formula so
+  steps, straight up and back down in closed form, the best angle below 45°, where the energy goes); the laboratory
+  (six experiments, each with a prediction before the explanation); and the synthesis. It points back to uniform
+  acceleration and on to orbits, Newton's laws and the pendulum.
+- **Its simulation** (`packages/sims/src/projectile`, version 1.0.0) integrates ẍ = −D ẋ, ÿ = −g − D ẏ with D = 0,
+  g/vₜ or g v/vₜ² by RK4 at dt = 0.001 s (20 steps a frame of 0.02 s), finds the top and the landing inside their step
+  by Newton's method, and ends the run one frame after the landing, with the ball on the ground there. Controls: v₀, θ,
+  h₀, g, the law D and vₜ. It draws the flight at the same scale across and up, with the flight without air dashed,
+  the ball every 0.2 s with a tick on the ground under each, and the velocity with its two parts (the window leaves
+  room right of and below the landing for those arrows, scaled to the run's top speed); below it, the range against
+  the angle every 2° with and without air, the run's angle on each and the best angle (golden-section search) dotted.
+  Presets: `basic`, `cliff`, `moon`, `linear`, `fast`, `light`, `vertical`. `exact` is the parabola, the linear drag's
+  closed form, or the vertical quadratic drag's tan/tanh solution. The readout (`ProjectileReadout`) gives the time of
+  flight, the range, the top and when, the times up and down, the landing speed and angle, the best angle, the braking
+  rate and the energy per kilogram at the launch and the landing, each beside the formula, Lambert's W or the flight
+  without air.
+- **A run may end by itself.** The contract now allows `frameCount` below `frames + 1` for a run that ends before its
+  last frame (sim-core's `contract.ts`, the web Player and the golden harness); the Player plays frames
+  0 … frameCount − 1 and every other simulation is unchanged.
+- **Its references** (`science/phasorama_science/projectile.py`, `projectile-structure.json`). SymPy derives the
+  parabola, its time, height and range, the complementary angles, the best angle from a height, the linear drag's
+  solution with its asymptote and its landing by Lambert's W, and the vertical quadratic drag's tan/tanh solution and
+  height. mpmath gives W and the vertical closed form at 40 digits; SciPy's DOP853 (rtol = atol = 1e-13), with events
+  for the top and the landing, measures every preset, the range curves and best angles of the quadratic presets, and a
+  grid of launches with linear drag. The TypeScript tests check the runs against DOP853 to 1e-9, the closed forms and
+  their grids, the exact states at every frame without air and with linear drag, order-4 convergence with quadratic
+  drag, the energy kept without air and lost at every frame with it, and what the lessons state.
+- **Its figures** (`figures/projectile.tsx`, numbers from `figures/projectile-data.ts`, the module's own RK4 flight,
+  exact solutions and range curve): blue, the ball and its path with the air of the moment; orange, the velocity's part
+  across; magenta, its part up and down; ink, the velocity and the theory's guides; gray dashed, the flight without air.
+  Seven figures: a dropped and a thrown ball every 0.2 s, the velocity and its parts at nine moments, the parabola with
+  its top and range, five angles at the same speed, linear drag beside the parabola with its asymptote, the light ball
+  computed with steps of 0.5 s, 0.25 s and the laboratory's, and the range against the angle for three terminal speeds.
+  The cover is the fast ball's flight beside its parabola without air, with its velocity, above its range for every
+  angle. Tests check each against the lessons: the balls level at every moment, the constant part across, the top
+  halfway, complementary angles, the asymptote never passed, coarse steps landing short, and the best angle falling
+  with more drag.
+- **What a lesson describes, its simulation loads.** `projectile-lessons.test.ts` checks that every simulation and
+  experiment names v₀, θ, h₀, g and the air (with vₜ when there is any), and that the descriptions in words hold: ticks
+  2 m apart from the cliff, complementary angles, the Moon's factor six, Lambert's landing, the top past the middle,
+  the asymptote, a level throw landing after a dropped ball only with quadratic drag, the vertical landing speed
+  v₀vₜ/√(v₀² + vₜ²), the light ball's best angle and its energy.
+- **Its laboratory equation** shows both laws of the air with D, g, vₜ, h₀, v₀ and θ marked (ADR-039). The clock reads
+  t in seconds and stops at the landing.
+- **The parameter panel** lets a select drop below its label and shrink to its column, so a long option (here the
+  laws of the air) no longer widens the column under the next one.
+
+**Consequences.**
+- *Kinematics* gains its first module; sixteen units in all.
+- Pro gains a unit; the free path is unchanged.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

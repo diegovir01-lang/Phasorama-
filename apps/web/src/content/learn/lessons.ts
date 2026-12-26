@@ -386,4 +386,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/waves-on-a-string/06-synthesis.es.mdx"),
     },
   },
+  "projectile-motion": {
+    motions: {
+      en: () => import("../../../../../content/learn/projectile-motion/01-motions.en.mdx"),
+      es: () => import("../../../../../content/learn/projectile-motion/01-motions.es.mdx"),
+    },
+    parabola: {
+      en: () => import("../../../../../content/learn/projectile-motion/02-parabola.en.mdx"),
+      es: () => import("../../../../../content/learn/projectile-motion/02-parabola.es.mdx"),
+    },
+    linear: {
+      en: () => import("../../../../../content/learn/projectile-motion/03-linear.en.mdx"),
+      es: () => import("../../../../../content/learn/projectile-motion/03-linear.es.mdx"),
+    },
+    quadratic: {
+      en: () => import("../../../../../content/learn/projectile-motion/04-quadratic.en.mdx"),
+      es: () => import("../../../../../content/learn/projectile-motion/04-quadratic.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/projectile-motion/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/projectile-motion/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/projectile-motion/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/projectile-motion/06-synthesis.es.mdx"),
+    },
+  },
 };

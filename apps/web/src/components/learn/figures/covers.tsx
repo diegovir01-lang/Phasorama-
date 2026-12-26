@@ -16,6 +16,7 @@ import { VdpCoverDrawing } from "./vdp";
 import { WellCoverDrawing } from "./well";
 import { EARTH, portrait } from "./pendulum-data";
 import { StringCoverDrawing } from "./string";
+import { ProjectileCoverDrawing } from "./projectile";
 
 /**
  * Unit covers (ADR-033): the one picture a unit builds up to, computed from the unit's own model and shown on its
@@ -87,6 +88,10 @@ const TEXT = {
       label: "A string held at both ends, drawn in blue, a moment after being plucked near its left end: a dashed gray triangle marks the plucked shape it started from, and two copies of half its size, dashed orange and dotted magenta, run apart along the string and add up to the blue curve. Below, ten blue bars, one for each harmonic, fall from left to right, with the fifth and the tenth empty.",
       caption: "A plucked string is two waves running apart and, at the same time, a sum of harmonics, each with its own note. By the end of the unit you can say how fast the waves travel, which notes the string can sound, and which of them a pluck leaves out.",
     },
+    "projectile-motion": {
+      label: "A ball's flight through air, drawn in blue at the same scale across and up, with hollow dots every 0.4 s: it rises to about 23 m and comes down steeply, landing about 87 m away, inside a dashed gray parabola that, without air, would have landed about 161 m away. At one point on the way up, three arrows leave the ball: an orange one across, a magenta one up, and a black one, their sum, along the path. Below, the range against the launch angle: a dashed gray hump symmetric about 45° without air, and a lower blue hump with drag, its highest point, marked with a dot, a little below 45°.",
+      caption: "A fast ball through air, beside the parabola it would follow without it, and the range it reaches at every angle. By the end of the unit you can say why the parabola is a parabola, which angle throws farthest, and what the air changes: how high, how far, how steep, and at which angle.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -151,6 +156,10 @@ const TEXT = {
     "waves-on-a-string": {
       label: "Una cuerda sujeta por los dos extremos, dibujada en azul, un momento después de pulsarla cerca de su extremo izquierdo: un triángulo gris a trazos marca la forma pulsada de la que partió, y dos copias de la mitad de su tamaño, naranja a trazos y magenta punteada, se separan a lo largo de la cuerda y suman la curva azul. Abajo, diez barras azules, una por cada armónico, bajan de izquierda a derecha, con la quinta y la décima vacías.",
       caption: "Una cuerda pulsada son dos ondas que se separan y, a la vez, una suma de armónicos, cada uno con su propia nota. Al final de la unidad sabrás decir qué tan rápido viajan las ondas, qué notas puede dar la cuerda y cuáles de ellas deja fuera una pulsación.",
+    },
+    "projectile-motion": {
+      label: "El vuelo de una bola en el aire, dibujado en azul con la misma escala en horizontal y en vertical, con puntos huecos cada 0,4 s: sube hasta unos 23 m y baja empinada, cayendo a unos 87 m, dentro de una parábola gris discontinua que, sin aire, habría caído a unos 161 m. En un punto de la subida salen tres flechas de la bola: una naranja horizontal, una magenta hacia arriba y una negra, su suma, a lo largo de la trayectoria. Abajo, el alcance frente al ángulo de lanzamiento: una joroba gris discontinua simétrica respecto a 45° sin aire, y una joroba azul más baja con arrastre, con su punto más alto, marcado con un punto, un poco por debajo de 45°.",
+      caption: "Una bola rápida en el aire, junto a la parábola que seguiría sin él, y el alcance que logra con cada ángulo. Al final de la unidad sabrás decir por qué la parábola es una parábola, qué ángulo lanza más lejos y qué cambia el aire: qué tan alto, qué tan lejos, qué tan empinado y con qué ángulo.",
     },
   },
 } as const;
@@ -254,6 +263,11 @@ function StringCover({ locale }: { locale: Locale }) {
   return <StringCoverDrawing label={TEXT[locale]["waves-on-a-string"].label} />;
 }
 
+/** Projectile motion: a fast ball's flight with drag beside its parabola without air, above its range for every angle (the unit's colours). */
+function ProjectileCover({ locale }: { locale: Locale }) {
+  return <ProjectileCoverDrawing label={TEXT[locale]["projectile-motion"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -270,6 +284,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "orbits-and-keplers-laws": OrbitCover,
   "coupled-oscillators-and-normal-modes": CoupledCover,
   "waves-on-a-string": StringCover,
+  "projectile-motion": ProjectileCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

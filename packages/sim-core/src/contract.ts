@@ -32,7 +32,10 @@ export interface RunConfig<P> {
 /** The immutable output of `simulate`. `draw` may read any of it, including history for trails. */
 export interface Run<P, S = unknown> {
   config: RunConfig<P>;
-  /** frames + 1. */
+  /**
+   * frames + 1, or fewer for a run that ends by itself before its last frame (a thrown ball ends where it lands); never
+   * more. Hosts play frames 0 … frameCount − 1.
+   */
   frameCount: number;
   /** State dimension. */
   dim: number;

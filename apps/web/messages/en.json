@@ -985,6 +985,88 @@
         "energyNote": "on the 199 points: {start} mJ at the start, {end} mJ at the end",
         "energyDampedNote": "on the 199 points: {start} mJ at the start, {end} mJ at the end; e^(−γt) predicts {predicted} mJ"
       }
+    },
+    "projectile": {
+      "title": "A ball thrown through the air",
+      "describe": "A ball thrown at v₀ = {speed} m/s and θ = {angle}° from a height h₀ = {height} m, with g = {gravity} m/s², shown as its height y against the distance x at the same scale, with the range for every launch angle below. {law, select, none {There is no air resistance, so the path is a parabola.} linear {Air resistance is proportional to the speed, with terminal speed vₜ = {terminal} m/s.} other {Air resistance grows as the square of the speed, with terminal speed vₜ = {terminal} m/s.}} {landed, select, yes {It lands after {time} s, {range} m away, having risen to {top} m.} other {It is still in the air at the end of the run, having risen to {top} m.}} With this air, the angle that throws farthest is θ* = {best}°.",
+      "params": {
+        "speed": "v₀, launch speed (m/s)",
+        "angle": "θ, launch angle (°)",
+        "height": "h₀, launch height (m)",
+        "gravity": "g, gravity (m/s²)",
+        "law": "D, air resistance",
+        "terminal": "vₜ, terminal speed (m/s)"
+      },
+      "options": {
+        "law": {
+          "none": "None (D = 0)",
+          "linear": "Proportional to v (D = g/vₜ)",
+          "quadratic": "Proportional to v² (D = gv/vₜ²)"
+        }
+      },
+      "presets": {
+        "basic": "Kicked at 45°",
+        "cliff": "Thrown level off a cliff",
+        "moon": "Kicked at 45° on the Moon",
+        "linear": "Drag proportional to v",
+        "fast": "A fast ball, drag ∝ v²",
+        "light": "A light ball, drag ∝ v²",
+        "vertical": "Straight up, drag ∝ v²"
+      },
+      "layers": {
+        "vacuum": "The flight without air, dashed",
+        "strobe": "The ball every 0.2 s",
+        "vectors": "The velocity and its two parts",
+        "range": "The range for every angle"
+      },
+      "canvas": {
+        "noAir": "no air",
+        "linearDrag": "drag ∝ v",
+        "quadraticDrag": "drag ∝ v²",
+        "vacuum": "without air",
+        "rangeTitle": "range R (m) against launch angle θ (°)"
+      },
+      "readout": {
+        "title": "Results: the theory beside the simulation",
+        "time": "Time of flight T",
+        "inAir": "still in the air",
+        "inAirNote": "the run ended at t = {duration} s before the ball landed",
+        "timeFormula": "the formula gives {t} s",
+        "timeLambert": "Lambert's W gives {t} s",
+        "timeVacuum": "no formula with this air; without air, {t} s",
+        "range": "Range R",
+        "rangeFormula": "the formula gives {r} m",
+        "rangeLambert": "the formula gives {r} m",
+        "rangeVacuum": "without air, {r} m",
+        "top": "Highest point H",
+        "topValue": "H = {h} m at t = {t} s",
+        "topFormula": "the formula gives {h} m at {t} s",
+        "topLambert": "the formula gives {h} m at {t} s",
+        "topVacuum": "without air, {h} m at {t} s",
+        "updown": "Time going up, time coming down",
+        "updownValue": "{up} s up, {down} s down",
+        "updownFormula": "the formula gives {up} s and {down} s",
+        "updownLambert": "the formulas give {up} s and {down} s",
+        "updownVacuum": "without air, {up} s and {down} s",
+        "landing": "Landing speed and angle",
+        "landingValue": "{v} m/s, {a}° below the horizontal",
+        "landingFormula": "the formula gives {v} m/s at {a}°",
+        "landingLambert": "the formula gives {v} m/s at {a}°",
+        "landingVacuum": "without air, {v} m/s at {a}°",
+        "best": "Best angle with this air θ*",
+        "bestValue": "θ* = {a}°, R = {r} m",
+        "bestNote": "without air, θ* = {a}° and R = {r} m",
+        "bestNoteNone": "tan θ* = v₀/√(v₀² + 2gh₀): 45° from the ground",
+        "drag": "Braking rate D",
+        "dragNoneNote": "no air: gravity alone acts",
+        "dragLinearNote": "constant; across, the ball never passes x∞ = v₀ cos θ/D = {x} m",
+        "dragQuadraticValue": "D = gv/vₜ²: {start} s⁻¹ at the launch, {end} s⁻¹ at the landing",
+        "dragQuadraticNote": "it changes with the speed v, so the two motions are coupled",
+        "dragQuadraticAirNote": "it changes with the speed v, so the two motions are coupled; the second value is at the end of the run",
+        "energy": "Energy per kilogram, ½v² + gy",
+        "energyNoneNote": "the same at the launch and the landing: without air only gravity acts",
+        "energyDragNote": "the air took {lost} of it"
+      }
     }
   },
   "privacy": {

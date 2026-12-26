@@ -1,0 +1,94 @@
+{/* Movimiento parabólico, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="La trayectoria es una parábola">
+
+La lección 1 dio la posición como dos funciones del tiempo. Para ver la forma de la trayectoria, elimina el tiempo: la primera ecuación da $t = x / (v_0 \cos\theta)$, y sustituirlo en la segunda deja $y$ como función de $x$:
+
+$$
+y = h_0 + x \tan\theta - \frac{g}{2 v_0^2 \cos^2\theta}\, x^2 .
+$$
+
+Es una cuadrática en $x$ con el término en $x^2$ negativo: la trayectoria es una parábola que abre hacia abajo, simétrica respecto a su punto más alto. Galileo lo demostró en 1638; vale para cualquier tiro, mientras el aire pueda ignorarse.
+
+<Figure id="projectile-parabola" caption="El tiro a 20 m/s y 45° desde el suelo. Alcanza su altura máxima H a mitad del vuelo, sobre la mitad de su alcance R, y la trayectoria es simétrica respecto a ese punto más alto." />
+
+</ConceptSection>
+
+<ConceptSection title="Tiempo, altura y alcance">
+
+Toma un tiro desde el suelo, $h_0 = 0$. Vuelve al suelo cuando $y = 0$, es decir cuando $t\,(v_0 \sin\theta - \tfrac12 g t) = 0$: en el lanzamiento, y de nuevo en el **tiempo de vuelo**
+
+$$
+T = \frac{2 v_0 \sin\theta}{g} .
+$$
+
+La bola está más alta a mitad de camino, en $T/2 = v_0 \sin\theta / g$, donde $\dot y = 0$. Sustituir ese tiempo en $y$ da la **altura máxima**, y el tiempo de vuelo en $x$ da el **alcance**, usando $2 \sin\theta \cos\theta = \sin 2\theta$:
+
+$$
+\begin{gathered}
+H = \frac{v_0^2 \sin^2\theta}{2g} , \\[4pt]
+R = v_0 \cos\theta\; T = \frac{v_0^2 \sin 2\theta}{g} .
+\end{gathered}
+$$
+
+<WorkedExample title="El tiro a 45°">
+
+La bola de la lección 1, pateada desde el suelo a $v_0 = 20$ m/s con $\theta = 45^\circ$.
+
+1. $T = 2 \times 20 \times \sin 45^\circ / 9{,}81 \approx$ <Value of="basicTime" /> s.
+2. Está más alta en $T/2 \approx$ <Value of="basicTopTime" /> s, a $H = 20^2 \times \sin^2 45^\circ / (2 \times 9{,}81) \approx$ <Value of="basicTop" /> m.
+3. Cae en $R = 20^2 \times \sin 90^\circ / 9{,}81 \approx$ <Value of="basicRange" /> m.
+
+</WorkedExample>
+
+<KnowledgeCheck id="proj-range-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué ángulo llega más lejos">
+
+Para una rapidez dada, $R = v_0^2 \sin 2\theta / g$ es máximo cuando $\sin 2\theta = 1$, en $\theta = 45^\circ$. Y como $\sin 2\theta = \sin(180^\circ - 2\theta)$, los ángulos $\theta$ y $90^\circ - \theta$ dan el mismo alcance: un tiro a 30° y otro a 60° caen en el mismo lugar, el más empinado más alto y más tarde.
+
+<Figure id="projectile-angles" caption="Tiros a 20 m/s desde el suelo a 15°, 30°, 45°, 60° y 75°. El tiro a 45° cae más lejos. Los tiros a 30° y 60° caen juntos, y también los de 15° y 75°, el más empinado de cada pareja más alto y más tarde." />
+
+El panel inferior de la simulación dibuja el alcance $R$ frente al ángulo $\theta$ para la rapidez y la altura del tiro: sin aire, una joroba simétrica respecto a 45°, con el ángulo del propio tiro como un punto sobre ella y el mejor ángulo marcado $\theta^*$.
+
+<Simulation preset="basic" />
+
+En <Preset name="basic" />, $v_0 = 20$ m/s con $\theta = 45^\circ$ desde $h_0 = 0$ m, con $g = 9{,}81$ m/s², sin resistencia del aire: la bola cae a <Value of="basicRange" /> m tras <Value of="basicTime" /> s, más lejos que con cualquier otro ángulo a esa rapidez.
+
+<KnowledgeCheck id="proj-complement-predict" />
+
+</ConceptSection>
+
+<ConceptSection title="Desde una altura, y en otros mundos">
+
+Desde una altura $h_0$, la caída es la raíz positiva de $y = 0$:
+
+$$
+T = \frac{v_0 \sin\theta + \sqrt{v_0^2 \sin^2\theta + 2 g h_0}}{g} .
+$$
+
+Ahora la bola pasa más tiempo cayendo, y un tiro más plano, que avanza más rápido en horizontal, aprovecha mejor ese tiempo: el mejor ángulo baja de 45°. Imponer $dR/d\theta = 0$ da
+
+$$
+\tan\theta^* = \frac{v_0}{\sqrt{v_0^2 + 2 g h_0}} .
+$$
+
+Desde el acantilado de 20 m de la lección 1 a 10 m/s, $\theta^* \approx$ <Value of="cliffBest" />°, y la bola llega a <Value of="cliffBestRange" /> m.
+
+Todos los tiempos, alturas y alcances de arriba tienen $g$ en el denominador. En la Luna, donde $g = 1{,}62$ m/s², <Value of="moonRatio" /> veces menos que en la Tierra, el mismo tiro dura <Value of="moonRatio" /> veces más en el aire y llega esas veces más alto y más lejos: <Value of="moonRange" /> m en lugar de <Value of="basicRange" /> m.
+
+<KnowledgeCheck id="proj-mars-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Sin aire la trayectoria es una parábola, $y = h_0 + x \tan\theta - g x^2 / (2 v_0^2 \cos^2\theta)$.
+- Desde el suelo: $T = 2 v_0 \sin\theta / g$, $H = v_0^2 \sin^2\theta / 2g$ y $R = v_0^2 \sin 2\theta / g$.
+- El alcance es máximo a 45°, e igual para $\theta$ y $90^\circ - \theta$.
+- Desde una altura el mejor ángulo es menor que 45°: $\tan\theta^* = v_0 / \sqrt{v_0^2 + 2 g h_0}$.
+- Los tiempos, las alturas y los alcances van todos como $1/g$.
+
+</Summary>

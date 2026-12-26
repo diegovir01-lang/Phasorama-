@@ -1,0 +1,1039 @@
+# Projectile motion: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The speeds, angles and heights a question chooses are inputs, not results.
+
+# --- Lesson 1: two motions at once ------------------------------------------------------------------------
+
+- id: proj-together-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A ball rolls off the edge of a table at 3 m/s. At the same moment a second ball is let go from rest at the
+      same edge. Without air, which one reaches the floor first?
+    es: >-
+      Una bola rueda fuera del borde de una mesa a 3 m/s. En el mismo instante se suelta desde el reposo una segunda
+      bola en el mismo borde. Sin aire, ¿cuál llega primero al suelo?
+  options:
+    - text:
+        en: Both at the same moment
+        es: Las dos en el mismo instante
+      correct: true
+      feedback:
+        en: >-
+          Right. Both start with no vertical velocity and fall with the same acceleration $g$; the first one's speed
+          across does not change how it falls. It only lands farther away.
+        es: >-
+          Correcto. Las dos empiezan sin velocidad vertical y caen con la misma aceleración $g$; la rapidez horizontal
+          de la primera no cambia cómo cae. Solo cae más lejos.
+    - text:
+        en: The one let go from rest
+        es: La que se suelta desde el reposo
+      feedback:
+        en: >-
+          Its path is shorter, but the time to fall depends only on the vertical motion, which is the same for both:
+          from rest, down, with acceleration $g$.
+        es: >-
+          Su trayectoria es más corta, pero el tiempo de caída depende solo del movimiento vertical, que es el mismo
+          para las dos: desde el reposo, hacia abajo, con aceleración $g$.
+    - text:
+        en: The rolling one
+        es: La que rueda
+      feedback:
+        en: >-
+          Moving across does not push a ball down. Gravity pulls both down alike, so they fall the same height in the
+          same time.
+        es: >-
+          Moverse en horizontal no empuja una bola hacia abajo. La gravedad tira de las dos por igual, así que caen la
+          misma altura en el mismo tiempo.
+
+- id: proj-components-check
+  kind: problem
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      A ball is thrown at $v_0 = 25$ m/s at $\theta = 37^\circ$ above the horizontal. How fast does it start moving
+      upward, in m/s?
+    es: >-
+      Se lanza una bola a $v_0 = 25$ m/s con $\theta = 37^\circ$ sobre la horizontal. ¿Con qué rapidez empieza a
+      moverse hacia arriba, en m/s?
+  answer: componentsCheck
+  correct:
+    en: Right. The vertical part is $v_0 \sin\theta = 25 \times \sin 37^\circ \approx$ {{componentsCheck}} m/s.
+    es: Correcto. La parte vertical es $v_0 \sin\theta = 25 \times \sin 37^\circ \approx$ {{componentsCheck}} m/s.
+  mistakes:
+    - answer: componentsCheckCos
+      feedback:
+        en: >-
+          That is $v_0 \cos\theta$, the part across. The angle is measured from the horizontal, so the upward part
+          takes the sine.
+        es: >-
+          Esa es $v_0 \cos\theta$, la parte horizontal. El ángulo se mide desde la horizontal, así que la parte hacia
+          arriba lleva el seno.
+    - answer: componentsCheckTan
+      feedback:
+        en: >-
+          That is $v_0 \tan\theta$. The two parts are the sides of a right triangle whose hypotenuse is $v_0$:
+          $v_0 \cos\theta$ across and $v_0 \sin\theta$ up.
+        es: >-
+          Eso es $v_0 \tan\theta$. Las dos partes son los catetos de un triángulo rectángulo cuya hipotenusa es $v_0$:
+          $v_0 \cos\theta$ en horizontal y $v_0 \sin\theta$ hacia arriba.
+  hint:
+    en: The angle is measured from the horizontal; the upward part is the side opposite to it.
+    es: El ángulo se mide desde la horizontal; la parte hacia arriba es el cateto opuesto.
+  solution:
+    en: $\dot y(0) = v_0 \sin\theta = 25 \times 0.602 \approx$ {{componentsCheck}} m/s.
+    es: $\dot y(0) = v_0 \sin\theta = 25 \times 0{,}602 \approx$ {{componentsCheck}} m/s.
+
+- id: proj-cliff-check
+  kind: problem
+  type: numeric
+  unit: s
+  prompt:
+    en: >-
+      A stone is thrown level, at 8 m/s, from the top of a cliff $h_0 = 45$ m high. Without air, after how many
+      seconds does it land?
+    es: >-
+      Se lanza una piedra en horizontal, a 8 m/s, desde lo alto de un acantilado de $h_0 = 45$ m. Sin aire, ¿después
+      de cuántos segundos cae al suelo?
+  answer: cliffCheck
+  correct:
+    en: >-
+      Right. Thrown level, it starts with no vertical velocity, so $T = \sqrt{2 h_0/g} = \sqrt{90/9.81} \approx$
+      {{cliffCheck}} s, whatever its speed.
+    es: >-
+      Correcto. Lanzada en horizontal, empieza sin velocidad vertical, así que $T = \sqrt{2 h_0/g} = \sqrt{90/9{,}81}
+      \approx$ {{cliffCheck}} s, sea cual sea su rapidez.
+  mistakes:
+    - answer: cliffCheckNoTwo
+      feedback:
+        en: >-
+          That is $\sqrt{h_0/g}$. The fall is $h_0 = \tfrac12 g T^2$, so $T^2 = 2 h_0/g$: the 2 matters.
+        es: >-
+          Eso es $\sqrt{h_0/g}$. La caída es $h_0 = \tfrac12 g T^2$, así que $T^2 = 2 h_0/g$: el 2 importa.
+    - answer: cliffCheckNoRoot
+      feedback:
+        en: >-
+          That is $2 h_0/g$, in s². The time is its square root.
+        es: >-
+          Eso es $2 h_0/g$, en s². El tiempo es su raíz cuadrada.
+  hint:
+    en: The 8 m/s across does not matter. Solve $h_0 = \tfrac12 g T^2$ for $T$.
+    es: Los 8 m/s horizontales no importan. Despeja $T$ de $h_0 = \tfrac12 g T^2$.
+  solution:
+    en: $T = \sqrt{2 \times 45 / 9.81} = \sqrt{9.17} \approx$ {{cliffCheck}} s.
+    es: $T = \sqrt{2 \times 45 / 9{,}81} = \sqrt{9{,}17} \approx$ {{cliffCheck}} s.
+
+- id: proj-top-check
+  kind: concept
+  type: choice
+  prompt:
+    en: A ball is kicked at 45°. Without air, which is true at the highest point of its flight?
+    es: Se patea una bola a 45°. Sin aire, ¿qué es cierto en el punto más alto de su vuelo?
+  options:
+    - text:
+        en: It moves across at v₀ cos θ, and its acceleration is g downward
+        es: Se mueve en horizontal a v₀ cos θ, y su aceleración es g hacia abajo
+      correct: true
+      feedback:
+        en: >-
+          Right. Only the vertical velocity is zero at the top. The horizontal part never changes, and gravity is
+          the same at every point of the flight.
+        es: >-
+          Correcto. En el punto más alto solo la velocidad vertical es cero. La parte horizontal nunca cambia, y la
+          gravedad es la misma en cada punto del vuelo.
+    - text:
+        en: It is momentarily at rest
+        es: Está en reposo por un instante
+      feedback:
+        en: >-
+          That happens only to a ball thrown straight up. Thrown at an angle, it still moves across at
+          $v_0 \cos\theta$ at the top.
+        es: >-
+          Eso le pasa solo a una bola lanzada hacia arriba en vertical. Lanzada con un ángulo, en el punto más alto
+          sigue moviéndose en horizontal a $v_0 \cos\theta$.
+    - text:
+        en: Its velocity is horizontal and its acceleration is zero
+        es: Su velocidad es horizontal y su aceleración es cero
+      feedback:
+        en: >-
+          The velocity is horizontal, but the acceleration is not zero: gravity pulls the ball down at $g$ at the top
+          as everywhere, which is why it starts falling.
+        es: >-
+          La velocidad es horizontal, pero la aceleración no es cero: la gravedad tira de la bola hacia abajo con $g$
+          en el punto más alto como en todos, por eso empieza a caer.
+
+# --- Lesson 2: the parabola -------------------------------------------------------------------------------
+
+- id: proj-range-check
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A ball is thrown from the ground at $v_0 = 15$ m/s and $\theta = 30^\circ$. Without air, how far away does it
+      land, in meters?
+    es: >-
+      Se lanza una bola desde el suelo a $v_0 = 15$ m/s con $\theta = 30^\circ$. Sin aire, ¿a qué distancia cae, en
+      metros?
+  answer: rangeCheck
+  correct:
+    en: Right. $R = v_0^2 \sin 2\theta / g = 225 \times \sin 60^\circ / 9.81 \approx$ {{rangeCheck}} m.
+    es: Correcto. $R = v_0^2 \sin 2\theta / g = 225 \times \sin 60^\circ / 9{,}81 \approx$ {{rangeCheck}} m.
+  mistakes:
+    - answer: rangeCheckSin
+      feedback:
+        en: >-
+          That uses $\sin 30^\circ$. The range has $\sin 2\theta$, from the time ($\propto \sin\theta$) times the
+          speed across ($\propto \cos\theta$): here $\sin 60^\circ$.
+        es: >-
+          Eso usa $\sin 30^\circ$. El alcance lleva $\sin 2\theta$, del tiempo ($\propto \sin\theta$) por la rapidez
+          horizontal ($\propto \cos\theta$): aquí $\sin 60^\circ$.
+    - answer: rangeCheckTwoG
+      feedback:
+        en: >-
+          That divides by $2g$, which belongs to the height $H$. The range is $v_0^2 \sin 2\theta / g$.
+        es: >-
+          Eso divide entre $2g$, que es de la altura $H$. El alcance es $v_0^2 \sin 2\theta / g$.
+  hint:
+    en: Use $R = v_0^2 \sin 2\theta / g$ with $2\theta = 60^\circ$.
+    es: Usa $R = v_0^2 \sin 2\theta / g$ con $2\theta = 60^\circ$.
+  solution:
+    en: $R = 15^2 \times 0.866 / 9.81 \approx$ {{rangeCheck}} m.
+    es: $R = 15^2 \times 0{,}866 / 9{,}81 \approx$ {{rangeCheck}} m.
+
+- id: proj-complement-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      In the laboratory you throw the same ball, still from the ground and without air, at 20°. At what other angle
+      would it land at the same place?
+    es: >-
+      En el laboratorio lanzas la misma bola, también desde el suelo y sin aire, a 20°. ¿Con qué otro ángulo caería
+      en el mismo lugar?
+  options:
+    - text:
+        en: At 70°
+        es: A 70°
+      correct: true
+      feedback:
+        en: >-
+          Right. $\sin 40^\circ = \sin 140^\circ$, so 20° and 70°, which add up to 90°, have the same range. The 70°
+          throw goes much higher and lands later.
+        es: >-
+          Correcto. $\sin 40^\circ = \sin 140^\circ$, así que 20° y 70°, que suman 90°, tienen el mismo alcance. El tiro
+          a 70° sube mucho más y cae más tarde.
+    - text:
+        en: At 40°
+        es: A 40°
+      feedback:
+        en: >-
+          At 40° it lands farther, close to the best range at 45°. The angles with equal ranges are symmetric about
+          45°: 20° pairs with 70°.
+        es: >-
+          A 40° cae más lejos, cerca del alcance máximo a 45°. Los ángulos de igual alcance son simétricos respecto a
+          45°: 20° forma pareja con 70°.
+    - text:
+        en: At no other angle
+        es: Con ningún otro ángulo
+      feedback:
+        en: >-
+          The range is $v_0^2 \sin 2\theta / g$, and every value of $\sin 2\theta$ below 1 comes twice between 0° and
+          90°: at $\theta$ and at $90^\circ - \theta$.
+        es: >-
+          El alcance es $v_0^2 \sin 2\theta / g$, y cada valor de $\sin 2\theta$ menor que 1 aparece dos veces entre 0° y
+          90°: en $\theta$ y en $90^\circ - \theta$.
+
+- id: proj-mars-check
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      On Mars, $g = 3.71$ m/s² and the air is too thin to matter. How far would the throw from the ground at
+      $v_0 = 20$ m/s and 45° go there, in meters?
+    es: >-
+      En Marte, $g = 3{,}71$ m/s² y el aire es demasiado tenue para importar. ¿Hasta dónde llegaría allí el tiro
+      desde el suelo a $v_0 = 20$ m/s y 45°, en metros?
+  answer: marsCheck
+  correct:
+    en: Right. $R = v_0^2 / g = 400 / 3.71 \approx$ {{marsCheck}} m, about 2.6 times as far as on Earth.
+    es: Correcto. $R = v_0^2 / g = 400 / 3{,}71 \approx$ {{marsCheck}} m, unas 2,6 veces más lejos que en la Tierra.
+  mistakes:
+    - answer: marsCheckInverted
+      feedback:
+        en: >-
+          That multiplies the Earth's range by $3.71/9.81$. Weaker gravity makes the throw go farther, not shorter:
+          the range goes as $1/g$.
+        es: >-
+          Eso multiplica el alcance de la Tierra por $3{,}71/9{,}81$. Una gravedad más débil hace que el tiro llegue
+          más lejos, no menos: el alcance va como $1/g$.
+    - answer: marsCheckRoot
+      feedback:
+        en: >-
+          That scales by $\sqrt{9.81/3.71}$. The range is $v_0^2 \sin 2\theta / g$, so it scales as $1/g$ itself, not
+          its square root.
+        es: >-
+          Eso escala con $\sqrt{9{,}81/3{,}71}$. El alcance es $v_0^2 \sin 2\theta / g$, así que escala como $1/g$, no
+          como su raíz.
+  hint:
+    en: At 45° from the ground, $R = v_0^2 / g$.
+    es: A 45° desde el suelo, $R = v_0^2 / g$.
+  solution:
+    en: $R = 20^2 \times \sin 90^\circ / 3.71 \approx$ {{marsCheck}} m.
+    es: $R = 20^2 \times \sin 90^\circ / 3{,}71 \approx$ {{marsCheck}} m.
+
+# --- Lesson 3: drag proportional to the speed -------------------------------------------------------------
+
+- id: proj-terminal-check
+  kind: problem
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      A small droplet feels drag proportional to its speed, with $k = 0.5$ s⁻¹. What is its terminal speed, in m/s?
+    es: >-
+      Una gotita siente un arrastre proporcional a su rapidez, con $k = 0{,}5$ s⁻¹. ¿Cuál es su rapidez terminal, en
+      m/s?
+  answer: terminalCheck
+  correct:
+    en: Right. Drag balances the weight when $k v_t = g$, so $v_t = g/k = 9.81/0.5 \approx$ {{terminalCheck}} m/s.
+    es: Correcto. El arrastre equilibra el peso cuando $k v_t = g$, así que $v_t = g/k = 9{,}81/0{,}5 \approx$ {{terminalCheck}} m/s.
+  mistakes:
+    - answer: terminalCheckInverted
+      feedback:
+        en: That is $k/g$, in s/m. The balance $k v_t = g$ gives $v_t = g/k$.
+        es: Eso es $k/g$, en s/m. El equilibrio $k v_t = g$ da $v_t = g/k$.
+    - answer: terminalCheckProduct
+      feedback:
+        en: >-
+          That is $g k$, in m/s³. Check the units: $g/k$ is (m/s²)/(1/s) = m/s, a speed.
+        es: >-
+          Eso es $g k$, en m/s³. Revisa las unidades: $g/k$ es (m/s²)/(1/s) = m/s, una rapidez.
+  hint:
+    en: At the terminal speed the acceleration is zero, $-g - k\,\dot y = 0$ with $\dot y = -v_t$.
+    es: A la rapidez terminal la aceleración es cero, $-g - k\,\dot y = 0$ con $\dot y = -v_t$.
+  solution:
+    en: $v_t = g/k = 9.81 / 0.5 \approx$ {{terminalCheck}} m/s.
+    es: $v_t = g/k = 9{,}81 / 0{,}5 \approx$ {{terminalCheck}} m/s.
+
+- id: proj-drag-predict
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      With $v_t = 20$ m/s, the throw at 45° lands {{linearRange}} m away. Look at the lower panel before you answer:
+      with this air, which angle throws farthest?
+    es: >-
+      Con $v_t = 20$ m/s, el tiro a 45° cae a {{linearRange}} m. Mira el panel inferior antes de responder: con este
+      aire, ¿qué ángulo lanza más lejos?
+  options:
+    - text:
+        en: An angle below 45°
+        es: Un ángulo menor que 45°
+      correct: true
+      feedback:
+        en: >-
+          Right, about {{linearBest}}°. Drag takes speed away in proportion to the time in the air, so a lower,
+          shorter flight loses less of it.
+        es: >-
+          Correcto, unos {{linearBest}}°. El arrastre quita rapidez en proporción al tiempo en el aire, así que un vuelo
+          más bajo y más corto pierde menos.
+    - text:
+        en: Still 45°
+        es: Sigue siendo 45°
+      feedback:
+        en: >-
+          45° is best only without air, where the range is $v_0^2 \sin 2\theta / g$. With drag the hump of the panel
+          shifts to the left, to about {{linearBest}}°.
+        es: >-
+          45° es el mejor solo sin aire, donde el alcance es $v_0^2 \sin 2\theta / g$. Con arrastre la joroba del panel
+          se desplaza a la izquierda, a unos {{linearBest}}°.
+    - text:
+        en: An angle above 45°
+        es: Un ángulo mayor que 45°
+      feedback:
+        en: >-
+          A steeper throw stays longer in the air, and with drag every extra second costs speed. The best angle drops,
+          to about {{linearBest}}°.
+        es: >-
+          Un tiro más empinado pasa más tiempo en el aire, y con arrastre cada segundo de más cuesta rapidez. El mejor
+          ángulo baja, a unos {{linearBest}}°.
+
+- id: proj-asymmetry-check
+  kind: concept
+  type: choice
+  prompt:
+    en: The throw at 45° with drag proportional to the speed. Which is true of its flight?
+    es: El tiro a 45° con arrastre proporcional a la rapidez. ¿Qué es cierto de su vuelo?
+  options:
+    - text:
+        en: It takes longer to come down than to go up
+        es: Tarda más en bajar que en subir
+      correct: true
+      feedback:
+        en: >-
+          Right: {{linearTopTime}} s up and {{linearDown}} s down. Going up, drag adds to gravity; coming down, it
+          works against it, so the ball falls with less than $g$.
+        es: >-
+          Correcto: {{linearTopTime}} s de subida y {{linearDown}} s de bajada. Al subir, el arrastre se suma a la
+          gravedad; al bajar, se opone a ella, así que la bola cae con menos que $g$.
+    - text:
+        en: It takes as long to come down as to go up
+        es: Tarda lo mismo en bajar que en subir
+      feedback:
+        en: >-
+          That is true without air, where the parabola is symmetric. With drag the descent is slower: here
+          {{linearDown}} s against {{linearTopTime}} s up.
+        es: >-
+          Eso es cierto sin aire, donde la parábola es simétrica. Con arrastre la bajada es más lenta: aquí
+          {{linearDown}} s contra {{linearTopTime}} s de subida.
+    - text:
+        en: It peaks before the middle of its range
+        es: Alcanza su punto más alto antes de la mitad de su alcance
+      feedback:
+        en: >-
+          It peaks past the middle, at {{linearTopX}} m of {{linearRange}} m: drag slows it across, so it covers
+          less ground on the way down than on the way up.
+        es: >-
+          Alcanza su punto más alto pasada la mitad, a {{linearTopX}} m de {{linearRange}} m: el arrastre lo frena en
+          horizontal, así que recorre menos distancia al bajar que al subir.
+
+# --- Lesson 4: drag that grows as v² ----------------------------------------------------------------------
+
+- id: proj-coupled-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      Two identical balls, with drag that grows as $v^2$, leave the same height together: one is dropped, the other
+      thrown level at high speed. Which one lands first?
+    es: >-
+      Dos bolas iguales, con un arrastre que crece como $v^2$, salen juntas de la misma altura: una se suelta y la
+      otra se lanza en horizontal a gran rapidez. ¿Cuál cae primero al suelo?
+  options:
+    - text:
+        en: The dropped one
+        es: La que se suelta
+      correct: true
+      feedback:
+        en: >-
+          Right. The braking rate $D = g v / v_t^2$ uses the whole speed, so the fast ball's fall is braked harder,
+          $D\,\dot y$ with a larger $D$. The motions are coupled; without air, or with drag proportional to $v$, they
+          would land together.
+        es: >-
+          Correcto. La tasa de frenado $D = g v / v_t^2$ usa la rapidez completa, así que la caída de la bola rápida se
+          frena más, $D\,\dot y$ con una $D$ mayor. Los movimientos están acoplados; sin aire, o con arrastre
+          proporcional a $v$, caerían juntas.
+    - text:
+        en: Both together, as in lesson 1
+        es: Las dos juntas, como en la lección 1
+      feedback:
+        en: >-
+          That needs the vertical motion to ignore the horizontal one. With $v^2$ drag it does not: $D$ grows with the
+          whole speed, so the thrown ball is braked more as it falls.
+        es: >-
+          Eso requiere que el movimiento vertical ignore el horizontal. Con arrastre $v^2$ no lo hace: $D$ crece con la
+          rapidez completa, así que la bola lanzada se frena más al caer.
+    - text:
+        en: The thrown one
+        es: La lanzada
+      feedback:
+        en: >-
+          Its speed across does not pull it down. It does the opposite: it raises the braking rate $D = g v/v_t^2$,
+          which slows its fall too.
+        es: >-
+          Su rapidez horizontal no tira de ella hacia abajo. Hace lo contrario: aumenta la tasa de frenado
+          $D = g v/v_t^2$, que también frena su caída.
+
+- id: proj-vertical-check
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A ball with a terminal speed $v_t = 15$ m/s is thrown straight up at $v_0 = 30$ m/s. With drag that grows as
+      $v^2$, how high does it rise, in meters?
+    es: >-
+      Una bola con rapidez terminal $v_t = 15$ m/s se lanza hacia arriba en vertical a $v_0 = 30$ m/s. Con un
+      arrastre que crece como $v^2$, ¿hasta qué altura sube, en metros?
+  answer: topQuadCheck
+  correct:
+    en: Right. $H = (v_t^2/2g) \ln(1 + v_0^2/v_t^2) = (225/19.62) \ln 5 \approx$ {{topQuadCheck}} m.
+    es: Correcto. $H = (v_t^2/2g) \ln(1 + v_0^2/v_t^2) = (225/19{,}62) \ln 5 \approx$ {{topQuadCheck}} m.
+  mistakes:
+    - answer: topQuadCheckVacuum
+      feedback:
+        en: >-
+          That is $v_0^2/2g$, the height without air. With drag the ball stops well before it.
+        es: >-
+          Eso es $v_0^2/2g$, la altura sin aire. Con arrastre la bola se detiene mucho antes.
+    - answer: topQuadCheckLinearLog
+      feedback:
+        en: >-
+          That uses $\ln(1 + v_0/v_t)$. The ratio inside the logarithm is squared, $v_0^2/v_t^2 = 4$.
+        es: >-
+          Eso usa $\ln(1 + v_0/v_t)$. El cociente dentro del logaritmo va al cuadrado, $v_0^2/v_t^2 = 4$.
+  hint:
+    en: Use $H = (v_t^2/2g) \ln(1 + v_0^2/v_t^2)$.
+    es: Usa $H = (v_t^2/2g) \ln(1 + v_0^2/v_t^2)$.
+  solution:
+    en: $v_0^2/v_t^2 = 900/225 = 4$, so $H = (225/19.62) \times \ln 5 = 11.47 \times 1.609 \approx$ {{topQuadCheck}} m.
+    es: $v_0^2/v_t^2 = 900/225 = 4$, así que $H = (225/19{,}62) \times \ln 5 = 11{,}47 \times 1{,}609 \approx$ {{topQuadCheck}} m.
+
+- id: proj-best-check
+  kind: concept
+  type: choice
+  prompt:
+    en: Why is the best angle below 45° when there is drag?
+    es: ¿Por qué el mejor ángulo es menor que 45° cuando hay arrastre?
+  options:
+    - text:
+        en: A steep throw spends long in the air, and drag costs speed for every second of it
+        es: Un tiro empinado pasa mucho tiempo en el aire, y el arrastre cuesta rapidez por cada segundo
+      correct: true
+      feedback:
+        en: >-
+          Right. A lower throw reaches the ground sooner and keeps more of its speed across on the way, so it can
+          go farther than a steeper one.
+        es: >-
+          Correcto. Un tiro más bajo llega antes al suelo y conserva más de su rapidez horizontal por el camino, así
+          que puede llegar más lejos que uno más empinado.
+    - text:
+        en: Drag pushes the ball down, so it needs less height
+        es: El arrastre empuja la bola hacia abajo, así que necesita menos altura
+      feedback:
+        en: >-
+          Drag points against the velocity, not down: on the way down it even pushes up. The best angle drops
+          because drag costs speed over time.
+        es: >-
+          El arrastre apunta contra la velocidad, no hacia abajo: al bajar incluso empuja hacia arriba. El mejor
+          ángulo baja porque el arrastre cuesta rapidez con el tiempo.
+    - text:
+        en: Drag changes gravity
+        es: El arrastre cambia la gravedad
+      feedback:
+        en: >-
+          Gravity stays $g$; drag is a separate force that opposes the motion, stronger the faster the ball goes.
+        es: >-
+          La gravedad sigue siendo $g$; el arrastre es otra fuerza que se opone al movimiento, más fuerte cuanto más
+          rápido va la bola.
+
+- id: proj-energy-check
+  kind: problem
+  type: numeric
+  unit: "%"
+  prompt:
+    en: >-
+      The fast ball is thrown at 40 m/s and lands, at the height it left from, at {{fastImpact}} m/s. What share of
+      its kinetic energy did the air take, in percent?
+    es: >-
+      La bola rápida se lanza a 40 m/s y cae, a la altura de la que salió, a {{fastImpact}} m/s. ¿Qué parte de su
+      energía cinética se llevó el aire, en porcentaje?
+  answer: fastLost
+  correct:
+    en: Right. The kinetic energy goes as $v^2$, so it kept $(v/v_0)^2 \approx$ {{fastLeft}} of it, and the air took {{fastLost}}.
+    es: Correcto. La energía cinética va como $v^2$, así que conservó $(v/v_0)^2 \approx$ {{fastLeft}} de ella, y el aire se llevó {{fastLost}}.
+  mistakes:
+    - answer: fastLostLinear
+      feedback:
+        en: >-
+          That is the share of the speed it lost, $1 - v/v_0$. The kinetic energy is $\tfrac12 v^2$ per kilogram:
+          square the ratio first.
+        es: >-
+          Esa es la parte de la rapidez que perdió, $1 - v/v_0$. La energía cinética es $\tfrac12 v^2$ por kilogramo:
+          eleva primero el cociente al cuadrado.
+    - answer: fastLeft
+      feedback:
+        en: That is the share it kept, $(v/v_0)^2$. The air took the rest.
+        es: Esa es la parte que conservó, $(v/v_0)^2$. El aire se llevó el resto.
+  hint:
+    en: At the same height the potential energy is the same; compare $\tfrac12 v^2$ at the landing and at the launch.
+    es: A la misma altura la energía potencial es la misma; compara $\tfrac12 v^2$ en la caída y en el lanzamiento.
+  solution:
+    en: >-
+      The speed ratio is {{fastImpact}}/40, and its square, $(v/v_0)^2$, is about {{fastLeft}}: that is the share the
+      ball kept, so the air took {{fastLost}}.
+    es: >-
+      El cociente de rapideces es {{fastImpact}}/40, y su cuadrado, $(v/v_0)^2$, es cerca de {{fastLeft}}: esa es la
+      parte que conservó la bola, así que el aire se llevó {{fastLost}}.
+
+# --- Lesson 5: the laboratory -----------------------------------------------------------------------------
+
+- id: lab-proj-angles
+  kind: prediction
+  type: choice
+  prompt:
+    en: You throw the ball at 30°, then at 60°, at the same speed and without air. Which one lands farther?
+    es: Lanzas la bola a 30° y luego a 60°, con la misma rapidez y sin aire. ¿Cuál cae más lejos?
+  options:
+    - text:
+        en: Neither; they land at the same place
+        es: Ninguna; caen en el mismo lugar
+      correct: true
+      feedback:
+        en: >-
+          Right. $\sin 60^\circ = \sin 120^\circ$, so the two ranges are equal; the 60° throw is higher and later.
+        es: >-
+          Correcto. $\sin 60^\circ = \sin 120^\circ$, así que los dos alcances son iguales; el tiro a 60° es más alto y
+          más tardío.
+    - text:
+        en: The one at 60°, which stays longer in the air
+        es: La de 60°, que pasa más tiempo en el aire
+      feedback:
+        en: >-
+          It stays longer in the air, but it moves across more slowly, $v_0 \cos 60^\circ$ against $v_0 \cos 30^\circ$.
+          The two effects cancel exactly.
+        es: >-
+          Pasa más tiempo en el aire, pero se mueve en horizontal más despacio, $v_0 \cos 60^\circ$ contra
+          $v_0 \cos 30^\circ$. Los dos efectos se compensan exactamente.
+    - text:
+        en: The one at 30°, which moves faster across
+        es: La de 30°, que se mueve más rápido en horizontal
+      feedback:
+        en: >-
+          It moves faster across, but it lands sooner. Time and speed across trade off exactly: $R \propto
+          \sin\theta \cos\theta$, the same for 30° and 60°.
+        es: >-
+          Se mueve más rápido en horizontal, pero cae antes. El tiempo y la rapidez horizontal se compensan
+          exactamente: $R \propto \sin\theta \cos\theta$, lo mismo para 30° y 60°.
+
+- id: lab-proj-moon
+  kind: prediction
+  type: choice
+  prompt:
+    en: The same throw on the Moon, where $g = 1.62$ m/s². How far does it go compared with Earth?
+    es: El mismo tiro en la Luna, donde $g = 1{,}62$ m/s². ¿Hasta dónde llega comparado con la Tierra?
+  options:
+    - text:
+        en: About six times as far
+        es: Unas seis veces más lejos
+      correct: true
+      feedback:
+        en: >-
+          Right. The range goes as $1/g$, and $9.81/1.62 \approx$ {{moonRatio}}.
+        es: >-
+          Correcto. El alcance va como $1/g$, y $9{,}81/1{,}62 \approx$ {{moonRatio}}.
+    - text:
+        en: About two and a half times as far
+        es: Unas dos veces y media más lejos
+      feedback:
+        en: >-
+          That is $\sqrt{6}$. The time in the air scales as $1/g$ and so does the range, $v_0^2 \sin 2\theta / g$, not
+          its square root.
+        es: >-
+          Eso es $\sqrt{6}$. El tiempo en el aire escala como $1/g$ y el alcance también, $v_0^2 \sin 2\theta / g$, no
+          como su raíz.
+    - text:
+        en: As far, since the launch is the same
+        es: Igual de lejos, porque el lanzamiento es el mismo
+      feedback:
+        en: >-
+          The launch is the same, but weaker gravity bends the path less: the ball rises higher, stays longer and goes
+          farther, all by the same factor $9.81/1.62$.
+        es: >-
+          El lanzamiento es el mismo, pero una gravedad más débil curva menos la trayectoria: la bola sube más, dura
+          más y llega más lejos, todo por el mismo factor $9{,}81/1{,}62$.
+
+- id: lab-proj-cliff
+  kind: prediction
+  type: choice
+  prompt:
+    en: You throw the ball level off the cliff at 20 m/s instead of 10 m/s. What happens?
+    es: Lanzas la bola en horizontal desde el acantilado a 20 m/s en lugar de 10 m/s. ¿Qué pasa?
+  options:
+    - text:
+        en: It lands at the same moment, twice as far
+        es: Cae en el mismo instante, el doble de lejos
+      correct: true
+      feedback:
+        en: >-
+          Right. The fall takes $\sqrt{2 h_0/g}$ whatever the speed across, and in that time the ball covers twice
+          the distance.
+        es: >-
+          Correcto. La caída dura $\sqrt{2 h_0/g}$ sea cual sea la rapidez horizontal, y en ese tiempo la bola recorre
+          el doble de distancia.
+    - text:
+        en: It lands later, more than twice as far
+        es: Cae más tarde, a más del doble de distancia
+      feedback:
+        en: >-
+          A faster ball across does not stay up longer: it starts with no vertical velocity, like the slow one, and
+          falls the same 20 m in the same time.
+        es: >-
+          Una bola más rápida en horizontal no se queda más tiempo arriba: empieza sin velocidad vertical, como la
+          lenta, y cae los mismos 20 m en el mismo tiempo.
+    - text:
+        en: It lands sooner, less than twice as far
+        es: Cae antes, a menos del doble de distancia
+      feedback:
+        en: >-
+          Speed across does not push the ball down. Its fall is the same as the slow ball's, so it lands at the same
+          moment.
+        es: >-
+          La rapidez horizontal no empuja la bola hacia abajo. Su caída es igual a la de la bola lenta, así que cae en
+          el mismo instante.
+
+- id: lab-proj-linear
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      You halve the terminal speed, from $v_t = 20$ to 10 m/s, so the air brakes harder. What happens to the best
+      angle?
+    es: >-
+      Reduces a la mitad la rapidez terminal, de $v_t = 20$ a 10 m/s, para que el aire frene más. ¿Qué le pasa al
+      mejor ángulo?
+  options:
+    - text:
+        en: It drops further below 45°
+        es: Baja todavía más por debajo de 45°
+      correct: true
+      feedback:
+        en: >-
+          Right, from {{linearBest}}° to {{linear10Best}}°. With more drag every second in the air costs more speed,
+          so a flatter, shorter flight is worth more.
+        es: >-
+          Correcto, de {{linearBest}}° a {{linear10Best}}°. Con más arrastre cada segundo en el aire cuesta más
+          rapidez, así que un vuelo más plano y más corto vale más.
+    - text:
+        en: It goes back up toward 45°
+        es: Vuelve a subir hacia 45°
+      feedback:
+        en: >-
+          45° is the limit with no drag at all. More drag moves the best angle the other way, further down.
+        es: >-
+          45° es el límite sin nada de arrastre. Más arrastre mueve el mejor ángulo en el otro sentido, más abajo.
+    - text:
+        en: It stays at {{linearBest}}°
+        es: Se queda en {{linearBest}}°
+      feedback:
+        en: >-
+          The best angle depends on how strong the air is compared with the throw, $v_0$ against $v_t$. Halving $v_t$
+          makes the air matter more, and the best angle drops.
+        es: >-
+          El mejor ángulo depende de cuán fuerte es el aire comparado con el tiro, $v_0$ frente a $v_t$. Reducir $v_t$
+          a la mitad hace que el aire importe más, y el mejor ángulo baja.
+
+- id: lab-proj-vertical
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      Straight up at 30 m/s with drag, the ball rises to {{verticalTop}} m. You switch the air off. How high does
+      it go now?
+    es: >-
+      Hacia arriba en vertical a 30 m/s con arrastre, la bola sube hasta {{verticalTop}} m. Quitas el aire. ¿Hasta
+      dónde sube ahora?
+  options:
+    - text:
+        en: Nearly twice as high, about 46 m
+        es: Casi el doble de alto, unos 46 m
+      correct: true
+      feedback:
+        en: >-
+          Right: $v_0^2/2g = 900/19.62 \approx$ {{verticalVacuumTop}} m. With this air the drag at launch is more
+          than twice the weight, so it cuts the climb nearly in half.
+        es: >-
+          Correcto: $v_0^2/2g = 900/19{,}62 \approx$ {{verticalVacuumTop}} m. Con este aire el arrastre al salir es más
+          del doble del peso, así que reduce la subida casi a la mitad.
+    - text:
+        en: About as high; drag matters mostly on the way down
+        es: Más o menos igual de alto; el arrastre importa sobre todo al bajar
+      feedback:
+        en: >-
+          Drag is largest where the ball is fastest, right at the launch: $(30/20)^2 = 2.25$ times the weight. It
+          matters most on the way up.
+        es: >-
+          El arrastre es mayor donde la bola es más rápida, justo al salir: $(30/20)^2 = 2{,}25$ veces el peso. Importa
+          sobre todo al subir.
+    - text:
+        en: Higher, but less than 30 m
+        es: Más alto, pero menos de 30 m
+      feedback:
+        en: >-
+          Without air nothing but gravity slows the ball, and it rises to $v_0^2/2g$, about 46 m.
+        es: >-
+          Sin aire nada más que la gravedad frena la bola, y sube hasta $v_0^2/2g$, unos 46 m.
+
+- id: lab-proj-light
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The light ball, thrown at 25 m/s with $v_t = 10$ m/s, lands {{lightRange}} m away at 45°. You lower the angle
+      to 30°. What happens?
+    es: >-
+      La bola ligera, lanzada a 25 m/s con $v_t = 10$ m/s, cae a {{lightRange}} m con 45°. Bajas el ángulo a 30°.
+      ¿Qué pasa?
+  options:
+    - text:
+        en: It lands a little farther
+        es: Cae un poco más lejos
+      correct: true
+      feedback:
+        en: >-
+          Right: {{light30Range}} m. With strong drag the best angle is about {{lightBest}}°, and 30° is closer to it
+          than 45°.
+        es: >-
+          Correcto: {{light30Range}} m. Con un arrastre fuerte el mejor ángulo es de unos {{lightBest}}°, y 30° está más
+          cerca de él que 45°.
+    - text:
+        en: It lands nearer, as it would without air
+        es: Cae más cerca, como pasaría sin aire
+      feedback:
+        en: >-
+          Without air 30° would indeed go less far than 45°. With this much drag the best angle drops to about
+          {{lightBest}}°, so 30° does a little better.
+        es: >-
+          Sin aire, 30° llegaría en efecto menos lejos que 45°. Con tanto arrastre el mejor ángulo baja a unos
+          {{lightBest}}°, así que 30° lo hace un poco mejor.
+    - text:
+        en: It lands at the same place, by the complementary angles
+        es: Cae en el mismo lugar, por los ángulos complementarios
+      feedback:
+        en: >-
+          Complementary angles pair up only without air, and 30° pairs with 60°, not 45°. With drag the curve is
+          neither symmetric nor centered at 45°.
+        es: >-
+          Los ángulos complementarios forman pareja solo sin aire, y 30° la forma con 60°, no con 45°. Con arrastre la
+          curva no es simétrica ni está centrada en 45°.
+
+# --- Lesson 6: the final assessment -----------------------------------------------------------------------
+
+- id: final-proj-range
+  final: true
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A ball is kicked from the ground at $v_0 = 18$ m/s and $\theta = 40^\circ$. Without air, how far away does it
+      land, in meters?
+    es: >-
+      Se patea una bola desde el suelo a $v_0 = 18$ m/s con $\theta = 40^\circ$. Sin aire, ¿a qué distancia cae, en
+      metros?
+  answer: finalRange
+  correct:
+    en: Right. $R = v_0^2 \sin 2\theta / g = 324 \times \sin 80^\circ / 9.81 \approx$ {{finalRange}} m.
+    es: Correcto. $R = v_0^2 \sin 2\theta / g = 324 \times \sin 80^\circ / 9{,}81 \approx$ {{finalRange}} m.
+  mistakes:
+    - answer: finalRangeSin
+      feedback:
+        en: That uses $\sin 40^\circ$. The range has $\sin 2\theta$, here $\sin 80^\circ$.
+        es: Eso usa $\sin 40^\circ$. El alcance lleva $\sin 2\theta$, aquí $\sin 80^\circ$.
+    - answer: finalRangeTwoG
+      feedback:
+        en: That divides by $2g$. The range is $v_0^2 \sin 2\theta / g$; the $2g$ belongs to the height.
+        es: Eso divide entre $2g$. El alcance es $v_0^2 \sin 2\theta / g$; el $2g$ es de la altura.
+  hint:
+    en: Use $R = v_0^2 \sin 2\theta / g$.
+    es: Usa $R = v_0^2 \sin 2\theta / g$.
+  solution:
+    en: $R = 18^2 \times 0.985 / 9.81 \approx$ {{finalRange}} m.
+    es: $R = 18^2 \times 0{,}985 / 9{,}81 \approx$ {{finalRange}} m.
+
+- id: final-proj-height
+  final: true
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A ball is thrown from the ground at $v_0 = 15$ m/s and $\theta = 60^\circ$. Without air, how high does it
+      rise, in meters?
+    es: >-
+      Se lanza una bola desde el suelo a $v_0 = 15$ m/s con $\theta = 60^\circ$. Sin aire, ¿hasta qué altura sube, en
+      metros?
+  answer: finalHeight
+  correct:
+    en: Right. $H = v_0^2 \sin^2\theta / 2g = 225 \times 0.75 / 19.62 \approx$ {{finalHeight}} m.
+    es: Correcto. $H = v_0^2 \sin^2\theta / 2g = 225 \times 0{,}75 / 19{,}62 \approx$ {{finalHeight}} m.
+  mistakes:
+    - answer: finalHeightSin
+      feedback:
+        en: >-
+          That uses $\sin\theta$ instead of $\sin^2\theta$. The height comes from the vertical speed alone,
+          $H = (v_0 \sin\theta)^2 / 2g$.
+        es: >-
+          Eso usa $\sin\theta$ en lugar de $\sin^2\theta$. La altura sale solo de la rapidez vertical,
+          $H = (v_0 \sin\theta)^2 / 2g$.
+    - answer: finalHeightG
+      feedback:
+        en: >-
+          That divides by $g$ instead of $2g$. Rising at a vertical speed $u$, the ball stops after $u/g$ seconds,
+          having gone up $u^2/2g$.
+        es: >-
+          Eso divide entre $g$ en lugar de $2g$. Subiendo a una rapidez vertical $u$, la bola se detiene tras $u/g$
+          segundos, después de subir $u^2/2g$.
+  hint:
+    en: The height depends only on the vertical part of the launch velocity, $v_0 \sin\theta$.
+    es: La altura depende solo de la parte vertical de la velocidad de lanzamiento, $v_0 \sin\theta$.
+  solution:
+    en: $v_0 \sin\theta = 15 \times 0.866 = 12.99$ m/s, so $H = 12.99^2 / 19.62 \approx$ {{finalHeight}} m.
+    es: $v_0 \sin\theta = 15 \times 0{,}866 = 12{,}99$ m/s, así que $H = 12{,}99^2 / 19{,}62 \approx$ {{finalHeight}} m.
+
+- id: final-proj-top
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: A ball is thrown at 30° without air. At the top of its flight, what are its velocity and its acceleration?
+    es: Se lanza una bola a 30° sin aire. En el punto más alto de su vuelo, ¿cuáles son su velocidad y su aceleración?
+  options:
+    - text:
+        en: Velocity v₀ cos θ across; acceleration g downward
+        es: Velocidad v₀ cos θ en horizontal; aceleración g hacia abajo
+      correct: true
+      feedback:
+        en: >-
+          Right. Only the vertical part of the velocity vanishes at the top; the horizontal part never changes, and
+          gravity acts all through the flight.
+        es: >-
+          Correcto. En el punto más alto solo se anula la parte vertical de la velocidad; la horizontal nunca cambia, y
+          la gravedad actúa durante todo el vuelo.
+    - text:
+        en: Velocity zero; acceleration g downward
+        es: Velocidad cero; aceleración g hacia abajo
+      feedback:
+        en: >-
+          The ball still moves across at the top, at $v_0 \cos\theta$. Its velocity is zero only if it was thrown
+          straight up.
+        es: >-
+          En el punto más alto la bola sigue moviéndose en horizontal, a $v_0 \cos\theta$. Su velocidad es cero solo si
+          se lanzó hacia arriba en vertical.
+    - text:
+        en: Velocity v₀ cos θ across; acceleration zero
+        es: Velocidad v₀ cos θ en horizontal; aceleración cero
+      feedback:
+        en: >-
+          Gravity does not switch off at the top: the acceleration is $g$ downward there as everywhere else.
+        es: >-
+          La gravedad no se apaga en el punto más alto: la aceleración es $g$ hacia abajo ahí como en todas partes.
+
+- id: final-proj-cliff
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      Without air, you want to throw a stone as far as possible from the top of a high cliff. Which angle should you
+      choose?
+    es: >-
+      Sin aire, quieres lanzar una piedra lo más lejos posible desde lo alto de un acantilado alto. ¿Qué ángulo
+      deberías elegir?
+  options:
+    - text:
+        en: Less than 45°
+        es: Menos de 45°
+      correct: true
+      feedback:
+        en: >-
+          Right. From a height the stone has extra time to fall, and a flatter throw uses it better:
+          $\tan\theta^* = v_0/\sqrt{v_0^2 + 2 g h_0} < 1$.
+        es: >-
+          Correcto. Desde una altura la piedra tiene tiempo extra para caer, y un tiro más plano lo aprovecha mejor:
+          $\tan\theta^* = v_0/\sqrt{v_0^2 + 2 g h_0} < 1$.
+    - text:
+        en: Exactly 45°
+        es: Exactamente 45°
+      feedback:
+        en: >-
+          45° is best only when the stone lands at the height it was thrown from. From a cliff the best angle is
+          lower.
+        es: >-
+          45° es el mejor solo cuando la piedra cae a la altura desde la que se lanzó. Desde un acantilado el mejor
+          ángulo es menor.
+    - text:
+        en: More than 45°, to gain height
+        es: Más de 45°, para ganar altura
+      feedback:
+        en: >-
+          The cliff already gives the stone height. A steeper throw would spend that time going up and down instead
+          of across.
+        es: >-
+          El acantilado ya le da altura a la piedra. Un tiro más empinado gastaría ese tiempo subiendo y bajando en
+          lugar de avanzar.
+
+- id: final-proj-terminal
+  final: true
+  kind: problem
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      A particle falls through a liquid with drag proportional to its speed, $k = 0.25$ s⁻¹. What terminal speed
+      does it reach, in m/s?
+    es: >-
+      Una partícula cae en un líquido con un arrastre proporcional a su rapidez, $k = 0{,}25$ s⁻¹. ¿Qué rapidez
+      terminal alcanza, en m/s?
+  answer: finalTerminal
+  correct:
+    en: Right. $v_t = g/k = 9.81/0.25 \approx$ {{finalTerminal}} m/s.
+    es: Correcto. $v_t = g/k = 9{,}81/0{,}25 \approx$ {{finalTerminal}} m/s.
+  mistakes:
+    - answer: finalTerminalInverted
+      feedback:
+        en: That is $k/g$. Drag balances gravity when $k v_t = g$.
+        es: Eso es $k/g$. El arrastre equilibra la gravedad cuando $k v_t = g$.
+    - answer: finalTerminalProduct
+      feedback:
+        en: >-
+          That is $g k$, which is not a speed. Divide: $v_t = g/k$.
+        es: >-
+          Eso es $g k$, que no es una rapidez. Divide: $v_t = g/k$.
+  hint:
+    en: At the terminal speed drag balances the weight.
+    es: A la rapidez terminal el arrastre equilibra el peso.
+  solution:
+    en: $k v_t = g$, so $v_t = 9.81 / 0.25 \approx$ {{finalTerminal}} m/s.
+    es: $k v_t = g$, así que $v_t = 9{,}81 / 0{,}25 \approx$ {{finalTerminal}} m/s.
+
+- id: final-proj-drag
+  final: true
+  kind: interpretation
+  type: choice
+  prompt:
+    en: >-
+      A baseball is hit at 40 m/s through air that brakes it as $v^2$. Compared with the same hit without air, which
+      is true?
+    es: >-
+      Se batea una pelota de béisbol a 40 m/s en un aire que la frena como $v^2$. Comparado con el mismo golpe sin
+      aire, ¿qué es cierto?
+  options:
+    - text:
+        en: It goes less far, comes down more steeply, and lands with less energy
+        es: Llega menos lejos, baja más empinada y cae con menos energía
+      correct: true
+      feedback:
+        en: >-
+          Right. Drag removes energy all through the flight; it brakes the ball across more and more, so the
+          descent is steeper than the climb.
+        es: >-
+          Correcto. El arrastre quita energía durante todo el vuelo; frena la bola en horizontal cada vez más, así que
+          la bajada es más empinada que la subida.
+    - text:
+        en: It goes less far, but its path is still a symmetric parabola
+        es: Llega menos lejos, pero su trayectoria sigue siendo una parábola simétrica
+      feedback:
+        en: >-
+          A parabola needs a constant force, and drag is not constant. The path peaks past its middle and comes down
+          more steeply than it went up.
+        es: >-
+          Una parábola necesita una fuerza constante, y el arrastre no lo es. La trayectoria alcanza su punto más alto
+          pasada la mitad y baja más empinada de lo que subió.
+    - text:
+        en: It goes as far, but more slowly
+        es: Llega igual de lejos, pero más despacio
+      feedback:
+        en: >-
+          Drag does work against the ball, so it lands with less energy and, for a fast hit, much less far: the fast
+          ball of lesson 4 goes about half as far as without air.
+        es: >-
+          El arrastre hace trabajo contra la bola, así que cae con menos energía y, para un golpe rápido, mucho menos
+          lejos: la bola rápida de la lección 4 llega a cerca de la mitad de la distancia que sin aire.

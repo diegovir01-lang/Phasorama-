@@ -60,7 +60,7 @@ The source of truth is [`packages/sim-core/src/contract.ts`](../packages/sim-cor
 
 ```ts
 interface RunConfig<P> { simId; simVersion; params: P; initial: number[][]; seed /* uint32 */; dt; substeps; frames; t0? }
-interface Run<P, S>    { config; frameCount /* frames + 1 */; dim; timeline: Float64Array[] /* per trajectory, frame-major */; scene: S }
+interface Run<P, S>    { config; frameCount /* frames + 1, or fewer for a run that ends by itself */; dim; timeline: Float64Array[] /* per trajectory, frame-major */; scene: S }
 interface View         { width; height; window?; camera?; layers?; text: Record<string, string>; number: { decimal: "." | ","; digits }; aspect? }
 interface Theme        { surface; ink; muted; grid; field; series: [string, string, string]; fontSans; fontMono }
 interface RunLimits    { dim; dt: { min; max }; maxSubsteps; maxFrames; maxTrajectories; maxSteps }

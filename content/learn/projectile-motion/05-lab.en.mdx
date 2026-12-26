@@ -1,0 +1,115 @@
+{/* Projectile motion, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The top panel shows the flight: the height $y$ against the distance $x$, in meters, at the same scale on both axes, with the ball in blue and the path it has followed. The dashed gray curve is the same throw without air. Hollow dots mark the ball every 0.2 s, with ticks on the ground below them, and arrows show the velocity (black) and its two parts, across (orange) and up (magenta). The lower panel draws the range $R$ against the angle $\theta$ for the run's speed, height, gravity and air, every 2°, beside the dashed curve without air: the dot is the run's angle and the dotted line the best angle $\theta^*$.
+
+The controls set the launch speed $v_0$, the angle $\theta$, the launch height $h_0$, the gravity $g$, the law of the air resistance (none, proportional to $v$ or proportional to $v^2$) and the terminal speed $v_t$, which sets how strong the air is. The equation above the controls shows how each one enters. The counter beside the play button reads the time $t$ in seconds; the run ends when the ball lands.
+
+Under the controls, the **results** table measures the run: its time of flight $T$, range $R$ and highest point $H$, how long it took to go up and to come down, and how fast and how steeply it landed, each beside the formula of lessons 2 to 4 where one exists; the best angle with this air; the braking rate $D$; and the energy per kilogram, $\tfrac12 v^2 + g y$, at the launch and at the landing.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="Two angles, one landing" preset="basic">
+
+$v_0 = 20$ m/s at $\theta = 45^\circ$ from $h_0 = 0$ m, with $g = 9.81$ m/s², without air resistance. The ball lands <Value of="basicRange" /> m away. You will then throw it at 30° and at 60°. Predict first.
+
+<KnowledgeCheck id="lab-proj-angles" />
+
+<Reveal after="lab-proj-angles">
+
+- **Observe.** The ball lands <Value of="basicRange" /> m away after <Value of="basicTime" /> s, the formula agrees, and the hump of the lower panel peaks at 45°.
+- **Then.** At $\theta = 30^\circ$ it lands <Value of="angle30Range" /> m away after <Value of="angle30Time" /> s, <Value of="angle30Top" /> m high at most; at $60^\circ$, at the same <Value of="angle60Range" /> m after <Value of="angle60Time" /> s, <Value of="angle60Top" /> m high.
+- **Explain.** $R = v_0^2 \sin 2\theta / g$ and $\sin 60^\circ = \sin 120^\circ$: angles that add up to 90° land together. The steeper throw has more time in the air and less speed across, exactly enough to make up for it.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="On the Moon" preset="moon">
+
+$v_0 = 20$ m/s at $\theta = 45^\circ$ from $h_0 = 0$ m, with $g = 1.62$ m/s², without air resistance: the throw of experiment 1, on the Moon. On Earth it landed <Value of="basicRange" /> m away. Predict first.
+
+<KnowledgeCheck id="lab-proj-moon" />
+
+<Reveal after="lab-proj-moon">
+
+- **Observe.** The ball stays <Value of="moonTime" /> s in the air, rises to <Value of="moonTop" /> m and lands <Value of="moonRange" /> m away.
+- **Then.** Set $g$ to 3.71 m/s², the gravity of Mars: the ball lands <Value of="marsCheck" /> m away.
+- **Explain.** Time, height and range all have $g$ in the denominator. The Moon's gravity is <Value of="moonRatio" /> times weaker than the Earth's, so everything is <Value of="moonRatio" /> times longer, higher and farther; the shape of the path, and the best angle, do not change.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Faster off the cliff" preset="cliff">
+
+$v_0 = 10$ m/s at $\theta = 0^\circ$ from $h_0 = 20$ m, with $g = 9.81$ m/s², without air resistance: thrown level off a cliff. It lands after <Value of="cliffTime" /> s, <Value of="cliffRange" /> m from the foot. You will then throw it twice as fast. Predict first.
+
+<KnowledgeCheck id="lab-proj-cliff" />
+
+<Reveal after="lab-proj-cliff">
+
+- **Observe.** The ticks on the ground are 2 m apart, while the dots above them spread out downward as the fall speeds up.
+- **Then.** Set $v_0$ to 20 m/s: the ball still lands after <Value of="cliffFastTime" /> s, now <Value of="cliffFastRange" /> m out, twice as far, with ticks 4 m apart.
+- **Explain.** Thrown level, the ball starts with no vertical velocity, so it falls $h_0$ in $\sqrt{2 h_0/g}$ whatever its speed across; across, it covers $v_0$ meters in every second of that time.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="More air, lower angle" preset="linear">
+
+$v_0 = 20$ m/s at $\theta = 45^\circ$ from $h_0 = 0$ m, with $g = 9.81$ m/s², with drag proportional to the speed, $v_t = 20$ m/s. The range panel puts the best angle at <Value of="linearBest" />°. You will then halve the terminal speed, to make the air stronger. Predict first.
+
+<KnowledgeCheck id="lab-proj-linear" />
+
+<Reveal after="lab-proj-linear">
+
+- **Observe.** The ball lands <Value of="linearRange" /> m away after <Value of="linearTime" /> s, as Lambert's W predicts, and lands steeper than it left, at <Value of="linearImpactAngle" />°.
+- **Then.** Set $v_t$ to 10 m/s: at 45° it lands only <Value of="linear10Range" /> m away, and the best angle drops to <Value of="linear10Best" />°.
+- **Explain.** Drag costs speed in proportion to the time in the air. The stronger the air, the more a flatter, shorter flight is worth, and the lower the best angle.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Up and down" preset="vertical">
+
+$v_0 = 30$ m/s at $\theta = 90^\circ$ from $h_0 = 0$ m, with $g = 9.81$ m/s², with drag that grows as $v^2$, $v_t = 20$ m/s: straight up. It rises to <Value of="verticalTop" /> m. You will then switch the air off. Predict first.
+
+<KnowledgeCheck id="lab-proj-vertical" />
+
+<Reveal after="lab-proj-vertical">
+
+- **Observe.** The ball rises for <Value of="verticalUp" /> s and falls for <Value of="verticalDown" /> s, landing at <Value of="verticalImpact" /> m/s; the table prints the formulas of lesson 4 beside the run.
+- **Then.** Set the air resistance to none: the ball rises for <Value of="verticalVacuumUp" /> s to <Value of="verticalVacuumTop" /> m, takes as long to come down and lands at 30 m/s, its launch speed.
+- **Explain.** Going up, drag and gravity both slow the ball; coming down, drag holds it back against gravity. With air it is lower and slower; without it, the fall is the climb played backward.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="A light ball" preset="light">
+
+$v_0 = 25$ m/s at $\theta = 45^\circ$ from $h_0 = 0$ m, with $g = 9.81$ m/s², with drag that grows as $v^2$, $v_t = 10$ m/s: a light ball, much faster than its terminal speed. It lands <Value of="lightRange" /> m away. You will then throw it at 30°. Predict first.
+
+<KnowledgeCheck id="lab-proj-light" />
+
+<Reveal after="lab-proj-light">
+
+- **Observe.** The path is far from the dashed parabola: it climbs nearly straight, then comes down at <Value of="lightImpactAngle" />°, and the energy at the landing is a small part of the energy at the launch.
+- **Then.** Set $\theta$ to 30°: it lands <Value of="light30Range" /> m away, farther than at 45°. The range panel puts the best angle at <Value of="lightBest" />°, for <Value of="lightBestRange" /> m.
+- **Explain.** With strong drag the ball soon loses most of its speed, wherever it is aimed, and then falls nearly straight down. A lower throw covers more ground in the first, fast part of the flight.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

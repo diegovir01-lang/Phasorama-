@@ -1,0 +1,79 @@
+{/* Projectile motion, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A dropped ball and a thrown one">
+
+Roll a ball off the edge of a table and, at the same moment, let a second ball drop from the same edge. The rolling ball lands farther away, yet both hit the floor together. Gravity pulls each of them straight down and does exactly the same to both; the first ball's speed across the table changes nothing about how fast it falls.
+
+Without air, then, the flight of a thrown object is two motions that do not affect each other: one across, at a constant speed, and one up and down, the same free fall as a dropped object. That single idea, which goes back to Galileo, is the whole of this lesson.
+
+<Definition term="Projectile">
+
+A **projectile** is a body that, once launched, moves under gravity alone. Near the Earth's surface gravity gives every body the same downward acceleration, $g = 9.81$ m/s². We measure $x$ across from the foot of the launch point and $y$ up from the ground, both in meters. Lessons 3 and 4 add the air.
+
+</Definition>
+
+<KnowledgeCheck id="proj-together-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The equations of motion">
+
+Without air the only force is the weight, so the acceleration is $\ddot x = 0$ across and $\ddot y = -g$ up. A ball launched at speed $v_0$ and angle $\theta$ above the horizontal, from a height $h_0$, starts with a velocity whose horizontal part is $v_0 \cos\theta$ and whose vertical part is $v_0 \sin\theta$. Integrating each acceleration twice gives its position:
+
+$$
+\begin{aligned}
+x(t) &= v_0 \cos\theta\; t , \\
+y(t) &= h_0 + v_0 \sin\theta\; t - \tfrac12\, g\, t^2 .
+\end{aligned}
+$$
+
+Its velocity has a horizontal part $\dot x = v_0 \cos\theta$ that never changes, and a vertical part $\dot y = v_0 \sin\theta - g t$ that drops by $g$, 9.81 m/s, every second.
+
+<WorkedExample title="Kicked at 45°">
+
+A ball is kicked from the ground at $v_0 = 20$ m/s and $\theta = 45^\circ$.
+
+1. Both parts of the velocity start at $20 \times \cos 45^\circ = 20 \times \sin 45^\circ \approx$ <Value of="basicVx" /> m/s.
+2. After 1 s it is <Value of="oneSecondX" /> m across, and $14.14 - \tfrac12 \times 9.81 \times 1^2 \approx$ <Value of="oneSecondY" /> m up.
+3. Its horizontal velocity is still <Value of="basicVx" /> m/s; its vertical velocity is $14.14 - 9.81 \approx$ <Value of="oneSecondVy" /> m/s, so it is still rising, more slowly.
+
+</WorkedExample>
+
+<KnowledgeCheck id="proj-components-check" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The simulation draws the ball's height $y$ against the distance $x$, in meters, at the same scale on both axes, so that angles look as they are. The ball is blue, with the path it has followed. Hollow dots mark where it was every 0.2 s, each with a tick on the ground below it. Arrows at the ball show its velocity (black) and the velocity's two parts, across (orange) and up (magenta). A dashed gray curve shows the flight without air, which in this lesson is the path itself. The panel below shows how far the same throw would go at every angle, the subject of lesson 2. The counter beside the play button reads the time $t$ in seconds.
+
+<Simulation preset="cliff" />
+
+In <Preset name="cliff" />, the ball is thrown level, $v_0 = 10$ m/s at $\theta = 0^\circ$ from $h_0 = 20$ m, with $g = 9.81$ m/s², without air resistance. It lands after <Value of="cliffTime" /> s, <Value of="cliffRange" /> m from the foot of the cliff, at <Value of="cliffImpact" /> m/s.
+
+<Figure id="projectile-strobe" caption="A ball dropped from 20 m (left) and one thrown level at 10 m/s from the same height (right), every 0.2 s. At every moment the two are at the same height; the thrown one also moves across, the same distance in every interval." />
+
+The ticks on the ground are evenly spaced: across, the ball covers 2 m in every 0.2 s, from the throw to the landing. The dots themselves spread out on the way down, as in any fall. The time to land, $\sqrt{2 h_0 / g}$, is the time to fall $h_0$, whatever the speed of the throw.
+
+<KnowledgeCheck id="proj-cliff-check" />
+
+</ConceptSection>
+
+<ConceptSection title="One part constant, one part changing">
+
+Across, the velocity keeps its launch value, $v_0 \cos\theta$. Up and down, it starts at $v_0 \sin\theta$, falls to zero at the highest point, and keeps falling, now downward, until the landing. So at the top the ball is not at rest: it moves across at $v_0 \cos\theta$, the slowest it goes in the whole flight, and gravity still pulls it down at $g$.
+
+<Figure id="projectile-velocity" caption="The ball kicked at 20 m/s and 45°, at nine equally spaced moments from the kick to the landing, with its velocity (black) and the velocity's two parts. The orange part never changes. The magenta part shrinks by the same amount in every interval, vanishes at the top and then grows downward." />
+
+<KnowledgeCheck id="proj-top-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Without air, a thrown body moves across at the constant speed $v_0 \cos\theta$ and up and down in free fall, with acceleration $g$ downward; the two motions do not affect each other.
+- $x = v_0 \cos\theta\; t$ and $y = h_0 + v_0 \sin\theta\; t - \tfrac12 g t^2$.
+- A ball thrown level and one dropped from the same height land together: the time to fall depends only on the height.
+- At the top the vertical velocity is zero but the horizontal one is not; the acceleration is $g$ downward throughout.
+
+</Summary>

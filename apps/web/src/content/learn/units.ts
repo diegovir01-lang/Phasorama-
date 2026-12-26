@@ -1407,6 +1407,101 @@ export const UNITS: readonly UnitDef[] = [
       },
     ],
     next: ["coupled-oscillators-and-normal-modes", "resonance", "taylor-polynomials"],
+  },  {
+    id: "projectile-motion",
+    slug: { en: "projectile-motion", es: "movimiento-parabolico" },
+    title: { en: "Projectile motion", es: "Movimiento parabólico" },
+    summary: {
+      en: "Why a thrown ball follows a parabola, which angle throws farthest, and what air resistance proportional to v or to v² does to the flight, the best angle and the energy.",
+      es: "Por qué una bola lanzada sigue una parábola, qué ángulo lanza más lejos, y qué le hace la resistencia del aire proporcional a v o a v² al vuelo, al mejor ángulo y a la energía.",
+    },
+    intro: {
+      en: "Throw a ball and it curves back to the ground; throw it harder or steeper and it lands elsewhere. Without air the flight is two motions that ignore each other: steady across, free fall up and down. From them come the parabola, the time of flight, the greatest height, the range and the rule that 45° throws farthest from the ground, lower from a height. Then the air: drag proportional to the speed keeps the motions apart and gives exponentials whose landing needs Lambert's W function; drag that grows as v², the law for balls in air, couples them and leaves no formula, so the flight is computed step by step. A simulation follows the ball with the fourth-order Runge–Kutta method, draws its velocity and its two parts, and plots the range for every angle with the same air.",
+      es: "Lanza una bola y se curva de vuelta al suelo; lánzala más fuerte o más empinada y cae en otro lugar. Sin aire el vuelo son dos movimientos que se ignoran entre sí: uniforme en horizontal, caída libre en vertical. De ellos salen la parábola, el tiempo de vuelo, la altura máxima, el alcance y la regla de que 45° lanza más lejos desde el suelo, menos desde una altura. Luego el aire: un arrastre proporcional a la rapidez mantiene separados los movimientos y da exponenciales cuya caída necesita la función W de Lambert; un arrastre que crece como v², la ley para bolas en el aire, los acopla y no deja fórmula, así que el vuelo se calcula paso a paso. Una simulación sigue la bola con el método de Runge–Kutta de cuarto orden, dibuja su velocidad y sus dos partes, y traza el alcance para cada ángulo con el mismo aire.",
+    },
+    access: "pro",
+    sim: { id: "projectile", preset: "basic", presets: ["basic", "cliff", "moon", "linear", "fast", "light", "vertical"] },
+    applications: [
+      {
+        en: "Sports: a ball kicked, hit or thrown follows these equations, and drag is why a long kick or a hit flies best somewhat below 45°, and why a ball comes down more steeply than it went up.",
+        es: "El deporte: una bola pateada, bateada o lanzada sigue estas ecuaciones, y el arrastre es la razón de que una patada larga o un batazo vuelen mejor algo por debajo de 45°, y de que una bola baje más empinada de lo que subió.",
+      },
+      {
+        en: "Falling through air and water: raindrops, parachutists, dust and sediment settle at a terminal speed where drag balances the weight, the speed that the unit uses to describe how strong the air is.",
+        es: "La caída en el aire y en el agua: las gotas de lluvia, los paracaidistas, el polvo y los sedimentos se asientan a una rapidez terminal en la que el arrastre equilibra el peso, la rapidez con la que la unidad describe cuán fuerte es el aire.",
+      },
+      {
+        en: "Trajectories everywhere: water jets from a fountain, sprays and the debris of an eruption are projectiles; the step-by-step method that computes the flight with v² drag is how engineers compute almost any motion that has no formula.",
+        es: "Las trayectorias en todas partes: los chorros de una fuente, los aerosoles y los fragmentos de una erupción son proyectiles; el método paso a paso que calcula el vuelo con arrastre v² es como los ingenieros calculan casi cualquier movimiento que no tiene fórmula.",
+      },
+    ],
+    objectives: [
+      { en: "Split a launch velocity into its horizontal and vertical parts, and describe the flight without air as two independent motions.", es: "Descomponer una velocidad de lanzamiento en sus partes horizontal y vertical, y describir el vuelo sin aire como dos movimientos independientes." },
+      { en: "Derive the parabola, the time of flight, the greatest height and the range, and use them for throws from the ground, from a height and on other worlds.", es: "Deducir la parábola, el tiempo de vuelo, la altura máxima y el alcance, y usarlos para tiros desde el suelo, desde una altura y en otros mundos." },
+      { en: "Explain why 45° throws farthest from the ground, why complementary angles land together, and why the best angle is lower from a height.", es: "Explicar por qué 45° lanza más lejos desde el suelo, por qué los ángulos complementarios caen juntos y por qué el mejor ángulo es menor desde una altura." },
+      { en: "Solve the flight with drag proportional to the speed, relate its constant to the terminal speed, and recognize where Lambert's W function is needed.", es: "Resolver el vuelo con arrastre proporcional a la rapidez, relacionar su constante con la rapidez terminal y reconocer dónde hace falta la función W de Lambert." },
+      { en: "Predict the effects of drag that grows as v²: coupled motions, a fall longer than the climb, a best angle below 45° and energy lost to the air.", es: "Predecir los efectos de un arrastre que crece como v²: movimientos acoplados, una caída más larga que la subida, un mejor ángulo menor que 45° y energía perdida en el aire." },
+    ],
+    prerequisites: {
+      units: ["uniform-acceleration"],
+      concepts: [
+        { en: "Motion with constant acceleration: position, velocity and acceleration as functions of time.", es: "El movimiento con aceleración constante: posición, velocidad y aceleración como funciones del tiempo." },
+        { en: "Sines, cosines and tangents of an angle, and the components of a vector.", es: "El seno, el coseno y la tangente de un ángulo, y las componentes de un vector." },
+        { en: "Derivatives, and the exponential and the logarithm, for lessons 3 and 4.", es: "Las derivadas, y la exponencial y el logaritmo, para las lecciones 3 y 4." },
+      ],
+    },
+    lessons: [
+      {
+        id: "motions",
+        slug: { en: "two-motions-at-once", es: "dos-movimientos-a-la-vez" },
+        title: { en: "Two motions at once", es: "Dos movimientos a la vez" },
+        summary: { en: "A dropped ball and a thrown one, the launch velocity's two parts, the equations of motion and the velocity at the top.", es: "Una bola que cae y otra lanzada, las dos partes de la velocidad de lanzamiento, las ecuaciones del movimiento y la velocidad en el punto más alto." },
+        kind: "concepts",
+        minutes: 20,
+        preview: true,
+      },
+      {
+        id: "parabola",
+        slug: { en: "the-parabola-range-and-angle", es: "la-parabola-alcance-y-angulo" },
+        title: { en: "The parabola: range, height and angle", es: "La parábola: alcance, altura y ángulo" },
+        summary: { en: "The path without air, the time of flight, the greatest height and the range, the best angle from the ground and from a height, and other worlds.", es: "La trayectoria sin aire, el tiempo de vuelo, la altura máxima y el alcance, el mejor ángulo desde el suelo y desde una altura, y otros mundos." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "linear",
+        slug: { en: "drag-proportional-to-speed", es: "arrastre-proporcional-a-la-rapidez" },
+        title: { en: "Drag proportional to the speed", es: "Arrastre proporcional a la rapidez" },
+        summary: { en: "The terminal speed, the exponential solution, the line the ball never passes, Lambert's W for the landing, and a flight that is no longer symmetric.", es: "La rapidez terminal, la solución exponencial, la recta que la bola nunca pasa, la W de Lambert para la caída y un vuelo que ya no es simétrico." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "quadratic",
+        slug: { en: "drag-that-grows-as-v-squared", es: "arrastre-que-crece-como-v-al-cuadrado" },
+        title: { en: "Drag that grows as v²", es: "Arrastre que crece como v²" },
+        summary: { en: "The braking rate D, coupled motions, the flight computed step by step, the throw straight up, the best angle and the energy lost to the air.", es: "La tasa de frenado D, los movimientos acoplados, el vuelo calculado paso a paso, el tiro vertical, el mejor ángulo y la energía perdida en el aire." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: complementary angles, the Moon, a faster throw off a cliff, stronger drag, up and down with and without air, and a light ball.", es: "Seis experimentos: ángulos complementarios, la Luna, un tiro más rápido desde un acantilado, un arrastre más fuerte, arriba y abajo con y sin aire, y una bola ligera." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["orbits-and-keplers-laws", "newtons-laws", "simple-pendulum"],
   },
 ];
 

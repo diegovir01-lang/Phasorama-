@@ -9,6 +9,7 @@ import { lorenz } from "./lorenz";
 import { lotkaVolterra } from "./lotka-volterra";
 import { orbits } from "./orbits";
 import { pendulum } from "./pendulum";
+import { projectile } from "./projectile";
 import { riemann } from "./riemann";
 import { sir } from "./sir";
 import { taylor } from "./taylor";
@@ -30,6 +31,7 @@ export const registry = {
   "lotka-volterra": lotkaVolterra,
   orbits,
   pendulum,
+  projectile,
   riemann,
   sir,
   taylor,

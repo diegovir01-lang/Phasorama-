@@ -1,0 +1,115 @@
+{/* Movimiento parabólico, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El panel superior muestra el vuelo: la altura $y$ frente a la distancia $x$, en metros, con la misma escala en los dos ejes, con la bola en azul y la trayectoria que ha seguido. La curva gris discontinua es el mismo tiro sin aire. Unos puntos huecos marcan la bola cada 0,2 s, con marcas en el suelo debajo, y unas flechas muestran la velocidad (negro) y sus dos partes, horizontal (naranja) y vertical (magenta). El panel inferior dibuja el alcance $R$ frente al ángulo $\theta$ para la rapidez, la altura, la gravedad y el aire de la simulación, cada 2°, junto a la curva discontinua sin aire: el punto es el ángulo de la simulación y la línea punteada el mejor ángulo $\theta^*$.
+
+Los controles fijan la rapidez de lanzamiento $v_0$, el ángulo $\theta$, la altura de lanzamiento $h_0$, la gravedad $g$, la ley de la resistencia del aire (ninguna, proporcional a $v$ o proporcional a $v^2$) y la rapidez terminal $v_t$, que fija cuán fuerte es el aire. La ecuación sobre los controles muestra cómo entra cada uno. El contador junto al botón de reproducir marca el tiempo $t$ en segundos; la simulación termina cuando la bola cae.
+
+Bajo los controles, la tabla de **resultados** mide la simulación: su tiempo de vuelo $T$, su alcance $R$ y su punto más alto $H$, cuánto tardó en subir y en bajar, y con qué rapidez y qué inclinación cayó, cada uno junto a la fórmula de las lecciones 2 a 4 cuando existe; el mejor ángulo con este aire; la tasa de frenado $D$; y la energía por kilogramo, $\tfrac12 v^2 + g y$, en el lanzamiento y en la caída.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre al responder; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Dos ángulos, una caída" preset="basic">
+
+$v_0 = 20$ m/s con $\theta = 45^\circ$ desde $h_0 = 0$ m, con $g = 9{,}81$ m/s², sin resistencia del aire. La bola cae a <Value of="basicRange" /> m. Después la lanzarás a 30° y a 60°. Predice primero.
+
+<KnowledgeCheck id="lab-proj-angles" />
+
+<Reveal after="lab-proj-angles">
+
+- **Observa.** La bola cae a <Value of="basicRange" /> m tras <Value of="basicTime" /> s, la fórmula coincide, y la joroba del panel inferior tiene su máximo en 45°.
+- **Después.** Con $\theta = 30^\circ$ cae a <Value of="angle30Range" /> m tras <Value of="angle30Time" /> s, a <Value of="angle30Top" /> m de altura como máximo; con $60^\circ$, en los mismos <Value of="angle60Range" /> m tras <Value of="angle60Time" /> s, a <Value of="angle60Top" /> m de altura.
+- **Explica.** $R = v_0^2 \sin 2\theta / g$ y $\sin 60^\circ = \sin 120^\circ$: los ángulos que suman 90° caen juntos. El tiro más empinado tiene más tiempo en el aire y menos rapidez horizontal, justo lo necesario para compensarlo.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="En la Luna" preset="moon">
+
+$v_0 = 20$ m/s con $\theta = 45^\circ$ desde $h_0 = 0$ m, con $g = 1{,}62$ m/s², sin resistencia del aire: el tiro del experimento 1, en la Luna. En la Tierra cayó a <Value of="basicRange" /> m. Predice primero.
+
+<KnowledgeCheck id="lab-proj-moon" />
+
+<Reveal after="lab-proj-moon">
+
+- **Observa.** La bola pasa <Value of="moonTime" /> s en el aire, sube hasta <Value of="moonTop" /> m y cae a <Value of="moonRange" /> m.
+- **Después.** Pon $g$ en 3,71 m/s², la gravedad de Marte: la bola cae a <Value of="marsCheck" /> m.
+- **Explica.** El tiempo, la altura y el alcance tienen todos $g$ en el denominador. La gravedad de la Luna es <Value of="moonRatio" /> veces más débil que la de la Tierra, así que todo es <Value of="moonRatio" /> veces más largo, más alto y más lejano; la forma de la trayectoria, y el mejor ángulo, no cambian.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Más rápido desde el acantilado" preset="cliff">
+
+$v_0 = 10$ m/s con $\theta = 0^\circ$ desde $h_0 = 20$ m, con $g = 9{,}81$ m/s², sin resistencia del aire: lanzada en horizontal desde un acantilado. Cae tras <Value of="cliffTime" /> s, a <Value of="cliffRange" /> m del pie. Después la lanzarás el doble de rápido. Predice primero.
+
+<KnowledgeCheck id="lab-proj-cliff" />
+
+<Reveal after="lab-proj-cliff">
+
+- **Observa.** Las marcas en el suelo están a 2 m entre sí, mientras los puntos de arriba se separan hacia abajo a medida que la caída se acelera.
+- **Después.** Pon $v_0$ en 20 m/s: la bola sigue cayendo tras <Value of="cliffFastTime" /> s, ahora a <Value of="cliffFastRange" /> m, el doble de lejos, con marcas a 4 m entre sí.
+- **Explica.** Lanzada en horizontal, la bola empieza sin velocidad vertical, así que cae $h_0$ en $\sqrt{2 h_0/g}$ sea cual sea su rapidez horizontal; en horizontal, recorre $v_0$ metros en cada segundo de ese tiempo.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Más aire, menor ángulo" preset="linear">
+
+$v_0 = 20$ m/s con $\theta = 45^\circ$ desde $h_0 = 0$ m, con $g = 9{,}81$ m/s², con arrastre proporcional a la rapidez, $v_t = 20$ m/s. El panel de alcances pone el mejor ángulo en <Value of="linearBest" />°. Después reducirás a la mitad la rapidez terminal, para que el aire sea más fuerte. Predice primero.
+
+<KnowledgeCheck id="lab-proj-linear" />
+
+<Reveal after="lab-proj-linear">
+
+- **Observa.** La bola cae a <Value of="linearRange" /> m tras <Value of="linearTime" /> s, como predice la W de Lambert, y cae más empinada de lo que salió, a <Value of="linearImpactAngle" />°.
+- **Después.** Pon $v_t$ en 10 m/s: a 45° cae a solo <Value of="linear10Range" /> m, y el mejor ángulo baja a <Value of="linear10Best" />°.
+- **Explica.** El arrastre cuesta rapidez en proporción al tiempo en el aire. Cuanto más fuerte es el aire, más vale un vuelo más plano y más corto, y más bajo es el mejor ángulo.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Arriba y abajo" preset="vertical">
+
+$v_0 = 30$ m/s con $\theta = 90^\circ$ desde $h_0 = 0$ m, con $g = 9{,}81$ m/s², con arrastre que crece como $v^2$, $v_t = 20$ m/s: hacia arriba en vertical. Sube hasta <Value of="verticalTop" /> m. Después quitarás el aire. Predice primero.
+
+<KnowledgeCheck id="lab-proj-vertical" />
+
+<Reveal after="lab-proj-vertical">
+
+- **Observa.** La bola sube durante <Value of="verticalUp" /> s y baja durante <Value of="verticalDown" /> s, y cae a <Value of="verticalImpact" /> m/s; la tabla imprime las fórmulas de la lección 4 junto a la simulación.
+- **Después.** Pon la resistencia del aire en ninguna: la bola sube durante <Value of="verticalVacuumUp" /> s hasta <Value of="verticalVacuumTop" /> m, tarda lo mismo en bajar y cae a 30 m/s, su rapidez de lanzamiento.
+- **Explica.** Al subir, el arrastre y la gravedad frenan juntos la bola; al bajar, el arrastre la retiene contra la gravedad. Con aire sube menos y cae más lenta; sin él, la caída es la subida vista al revés.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Una bola ligera" preset="light">
+
+$v_0 = 25$ m/s con $\theta = 45^\circ$ desde $h_0 = 0$ m, con $g = 9{,}81$ m/s², con arrastre que crece como $v^2$, $v_t = 10$ m/s: una bola ligera, mucho más rápida que su rapidez terminal. Cae a <Value of="lightRange" /> m. Después la lanzarás a 30°. Predice primero.
+
+<KnowledgeCheck id="lab-proj-light" />
+
+<Reveal after="lab-proj-light">
+
+- **Observa.** La trayectoria está lejos de la parábola discontinua: sube casi recta, luego baja a <Value of="lightImpactAngle" />°, y la energía en la caída es una parte pequeña de la energía en el lanzamiento.
+- **Después.** Pon $\theta$ en 30°: cae a <Value of="light30Range" /> m, más lejos que a 45°. El panel de alcances pone el mejor ángulo en <Value of="lightBest" />°, para <Value of="lightBestRange" /> m.
+- **Explica.** Con un arrastre fuerte la bola pierde pronto la mayor parte de su rapidez, apunte adonde apunte, y luego cae casi en vertical. Un tiro más bajo recorre más distancia en la primera parte del vuelo, la rápida.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

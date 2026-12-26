@@ -1,0 +1,99 @@
+{/* Movimiento parabólico, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Una fuerza contra el movimiento">
+
+El aire empuja contra un cuerpo que se mueve, en sentido opuesto a su velocidad. Para cuerpos muy pequeños o muy lentos, una mota de polvo o una gotita fina, el empuje es proporcional a la rapidez, $\mathbf F = -b\, \mathbf v$. Por unidad de masa eso añade una aceleración $-k\, \mathbf v$, con $k = b/m$ en s⁻¹, y la ley de Newton para cada componente queda
+
+$$
+\ddot x = -k\, \dot x , \qquad \ddot y = -g - k\, \dot y .
+$$
+
+Las dos ecuaciones siguen separadas: cada componente de la velocidad se frena en proporción a sí misma. Al caer en vertical, el arrastre crece con la rapidez hasta equilibrar el peso, $\ddot y = 0$, a una rapidez $v_t = g/k$.
+
+<Definition term="Rapidez terminal">
+
+La **rapidez terminal** $v_t$ es la rapidez a la que el arrastre equilibra la gravedad: la rapidez a la que se acerca un cuerpo que se suelta desde el reposo, sin superarla nunca. Con arrastre proporcional a la rapidez, $k = g/v_t$, así que el aire queda descrito por una rapidez cuyo significado es fácil de imaginar. En adelante, $v_t$ es la forma de ajustar el aire, como en el laboratorio.
+
+</Definition>
+
+<KnowledgeCheck id="proj-terminal-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Resolver las ecuaciones">
+
+Cada ecuación es de primer orden en su velocidad, y su solución decae exponencialmente hacia una constante: cero en horizontal, y $-v_t$ en vertical.
+
+$$
+\begin{aligned}
+\dot x &= v_0 \cos\theta\; e^{-kt} , \\
+\dot y &= (v_0 \sin\theta + v_t)\, e^{-kt} - v_t .
+\end{aligned}
+$$
+
+Integrando una vez más, desde $x = 0$ e $y = h_0$:
+
+$$
+\begin{aligned}
+x(t) &= \frac{v_0 \cos\theta}{k}\, \big(1 - e^{-kt}\big) , \\
+y(t) &= h_0 + \frac{v_0 \sin\theta + v_t}{k}\, \big(1 - e^{-kt}\big) - v_t\, t .
+\end{aligned}
+$$
+
+En horizontal, la bola se frena para siempre y nunca pasa de $x_\infty = v_0 \cos\theta / k$: si el suelo estuviera muy abajo, acabaría cayendo en vertical a lo largo de esa recta, a la rapidez terminal. Al principio, mientras $kt$ es pequeño, $1 - e^{-kt} \approx kt - \tfrac12 k^2 t^2$ y las ecuaciones son las de la lección 1 a primer orden: con poco arrastre, el tiro es casi una parábola.
+
+<Figure id="projectile-linear" caption="El tiro a 20 m/s y 45° sin aire (gris discontinuo) y con arrastre proporcional a la rapidez, rapidez terminal 20 m/s (azul). Con arrastre la bola sube menos, alcanza su punto más alto pasada la mitad de su alcance y baja más empinada, hacia la recta vertical punteada x∞ que nunca pasa." />
+
+<WorkedExample title="El tiro a 45° con arrastre">
+
+El tiro de la lección 2, $v_0 = 20$ m/s a 45°, con $v_t = 20$ m/s.
+
+1. $k = g/v_t = 9{,}81/20 \approx$ <Value of="linearK" /> s⁻¹.
+2. En horizontal nunca pasa de $x_\infty = 14{,}14/0{,}4905 \approx$ <Value of="linearAsymptote" /> m.
+3. Está más alta cuando $\dot y = 0$, es decir $e^{-kt} = v_t/(v_0 \sin\theta + v_t)$: en $t = \ln(1 + v_0 \sin\theta / v_t)/k \approx$ <Value of="linearTopTime" /> s, a <Value of="linearTop" /> m.
+
+</WorkedExample>
+
+</ConceptSection>
+
+<ConceptSection title="¿Cuándo cae?">
+
+Caer significa $y(T) = 0$. Desde el suelo, con $a = 1 + v_0 \sin\theta / v_t$, esa condición se escribe
+
+$$
+a\, \big(1 - e^{-kT}\big) = kT ,
+$$
+
+una ecuación con $T$ dentro y fuera de una exponencial, que ninguna combinación de funciones elementales resuelve. Su solución se escribe con la **función W de Lambert**, la inversa de $w\, e^{w}$:
+
+$$
+kT = a + W_0\big(-a\, e^{-a}\big) .
+$$
+
+El software evalúa $W_0$ como evalúa un seno. El laboratorio no la usa: encuentra la caída avanzando las ecuaciones paso a paso, y su tabla de resultados pone las dos lado a lado.
+
+<Simulation preset="linear" />
+
+En <Preset name="linear" />, $v_0 = 20$ m/s con $\theta = 45^\circ$ desde $h_0 = 0$ m, con $g = 9{,}81$ m/s², con arrastre proporcional a la rapidez, $v_t = 20$ m/s. Cae tras <Value of="linearTime" /> s, a <Value of="linearRange" /> m, cerca de la mitad de los <Value of="basicRange" /> m que alcanzaría sin aire.
+
+<KnowledgeCheck id="proj-drag-predict" />
+
+</ConceptSection>
+
+<ConceptSection title="Sube rápido, baja empinada">
+
+El arrastre rompe la simetría de la parábola. Al subir, la gravedad y el arrastre frenan juntos la bola; al bajar, el arrastre empuja contra la gravedad, así que la bola cae con menos que $g$. Sube durante <Value of="linearTopTime" /> s y baja durante <Value of="linearDown" /> s; alcanza su punto más alto en $x =$ <Value of="linearTopX" /> m, pasada la mitad de su alcance en <Value of="linearHalfRange" /> m; y cae a <Value of="linearImpact" /> m/s, <Value of="linearImpactAngle" />° bajo la horizontal, más lenta y más empinada que al salir.
+
+<KnowledgeCheck id="proj-asymmetry-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Un arrastre proporcional a la rapidez añade $-k\, \mathbf v$ por unidad de masa; al caer, equilibra la gravedad a la rapidez terminal $v_t = g/k$.
+- Las componentes siguen siendo independientes: $x = (v_0 \cos\theta / k)(1 - e^{-kt})$ e $y = h_0 + ((v_0 \sin\theta + v_t)/k)(1 - e^{-kt}) - v_t t$.
+- La bola nunca pasa de $x_\infty = v_0 \cos\theta / k$.
+- El tiempo de caída no tiene fórmula elemental; es $kT = a + W_0(-a e^{-a})$ con la W de Lambert.
+- Con arrastre la trayectoria es más baja y más corta, alcanza su punto más alto pasada la mitad, tarda más en bajar que en subir, y cae más lenta y más empinada.
+
+</Summary>

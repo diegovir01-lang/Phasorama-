@@ -157,7 +157,8 @@ export function Player({
     () => (t.has(canvasKey) ? (t.raw(canvasKey) as Record<string, string>) : {}),
     [t, canvasKey],
   );
-  const last = config.frames;
+  // The last frame: config.frames, or earlier for a run that ends by itself (a thrown ball ends where it lands).
+  const last = run.frameCount - 1;
   const controls = useMemo(() => controlsFromSchema(mod.schema), [mod]);
   const startControls = useMemo(() => (full ? initialControlsFor(mod.initialControls, initial) : []), [full, mod, initial]);
   const layerControls = useMemo<Control[]>(() => (full ? (mod.layers ?? []).map((key: string) => ({ key, kind: "toggle" as const })) : []), [full, mod]);

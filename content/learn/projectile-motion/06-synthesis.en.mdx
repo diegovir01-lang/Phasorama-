@@ -1,0 +1,84 @@
+{/* Projectile motion, lesson 6: synthesis and final assessment (English). */}
+
+<Summary>
+
+**The unit on one page.**
+
+- Without air, a projectile moves across at the constant speed $v_0 \cos\theta$ and up and down in free fall with acceleration $g$; the two motions are independent.
+- Its path is a **parabola**. From the ground it lands after $T = 2 v_0 \sin\theta / g$, at $R = v_0^2 \sin 2\theta / g$, having risen to $H = v_0^2 \sin^2\theta / 2g$.
+- The range is greatest at 45°, and the same for complementary angles. From a height $h_0$ the best angle is lower, $\tan\theta^* = v_0 / \sqrt{v_0^2 + 2 g h_0}$.
+- Air resistance brakes the ball against its velocity, and the **terminal speed** $v_t$, where drag balances the weight, describes how strong it is.
+- Drag proportional to $v$ keeps the motions independent: the velocities decay as $e^{-kt}$ toward 0 across and $-v_t$ up and down, with $k = g/v_t$, and the landing needs Lambert's W.
+- Drag that grows as $v^2$, the law for balls in air, couples the two motions; the path is computed step by step. Straight up it has a formula, with a fall longer than the climb.
+- With drag the path is lower, shorter and steeper at the end, the best angle is below 45°, and the ball lands with less energy than it was thrown with.
+
+</Summary>
+
+<KeyEquations>
+
+The flight without air, from a height $h_0$:
+
+$$
+\begin{gathered}
+x = v_0 \cos\theta\; t , \\[4pt]
+y = h_0 + v_0 \sin\theta\; t - \tfrac12 g t^2 , \\[4pt]
+y = h_0 + x \tan\theta - \frac{g\, x^2}{2 v_0^2 \cos^2\theta} .
+\end{gathered}
+$$
+
+From the ground: the time of flight, the greatest height and the range.
+
+$$
+\begin{gathered}
+T = \frac{2 v_0 \sin\theta}{g} , \qquad H = \frac{v_0^2 \sin^2\theta}{2g} , \\[4pt]
+R = \frac{v_0^2 \sin 2\theta}{g} .
+\end{gathered}
+$$
+
+Both laws of the air, with the braking rate $D$:
+
+$$
+\begin{gathered}
+\ddot x = -D\, \dot x , \qquad \ddot y = -g - D\, \dot y , \\[4pt]
+D = \frac{g}{v_t} \ \ (\propto v) , \qquad D = \frac{g\, v}{v_t^2} \ \ (\propto v^2) .
+\end{gathered}
+$$
+
+Drag proportional to the speed, with $k = g/v_t$:
+
+$$
+\begin{aligned}
+x(t) &= \frac{v_0 \cos\theta}{k}\, \big(1 - e^{-kt}\big) , \\
+y(t) &= h_0 + \frac{v_0 \sin\theta + v_t}{k}\, \big(1 - e^{-kt}\big) - v_t\, t .
+\end{aligned}
+$$
+
+Straight up with drag that grows as $v^2$:
+
+$$
+\begin{gathered}
+t_\uparrow = \frac{v_t}{g} \arctan\frac{v_0}{v_t} , \\[4pt]
+H = \frac{v_t^2}{2g} \ln\!\Big(1 + \frac{v_0^2}{v_t^2}\Big) .
+\end{gathered}
+$$
+
+</KeyEquations>
+
+<CommonMistakes>
+
+- **Thinking the ball stops at the top.** Only the vertical velocity is zero there; the ball still moves across at $v_0 \cos\theta$, and gravity still pulls it down at $g$.
+- **Expecting a faster throw to fall more slowly.** Thrown level from a height, every ball lands after $\sqrt{2 h_0/g}$, whatever its speed.
+- **Writing $\sin\theta$ for $\sin 2\theta$.** The range is $v_0^2 \sin 2\theta / g$: it has the product of the time, $\propto \sin\theta$, and the speed across, $\propto \cos\theta$.
+- **Using 45° from a height, or with air.** 45° is best only from the ground and without air; a height or drag both lower the best angle.
+- **Expecting the path with drag to be symmetric.** It peaks past its middle and comes down more steeply than it went up, more slowly, and later.
+- **Using $D = g/v_t$ for a ball.** For the drag of air on a ball, which grows as $v^2$, the braking rate $g\, v/v_t^2$ changes along the flight.
+
+</CommonMistakes>
+
+<ConceptSection title="Final assessment">
+
+These questions cover the whole unit. Each answer is explained, right or wrong, and you can repeat the assessment as many times as you like.
+
+<FinalAssessment />
+
+</ConceptSection>

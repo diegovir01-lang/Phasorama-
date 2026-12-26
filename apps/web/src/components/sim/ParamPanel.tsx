@@ -21,7 +21,7 @@ export function ParamPanel({
   label,
   optionLabel = (key, option) => label(`${key}.${option}`),
   decimal,
-  className = "grid gap-3",
+  className = "grid grid-cols-[minmax(0,1fr)] gap-3",
 }: {
   controls: Control[];
   values: Record<string, unknown>;
@@ -70,7 +70,7 @@ export function ParamPanel({
           );
         }
         return (
-          <div key={c.key} className="flex items-center gap-3">
+          <div key={c.key} className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <label htmlFor={id} className="text-sm text-ink">
               {label(c.key)}
             </label>
@@ -78,7 +78,7 @@ export function ParamPanel({
               id={id}
               value={String(values[c.key])}
               onChange={(e) => onChange(c.key, e.currentTarget.value)}
-              className="rounded-md border border-border bg-surface px-2 py-1 text-sm"
+              className="max-w-full min-w-0 rounded-md border border-border bg-surface px-2 py-1 text-sm"
             >
               {c.options.map((o) => (
                 <option key={o} value={o}>

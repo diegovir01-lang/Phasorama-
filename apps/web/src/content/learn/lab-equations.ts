@@ -46,6 +46,11 @@ export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
     params: { tension: "T", density: String.raw`\mu`, gamma: String.raw`\gamma`, shape: "y_0", at: "x_0", n: "n", height: "A" },
     initial: {},
   },
+  projectile: {
+    tex: String.raw`\begin{gathered} \ddot x = -\p{D}\,\dot x, \qquad \ddot y = -\p{g} - \p{D}\,\dot y \\ \p{D} \in \Big\{ 0,\ \frac{\p{g}}{\p{v_t}},\ \frac{\p{g}\,v}{\p{v_t}^2} \Big\}, \qquad v = \sqrt{\dot x^2 + \dot y^2} \\ x(0) = 0, \qquad y(0) = \p{h_0} \\ \dot x(0) = \p{v_0}\cos\p{\theta}, \qquad \dot y(0) = \p{v_0}\sin\p{\theta} \end{gathered}`,
+    params: { speed: "v_0", angle: String.raw`\theta`, height: "h_0", gravity: "g", law: "D", terminal: "v_t" },
+    initial: {},
+  },
   "double-well": {
     tex: String.raw`\begin{gathered} \dot x = y \\ \dot y = x - x^3 - \p{\gamma}\, y + \p{F} \\ (x(0),\ y(0)) = (\p{x_0},\ \p{y_0}) \end{gathered}`,
     params: { gamma: String.raw`\gamma`, force: "F" },

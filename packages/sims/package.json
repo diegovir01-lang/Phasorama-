@@ -16,6 +16,7 @@
     "./orbits": "./src/orbits/index.ts",
     "./coupled-oscillators": "./src/coupled-oscillators/index.ts",
     "./pendulum": "./src/pendulum/index.ts",
+    "./projectile": "./src/projectile/index.ts",
     "./riemann": "./src/riemann/index.ts",
     "./sir": "./src/sir/index.ts",
     "./taylor": "./src/taylor/index.ts",

@@ -71,6 +71,7 @@ import {
   vibratingString,
   type StringParams,
 } from "@phasorama/sims";
+import { exact as projExact, launch as projLaunch, projectile, vacuumBest as projVacuumBest, type ProjectileParams } from "@phasorama/sims/projectile";
 import {
   LOGISTIC_DOUBLINGS,
   LOGISTIC_ONSET_3,
@@ -2626,6 +2627,162 @@ function stringValues(decimal: "." | ","): UnitValues {
   return values;
 }
 
+/** A run of the projectile laboratory: a preset, with parameters changed as an experiment asks. */
+export function projectileRun(preset: string, params: Partial<ProjectileParams> = {}) {
+  const p = projectile.presets[preset]!;
+  const config = parseRunConfig(projectile, {
+    simId: projectile.id,
+    simVersion: projectile.version,
+    seed: 0,
+    ...p,
+    params: { ...projectile.defaults, ...p.params, ...params },
+  });
+  return projectile.simulate(config);
+}
+
+/**
+ * The projectile unit's numbers, from the module the laboratory runs: each preset's flight as the results table
+ * measures it (time, range, top, landing), the flights without air in closed form, the best angles, the laboratory's
+ * variations, and the checks' answers. Times and lengths print with two decimals, angles with one, shares in percent.
+ */
+const projectileCache = new Map<string, UnitValues>();
+function projectileValues(decimal: "." | ","): UnitValues {
+  const cached = projectileCache.get(decimal);
+  if (cached) return cached;
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const run = projectileRun;
+  const P = (preset: string, params: Partial<ProjectileParams> = {}): ProjectileParams => ({ ...projectile.defaults, ...projectile.presets[preset]!.params, ...params });
+  const flight = (preset: string, params: Partial<ProjectileParams> = {}) => run(preset, params).scene.flight;
+  const g = 9.81;
+  const deg = Math.PI / 180;
+
+  const basic = run("basic").scene;
+  const cliff = run("cliff").scene;
+  const moon = run("moon").scene;
+  const linear = run("linear").scene;
+  const fast = run("fast").scene;
+  const light = run("light").scene;
+  const vertical = run("vertical").scene;
+  const at1 = projExact(P("basic"), 1);
+  const a30 = flight("basic", { angle: 30 });
+  const a60 = flight("basic", { angle: 60 });
+  const cliffFast = flight("cliff", { speed: 20 });
+  const linear10 = run("linear", { terminal: 10 }).scene;
+  const verticalVacuum = run("vertical", { law: "none" }).scene.flight;
+  const light30 = flight("light", { angle: 30 });
+
+  const numbers: Record<string, number> = {
+    // Lesson 1: two motions at once.
+    basicVx: projLaunch(P("basic"))[0],
+    basicVy: projLaunch(P("basic"))[1],
+    oneSecondX: at1[0],
+    oneSecondY: at1[1],
+    oneSecondVy: at1[3],
+    componentsCheck: 25 * Math.sin(37 * deg),
+    componentsCheckCos: 25 * Math.cos(37 * deg),
+    componentsCheckTan: 25 * Math.tan(37 * deg),
+    cliffTime: cliff.flight.time,
+    cliffRange: cliff.flight.range,
+    cliffImpact: cliff.flight.impactSpeed,
+    cliffFastTime: cliffFast.time,
+    cliffFastRange: cliffFast.range,
+    cliffCheck: Math.sqrt((2 * 45) / g),
+    cliffCheckNoTwo: Math.sqrt(45 / g),
+    cliffCheckNoRoot: (2 * 45) / g,
+    // Lesson 2: the parabola.
+    basicTime: basic.flight.time,
+    basicTopTime: basic.flight.apexTime,
+    basicTop: basic.flight.apexHeight,
+    basicRange: basic.flight.range,
+    rangeCheck: (15 * 15 * Math.sin(60 * deg)) / g,
+    rangeCheckSin: (15 * 15 * Math.sin(30 * deg)) / g,
+    rangeCheckTwoG: (15 * 15 * Math.sin(60 * deg)) / (2 * g),
+    angle30Range: a30.range,
+    angle60Range: a60.range,
+    angle30Time: a30.time,
+    angle60Time: a60.time,
+    angle30Top: a30.apexHeight,
+    angle60Top: a60.apexHeight,
+    cliffBest: projVacuumBest(P("cliff")).angle,
+    cliffBestRange: projVacuumBest(P("cliff")).range,
+    moonRatio: g / 1.62,
+    moonTime: moon.flight.time,
+    moonTop: moon.flight.apexHeight,
+    moonRange: moon.flight.range,
+    marsCheck: (20 * 20) / 3.71,
+    marsCheckInverted: (basic.flight.range * 3.71) / g,
+    marsCheckRoot: basic.flight.range * Math.sqrt(g / 3.71),
+    // Lesson 3: drag proportional to the speed.
+    terminalCheck: g / 0.5,
+    terminalCheckInverted: 0.5 / g,
+    terminalCheckProduct: g * 0.5,
+    linearK: linear.drag,
+    linearAsymptote: projLaunch(P("linear"))[0] / linear.drag,
+    linearTopTime: linear.flight.apexTime,
+    linearTopX: linear.flight.apexX,
+    linearTop: linear.flight.apexHeight,
+    linearTime: linear.flight.time,
+    linearDown: linear.flight.time - linear.flight.apexTime,
+    linearRange: linear.flight.range,
+    linearHalfRange: linear.flight.range / 2,
+    linearImpact: linear.flight.impactSpeed,
+    linearImpactAngle: linear.flight.impactAngle,
+    linearBest: linear.best.angle,
+    linear10Best: linear10.best.angle,
+    linear10Range: linear10.flight.range,
+    // Lesson 4: drag that grows as v².
+    verticalUp: vertical.flight.apexTime,
+    verticalDown: vertical.flight.time - vertical.flight.apexTime,
+    verticalTop: vertical.flight.apexHeight,
+    verticalImpact: vertical.flight.impactSpeed,
+    verticalVacuumUp: verticalVacuum.apexTime,
+    verticalVacuumTop: verticalVacuum.apexHeight,
+    topQuadCheck: ((15 * 15) / (2 * g)) * Math.log(1 + (30 * 30) / (15 * 15)),
+    topQuadCheckVacuum: (30 * 30) / (2 * g),
+    topQuadCheckLinearLog: ((15 * 15) / (2 * g)) * Math.log(1 + 30 / 15),
+    lightRange: light.flight.range,
+    lightVacuumRange: light.vacuum.range,
+    lightBest: light.best.angle,
+    lightBestRange: light.best.range,
+    light30Range: light30.range,
+    lightImpact: light.flight.impactSpeed,
+    lightImpactAngle: light.flight.impactAngle,
+    fastRange: fast.flight.range,
+    fastVacuumRange: fast.vacuum.range,
+    fastImpact: fast.flight.impactSpeed,
+    fastBest: fast.best.angle,
+    fastLost: 1 - (fast.flight.impactSpeed / 40) ** 2,
+    fastLostLinear: 1 - fast.flight.impactSpeed / 40,
+    fastLeft: (fast.flight.impactSpeed / 40) ** 2,
+    // Lesson 6: the final assessment.
+    finalRange: (18 * 18 * Math.sin(80 * deg)) / g,
+    finalRangeSin: (18 * 18 * Math.sin(40 * deg)) / g,
+    finalRangeTwoG: (18 * 18 * Math.sin(80 * deg)) / (2 * g),
+    finalHeight: (15 * 15 * Math.sin(60 * deg) ** 2) / (2 * g),
+    finalHeightSin: (15 * 15 * Math.sin(60 * deg)) / (2 * g),
+    finalHeightG: (15 * 15 * Math.sin(60 * deg) ** 2) / g,
+    finalTerminal: g / 0.25,
+    finalTerminalInverted: 0.25 / g,
+    finalTerminalProduct: g * 0.25,
+  };
+  const SHARES = new Set(["fastLost", "fastLostLinear", "fastLeft"]);
+  const DIGITS: Record<string, number> = {
+    componentsCheck: 1, componentsCheckCos: 1, componentsCheckTan: 1, cliffImpact: 1,
+    cliffBest: 1, moonRatio: 2, moonTop: 1, moonRange: 1, marsCheck: 1, marsCheckInverted: 1, marsCheckRoot: 1,
+    terminalCheckInverted: 3, linearK: 3, linearImpact: 1, linearImpactAngle: 1, linearBest: 1, linear10Best: 1,
+    verticalImpact: 1, lightBest: 1, lightImpact: 1, lightImpactAngle: 1, fastImpact: 1, fastBest: 1,
+    fastLost: 0, fastLostLinear: 0, fastLeft: 0, finalTerminalInverted: 4,
+  };
+  const pct = (x: number, digits: number) => `${f(100 * x, digits)}${decimal === "," ? `${NBSP}%` : "%"}`;
+  const text = Object.fromEntries(
+    Object.entries(numbers).map(([name, x]) => [name, SHARES.has(name) ? pct(x, DIGITS[name] ?? 1) : (x < 0 ? "−" : "") + f(Math.abs(x), DIGITS[name] ?? 2)]),
+  );
+  for (const name of SHARES) numbers[name] = 100 * numbers[name]!;
+  const values = { text, numbers };
+  projectileCache.set(decimal, values);
+  return values;
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -2643,4 +2800,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "orbits-and-keplers-laws": orbitValues,
   "coupled-oscillators-and-normal-modes": coupledValues,
   "waves-on-a-string": stringValues,
+  "projectile-motion": projectileValues,
 };

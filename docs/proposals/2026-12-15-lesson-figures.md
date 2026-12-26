@@ -356,6 +356,28 @@ height, and the bars and points its lessons say stay still.
 | 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the string, the halves, the bars and the readout; lessons 1–4 explain them | — | not needed |
 | Unit page | — | What the unit is about | Cover: a plucked string's two halves running apart, above its harmonics | Cover (data) | done |
 
+## Projectile motion with air resistance (done)
+
+Every figure is drawn from the unit's own model (`projectile-data.ts`, which calls the simulation's `fly`, `exact`,
+`rangeAt` and `bestAngle`, the laboratory's own RK4 flight). Colors, as in the simulation: blue, the ball and its path
+with the air of the moment; orange, the velocity's part across; magenta, its part up and down; ink, the velocity and the
+theory's guides (the top, the asymptote, the best angles); gray dashed, the flight without air. Flights are drawn at the
+same scale across and up, so angles look as they are. Tests check each figure's numbers against the lesson;
+`projectile-lessons.test.ts` checks that each simulation's description names its launch, gravity and air, and the
+landings, tops and best angles its lessons state.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 Two motions at once | What you are looking at | That a thrown ball falls as a dropped one | `projectile-strobe`: a dropped and a thrown ball every 0.2 s, level at every moment, the thrown one's ticks 2 m apart | Sequence (exact) | done |
+| 1 | One part constant, one part changing | How the velocity's parts change along the path | `projectile-velocity`: the kick at nine moments with the velocity, its part across and its part up | Data (exact) | done |
+| 2 The parabola, range and angle | The parabola | Where the top, H, R and T are | `projectile-parabola`: the path with its top halfway, H, T and R | Diagram (exact) | done |
+| 2 | Which angle throws farthest | Complementary angles | `projectile-angles`: five angles at 20 m/s, 30° and 60° (and 15° and 75°) landing together | Comparison (exact) | done |
+| 3 Drag proportional to speed | The exact path | How linear drag bends the path | `projectile-linear`: the parabola and the drag path with its top past the middle and its asymptote x∞ | Comparison (exact) | done |
+| 4 Drag that grows as v² | No formula, so steps | What a coarse step does | `projectile-steps`: the light ball with steps of 0.5 s, 0.25 s and 0.001 s | Comparison (run) | done |
+| 4 | The best angle moves down | How drag lowers the best angle | `projectile-ranges`: the range against the angle without air and for vₜ = 30, 20 and 10 m/s, with the best angles | Data (run) | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the flight, the dots, the arrows, the range panel and the readout; lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: the fast ball's flight beside its parabola without air, with its velocity, above its range for every angle | Cover (data) | done |
+
 No more than three paragraphs in a row without a figure, a graph, a question, an example, a simulation or an
 illustrated derivation step. A test enforces it in every unit (`learn-content.test.ts`, `proseRuns`). Display equations neither count nor break a run, and neither does the one-sentence line that
 leads into one. Reference blocks (summary, key equations, common mistakes, assumptions, how we tested) and the

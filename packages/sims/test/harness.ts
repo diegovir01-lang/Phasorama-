@@ -44,7 +44,9 @@ export function goldenOf(mod: AnySimModule): Golden {
     const config = configFor(mod, name);
     const run = mod.simulate(config);
     const draw: Record<string, string> = {};
-    for (const k of [0, Math.floor(config.frames / 2), config.frames]) {
+    // The last frame the run holds: config.frames, or earlier for a run that ends by itself (a ball that lands).
+    const last = run.frameCount - 1;
+    for (const k of [0, Math.floor(last / 2), last]) {
       const ctx = new RecordingCtx();
       mod.draw(ctx, run, k, STANDARD_VIEW, STANDARD_THEME);
       draw[String(k)] = ctx.digest();

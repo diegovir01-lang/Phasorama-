@@ -46,7 +46,7 @@ export const CATALOG: readonly DisciplineDef[] = [
             units: [
               { id: "uniform-motion", title: { en: "Uniform straight-line motion", es: "Movimiento rectilíneo uniforme" }, status: "planned" },
               { id: "uniform-acceleration", title: { en: "Uniformly accelerated motion", es: "Movimiento uniformemente acelerado" }, status: "planned" },
-              { id: "projectile-motion", title: { en: "Projectile motion", es: "Movimiento parabólico" }, status: "planned" },
+              { unit: "projectile-motion" },
             ],
           },
           {
