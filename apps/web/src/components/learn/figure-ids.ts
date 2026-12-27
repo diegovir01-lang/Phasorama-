@@ -176,4 +176,9 @@ export const FIGURE_IDS = [
   "newton-pairs",
   "newton-slope",
   "newton-friction",
+  // Mechanical work
+  "work-angle",
+  "work-round-trip",
+  "work-braking",
+  "work-area",
 ] as const;

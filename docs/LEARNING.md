@@ -221,4 +221,5 @@ angles and energy its lessons state in words), `uniform-acceleration-lessons.tes
 x₀, v₀, a and reaction time, the rule at rest, B and t_max, and the gaps, stops, turns, meetings and falls its lessons
 state in words) and `newtons-laws-lessons.test.ts` for the block (its m, v₀, floor or slope, friction, push and
 t_max, and the velocities kept, the friction that holds or vanishes, the stops and the turns its lessons state in
-words).
+words) and `work-lessons.test.ts` for the pulled block (its m, x₀, v₀, floor or slope, friction, rope, spring and
+t_max, and the works, stops, turns and returns its lessons state in words, with ΣW = ΔK in every run).

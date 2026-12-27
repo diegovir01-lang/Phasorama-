@@ -19,6 +19,7 @@ const PLAYERS: Record<SimId, ComponentType<LoadedProps>> = {
   lorenz: dynamic(() => import("./players/lorenz")),
   "lotka-volterra": dynamic(() => import("./players/lotka-volterra")),
   "newton-block": dynamic(() => import("./players/newton-block")),
+  "work-block": dynamic(() => import("./players/work-block")),
   orbits: dynamic(() => import("./players/orbits")),
   pendulum: dynamic(() => import("./players/pendulum")),
   projectile: dynamic(() => import("./players/projectile")),

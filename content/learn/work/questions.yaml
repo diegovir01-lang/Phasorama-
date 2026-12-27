@@ -1,0 +1,1066 @@
+# Mechanical work: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The masses, forces, distances, angles and speeds a question chooses are inputs, not results.
+
+# --- Lesson 1: the work of a constant force ----------------------------------------------------------------
+
+- id: work-joule-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A student holds a 10 kg backpack still, at shoulder height, for two minutes, and their arms get tired. How much
+      work do they do on the backpack?
+    es: >-
+      Una estudiante sostiene quieta una mochila de 10 kg, a la altura del hombro, durante dos minutos, y se le
+      cansan los brazos. ¿Cuánto trabajo hace sobre la mochila?
+  options:
+    - text:
+        en: None, since the backpack does not move
+        es: Ninguno, ya que la mochila no se mueve
+      correct: true
+      feedback:
+        en: >-
+          Right. Work needs a displacement: with $d = 0$, $W = F d \cos\varphi = 0$, however long the force acts. The
+          tiredness is the muscles' work on themselves.
+        es: >-
+          Correcto. El trabajo necesita un desplazamiento: con $d = 0$, $W = F d \cos\varphi = 0$, por mucho que dure
+          la fuerza. El cansancio es el trabajo de los músculos sobre sí mismos.
+    - text:
+        en: The weight times the time held, 98.1 N × 120 s
+        es: El peso por el tiempo sostenido, 98,1 N × 120 s
+      feedback:
+        en: >-
+          Work is a force times a distance, not times a time. A force times a time is an impulse; on a body that does
+          not move, the work is zero.
+        es: >-
+          El trabajo es una fuerza por una distancia, no por un tiempo. Una fuerza por un tiempo es un impulso; sobre
+          un cuerpo que no se mueve, el trabajo es cero.
+    - text:
+        en: As much as it would take to lift it to that height
+        es: Tanto como costaría levantarla hasta esa altura
+      feedback:
+        en: >-
+          That work was done while lifting the backpack, when it moved up. Holding it still afterwards adds nothing.
+        es: >-
+          Ese trabajo se hizo al levantar la mochila, cuando subió. Sostenerla quieta después no agrega nada.
+
+- id: work-stretch-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      On ice, a rope pulls a block with 10 N over the first 5 m, then goes slack; the block slides on for 11 m more.
+      How much work does the rope do?
+    es: >-
+      Sobre hielo, una cuerda tira de un bloque con 10 N durante los primeros 5 m y luego queda floja; el bloque
+      sigue deslizándose 11 m más. ¿Cuánto trabajo hace la cuerda?
+  options:
+    - text:
+        en: 50 J, over the 5 m it pulled
+        es: 50 J, en los 5 m que tiró
+      correct: true
+      feedback:
+        en: >-
+          Right. A force does work only while it acts: 10 N × 5 m = 50 J. The 11 m slid afterwards happen with no pull.
+        es: >-
+          Correcto. Una fuerza hace trabajo solo mientras actúa: 10 N × 5 m = 50 J. Los 11 m deslizados después
+          ocurren sin tirón.
+    - text:
+        en: 160 J, over the whole 16 m
+        es: 160 J, en los 16 m completos
+      feedback:
+        en: >-
+          The rope did not pull over the last 11 m. The block kept moving by itself, and a force that is not acting
+          does no work.
+        es: >-
+          La cuerda no tiró en los últimos 11 m. El bloque siguió moviéndose solo, y una fuerza que no actúa no hace
+          trabajo.
+    - text:
+        en: Nothing in the end, since the block is no longer pulled
+        es: Nada al final, ya que el bloque ya no es tirado
+      feedback:
+        en: >-
+          Work done is not undone when the force stops. The rope did 50 J while it pulled, and that stays done.
+        es: >-
+          El trabajo hecho no se deshace cuando la fuerza se detiene. La cuerda hizo 50 J mientras tiraba, y eso
+          queda hecho.
+
+- id: work-angle-check
+  kind: concept
+  type: numeric
+  unit: J
+  prompt:
+    en: >-
+      A child pulls a sled 20 m across level snow with a rope at 30° above the ground and a force of 50 N. How much
+      work does the rope do, in joules?
+    es: >-
+      Un niño tira de un trineo 20 m por nieve horizontal con una cuerda a 30° sobre el suelo y una fuerza de 50 N.
+      ¿Cuánto trabajo hace la cuerda, en joules?
+  answer: angleCheck
+  correct:
+    en: Right. $W = F d \cos\varphi = 50 \times 20 \times \cos 30^\circ =$ {{angleCheck}} J.
+    es: Correcto. $W = F d \cos\varphi = 50 \times 20 \times \cos 30^\circ =$ {{angleCheck}} J.
+  mistakes:
+    - answer: angleCheckNoCos
+      feedback:
+        en: That is $F d$, as if the rope pulled along the ground. Only its part along the motion, $F\cos 30^\circ$, does work.
+        es: Eso es $F d$, como si la cuerda tirara a lo largo del suelo. Solo su parte a lo largo del movimiento, $F\cos 30^\circ$, hace trabajo.
+    - answer: angleCheckSin
+      feedback:
+        en: >-
+          That uses $\sin 30^\circ$, the part of the pull that lifts the sled. The part along the motion is
+          $F\cos\varphi$.
+        es: >-
+          Eso usa $\operatorname{sen} 30^\circ$, la parte del tirón que levanta el trineo. La parte a lo largo del
+          movimiento es $F\cos\varphi$.
+  hint:
+    en: Multiply the force, the distance and the cosine of the angle between them.
+    es: Multiplica la fuerza, la distancia y el coseno del ángulo entre ellas.
+  solution:
+    en: $W = 50 \times 20 \times \cos 30^\circ = 1000 \times 0.866 =$ {{angleCheck}} J.
+    es: $W = 50 \times 20 \times \cos 30^\circ = 1000 \times 0{,}866 =$ {{angleCheck}} J.
+
+- id: work-sign-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A box slides across a rough floor and slows down. Which forces on it do positive, negative and zero work?
+    es: >-
+      Una caja se desliza por un piso áspero y se frena. ¿Qué fuerzas sobre ella hacen trabajo positivo, negativo y
+      nulo?
+  options:
+    - text:
+        en: The friction negative; the weight and the normal force zero
+        es: El rozamiento negativo; el peso y la fuerza normal nulo
+      correct: true
+      feedback:
+        en: >-
+          Right. Friction points against the sliding, so its work is negative. The weight and the normal force are
+          perpendicular to the motion, so they do none.
+        es: >-
+          Correcto. El rozamiento apunta en contra del deslizamiento, así que su trabajo es negativo. El peso y la
+          fuerza normal son perpendiculares al movimiento, así que no hacen ninguno.
+    - text:
+        en: The friction negative, the normal force positive, the weight negative
+        es: El rozamiento negativo, la fuerza normal positivo, el peso negativo
+      feedback:
+        en: >-
+          The normal force and the weight point up and down, while the box moves sideways: $\cos 90^\circ = 0$, so
+          neither does any work.
+        es: >-
+          La fuerza normal y el peso apuntan hacia arriba y hacia abajo, mientras la caja se mueve de lado:
+          $\cos 90^\circ = 0$, así que ninguno hace trabajo.
+    - text:
+        en: All three zero, since nothing pushes the box along
+        es: Las tres nulo, ya que nada empuja la caja hacia adelante
+      feedback:
+        en: >-
+          A force against the motion does work too, negative work. The friction does it: that is what slows the box.
+        es: >-
+          Una fuerza en contra del movimiento también hace trabajo, trabajo negativo. El rozamiento lo hace: eso es
+          lo que frena la caja.
+
+# --- Lesson 2: the work of several forces --------------------------------------------------------------------
+
+- id: work-friction-check
+  kind: concept
+  type: numeric
+  unit: J
+  prompt:
+    en: >-
+      A 10 kg crate slides 7 m across a level floor with $\mu_k = 0.2$. How much work does the friction do on it, in
+      joules?
+    es: >-
+      Una caja de 10 kg se desliza 7 m por un piso horizontal con $\mu_k = 0{,}2$. ¿Cuánto trabajo hace el
+      rozamiento sobre ella, en joules?
+  answer: frictionCheck
+  correct:
+    en: Right. $N = mg$, and $W_f = -\mu_k m g\, s = -0.2 \times 10 \times 9.81 \times 7 =$ {{frictionCheck}} J.
+    es: Correcto. $N = mg$, y $W_f = -\mu_k m g\, s = -0{,}2 \times 10 \times 9{,}81 \times 7 =$ {{frictionCheck}} J.
+  mistakes:
+    - answer: frictionCheckSign
+      feedback:
+        en: The size is right, but the friction points against the sliding, so its work is negative.
+        es: El tamaño es correcto, pero el rozamiento apunta en contra del deslizamiento, así que su trabajo es negativo.
+    - answer: frictionCheckNoG
+      feedback:
+        en: >-
+          That uses the mass as the normal force. On a level floor $N = mg$, in newtons: multiply by $g = 9.81$ m/s².
+        es: >-
+          Eso usa la masa como fuerza normal. En un piso horizontal $N = mg$, en newtons: multiplica por
+          $g = 9{,}81$ m/s².
+  hint:
+    en: The friction is $\mu_k N$ with $N = mg$, against the motion; multiply by the distance slid.
+    es: El rozamiento es $\mu_k N$ con $N = mg$, en contra del movimiento; multiplica por la distancia deslizada.
+  solution:
+    en: $W_f = -0.2 \times 98.1 \times 7 =$ {{frictionCheck}} J.
+    es: $W_f = -0{,}2 \times 98{,}1 \times 7 =$ {{frictionCheck}} J.
+
+- id: work-tilt-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      On a rough floor, raising the rope from 0° to 30° made the rope's work smaller and yet left the block faster.
+      Why?
+    es: >-
+      En un piso áspero, subir la cuerda de 0° a 30° hizo menor el trabajo de la cuerda y aun así dejó al bloque más
+      rápido. ¿Por qué?
+  options:
+    - text:
+        en: The upward part of the pull lowers the normal force, and the friction with it
+        es: La parte hacia arriba del tirón reduce la fuerza normal, y con ella el rozamiento
+      correct: true
+      feedback:
+        en: >-
+          Right. With $N = mg - F\sin\varphi$ the friction $\mu_k N$ takes less, more than making up for the smaller
+          $F\cos\varphi$.
+        es: >-
+          Correcto. Con $N = mg - F\operatorname{sen}\varphi$ el rozamiento $\mu_k N$ se lleva menos, lo que compensa
+          con creces el menor $F\cos\varphi$.
+    - text:
+        en: The upward part of the pull does positive work too
+        es: La parte hacia arriba del tirón también hace trabajo positivo
+      feedback:
+        en: >-
+          The block does not rise, so the upward part does no work. Its effect is indirect: it presses the block less
+          onto the floor.
+        es: >-
+          El bloque no sube, así que la parte hacia arriba no hace trabajo. Su efecto es indirecto: hace que el bloque
+          presione menos el piso.
+    - text:
+        en: The weight does less negative work when the rope is tilted
+        es: El peso hace menos trabajo negativo cuando la cuerda se inclina
+      feedback:
+        en: >-
+          On a level floor the weight is perpendicular to the motion and does no work at all, whatever the rope does.
+        es: >-
+          En un piso horizontal el peso es perpendicular al movimiento y no hace ningún trabajo, haga lo que haga la
+          cuerda.
+
+- id: work-gravity-check
+  kind: concept
+  type: numeric
+  unit: J
+  prompt:
+    en: >-
+      A 3 kg box is carried up a staircase to a landing 4 m higher. How much work does gravity do on it, in joules?
+    es: >-
+      Una caja de 3 kg se sube por una escalera hasta un descanso 4 m más alto. ¿Cuánto trabajo hace la gravedad
+      sobre ella, en joules?
+  answer: gravityCheck
+  correct:
+    en: Right. $W_g = -m g\, \Delta h = -3 \times 9.81 \times 4 =$ {{gravityCheck}} J, whatever the staircase's shape.
+    es: Correcto. $W_g = -m g\, \Delta h = -3 \times 9{,}81 \times 4 =$ {{gravityCheck}} J, sea cual sea la forma de la escalera.
+  mistakes:
+    - answer: gravityCheckSign
+      feedback:
+        en: The size is right, but the box rises against its weight, so gravity's work is negative.
+        es: El tamaño es correcto, pero la caja sube contra su peso, así que el trabajo de la gravedad es negativo.
+    - answer: gravityCheckNoG
+      feedback:
+        en: The weight is $mg$, in newtons, not the mass in kilograms. Multiply by $g = 9.81$ m/s².
+        es: El peso es $mg$, en newtons, no la masa en kilogramos. Multiplica por $g = 9{,}81$ m/s².
+  hint:
+    en: Only the change in height counts. Is the box going up or down?
+    es: Solo cuenta el cambio de altura. ¿La caja sube o baja?
+  solution:
+    en: $W_g = -m g\, \Delta h = -3 \times 9.81 \times 4 =$ {{gravityCheck}} J.
+    es: $W_g = -m g\, \Delta h = -3 \times 9{,}81 \times 4 =$ {{gravityCheck}} J.
+
+- id: work-round-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A block slides up a rough slope, turns back and slides down to where it started. Over the whole trip, what are
+      the works of gravity and of friction?
+    es: >-
+      Un bloque se desliza pendiente arriba por una pendiente áspera, da la vuelta y baja hasta donde empezó. En todo
+      el viaje, ¿cuáles son los trabajos de la gravedad y del rozamiento?
+  options:
+    - text:
+        en: Gravity's is zero; friction's is negative
+        es: El de la gravedad es cero; el del rozamiento es negativo
+      correct: true
+      feedback:
+        en: >-
+          Right. Gravity's work depends only on the change in height, zero here. Friction opposes the sliding both
+          ways, so its work adds up, negative, over the whole distance slid.
+        es: >-
+          Correcto. El trabajo de la gravedad depende solo del cambio de altura, cero aquí. El rozamiento se opone al
+          deslizamiento en ambos sentidos, así que su trabajo se acumula, negativo, a lo largo de toda la distancia
+          deslizada.
+    - text:
+        en: Both are zero, since the block ends where it started
+        es: Los dos son cero, ya que el bloque termina donde empezó
+      feedback:
+        en: >-
+          That holds for gravity, which depends only on height. Friction points against the motion going up and
+          coming down: its work is negative on both legs.
+        es: >-
+          Eso vale para la gravedad, que depende solo de la altura. El rozamiento apunta en contra del movimiento al
+          subir y al bajar: su trabajo es negativo en los dos tramos.
+    - text:
+        en: Gravity's is negative; friction's is zero
+        es: El de la gravedad es negativo; el del rozamiento es cero
+      feedback:
+        en: >-
+          Gravity's negative work going up is given back coming down. Friction's is not: going up and coming down,
+          it always works against the block.
+        es: >-
+          El trabajo negativo de la gravedad al subir se devuelve al bajar. El del rozamiento no: al subir y al bajar,
+          siempre trabaja en contra del bloque.
+
+# --- Lesson 3: the work–energy theorem -----------------------------------------------------------------------
+
+- id: work-theorem-check
+  kind: concept
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      A net work of 900 J is done on a 50 kg cart that starts at rest. How fast does it move afterwards, in m/s?
+    es: >-
+      Se hace un trabajo neto de 900 J sobre un carrito de 50 kg que parte del reposo. ¿Con qué rapidez se mueve
+      después, en m/s?
+  answer: theoremCheck
+  correct:
+    en: Right. $\tfrac12 m v^2 = 900$ J, so $v = \sqrt{2 \times 900 / 50} =$ {{theoremCheck}} m/s.
+    es: Correcto. $\tfrac12 m v^2 = 900$ J, así que $v = \sqrt{2 \times 900 / 50} =$ {{theoremCheck}} m/s.
+  mistakes:
+    - answer: theoremCheckNoRoot
+      feedback:
+        en: That is $v^2$, in m²/s². Take its square root to get the speed.
+        es: Eso es $v^2$, en m²/s². Saca su raíz cuadrada para obtener la rapidez.
+    - answer: theoremCheckNoTwo
+      feedback:
+        en: >-
+          That drops the ½ of the kinetic energy. From $\tfrac12 m v^2 = 900$ J, $v^2 = 2 \times 900 / m$.
+        es: >-
+          Eso olvida el ½ de la energía cinética. De $\tfrac12 m v^2 = 900$ J, $v^2 = 2 \times 900 / m$.
+  hint:
+    en: The net work equals the change in kinetic energy, $\tfrac12 m v^2 - 0$.
+    es: El trabajo neto es igual al cambio de energía cinética, $\tfrac12 m v^2 - 0$.
+  solution:
+    en: $v^2 = 2 \times 900 / 50 = 36$ m²/s², and $v =$ {{theoremCheck}} m/s.
+    es: $v^2 = 2 \times 900 / 50 = 36$ m²/s², y $v =$ {{theoremCheck}} m/s.
+
+- id: work-brake-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A car brakes to a stop on a dry road. On the same road, from twice the speed, how much farther does it slide?
+    es: >-
+      Un auto frena hasta detenerse en un camino seco. En el mismo camino, desde el doble de rapidez, ¿cuánto más
+      lejos se desliza?
+  options:
+    - text:
+        en: Four times as far
+        es: Cuatro veces más lejos
+      correct: true
+      feedback:
+        en: >-
+          Right. The friction is the same, and its work must cancel $\tfrac12 m v_0^2$, four times as large at twice
+          the speed: $d = v_0^2/(2\mu_k g)$.
+        es: >-
+          Correcto. El rozamiento es el mismo, y su trabajo debe cancelar $\tfrac12 m v_0^2$, cuatro veces mayor al
+          doble de rapidez: $d = v_0^2/(2\mu_k g)$.
+    - text:
+        en: Twice as far
+        es: El doble de lejos
+      feedback:
+        en: >-
+          The distance follows the kinetic energy, which goes with the square of the speed, not the speed itself.
+        es: >-
+          La distancia sigue a la energía cinética, que va con el cuadrado de la rapidez, no con la rapidez misma.
+    - text:
+        en: As far, since the friction is the same
+        es: Lo mismo, ya que el rozamiento es el mismo
+      feedback:
+        en: >-
+          The same friction does the same work per meter. With four times the kinetic energy to take, it needs four
+          times the meters.
+        es: >-
+          El mismo rozamiento hace el mismo trabajo por metro. Con cuatro veces la energía cinética que quitar,
+          necesita cuatro veces los metros.
+
+- id: work-letgo-check
+  kind: concept
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A 20 kg crate at rest is pulled with a horizontal 100 N over 3 m of a floor with $\mu_k = 0.25$, then let go.
+      How far from its start does it come to rest, in meters?
+    es: >-
+      Una caja de 20 kg en reposo es tirada con 100 N horizontales a lo largo de 3 m de un piso con $\mu_k = 0{,}25$,
+      y luego soltada. ¿A qué distancia de su punto de partida queda en reposo, en metros?
+  answer: letgoCheck
+  correct:
+    en: >-
+      Right. It starts and ends at rest, so the friction's work over the whole distance cancels the pull's:
+      $100 \times 3 = 0.25 \times 20 \times 9.81 \times D$, and $D =$ {{letgoCheck}} m.
+    es: >-
+      Correcto. Empieza y termina en reposo, así que el trabajo del rozamiento en toda la distancia cancela el del
+      tirón: $100 \times 3 = 0{,}25 \times 20 \times 9{,}81 \times D$, y $D =$ {{letgoCheck}} m.
+  mistakes:
+    - answer: letgoCheckAfter
+      feedback:
+        en: >-
+          That is how far it slides after the pull. The friction acts during the pull as well, so the whole distance
+          from the start is 3 m more.
+        es: >-
+          Eso es cuánto se desliza después del tirón. El rozamiento también actúa durante el tirón, así que la
+          distancia total desde el inicio es 3 m más.
+    - answer: letgoCheckNoMu
+      feedback:
+        en: >-
+          The friction is $\mu_k m g$, not $m g$: multiply the weight by $\mu_k = 0.25$.
+        es: >-
+          El rozamiento es $\mu_k m g$, no $m g$: multiplica el peso por $\mu_k = 0{,}25$.
+  hint:
+    en: The net work over the whole trip is zero. The pull acts over 3 m, the friction over the whole distance $D$.
+    es: El trabajo neto en todo el viaje es cero. El tirón actúa a lo largo de 3 m, el rozamiento a lo largo de toda la distancia $D$.
+  solution:
+    en: $D = F L / (\mu_k m g) = 300 / 49.05 =$ {{letgoCheck}} m.
+    es: $D = F L / (\mu_k m g) = 300 / 49{,}05 =$ {{letgoCheck}} m.
+
+# --- Lesson 4: variable forces and power ---------------------------------------------------------------------
+
+- id: work-spring-check
+  kind: concept
+  type: numeric
+  unit: J
+  prompt:
+    en: >-
+      A spring of 400 N/m is compressed 5 cm and released. How much work does it do as it expands back to its free
+      length, in joules?
+    es: >-
+      Un resorte de 400 N/m se comprime 5 cm y se suelta. ¿Cuánto trabajo hace al expandirse de vuelta a su longitud
+      libre, en joules?
+  answer: springCheck
+  correct:
+    en: Right. $W_e = \tfrac12 k x^2 = \tfrac12 \times 400 \times 0.05^2 =$ {{springCheck}} J.
+    es: Correcto. $W_e = \tfrac12 k x^2 = \tfrac12 \times 400 \times 0{,}05^2 =$ {{springCheck}} J.
+  mistakes:
+    - answer: springCheckNoHalf
+      feedback:
+        en: >-
+          That is $k x^2$, as if the spring pushed with its largest force all the way. Its push falls to zero, so the
+          area is a triangle: $\tfrac12 k x^2$.
+        es: >-
+          Eso es $k x^2$, como si el resorte empujara con su mayor fuerza todo el tiempo. Su empuje baja a cero, así
+          que el área es un triángulo: $\tfrac12 k x^2$.
+    - answer: springCheckCm
+      feedback:
+        en: >-
+          That uses 5 in centimeters. With $k$ in N/m, the compression goes in meters: 0.05 m.
+        es: >-
+          Eso usa 5 en centímetros. Con $k$ en N/m, la compresión va en metros: 0,05 m.
+  hint:
+    en: >-
+      The work is the area of the triangle under $F_e = -kx$: half the largest force times the compression.
+    es: >-
+      El trabajo es el área del triángulo bajo $F_e = -kx$: la mitad de la mayor fuerza por la compresión.
+  solution:
+    en: The largest push is $400 \times 0.05 = 20$ N, and $W_e = \tfrac12 \times 20 \times 0.05 =$ {{springCheck}} J.
+    es: El mayor empuje es $400 \times 0{,}05 = 20$ N, y $W_e = \tfrac12 \times 20 \times 0{,}05 =$ {{springCheck}} J.
+
+- id: work-catch-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      On ice, a block slides into a spring, compresses it and is pushed back out. What is the spring's work over the
+      whole contact?
+    es: >-
+      Sobre hielo, un bloque se desliza contra un resorte, lo comprime y es empujado de vuelta. ¿Cuál es el trabajo
+      del resorte en todo el contacto?
+  options:
+    - text:
+        en: Zero, so the block leaves at the speed it came with
+        es: Cero, así que el bloque sale con la rapidez con que llegó
+      correct: true
+      feedback:
+        en: >-
+          Right. The negative work while the spring is compressed is given back as it expands: the two triangles are
+          equal, and by the theorem the speed is the same.
+        es: >-
+          Correcto. El trabajo negativo mientras el resorte se comprime se devuelve al expandirse: los dos triángulos
+          son iguales, y por el teorema la rapidez es la misma.
+    - text:
+        en: Negative, so the block leaves slower
+        es: Negativo, así que el bloque sale más lento
+      feedback:
+        en: >-
+          The spring takes kinetic energy going in but gives it all back coming out. Without friction nothing is
+          lost.
+        es: >-
+          El resorte quita energía cinética al entrar pero la devuelve toda al salir. Sin rozamiento no se pierde
+          nada.
+    - text:
+        en: Positive, since the spring pushes the block away
+        es: Positivo, ya que el resorte aleja el bloque
+      feedback:
+        en: >-
+          It pushes the block away only after slowing it down just as much. Over the whole contact the two works
+          cancel.
+        es: >-
+          Lo aleja solo después de frenarlo exactamente lo mismo. En todo el contacto los dos trabajos se cancelan.
+
+- id: work-power-check
+  kind: concept
+  type: numeric
+  unit: W
+  prompt:
+    en: >-
+      A tow truck pulls a car with a cable force of 1500 N along the road at a steady 2 m/s. What is the cable's
+      power, in watts?
+    es: >-
+      Una grúa tira de un auto con un cable de 1500 N a lo largo del camino a 2 m/s constantes. ¿Cuál es la potencia
+      del cable, en watts?
+  answer: powerCheck
+  correct:
+    en: Right. $P = F v \cos 0^\circ = 1500 \times 2 =$ {{powerCheck}} W.
+    es: Correcto. $P = F v \cos 0^\circ = 1500 \times 2 =$ {{powerCheck}} W.
+  mistakes:
+    - answer: powerCheckDivide
+      feedback:
+        en: That divides the force by the speed. The power is the force times the speed, $P = F v$.
+        es: Eso divide la fuerza entre la rapidez. La potencia es la fuerza por la rapidez, $P = F v$.
+  hint:
+    en: Each second the car moves 2 m; the cable does $F \times 2$ m of work each second.
+    es: Cada segundo el auto avanza 2 m; el cable hace $F \times 2$ m de trabajo cada segundo.
+  solution:
+    en: $P = 1500 \times 2 =$ {{powerCheck}} W.
+    es: $P = 1500 \times 2 =$ {{powerCheck}} W.
+
+# --- Lesson 5: the laboratory --------------------------------------------------------------------------------
+
+- id: lab-work-angle
+  kind: prediction
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      You raise the rope to 45°, with the same 10 N over the same 5 m on ice. How fast does the 2 kg block leave the
+      stretch, in m/s?
+    es: >-
+      Subes la cuerda a 45°, con los mismos 10 N a lo largo de los mismos 5 m sobre hielo. ¿Con qué rapidez sale del
+      tramo el bloque de 2 kg, en m/s?
+  answer: labAngleV
+  correct:
+    en: >-
+      Right. The rope does $10 \times 5 \times \cos 45^\circ =$ {{labAngleW}} J, and $v = \sqrt{2W/m} =$
+      {{labAngleV}} m/s.
+    es: >-
+      Correcto. La cuerda hace $10 \times 5 \times \cos 45^\circ =$ {{labAngleW}} J, y $v = \sqrt{2W/m} =$
+      {{labAngleV}} m/s.
+  mistakes:
+    - answer: labAngleSame
+      feedback:
+        en: >-
+          With the rope at an angle only $F\cos 45^\circ$ pulls along the ice: the work, and with it the speed, drop.
+        es: >-
+          Con la cuerda en ángulo solo $F\cos 45^\circ$ tira a lo largo del hielo: el trabajo, y con él la rapidez,
+          bajan.
+    - answer: labAngleHalf
+      feedback:
+        en: >-
+          At 45° the pull along the ice is $\cos 45^\circ = 0.71$ of the whole, not half, and the speed goes with the
+          square root of the work.
+        es: >-
+          A 45° el tirón a lo largo del hielo es $\cos 45^\circ = 0{,}71$ del total, no la mitad, y la rapidez va con
+          la raíz cuadrada del trabajo.
+  hint:
+    en: Find the rope's work $F L \cos\varphi$, then the speed from $\tfrac12 m v^2 = W$.
+    es: Halla el trabajo de la cuerda $F L \cos\varphi$, luego la rapidez de $\tfrac12 m v^2 = W$.
+  solution:
+    en: $W = 50 \times 0.707 =$ {{labAngleW}} J, and $v = \sqrt{2 \times 35.4 / 2} =$ {{labAngleV}} m/s.
+    es: $W = 50 \times 0{,}707 =$ {{labAngleW}} J, y $v = \sqrt{2 \times 35{,}4 / 2} =$ {{labAngleV}} m/s.
+
+- id: lab-work-longer
+  kind: prediction
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      The rope now pulls the 2 kg block with 10 N over 10 m instead of 5 m, on ice. How fast does the block leave the
+      stretch, in m/s?
+    es: >-
+      La cuerda ahora tira del bloque de 2 kg con 10 N a lo largo de 10 m en vez de 5 m, sobre hielo. ¿Con qué
+      rapidez sale el bloque del tramo, en m/s?
+  answer: labLongerV
+  correct:
+    en: >-
+      Right. The rope does {{labLongerW}} J, so $\tfrac12 \times 2 \times v^2 = 100$ and $v =$ {{labLongerV}} m/s:
+      $\sqrt2$ times as fast, not twice.
+    es: >-
+      Correcto. La cuerda hace {{labLongerW}} J, así que $\tfrac12 \times 2 \times v^2 = 100$ y $v =$ {{labLongerV}}
+      m/s: $\sqrt2$ veces más rápido, no el doble.
+  mistakes:
+    - answer: labLongerDouble
+      feedback:
+        en: >-
+          Twice the distance gives twice the work and twice the kinetic energy, but the speed goes with its square
+          root: $\sqrt2$ times as fast.
+        es: >-
+          El doble de distancia da el doble de trabajo y el doble de energía cinética, pero la rapidez va con su raíz
+          cuadrada: $\sqrt2$ veces más rápido.
+    - answer: pullReleaseV
+      feedback:
+        en: >-
+          The rope pulls for longer, so it does more work: 100 J instead of 50 J. The block leaves faster.
+        es: >-
+          La cuerda tira durante más trecho, así que hace más trabajo: 100 J en vez de 50 J. El bloque sale más
+          rápido.
+  hint:
+    en: The work is $F L$; then $\tfrac12 m v^2 = W$.
+    es: El trabajo es $F L$; luego $\tfrac12 m v^2 = W$.
+  solution:
+    en: $W = 10 \times 10 = 100$ J, and $v = \sqrt{2 \times 100 / 2} =$ {{labLongerV}} m/s.
+    es: $W = 10 \times 10 = 100$ J, y $v = \sqrt{2 \times 100 / 2} =$ {{labLongerV}} m/s.
+
+- id: lab-work-fast
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      The 2 kg block now starts at 8 m/s instead of 4 m/s on the same floor, with $\mu_k = 0.4$. How far does it
+      slide before it stops, in meters?
+    es: >-
+      El bloque de 2 kg ahora parte a 8 m/s en vez de 4 m/s en el mismo piso, con $\mu_k = 0{,}4$. ¿Cuánto se desliza
+      antes de detenerse, en metros?
+  answer: labFastX
+  correct:
+    en: >-
+      Right. $d = v_0^2/(2\mu_k g) = 64/7.848 =$ {{labFastX}} m: four times as far, for four times the kinetic
+      energy.
+    es: >-
+      Correcto. $d = v_0^2/(2\mu_k g) = 64/7{,}848 =$ {{labFastX}} m: cuatro veces más lejos, por cuatro veces la
+      energía cinética.
+  mistakes:
+    - answer: labFastDouble
+      feedback:
+        en: >-
+          The distance follows the kinetic energy, which grows with the square of the speed: twice the speed, four
+          times the distance.
+        es: >-
+          La distancia sigue a la energía cinética, que crece con el cuadrado de la rapidez: el doble de rapidez,
+          cuatro veces la distancia.
+    - answer: labFastSame
+      feedback:
+        en: >-
+          The friction is the same, but it has four times the kinetic energy to take, so it needs four times the
+          distance.
+        es: >-
+          El rozamiento es el mismo, pero tiene cuatro veces la energía cinética que quitar, así que necesita cuatro
+          veces la distancia.
+  hint:
+    en: The friction's work, $-\mu_k m g\, d$, must cancel $\tfrac12 m v_0^2$.
+    es: El trabajo del rozamiento, $-\mu_k m g\, d$, debe cancelar $\tfrac12 m v_0^2$.
+  solution:
+    en: $d = 8^2/(2 \times 0.4 \times 9.81) =$ {{labFastX}} m.
+    es: $d = 8^2/(2 \times 0{,}4 \times 9{,}81) =$ {{labFastX}} m.
+
+- id: lab-work-deeper
+  kind: prediction
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      You compress the spring of 200 N/m by 0.2 m instead of 0.1 m before it launches the 0.5 kg block on ice. How
+      fast does the block leave it, in m/s?
+    es: >-
+      Comprimes el resorte de 200 N/m 0,2 m en vez de 0,1 m antes de que lance el bloque de 0,5 kg sobre hielo. ¿Con
+      qué rapidez lo deja el bloque, en m/s?
+  answer: labDeeperV
+  correct:
+    en: >-
+      Right. $W_e = \tfrac12 \times 200 \times 0.2^2 =$ {{labDeeperW}} J, four times as much, and
+      $v = \sqrt{2 \times 4 / 0.5} =$ {{labDeeperV}} m/s: twice as fast.
+    es: >-
+      Correcto. $W_e = \tfrac12 \times 200 \times 0{,}2^2 =$ {{labDeeperW}} J, cuatro veces más, y
+      $v = \sqrt{2 \times 4 / 0{,}5} =$ {{labDeeperV}} m/s: el doble de rápido.
+  mistakes:
+    - answer: labDeeperFour
+      feedback:
+        en: >-
+          Four times the work gives four times the kinetic energy, but the speed goes with its square root: twice as
+          fast.
+        es: >-
+          Cuatro veces el trabajo da cuatro veces la energía cinética, pero la rapidez va con su raíz cuadrada: el
+          doble de rápido.
+    - answer: labDeeperRoot
+      feedback:
+        en: >-
+          That takes the spring's work as doubling. The triangle is twice as wide and twice as tall: four times the
+          area.
+        es: >-
+          Eso toma el trabajo del resorte como si se duplicara. El triángulo es el doble de ancho y el doble de alto:
+          cuatro veces el área.
+  hint:
+    en: The spring's work is $\tfrac12 k x_0^2$; then $\tfrac12 m v^2 = W_e$.
+    es: El trabajo del resorte es $\tfrac12 k x_0^2$; luego $\tfrac12 m v^2 = W_e$.
+  solution:
+    en: $W_e = 100 \times 0.04 =$ {{labDeeperW}} J, and $v = \sqrt{2 \times 4 / 0.5} =$ {{labDeeperV}} m/s.
+    es: $W_e = 100 \times 0{,}04 =$ {{labDeeperW}} J, y $v = \sqrt{2 \times 4 / 0{,}5} =$ {{labDeeperV}} m/s.
+
+- id: lab-work-sooner
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      The rope now pulls the 5 kg block with 25 N over 2 m instead of 4 m, with $\mu_k = 0.3$. How far from its
+      start does the block come to rest, in meters?
+    es: >-
+      La cuerda ahora tira del bloque de 5 kg con 25 N a lo largo de 2 m en vez de 4 m, con $\mu_k = 0{,}3$. ¿A qué
+      distancia de su punto de partida queda el bloque en reposo, en metros?
+  answer: labSoonerX
+  correct:
+    en: >-
+      Right. $F L = \mu_k m g D$ gives $D = 50/14.7 =$ {{labSoonerX}} m: half the pull, half the distance.
+    es: >-
+      Correcto. $F L = \mu_k m g D$ da $D = 50/14{,}7 =$ {{labSoonerX}} m: la mitad del tirón, la mitad de la
+      distancia.
+  mistakes:
+    - answer: labSoonerSame
+      feedback:
+        en: >-
+          The rope now does half the work, 50 J, and the friction takes it all back in half the distance.
+        es: >-
+          La cuerda ahora hace la mitad del trabajo, 50 J, y el rozamiento se lo lleva todo en la mitad de la
+          distancia.
+    - answer: labSoonerQuarter
+      feedback:
+        en: >-
+          The distance goes with the rope's work, $F L$, which is proportional to $L$, not to its square: half, not a
+          quarter.
+        es: >-
+          La distancia va con el trabajo de la cuerda, $F L$, que es proporcional a $L$, no a su cuadrado: la mitad,
+          no la cuarta parte.
+  hint:
+    en: The block starts and ends at rest, so the rope's work equals the friction's over the whole distance.
+    es: El bloque empieza y termina en reposo, así que el trabajo de la cuerda es igual al del rozamiento en toda la distancia.
+  solution:
+    en: $D = 25 \times 2 / (0.3 \times 5 \times 9.81) =$ {{labSoonerX}} m.
+    es: $D = 25 \times 2 / (0{,}3 \times 5 \times 9{,}81) =$ {{labSoonerX}} m.
+
+- id: lab-work-smooth
+  kind: prediction
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      The 1 kg block is sent up the 30° slope at 5 m/s, now without friction. How fast does it come back through its
+      start, in m/s?
+    es: >-
+      El bloque de 1 kg se lanza pendiente arriba por la pendiente de 30° a 5 m/s, ahora sin rozamiento. ¿Con qué
+      rapidez vuelve a pasar por su punto de partida, en m/s?
+  answer: labSmoothV
+  correct:
+    en: >-
+      Right. Gravity's work over the round trip is zero and nothing else works, so the net work is zero: it returns
+      at {{labSmoothV}} m/s.
+    es: >-
+      Correcto. El trabajo de la gravedad en el viaje de ida y vuelta es cero y nada más trabaja, así que el trabajo
+      neto es cero: regresa a {{labSmoothV}} m/s.
+  mistakes:
+    - answer: labSmoothFriction
+      feedback:
+        en: >-
+          That is the return speed with friction. Without it nothing takes kinetic energy over the round trip.
+        es: >-
+          Esa es la rapidez de regreso con rozamiento. Sin él nada quita energía cinética en el viaje de ida y vuelta.
+  hint:
+    en: What is gravity's work over a trip that ends at the starting height?
+    es: ¿Cuál es el trabajo de la gravedad en un viaje que termina a la altura de partida?
+  solution:
+    en: $\Sigma W = W_g = 0$, so $\tfrac12 m v^2 = \tfrac12 m v_0^2$ and $v =$ {{labSmoothV}} m/s.
+    es: $\Sigma W = W_g = 0$, así que $\tfrac12 m v^2 = \tfrac12 m v_0^2$ y $v =$ {{labSmoothV}} m/s.
+
+# --- Final assessment ----------------------------------------------------------------------------------------
+
+- id: final-work-angle
+  kind: concept
+  type: numeric
+  unit: J
+  final: true
+  prompt:
+    en: >-
+      A worker drags a crate 15 m across a floor with a rope at 40° above the floor and a force of 200 N. How much
+      work does the rope do, in joules?
+    es: >-
+      Un trabajador arrastra una caja 15 m por un piso con una cuerda a 40° sobre el piso y una fuerza de 200 N.
+      ¿Cuánto trabajo hace la cuerda, en joules?
+  answer: finalAngle
+  correct:
+    en: Right. $W = F d \cos\varphi = 200 \times 15 \times \cos 40^\circ =$ {{finalAngle}} J.
+    es: Correcto. $W = F d \cos\varphi = 200 \times 15 \times \cos 40^\circ =$ {{finalAngle}} J.
+  mistakes:
+    - answer: finalAngleNoCos
+      feedback:
+        en: That is $F d$. Only the part of the pull along the floor, $F\cos 40^\circ$, does work.
+        es: Eso es $F d$. Solo la parte del tirón a lo largo del piso, $F\cos 40^\circ$, hace trabajo.
+    - answer: finalAngleSin
+      feedback:
+        en: That uses $\sin 40^\circ$, the part that lifts the crate. The part along the motion is $F\cos\varphi$.
+        es: Eso usa $\operatorname{sen} 40^\circ$, la parte que levanta la caja. La parte a lo largo del movimiento es $F\cos\varphi$.
+  hint:
+    en: Multiply the force, the distance and the cosine of the rope's angle.
+    es: Multiplica la fuerza, la distancia y el coseno del ángulo de la cuerda.
+  solution:
+    en: $W = 3000 \times \cos 40^\circ = 3000 \times 0.766 =$ {{finalAngle}} J.
+    es: $W = 3000 \times \cos 40^\circ = 3000 \times 0{,}766 =$ {{finalAngle}} J.
+
+- id: final-work-normal
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      A skier glides down a curved hill. What work does the normal force of the snow do on the skier?
+    es: >-
+      Una esquiadora baja deslizándose por una colina curva. ¿Qué trabajo hace sobre ella la fuerza normal de la
+      nieve?
+  options:
+    - text:
+        en: None, since it is always perpendicular to the motion
+        es: Ninguno, ya que siempre es perpendicular al movimiento
+      correct: true
+      feedback:
+        en: >-
+          Right. The normal force is perpendicular to the surface, and the skier moves along it: $\cos 90^\circ = 0$
+          at every point of the curve.
+        es: >-
+          Correcto. La fuerza normal es perpendicular a la superficie, y la esquiadora se mueve a lo largo de ella:
+          $\cos 90^\circ = 0$ en cada punto de la curva.
+    - text:
+        en: Negative, since it pushes up while the skier goes down
+        es: Negativo, ya que empuja hacia arriba mientras ella baja
+      feedback:
+        en: >-
+          The normal force pushes out of the surface, not straight up, and the motion runs along the surface: the
+          two are perpendicular.
+        es: >-
+          La fuerza normal empuja hacia afuera de la superficie, no justo hacia arriba, y el movimiento va a lo largo
+          de la superficie: los dos son perpendiculares.
+    - text:
+        en: Positive, since it keeps the skier on the hill
+        es: Positivo, ya que mantiene a la esquiadora sobre la colina
+      feedback:
+        en: >-
+          Keeping a body on a surface changes the direction of its motion, not its speed. A force across the motion
+          does no work.
+        es: >-
+          Mantener un cuerpo sobre una superficie cambia la dirección de su movimiento, no su rapidez. Una fuerza de
+          través al movimiento no hace trabajo.
+
+- id: final-work-theorem
+  kind: concept
+  type: numeric
+  unit: kJ
+  final: true
+  prompt:
+    en: >-
+      A car of 1000 kg speeds up from 10 m/s to 30 m/s. What net work is done on it, in kilojoules?
+    es: >-
+      Un auto de 1000 kg acelera de 10 m/s a 30 m/s. ¿Qué trabajo neto se hace sobre él, en kilojoules?
+  answer: finalTheorem
+  correct:
+    en: >-
+      Right. $\Sigma W = \tfrac12 m (v^2 - v_0^2) = \tfrac12 \times 1000 \times (900 - 100)$ J $=$ {{finalTheorem}}
+      kJ.
+    es: >-
+      Correcto. $\Sigma W = \tfrac12 m (v^2 - v_0^2) = \tfrac12 \times 1000 \times (900 - 100)$ J $=$
+      {{finalTheorem}} kJ.
+  mistakes:
+    - answer: finalTheoremDv
+      feedback:
+        en: >-
+          That is $\tfrac12 m (\Delta v)^2$. The theorem uses the change in $v^2$, $900 - 100$, not the square of the
+          change in $v$.
+        es: >-
+          Eso es $\tfrac12 m (\Delta v)^2$. El teorema usa el cambio de $v^2$, $900 - 100$, no el cuadrado del cambio
+          de $v$.
+    - answer: finalTheoremFinal
+      feedback:
+        en: >-
+          That is the final kinetic energy. The car already had $\tfrac12 \times 1000 \times 10^2$ J at the start;
+          the net work is the change.
+        es: >-
+          Esa es la energía cinética final. El auto ya tenía $\tfrac12 \times 1000 \times 10^2$ J al inicio; el
+          trabajo neto es el cambio.
+  hint:
+    en: Find the kinetic energy at each speed and subtract.
+    es: Halla la energía cinética a cada rapidez y resta.
+  solution:
+    en: $K = $ {{finalTheoremFinal}} kJ at 30 m/s and $K_0 = \tfrac12 \times 1000 \times 10^2$ J at 10 m/s, so $\Sigma W =$ {{finalTheorem}} kJ.
+    es: $K = $ {{finalTheoremFinal}} kJ a 30 m/s y $K_0 = \tfrac12 \times 1000 \times 10^2$ J a 10 m/s, así que $\Sigma W =$ {{finalTheorem}} kJ.
+
+- id: final-work-brake-mass
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      A loaded truck and an empty one, both at 20 m/s, lock their wheels on the same road. Which one slides farther?
+    es: >-
+      Un camión cargado y uno vacío, ambos a 20 m/s, bloquean sus ruedas en el mismo camino. ¿Cuál se desliza más
+      lejos?
+  options:
+    - text:
+        en: They slide equally far
+        es: Se deslizan lo mismo
+      correct: true
+      feedback:
+        en: >-
+          Right. The loaded truck has more kinetic energy, but its friction, $\mu_k m g$, is larger in the same
+          proportion: $d = v_0^2/(2\mu_k g)$ has no mass in it.
+        es: >-
+          Correcto. El camión cargado tiene más energía cinética, pero su rozamiento, $\mu_k m g$, es mayor en la
+          misma proporción: $d = v_0^2/(2\mu_k g)$ no tiene masa.
+    - text:
+        en: The loaded truck, since it has more kinetic energy
+        es: El cargado, ya que tiene más energía cinética
+      feedback:
+        en: >-
+          It does, but the friction on it grows with its weight just as much, so each meter takes back more. The mass
+          cancels.
+        es: >-
+          La tiene, pero el rozamiento sobre él crece con su peso en la misma medida, así que cada metro quita más.
+          La masa se cancela.
+    - text:
+        en: The empty truck, since less weight means less friction
+        es: El vacío, ya que menos peso significa menos rozamiento
+      feedback:
+        en: >-
+          Less friction, but also less kinetic energy to take, in the same proportion. Both stop in the same distance.
+        es: >-
+          Menos rozamiento, pero también menos energía cinética que quitar, en la misma proporción. Los dos se
+          detienen en la misma distancia.
+
+- id: final-work-spring
+  kind: concept
+  type: numeric
+  unit: m/s
+  final: true
+  prompt:
+    en: >-
+      A toy launcher's spring of 2000 N/m is compressed 0.2 m and pushes a 0.5 kg ball along a smooth level track.
+      How fast does the ball leave the spring, in m/s?
+    es: >-
+      El resorte de 2000 N/m de un lanzador de juguete se comprime 0,2 m y empuja una bola de 0,5 kg por una pista
+      horizontal lisa. ¿Con qué rapidez deja la bola el resorte, en m/s?
+  answer: finalSpring
+  correct:
+    en: >-
+      Right. $\tfrac12 k x^2 = \tfrac12 m v^2$, so $v = x\sqrt{k/m} = 0.2 \times \sqrt{4000} =$ {{finalSpring}} m/s.
+    es: >-
+      Correcto. $\tfrac12 k x^2 = \tfrac12 m v^2$, así que $v = x\sqrt{k/m} = 0{,}2 \times \sqrt{4000} =$
+      {{finalSpring}} m/s.
+  mistakes:
+    - answer: finalSpringSquare
+      feedback:
+        en: That is $v^2$, in m²/s². Take its square root.
+        es: Eso es $v^2$, en m²/s². Saca su raíz cuadrada.
+    - answer: finalSpringHalf
+      feedback:
+        en: >-
+          That keeps the ½ on one side only. Both the spring's work and the kinetic energy carry a ½, and they cancel.
+        es: >-
+          Eso deja el ½ en un solo lado. Tanto el trabajo del resorte como la energía cinética llevan un ½, y se
+          cancelan.
+  hint:
+    en: The spring's work, $\tfrac12 k x^2$, becomes the ball's kinetic energy, $\tfrac12 m v^2$.
+    es: El trabajo del resorte, $\tfrac12 k x^2$, se vuelve la energía cinética de la bola, $\tfrac12 m v^2$.
+  solution:
+    en: $W_e = \tfrac12 \times 2000 \times 0.04 = 40$ J, and $v = \sqrt{2 \times 40 / 0.5} =$ {{finalSpring}} m/s.
+    es: $W_e = \tfrac12 \times 2000 \times 0{,}04 = 40$ J, y $v = \sqrt{2 \times 40 / 0{,}5} =$ {{finalSpring}} m/s.
+
+- id: final-work-ramp
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      A box is raised 1 m onto a platform, once lifted straight up and once pushed up a long ramp without friction,
+      both slowly. How do the works done on it compare?
+    es: >-
+      Una caja se sube 1 m a una plataforma, una vez levantándola en vertical y otra empujándola por una rampa larga
+      sin rozamiento, ambas despacio. ¿Cómo se comparan los trabajos hechos sobre ella?
+  options:
+    - text:
+        en: They are equal; the ramp needs a smaller force over a longer distance
+        es: Son iguales; la rampa necesita una fuerza menor a lo largo de una distancia mayor
+      correct: true
+      feedback:
+        en: >-
+          Right. Both times gravity does $-m g \times 1$ m and the kinetic energy does not change, so the push does
+          $+m g \times 1$ m. The ramp trades force for distance.
+        es: >-
+          Correcto. Las dos veces la gravedad hace $-m g \times 1$ m y la energía cinética no cambia, así que el
+          empuje hace $+m g \times 1$ m. La rampa cambia fuerza por distancia.
+    - text:
+        en: The ramp takes less work, since the push is smaller
+        es: La rampa cuesta menos trabajo, ya que el empuje es menor
+      feedback:
+        en: >-
+          The push is smaller, $m g \sin\theta$, but it acts over a longer path, $1/\sin\theta$ m: the product is the
+          same.
+        es: >-
+          El empuje es menor, $m g \operatorname{sen}\theta$, pero actúa a lo largo de un camino más largo,
+          $1/\operatorname{sen}\theta$ m: el producto es el mismo.
+    - text:
+        en: The ramp takes more work, since the path is longer
+        es: La rampa cuesta más trabajo, ya que el camino es más largo
+      feedback:
+        en: >-
+          The path is longer, but the push along it is smaller in the same proportion. Gravity's work depends only on
+          the 1 m of height.
+        es: >-
+          El camino es más largo, pero el empuje a lo largo de él es menor en la misma proporción. El trabajo de la
+          gravedad depende solo del metro de altura.
+
+- id: final-work-power
+  kind: concept
+  type: numeric
+  unit: kW
+  final: true
+  prompt:
+    en: >-
+      A lift raises a load of 800 kg at a steady 1.5 m/s. What power does its cable deliver, in kilowatts?
+    es: >-
+      Un elevador sube una carga de 800 kg a 1,5 m/s constantes. ¿Qué potencia entrega su cable, en kilowatts?
+  answer: finalPower
+  correct:
+    en: >-
+      Right. At a steady speed the cable pulls with the weight, $m g$, so $P = m g\, v = 800 \times 9.81 \times 1.5$ W
+      $=$ {{finalPower}} kW.
+    es: >-
+      Correcto. A rapidez constante el cable tira con el peso, $m g$, así que $P = m g\, v = 800 \times 9{,}81 \times
+      1{,}5$ W $=$ {{finalPower}} kW.
+  mistakes:
+    - answer: finalPowerNoG
+      feedback:
+        en: That uses the mass as the force. The cable pulls with the weight, $m g$, in newtons.
+        es: Eso usa la masa como fuerza. El cable tira con el peso, $m g$, en newtons.
+    - answer: finalPowerNoV
+      feedback:
+        en: That is the cable's force, in kN. The power is the force times the speed.
+        es: Esa es la fuerza del cable, en kN. La potencia es la fuerza por la rapidez.
+  hint:
+    en: At a steady speed the cable's pull balances the weight; then $P = F v$.
+    es: A rapidez constante el tirón del cable equilibra el peso; luego $P = F v$.
+  solution:
+    en: $F = m g = 800 \times 9.81$ N, and $P = F v = $ {{finalPower}} kW.
+    es: $F = m g = 800 \times 9{,}81$ N, y $P = F v = $ {{finalPower}} kW.

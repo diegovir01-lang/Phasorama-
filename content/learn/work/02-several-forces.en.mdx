@@ -1,0 +1,84 @@
+{/* Mechanical work, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The work of friction">
+
+Kinetic friction on a sliding body has the size $\mu_k N$ and always points against the sliding, so $\varphi = 180^\circ$ and $\cos\varphi = -1$. Over a distance $s$ slid, its work is
+
+$$
+W_f = -\mu_k\, N\, s
+$$
+
+It is negative whichever way the body slides, and it grows with the distance slid, not with the displacement: sliding there and back, the friction works against you both ways.
+
+<Simulation preset="drag" />
+
+In <Preset name="drag" />, a block of $m = 5$ kg starts at $x_0 = 0$ m with $v_0 = 0$ m/s on a level floor with $\mu_s = 0.4$ and $\mu_k = 0.3$, pulled with $F = 25$ N at $\varphi = 0^\circ$ over the first $L = 50$ m, for $t_{\max} = 4$ s. The pull beats the 19.6 N static friction can hold, and the block slides against a kinetic friction of <Value of="dragFriction" /> N. After 4 s it has moved <Value of="dragX" /> m: the rope has done $25 \times 16.46 =$ <Value of="dragWF" /> J, and the friction <Value of="dragWf" /> J.
+
+The bars show the two growing together, one up and one down. Their sum, <Value of="dragNet" /> J, is the blue bar: the part of the rope's work the friction did not take.
+
+<KnowledgeCheck id="work-friction-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Pulling up at an angle">
+
+<Simulation preset="tilt" />
+
+In <Preset name="tilt" />, a block of $m = 5$ kg starts at $x_0 = 0$ m with $v_0 = 0$ m/s on a level floor with $\mu_s = 0.4$ and $\mu_k = 0.3$, pulled with $F = 25$ N at $\varphi = 30^\circ$ over the first $L = 50$ m, for $t_{\max} = 4$ s. Only $F\cos 30^\circ =$ <Value of="tiltAlong" /> N pulls along the floor now, but $F\sin 30^\circ =$ <Value of="tiltLift" /> N lifts the block, so the floor presses with $N = 49.05 - 12.5 =$ <Value of="tiltNormal" /> N and the friction drops to <Value of="tiltFriction" /> N.
+
+After 4 s the rope has done <Value of="tiltWF" /> J, less than along the floor, and the friction only <Value of="tiltWf" /> J. The sum, <Value of="tiltNet" /> J, is larger than before, and the block moves faster, at <Value of="tiltV" /> m/s against 8.23 m/s. Tilting the rope gives up some pull along the floor and takes back more from the friction.
+
+<KnowledgeCheck id="work-tilt-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The work of gravity">
+
+A body that moves a distance $d$ up a slope of angle $\theta$ rises a height $\Delta h = d \sin\theta$. Its weight $mg$ points down, at $90^\circ + \theta$ to the motion, and $\cos(90^\circ + \theta) = -\sin\theta$, so
+
+$$
+W_g = -m g\, d \sin\theta = -m g\, \Delta h
+$$
+
+Gravity does negative work on a body that rises and positive work on one that comes down, and only the change in height counts: not the path, not the slope.
+
+<Simulation preset="updown" />
+
+In <Preset name="updown" />, a block of $m = 1$ kg starts at $x_0 = 0$ m with $v_0 = 5$ m/s on a slope of $\theta = 30^\circ$ with $\mu_s = 0.2$ and $\mu_k = 0.1$, with no rope, for $t_{\max} = 2.5$ s. It climbs <Value of="updownTurnX" /> m, rising <Value of="updownHeight" /> m, and turns back after <Value of="updownTurnTime" /> s; there gravity's work is <Value of="updownWgTop" /> J. Static friction cannot hold the block on so steep a slope, and it slides back down.
+
+On the way down gravity's work rises again, and when the block passes back through its start, at <Value of="updownBackTime" /> s, it is zero: the block is back at the same height. The friction, <Value of="updownFriction" /> N against the sliding both ways, has kept taking: <Value of="updownWf" /> J over the <Value of="updownPath" /> m slid. The block comes back at <Value of="updownBackV" /> m/s, slower than the 5 m/s it left with.
+
+<Figure id="work-round-trip" caption="The works of gravity and of friction on the 1 kg block sent up the 30° slope at 5 m/s. Gravity's work falls to −10.7 J while the block climbs and rises back to zero when it returns to its start. Friction's work only falls, to −3.7 J at the return." />
+
+<KnowledgeCheck id="work-gravity-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The net work">
+
+The **net work** $\Sigma W$ on a body is the sum of the works of all the forces on it. When the forces are constant and the body moves in a straight line, it is also the net force along the motion times the distance, $\Sigma W = \Sigma F\, d$: adding the works and adding the forces first give the same number.
+
+<WorkedExample title="A crate pulled across a rough floor">
+
+A crate of 10 kg is pulled 5 m across a level floor by a horizontal force of 60 N, with $\mu_k = 0.4$.
+
+1. The pull: $W_F = 60 \times 5 =$ <Value of="exWF" /> J.
+2. The friction: $N = mg$, so $W_f = -0.4 \times 10 \times 9.81 \times 5 =$ <Value of="exWf" /> J.
+3. The weight and the normal force are perpendicular to the motion: $W_g = W_N = 0$.
+4. The net work: $\Sigma W = 300 - 196.2 =$ <Value of="exNet" /> J, the same as $(60 - 39.24) \times 5$.
+
+</WorkedExample>
+
+<KnowledgeCheck id="work-round-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Kinetic friction does $W_f = -\mu_k N s$ over a distance $s$ slid: always negative, and growing with the distance slid both ways.
+- A rope pulled upward at an angle lowers the normal force, and with it the friction.
+- Gravity does $W_g = -m g \Delta h$: negative going up, positive coming down, zero over any trip that ends at the starting height.
+- The normal force is perpendicular to the motion and does no work.
+- The net work $\Sigma W$ is the sum of the works of all the forces; for constant forces it equals $\Sigma F\, d$.
+
+</Summary>

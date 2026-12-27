@@ -320,3 +320,13 @@ export {
   type BlockScene,
   type Piece as BlockPiece,
 } from "./newton-block";
+export {
+  exact as workExact,
+  forces as workForces,
+  pieces as workPieces,
+  sceneFor as workScene,
+  workBlock,
+  type Piece as WorkPiece,
+  type WorkParams,
+  type WorkScene,
+} from "./work-block";

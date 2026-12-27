@@ -1,0 +1,78 @@
+{/* Mechanical work, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Work as an area">
+
+Draw a constant force $F$ against the position $x$: it is a flat line, and the work over a displacement from $x_0$ to $x$, $F\,(x - x_0)$, is the area of the rectangle under it. That picture keeps working when the force changes with position. Cut the path into short steps $\Delta x$, short enough for the force to be nearly constant over each: each step adds about $F(x)\,\Delta x$, a thin strip, and the work is the sum of the strips. As the steps shrink, the sum becomes the area under the curve:
+
+$$
+W = \int_{x_0}^{x} F(x)\, dx
+$$
+
+This is a Riemann sum and its limit, the integral. Area above the axis, where the force points along increasing $x$, counts positive; area below it counts negative.
+
+<Figure id="work-area" caption="The force of a spring of 200 N/m on a block it pushes from 0.1 m of compression back to its free end at x = 0, against the position. The work is the area of the triangle, ½ × 0.1 m × 20 N = 1 J. The strips, 2 cm wide, are a Riemann sum of that area." />
+
+</ConceptSection>
+
+<ConceptSection title="The work of a spring">
+
+A spring pushes back on whatever compresses or stretches it, with a force proportional to how far it is compressed or stretched: **Hooke's law**. In the simulation the spring's free end is at $x = 0$, so a block at $x < 0$ compresses it by $-x$ and feels the force $F_e = -k x$, in N, where the **stiffness** $k$ is in N/m. Under $F_e$ against $x$ lies a triangle, and the spring's work from $x_1$ to $x_2$ is the difference of two triangles:
+
+$$
+W_e = \tfrac12 k x_1^2 - \tfrac12 k x_2^2
+$$
+
+It is positive while the spring expands back toward its free end and negative while it is compressed further.
+
+<Simulation preset="launch" />
+
+In <Preset name="launch" />, a block of $m = 0.5$ kg starts at $x_0 = -0.1$ m with $v_0 = 0$ m/s on a level floor without friction, with no rope, with a spring of $k = 200$ N/m, for $t_{\max} = 2$ s. The spring starts compressed 0.1 m, pushing with 20 N, and its push falls to zero as it expands. Its work is the triangle, $\tfrac12 \times 200 \times 0.1^2 =$ <Value of="launchWe" /> J, and the block leaves it after <Value of="launchTime" /> ms at <Value of="launchV" /> m/s: $\tfrac12 \times 0.5 \times 2^2 = 1$ J.
+
+<KnowledgeCheck id="work-spring-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Caught by a spring">
+
+<Simulation preset="catch" />
+
+In <Preset name="catch" />, a block of $m = 2$ kg starts at $x_0 = 1$ m with $v_0 = -3$ m/s on a level floor without friction, with no rope, with a spring of $k = 200$ N/m, for $t_{\max} = 2$ s. It slides toward the spring with <Value of="catchK" /> J and reaches it after <Value of="catchHitTime" /> s. The spring's work is negative as it is compressed, and the block stops when it has taken all 9 J: $\tfrac12 k c^2 = 9$ J at a compression of $c =$ <Value of="catchC" /> m.
+
+Then the spring expands and gives the 9 J back: the block leaves at <Value of="catchLeaveV" /> m/s, the speed it came with, and the spring's work over the whole contact is zero.
+
+<Simulation preset="bounce" />
+
+In <Preset name="bounce" />, a block of $m = 1$ kg starts at $x_0 = 2$ m with $v_0 = 0$ m/s on a slope of $\theta = 30^\circ$ without friction, with no rope, with a spring of $k = 100$ N/m, for $t_{\max} = 4$ s. It slides 2 m down to the spring and compresses it <Value of="bounceC" /> m. There it is at rest again, so the net work is zero: gravity's work over the descent, $m g\,(2 + c)\sin 30^\circ$, equals the spring's $\tfrac12 k c^2$. The spring then sends it back up the slope, to where it started.
+
+<KnowledgeCheck id="work-catch-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Power">
+
+Two lifts raise the same load to the same floor; one takes half as long. They do the same work, but one does it faster. The rate of doing work is the **power**.
+
+<Definition term="Power">
+
+A force that does the work $W$ in a time $\Delta t$ has the average **power** $P = W/\Delta t$, in **watts**: 1 W = 1 J/s. On a body moving at velocity $v$, in a short time $dt$ the body moves $v\, dt$, so the force does $F\cos\varphi\; v\, dt$ of work, and its power at that moment is
+
+$$
+P = F\, v \cos\varphi
+$$
+
+</Definition>
+
+The same force works faster on a faster body. In lesson 2's drag, the rope's 25 N had done 411.4 J in 4 s, an average of <Value of="dragAvgPower" /> W, but at the end, with the block at 8.23 m/s, it was working at $25 \times 8.23 =$ <Value of="dragPower" /> W. The laboratory's results show the rope's power at the end of each run. Watch the letters: the symbol $W$ is a work, the unit W a watt.
+
+<KnowledgeCheck id="work-power-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- The work of a force that varies with position is the area under its graph against position, $W = \int F\, dx$: the limit of a Riemann sum of strips $F\,\Delta x$.
+- A spring of stiffness $k$ compressed or stretched by $x$ pushes back with $F_e = -k x$ (Hooke's law), and does $W_e = \tfrac12 k x_1^2 - \tfrac12 k x_2^2$ from $x_1$ to $x_2$.
+- A spring gives back the work done to compress it: over a catch and release its net work is zero.
+- Power is the rate of doing work, $P = W/\Delta t$, in watts; a force on a body moving at $v$ has the power $P = F v \cos\varphi$.
+
+</Summary>

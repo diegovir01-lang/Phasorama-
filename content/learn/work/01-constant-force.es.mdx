@@ -1,0 +1,78 @@
+{/* Trabajo mecánico, lección 1 (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué cuenta como trabajo">
+
+Arrastra una caja por un cuarto y te cansas. Sostén quieta una bolsa pesada durante un minuto y también te cansas, aunque nada se ha movido. La física reserva la palabra **trabajo** para el primer caso: una fuerza hace trabajo sobre un cuerpo solo mientras el cuerpo se mueve, y solo con la parte de la fuerza que apunta a lo largo del movimiento. Una fuerza que no mueve nada, o que empuja de través al movimiento, no hace ningún trabajo, por fuerte que empuje.
+
+<Definition term="El trabajo de una fuerza constante">
+
+Una fuerza constante $F$ sobre un cuerpo que recorre una distancia $d$ en línea recta, con un ángulo $\varphi$ entre la fuerza y el movimiento, hace el **trabajo**:
+
+$$
+W = F\, d \cos\varphi
+$$
+
+$F\cos\varphi$ es la parte de la fuerza a lo largo del movimiento. El trabajo se mide en **joules**, J: un joule es el trabajo de una fuerza de 1 N a lo largo de un movimiento de 1 m, así que 1 J = 1 N·m.
+
+</Definition>
+
+El trabajo es un número con signo, no una flecha: no tiene dirección. Pertenece a una fuerza y a un tramo del movimiento, así que una pregunta sobre trabajo siempre nombra ambos: el trabajo de *qué* fuerza, a lo largo de *qué* camino.
+
+<KnowledgeCheck id="work-joule-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La simulación muestra un bloque, visto de lado, sobre un piso o una pendiente, del que tira una cuerda. La cuerda tira solo a lo largo de un tramo naranja de la superficie, de longitud $L$, que empieza donde empieza el bloque; más allá la cuerda queda floja. Las marcas de la superficie están a un metro una de otra, y una flecha bajo el bloque marca su desplazamiento $d$ desde el inicio. Las fuerzas sobre el bloque se dibujan como flechas con su tamaño escrito: su peso $mg$ y la fuerza normal $N$ en negro, el tirón $F$ de la cuerda en naranja y el rozamiento $f$ en magenta.
+
+<Simulation preset="pull" />
+
+En <Preset name="pull" />, un bloque de $m = 2$ kg parte de $x_0 = 0$ m con $v_0 = 0$ m/s sobre un piso horizontal sin rozamiento, tirado con $F = 10$ N a $\varphi = 0^\circ$ a lo largo de los primeros $L = 5$ m, durante $t_{\max} = 3$ s. Bajo la escena, una gráfica muestra las fuerzas a lo largo de la superficie contra la posición $x$, y el área sombreada bajo la línea de la cuerda es su trabajo hasta el momento. Abajo, unas barras suman el trabajo de cada fuerza desde el inicio, en joules, junto a la energía cinética $K$ del bloque, que explica la lección 3.
+
+La cuerda tira a lo largo del movimiento, así que $\cos 0^\circ = 1$ y su trabajo en el tramo es $10 \times 5 =$ <Value of="pullW" /> J. El bloque sale del tramo a los <Value of="pullReleaseTime" /> s, a <Value of="pullReleaseV" /> m/s. A partir de ahí la cuerda no hace nada: el bloque sigue deslizándose, a <Value of="pullX" /> m del inicio a los 3 s, pero la barra de la cuerda se queda en 50 J. El trabajo cuenta la distancia recorrida mientras la fuerza actúa, no la distancia recorrida en total.
+
+<KnowledgeCheck id="work-stretch-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Una cuerda en ángulo">
+
+Tira de un trineo con una cuerda sobre el hombro y parte de tu tirón levanta el trineo en vez de moverlo hacia adelante. Solo la parte a lo largo del movimiento hace trabajo.
+
+<Simulation preset="angle" />
+
+En <Preset name="angle" />, un bloque de $m = 2$ kg parte de $x_0 = 0$ m con $v_0 = 0$ m/s sobre un piso horizontal sin rozamiento, tirado con $F = 10$ N a $\varphi = 60^\circ$ a lo largo de los primeros $L = 5$ m, durante $t_{\max} = 3$ s. Unas flechas punteadas descomponen el tirón: $F\cos 60^\circ =$ <Value of="angleAlong" /> N a lo largo del piso y $F\operatorname{sen} 60^\circ =$ <Value of="angleLift" /> N hacia arriba. La parte hacia arriba solo hace que el piso presione menos; el bloque no sube, así que esa parte no hace trabajo.
+
+El trabajo de la cuerda en el tramo es $10 \times 5 \times \cos 60^\circ =$ <Value of="angleW" /> J, la mitad que antes, y el bloque sale del tramo a <Value of="angleReleaseV" /> m/s en vez de 7,07 m/s. La misma cuerda, la misma distancia, la mitad del trabajo.
+
+<Figure id="work-angle" caption="El trabajo de un tirón de 10 N a lo largo de 5 m contra el ángulo entre el tirón y el movimiento. Es 50 J a lo largo del movimiento, 25 J a 60°, cero a 90° y negativo más allá, hasta −50 J para un tirón justo en contra del movimiento." />
+
+<KnowledgeCheck id="work-angle-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Trabajo positivo, negativo y nulo">
+
+El signo del trabajo sale de $\cos\varphi$. Una fuerza con una parte a favor del movimiento, $\varphi < 90^\circ$, hace **trabajo positivo**: ayuda al movimiento. Una fuerza con una parte en contra del movimiento, $\varphi > 90^\circ$, hace **trabajo negativo**: lo frena, como el rozamiento sobre un cuerpo que se desliza. Una fuerza perpendicular al movimiento, $\varphi = 90^\circ$, **no hace trabajo**: la fuerza normal de un piso, y el peso de un cuerpo que se desliza sobre un piso horizontal, nunca hacen ninguno.
+
+Y una fuerza sobre un cuerpo que no se mueve tampoco hace trabajo, ya que $d = 0$.
+
+<Simulation preset="hold" />
+
+En <Preset name="hold" />, un bloque de $m = 5$ kg parte de $x_0 = 0$ m con $v_0 = 0$ m/s sobre un piso horizontal con $\mu_s = 0{,}4$ y $\mu_k = 0{,}3$, tirado con $F = 15$ N a $\varphi = 0^\circ$ a lo largo de los primeros $L = 50$ m, durante $t_{\max} = 3$ s. El rozamiento estático puede sujetar hasta <Value of="holdMax" /> N, más que el tirón, así que el bloque se queda quieto. Todas las barras se quedan en cero: la cuerda tira durante 3 s y no hace trabajo, porque nada se mueve.
+
+Una persona que sostiene quieta una bolsa sí se cansa, pero ese es el trabajo de sus músculos sobre sí mismos, fibras que se contraen y se relajan muchas veces por segundo. Sobre la bolsa no hacen ninguno.
+
+<KnowledgeCheck id="work-sign-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Una fuerza constante $F$ sobre un cuerpo que recorre una distancia $d$ con un ángulo $\varphi$ respecto a la fuerza hace el trabajo $W = F d \cos\varphi$, en joules: 1 J = 1 N·m.
+- Solo la parte de la fuerza a lo largo del movimiento, $F\cos\varphi$, hace trabajo. Una cuerda a 60° hace la mitad del trabajo que una a lo largo del movimiento.
+- Una fuerza hace trabajo solo mientras actúa y solo a lo largo de la distancia que el cuerpo recorre mientras tanto.
+- El trabajo es positivo cuando la fuerza ayuda al movimiento, negativo cuando lo frena y cero cuando la fuerza es perpendicular al movimiento o el cuerpo no se mueve.
+
+</Summary>

@@ -1,0 +1,84 @@
+{/* Trabajo mecánico, lección 2 (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="El trabajo del rozamiento">
+
+El rozamiento cinético sobre un cuerpo que se desliza tiene el tamaño $\mu_k N$ y siempre apunta en contra del deslizamiento, así que $\varphi = 180^\circ$ y $\cos\varphi = -1$. A lo largo de una distancia $s$ deslizada, su trabajo es
+
+$$
+W_f = -\mu_k\, N\, s
+$$
+
+Es negativo hacia donde sea que se deslice el cuerpo, y crece con la distancia deslizada, no con el desplazamiento: al deslizarse de ida y de vuelta, el rozamiento trabaja en contra en los dos sentidos.
+
+<Simulation preset="drag" />
+
+En <Preset name="drag" />, un bloque de $m = 5$ kg parte de $x_0 = 0$ m con $v_0 = 0$ m/s sobre un piso horizontal con $\mu_s = 0{,}4$ y $\mu_k = 0{,}3$, tirado con $F = 25$ N a $\varphi = 0^\circ$ a lo largo de los primeros $L = 50$ m, durante $t_{\max} = 4$ s. El tirón supera los 19,6 N que puede sujetar el rozamiento estático, y el bloque se desliza contra un rozamiento cinético de <Value of="dragFriction" /> N. A los 4 s ha recorrido <Value of="dragX" /> m: la cuerda ha hecho $25 \times 16{,}46 =$ <Value of="dragWF" /> J, y el rozamiento <Value of="dragWf" /> J.
+
+Las barras muestran los dos creciendo juntos, uno hacia arriba y otro hacia abajo. Su suma, <Value of="dragNet" /> J, es la barra azul: la parte del trabajo de la cuerda que el rozamiento no se llevó.
+
+<KnowledgeCheck id="work-friction-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Tirar hacia arriba en ángulo">
+
+<Simulation preset="tilt" />
+
+En <Preset name="tilt" />, un bloque de $m = 5$ kg parte de $x_0 = 0$ m con $v_0 = 0$ m/s sobre un piso horizontal con $\mu_s = 0{,}4$ y $\mu_k = 0{,}3$, tirado con $F = 25$ N a $\varphi = 30^\circ$ a lo largo de los primeros $L = 50$ m, durante $t_{\max} = 4$ s. Ahora solo $F\cos 30^\circ =$ <Value of="tiltAlong" /> N tiran a lo largo del piso, pero $F\operatorname{sen} 30^\circ =$ <Value of="tiltLift" /> N levantan el bloque, así que el piso presiona con $N = 49{,}05 - 12{,}5 =$ <Value of="tiltNormal" /> N y el rozamiento baja a <Value of="tiltFriction" /> N.
+
+A los 4 s la cuerda ha hecho <Value of="tiltWF" /> J, menos que a lo largo del piso, y el rozamiento solo <Value of="tiltWf" /> J. La suma, <Value of="tiltNet" /> J, es mayor que antes, y el bloque va más rápido, a <Value of="tiltV" /> m/s contra 8,23 m/s. Inclinar la cuerda cede algo de tirón a lo largo del piso y le quita más al rozamiento.
+
+<KnowledgeCheck id="work-tilt-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El trabajo de la gravedad">
+
+Un cuerpo que recorre una distancia $d$ pendiente arriba, en una pendiente de ángulo $\theta$, sube una altura $\Delta h = d \operatorname{sen}\theta$. Su peso $mg$ apunta hacia abajo, a $90^\circ + \theta$ del movimiento, y $\cos(90^\circ + \theta) = -\operatorname{sen}\theta$, así que
+
+$$
+W_g = -m g\, d \operatorname{sen}\theta = -m g\, \Delta h
+$$
+
+La gravedad hace trabajo negativo sobre un cuerpo que sube y positivo sobre uno que baja, y solo cuenta el cambio de altura: no el camino, no la pendiente.
+
+<Simulation preset="updown" />
+
+En <Preset name="updown" />, un bloque de $m = 1$ kg parte de $x_0 = 0$ m con $v_0 = 5$ m/s sobre una pendiente de $\theta = 30^\circ$ con $\mu_s = 0{,}2$ y $\mu_k = 0{,}1$, sin cuerda, durante $t_{\max} = 2{,}5$ s. Sube <Value of="updownTurnX" /> m, se eleva <Value of="updownHeight" /> m y da la vuelta a los <Value of="updownTurnTime" /> s; ahí el trabajo de la gravedad es <Value of="updownWgTop" /> J. El rozamiento estático no puede sujetar el bloque en una pendiente tan empinada, y este se desliza de regreso hacia abajo.
+
+En la bajada el trabajo de la gravedad vuelve a subir, y cuando el bloque pasa de nuevo por su punto de partida, a los <Value of="updownBackTime" /> s, es cero: el bloque está otra vez a la misma altura. El rozamiento, <Value of="updownFriction" /> N en contra del deslizamiento en ambos sentidos, ha seguido quitando: <Value of="updownWf" /> J a lo largo de los <Value of="updownPath" /> m deslizados. El bloque regresa a <Value of="updownBackV" /> m/s, más lento que los 5 m/s con que salió.
+
+<Figure id="work-round-trip" caption="Los trabajos de la gravedad y del rozamiento sobre el bloque de 1 kg lanzado pendiente arriba por la pendiente de 30° a 5 m/s. El trabajo de la gravedad baja a −10,7 J mientras el bloque sube y vuelve a cero cuando regresa a su punto de partida. El del rozamiento solo baja, hasta −3,7 J al regreso." />
+
+<KnowledgeCheck id="work-gravity-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El trabajo neto">
+
+El **trabajo neto** $\Sigma W$ sobre un cuerpo es la suma de los trabajos de todas las fuerzas sobre él. Cuando las fuerzas son constantes y el cuerpo se mueve en línea recta, es también la fuerza neta a lo largo del movimiento por la distancia, $\Sigma W = \Sigma F\, d$: sumar los trabajos y sumar primero las fuerzas dan el mismo número.
+
+<WorkedExample title="Una caja arrastrada por un piso áspero">
+
+Una caja de 10 kg es arrastrada 5 m por un piso horizontal con una fuerza horizontal de 60 N, con $\mu_k = 0{,}4$.
+
+1. El tirón: $W_F = 60 \times 5 =$ <Value of="exWF" /> J.
+2. El rozamiento: $N = mg$, así que $W_f = -0{,}4 \times 10 \times 9{,}81 \times 5 =$ <Value of="exWf" /> J.
+3. El peso y la fuerza normal son perpendiculares al movimiento: $W_g = W_N = 0$.
+4. El trabajo neto: $\Sigma W = 300 - 196{,}2 =$ <Value of="exNet" /> J, lo mismo que $(60 - 39{,}24) \times 5$.
+
+</WorkedExample>
+
+<KnowledgeCheck id="work-round-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- El rozamiento cinético hace $W_f = -\mu_k N s$ a lo largo de una distancia $s$ deslizada: siempre negativo, y creciente con la distancia deslizada en ambos sentidos.
+- Una cuerda que tira hacia arriba en ángulo reduce la fuerza normal, y con ella el rozamiento.
+- La gravedad hace $W_g = -m g \Delta h$: negativo al subir, positivo al bajar y cero en cualquier viaje que termina a la altura de partida.
+- La fuerza normal es perpendicular al movimiento y no hace trabajo.
+- El trabajo neto $\Sigma W$ es la suma de los trabajos de todas las fuerzas; para fuerzas constantes es igual a $\Sigma F\, d$.
+
+</Summary>

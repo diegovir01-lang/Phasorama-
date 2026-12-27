@@ -424,3 +424,22 @@ turns its lessons state.
 | 4 Friction | Kinetic friction: sliding | Static against kinetic | `newton-friction`: the friction against the push, up to μₛN, then μₖN | Graph (exact) | done |
 | 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the arrows, the bars, the velocity panel and the readout; lessons 1–4 explain them | — | not needed |
 | Unit page | — | What the unit is about | Cover: a pushed block with its forces beside the velocity of a block pushed for 2 s and left to friction | Cover (data) | done |
+
+## Mechanical work (done)
+
+Every figure is drawn from the unit's own model (`work-data.ts`, which calls the simulation's `pieces`, `exact`,
+`works`, `forces` and `springForce`, the formulas the laboratory evaluates at every frame). Colors, as in the
+simulation: blue, the net work and the kinetic energy; orange, the rope's pull and its work; magenta, the friction and
+its work; ink, the weight, the normal force and the spring, and their works; gray, the guides. Tests check each
+figure's numbers against the lesson; `work-lessons.test.ts` checks that each simulation's description names the block's
+mass, start, start velocity, floor or slope, friction, rope, spring and duration, and the works, stops and returns its
+lessons state.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 The work of a constant force | A rope at an angle | How the angle sets the sign | `work-angle`: the work of 10 N over 5 m against the angle, from 50 J through zero at 90° to −50 J | Graph (exact) | done |
+| 2 The work of several forces | The work of gravity | Gravity's work comes back, friction's does not | `work-round-trip`: the works of gravity and friction over the round trip up the 30° slope | Graph (exact) | done |
+| 3 The work–energy theorem | Braking distance | Twice the speed, four times the distance | `work-braking`: the braking distance against the speed for μₖ = 0.4 and 0.8, the dots at 4 and 8 m/s | Graph (exact) | done |
+| 4 Variable forces and power | Work as an area | The area under a force that varies | `work-area`: the spring's force against position, the triangle under it and five midpoint strips | Graph (exact) | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the arrows, the F(x) panel, the bars and the readout; lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: a block dragged by a rope at 30° with its forces, beside the bars of the rope's and the friction's works, their sum and ΔK | Cover (data) | done |

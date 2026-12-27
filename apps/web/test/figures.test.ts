@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { ANGLES as PROJ_ANGLES, BASIC as PROJ_BASIC, CLIFF as PROJ_CLIFF, flight as projFlight, LIGHT as PROJ_LIGHT, LINEAR as PROJ_LINEAR, preset as projPreset, rangeCurve as projRangeCurve, RANGE_TERMINALS, stateAt as projStateAt, trace as projTrace } from "../src/components/learn/figures/projectile-data";
 import { FIGURE_IDS } from "../src/components/learn/figure-ids";
 import { acceleration as nlAcceleration, COAST as NL_COAST, forces as nlForces, frictionFor, HOLD as NL_HOLD, NUDGE as NL_NUDGE, PERCH as NL_PERCH, ROUGH as NL_ROUGH, scene as nlScene, state as nlState } from "../src/components/learn/figures/newton-data";
+import { BRAKE as WK_BRAKE, brakingDistance, LAUNCH as WK_LAUNCH, PULL as WK_PULL, ropeWork, scene as wkScene, springForce as wkSpring, UPDOWN as WK_UPDOWN, workCurves, worksAt } from "../src/components/learn/figures/work-data";
 import { CHASE as AM_CHASE, curve as amCurve, MOVING as AM_MOVING, scene as amScene, START as AM_START, stateA as amStateA, stateB as amStateB, STOP_SPEEDS, stopping as amStopping, THROW as AM_THROW, MIRROR_OFFSETS } from "../src/components/learn/figures/motion-data";
 import { FIGURES } from "../src/components/learn/figures";
 import { COVER_UNITS, UnitCover } from "../src/components/learn/figures/covers";
@@ -1724,5 +1725,65 @@ describe("Newton's laws figures agree with the lessons' equations", () => {
     both("newton-friction", "μₛN = 19.6 N", "μₛN = 19,6 N");
     both("newton-friction", "μₖN = 14.7 N", "μₖN = 14,7 N");
     both("newton-friction", "a push of 15 N", "un empujón de 15 N");
+  });
+});
+
+describe("mechanical work figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES.work!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES.work!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+  const both = (id: string, en: string, es: string) => {
+    expect(label(id, "en")).toContain(en);
+    expect(label(id, "es")).toContain(es);
+  };
+  const g = 9.81;
+
+  it("work-angle: W = F d cos φ, positive below 90°, zero at 90°, negative beyond", () => {
+    for (const phi of [0, 30, 60, 90, 120, 180]) expect(ropeWork(WK_PULL, phi)).toBeCloseTo(10 * 5 * Math.cos((phi * Math.PI) / 180), 12);
+    expect(ropeWork(WK_PULL, 0)).toBe(n.pullW);
+    expect(ropeWork(WK_PULL, 60)).toBeCloseTo(n.angleW!, 12);
+    both("work-angle", "starts at 50 J, falls through 25 J at 60°", "empieza en 50 J, baja por 25 J a 60°");
+    both("work-angle", "ends at −50 J at 180°", "termina en −50 J a 180°");
+  });
+
+  it("work-round-trip: gravity's work returns to zero at the start, friction's only falls", () => {
+    const s = wkScene(WK_UPDOWN);
+    const turn = s.turns[0]!;
+    const back = s.returns[0]!;
+    const th = (30 * Math.PI) / 180;
+    expect(worksAt(WK_UPDOWN, turn.time).gravity).toBeCloseTo(-g * turn.x * Math.sin(th), 12);
+    expect(worksAt(WK_UPDOWN, back.time).gravity).toBeCloseTo(0, 9);
+    expect(worksAt(WK_UPDOWN, back.time).friction).toBeCloseTo(n.updownWf!, 9);
+    const { friction } = workCurves(WK_UPDOWN);
+    for (let i = 1; i < friction.length; i++) expect(friction[i]![1]).toBeLessThanOrEqual(friction[i - 1]![1] + 1e-12);
+    // The net work is the change in kinetic energy at every sample.
+    for (const t of [0.3, turn.time, 1.4, back.time]) {
+      const w = worksAt(WK_UPDOWN, t);
+      expect(w.net).toBeCloseTo(w.dK, 10);
+    }
+    both("work-round-trip", "falls to −10.7 J at 0.87 s", "baja a −10,7 J a los 0,87 s");
+    both("work-round-trip", "back to zero at 1.90 s", "vuelve a cero a los 1,90 s");
+    both("work-round-trip", "to −3.7 J at the return", "hasta −3,7 J al regreso");
+  });
+
+  it("work-braking: d = v₀²/(2μₖg), whatever the mass", () => {
+    for (const mu of [0.4, 0.8]) for (const v of [1, 4, 8, 9]) expect(brakingDistance(v, mu)).toBeCloseTo((v * v) / (2 * mu * g), 10);
+    expect(brakingDistance(WK_BRAKE.v0, WK_BRAKE.muK)).toBeCloseTo(n.brakeX!, 12);
+    expect(brakingDistance(8, WK_BRAKE.muK)).toBeCloseTo(n.labFastX!, 10);
+    both("work-braking", "2.04 m at 4 m/s and 8.15 m at 8 m/s", "2,04 m a 4 m/s y 8,15 m a 8 m/s");
+  });
+
+  it("work-area: the spring's work is the triangle under −kx, and the midpoint strips fill it exactly", () => {
+    const x0 = WK_LAUNCH.x0;
+    expect(wkSpring(WK_LAUNCH, x0)).toBeCloseTo(200 * 0.1, 12);
+    expect(wkSpring(WK_LAUNCH, 0)).toBe(0);
+    let strips = 0;
+    for (let i = 0; i < 5; i++) strips += wkSpring(WK_LAUNCH, x0 + 0.02 * i + 0.01) * 0.02;
+    expect(strips).toBeCloseTo(0.5 * 200 * 0.1 * 0.1, 12);
+    expect(worksAt(WK_LAUNCH, wkScene(WK_LAUNCH).contacts[0]!.time).spring).toBeCloseTo(n.launchWe!, 12);
+    both("work-area", "pushes with 20 N", "empuja con 20 N");
+    both("work-area", "its area, 1 J", "su área, 1 J");
   });
 });

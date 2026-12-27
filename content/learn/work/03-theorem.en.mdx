@@ -1,0 +1,89 @@
+{/* Mechanical work, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Kinetic energy">
+
+What does the net work do to a body? Take a constant net force $\Sigma F$ along a line on a body of mass $m$. It gives the acceleration $a = \Sigma F/m$, and over a distance $d$ the velocity changes as $v^2 = v_0^2 + 2 a d$. Multiply by $\tfrac12 m$:
+
+$$
+\Sigma F\, d = \tfrac12 m v^2 - \tfrac12 m v_0^2
+$$
+
+The left side is the net work. The right side is the change in a quantity that depends only on the body's mass and speed.
+
+<Definition term="Kinetic energy">
+
+A body of mass $m$ moving at speed $v$ has the **kinetic energy**:
+
+$$
+K = \tfrac12\, m\, v^2
+$$
+
+in joules: 1 J = 1 kg·m²/s². It is never negative, it is zero only at rest, and it grows with the square of the speed: twice as fast, four times the kinetic energy.
+
+</Definition>
+
+<Definition term="The work–energy theorem">
+
+The net work on a body over any stretch of its motion equals the change in its kinetic energy:
+
+$$
+\Sigma W = K - K_0 = \tfrac12 m v^2 - \tfrac12 m v_0^2
+$$
+
+</Definition>
+
+<KnowledgeCheck id="work-theorem-check" />
+
+The derivation took a constant force, but the theorem holds for any forces: cut the motion into steps short enough for the forces to be constant over each, and add the steps. Positive net work speeds a body up, negative net work slows it down, and zero net work leaves its speed as it was.
+
+</ConceptSection>
+
+<ConceptSection title="Checking the account">
+
+The simulation's last two bars show the net work $\Sigma W$, the sum of the bars above them, and the change in kinetic energy $\Delta K$; the header above the bars reads $K = \tfrac12 m v^2$. The two bars match at every moment of every run. In lesson 1, the rope's 50 J over the stretch left the 2 kg block at 7.07 m/s, and $\tfrac12 \times 2 \times 7.07^2 = 50$ J. In lesson 2, the 169.2 J left of the drag gave the 5 kg block $\tfrac12 \times 5 \times 8.23^2 = 169.2$ J.
+
+The theorem turns work into speed without a clock: it says how fast, not when.
+
+</ConceptSection>
+
+<ConceptSection title="Braking distance">
+
+<Simulation preset="brake" />
+
+In <Preset name="brake" />, a block of $m = 2$ kg starts at $x_0 = 0$ m with $v_0 = 4$ m/s on a level floor with $\mu_s = 0.5$ and $\mu_k = 0.4$, with no rope, for $t_{\max} = 3$ s. It starts with $K_0 = \tfrac12 \times 2 \times 4^2 =$ <Value of="brakeK0" /> J, and the only force that works on it is the friction, <Value of="brakeFriction" /> N. The block stops when the friction's work has taken all 16 J, after <Value of="brakeX" /> m and <Value of="brakeTime" /> s.
+
+In symbols, $-\mu_k m g\, d = 0 - \tfrac12 m v_0^2$, and the mass cancels:
+
+$$
+d = \frac{v_0^2}{2\,\mu_k\, g}
+$$
+
+The braking distance grows with the square of the speed. At 8 m/s the same block would slide <Value of="brakeDouble" /> m, four times as far, and a heavier block at 4 m/s just as far as this one.
+
+<Figure id="work-braking" caption="The braking distance against the start speed, for μₖ = 0.4 and for μₖ = 0.8. Each curve is a parabola: twice the speed, four times the distance. The dots mark the 2 kg block at 4 m/s, 2.04 m, and at 8 m/s, 8.15 m." />
+
+<KnowledgeCheck id="work-brake-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Pulled, then let go">
+
+<Simulation preset="letgo" />
+
+In <Preset name="letgo" />, a block of $m = 5$ kg starts at $x_0 = 0$ m with $v_0 = 0$ m/s on a level floor with $\mu_s = 0.4$ and $\mu_k = 0.3$, pulled with $F = 25$ N at $\varphi = 0^\circ$ over the first $L = 4$ m, for $t_{\max} = 5$ s. Over the stretch the rope does $25 \times 4 =$ <Value of="letgoWF" /> J, while the friction, <Value of="letgoFriction" /> N, already takes its share. The block leaves the stretch after <Value of="letgoReleaseTime" /> s at <Value of="letgoReleaseV" /> m/s, and slides on with the friction alone.
+
+It stops <Value of="letgoStopX" /> m from the start, after <Value of="letgoStopTime" /> s. It started and ended at rest, so the net work is zero, and the friction's work is <Value of="letgoWf" /> J: it has taken back all the rope gave. The whole distance slid follows from that alone, $D = F L/(\mu_k m g) = 100/14.7 = 6.80$ m, without a single time.
+
+<KnowledgeCheck id="work-letgo-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- A body of mass $m$ at speed $v$ has the kinetic energy $K = \tfrac12 m v^2$, in joules.
+- The work–energy theorem: the net work over any stretch equals the change in kinetic energy, $\Sigma W = \tfrac12 m v^2 - \tfrac12 m v_0^2$.
+- Positive net work speeds a body up, negative slows it down, zero leaves its speed unchanged.
+- A body sliding to rest on a level floor covers $d = v_0^2/(2\mu_k g)$: four times as far at twice the speed, and as far whatever its mass.
+- A pull that starts and ends at rest is taken back entirely by friction: $F L = \mu_k m g D$.
+
+</Summary>

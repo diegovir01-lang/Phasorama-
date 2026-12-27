@@ -19,6 +19,7 @@ import { StringCoverDrawing } from "./string";
 import { ProjectileCoverDrawing } from "./projectile";
 import { MotionCoverDrawing } from "./motion";
 import { NewtonCoverDrawing } from "./newton";
+import { WorkCoverDrawing } from "./work";
 
 /**
  * Unit covers (ADR-033): the one picture a unit builds up to, computed from the unit's own model and shown on its
@@ -102,6 +103,10 @@ const TEXT = {
       label: "On the left, a block on a floor seen from the side, with the forces on it at one scale: its weight down and the floor's push up, in black, of the same length; a push to the right, in orange; a shorter friction to the left along the floor, in magenta; and above the block, in blue, the net force to the right, the push minus the friction. On the right, the velocity of a block pushed for 2 s and then let go: a blue line that rises in a straight line over an orange strip while the push acts, to an orange dot, then falls in a straight line to zero, at a magenta dot, where friction has stopped it, and stays there.",
       caption: "A pushed block and the forces on it, beside the velocity of a block pushed for 2 s and then left to friction. By the end of the unit you can say what each force is, which of them pair up, what acceleration a net force gives a mass, how hard a push must be to start a block moving, how far it slides once let go, and when a block on a slope stays put.",
     },
+    work: {
+      label: "On the left, a block on a rough floor seen from the side, pulled by a rope at 30° above the floor: an orange arrow along the rope, and a dashed orange arrow, its part along the floor. Its weight points down and the floor's push up, in black, the push shorter than the weight because the rope lifts part of it; a magenta arrow along the floor, against the motion, is the friction; and a black arrow under the block marks its displacement. On the right, four bars for the work done after 4 s: the rope's, a tall orange bar above zero; the friction's, a shorter magenta bar below zero; their sum, a blue bar; and the change in kinetic energy, a blue outline just as tall.",
+      caption: "A block dragged by a rope at an angle, beside the work each force has done and the kinetic energy it gained. By the end of the unit you can say which forces do work and with what sign, why the net work is the change in ½mv², how far a body slides before it stops, what a spring gives back, and how fast a force does its work.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -178,6 +183,10 @@ const TEXT = {
     "newtons-laws": {
       label: "A la izquierda, un bloque sobre un piso visto de lado, con las fuerzas sobre él a una misma escala: su peso hacia abajo y el empuje del piso hacia arriba, en negro, del mismo largo; un empujón hacia la derecha, en naranja; un rozamiento más corto hacia la izquierda a lo largo del piso, en magenta; y encima del bloque, en azul, la fuerza neta hacia la derecha, el empujón menos el rozamiento. A la derecha, la velocidad de un bloque empujado durante 2 s y luego soltado: una línea azul que sube en línea recta sobre una franja naranja mientras actúa el empujón, hasta un punto naranja, y luego baja en línea recta hasta cero, en un punto magenta, donde el rozamiento lo ha detenido, y se queda ahí.",
       caption: "Un bloque empujado y las fuerzas sobre él, junto a la velocidad de un bloque empujado durante 2 s y luego dejado al rozamiento. Al final de la unidad sabrás decir qué es cada fuerza, cuáles forman pares, qué aceleración da una fuerza neta a una masa, qué tan fuerte debe ser un empujón para poner en marcha un bloque, cuánto se desliza una vez soltado y cuándo se queda quieto un bloque en una pendiente.",
+    },
+    work: {
+      label: "A la izquierda, un bloque sobre un piso áspero visto de lado, tirado por una cuerda a 30° sobre el piso: una flecha naranja a lo largo de la cuerda, y una flecha naranja discontinua, su parte a lo largo del piso. Su peso apunta hacia abajo y el empuje del piso hacia arriba, en negro, el empuje más corto que el peso porque la cuerda levanta parte de él; una flecha magenta a lo largo del piso, en contra del movimiento, es el rozamiento; y una flecha negra bajo el bloque marca su desplazamiento. A la derecha, cuatro barras para el trabajo hecho a los 4 s: el de la cuerda, una barra naranja alta sobre el cero; el del rozamiento, una barra magenta más corta bajo el cero; su suma, una barra azul; y el cambio de energía cinética, un contorno azul igual de alto.",
+      caption: "Un bloque arrastrado por una cuerda en ángulo, junto al trabajo que ha hecho cada fuerza y la energía cinética que ganó. Al final de la unidad sabrás decir qué fuerzas hacen trabajo y con qué signo, por qué el trabajo neto es el cambio de ½mv², cuánto se desliza un cuerpo antes de detenerse, qué devuelve un resorte y qué tan rápido hace una fuerza su trabajo.",
     },
   },
 } as const;
@@ -296,6 +305,11 @@ function NewtonCover({ locale }: { locale: Locale }) {
   return <NewtonCoverDrawing label={TEXT[locale]["newtons-laws"].label} />;
 }
 
+/** Mechanical work: a block dragged by a rope at an angle with its forces, beside the works of the rope and the friction, their sum and the change in kinetic energy (the unit's colours). */
+function WorkCover({ locale }: { locale: Locale }) {
+  return <WorkCoverDrawing label={TEXT[locale].work.label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -315,6 +329,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "projectile-motion": ProjectileCover,
   "uniform-acceleration": MotionCover,
   "newtons-laws": NewtonCover,
+  work: WorkCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

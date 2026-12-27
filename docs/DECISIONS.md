@@ -1437,6 +1437,70 @@ pairs, the normal force and friction, the ideas every later unit of mechanics ta
 - *Dynamics* gains its first module; eighteen units in all.
 - Pro gains a unit; the free path is unchanged.
 
+## ADR-052 · A new unit: mechanical work, with a block pulled by a rope over a floor, a slope or a spring (Pro, first lesson free) · accepted (your instruction) · 2026-12-27
+
+**Context.** After Newton's laws (ADR-051) the standing instruction is to keep building the modules marked "coming
+soon", in the style of the others. *Work and energy* listed *Mechanical work* as planned, and Newton's laws and Riemann
+sums already pointed on to it. It is where energy starts: the work of a force, its sign, the works of friction, gravity
+and a spring, the work–energy theorem and power, the ideas the energy units after it take for granted.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: the work of a constant force (W = F d cos φ, the joule, a rope that works only over its
+  stretch, a rope at 60° that does half, positive, negative and zero work, a pull that moves nothing); the work of several
+  forces (friction's −μₖN s, a rope tilted up that lowers N and with it the friction, gravity's −mgΔh that returns to
+  zero over a round trip, the net work); the work–energy theorem (kinetic energy ½mv², ΣW = ΔK derived from
+  v² = v₀² + 2ad, the braking distance v₀²/(2μₖg) whatever the mass, a pull that friction takes back entirely); variable
+  forces and power (work as the area under F(x) and its Riemann sum, Hooke's law and the spring's ½kx₁² − ½kx₂², a
+  launch, a catch and a ramp onto a spring, P = W/Δt = F v cos φ); the laboratory (six experiments, each with a prediction
+  before the explanation); and the synthesis. It points back to Newton's laws and on to kinetic and potential energy,
+  conservation of energy and Riemann sums.
+- **Its simulation** (`packages/sims/src/work-block`, version 1.0.0) integrates nothing: the block's motion is a few
+  stretches (`pieces`), each with constant forces or a spring's harmonic push, evaluated exactly every 0.02 s (`exact`,
+  closed-form times where the block reaches an edge or comes to rest). x runs along the surface, up the slope. The
+  parameters are the mass m, the rope's pull F, its angle φ above the surface, the length L of the stretch it pulls over
+  (from x₀ to x₀ + L, by position, so a block that slides back into the stretch is pulled again), the tilt θ, μₛ, μₖ, a
+  spring's stiffness k (its free end at x = 0, pushing −kx while x < 0), the start x₀, the start velocity v₀ and t_max.
+  N = max(0, mg cos θ − F sin φ). Each frame carries the works of the rope, gravity, friction and the spring and the
+  kinetic energy, from the closed forms F cos φ (clamp(x) − x₀), −mg sin θ (x − x₀), the friction accumulated stretch by
+  stretch, and ½k (min(x₀, 0)² − min(x, 0)²). It draws three panels: the block and its forces as arrows (mg, N and the
+  spring's Fₑ in ink, the rope's F in orange with F cos φ and F sin φ dashed, f in magenta), the rope's stretch as an
+  orange band and the displacement d under the block; the forces along the surface against x, with the areas under the
+  rope's and the spring's lines shaded as their works; and the works as bars, W_F, W_N, W_g, W_f, W_e, ΣW and ΔK, with
+  K = ½mv². Presets: `pull`, `angle`, `hold`, `drag`, `tilt`, `letgo`, `brake`, `updown`, `launch`, `catch`, `bounce`. The
+  readout (`WorkBlockReadout`) gives the time, the displacement, K beside ½mv₀², each force's work beside its formula,
+  the net work beside K − K₀, the rope's power F v cos φ, and where the block leaves the stretch, stops, turns back,
+  passes its start again, compresses the spring most or leaves it.
+- **Its references** (`science/phasorama_science/work_block.py`, `work-block-structure.json`). SciPy's DOP853
+  integrates the motion and the four works together for every preset and 60 random runs, stretch by stretch, with
+  events where the velocity reaches zero and at each edge ahead; SymPy derives that only F cos φ works, the theorem, the
+  braking distance, gravity's −mgΔh, the spring's triangle, the launch speed, the compression v₀√(m/k), the pull friction
+  takes back, P = F v and the rope angle atan μ that pulls with the least force. The TypeScript tests check the runs
+  against DOP853 to 1e-9 (1e-8 over the grid), ΣW = ΔK and m·a at every frame, and what the lessons state.
+- **Its figures** (`figures/work.tsx`, numbers from `figures/work-data.ts`, the module's own `pieces`, `exact`, `works`,
+  `forces` and `springForce`): blue, the net work and the kinetic energy; orange, the rope and its work; magenta, the
+  friction and its work; ink, the weight, the normal force and the spring; gray, the guides. Four figures: the work of
+  10 N over 5 m against the angle, a cosine from 50 J to −50 J; the works of gravity and friction over the round trip up
+  the 30° slope, gravity's back to zero and friction's only falling; the braking distance against the speed for
+  μₖ = 0.4 and 0.8, two parabolas; and the spring's force against position, the triangle under it with five midpoint
+  strips. The cover is a block dragged by a rope at 30° beside the bars of the rope's and the friction's works, their sum
+  and ΔK. Tests check each against the lessons and the formulas.
+- **What a lesson describes, its simulation loads.** `work-lessons.test.ts` checks that every simulation and experiment
+  names m, x₀, v₀, the floor or the slope, the friction, the rope (none, or F at φ over the first L meters), the spring
+  and t_max, and that the descriptions in words hold: ΣW = ΔK in every run, the rope's bar that stays after its stretch,
+  the bars that stay at zero for the block that does not move, gravity's work back at zero at the start, the stop that
+  does not move with the mass, the friction that takes back all the rope gave, the spring's zero work over the catch, and
+  every experiment's comparison.
+- **Its laboratory equation** shows m a = F cos φ − m g sin θ + Fₑ + f, the rope on for x₀ ≤ x < x₀ + L, Fₑ = −kx while
+  x < 0, N = m g cos θ − F sin φ, kinetic friction while sliding and |f| ≤ μₛN at rest, ΣW = ½mv² − ½mv₀², x(0) = x₀,
+  v(0) = v₀ and 0 ≤ t ≤ t_max, every control marked (ADR-039). The spring's force and work are written Fₑ and W_e
+  (elastic), so that no subscript s stands for both the spring and static friction. The clock reads t in seconds.
+
+**Consequences.**
+- *Work and energy* gains its first module; nineteen units in all.
+- Pro gains a unit; the free path is unchanged.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

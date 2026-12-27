@@ -1,0 +1,115 @@
+{/* Trabajo mecánico, lección 5: el laboratorio (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El panel de arriba muestra un bloque, visto de lado, sobre un piso o una pendiente; la vista lo sigue, y las marcas de la superficie, una por metro, pasan de largo. Una cuerda tira del bloque a lo largo del tramo naranja de la superficie y queda floja más allá; a la izquierda, un resorte, cuando lo hay, tiene su extremo libre en $x = 0$. Las flechas muestran las fuerzas sobre el bloque, cada una con su tamaño escrito: el peso $mg$ y la fuerza normal $N$ en negro, el tirón $F$ de la cuerda en naranja, descompuesto por flechas punteadas en $F\cos\varphi$ y $F\operatorname{sen}\varphi$, el rozamiento $f$ en magenta y el empuje $F_e$ del resorte en negro. Una flecha bajo el bloque marca su desplazamiento $d$.
+
+El panel del medio dibuja las fuerzas a lo largo de la superficie contra la posición $x$: el tirón de la cuerda en su tramo, el $-kx$ del resorte, la parte $-mg\operatorname{sen}\theta$ del peso a lo largo de una pendiente, punteada, y el rozamiento que ha encontrado el bloque. Las áreas sombreadas bajo las líneas de la cuerda y del resorte son sus trabajos hasta el momento. El panel de abajo muestra, como barras en joules, el trabajo de cada fuerza desde el inicio, el trabajo neto $\Sigma W$ y el cambio de energía cinética $\Delta K$, con $K = \tfrac12 m v^2$ encima. El menú de capas oculta la descomposición del tirón o las áreas.
+
+Los controles fijan la masa $m$ del bloque; el tirón $F$ de la cuerda, su ángulo $\varphi$ sobre la superficie y la longitud $L$ de su tramo; la inclinación $\theta$ de la superficie; los coeficientes de rozamiento estático y cinético, $\mu_s$ y $\mu_k$; la constante $k$ del resorte; dónde parte el bloque, $x_0$, y su velocidad inicial $v_0$ a lo largo de la superficie; y la duración $t_{\max}$ de la corrida. La ecuación sobre los controles muestra cómo entra cada uno. Debajo de los controles, la tabla de **resultados** lee el último momento de la corrida: el trabajo de cada fuerza junto a su fórmula, el trabajo neto junto a $K - K_0$, la potencia de la cuerda, y dónde sale el bloque del tramo de la cuerda, queda en reposo, da la vuelta o deja el resorte.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre al responder; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Una cuerda más empinada" preset="pull">
+
+Un bloque de $m = 2$ kg parte de $x_0 = 0$ m con $v_0 = 0$ m/s sobre un piso horizontal sin rozamiento, tirado con $F = 10$ N a $\varphi = 0^\circ$ a lo largo de los primeros $L = 5$ m, durante $t_{\max} = 3$ s. La cuerda hace <Value of="pullW" /> J en el tramo, y el bloque sale de él a <Value of="pullReleaseV" /> m/s. Después subirás la cuerda a 45°. Predice primero.
+
+<KnowledgeCheck id="lab-work-angle" />
+
+<Reveal after="lab-work-angle">
+
+- **Observa.** La barra de la cuerda sube a 50 J mientras el bloque cruza el tramo y se queda ahí; el trabajo neto y $\Delta K$ suben con ella.
+- **Después.** Pon $\varphi$ en 45°: solo $F\cos 45^\circ = 7{,}07$ N tiran a lo largo, el trabajo de la cuerda es <Value of="labAngleW" /> J, y el bloque sale del tramo a <Value of="labAngleV" /> m/s.
+- **Explica.** $W = F L \cos\varphi$ baja por el factor $\cos 45^\circ = 0{,}71$, y la rapidez, $\sqrt{2W/m}$, por su raíz cuadrada: $7{,}07 \times \sqrt{0{,}71} = 5{,}95$ m/s.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Un tramo más largo" preset="pull">
+
+Un bloque de $m = 2$ kg parte de $x_0 = 0$ m con $v_0 = 0$ m/s sobre un piso horizontal sin rozamiento, tirado con $F = 10$ N a $\varphi = 0^\circ$ a lo largo de los primeros $L = 5$ m, durante $t_{\max} = 3$ s. Sale del tramo a <Value of="pullReleaseV" /> m/s. Después harás el tramo el doble de largo. Predice primero.
+
+<KnowledgeCheck id="lab-work-longer" />
+
+<Reveal after="lab-work-longer">
+
+- **Observa.** El rectángulo sombreado bajo la línea de la cuerda crece hasta que el bloque sale del tramo, a los 5 m: 10 N × 5 m = 50 J.
+- **Después.** Pon $L$ en 10 m: el rectángulo es el doble de ancho, el trabajo de la cuerda es <Value of="labLongerW" /> J, y el bloque sale del tramo a <Value of="labLongerV" /> m/s.
+- **Explica.** El doble de distancia, el doble de trabajo, el doble de energía cinética. La rapidez va con la raíz cuadrada de la energía cinética, así que crece por $\sqrt2$, no por 2.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="El doble de rapidez" preset="brake">
+
+Un bloque de $m = 2$ kg parte de $x_0 = 0$ m con $v_0 = 4$ m/s sobre un piso horizontal con $\mu_s = 0{,}5$ y $\mu_k = 0{,}4$, sin cuerda, durante $t_{\max} = 3$ s. Se desliza <Value of="brakeX" /> m antes de detenerse. Después duplicarás su rapidez inicial. Predice primero.
+
+<KnowledgeCheck id="lab-work-fast" />
+
+<Reveal after="lab-work-fast">
+
+- **Observa.** La barra del rozamiento baja a −16 J, toda la energía cinética del bloque, y se detiene ahí con el bloque.
+- **Después.** Pon $v_0$ en 8 m/s: el bloque empieza con <Value of="labFastK0" /> J y se desliza <Value of="labFastX" /> m antes de detenerse.
+- **Explica.** El rozamiento, 7,8 N, es el mismo a cualquier rapidez, y su trabajo debe cancelar la energía cinética, cuatro veces mayor: cuatro veces la distancia.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="El doble de compresión" preset="launch">
+
+Un bloque de $m = 0{,}5$ kg parte de $x_0 = -0{,}1$ m con $v_0 = 0$ m/s sobre un piso horizontal sin rozamiento, sin cuerda, con un resorte de $k = 200$ N/m, durante $t_{\max} = 2$ s. El resorte lo lanza a <Value of="launchV" /> m/s. Después comprimirás el resorte el doble. Predice primero.
+
+<KnowledgeCheck id="lab-work-deeper" />
+
+<Reveal after="lab-work-deeper">
+
+- **Observa.** El área del resorte en el panel del medio es un triángulo de 0,1 m de ancho y 20 N de alto: <Value of="launchWe" /> J.
+- **Después.** Pon $x_0$ en −0,2 m: el triángulo mide 0,2 m de ancho y 40 N de alto, el trabajo del resorte es <Value of="labDeeperW" /> J, y el bloque sale a <Value of="labDeeperV" /> m/s.
+- **Explica.** $W_e = \tfrac12 k x_0^2$: el doble de compresión, cuatro veces el trabajo y la energía cinética, y el doble de rapidez.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Soltar antes" preset="letgo">
+
+Un bloque de $m = 5$ kg parte de $x_0 = 0$ m con $v_0 = 0$ m/s sobre un piso horizontal con $\mu_s = 0{,}4$ y $\mu_k = 0{,}3$, tirado con $F = 25$ N a $\varphi = 0^\circ$ a lo largo de los primeros $L = 4$ m, durante $t_{\max} = 5$ s. Queda en reposo a <Value of="letgoStopX" /> m del inicio. Después lo soltarás a la mitad del tramo. Predice primero.
+
+<KnowledgeCheck id="lab-work-sooner" />
+
+<Reveal after="lab-work-sooner">
+
+- **Observa.** Cuando el bloque se detiene, la barra del rozamiento marca −100 J, el reflejo de los 100 J de la cuerda, y el trabajo neto es cero.
+- **Después.** Pon $L$ en 2 m: la cuerda hace <Value of="labSoonerWF" /> J, y el bloque queda en reposo a <Value of="labSoonerX" /> m del inicio.
+- **Explica.** Al empezar y terminar en reposo, $F L = \mu_k m g D$: toda la distancia deslizada es proporcional al tramo con tirón. La mitad del tirón, la mitad de la distancia.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Una pendiente sin rozamiento" preset="updown">
+
+Un bloque de $m = 1$ kg parte de $x_0 = 0$ m con $v_0 = 5$ m/s sobre una pendiente de $\theta = 30^\circ$ con $\mu_s = 0{,}2$ y $\mu_k = 0{,}1$, sin cuerda, durante $t_{\max} = 2{,}5$ s. Vuelve a pasar por su punto de partida a <Value of="updownBackV" /> m/s. Después quitarás el rozamiento. Predice primero.
+
+<KnowledgeCheck id="lab-work-smooth" />
+
+<Reveal after="lab-work-smooth">
+
+- **Observa.** Al regreso la barra de la gravedad está de nuevo en cero, y la del rozamiento, −3,7 J, es la energía cinética perdida: $12{,}5 - 3{,}7 = \tfrac12 \times 1 \times 4{,}20^2$ J.
+- **Después.** Pon $\mu_s$ y $\mu_k$ en 0: el bloque sube <Value of="labSmoothTurnX" /> m, más alto que antes, y vuelve a pasar por su punto de partida a <Value of="labSmoothV" /> m/s.
+- **Explica.** En el viaje de ida y vuelta el trabajo de la gravedad es cero, y sin rozamiento ninguna otra fuerza trabaja: el trabajo neto es cero, y el bloque regresa con la rapidez con que salió.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

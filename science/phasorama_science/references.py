@@ -363,6 +363,21 @@ def write_newton_block(check: bool) -> int:
     return 0
 
 
+def write_work_block(check: bool) -> int:
+    from .work_block import build as build_work
+
+    data = build_work()
+    path = path_for("work-block-structure")
+    if check:
+        stored = json.loads(path.read_text())
+        ok = _close(data, stored, 1e-9)
+        print(f"work-block-structure: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"work-block-structure: wrote {path.name} ({len(data['presets'])} presets, {len(data['grid'])} random runs)")
+    return 0
+
+
 def _close(a, b, rel: float) -> bool:
     """Same structure and strings, and every number within rel (relative, or absolute below 1)."""
     if isinstance(a, dict):
@@ -395,6 +410,7 @@ def main(argv: list[str]) -> int:
     status |= write_projectile(check)
     status |= write_accelerated_motion(check)
     status |= write_newton_block(check)
+    status |= write_work_block(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

@@ -1,0 +1,115 @@
+{/* Mechanical work, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The top panel shows a block, seen from the side, on a floor or a slope; the view follows it, and the ticks on the surface, one every meter, slide past. A rope pulls the block over the orange stretch of the surface and goes slack beyond it; at the left a spring, when there is one, has its free end at $x = 0$. Arrows show the forces on the block, each labelled with its size: the weight $mg$ and the normal force $N$ in black, the rope's pull $F$ in orange, split by dashed arrows into $F\cos\varphi$ and $F\sin\varphi$, the friction $f$ in magenta and the spring's push $F_e$ in black. An arrow under the block marks its displacement $d$.
+
+The middle panel draws the forces along the surface against the position $x$: the rope's pull over its stretch, the spring's $-kx$, the weight's part $-mg\sin\theta$ along a slope, dashed, and the friction the block has met. The shaded areas under the rope's and the spring's lines are their works so far. The bottom panel shows, as bars in joules, the work of each force since the start, the net work $\Sigma W$ and the change in kinetic energy $\Delta K$, with $K = \tfrac12 m v^2$ above them. The layers menu hides the split of the pull or the areas.
+
+The controls set the block's mass $m$; the rope's pull $F$, its angle $\varphi$ above the surface and the length $L$ of its stretch; the surface's tilt $\theta$; the coefficients of static and kinetic friction, $\mu_s$ and $\mu_k$; the spring's stiffness $k$; where the block starts, $x_0$, and its start velocity $v_0$ along the surface; and the run's length $t_{\max}$. The equation above the controls shows how each one enters. Under the controls, the **results** table reads the run's last moment: each force's work beside its formula, the net work beside $K - K_0$, the rope's power, and where the block leaves the rope's stretch, comes to rest, turns back or leaves the spring.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="A steeper rope" preset="pull">
+
+A block of $m = 2$ kg starts at $x_0 = 0$ m with $v_0 = 0$ m/s on a level floor without friction, pulled with $F = 10$ N at $\varphi = 0^\circ$ over the first $L = 5$ m, for $t_{\max} = 3$ s. The rope does <Value of="pullW" /> J over the stretch, and the block leaves it at <Value of="pullReleaseV" /> m/s. You will then raise the rope to 45°. Predict first.
+
+<KnowledgeCheck id="lab-work-angle" />
+
+<Reveal after="lab-work-angle">
+
+- **Observe.** The rope's bar climbs to 50 J while the block crosses the stretch and stays there; the net work and $\Delta K$ climb with it.
+- **Then.** Set $\varphi$ to 45°: only $F\cos 45^\circ = 7.07$ N pulls along, the rope's work is <Value of="labAngleW" /> J, and the block leaves the stretch at <Value of="labAngleV" /> m/s.
+- **Explain.** $W = F L \cos\varphi$ falls by the factor $\cos 45^\circ = 0.71$, and the speed, $\sqrt{2W/m}$, by its square root: $7.07 \times \sqrt{0.71} = 5.95$ m/s.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="A longer stretch" preset="pull">
+
+A block of $m = 2$ kg starts at $x_0 = 0$ m with $v_0 = 0$ m/s on a level floor without friction, pulled with $F = 10$ N at $\varphi = 0^\circ$ over the first $L = 5$ m, for $t_{\max} = 3$ s. It leaves the stretch at <Value of="pullReleaseV" /> m/s. You will then make the stretch twice as long. Predict first.
+
+<KnowledgeCheck id="lab-work-longer" />
+
+<Reveal after="lab-work-longer">
+
+- **Observe.** The shaded rectangle under the rope's line grows until the block leaves the stretch, at 5 m: 10 N × 5 m = 50 J.
+- **Then.** Set $L$ to 10 m: the rectangle is twice as wide, the rope's work is <Value of="labLongerW" /> J, and the block leaves the stretch at <Value of="labLongerV" /> m/s.
+- **Explain.** Twice the distance, twice the work, twice the kinetic energy. The speed goes with the square root of the kinetic energy, so it grows by $\sqrt2$, not by 2.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Twice the speed" preset="brake">
+
+A block of $m = 2$ kg starts at $x_0 = 0$ m with $v_0 = 4$ m/s on a level floor with $\mu_s = 0.5$ and $\mu_k = 0.4$, with no rope, for $t_{\max} = 3$ s. It slides <Value of="brakeX" /> m before it stops. You will then double its start speed. Predict first.
+
+<KnowledgeCheck id="lab-work-fast" />
+
+<Reveal after="lab-work-fast">
+
+- **Observe.** The friction's bar falls to −16 J, the block's whole kinetic energy, and stops there with the block.
+- **Then.** Set $v_0$ to 8 m/s: the block starts with <Value of="labFastK0" /> J and slides <Value of="labFastX" /> m before it stops.
+- **Explain.** The friction, 7.8 N, is the same at any speed, and its work must cancel the kinetic energy, four times as large: four times the distance.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Twice the compression" preset="launch">
+
+A block of $m = 0.5$ kg starts at $x_0 = -0.1$ m with $v_0 = 0$ m/s on a level floor without friction, with no rope, with a spring of $k = 200$ N/m, for $t_{\max} = 2$ s. The spring launches it at <Value of="launchV" /> m/s. You will then compress the spring twice as far. Predict first.
+
+<KnowledgeCheck id="lab-work-deeper" />
+
+<Reveal after="lab-work-deeper">
+
+- **Observe.** The spring's area in the middle panel is a triangle 0.1 m wide and 20 N tall: <Value of="launchWe" /> J.
+- **Then.** Set $x_0$ to −0.2 m: the triangle is 0.2 m wide and 40 N tall, the spring's work is <Value of="labDeeperW" /> J, and the block leaves at <Value of="labDeeperV" /> m/s.
+- **Explain.** $W_e = \tfrac12 k x_0^2$: twice the compression, four times the work and the kinetic energy, and twice the speed.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Letting go sooner" preset="letgo">
+
+A block of $m = 5$ kg starts at $x_0 = 0$ m with $v_0 = 0$ m/s on a level floor with $\mu_s = 0.4$ and $\mu_k = 0.3$, pulled with $F = 25$ N at $\varphi = 0^\circ$ over the first $L = 4$ m, for $t_{\max} = 5$ s. It comes to rest <Value of="letgoStopX" /> m from the start. You will then let it go after half the stretch. Predict first.
+
+<KnowledgeCheck id="lab-work-sooner" />
+
+<Reveal after="lab-work-sooner">
+
+- **Observe.** When the block stops, the friction's bar is −100 J, the mirror of the rope's 100 J, and the net work is zero.
+- **Then.** Set $L$ to 2 m: the rope does <Value of="labSoonerWF" /> J, and the block comes to rest <Value of="labSoonerX" /> m from the start.
+- **Explain.** Starting and ending at rest, $F L = \mu_k m g D$: the whole distance slid is proportional to the stretch pulled over. Half the pull, half the distance.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="A slope without friction" preset="updown">
+
+A block of $m = 1$ kg starts at $x_0 = 0$ m with $v_0 = 5$ m/s on a slope of $\theta = 30^\circ$ with $\mu_s = 0.2$ and $\mu_k = 0.1$, with no rope, for $t_{\max} = 2.5$ s. It comes back through its start at <Value of="updownBackV" /> m/s. You will then take the friction away. Predict first.
+
+<KnowledgeCheck id="lab-work-smooth" />
+
+<Reveal after="lab-work-smooth">
+
+- **Observe.** At the return gravity's bar is back at zero, and the friction's, −3.7 J, is the kinetic energy lost: $12.5 - 3.7 = \tfrac12 \times 1 \times 4.20^2$ J.
+- **Then.** Set $\mu_s$ and $\mu_k$ to 0: the block climbs <Value of="labSmoothTurnX" /> m, higher than before, and comes back through its start at <Value of="labSmoothV" /> m/s.
+- **Explain.** Over the round trip gravity's work is zero, and without friction no other force works: the net work is zero, and the block returns with the speed it left with.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

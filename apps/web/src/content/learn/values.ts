@@ -48,7 +48,7 @@ import {
   sirPeak,
   type SirParams,
 } from "@phasorama/sims";
-import { newtonBlock, type BlockParams } from "@phasorama/sims";
+import { newtonBlock, workBlock, type BlockParams, type WorkParams } from "@phasorama/sims";
 import type { RunConfig } from "@phasorama/sim-core";
 import { linearMaps, mapsApply, mapsEllipseArea, mapsMeasureVector, type MapParams } from "@phasorama/sims";
 import { LYAPUNOV_N } from "@phasorama/sims/logistic-map";
@@ -3140,6 +3140,195 @@ function blockValues(decimal: "." | ","): UnitValues {
   return values;
 }
 
+/** A run of the work-block laboratory: a preset, with parameters changed as an experiment asks. */
+export function workRun(preset: string, params: Partial<WorkParams> = {}) {
+  const p = workBlock.presets[preset]!;
+  const config = parseRunConfig(workBlock, {
+    simId: workBlock.id,
+    simVersion: workBlock.version,
+    seed: 0,
+    ...p,
+    params: { ...workBlock.defaults, ...p.params, ...params },
+  });
+  return workBlock.simulate(config);
+}
+
+/**
+ * The mechanical work unit's numbers, from the module the laboratory runs: each preset's works, kinetic energy and
+ * motion at the moments the lessons read, where the block leaves the rope's stretch, comes to rest, turns back, passes
+ * back through its start and compresses the spring, the laboratory's variations, and the checks' answers. Works and
+ * forces print with one decimal, speeds, times and distances with two.
+ */
+const workCache = new Map<string, UnitValues>();
+function workValues(decimal: "." | ","): UnitValues {
+  const cached = workCache.get(decimal);
+  if (cached) return cached;
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const g = 9.81;
+  const deg = (x: number) => (x * Math.PI) / 180;
+  type WRun = ReturnType<typeof workRun>;
+  /** The last frame [t, x, v, a, P, N, f, Fₑ, W_F, W_g, W_f, W_e, K]. */
+  const end = (run: WRun) => Array.from(run.timeline[0]!.subarray((run.frameCount - 1) * run.dim, run.frameCount * run.dim));
+
+  const pull = workRun("pull");
+  const angle = workRun("angle");
+  const hold = workRun("hold");
+  const drag = workRun("drag");
+  const tilt = workRun("tilt");
+  const letgo = workRun("letgo");
+  const brake = workRun("brake");
+  const updown = workRun("updown");
+  const launch = workRun("launch");
+  const caught = workRun("catch");
+  const bounce = workRun("bounce");
+  const angled = workRun("pull", { phi: 45 });
+  const longer = workRun("pull", { reach: 10 });
+  const fast = workRun("brake", { v0: 8 });
+  const deeper = workRun("launch", { x0: -0.2 });
+  const sooner = workRun("letgo", { reach: 2 });
+  const smooth = workRun("updown", { muS: 0, muK: 0 });
+
+  const turnX = updown.scene.turns[0]!.x;
+  const numbers: Record<string, number> = {
+    // Lesson 1: the work of a constant force.
+    pullW: end(pull)[8]!,
+    pullReleaseTime: pull.scene.releases[0]!.time,
+    pullReleaseV: pull.scene.releases[0]!.v,
+    pullX: end(pull)[1]!,
+    angleAlong: angle.scene.pullAlong,
+    angleLift: angle.scene.lift,
+    angleW: end(angle)[8]!,
+    angleReleaseV: angle.scene.releases[0]!.v,
+    holdMax: hold.scene.holdMax,
+    angleCheck: 50 * 20 * Math.cos(deg(30)),
+    angleCheckNoCos: 50 * 20,
+    angleCheckSin: 50 * 20 * Math.sin(deg(30)),
+    // Lesson 2: the work of several forces.
+    dragX: end(drag)[1]!,
+    dragV: end(drag)[2]!,
+    dragFriction: -drag.scene.pieces[0]!.friction,
+    dragWF: end(drag)[8]!,
+    dragWf: end(drag)[10]!,
+    dragNet: end(drag)[8]! + end(drag)[10]!,
+    tiltAlong: tilt.scene.pullAlong,
+    tiltLift: tilt.scene.lift,
+    tiltNormal: tilt.scene.pieces[0]!.normal,
+    tiltFriction: -tilt.scene.pieces[0]!.friction,
+    tiltWF: end(tilt)[8]!,
+    tiltWf: end(tilt)[10]!,
+    tiltNet: end(tilt)[8]! + end(tilt)[10]!,
+    tiltV: end(tilt)[2]!,
+    updownTurnX: turnX,
+    updownTurnTime: updown.scene.turns[0]!.time,
+    updownHeight: turnX * Math.sin(deg(30)),
+    updownWgTop: -1 * g * turnX * Math.sin(deg(30)),
+    updownFriction: -updown.scene.pieces[0]!.friction,
+    updownBackTime: updown.scene.returns[0]!.time,
+    updownBackV: -updown.scene.returns[0]!.v,
+    updownPath: 2 * turnX,
+    updownWf: -updown.scene.pieces[0]!.friction * -2 * turnX,
+    frictionCheck: -0.2 * 10 * g * 7,
+    frictionCheckSign: 0.2 * 10 * g * 7,
+    frictionCheckNoG: -0.2 * 10 * 7,
+    gravityCheck: -3 * g * 4,
+    gravityCheckSign: 3 * g * 4,
+    gravityCheckNoG: -3 * 4,
+    exWF: 60 * 5,
+    exWf: -0.4 * 10 * g * 5,
+    exNet: 60 * 5 - 0.4 * 10 * g * 5,
+    // Lesson 3: the work–energy theorem.
+    theoremCheck: Math.sqrt((2 * 900) / 50),
+    theoremCheckNoRoot: (2 * 900) / 50,
+    theoremCheckNoTwo: Math.sqrt(900 / 50),
+    brakeK0: brake.scene.K0,
+    brakeFriction: -brake.scene.pieces[0]!.friction,
+    brakeX: brake.scene.stops[0]!.x,
+    brakeTime: brake.scene.stops[0]!.time,
+    brakeDouble: 4 * brake.scene.stops[0]!.x,
+    letgoWF: end(letgo)[8]!,
+    letgoFriction: -letgo.scene.pieces[0]!.friction,
+    letgoReleaseTime: letgo.scene.releases[0]!.time,
+    letgoReleaseV: letgo.scene.releases[0]!.v,
+    letgoStopX: letgo.scene.stops[0]!.x,
+    letgoStopTime: letgo.scene.stops[0]!.time,
+    letgoWf: end(letgo)[10]!,
+    letgoCheck: (100 * 3) / (0.25 * 20 * g),
+    letgoCheckAfter: (100 * 3) / (0.25 * 20 * g) - 3,
+    letgoCheckNoMu: (100 * 3) / (20 * g),
+    // Lesson 4: variable forces and power.
+    launchWe: end(launch)[11]!,
+    launchV: launch.scene.contacts[0]!.v,
+    launchTime: launch.scene.contacts[0]!.time * 1000, // in ms
+    catchK: caught.scene.K0,
+    catchHitTime: caught.scene.contacts[0]!.time,
+    catchC: caught.scene.compression,
+    catchLeaveV: caught.scene.contacts[1]!.v,
+    bounceC: bounce.scene.compression,
+    springCheck: 0.5 * 400 * 0.05 * 0.05,
+    springCheckNoHalf: 400 * 0.05 * 0.05,
+    springCheckCm: 0.5 * 400 * 5 * 5,
+    dragPower: drag.scene.pullAlong * end(drag)[2]!,
+    dragAvgPower: end(drag)[8]! / 4,
+    powerCheck: 1500 * 2,
+    powerCheckDivide: 1500 / 2,
+    // Lesson 5: the laboratory.
+    labAngleW: end(angled)[8]!,
+    labAngleV: angled.scene.releases[0]!.v,
+    labAngleSame: pull.scene.releases[0]!.v,
+    labAngleHalf: pull.scene.releases[0]!.v / 2,
+    labLongerW: end(longer)[8]!,
+    labLongerV: longer.scene.releases[0]!.v,
+    labLongerDouble: 2 * pull.scene.releases[0]!.v,
+    labFastK0: fast.scene.K0,
+    labFastX: fast.scene.stops[0]!.x,
+    labFastDouble: 2 * brake.scene.stops[0]!.x,
+    labFastSame: brake.scene.stops[0]!.x,
+    labDeeperW: end(deeper)[11]!,
+    labDeeperV: deeper.scene.contacts[0]!.v,
+    labDeeperFour: 4 * launch.scene.contacts[0]!.v,
+    labDeeperRoot: Math.SQRT2 * launch.scene.contacts[0]!.v,
+    labSoonerWF: end(sooner)[8]!,
+    labSoonerX: sooner.scene.stops[0]!.x,
+    labSoonerSame: letgo.scene.stops[0]!.x,
+    labSoonerQuarter: letgo.scene.stops[0]!.x / 4,
+    labSmoothTurnX: smooth.scene.turns[0]!.x,
+    labSmoothV: -smooth.scene.returns[0]!.v,
+    labSmoothFriction: -updown.scene.returns[0]!.v,
+    // Lesson 6: the final assessment.
+    finalAngle: 200 * 15 * Math.cos(deg(40)),
+    finalAngleNoCos: 200 * 15,
+    finalAngleSin: 200 * 15 * Math.sin(deg(40)),
+    // In kJ: a car of 1000 kg from 10 to 30 m/s.
+    finalTheorem: (0.5 * 1000 * (30 * 30 - 10 * 10)) / 1000,
+    finalTheoremDv: (0.5 * 1000 * 20 * 20) / 1000,
+    finalTheoremFinal: (0.5 * 1000 * 30 * 30) / 1000,
+    finalSpring: 0.2 * Math.sqrt(2000 / 0.5),
+    finalSpringSquare: (0.2 * 0.2 * 2000) / 0.5,
+    finalSpringHalf: 0.2 * Math.sqrt(2000 / (2 * 0.5)),
+    // In kW: a lift of 800 kg rising at 1.5 m/s.
+    finalPower: (800 * g * 1.5) / 1000,
+    finalPowerNoG: (800 * 1.5) / 1000,
+    finalPowerNoV: (800 * g) / 1000,
+  };
+  // Works and forces with one decimal; speeds, times and distances with two; whole numbers where the setup makes them whole.
+  const WHOLE = new Set([
+    "pullW", "angleAlong", "angleW", "angleReleaseV", "angleCheckNoCos", "angleCheckSin", "frictionCheckNoG", "gravityCheckNoG", "exWF", "theoremCheck", "theoremCheckNoRoot",
+    "brakeK0", "letgoWF", "letgoWf", "catchK", "springCheckCm", "powerCheck", "powerCheckDivide", "labLongerW", "labLongerV", "labFastK0", "labSoonerWF",
+    "launchWe", "launchV", "catchLeaveV", "labDeeperW", "labDeeperV", "labDeeperFour", "labSmoothV",
+    "finalAngleNoCos", "finalTheorem", "finalTheoremDv", "finalTheoremFinal", "finalSpringSquare",
+  ]);
+  const ONE = new Set([
+    "holdMax", "angleCheck", "dragFriction", "dragWF", "dragWf", "dragNet", "tiltLift", "tiltFriction", "tiltWF", "tiltWf", "tiltNet", "updownWgTop",
+    "frictionCheck", "frictionCheckSign", "gravityCheck", "gravityCheckSign", "exWf", "exNet", "brakeFriction", "letgoFriction", "labAngleW", "finalAngle", "finalAngleSin",
+    "angleLift", "tiltAlong", "tiltNormal", "updownWf", "springCheck", "springCheckNoHalf", "launchTime", "dragPower", "dragAvgPower", "finalPower", "finalPowerNoG", "finalPowerNoV",
+  ]);
+  const digits = (name: string) => (WHOLE.has(name) ? 0 : ONE.has(name) ? 1 : 2);
+  const text = Object.fromEntries(Object.entries(numbers).map(([name, x]) => [name, (x < -1e-12 ? "−" : "") + f(Math.abs(x), digits(name))]));
+  const values = { text, numbers };
+  workCache.set(decimal, values);
+  return values;
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -3160,4 +3349,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "projectile-motion": projectileValues,
   "uniform-acceleration": motionValues,
   "newtons-laws": blockValues,
+  work: workValues,
 };

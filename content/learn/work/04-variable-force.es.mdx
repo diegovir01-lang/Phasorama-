@@ -1,0 +1,78 @@
+{/* Trabajo mecánico, lección 4 (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="El trabajo como un área">
+
+Dibuja una fuerza constante $F$ contra la posición $x$: es una línea horizontal, y el trabajo en un desplazamiento de $x_0$ a $x$, $F\,(x - x_0)$, es el área del rectángulo bajo ella. Esa imagen sigue funcionando cuando la fuerza cambia con la posición. Corta el camino en pasos cortos $\Delta x$, tan cortos que la fuerza sea casi constante en cada uno: cada paso suma aproximadamente $F(x)\,\Delta x$, una franja delgada, y el trabajo es la suma de las franjas. Al achicarse los pasos, la suma se vuelve el área bajo la curva:
+
+$$
+W = \int_{x_0}^{x} F(x)\, dx
+$$
+
+Esta es una suma de Riemann y su límite, la integral. El área sobre el eje, donde la fuerza apunta hacia $x$ creciente, cuenta positiva; el área bajo el eje cuenta negativa.
+
+<Figure id="work-area" caption="La fuerza de un resorte de 200 N/m sobre un bloque al que empuja desde 0,1 m de compresión hasta su extremo libre en x = 0, contra la posición. El trabajo es el área del triángulo, ½ × 0,1 m × 20 N = 1 J. Las franjas, de 2 cm de ancho, son una suma de Riemann de esa área." />
+
+</ConceptSection>
+
+<ConceptSection title="El trabajo de un resorte">
+
+Un resorte empuja de vuelta a lo que lo comprime o lo estira, con una fuerza proporcional a cuánto está comprimido o estirado: la **ley de Hooke**. En la simulación el extremo libre del resorte está en $x = 0$, así que un bloque en $x < 0$ lo comprime $-x$ y siente la fuerza $F_e = -k x$, en N, donde la **constante del resorte** $k$ está en N/m. Bajo $F_e$ contra $x$ queda un triángulo, y el trabajo del resorte de $x_1$ a $x_2$ es la diferencia de dos triángulos:
+
+$$
+W_e = \tfrac12 k x_1^2 - \tfrac12 k x_2^2
+$$
+
+Es positivo mientras el resorte se expande de vuelta hacia su extremo libre y negativo mientras se comprime más.
+
+<Simulation preset="launch" />
+
+En <Preset name="launch" />, un bloque de $m = 0{,}5$ kg parte de $x_0 = -0{,}1$ m con $v_0 = 0$ m/s sobre un piso horizontal sin rozamiento, sin cuerda, con un resorte de $k = 200$ N/m, durante $t_{\max} = 2$ s. El resorte empieza comprimido 0,1 m, empujando con 20 N, y su empuje baja a cero a medida que se expande. Su trabajo es el triángulo, $\tfrac12 \times 200 \times 0{,}1^2 =$ <Value of="launchWe" /> J, y el bloque lo deja a los <Value of="launchTime" /> ms a <Value of="launchV" /> m/s: $\tfrac12 \times 0{,}5 \times 2^2 = 1$ J.
+
+<KnowledgeCheck id="work-spring-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Atrapado por un resorte">
+
+<Simulation preset="catch" />
+
+En <Preset name="catch" />, un bloque de $m = 2$ kg parte de $x_0 = 1$ m con $v_0 = -3$ m/s sobre un piso horizontal sin rozamiento, sin cuerda, con un resorte de $k = 200$ N/m, durante $t_{\max} = 2$ s. Se desliza hacia el resorte con <Value of="catchK" /> J y lo alcanza a los <Value of="catchHitTime" /> s. El trabajo del resorte es negativo mientras se comprime, y el bloque se detiene cuando se ha llevado los 9 J: $\tfrac12 k c^2 = 9$ J con una compresión de $c =$ <Value of="catchC" /> m.
+
+Luego el resorte se expande y devuelve los 9 J: el bloque sale a <Value of="catchLeaveV" /> m/s, la rapidez con que llegó, y el trabajo del resorte en todo el contacto es cero.
+
+<Simulation preset="bounce" />
+
+En <Preset name="bounce" />, un bloque de $m = 1$ kg parte de $x_0 = 2$ m con $v_0 = 0$ m/s sobre una pendiente de $\theta = 30^\circ$ sin rozamiento, sin cuerda, con un resorte de $k = 100$ N/m, durante $t_{\max} = 4$ s. Se desliza 2 m hacia abajo hasta el resorte y lo comprime <Value of="bounceC" /> m. Ahí está otra vez en reposo, así que el trabajo neto es cero: el trabajo de la gravedad en la bajada, $m g\,(2 + c)\operatorname{sen} 30^\circ$, es igual al $\tfrac12 k c^2$ del resorte. Luego el resorte lo manda de vuelta pendiente arriba, hasta donde empezó.
+
+<KnowledgeCheck id="work-catch-check" />
+
+</ConceptSection>
+
+<ConceptSection title="La potencia">
+
+Dos elevadores suben la misma carga al mismo piso; uno tarda la mitad. Hacen el mismo trabajo, pero uno lo hace más rápido. El ritmo al que se hace trabajo es la **potencia**.
+
+<Definition term="Potencia">
+
+Una fuerza que hace el trabajo $W$ en un tiempo $\Delta t$ tiene la **potencia** media $P = W/\Delta t$, en **watts**: 1 W = 1 J/s. Sobre un cuerpo que se mueve con velocidad $v$, en un tiempo corto $dt$ el cuerpo recorre $v\, dt$, así que la fuerza hace $F\cos\varphi\; v\, dt$ de trabajo, y su potencia en ese momento es
+
+$$
+P = F\, v \cos\varphi
+$$
+
+</Definition>
+
+La misma fuerza trabaja más rápido sobre un cuerpo más rápido. En el arrastre de la lección 2, los 25 N de la cuerda habían hecho 411,4 J en 4 s, una media de <Value of="dragAvgPower" /> W, pero al final, con el bloque a 8,23 m/s, trabajaba a $25 \times 8{,}23 =$ <Value of="dragPower" /> W. Los resultados del laboratorio muestran la potencia de la cuerda al final de cada corrida. Cuidado con las letras: el símbolo $W$ es un trabajo, la unidad W un watt.
+
+<KnowledgeCheck id="work-power-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- El trabajo de una fuerza que varía con la posición es el área bajo su gráfica contra la posición, $W = \int F\, dx$: el límite de una suma de Riemann de franjas $F\,\Delta x$.
+- Un resorte de constante $k$ comprimido o estirado $x$ empuja de vuelta con $F_e = -k x$ (ley de Hooke), y hace $W_e = \tfrac12 k x_1^2 - \tfrac12 k x_2^2$ de $x_1$ a $x_2$.
+- Un resorte devuelve el trabajo que costó comprimirlo: en una atrapada y una salida su trabajo neto es cero.
+- La potencia es el ritmo al que se hace trabajo, $P = W/\Delta t$, en watts; una fuerza sobre un cuerpo que se mueve a $v$ tiene la potencia $P = F v \cos\varphi$.
+
+</Summary>

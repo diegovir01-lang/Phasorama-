@@ -1,0 +1,78 @@
+{/* Mechanical work, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What counts as work">
+
+Drag a box across a room and you get tired. Hold a heavy bag still for a minute and you get tired too, yet nothing has moved. Physics keeps the word **work** for the first case: a force does work on a body only while the body moves, and only with the part of the force that points along the motion. A force that moves nothing, or that pushes across the motion, does no work at all, however hard it pushes.
+
+<Definition term="The work of a constant force">
+
+A constant force $F$ on a body that moves a distance $d$ in a straight line, at an angle $\varphi$ between the force and the motion, does the **work**:
+
+$$
+W = F\, d \cos\varphi
+$$
+
+$F\cos\varphi$ is the part of the force along the motion. Work is measured in **joules**, J: one joule is the work of a force of 1 N along a motion of 1 m, so 1 J = 1 N·m.
+
+</Definition>
+
+Work is a number with a sign, not an arrow: it has no direction. It belongs to one force and to one stretch of motion, so a question about work always names both: the work of *which* force, over *which* path.
+
+<KnowledgeCheck id="work-joule-check" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The simulation shows a block, seen from the side, on a floor or a slope, pulled by a rope. The rope pulls only over an orange stretch of the surface, of length $L$, that starts where the block starts; beyond it the rope goes slack. The ticks on the surface are a meter apart, and an arrow under the block marks its displacement $d$ from the start. The forces on the block are drawn as arrows labelled with their sizes: its weight $mg$ and the normal force $N$ in black, the rope's pull $F$ in orange, and the friction $f$ in magenta.
+
+<Simulation preset="pull" />
+
+In <Preset name="pull" />, a block of $m = 2$ kg starts at $x_0 = 0$ m with $v_0 = 0$ m/s on a level floor without friction, pulled with $F = 10$ N at $\varphi = 0^\circ$ over the first $L = 5$ m, for $t_{\max} = 3$ s. Below the scene, a graph shows the forces along the surface against the position $x$, and the shaded area under the rope's line is its work so far. At the bottom, bars add up the work of each force since the start, in joules, beside the block's kinetic energy $K$, which lesson 3 explains.
+
+The rope pulls along the motion, so $\cos 0^\circ = 1$ and its work over the stretch is $10 \times 5 =$ <Value of="pullW" /> J. The block leaves the stretch after <Value of="pullReleaseTime" /> s, at <Value of="pullReleaseV" /> m/s. From then on the rope does nothing: the block slides on, <Value of="pullX" /> m from the start at 3 s, but the rope's bar stays at 50 J. Work counts the distance moved while the force acts, not the distance moved in all.
+
+<KnowledgeCheck id="work-stretch-check" />
+
+</ConceptSection>
+
+<ConceptSection title="A rope at an angle">
+
+Pull a sled by a rope over your shoulder and part of your pull lifts the sled instead of moving it along. Only the part along the motion does work.
+
+<Simulation preset="angle" />
+
+In <Preset name="angle" />, a block of $m = 2$ kg starts at $x_0 = 0$ m with $v_0 = 0$ m/s on a level floor without friction, pulled with $F = 10$ N at $\varphi = 60^\circ$ over the first $L = 5$ m, for $t_{\max} = 3$ s. Dashed arrows split the pull: $F\cos 60^\circ =$ <Value of="angleAlong" /> N along the floor and $F\sin 60^\circ =$ <Value of="angleLift" /> N straight up. The upward part only makes the floor press less; the block does not rise, so that part does no work.
+
+The rope's work over the stretch is $10 \times 5 \times \cos 60^\circ =$ <Value of="angleW" /> J, half as much as before, and the block leaves the stretch at <Value of="angleReleaseV" /> m/s instead of 7.07 m/s. The same rope, the same distance, half the work.
+
+<Figure id="work-angle" caption="The work of a 10 N pull over 5 m against the angle between the pull and the motion. It is 50 J along the motion, 25 J at 60°, zero at 90°, and negative beyond, down to −50 J for a pull straight against the motion." />
+
+<KnowledgeCheck id="work-angle-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Positive, negative and zero work">
+
+The sign of the work comes from $\cos\varphi$. A force with a part along the motion, $\varphi < 90^\circ$, does **positive work**: it helps the motion. A force with a part against the motion, $\varphi > 90^\circ$, does **negative work**: it hinders it, as friction does on a sliding body. A force perpendicular to the motion, $\varphi = 90^\circ$, does **no work**: the normal force of a floor, and the weight of a body sliding on a level floor, never do any.
+
+And a force on a body that does not move does no work either, since $d = 0$.
+
+<Simulation preset="hold" />
+
+In <Preset name="hold" />, a block of $m = 5$ kg starts at $x_0 = 0$ m with $v_0 = 0$ m/s on a level floor with $\mu_s = 0.4$ and $\mu_k = 0.3$, pulled with $F = 15$ N at $\varphi = 0^\circ$ over the first $L = 50$ m, for $t_{\max} = 3$ s. Static friction can hold up to <Value of="holdMax" /> N, more than the pull, so the block stays put. Every bar stays at zero: the rope pulls for 3 s and does no work, because nothing moves.
+
+A person holding a bag still does tire, but that is the work of their muscles on themselves, fibres contracting and relaxing many times a second. On the bag they do none.
+
+<KnowledgeCheck id="work-sign-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- A constant force $F$ on a body that moves a distance $d$ at an angle $\varphi$ to the force does the work $W = F d \cos\varphi$, in joules: 1 J = 1 N·m.
+- Only the part of the force along the motion, $F\cos\varphi$, does work. A rope at 60° does half the work of one along the motion.
+- A force does work only while it acts and only over the distance the body moves meanwhile.
+- The work is positive when the force helps the motion, negative when it hinders it, and zero when the force is perpendicular to the motion or the body does not move.
+
+</Summary>

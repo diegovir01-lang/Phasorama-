@@ -464,4 +464,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/newtons-laws/06-synthesis.es.mdx"),
     },
   },
+  work: {
+    "constant-force": {
+      en: () => import("../../../../../content/learn/work/01-constant-force.en.mdx"),
+      es: () => import("../../../../../content/learn/work/01-constant-force.es.mdx"),
+    },
+    "several-forces": {
+      en: () => import("../../../../../content/learn/work/02-several-forces.en.mdx"),
+      es: () => import("../../../../../content/learn/work/02-several-forces.es.mdx"),
+    },
+    theorem: {
+      en: () => import("../../../../../content/learn/work/03-theorem.en.mdx"),
+      es: () => import("../../../../../content/learn/work/03-theorem.es.mdx"),
+    },
+    "variable-force": {
+      en: () => import("../../../../../content/learn/work/04-variable-force.en.mdx"),
+      es: () => import("../../../../../content/learn/work/04-variable-force.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/work/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/work/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/work/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/work/06-synthesis.es.mdx"),
+    },
+  },
 };

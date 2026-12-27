@@ -81,6 +81,23 @@ export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
     },
     initial: {},
   },
+  "work-block": {
+    tex: String.raw`\begin{gathered} \p{m}\,a = F\cos\p{\varphi} - \p{m}\,g \sin\p{\theta} + F_e + f \\ F = \p{F} \ \ (\p{x_0} \le x < \p{x_0} + \p{L}) \\ F = 0 \ \ (x \notin [\p{x_0},\ \p{x_0} + \p{L})) \\ F_e = -\p{k}\,x \ \ (x < 0), \qquad F_e = 0 \ \ (x \ge 0) \\ N = \p{m}\,g \cos\p{\theta} - F \sin\p{\varphi}, \quad g = 9.81\ \mathrm{m/s^2} \\ v \ne 0\!: \ \ f = -\p{\mu_k}\,N \operatorname{sgn} v \\ v = 0\!: \ \ |f| \le \p{\mu_s}\,N \\[4pt] \textstyle\sum W = \tfrac12\,\p{m}\,v^2 - \tfrac12\,\p{m}\,\p{v_0}^2 \\[4pt] x(0) = \p{x_0}, \quad v(0) = \p{v_0}, \quad 0 \le t \le \p{t_{\max}} \end{gathered}`,
+    params: {
+      m: "m",
+      F: "F",
+      phi: String.raw`\varphi`,
+      reach: "L",
+      theta: String.raw`\theta`,
+      muS: String.raw`\mu_s`,
+      muK: String.raw`\mu_k`,
+      k: "k",
+      x0: "x_0",
+      v0: "v_0",
+      duration: String.raw`t_{\max}`,
+    },
+    initial: {},
+  },
   "double-well": {
     tex: String.raw`\begin{gathered} \dot x = y \\ \dot y = x - x^3 - \p{\gamma}\, y + \p{F} \\ (x(0),\ y(0)) = (\p{x_0},\ \p{y_0}) \end{gathered}`,
     params: { gamma: String.raw`\gamma`, force: "F" },

@@ -64,7 +64,7 @@ export const CATALOG: readonly DisciplineDef[] = [
             title: { en: "Work and energy", es: "Trabajo y energía" },
             summary: { en: "A conserved quantity that answers questions forces make hard.", es: "Una cantidad que se conserva y responde preguntas que las fuerzas complican." },
             units: [
-              { id: "work", title: { en: "Mechanical work", es: "Trabajo mecánico" }, status: "planned" },
+              { unit: "work" },
               { id: "kinetic-potential-energy", title: { en: "Kinetic and potential energy", es: "Energía cinética y potencial" }, status: "planned" },
               { id: "energy-conservation", title: { en: "Conservation of energy", es: "Conservación de la energía" }, status: "planned" },
             ],
