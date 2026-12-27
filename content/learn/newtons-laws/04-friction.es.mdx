@@ -1,0 +1,101 @@
+{/* Leyes de Newton, lección 4 (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="El rozamiento estático: sujetar">
+
+Empuja con suavidad una caja pesada y no se mueve. El piso empuja hacia atrás a lo largo de su superficie con exactamente la misma fuerza con que tú empujas, así que la fuerza neta sigue siendo cero; empuja más fuerte y el piso empuja más fuerte, hasta un límite. Pasado el límite la caja se suelta.
+
+<Definition term="Rozamiento estático">
+
+Sobre un cuerpo en reposo, el **rozamiento estático** $f_s$ es la fuerza a lo largo de la superficie que lo mantiene en reposo: tan grande como las demás fuerzas a lo largo de la superficie, y opuesta a ellas. Solo puede crecer hasta un límite proporcional a la fuerza normal,
+
+$$
+|f_s| \le \mu_s\, N ,
+$$
+
+donde el **coeficiente de rozamiento estático** $\mu_s$ depende de las dos superficies: cerca de 0,6 para caucho sobre concreto seco, 0,1 para acero sobre hielo.
+
+</Definition>
+
+<Simulation preset="hold" />
+
+En <Preset name="hold" />, un bloque de $m = 5$ kg parte con $v_0 = 0$ m/s sobre un piso horizontal con $\mu_s = 0{,}4$ y $\mu_k = 0{,}3$, empujado con $F = 15$ N todo el tiempo, durante $t_{\max} = 4$ s. El rozamiento estático podría sujetar hasta $\mu_s N = 0{,}4 \times 49{,}05 =$ <Value of="holdMax" /> N, más que el empujón, así que sujeta: tira hacia atrás con <Value of="holdFriction" /> N, justo el empujón, y la barra de la fuerza neta se queda en cero.
+
+<KnowledgeCheck id="newton-static-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El rozamiento cinético: deslizar">
+
+Una vez que el cuerpo desliza, el rozamiento ya no se ajusta. Tiene un tamaño fijo y apunta en contra de la velocidad.
+
+<Definition term="Rozamiento cinético">
+
+Sobre un cuerpo que desliza, el **rozamiento cinético** apunta en contra de su velocidad y tiene el tamaño
+
+$$
+f_k = \mu_k\, N ,
+$$
+
+donde el **coeficiente de rozamiento cinético** $\mu_k$ suele ser menor que $\mu_s$: cuesta más poner en marcha una caja que mantenerla en movimiento.
+
+</Definition>
+
+<Figure id="newton-friction" caption="El rozamiento sobre el bloque de 5 kg contra el empujón, con μₛ = 0,4 y μₖ = 0,3. Hasta 19,6 N el rozamiento estático iguala el empujón y el bloque sigue en reposo; más allá, el bloque desliza y el rozamiento cinético se queda en 14,7 N, sea cual sea el empujón. Los puntos son los empujones de 15 N, sujeto, y de 25 N, deslizando." />
+
+En <Preset name="slide" />, el mismo bloque se empuja con 25 N, más que los <Value of="slideMax" /> N que puede sujetar el rozamiento estático, y desliza; el rozamiento baja a $0{,}3 \times 49{,}05 =$ <Value of="slideFriction" /> N, y el bloque acelera a <Value of="slideA" /> m/s².
+
+<Simulation preset="release" />
+
+En <Preset name="release" />, un bloque de $m = 5$ kg parte con $v_0 = 0$ m/s sobre un piso horizontal con $\mu_s = 0{,}4$ y $\mu_k = 0{,}3$, empujado con $F = 25$ N durante los primeros $T = 2$ s, durante $t_{\max} = 5$ s. Cuando termina el empujón el bloque se mueve a <Value of="releaseV" /> m/s. El rozamiento cinético es entonces la única fuerza a lo largo del piso, y frena al bloque a $\mu_k g =$ <Value of="releaseDecel" /> m/s² hasta que se detiene, a los <Value of="releaseStopTime" /> s y a <Value of="releaseStopX" /> m del inicio. En reposo, el rozamiento baja a cero: nada empuja.
+
+</ConceptSection>
+
+<ConceptSection title="Deslizarse hasta detenerse">
+
+Un cuerpo que desliza sobre un piso horizontal sin empujón solo siente el rozamiento cinético a lo largo del piso, $\mu_k N = \mu_k m g$, así que la segunda ley da su aceleración:
+
+$$
+a = -\frac{\mu_k\, m g}{m} = -\mu_k\, g ,
+$$
+
+sea cual sea su masa: un cuerpo más pesado se aprieta más contra el piso, así que su rozamiento es mayor en la misma proporción que su inercia. Partiendo de $v_0$, se detiene después de $v_0 / (\mu_k g)$, en la distancia de frenado del movimiento uniformemente acelerado:
+
+$$
+d = \frac{v_0^2}{2\,\mu_k\, g}
+$$
+
+En <Preset name="rough" />, $\mu_k = 0{,}15$ y $v_0 = 3$ m/s: $a = -$<Value of="roughDecel" /> m/s², y el bloque se detiene después de <Value of="roughStopTime" /> s y <Value of="roughStopX" /> m. Cambia su masa en el laboratorio y el punto donde se detiene no se mueve.
+
+<KnowledgeCheck id="newton-stopping-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Cuándo desliza un bloque por una pendiente">
+
+En una pendiente, la parte del peso a lo largo de ella, $mg\operatorname{sen}\theta$, tira del bloque hacia abajo, y lo más que puede sujetar el rozamiento estático es $\mu_s N = \mu_s\, mg\cos\theta$. El bloque se queda quieto mientras $mg\operatorname{sen}\theta \le \mu_s\, mg\cos\theta$, es decir, mientras
+
+$$
+\tan\theta \le \mu_s .
+$$
+
+La masa vuelve a cancelarse. Con $\mu_s = 0{,}5$ el bloque se sostiene hasta $\theta =$ <Value of="reposeAngle" />°, el ángulo cuya tangente es 0,5. En una pendiente más empinada desliza, y el rozamiento cinético, $\mu_k\, mg\cos\theta$ pendiente arriba, le deja la aceleración $g(\operatorname{sen}\theta - \mu_k\cos\theta)$ pendiente abajo.
+
+<Simulation preset="slope" />
+
+En <Preset name="slope" />, un bloque de $m = 2$ kg parte con $v_0 = 0$ m/s sobre una pendiente de $\theta = 30^\circ$ con $\mu_s = 0{,}5$ y $\mu_k = 0{,}4$, sin empujón, durante $t_{\max} = 4$ s. Como $\tan 30^\circ = 0{,}58$ es más que 0,5, desliza: la parte del peso a lo largo de la pendiente, <Value of="slopeAlong" /> N, le gana al rozamiento cinético, <Value of="slopeFriction" /> N, y el bloque acelera a <Value of="slopeA" /> m/s² pendiente abajo, <Value of="slopeX" /> m en 4 s.
+
+En <Preset name="upslope" />, el bloque se lanza pendiente arriba por la misma pendiente a 6 m/s. Al subir, tanto la parte del peso como el rozamiento apuntan pendiente abajo, y frena a $g(\operatorname{sen}\theta + \mu_k\cos\theta) =$ <Value of="upslopeDecel" /> m/s². Se detiene después de <Value of="upslopeTurnTime" /> s, <Value of="upslopeTurnX" /> m más arriba; el rozamiento estático no puede sujetarlo ahí, así que vuelve a deslizar hacia abajo, ahora más despacio.
+
+<KnowledgeCheck id="newton-angle-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- El rozamiento estático sujeta a un cuerpo en reposo con la fuerza que haga falta, hasta $\mu_s N$.
+- El rozamiento cinético sobre un cuerpo que desliza apunta en contra de su velocidad y tiene el tamaño $\mu_k N$, casi siempre menor que $\mu_s N$.
+- Deslizando sobre un piso horizontal sin empujón, un cuerpo frena a $\mu_k g$ y se detiene en $v_0^2/(2\mu_k g)$, sea cual sea su masa.
+- En una pendiente un bloque sigue en reposo mientras $\tan\theta \le \mu_s$; deslizando, acelera a $g(\operatorname{sen}\theta - \mu_k\cos\theta)$ pendiente abajo.
+- Lanzado pendiente arriba, frena a $g(\operatorname{sen}\theta + \mu_k\cos\theta)$: el rozamiento y el peso apuntan los dos hacia abajo.
+
+</Summary>

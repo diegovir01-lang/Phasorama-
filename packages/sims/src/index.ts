@@ -310,3 +310,13 @@ export {
   type Mover as MotionMover,
   type Piece as MotionPiece,
 } from "./accelerated-motion";
+export {
+  exact as blockExact,
+  forces as blockForces,
+  newtonBlock,
+  pieces as blockPieces,
+  sceneFor as blockScene,
+  type BlockParams,
+  type BlockScene,
+  type Piece as BlockPiece,
+} from "./newton-block";

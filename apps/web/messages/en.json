@@ -1143,6 +1143,84 @@
         "equalNote": "the gap between them is greatest or least at that moment",
         "noEqual": "not in this run"
       }
+    },
+    "newton-block": {
+      "title": "A block, its forces and Newton's laws",
+      "describe": "A block of mass m = {m} kg on {level, select, yes {a level floor} other {a slope of {theta}°}}, seen from the side, with the forces on it drawn as arrows: its weight mg = {weight} N, the normal force N = {normal} N and the friction f, with μₛ = {muS} and μₖ = {muK}{pushed, select, yes {, and a push F = {F} N along the surface for the first {push} s} other {}}. Below are the forces along the surface as bars and the velocity v against the time t. It starts with v₀ = {v0} m/s. {moves, select, yes {At first the net force is {net0} N and the acceleration a = {a0} m/s².} other {Static friction holds it at rest the whole time, with f = {friction0} N.}}{stops, select, yes { It comes to rest at t = {stopTime} s, x = {stopX} m.} other {}}{turns, select, yes { It stops for an instant at t = {turnTime} s, x = {turnX} m, and slides back.} other {}} After {time} s it is at x = {x} m with v = {v} m/s.",
+      "params": {
+        "m": "m, the block's mass (kg)",
+        "F": "F, the push along the surface (N)",
+        "push": "T, how long the push lasts (s)",
+        "theta": "θ, the surface's tilt (°)",
+        "muS": "μₛ, the coefficient of static friction",
+        "muK": "μₖ, the coefficient of kinetic friction",
+        "v0": "v₀, the start velocity along the surface (m/s)",
+        "duration": "tₘₐₓ, the run's length (s)"
+      },
+      "presets": {
+        "push": "Pushed on ice",
+        "coast": "Sliding with no force",
+        "nudge": "A push, then nothing",
+        "rough": "Sliding to a stop",
+        "hold": "Held by static friction",
+        "slide": "Pushed hard enough to slide",
+        "release": "Pushed, then let go",
+        "perch": "Resting on a slope",
+        "slope": "Sliding down a slope",
+        "upslope": "Sent up a slope"
+      },
+      "layers": {
+        "net": "The net force ΣF = ma",
+        "components": "The weight's parts along and across the slope"
+      },
+      "canvas": {
+        "scene": "the block and the forces on it",
+        "bars": "forces along the surface (N), + up the slope",
+        "velocity": "velocity v (m/s)",
+        "along": "mg sin θ",
+        "across": "mg cos θ",
+        "fStatic": "f, static",
+        "fKinetic": "f, kinetic"
+      },
+      "readout": {
+        "title": "Results: the laws beside the simulation",
+        "time": "Time t",
+        "timeValue": "t = {t} s",
+        "timeNote": "the run's length, tₘₐₓ",
+        "weight": "Weight",
+        "weightValue": "mg = {w} N",
+        "weightNote": "m × 9.81 m/s²",
+        "normal": "Normal force",
+        "normalValue": "N = {n} N",
+        "normalNote": "{level, select, yes {on a level floor, N = mg} other {mg cos θ gives {n} N}}",
+        "hold": "Most static friction can hold",
+        "holdValue": "μₛ N = {h} N",
+        "holdNote": "against the other forces along the surface, |F − mg sin θ| = {d} N at the start",
+        "start": "Does the block start moving?",
+        "startYes": "yes",
+        "startNo": "no, static friction holds it",
+        "startNote": "{moves, select, yes {{d} N is more than μₛ N} other {{d} N is no more than μₛ N}}",
+        "net": "Net force at the end",
+        "netValue": "ΣF = {net} N",
+        "netNote": "F − mg sin θ + f = {F} − {along} + ({f}) N",
+        "acceleration": "Acceleration at the end",
+        "accelerationValue": "a = {a} m/s²",
+        "accelerationNote": "ΣF/m gives {a} m/s²",
+        "velocity": "Velocity v",
+        "velocityValue": "v = {v} m/s",
+        "velocityNote": "v₀ + at gives {v} m/s",
+        "velocityStretches": "the forces change {n, plural, one {once} other {# times}} during the run, so v is v₀ + at stretch by stretch",
+        "position": "Position x",
+        "positionValue": "x = {x} m",
+        "positionNote": "v₀t + ½at² gives {x} m",
+        "stop": "Where it comes to rest",
+        "stopValue": "at t = {t} s, x = {x} m",
+        "stopNote": "v₀/(μₖ g) = {tb} s and v₀²/(2μₖ g) = {d} m",
+        "stopNoteOther": "where v reaches 0 and static friction holds it",
+        "turn": "Where it turns back",
+        "turnValue": "at t = {t} s, x = {x} m",
+        "turnNote": "v reaches 0, and static friction cannot hold it"
+      }
     }
   },
   "privacy": {

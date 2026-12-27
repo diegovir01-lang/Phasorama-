@@ -1,0 +1,63 @@
+{/* Newton's laws, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Forces come in pairs">
+
+Lean on a wall and the wall pushes you back; let go of an inflated balloon and it shoots off as the air rushes out the other way. A force is always an interaction between two bodies, and each pushes or pulls on the other.
+
+<Definition term="Newton's third law">
+
+When a body A exerts a force on a body B, B exerts on A a force of the same size in the opposite direction. The two forces of such a **pair** act on different bodies, at the same moment, and are of the same kind: two pushes of contact, or two pulls of gravity.
+
+</Definition>
+
+Because the two forces of a pair act on different bodies, they never cancel each other. Each body moves according to the forces on it alone. When a swimmer pushes the water back, the water pushes her forward: the push on her is what accelerates her, and the push on the water is what sends it backward.
+
+<KnowledgeCheck id="newton-pair-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The weight and the normal force">
+
+The Earth pulls every body toward its center. That pull is the body's **weight**, $mg$, with $g = 9.81$ m/s²: a 1 kg body weighs 9.81 N. A block resting on a floor does not fall, so something holds it up: the floor pushes on it, perpendicular to its surface. That push is the **normal force** $N$; "normal" means perpendicular.
+
+<Simulation preset="hold" />
+
+In <Preset name="hold" />, a block of $m = 5$ kg starts with $v_0 = 0$ m/s on a level floor with $\mu_s = 0.4$ and $\mu_k = 0.3$, pushed with $F = 15$ N throughout, for $t_{\max} = 4$ s. The block does not move. Its weight is <Value of="holdWeight" /> N downward and the floor pushes it up with <Value of="holdNormal" /> N: across the floor, the net force is zero, so $N = mg$. Along the floor, the hand pushes with 15 N and friction pulls back with as much.
+
+<Figure id="newton-pairs" caption="The forces on the block, and their partners. The floor pushes the block up with N and the block pushes the floor down with as much; the Earth pulls the block down with mg and the block pulls the Earth up with as much. N and mg both act on the block: they balance, by the first law, but they are not a pair." />
+
+The weight and the normal force are equal here, but not because of the third law: they act on the same body, and they balance because the block does not accelerate across the floor. The partner of the weight is the block's pull on the Earth; the partner of the normal force is the block's push on the floor. The push of the hand and the friction are no pair either: both act on the block.
+
+<KnowledgeCheck id="newton-partner-check" />
+
+</ConceptSection>
+
+<ConceptSection title="On a slope">
+
+On a slope the floor's surface is tilted by an angle $\theta$, and the normal force, perpendicular to it, is tilted too. To compare it with the weight, split the weight into two parts: one along the slope, pointing down it, and one across the slope, pressing the block into it.
+
+$$
+\text{along: } mg \sin\theta, \qquad \text{across: } mg \cos\theta
+$$
+
+Across the slope the block does not move, so the normal force balances the part across: $N = mg\cos\theta$, less than the weight. Along the slope, the part $mg\sin\theta$ pulls the block down, and something must hold it back if it is to stay.
+
+<Simulation preset="perch" />
+
+In <Preset name="perch" />, a block of $m = 2$ kg starts with $v_0 = 0$ m/s on a slope of $\theta = 20^\circ$ with $\mu_s = 0.5$ and $\mu_k = 0.4$, with no push, for $t_{\max} = 4$ s. Its weight is <Value of="perchWeight" /> N; the dashed arrows are its two parts. The floor pushes with $N =$ <Value of="perchNormal" /> N across the slope, and friction holds the block with <Value of="perchFriction" /> N up the slope, just the <Value of="perchAlong" /> N of the weight's part along it.
+
+<Figure id="newton-slope" caption="A block resting on a 20° slope. The weight mg splits into mg sin θ down the slope and mg cos θ into it. The normal force N balances the part across the slope and the friction f the part along it, so the three forces on the block add up to zero." />
+
+<KnowledgeCheck id="newton-normal-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Third law: the forces of two bodies on each other are equal in size and opposite in direction. They act on different bodies, so they never cancel.
+- The weight is the Earth's pull, $mg$, with $g = 9.81$ m/s². Its partner is the body's pull on the Earth.
+- The normal force is the push of a surface, perpendicular to it. Its partner is the body's push on the surface.
+- On a level floor with nothing else pushing up or down, $N = mg$ by the first law, not the third.
+- On a slope the weight splits into $mg\sin\theta$ along the slope and $mg\cos\theta$ across it, and $N = mg\cos\theta$.
+
+</Summary>

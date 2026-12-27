@@ -30,6 +30,7 @@ describe("every simulation has a clock in its lessons' notation", () => {
     "vibrating-string": { symbol: "t", unit: "s" },
     projectile: { symbol: "t", unit: "s" },
     "accelerated-motion": { symbol: "t", unit: "s" },
+    "newton-block": { symbol: "t", unit: "s" },
   };
 
   it("covers the whole catalogue", () => {

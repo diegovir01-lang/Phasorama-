@@ -217,6 +217,8 @@ unit (its star's mass, its starts and their velocities, and the orbits its lesso
 after a simulation with the same ones, and the motions its lessons describe in words) and `string-lessons.test.ts`
 for the string (its T, μ, c, γ, start shape, x₀ or n and height, and the bars and points its lessons say stay still),
 `projectile-lessons.test.ts` for the thrown ball (its v₀, θ, h₀, g, air and vₜ, and the landings, tops, best
-angles and energy its lessons state in words) and `uniform-acceleration-lessons.test.ts` for motion along a line (A's
+angles and energy its lessons state in words), `uniform-acceleration-lessons.test.ts` for motion along a line (A's
 x₀, v₀, a and reaction time, the rule at rest, B and t_max, and the gaps, stops, turns, meetings and falls its lessons
-state in words).
+state in words) and `newtons-laws-lessons.test.ts` for the block (its m, v₀, floor or slope, friction, push and
+t_max, and the velocities kept, the friction that holds or vanishes, the stops and the turns its lessons state in
+words).

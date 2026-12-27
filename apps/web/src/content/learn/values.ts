@@ -48,6 +48,7 @@ import {
   sirPeak,
   type SirParams,
 } from "@phasorama/sims";
+import { newtonBlock, type BlockParams } from "@phasorama/sims";
 import type { RunConfig } from "@phasorama/sim-core";
 import { linearMaps, mapsApply, mapsEllipseArea, mapsMeasureVector, type MapParams } from "@phasorama/sims";
 import { LYAPUNOV_N } from "@phasorama/sims/logistic-map";
@@ -2970,6 +2971,175 @@ function motionValues(decimal: "." | ","): UnitValues {
   return values;
 }
 
+/** A run of the newton-block laboratory: a preset, with parameters changed as an experiment asks. */
+export function blockRun(preset: string, params: Partial<BlockParams> = {}) {
+  const p = newtonBlock.presets[preset]!;
+  const config = parseRunConfig(newtonBlock, {
+    simId: newtonBlock.id,
+    simVersion: newtonBlock.version,
+    seed: 0,
+    ...p,
+    params: { ...newtonBlock.defaults, ...p.params, ...params },
+  });
+  return newtonBlock.simulate(config);
+}
+
+/**
+ * The Newton's laws unit's numbers, from the module the laboratory runs: each preset's state at the times the lessons
+ * read, its forces (the weight, the normal force, the friction, the net force), where the block stops or turns back,
+ * the laboratory's variations, and the checks' answers. Forces print with one decimal, accelerations with two.
+ */
+const blockCache = new Map<string, UnitValues>();
+function blockValues(decimal: "." | ","): UnitValues {
+  const cached = blockCache.get(decimal);
+  if (cached) return cached;
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const g = 9.81;
+  const deg = (x: number) => (x * Math.PI) / 180;
+  type BRun = ReturnType<typeof blockRun>;
+  /** The state [t, x, v, a, F, f] at time t, read from the frame there (frames are 0.02 s apart). */
+  const at = (run: BRun, t: number) => {
+    const k = Math.min(run.frameCount - 1, Math.round(t / 0.02));
+    return Array.from(run.timeline[0]!.subarray(k * run.dim, (k + 1) * run.dim));
+  };
+  const end = (run: BRun) => at(run, Infinity);
+
+  const push = blockRun("push");
+  const coast = blockRun("coast");
+  const nudge = blockRun("nudge");
+  const rough = blockRun("rough");
+  const hold = blockRun("hold");
+  const slide = blockRun("slide");
+  const release = blockRun("release");
+  const perch = blockRun("perch");
+  const slope = blockRun("slope");
+  const upslope = blockRun("upslope");
+  const heavy = blockRun("push", { m: 4 });
+  const longer = blockRun("nudge", { push: 2 });
+  const harder = blockRun("hold", { F: 20 });
+  const halfFriction = blockRun("rough", { muK: 0.075 });
+  const heavySlope = blockRun("slope", { m: 10 });
+  const steep = blockRun("perch", { theta: 30 });
+  const almost = blockRun("perch", { theta: 25 });
+
+  const numbers: Record<string, number> = {
+    // Lesson 1: the first law.
+    coastV: end(coast)[2]!,
+    coastX: end(coast)[1]!,
+    nudgeA: nudge.scene.pieces[0]!.a,
+    nudgeV: at(nudge, 1)[2]!,
+    nudgeV3: at(nudge, 3)[2]!,
+    nudgeX: end(nudge)[1]!,
+    roughStopTime: rough.scene.stops[0]!.time,
+    roughStopX: rough.scene.stops[0]!.x,
+    roughFriction: -rough.scene.pieces[0]!.friction,
+    // Lesson 2: the second law.
+    pushA: push.scene.pieces[0]!.a,
+    pushV: end(push)[2]!,
+    pushX: end(push)[1]!,
+    heavyA: heavy.scene.pieces[0]!.a,
+    secondCheck: 3000 / 1200,
+    secondCheckInverse: 1200 / 3000,
+    slideWeight: slide.scene.weight,
+    slideFriction: -slide.scene.pieces[0]!.friction,
+    slideNet: 5 * slide.scene.pieces[0]!.a,
+    slideA: slide.scene.pieces[0]!.a,
+    slideV: end(slide)[2]!,
+    netExample: (20 - 8) / 3,
+    netCheck: (30 - 6) / 4,
+    netCheckNoFriction: 30 / 4,
+    netCheckAdd: (30 + 6) / 4,
+    impulseCheck: (6 * 2) / 3,
+    impulseCheckAccel: 6 / 3,
+    impulseCheckNoMass: 6 * 2,
+    // Lesson 3: the third law and the normal force.
+    holdWeight: hold.scene.weight,
+    holdNormal: hold.scene.normal,
+    perchWeight: perch.scene.weight,
+    perchNormal: perch.scene.normal,
+    perchAlong: perch.scene.along,
+    perchFriction: end(perch)[5]!,
+    normalCheck: 8 * g * Math.cos(deg(30)),
+    normalCheckWeight: 8 * g,
+    normalCheckSin: 8 * g * Math.sin(deg(30)),
+    // Lesson 4: friction.
+    holdMax: hold.scene.holdMax,
+    holdFriction: -end(hold)[5]!,
+    slideMax: slide.scene.holdMax,
+    roughDecel: -rough.scene.pieces[0]!.a,
+    releaseV: at(release, 2)[2]!,
+    releaseDecel: -release.scene.pieces[1]!.a,
+    releaseStopTime: release.scene.stops[0]!.time,
+    releaseStopX: release.scene.stops[0]!.x,
+    staticCheck: 45,
+    staticCheckMax: 0.5 * 10 * g,
+    staticCheckKinetic: 0.4 * 10 * g,
+    stopCheck: (6 * 6) / (2 * 0.1 * g),
+    stopCheckNoTwo: (6 * 6) / (0.1 * g),
+    stopCheckNoG: (6 * 6) / (2 * 0.1),
+    reposeAngle: (Math.atan(0.5) * 180) / Math.PI,
+    slopeA: -slope.scene.pieces[0]!.a,
+    slopeAlong: slope.scene.along,
+    slopeFriction: slope.scene.pieces[0]!.friction,
+    slopeX: -end(slope)[1]!,
+    upslopeDecel: -upslope.scene.pieces[0]!.a,
+    upslopeTurnTime: upslope.scene.turns[0]!.time,
+    upslopeTurnX: upslope.scene.turns[0]!.x,
+    angleCheck: (Math.atan(0.7) * 180) / Math.PI,
+    angleCheckSin: (Math.asin(0.7) * 180) / Math.PI,
+    angleCheckCos: (Math.acos(0.7) * 180) / Math.PI,
+    // Lesson 5: the laboratory.
+    labHeavyA: heavy.scene.pieces[0]!.a,
+    labHeavyV: end(heavy)[2]!,
+    labHeavyX: end(heavy)[1]!,
+    labMassSame: end(push)[1]!,
+    labMassQuarter: end(push)[1]! / 4,
+    labLongerV: at(longer, 2)[2]!,
+    labLongerX: end(longer)[1]!,
+    labLongerSquare: 4 * at(nudge, 1)[2]!,
+    labLongerSame: at(nudge, 1)[2]!,
+    labHarderNet: 5 * harder.scene.pieces[0]!.a,
+    labHarderA: harder.scene.pieces[0]!.a,
+    labHarderV: end(harder)[2]!,
+    labHalfTime: halfFriction.scene.stops[0]!.time,
+    labHalfX: halfFriction.scene.stops[0]!.x,
+    labHalfRoot: rough.scene.stops[0]!.x * Math.SQRT2,
+    labHalfFour: 4 * rough.scene.stops[0]!.x,
+    labHeavySlopeA: -heavySlope.scene.pieces[0]!.a,
+    labHeavySlopeWeight: heavySlope.scene.weight,
+    labSteepA: -steep.scene.pieces[0]!.a,
+    labSteepX: -end(steep)[1]!,
+    labAlmostFriction: end(almost)[5]!,
+    labAlmostMax: almost.scene.holdMax,
+    // Lesson 6: the final assessment.
+    finalNet: (600 - 200) / 80,
+    finalNetNoFriction: 600 / 80,
+    finalNetAdd: (600 + 200) / 80,
+    finalNormal: 12 * g * Math.cos(deg(25)),
+    finalNormalWeight: 12 * g,
+    finalNormalSin: 12 * g * Math.sin(deg(25)),
+    finalStatic: 50,
+    finalStaticMax: 0.4 * 20 * g,
+    finalStaticKinetic: 0.3 * 20 * g,
+    finalStop: (20 * 20) / (2 * 0.7 * g),
+    finalStopNoTwo: (20 * 20) / (0.7 * g),
+    finalStopLinear: 20 / (2 * 0.7 * g),
+  };
+  // Forces with one decimal, accelerations, times and distances with two; whole numbers where the setup makes them whole.
+  const WHOLE = new Set(["coastV", "coastX", "nudgeA", "nudgeV", "nudgeV3", "nudgeX", "pushA", "pushV", "pushX", "netExample", "netCheck", "netCheckAdd", "labMassSame", "labMassQuarter", "labLongerSquare", "labLongerSame", "impulseCheck", "impulseCheckAccel", "impulseCheckNoMass", "staticCheck", "finalStatic", "labHeavyX", "labHeavyV", "labLongerV", "labLongerX", "holdFriction", "stopCheckNoG", "finalNet", "finalNetAdd"]);
+  const ONE = new Set([
+    "roughFriction", "heavyA", "secondCheck", "secondCheckInverse", "slideWeight", "slideFriction", "slideNet", "holdWeight", "holdNormal", "perchWeight", "perchNormal", "perchAlong", "perchFriction",
+    "normalCheck", "normalCheckWeight", "normalCheckSin", "holdMax", "slideMax", "finalNetNoFriction", "netCheckNoFriction", "staticCheckMax", "staticCheckKinetic", "reposeAngle", "slopeAlong", "slopeFriction",
+    "angleCheck", "angleCheckSin", "angleCheckCos", "labHeavyA", "labHarderNet", "labHeavySlopeWeight", "labAlmostFriction", "labAlmostMax",
+    "finalNormal", "finalNormalWeight", "finalNormalSin", "finalStaticMax", "finalStaticKinetic",
+  ]);
+  const digits = (name: string) => (WHOLE.has(name) ? 0 : ONE.has(name) ? 1 : 2);
+  const text = Object.fromEntries(Object.entries(numbers).map(([name, x]) => [name, (x < -1e-12 ? "−" : "") + f(Math.abs(x), digits(name))]));
+  const values = { text, numbers };
+  blockCache.set(decimal, values);
+  return values;
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -2989,4 +3159,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "waves-on-a-string": stringValues,
   "projectile-motion": projectileValues,
   "uniform-acceleration": motionValues,
+  "newtons-laws": blockValues,
 };

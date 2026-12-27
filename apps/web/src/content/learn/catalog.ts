@@ -54,7 +54,7 @@ export const CATALOG: readonly DisciplineDef[] = [
             title: { en: "Dynamics", es: "Dinámica" },
             summary: { en: "Why things move as they do: forces and Newton's laws.", es: "Por qué las cosas se mueven como se mueven: fuerzas y leyes de Newton." },
             units: [
-              { id: "newtons-laws", title: { en: "Newton's laws", es: "Leyes de Newton" }, status: "planned" },
+              { unit: "newtons-laws" },
               { id: "free-body-diagrams", title: { en: "Forces and free-body diagrams", es: "Fuerzas y diagramas de cuerpo libre" }, status: "planned" },
               { id: "newton-applications", title: { en: "Applying Newton's laws", es: "Aplicaciones de las leyes de Newton" }, status: "planned" },
             ],

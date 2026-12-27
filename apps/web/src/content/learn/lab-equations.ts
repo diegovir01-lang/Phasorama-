@@ -67,6 +67,20 @@ export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
     },
     initial: {},
   },
+  "newton-block": {
+    tex: String.raw`\begin{gathered} \p{m}\,a = F - \p{m}\,g \sin\p{\theta} + f \\ F = \p{F} \ \ (t < \p{T}), \qquad F = 0 \ \ (t \ge \p{T}) \\ N = \p{m}\,g \cos\p{\theta}, \qquad g = 9.81\ \mathrm{m/s^2} \\ v \ne 0\!: \ \ f = -\p{\mu_k}\,N \operatorname{sgn} v \\ v = 0\!: \ \ |f| \le \p{\mu_s}\,N \\[4pt] v(0) = \p{v_0}, \qquad 0 \le t \le \p{t_{\max}} \end{gathered}`,
+    params: {
+      m: "m",
+      F: "F",
+      push: "T",
+      theta: String.raw`\theta`,
+      muS: String.raw`\mu_s`,
+      muK: String.raw`\mu_k`,
+      v0: "v_0",
+      duration: String.raw`t_{\max}`,
+    },
+    initial: {},
+  },
   "double-well": {
     tex: String.raw`\begin{gathered} \dot x = y \\ \dot y = x - x^3 - \p{\gamma}\, y + \p{F} \\ (x(0),\ y(0)) = (\p{x_0},\ \p{y_0}) \end{gathered}`,
     params: { gamma: String.raw`\gamma`, force: "F" },

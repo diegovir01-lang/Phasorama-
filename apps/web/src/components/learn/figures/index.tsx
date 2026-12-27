@@ -11,6 +11,7 @@ import { ORBIT_FIGURES } from "./orbit";
 import { PENDULUM_FIGURES } from "./pendulum";
 import { PROJECTILE_FIGURES } from "./projectile";
 import { MOTION_FIGURES } from "./motion";
+import { NEWTON_FIGURES } from "./newton";
 import { RESONANCE_FIGURES } from "./resonance";
 import { RIEMANN_FIGURES } from "./riemann";
 import { SIR_FIGURES } from "./sir";
@@ -44,6 +45,7 @@ export const FIGURES: Record<(typeof FIGURE_IDS)[number], (props: FigureProps) =
   ...STRING_FIGURES,
   ...PROJECTILE_FIGURES,
   ...MOTION_FIGURES,
+  ...NEWTON_FIGURES,
 };
 
 /**

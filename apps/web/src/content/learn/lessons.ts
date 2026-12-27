@@ -438,4 +438,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/uniform-acceleration/06-synthesis.es.mdx"),
     },
   },
+  "newtons-laws": {
+    "first-law": {
+      en: () => import("../../../../../content/learn/newtons-laws/01-first-law.en.mdx"),
+      es: () => import("../../../../../content/learn/newtons-laws/01-first-law.es.mdx"),
+    },
+    "second-law": {
+      en: () => import("../../../../../content/learn/newtons-laws/02-second-law.en.mdx"),
+      es: () => import("../../../../../content/learn/newtons-laws/02-second-law.es.mdx"),
+    },
+    "third-law": {
+      en: () => import("../../../../../content/learn/newtons-laws/03-third-law.en.mdx"),
+      es: () => import("../../../../../content/learn/newtons-laws/03-third-law.es.mdx"),
+    },
+    friction: {
+      en: () => import("../../../../../content/learn/newtons-laws/04-friction.en.mdx"),
+      es: () => import("../../../../../content/learn/newtons-laws/04-friction.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/newtons-laws/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/newtons-laws/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/newtons-laws/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/newtons-laws/06-synthesis.es.mdx"),
+    },
+  },
 };

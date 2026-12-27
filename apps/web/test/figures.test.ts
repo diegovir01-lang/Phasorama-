@@ -7,6 +7,7 @@ import { response as drivenResponse } from "@phasorama/sims/driven-oscillator";
 import { describe, expect, it } from "vitest";
 import { ANGLES as PROJ_ANGLES, BASIC as PROJ_BASIC, CLIFF as PROJ_CLIFF, flight as projFlight, LIGHT as PROJ_LIGHT, LINEAR as PROJ_LINEAR, preset as projPreset, rangeCurve as projRangeCurve, RANGE_TERMINALS, stateAt as projStateAt, trace as projTrace } from "../src/components/learn/figures/projectile-data";
 import { FIGURE_IDS } from "../src/components/learn/figure-ids";
+import { acceleration as nlAcceleration, COAST as NL_COAST, forces as nlForces, frictionFor, HOLD as NL_HOLD, NUDGE as NL_NUDGE, PERCH as NL_PERCH, ROUGH as NL_ROUGH, scene as nlScene, state as nlState } from "../src/components/learn/figures/newton-data";
 import { CHASE as AM_CHASE, curve as amCurve, MOVING as AM_MOVING, scene as amScene, START as AM_START, stateA as amStateA, stateB as amStateB, STOP_SPEEDS, stopping as amStopping, THROW as AM_THROW, MIRROR_OFFSETS } from "../src/components/learn/figures/motion-data";
 import { FIGURES } from "../src/components/learn/figures";
 import { COVER_UNITS, UnitCover } from "../src/components/learn/figures/covers";
@@ -1656,5 +1657,72 @@ describe("uniformly accelerated motion figures agree with the lessons' equations
     both("accel-throw", "H = 11.47 m at t = 1.53 s", "H = 11,47 m en t = 1,53 s");
     both("accel-throw", "ground at 3.06 s", "suelo a los 3,06 s");
     both("accel-throw", "down to −15 m/s", "hasta −15 m/s");
+  });
+});
+
+describe("Newton's laws figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES["newtons-laws"]!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["newtons-laws"]!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+  const both = (id: string, en: string, es: string) => {
+    expect(label(id, "en")).toContain(en);
+    expect(label(id, "es")).toContain(es);
+  };
+  const g = 9.81;
+
+  it("newton-inertia: no force keeps the velocity, a push of 8 N for 1 s leaves FT/m, friction stops the block at v₀/μₖg", () => {
+    for (const t of [0, 2, 4, 6]) expect(nlState(NL_COAST, t)[1]).toBe(3);
+    expect(nlState(NL_NUDGE, 1)[1]).toBeCloseTo((8 * 1) / 2, 12);
+    expect(nlState(NL_NUDGE, 5)[1]).toBeCloseTo(4, 12);
+    const stop = nlScene(NL_ROUGH).stops[0]!;
+    expect(stop.time).toBeCloseTo(3 / (0.15 * g), 12);
+    expect(stop.time).toBeCloseTo(n.roughStopTime!, 12);
+    both("newton-inertia", "keeps its 3 m/s", "conserva sus 3 m/s");
+    both("newton-inertia", "rises to 4 m/s at 1 s", "sube hasta 4 m/s en 1 s");
+    both("newton-inertia", "zero at 2.04 s", "cero a los 2,04 s");
+  });
+
+  it("newton-mass: a = ΣF/m for every mass", () => {
+    for (const m of [1, 2, 4]) for (const F of [2, 10, 12]) expect(nlAcceleration(m, F)).toBeCloseTo(F / m, 12);
+    expect(nlAcceleration(2, 10)).toBe(n.pushA);
+    both("newton-mass", "10 m/s² for 1 kg, 5 m/s² for 2 kg, 2.5 m/s² for 4 kg", "10 m/s² para 1 kg, 5 m/s² para 2 kg, 2,5 m/s² para 4 kg");
+  });
+
+  it("newton-pairs: on a level floor the normal force equals the weight of the 5 kg block", () => {
+    const f = nlForces(NL_HOLD);
+    expect(f.normal).toBe(f.weight);
+    expect(f.weight).toBeCloseTo(5 * g, 12);
+    expect(f.weight).toBeCloseTo(n.holdNormal!, 12);
+    both("newton-pairs", "49.1 N each", "de 49,1 N cada una");
+  });
+
+  it("newton-slope: N balances mg cos θ and static friction balances mg sin θ on the 20° slope", () => {
+    const f = nlForces(NL_PERCH);
+    const th = (20 * Math.PI) / 180;
+    expect(f.along).toBeCloseTo(2 * g * Math.sin(th), 12);
+    expect(f.normal).toBeCloseTo(2 * g * Math.cos(th), 12);
+    const first = nlScene(NL_PERCH).pieces[0]!;
+    expect(first.motion).toBe(0);
+    expect(first.friction).toBeCloseTo(f.along, 12);
+    expect(f.along).toBeCloseTo(n.perchAlong!, 12);
+    both("newton-slope", "mg = 19.6 N", "mg = 19,6 N");
+    both("newton-slope", "mg sin θ = 6.7 N down the slope and mg cos θ = 18.4 N", "mg sen θ = 6,7 N pendiente abajo y mg cos θ = 18,4 N");
+    both("newton-slope", "f = 6.7 N up the slope", "f = 6,7 N pendiente arriba");
+  });
+
+  it("newton-friction: static friction matches the push up to μₛN, then kinetic friction stays at μₖN", () => {
+    const max = 0.4 * 5 * g;
+    for (const F of [0, 5, 15, 19.6]) expect(frictionFor(F)).toEqual({ friction: F, slides: false });
+    expect(frictionFor(max).slides).toBe(false);
+    for (const F of [max + 1e-9, 20, 25, 30]) {
+      expect(frictionFor(F).slides).toBe(true);
+      expect(frictionFor(F).friction).toBeCloseTo(0.3 * 5 * g, 12);
+    }
+    expect(nlScene(NL_HOLD).holdMax).toBeCloseTo(n.holdMax!, 12);
+    both("newton-friction", "μₛN = 19.6 N", "μₛN = 19,6 N");
+    both("newton-friction", "μₖN = 14.7 N", "μₖN = 14,7 N");
+    both("newton-friction", "a push of 15 N", "un empujón de 15 N");
   });
 });

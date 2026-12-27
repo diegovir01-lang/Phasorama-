@@ -1,0 +1,85 @@
+{/* Newton's laws, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Force, mass and acceleration">
+
+The first law says what happens with no net force. The second says what a net force does: it changes the velocity, at a rate that grows with the force and shrinks with the mass. Push a shopping cart twice as hard and it gains speed twice as fast; load it with twice the mass and the same push gains speed half as fast.
+
+<Definition term="Newton's second law">
+
+A net force $\Sigma F$ on a body of mass $m$ gives it the acceleration $a = \Sigma F / m$, in the direction of the net force:
+
+$$
+\Sigma F = m\, a
+$$
+
+The **mass** $m$, in kilograms, measures the body's inertia: how hard it is to change its velocity. One **newton** is the net force that gives 1 kg an acceleration of 1 m/s², so 1 N = 1 kg·m/s².
+
+</Definition>
+
+With zero net force, $a = 0$ and the velocity stays as it is: the first law is the second with $\Sigma F = 0$. A constant net force gives a constant acceleration, and then the formulas of uniformly accelerated motion, $v = v_0 + a t$ and $x = x_0 + v_0 t + \tfrac12 a t^2$, tell where the body is and how fast it moves.
+
+<KnowledgeCheck id="newton-second-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Pushing on ice">
+
+<Simulation preset="push" />
+
+In <Preset name="push" />, a block of $m = 2$ kg starts with $v_0 = 0$ m/s on a level floor without friction, pushed with $F = 10$ N throughout, for $t_{\max} = 4$ s. The weight and the push of the floor cancel, so the net force is the push alone, 10 N, and the acceleration is $10 / 2 =$ <Value of="pushA" /> m/s². The velocity graph is a straight line: after 4 s the block moves at <Value of="pushV" /> m/s, and it has covered $\tfrac12 \times 5 \times 4^2 =$ <Value of="pushX" /> m.
+
+<Figure id="newton-mass" caption="The acceleration that a net force gives a mass of 1, 2 and 4 kg. Each is a straight line through zero whose slope is 1/m: 10 N gives 1 kg 10 m/s², 2 kg 5 m/s² and 4 kg 2.5 m/s²." />
+
+The same 10 N on a block of 4 kg gives it <Value of="heavyA" /> m/s²: twice the mass, half the acceleration. The laboratory lets you try it.
+
+<KnowledgeCheck id="newton-mass-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Several forces at once">
+
+Usually more than one force acts along the line of motion, and it is their sum that accelerates the body. A hand pushes a crate forward while the floor's friction pulls it back: only the difference speeds it up.
+
+<Simulation preset="slide" />
+
+In <Preset name="slide" />, a block of $m = 5$ kg starts with $v_0 = 0$ m/s on a level floor with $\mu_s = 0.4$ and $\mu_k = 0.3$, pushed with $F = 25$ N throughout, for $t_{\max} = 4$ s. The friction pulls back with <Value of="slideFriction" /> N, so the net force is $25 - 14.7 =$ <Value of="slideNet" /> N, as the blue bar reads, and the acceleration is <Value of="slideA" /> m/s². After 4 s the block moves at <Value of="slideV" /> m/s.
+
+<WorkedExample title="A crate pushed against friction">
+
+A crate of 3 kg is pushed with 20 N while friction pulls it back with 8 N.
+
+1. Take the direction of the push as positive: $\Sigma F = 20 - 8 = 12$ N.
+2. $a = \Sigma F / m = 12 / 3 =$ <Value of="netExample" /> m/s², in the direction of the push.
+3. Without the friction it would be $20 / 3$ m/s²: the friction does not stop the crate, it takes a share of the push.
+
+</WorkedExample>
+
+<KnowledgeCheck id="newton-net-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The velocity a push leaves">
+
+A net force $F$ acting for a time $T$ on a body that starts from rest gives it the acceleration $F/m$ for that time, and so the velocity
+
+$$
+v = \frac{F}{m}\, T = \frac{F\,T}{m}
+$$
+
+when the force stops. After that, with no net force, the body keeps that velocity. The product $F T$ is the push's **impulse**: a small force for a long time gives as much velocity as a large force for a short time.
+
+In <Preset name="nudge" />, 8 N for 1 s on 2 kg leaves $8 \times 1 / 2 =$ <Value of="nudgeV" /> m/s, the speed the block keeps for the rest of the run.
+
+<KnowledgeCheck id="newton-impulse-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Second law: $\Sigma F = m a$. The acceleration points along the net force, grows in proportion to it and is inversely proportional to the mass.
+- The mass measures inertia. One newton gives 1 kg an acceleration of 1 m/s².
+- Only the net force accelerates: add the forces along the line with their signs first.
+- A constant net force gives a constant acceleration, and the formulas of uniformly accelerated motion apply.
+- A net force $F$ for a time $T$ leaves a body that started at rest with $v = F T / m$.
+
+</Summary>

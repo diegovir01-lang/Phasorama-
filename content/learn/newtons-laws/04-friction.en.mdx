@@ -1,0 +1,101 @@
+{/* Newton's laws, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Static friction: holding">
+
+Push gently on a heavy crate and it does not move. The floor pushes back along its surface with exactly as much force as you push, so the net force stays zero; push harder and the floor pushes back harder, up to a limit. Past the limit the crate breaks free.
+
+<Definition term="Static friction">
+
+On a body at rest, **static friction** $f_s$ is the force along the surface that keeps it at rest: as large as the other forces along the surface, and opposite to them. It can grow only up to a limit proportional to the normal force,
+
+$$
+|f_s| \le \mu_s\, N ,
+$$
+
+where the **coefficient of static friction** $\mu_s$ depends on the two surfaces: about 0.6 for rubber on dry concrete, 0.1 for steel on ice.
+
+</Definition>
+
+<Simulation preset="hold" />
+
+In <Preset name="hold" />, a block of $m = 5$ kg starts with $v_0 = 0$ m/s on a level floor with $\mu_s = 0.4$ and $\mu_k = 0.3$, pushed with $F = 15$ N throughout, for $t_{\max} = 4$ s. Static friction could hold up to $\mu_s N = 0.4 \times 49.05 =$ <Value of="holdMax" /> N, more than the push, so it holds: it pulls back with <Value of="holdFriction" /> N, just the push, and the bar of the net force stays at zero.
+
+<KnowledgeCheck id="newton-static-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Kinetic friction: sliding">
+
+Once the body slides, the friction no longer adjusts itself. It has a fixed size and points against the velocity.
+
+<Definition term="Kinetic friction">
+
+On a body that slides, **kinetic friction** points against its velocity and has the size
+
+$$
+f_k = \mu_k\, N ,
+$$
+
+where the **coefficient of kinetic friction** $\mu_k$ is usually smaller than $\mu_s$: it is harder to start a crate moving than to keep it moving.
+
+</Definition>
+
+<Figure id="newton-friction" caption="The friction on the 5 kg block against the push, with μₛ = 0.4 and μₖ = 0.3. Up to 19.6 N static friction matches the push and the block stays at rest; beyond, the block slides and kinetic friction stays at 14.7 N, whatever the push. The dots are the pushes of 15 N, held, and 25 N, sliding." />
+
+In <Preset name="slide" />, the same block is pushed with 25 N, more than the <Value of="slideMax" /> N static friction can hold, and it slides; the friction drops to $0.3 \times 49.05 =$ <Value of="slideFriction" /> N, and the block accelerates at <Value of="slideA" /> m/s².
+
+<Simulation preset="release" />
+
+In <Preset name="release" />, a block of $m = 5$ kg starts with $v_0 = 0$ m/s on a level floor with $\mu_s = 0.4$ and $\mu_k = 0.3$, pushed with $F = 25$ N for the first $T = 2$ s, for $t_{\max} = 5$ s. When the push stops the block moves at <Value of="releaseV" /> m/s. Kinetic friction is then the only force along the floor, and it slows the block at $\mu_k g =$ <Value of="releaseDecel" /> m/s² until it stops, at <Value of="releaseStopTime" /> s and <Value of="releaseStopX" /> m from the start. At rest, the friction drops to zero: nothing is pushing.
+
+</ConceptSection>
+
+<ConceptSection title="Sliding to a stop">
+
+A body sliding on a level floor with no push feels only kinetic friction along the floor, $\mu_k N = \mu_k m g$, so the second law gives its acceleration:
+
+$$
+a = -\frac{\mu_k\, m g}{m} = -\mu_k\, g ,
+$$
+
+whatever its mass: a heavier body is pressed harder into the floor, so its friction is larger in the same proportion as its inertia. Starting at $v_0$, it stops after $v_0 / (\mu_k g)$, over the braking distance of uniformly accelerated motion:
+
+$$
+d = \frac{v_0^2}{2\,\mu_k\, g}
+$$
+
+In <Preset name="rough" />, $\mu_k = 0.15$ and $v_0 = 3$ m/s: $a = -$<Value of="roughDecel" /> m/s², and the block stops after <Value of="roughStopTime" /> s and <Value of="roughStopX" /> m. Change its mass in the laboratory and the stop does not move.
+
+<KnowledgeCheck id="newton-stopping-check" />
+
+</ConceptSection>
+
+<ConceptSection title="When a block slides down a slope">
+
+On a slope, the weight's part along it, $mg\sin\theta$, pulls the block down, and the most static friction can hold is $\mu_s N = \mu_s\, mg\cos\theta$. The block stays put while $mg\sin\theta \le \mu_s\, mg\cos\theta$, that is, while
+
+$$
+\tan\theta \le \mu_s .
+$$
+
+The mass cancels again. With $\mu_s = 0.5$ the block holds up to $\theta =$ <Value of="reposeAngle" />°, the angle whose tangent is 0.5. On a steeper slope it slides, and kinetic friction, $\mu_k\, mg\cos\theta$ up the slope, leaves it the acceleration $g(\sin\theta - \mu_k\cos\theta)$ down the slope.
+
+<Simulation preset="slope" />
+
+In <Preset name="slope" />, a block of $m = 2$ kg starts with $v_0 = 0$ m/s on a slope of $\theta = 30^\circ$ with $\mu_s = 0.5$ and $\mu_k = 0.4$, with no push, for $t_{\max} = 4$ s. Since $\tan 30^\circ = 0.58$ is more than 0.5, it slides: the weight's part along the slope, <Value of="slopeAlong" /> N, beats the kinetic friction, <Value of="slopeFriction" /> N, and the block speeds up at <Value of="slopeA" /> m/s² down the slope, <Value of="slopeX" /> m in 4 s.
+
+In <Preset name="upslope" />, the block is sent up the same slope at 6 m/s. On the way up both the weight's part and the friction point down the slope, and it slows at $g(\sin\theta + \mu_k\cos\theta) =$ <Value of="upslopeDecel" /> m/s². It stops after <Value of="upslopeTurnTime" /> s, <Value of="upslopeTurnX" /> m up; static friction cannot hold it there, so it slides back down, now more slowly.
+
+<KnowledgeCheck id="newton-angle-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Static friction holds a body at rest with whatever force it takes, up to $\mu_s N$.
+- Kinetic friction on a sliding body points against its velocity and has the size $\mu_k N$, usually less than $\mu_s N$.
+- Sliding on a level floor with no push, a body slows at $\mu_k g$ and stops in $v_0^2/(2\mu_k g)$, whatever its mass.
+- On a slope a block stays at rest while $\tan\theta \le \mu_s$; sliding, it accelerates at $g(\sin\theta - \mu_k\cos\theta)$ down the slope.
+- Sent up a slope, it slows at $g(\sin\theta + \mu_k\cos\theta)$: friction and weight both point down.
+
+</Summary>

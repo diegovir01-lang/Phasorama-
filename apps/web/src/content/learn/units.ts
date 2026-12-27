@@ -1601,6 +1601,101 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["projectile-motion", "newtons-laws", "riemann-sums"],
   },
+  {
+    id: "newtons-laws",
+    slug: { en: "newtons-laws", es: "leyes-de-newton" },
+    title: { en: "Newton's laws", es: "Leyes de Newton" },
+    summary: {
+      en: "Why velocities change: inertia, ΣF = ma, forces in pairs, the normal force, static and kinetic friction, and a block on a slope.",
+      es: "Por qué cambian las velocidades: la inercia, ΣF = ma, las fuerzas en pares, la fuerza normal, el rozamiento estático y el cinético, y un bloque en una pendiente.",
+    },
+    intro: {
+      en: "A box pushed across a floor stops when you stop pushing, and for two thousand years that seemed to prove that motion needs a force. Newton's three laws say otherwise: a force changes a velocity, it does not keep it up. With no net force a body keeps its velocity; a net force ΣF gives a mass m the acceleration a = ΣF/m; and every force comes with a partner, equal and opposite, on the other body. The box stops because the floor pulls back on it: friction, which holds a resting body with whatever force it takes, up to a limit, and slows a sliding one with a fixed force. A simulation draws a block on a floor or a slope with the forces on it as arrows, their sum along the surface, and its velocity, so each law can be put to the test.",
+      es: "Una caja empujada sobre el piso se detiene cuando dejas de empujarla, y durante dos mil años eso pareció probar que el movimiento necesita una fuerza. Las tres leyes de Newton dicen otra cosa: una fuerza cambia una velocidad, no la mantiene. Sin fuerza neta un cuerpo conserva su velocidad; una fuerza neta ΣF da a una masa m la aceleración a = ΣF/m; y toda fuerza viene con una pareja, igual y opuesta, sobre el otro cuerpo. La caja se detiene porque el piso tira de ella hacia atrás: el rozamiento, que sujeta a un cuerpo en reposo con la fuerza que haga falta, hasta un límite, y frena a uno que desliza con una fuerza fija. Una simulación dibuja un bloque sobre un piso o una pendiente con las fuerzas sobre él como flechas, su suma a lo largo de la superficie y su velocidad, para poner a prueba cada ley.",
+    },
+    access: "pro",
+    sim: { id: "newton-block", preset: "push", presets: ["push", "coast", "nudge", "rough", "hold", "slide", "release", "perch", "slope", "upslope"] },
+    applications: [
+      {
+        en: "Road safety: on a level road a skidding car stops in v₀²/(2μₖ g) whatever its mass, which is why wet or icy roads, with a smaller μₖ, need much longer stopping distances, and why anti-lock brakes keep the tires rolling, where static friction grips harder.",
+        es: "La seguridad vial: en un camino horizontal un auto que derrapa se detiene en v₀²/(2μₖ g) sea cual sea su masa; por eso los caminos mojados o helados, con un μₖ menor, necesitan distancias de frenado mucho más largas, y por eso los frenos antibloqueo mantienen las llantas rodando, donde el rozamiento estático agarra más.",
+      },
+      {
+        en: "Slopes and ramps: a load stays put on a ramp while tan θ ≤ μₛ, the rule behind the steepest a road, a roof or a pile of sand can be, and loading ramps are built just below that angle.",
+        es: "Las pendientes y las rampas: una carga se queda quieta en una rampa mientras tan θ ≤ μₛ, la regla detrás de lo más empinado que pueden ser un camino, un techo o un montón de arena, y las rampas de carga se construyen justo por debajo de ese ángulo.",
+      },
+      {
+        en: "Propulsion: rockets push gas backward and the gas pushes them forward, a swimmer pushes water back, and a car's tires push the road back while static friction pushes the car ahead: the third law is how anything starts to move.",
+        es: "La propulsión: los cohetes empujan gas hacia atrás y el gas los empuja hacia adelante, una nadadora empuja el agua hacia atrás, y las llantas de un auto empujan el camino hacia atrás mientras el rozamiento estático empuja al auto hacia adelante: la tercera ley es como cualquier cosa empieza a moverse.",
+      },
+    ],
+    objectives: [
+      { en: "State the first law and use it to explain why a moving body stops only when a force acts on it.", es: "Enunciar la primera ley y usarla para explicar por qué un cuerpo en movimiento se detiene solo cuando una fuerza actúa sobre él." },
+      { en: "Add the forces along a line into a net force and use ΣF = ma to find accelerations, velocities and positions.", es: "Sumar las fuerzas a lo largo de una recta en una fuerza neta y usar ΣF = ma para hallar aceleraciones, velocidades y posiciones." },
+      { en: "Identify third-law pairs, and tell them apart from forces that balance on one body, such as the weight and the normal force.", es: "Identificar los pares de la tercera ley y distinguirlos de las fuerzas que se equilibran sobre un cuerpo, como el peso y la fuerza normal." },
+      { en: "Use static friction, up to μₛ N, and kinetic friction, μₖ N, to decide whether a body moves and how it slows down.", es: "Usar el rozamiento estático, hasta μₛ N, y el cinético, μₖ N, para decidir si un cuerpo se mueve y cómo frena." },
+      { en: "Split the weight on a slope into mg sin θ and mg cos θ, and find when a block slides and how fast it accelerates.", es: "Descomponer el peso en una pendiente en mg sen θ y mg cos θ, y hallar cuándo desliza un bloque y con qué aceleración." },
+    ],
+    prerequisites: {
+      units: ["uniform-acceleration"],
+      concepts: [
+        { en: "Motion with constant acceleration: v = v₀ + at and x = x₀ + v₀t + ½at².", es: "El movimiento con aceleración constante: v = v₀ + at y x = x₀ + v₀t + ½at²." },
+        { en: "Sines, cosines and tangents of an angle, for lessons 3 and 4.", es: "El seno, el coseno y la tangente de un ángulo, para las lecciones 3 y 4." },
+      ],
+    },
+    lessons: [
+      {
+        id: "first-law",
+        slug: { en: "the-first-law-inertia", es: "la-primera-ley-la-inercia" },
+        title: { en: "The first law: inertia", es: "La primera ley: la inercia" },
+        summary: { en: "Forces and the net force, a block that keeps sliding, a push and then nothing, and why things stop.", es: "Las fuerzas y la fuerza neta, un bloque que sigue deslizándose, un empujón y luego nada, y por qué las cosas se detienen." },
+        kind: "concepts",
+        minutes: 20,
+        preview: true,
+      },
+      {
+        id: "second-law",
+        slug: { en: "the-second-law-f-equals-ma", es: "la-segunda-ley-f-igual-a-ma" },
+        title: { en: "The second law: ΣF = ma", es: "La segunda ley: ΣF = ma" },
+        summary: { en: "Acceleration in proportion to the net force and against the mass, the newton, several forces at once, and the velocity a push leaves.", es: "La aceleración en proporción a la fuerza neta y en contra de la masa, el newton, varias fuerzas a la vez y la velocidad que deja un empujón." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "third-law",
+        slug: { en: "the-third-law-and-the-normal-force", es: "la-tercera-ley-y-la-fuerza-normal" },
+        title: { en: "The third law and the normal force", es: "La tercera ley y la fuerza normal" },
+        summary: { en: "Forces in pairs on different bodies, the weight and the normal force, and the weight's two parts on a slope.", es: "Las fuerzas en pares sobre cuerpos distintos, el peso y la fuerza normal, y las dos partes del peso en una pendiente." },
+        kind: "concepts",
+        minutes: 20,
+      },
+      {
+        id: "friction",
+        slug: { en: "friction-holding-and-sliding", es: "el-rozamiento-sujetar-y-deslizar" },
+        title: { en: "Friction: holding and sliding", es: "El rozamiento: sujetar y deslizar" },
+        summary: { en: "Static friction up to μₛ N, kinetic friction μₖ N, sliding to a stop whatever the mass, and when a block slides down a slope.", es: "El rozamiento estático hasta μₛ N, el cinético μₖ N, deslizarse hasta detenerse sea cual sea la masa, y cuándo desliza un bloque por una pendiente." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: { en: "Six experiments: twice the mass, a longer push, just enough push, half the friction, a heavier block on the slope, and a steeper slope.", es: "Seis experimentos: el doble de masa, un empujón más largo, el empujón justo, la mitad del rozamiento, un bloque más pesado en la pendiente y una pendiente más empinada." },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["projectile-motion", "orbits-and-keplers-laws", "coupled-oscillators-and-normal-modes"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

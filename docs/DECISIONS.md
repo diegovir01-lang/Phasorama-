@@ -1378,6 +1378,65 @@ v(t), braking, catching up and free fall, the ideas every later unit of mechanic
 - *Kinematics* gains its second module; seventeen units in all.
 - Pro gains a unit; the free path is unchanged.
 
+## ADR-051 · A new unit: Newton's laws, with a block, a floor, a slope and friction (Pro, first lesson free) · accepted (your instruction) · 2026-12-27
+
+**Context.** After uniformly accelerated motion (ADR-050) the standing instruction is to keep building the modules marked
+"coming soon", in the style of the others. *Dynamics* listed *Newton's laws* as planned, and the kinematics units
+already pointed on to it. It is where dynamics starts: what a force is, why a body keeps moving, F = ma, forces in
+pairs, the normal force and friction, the ideas every later unit of mechanics takes for granted.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: the first law (force and net force, a body that keeps its velocity, a push that changes
+  it only while it acts, friction as the force that stops things); the second law (ΣF = ma, twice the mass and half the
+  acceleration, several forces at once with their signs, the velocity FT/m a push leaves); the third law and the normal
+  force (pairs on different bodies, the weight mg and the normal force N, why N = mg on a level floor is the first law
+  and not the third, the weight split into mg sin θ and mg cos θ on a slope); friction (static friction up to μₛN,
+  kinetic friction μₖN, sliding to a stop at μₖg whatever the mass, a block that holds on a slope while tan θ ≤ μₛ,
+  slides down at g(sin θ − μₖ cos θ) and is slowed going up at g(sin θ + μₖ cos θ)); the laboratory (six experiments,
+  each with a prediction before the explanation); and the synthesis. It points back to uniformly accelerated motion
+  and on to projectile motion, orbits and coupled oscillators.
+- **Its simulation** (`packages/sims/src/newton-block`, version 1.0.0) integrates nothing: the block's motion is a few
+  stretches of constant forces (`pieces`: a new one where the push stops and where the block comes to rest), each
+  evaluated exactly every 0.02 s (`exact`). The parameters are the mass m, the push F along the surface and how long it
+  lasts, T, the slope θ, μₛ, μₖ, the start velocity v₀ and t_max. At rest the block stays put while the push and the
+  weight's part along the slope, D = F − mg sin θ, are no more than μₛN (static friction is then −D); otherwise it
+  slides with kinetic friction against its velocity. Friction is written `0 - x` so that it is never −0. It draws three
+  panels: the block on its floor or slope, the view following it, with every force as an arrow to one scale (mg and N in
+  ink, F in orange, f in magenta, ΣF above the block in blue, and, on a slope, mg sin θ and mg cos θ dashed); the forces
+  along the surface as bars, with the friction marked static or kinetic; and v(t) with a = ΣF/m. Presets: `push`,
+  `coast`, `nudge`, `rough`, `hold`, `slide`, `release`, `perch`, `slope`, `upslope`. The readout (`NewtonBlockReadout`)
+  gives the time, the weight beside m × 9.81, N beside mg cos θ, the most static friction can hold beside |F − mg sin θ|,
+  whether the block starts, the net force as F − mg sin θ + f, the acceleration beside ΣF/m, the velocity and position
+  beside v₀ + at and v₀t + ½at² while the forces have held, and the stop or the turn beside v₀/(μₖg) and v₀²/(2μₖg).
+- **Its references** (`science/phasorama_science/newton_block.py`, `newton-block-structure.json`). SciPy's DOP853
+  integrates every preset and 60 random runs with an event where the velocity reaches zero and a boundary where the push
+  stops; SymPy derives inertia, the second law, the impulse, the mass cancelling, stopping and starting, the parts of
+  the weight, the angle of repose and the slides down and up. The TypeScript tests check the runs against DOP853 to
+  1e-9 (1e-8 over the grid), m·a = F − mg sin θ + f at every frame, the 19.6 N that holds and the 19.7 N that slides,
+  the 26° slope that holds and the 27° one that slides, and what the lessons state.
+- **Its figures** (`figures/newton.tsx`, numbers from `figures/newton-data.ts`, the module's own `pieces`, `exact`,
+  `forces` and `stretch`): blue, the net force and what it does; orange, the push; magenta, the friction; ink, the weight
+  and the normal force; gray, the parts of the weight and the guides. Five figures: three velocities against time (no
+  force, a push for 1 s, friction); a = ΣF/m for 1, 2 and 4 kg; the two third-law pairs of a block on a floor, exploded,
+  solid on the block and dashed on the floor and the Earth; a block at rest on a 20° slope with its weight split and the
+  forces that balance it; and the friction against the push, rising with it up to μₛN and dropping to μₖN. The cover is
+  a pushed block with its forces beside the velocity of a block pushed for 2 s and left to friction. Tests check each
+  against the lessons and the formulas.
+- **What a lesson describes, its simulation loads.** `newtons-laws-lessons.test.ts` checks that every simulation and
+  experiment names m, v₀, the floor or the slope, the friction, the push (none, throughout, or for the first T seconds)
+  and t_max, and that the descriptions in words hold: the velocity kept with no force, the friction that vanishes once
+  the block stops, N = mg on a level floor, static friction matching the push, the stop that does not move with the
+  mass, the block that turns back on the slope, and every experiment's comparison.
+- **Its laboratory equation** shows m a = F − m g sin θ + f, the push on for t < T, N = m g cos θ, kinetic friction
+  while sliding and |f| ≤ μₛN at rest, v(0) = v₀ and 0 ≤ t ≤ t_max, every control marked (ADR-039). The push time is
+  written T, the letter of the impulse FT/m. The clock reads t in seconds.
+
+**Consequences.**
+- *Dynamics* gains its first module; eighteen units in all.
+- Pro gains a unit; the free path is unchanged.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

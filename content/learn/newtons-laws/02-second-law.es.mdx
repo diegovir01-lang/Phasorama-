@@ -1,0 +1,85 @@
+{/* Leyes de Newton, lección 2 (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Fuerza, masa y aceleración">
+
+La primera ley dice qué pasa sin fuerza neta. La segunda dice qué hace una fuerza neta: cambia la velocidad, a un ritmo que crece con la fuerza y disminuye con la masa. Empuja un carrito del supermercado con el doble de fuerza y gana rapidez el doble de rápido; cárgalo con el doble de masa y el mismo empujón le hace ganar rapidez la mitad de rápido.
+
+<Definition term="Segunda ley de Newton">
+
+Una fuerza neta $\Sigma F$ sobre un cuerpo de masa $m$ le da la aceleración $a = \Sigma F / m$, en la dirección de la fuerza neta:
+
+$$
+\Sigma F = m\, a
+$$
+
+La **masa** $m$, en kilogramos, mide la inercia del cuerpo: qué tan difícil es cambiar su velocidad. Un **newton** es la fuerza neta que le da a 1 kg una aceleración de 1 m/s², así que 1 N = 1 kg·m/s².
+
+</Definition>
+
+Con fuerza neta cero, $a = 0$ y la velocidad se queda como está: la primera ley es la segunda con $\Sigma F = 0$. Una fuerza neta constante da una aceleración constante, y entonces las fórmulas del movimiento uniformemente acelerado, $v = v_0 + a t$ y $x = x_0 + v_0 t + \tfrac12 a t^2$, dicen dónde está el cuerpo y qué tan rápido se mueve.
+
+<KnowledgeCheck id="newton-second-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Empujar sobre hielo">
+
+<Simulation preset="push" />
+
+En <Preset name="push" />, un bloque de $m = 2$ kg parte con $v_0 = 0$ m/s sobre un piso horizontal sin rozamiento, empujado con $F = 10$ N todo el tiempo, durante $t_{\max} = 4$ s. El peso y el empuje del piso se anulan, así que la fuerza neta es solo el empujón, 10 N, y la aceleración es $10 / 2 =$ <Value of="pushA" /> m/s². La gráfica de la velocidad es una recta: después de 4 s el bloque se mueve a <Value of="pushV" /> m/s, y ha recorrido $\tfrac12 \times 5 \times 4^2 =$ <Value of="pushX" /> m.
+
+<Figure id="newton-mass" caption="La aceleración que una fuerza neta da a una masa de 1, 2 y 4 kg. Cada una es una recta que pasa por cero con pendiente 1/m: 10 N dan a 1 kg 10 m/s², a 2 kg 5 m/s² y a 4 kg 2,5 m/s²." />
+
+Los mismos 10 N sobre un bloque de 4 kg le dan <Value of="heavyA" /> m/s²: el doble de masa, la mitad de aceleración. El laboratorio te deja comprobarlo.
+
+<KnowledgeCheck id="newton-mass-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Varias fuerzas a la vez">
+
+Casi siempre actúa más de una fuerza a lo largo de la recta del movimiento, y lo que acelera al cuerpo es su suma. Una mano empuja una caja hacia adelante mientras el rozamiento del piso tira de ella hacia atrás: solo la diferencia la acelera.
+
+<Simulation preset="slide" />
+
+En <Preset name="slide" />, un bloque de $m = 5$ kg parte con $v_0 = 0$ m/s sobre un piso horizontal con $\mu_s = 0{,}4$ y $\mu_k = 0{,}3$, empujado con $F = 25$ N todo el tiempo, durante $t_{\max} = 4$ s. El rozamiento tira hacia atrás con <Value of="slideFriction" /> N, así que la fuerza neta es $25 - 14{,}7 =$ <Value of="slideNet" /> N, como marca la barra azul, y la aceleración es <Value of="slideA" /> m/s². Después de 4 s el bloque se mueve a <Value of="slideV" /> m/s.
+
+<WorkedExample title="Una caja empujada contra el rozamiento">
+
+Una caja de 3 kg se empuja con 20 N mientras el rozamiento tira de ella hacia atrás con 8 N.
+
+1. Toma la dirección del empujón como positiva: $\Sigma F = 20 - 8 = 12$ N.
+2. $a = \Sigma F / m = 12 / 3 =$ <Value of="netExample" /> m/s², en la dirección del empujón.
+3. Sin el rozamiento sería $20 / 3$ m/s²: el rozamiento no detiene la caja, se lleva una parte del empujón.
+
+</WorkedExample>
+
+<KnowledgeCheck id="newton-net-check" />
+
+</ConceptSection>
+
+<ConceptSection title="La velocidad que deja un empujón">
+
+Una fuerza neta $F$ que actúa durante un tiempo $T$ sobre un cuerpo que parte del reposo le da la aceleración $F/m$ durante ese tiempo, y así la velocidad
+
+$$
+v = \frac{F}{m}\, T = \frac{F\,T}{m}
+$$
+
+cuando la fuerza termina. Después, sin fuerza neta, el cuerpo conserva esa velocidad. El producto $F T$ es el **impulso** del empujón: una fuerza pequeña durante mucho tiempo da tanta velocidad como una fuerza grande durante poco tiempo.
+
+En <Preset name="nudge" />, 8 N durante 1 s sobre 2 kg dejan $8 \times 1 / 2 =$ <Value of="nudgeV" /> m/s, la rapidez que el bloque conserva el resto de la corrida.
+
+<KnowledgeCheck id="newton-impulse-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Segunda ley: $\Sigma F = m a$. La aceleración apunta en la dirección de la fuerza neta, crece en proporción a ella y es inversamente proporcional a la masa.
+- La masa mide la inercia. Un newton le da a 1 kg una aceleración de 1 m/s².
+- Solo la fuerza neta acelera: primero suma las fuerzas a lo largo de la recta con sus signos.
+- Una fuerza neta constante da una aceleración constante, y se aplican las fórmulas del movimiento uniformemente acelerado.
+- Una fuerza neta $F$ durante un tiempo $T$ deja a un cuerpo que partió del reposo con $v = F T / m$.
+
+</Summary>

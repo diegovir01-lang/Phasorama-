@@ -18,6 +18,7 @@ import { EARTH, portrait } from "./pendulum-data";
 import { StringCoverDrawing } from "./string";
 import { ProjectileCoverDrawing } from "./projectile";
 import { MotionCoverDrawing } from "./motion";
+import { NewtonCoverDrawing } from "./newton";
 
 /**
  * Unit covers (ADR-033): the one picture a unit builds up to, computed from the unit's own model and shown on its
@@ -97,6 +98,10 @@ const TEXT = {
       label: "Above, the positions against time of a car that sets off from rest, a blue curve bending up, and a truck that passes it at a steady speed, an orange straight line, both with hollow dots every 2 s. The truck leads at first; a dashed black line touching the car's curve where it runs parallel to the truck's line marks the moment the gap is widest, and a black dot marks where the car catches up. Below, their velocities: the car's a rising blue line, with the area under it shaded up to the moment it reaches the truck's speed, and the truck's a flat orange line, crossing at a black dot.",
       caption: "A car that sets off from rest as a truck passes it: positions above, velocities below. By the end of the unit you can say where the car catches up, when the truck leads by the most, why the distance is the area under the velocity, how far a car needs to stop, and how high a ball thrown up will rise.",
     },
+    "newtons-laws": {
+      label: "On the left, a block on a floor seen from the side, with the forces on it at one scale: its weight down and the floor's push up, in black, of the same length; a push to the right, in orange; a shorter friction to the left along the floor, in magenta; and above the block, in blue, the net force to the right, the push minus the friction. On the right, the velocity of a block pushed for 2 s and then let go: a blue line that rises in a straight line over an orange strip while the push acts, to an orange dot, then falls in a straight line to zero, at a magenta dot, where friction has stopped it, and stays there.",
+      caption: "A pushed block and the forces on it, beside the velocity of a block pushed for 2 s and then left to friction. By the end of the unit you can say what each force is, which of them pair up, what acceleration a net force gives a mass, how hard a push must be to start a block moving, how far it slides once let go, and when a block on a slope stays put.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -169,6 +174,10 @@ const TEXT = {
     "uniform-acceleration": {
       label: "Arriba, las posiciones contra el tiempo de un auto que arranca desde el reposo, una curva azul que se dobla hacia arriba, y de un camión que lo rebasa a rapidez constante, una recta naranja, los dos con puntos huecos cada 2 s. Al principio el camión va adelante; una recta negra discontinua que toca la curva del auto donde es paralela a la recta del camión marca el instante de mayor separación, y un punto negro marca dónde lo alcanza el auto. Abajo, sus velocidades: la del auto, una recta azul que sube, con el área bajo ella sombreada hasta que alcanza la rapidez del camión, y la del camión, una recta naranja plana, que se cruzan en un punto negro.",
       caption: "Un auto que arranca desde el reposo cuando un camión lo rebasa: las posiciones arriba, las velocidades abajo. Al final de la unidad sabrás decir dónde lo alcanza el auto, cuándo lleva el camión la mayor ventaja, por qué la distancia es el área bajo la velocidad, cuánto necesita un auto para detenerse y qué tan alto sube una bola lanzada hacia arriba.",
+    },
+    "newtons-laws": {
+      label: "A la izquierda, un bloque sobre un piso visto de lado, con las fuerzas sobre él a una misma escala: su peso hacia abajo y el empuje del piso hacia arriba, en negro, del mismo largo; un empujón hacia la derecha, en naranja; un rozamiento más corto hacia la izquierda a lo largo del piso, en magenta; y encima del bloque, en azul, la fuerza neta hacia la derecha, el empujón menos el rozamiento. A la derecha, la velocidad de un bloque empujado durante 2 s y luego soltado: una línea azul que sube en línea recta sobre una franja naranja mientras actúa el empujón, hasta un punto naranja, y luego baja en línea recta hasta cero, en un punto magenta, donde el rozamiento lo ha detenido, y se queda ahí.",
+      caption: "Un bloque empujado y las fuerzas sobre él, junto a la velocidad de un bloque empujado durante 2 s y luego dejado al rozamiento. Al final de la unidad sabrás decir qué es cada fuerza, cuáles forman pares, qué aceleración da una fuerza neta a una masa, qué tan fuerte debe ser un empujón para poner en marcha un bloque, cuánto se desliza una vez soltado y cuándo se queda quieto un bloque en una pendiente.",
     },
   },
 } as const;
@@ -282,6 +291,11 @@ function MotionCover({ locale }: { locale: Locale }) {
   return <MotionCoverDrawing label={TEXT[locale]["uniform-acceleration"].label} />;
 }
 
+/** Newton's laws: a pushed block with the forces on it, above the velocity of a block pushed and left to friction (the unit's colours). */
+function NewtonCover({ locale }: { locale: Locale }) {
+  return <NewtonCoverDrawing label={TEXT[locale]["newtons-laws"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -300,6 +314,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "waves-on-a-string": StringCover,
   "projectile-motion": ProjectileCover,
   "uniform-acceleration": MotionCover,
+  "newtons-laws": NewtonCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

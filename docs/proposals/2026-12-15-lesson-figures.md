@@ -404,3 +404,23 @@ No more than three paragraphs in a row without a figure, a graph, a question, an
 illustrated derivation step. A test enforces it in every unit (`learn-content.test.ts`, `proseRuns`). Display equations neither count nor break a run, and neither does the one-sentence line that
 leads into one. Reference blocks (summary, key equations, common mistakes, assumptions, how we tested) and the
 inside of worked examples and experiments are not counted.
+
+## Newton's laws (done)
+
+Every figure is drawn from the unit's own model (`newton-data.ts`, which calls the simulation's `pieces`, `exact`,
+`forces` and `stretch`, the formulas the laboratory evaluates at every frame). Colors, as in the simulation: blue, the
+net force and what it does (the acceleration, the velocity); orange, the push; magenta, the friction; ink, the weight,
+the normal force and the run with no force along the floor; gray, the parts of the weight and the guides. Tests check
+each figure's numbers against the lesson; `newtons-laws-lessons.test.ts` checks that each simulation's description
+names the block's mass, start velocity, floor or slope, friction, push and duration, and the velocities, stops and
+turns its lessons state.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 The first law | What you are looking at | That no force keeps a velocity | `newton-inertia`: the 2 kg block's velocity with no force, pushed for 1 s, and with friction | Comparison (exact) | done |
+| 2 The second law | Pushing on ice | One force, three masses | `newton-mass`: a = ΣF/m for 1, 2 and 4 kg, the dots at 10 N | Graph (exact) | done |
+| 3 The third law | The weight and the normal force | Which forces pair up | `newton-pairs`: the two pairs of a block on a floor, exploded, solid on the block and dashed on their partners | Diagram (exact) | done |
+| 3 | On a slope | How the weight splits | `newton-slope`: a block at rest on a 20° slope, mg split into mg sin θ and mg cos θ, balanced by N and f | Diagram (exact) | done |
+| 4 Friction | Kinetic friction: sliding | Static against kinetic | `newton-friction`: the friction against the push, up to μₛN, then μₖN | Graph (exact) | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the arrows, the bars, the velocity panel and the readout; lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: a pushed block with its forces beside the velocity of a block pushed for 2 s and left to friction | Cover (data) | done |

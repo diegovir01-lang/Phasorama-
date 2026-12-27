@@ -1,0 +1,68 @@
+{/* Newton's laws, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What keeps a body moving?">
+
+Push a box across the floor and it slides; stop pushing and it stops. For two thousand years, following Aristotle, that was taken as a law of nature: a body moves only while something keeps pushing it. Galileo looked at what the floor does. A box slides farther on a polished floor than on a carpet, and farther still on ice: the smoother the floor, the later it stops. Something slows the box down, and on a perfectly smooth floor nothing would.
+
+<Definition term="Force and net force">
+
+A **force** is a push or a pull on a body. It has a size, measured in **newtons**, N, and a direction. Along a line we give each force a sign: positive toward larger $x$, negative toward smaller $x$. The **net force** $\Sigma F$ is the sum of all the forces on the body, with their signs; two forces of the same size in opposite directions add up to zero.
+
+</Definition>
+
+<Definition term="Newton's first law">
+
+A body on which the net force is zero keeps its velocity: at rest it stays at rest, and moving it keeps moving in a straight line at the same speed. This tendency of a body to keep its velocity is its **inertia**.
+
+</Definition>
+
+<KnowledgeCheck id="newton-first-check" />
+
+</ConceptSection>
+
+<ConceptSection title="What you are looking at">
+
+The simulation shows a block, seen from the side, on a floor or a slope. The view follows the block, so the ticks on the floor, one every meter, slide past as it moves. Arrows show the forces on the block, all to one scale: its weight $mg$ and the push $N$ of the floor in black, a push $F$ by a hand in orange, the friction $f$ of the floor in magenta, and, above the block, the net force $\Sigma F$ in blue; each arrow is labelled with its size. Under the scene, bars show the forces along the floor and their sum, and at the bottom the velocity $v$, in m/s, is drawn against the time $t$, in seconds. The counter beside the play button reads $t$, and the top right corner the block's position $x$, in meters.
+
+<Simulation preset="coast" />
+
+In <Preset name="coast" />, a block of $m = 2$ kg starts with $v_0 = 3$ m/s on a level floor without friction, with no push, for $t_{\max} = 6$ s. Its weight pulls it down and the floor pushes it up just as hard: the two arrows have the same length, and there is no other force. The net force is zero, and after 6 s the block still moves at <Value of="coastV" /> m/s, <Value of="coastX" /> m from where it started.
+
+<Figure id="newton-inertia" caption="The velocity of the 2 kg block in three runs. Without friction it keeps its 3 m/s. Pushed with 8 N for 1 s, it speeds up to 4 m/s and then keeps that. On a floor with friction it slows down from 3 m/s and stops after 2.04 s." />
+
+A block at rest with no push stays at rest: zero net force keeps a velocity of zero just as it keeps 3 m/s. The first law does not tell rest apart from steady motion.
+
+</ConceptSection>
+
+<ConceptSection title="A push, then nothing">
+
+In <Preset name="nudge" />, a block of $m = 2$ kg starts with $v_0 = 0$ m/s on a level floor without friction, pushed with $F = 8$ N for the first $T = 1$ s, for $t_{\max} = 6$ s. While the hand pushes, the net force is 8 N and the block speeds up, by <Value of="nudgeA" /> m/s every second. When the push stops, at 1 s, it moves at <Value of="nudgeV" /> m/s.
+
+From then on the net force is zero again, and the block keeps the velocity it had when the push stopped: <Value of="nudgeV3" /> m/s at 3 s, and still at 6 s, <Value of="nudgeX" /> m from the start. The push changed the velocity; nothing was needed to keep it.
+
+<KnowledgeCheck id="newton-nudge-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Why things stop">
+
+A real floor pushes back on a sliding block along its surface, against the motion: that is **friction**. Lesson 4 measures it; here it is enough that it acts, and that it is a force like any other.
+
+<Simulation preset="rough" />
+
+In <Preset name="rough" />, a block of $m = 2$ kg starts with $v_0 = 3$ m/s on a level floor with $\mu_s = 0.2$ and $\mu_k = 0.15$, with no push, for $t_{\max} = 5$ s. The coefficients $\mu_s$ and $\mu_k$ say how rough the floor is. The friction, <Value of="roughFriction" /> N, is the only force along the floor, so it is the net force: it points back, and the block slows down until it stops, after <Value of="roughStopTime" /> s and <Value of="roughStopX" /> m. Then the friction vanishes and the block stays put.
+
+So Aristotle's box stops not because the push ran out, but because a force, the floor's friction, acts on it. Take the friction away and the box slides on for ever.
+
+<KnowledgeCheck id="newton-stop-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- A force is a push or a pull, in newtons; along a line it has a sign. The net force $\Sigma F$ is the sum of all the forces on a body.
+- First law: with zero net force a body keeps its velocity, whether that is zero or not. This is its inertia.
+- A force changes a velocity; no force is needed to keep one. After a push the block keeps the velocity it had when the push stopped.
+- Moving bodies stop because a force acts on them, usually friction, not because the push that started them ran out.
+
+</Summary>

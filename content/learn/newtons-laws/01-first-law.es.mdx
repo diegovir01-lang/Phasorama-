@@ -1,0 +1,68 @@
+{/* Leyes de Newton, lección 1 (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="¿Qué mantiene a un cuerpo en movimiento?">
+
+Empuja una caja sobre el piso y se desliza; deja de empujarla y se detiene. Durante dos mil años, siguiendo a Aristóteles, eso se tomó como una ley de la naturaleza: un cuerpo se mueve solo mientras algo lo sigue empujando. Galileo se fijó en lo que hace el piso. Una caja se desliza más lejos sobre un piso pulido que sobre una alfombra, y más lejos aún sobre hielo: cuanto más liso el piso, más tarde se detiene. Algo frena la caja, y sobre un piso perfectamente liso nada lo haría.
+
+<Definition term="Fuerza y fuerza neta">
+
+Una **fuerza** es un empujón o un tirón sobre un cuerpo. Tiene un tamaño, que se mide en **newtons**, N, y una dirección. A lo largo de una recta le damos a cada fuerza un signo: positivo hacia $x$ mayores, negativo hacia $x$ menores. La **fuerza neta** $\Sigma F$ es la suma de todas las fuerzas sobre el cuerpo, con sus signos; dos fuerzas del mismo tamaño en direcciones opuestas suman cero.
+
+</Definition>
+
+<Definition term="Primera ley de Newton">
+
+Un cuerpo sobre el que la fuerza neta es cero conserva su velocidad: en reposo sigue en reposo, y en movimiento sigue moviéndose en línea recta con la misma rapidez. Esta tendencia de un cuerpo a conservar su velocidad es su **inercia**.
+
+</Definition>
+
+<KnowledgeCheck id="newton-first-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Qué estás viendo">
+
+La simulación muestra un bloque, visto de lado, sobre un piso o una pendiente. La vista sigue al bloque, así que las marcas del piso, una por metro, pasan de largo mientras se mueve. Las flechas muestran las fuerzas sobre el bloque, todas a una misma escala: su peso $mg$ y el empuje $N$ del piso en negro, un empujón $F$ de una mano en naranja, el rozamiento $f$ del piso en magenta y, encima del bloque, la fuerza neta $\Sigma F$ en azul; cada flecha lleva escrito su tamaño. Debajo de la escena, unas barras muestran las fuerzas a lo largo del piso y su suma, y abajo se dibuja la velocidad $v$, en m/s, contra el tiempo $t$, en segundos. El contador junto al botón de reproducir marca $t$, y la esquina superior derecha la posición $x$ del bloque, en metros.
+
+<Simulation preset="coast" />
+
+En <Preset name="coast" />, un bloque de $m = 2$ kg parte con $v_0 = 3$ m/s sobre un piso horizontal sin rozamiento, sin empujón, durante $t_{\max} = 6$ s. Su peso tira de él hacia abajo y el piso lo empuja hacia arriba con la misma fuerza: las dos flechas miden lo mismo, y no hay ninguna otra fuerza. La fuerza neta es cero, y después de 6 s el bloque sigue moviéndose a <Value of="coastV" /> m/s, a <Value of="coastX" /> m de donde partió.
+
+<Figure id="newton-inertia" caption="La velocidad del bloque de 2 kg en tres corridas. Sin rozamiento conserva sus 3 m/s. Empujado con 8 N durante 1 s, acelera hasta 4 m/s y luego los conserva. Sobre un piso con rozamiento frena desde 3 m/s y se detiene a los 2,04 s." />
+
+Un bloque en reposo y sin empujón sigue en reposo: una fuerza neta cero conserva una velocidad cero igual que conserva 3 m/s. La primera ley no distingue el reposo del movimiento uniforme.
+
+</ConceptSection>
+
+<ConceptSection title="Un empujón y luego nada">
+
+En <Preset name="nudge" />, un bloque de $m = 2$ kg parte con $v_0 = 0$ m/s sobre un piso horizontal sin rozamiento, empujado con $F = 8$ N durante los primeros $T = 1$ s, durante $t_{\max} = 6$ s. Mientras la mano empuja, la fuerza neta es 8 N y el bloque acelera, <Value of="nudgeA" /> m/s cada segundo. Cuando el empujón termina, en 1 s, se mueve a <Value of="nudgeV" /> m/s.
+
+Desde entonces la fuerza neta vuelve a ser cero, y el bloque conserva la velocidad que tenía cuando terminó el empujón: <Value of="nudgeV3" /> m/s a los 3 s, y lo mismo a los 6 s, a <Value of="nudgeX" /> m del inicio. El empujón cambió la velocidad; no hizo falta nada para mantenerla.
+
+<KnowledgeCheck id="newton-nudge-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Por qué las cosas se detienen">
+
+Un piso real empuja hacia atrás a un bloque que se desliza, a lo largo de su superficie y en contra del movimiento: eso es el **rozamiento**. La lección 4 lo mide; aquí basta con que actúa, y con que es una fuerza como cualquier otra.
+
+<Simulation preset="rough" />
+
+En <Preset name="rough" />, un bloque de $m = 2$ kg parte con $v_0 = 3$ m/s sobre un piso horizontal con $\mu_s = 0{,}2$ y $\mu_k = 0{,}15$, sin empujón, durante $t_{\max} = 5$ s. Los coeficientes $\mu_s$ y $\mu_k$ dicen qué tan áspero es el piso. El rozamiento, <Value of="roughFriction" /> N, es la única fuerza a lo largo del piso, así que es la fuerza neta: apunta hacia atrás, y el bloque frena hasta detenerse, después de <Value of="roughStopTime" /> s y <Value of="roughStopX" /> m. Entonces el rozamiento desaparece y el bloque se queda quieto.
+
+Así que la caja de Aristóteles no se detiene porque se acabó el empujón, sino porque una fuerza, el rozamiento del piso, actúa sobre ella. Quita el rozamiento y la caja se desliza para siempre.
+
+<KnowledgeCheck id="newton-stop-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Una fuerza es un empujón o un tirón, en newtons; a lo largo de una recta tiene signo. La fuerza neta $\Sigma F$ es la suma de todas las fuerzas sobre un cuerpo.
+- Primera ley: con fuerza neta cero un cuerpo conserva su velocidad, sea cero o no. Esa es su inercia.
+- Una fuerza cambia una velocidad; no hace falta ninguna para mantenerla. Después de un empujón el bloque conserva la velocidad que tenía cuando terminó el empujón.
+- Los cuerpos en movimiento se detienen porque una fuerza actúa sobre ellos, casi siempre el rozamiento, no porque se acabó el empujón que los puso en marcha.
+
+</Summary>

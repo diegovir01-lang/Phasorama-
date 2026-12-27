@@ -1143,6 +1143,84 @@
         "equalNote": "en ese instante la distancia entre ellos es máxima o mínima",
         "noEqual": "no en esta corrida"
       }
+    },
+    "newton-block": {
+      "title": "Un bloque, sus fuerzas y las leyes de Newton",
+      "describe": "Un bloque de masa m = {m} kg sobre {level, select, yes {un piso horizontal} other {una pendiente de {theta}°}}, visto de lado, con las fuerzas sobre él dibujadas como flechas: su peso mg = {weight} N, la fuerza normal N = {normal} N y el rozamiento f, con μₛ = {muS} y μₖ = {muK}{pushed, select, yes {, y un empujón F = {F} N a lo largo de la superficie durante los primeros {push} s} other {}}. Debajo están las fuerzas a lo largo de la superficie como barras y la velocidad v contra el tiempo t. Parte con v₀ = {v0} m/s. {moves, select, yes {Al principio la fuerza neta es {net0} N y la aceleración a = {a0} m/s².} other {El rozamiento estático lo mantiene en reposo todo el tiempo, con f = {friction0} N.}}{stops, select, yes { Queda en reposo en t = {stopTime} s, x = {stopX} m.} other {}}{turns, select, yes { Se detiene un instante en t = {turnTime} s, x = {turnX} m, y se desliza de regreso.} other {}} Después de {time} s está en x = {x} m con v = {v} m/s.",
+      "params": {
+        "m": "m, la masa del bloque (kg)",
+        "F": "F, el empujón a lo largo de la superficie (N)",
+        "push": "T, cuánto dura el empujón (s)",
+        "theta": "θ, la inclinación de la superficie (°)",
+        "muS": "μₛ, el coeficiente de rozamiento estático",
+        "muK": "μₖ, el coeficiente de rozamiento cinético",
+        "v0": "v₀, la velocidad inicial a lo largo de la superficie (m/s)",
+        "duration": "tₘₐₓ, la duración de la corrida (s)"
+      },
+      "presets": {
+        "push": "Empujado sobre hielo",
+        "coast": "Deslizándose sin fuerza",
+        "nudge": "Un empujón y luego nada",
+        "rough": "Deslizándose hasta detenerse",
+        "hold": "Sujeto por el rozamiento estático",
+        "slide": "Empujado lo bastante para deslizar",
+        "release": "Empujado y luego soltado",
+        "perch": "En reposo sobre una pendiente",
+        "slope": "Deslizándose pendiente abajo",
+        "upslope": "Lanzado pendiente arriba"
+      },
+      "layers": {
+        "net": "La fuerza neta ΣF = ma",
+        "components": "Las partes del peso a lo largo y a través de la pendiente"
+      },
+      "canvas": {
+        "scene": "el bloque y las fuerzas sobre él",
+        "bars": "fuerzas a lo largo de la superficie (N), + pendiente arriba",
+        "velocity": "velocidad v (m/s)",
+        "along": "mg sen θ",
+        "across": "mg cos θ",
+        "fStatic": "f, estático",
+        "fKinetic": "f, cinético"
+      },
+      "readout": {
+        "title": "Resultados: las leyes junto a la simulación",
+        "time": "Tiempo t",
+        "timeValue": "t = {t} s",
+        "timeNote": "la duración de la corrida, tₘₐₓ",
+        "weight": "Peso",
+        "weightValue": "mg = {w} N",
+        "weightNote": "m × 9,81 m/s²",
+        "normal": "Fuerza normal",
+        "normalValue": "N = {n} N",
+        "normalNote": "{level, select, yes {en un piso horizontal, N = mg} other {mg cos θ da {n} N}}",
+        "hold": "Lo más que puede sujetar el rozamiento estático",
+        "holdValue": "μₛ N = {h} N",
+        "holdNote": "contra las demás fuerzas a lo largo de la superficie, |F − mg sen θ| = {d} N al inicio",
+        "start": "¿Empieza a moverse el bloque?",
+        "startYes": "sí",
+        "startNo": "no, el rozamiento estático lo sujeta",
+        "startNote": "{moves, select, yes {{d} N es más que μₛ N} other {{d} N no es más que μₛ N}}",
+        "net": "Fuerza neta al final",
+        "netValue": "ΣF = {net} N",
+        "netNote": "F − mg sen θ + f = {F} − {along} + ({f}) N",
+        "acceleration": "Aceleración al final",
+        "accelerationValue": "a = {a} m/s²",
+        "accelerationNote": "ΣF/m da {a} m/s²",
+        "velocity": "Velocidad v",
+        "velocityValue": "v = {v} m/s",
+        "velocityNote": "v₀ + at da {v} m/s",
+        "velocityStretches": "las fuerzas cambian {n, plural, one {una vez} other {# veces}} durante la corrida, así que v es v₀ + at tramo por tramo",
+        "position": "Posición x",
+        "positionValue": "x = {x} m",
+        "positionNote": "v₀t + ½at² da {x} m",
+        "stop": "Dónde queda en reposo",
+        "stopValue": "en t = {t} s, x = {x} m",
+        "stopNote": "v₀/(μₖ g) = {tb} s y v₀²/(2μₖ g) = {d} m",
+        "stopNoteOther": "donde v llega a 0 y el rozamiento estático lo sujeta",
+        "turn": "Dónde da la vuelta",
+        "turnValue": "en t = {t} s, x = {x} m",
+        "turnNote": "v llega a 0 y el rozamiento estático no puede sujetarlo"
+      }
     }
   },
   "privacy": {

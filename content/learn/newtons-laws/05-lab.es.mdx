@@ -1,0 +1,115 @@
+{/* Leyes de Newton, lección 5: el laboratorio (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El panel de arriba muestra un bloque, visto de lado, sobre un piso o una pendiente; la vista lo sigue, y las marcas de la superficie, una por metro, pasan de largo. Las flechas muestran las fuerzas sobre el bloque, a una misma escala y cada una con su tamaño escrito: el peso $mg$ y la fuerza normal $N$ en negro, el empujón $F$ en naranja, el rozamiento $f$ en magenta y, encima del bloque, la fuerza neta $\Sigma F$ a lo largo de la superficie en azul. En una pendiente, unas flechas punteadas descomponen el peso en $mg\operatorname{sen}\theta$ a lo largo de la pendiente y $mg\cos\theta$ a través de ella. El panel del medio muestra las fuerzas a lo largo de la superficie como barras, positivas pendiente arriba, con el rozamiento marcado como estático o cinético; el de abajo muestra la velocidad $v$, en m/s, contra el tiempo $t$, en segundos, y la aceleración $a = \Sigma F/m$ del momento.
+
+Los controles fijan la masa $m$ del bloque, el empujón $F$ a lo largo de la superficie y cuánto dura, $T$; la inclinación $\theta$ de la pendiente; los coeficientes de rozamiento estático y cinético, $\mu_s$ y $\mu_k$; la velocidad inicial $v_0$ a lo largo de la superficie; y la duración $t_{\max}$ de la corrida. La ecuación sobre los controles muestra cómo entra cada uno. El contador junto al botón de reproducir marca el tiempo $t$ en segundos.
+
+Debajo de los controles, la tabla de **resultados** lee la corrida: el peso, la fuerza normal junto a $mg\cos\theta$, lo más que puede sujetar el rozamiento estático, si el bloque empieza a moverse y, en el último momento, la fuerza neta, la aceleración junto a $\Sigma F/m$, la velocidad y la posición junto a $v_0 + at$ y $v_0 t + \tfrac12 a t^2$ mientras las fuerzas no han cambiado, y dónde queda en reposo o da la vuelta el bloque.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué ocurre, se abre al responder; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="El doble de masa" preset="push">
+
+Un bloque de $m = 2$ kg parte con $v_0 = 0$ m/s sobre un piso horizontal sin rozamiento, empujado con $F = 10$ N todo el tiempo, durante $t_{\max} = 4$ s. Recorre <Value of="pushX" /> m. Después duplicarás la masa. Predice primero.
+
+<KnowledgeCheck id="lab-newton-mass" />
+
+<Reveal after="lab-newton-mass">
+
+- **Observa.** La fuerza neta es el empujón, 10 N; la aceleración marca <Value of="pushA" /> m/s², y la recta de la velocidad llega a <Value of="pushV" /> m/s a los 4 s.
+- **Después.** Pon $m$ en 4 kg: el peso y la fuerza normal se duplican, pero el empujón no; la aceleración es <Value of="labHeavyA" /> m/s², y el bloque termina a <Value of="labHeavyV" /> m/s, a <Value of="labHeavyX" /> m.
+- **Explica.** $a = \Sigma F/m$: la misma fuerza neta sobre el doble de masa da la mitad de aceleración, y a un tiempo fijo $\tfrac12 a t^2$ se reduce a la mitad con ella.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Un empujón más largo" preset="nudge">
+
+Un bloque de $m = 2$ kg parte con $v_0 = 0$ m/s sobre un piso horizontal sin rozamiento, empujado con $F = 8$ N durante los primeros $T = 1$ s, durante $t_{\max} = 6$ s. Después del empujón se mueve a <Value of="nudgeV" /> m/s. Después harás que el empujón dure el doble. Predice primero.
+
+<KnowledgeCheck id="lab-newton-longer" />
+
+<Reveal after="lab-newton-longer">
+
+- **Observa.** La recta de la velocidad sube durante 1 s y desde entonces es horizontal: sin el empujón, la fuerza neta es cero.
+- **Después.** Pon $T$ en 2 s: el bloque sale del empujón a <Value of="labLongerV" /> m/s y está a <Value of="labLongerX" /> m a los 6 s.
+- **Explica.** La velocidad que deja un empujón es $F T/m$: el doble de tiempo, el doble de impulso, el doble de velocidad. Luego se conserva, por la primera ley.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="El empujón justo" preset="hold">
+
+Un bloque de $m = 5$ kg parte con $v_0 = 0$ m/s sobre un piso horizontal con $\mu_s = 0{,}4$ y $\mu_k = 0{,}3$, empujado con $F = 15$ N todo el tiempo, durante $t_{\max} = 4$ s. No se mueve. Después empujarás con 20 N. Predice primero.
+
+<KnowledgeCheck id="lab-newton-harder" />
+
+<Reveal after="lab-newton-harder">
+
+- **Observa.** La barra del rozamiento, marcada como estático, iguala el empujón en 15 N, y la tabla de resultados da lo más que puede sujetar, <Value of="holdMax" /> N.
+- **Después.** Pon $F$ en 19,5 N: el bloque sigue sujeto. Ponlo en 20 N: desliza, con una fuerza neta de <Value of="labHarderNet" /> N y una aceleración de <Value of="labHarderA" /> m/s², y se mueve a <Value of="labHarderV" /> m/s después de 4 s.
+- **Explica.** El rozamiento estático sujeta hasta $\mu_s N$. Una vez que el bloque desliza, el rozamiento baja a $\mu_k N$, 14,7 N, así que la fuerza neta salta de cero a $20 - 14{,}7$ N de golpe.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="La mitad del rozamiento" preset="rough">
+
+Un bloque de $m = 2$ kg parte con $v_0 = 3$ m/s sobre un piso horizontal con $\mu_s = 0{,}2$ y $\mu_k = 0{,}15$, sin empujón, durante $t_{\max} = 5$ s. Se detiene a <Value of="roughStopX" /> m. Después reducirás a la mitad el rozamiento cinético. Predice primero.
+
+<KnowledgeCheck id="lab-newton-half" />
+
+<Reveal after="lab-newton-half">
+
+- **Observa.** La recta de la velocidad baja directo a cero a los <Value of="roughStopTime" /> s; la tabla da $v_0^2/(2\mu_k g)$ junto al punto donde se detiene.
+- **Después.** Pon $\mu_k$ en 0,075: el bloque se detiene después de <Value of="labHalfTime" /> s, a <Value of="labHalfX" /> m.
+- **Explica.** El bloque frena a $\mu_k g$: la mitad del rozamiento tarda el doble en detenerlo, a la misma rapidez media, así que recorre el doble, $v_0^2/(2\mu_k g)$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Un bloque más pesado en la pendiente" preset="slope">
+
+Un bloque de $m = 2$ kg parte con $v_0 = 0$ m/s sobre una pendiente de $\theta = 30^\circ$ con $\mu_s = 0{,}5$ y $\mu_k = 0{,}4$, sin empujón, durante $t_{\max} = 4$ s. Desliza hacia abajo a <Value of="slopeA" /> m/s². Después lo harás cinco veces más pesado. Predice primero.
+
+<KnowledgeCheck id="lab-newton-heavy" />
+
+<Reveal after="lab-newton-heavy">
+
+- **Observa.** La parte del peso a lo largo de la pendiente, <Value of="slopeAlong" /> N, le gana al rozamiento cinético, <Value of="slopeFriction" /> N.
+- **Después.** Pon $m$ en 10 kg: el peso es <Value of="labHeavySlopeWeight" /> N y cada flecha y cada barra es cinco veces mayor en newtons, pero la aceleración sigue siendo <Value of="labHeavySlopeA" /> m/s².
+- **Explica.** Cada fuerza sobre el bloque es proporcional a su masa, y también su inercia: $a = g(\operatorname{sen}\theta - \mu_k\cos\theta)$ no tiene $m$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Una pendiente más empinada" preset="perch">
+
+Un bloque de $m = 2$ kg parte con $v_0 = 0$ m/s sobre una pendiente de $\theta = 20^\circ$ con $\mu_s = 0{,}5$ y $\mu_k = 0{,}4$, sin empujón, durante $t_{\max} = 4$ s. Se queda quieto. Después inclinarás la pendiente a 25° y a 30°. Predice primero.
+
+<KnowledgeCheck id="lab-newton-steep" />
+
+<Reveal after="lab-newton-steep">
+
+- **Observa.** El rozamiento estático sujeta al bloque con <Value of="perchFriction" /> N pendiente arriba, la parte del peso a lo largo de ella.
+- **Después.** Pon $\theta$ en 25°: el rozamiento sube a <Value of="labAlmostFriction" /> N, de los <Value of="labAlmostMax" /> N que puede dar, y el bloque se sostiene. Ponla en 30°: el bloque desliza, a <Value of="labSteepA" /> m/s², <Value of="labSteepX" /> m en 4 s.
+- **Explica.** El bloque se sostiene mientras $\tan\theta \le \mu_s = 0{,}5$, hasta <Value of="reposeAngle" />°. Pasado ese ángulo la parte del peso a lo largo de la pendiente es más de lo que puede sujetar el rozamiento estático.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

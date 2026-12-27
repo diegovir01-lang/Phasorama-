@@ -170,4 +170,10 @@ export const FIGURE_IDS = [
   "accel-stopping",
   "accel-chase",
   "accel-throw",
+  // Newton's laws
+  "newton-inertia",
+  "newton-mass",
+  "newton-pairs",
+  "newton-slope",
+  "newton-friction",
 ] as const;

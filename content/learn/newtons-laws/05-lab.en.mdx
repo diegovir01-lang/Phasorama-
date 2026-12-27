@@ -1,0 +1,115 @@
+{/* Newton's laws, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The top panel shows a block, seen from the side, on a floor or a slope; the view follows it, and the ticks on the surface, one every meter, slide past. Arrows show the forces on the block, to one scale and each labelled with its size: the weight $mg$ and the normal force $N$ in black, the push $F$ in orange, the friction $f$ in magenta and, above the block, the net force $\Sigma F$ along the surface in blue. On a slope, dashed arrows split the weight into $mg\sin\theta$ along the slope and $mg\cos\theta$ across it. The middle panel shows the forces along the surface as bars, positive up the slope, with the friction marked static or kinetic; the bottom panel shows the velocity $v$, in m/s, against the time $t$, in seconds, and the acceleration $a = \Sigma F/m$ of the moment.
+
+The controls set the block's mass $m$, the push $F$ along the surface and how long it lasts, $T$; the slope's tilt $\theta$; the coefficients of static and kinetic friction, $\mu_s$ and $\mu_k$; the start velocity $v_0$ along the surface; and the run's length $t_{\max}$. The equation above the controls shows how each one enters. The counter beside the play button reads the time $t$ in seconds.
+
+Under the controls, the **results** table reads the run: the weight, the normal force beside $mg\cos\theta$, the most static friction can hold, whether the block starts moving, and, at the last moment, the net force, the acceleration beside $\Sigma F/m$, the velocity and the position beside $v_0 + at$ and $v_0 t + \tfrac12 a t^2$ while the forces have not changed, and where the block comes to rest or turns back.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="Twice the mass" preset="push">
+
+A block of $m = 2$ kg starts with $v_0 = 0$ m/s on a level floor without friction, pushed with $F = 10$ N throughout, for $t_{\max} = 4$ s. It covers <Value of="pushX" /> m. You will then double the mass. Predict first.
+
+<KnowledgeCheck id="lab-newton-mass" />
+
+<Reveal after="lab-newton-mass">
+
+- **Observe.** The net force is the push, 10 N; the acceleration reads <Value of="pushA" /> m/s², and the velocity line reaches <Value of="pushV" /> m/s at 4 s.
+- **Then.** Set $m$ to 4 kg: the weight and the normal force double, but the push does not; the acceleration is <Value of="labHeavyA" /> m/s², and the block ends at <Value of="labHeavyV" /> m/s, <Value of="labHeavyX" /> m on.
+- **Explain.** $a = \Sigma F/m$: the same net force on twice the mass gives half the acceleration, and at a fixed time $\tfrac12 a t^2$ halves with it.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="A longer push" preset="nudge">
+
+A block of $m = 2$ kg starts with $v_0 = 0$ m/s on a level floor without friction, pushed with $F = 8$ N for the first $T = 1$ s, for $t_{\max} = 6$ s. After the push it moves at <Value of="nudgeV" /> m/s. You will then make the push last twice as long. Predict first.
+
+<KnowledgeCheck id="lab-newton-longer" />
+
+<Reveal after="lab-newton-longer">
+
+- **Observe.** The velocity line rises for 1 s and is flat from then on: with the push gone, the net force is zero.
+- **Then.** Set $T$ to 2 s: the block leaves the push at <Value of="labLongerV" /> m/s and is <Value of="labLongerX" /> m on at 6 s.
+- **Explain.** The velocity a push leaves is $F T/m$: twice the time, twice the impulse, twice the velocity. It is then kept, by the first law.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Just enough push" preset="hold">
+
+A block of $m = 5$ kg starts with $v_0 = 0$ m/s on a level floor with $\mu_s = 0.4$ and $\mu_k = 0.3$, pushed with $F = 15$ N throughout, for $t_{\max} = 4$ s. It does not move. You will then push with 20 N. Predict first.
+
+<KnowledgeCheck id="lab-newton-harder" />
+
+<Reveal after="lab-newton-harder">
+
+- **Observe.** The friction bar, marked static, matches the push at 15 N, and the results table gives the most it can hold, <Value of="holdMax" /> N.
+- **Then.** Set $F$ to 19.5 N: the block still holds. Set it to 20 N: it slides, with a net force of <Value of="labHarderNet" /> N and an acceleration of <Value of="labHarderA" /> m/s², and moves at <Value of="labHarderV" /> m/s after 4 s.
+- **Explain.** Static friction holds up to $\mu_s N$. Once the block slides, friction drops to $\mu_k N$, 14.7 N, so the net force jumps from zero to $20 - 14.7$ N at once.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Half the friction" preset="rough">
+
+A block of $m = 2$ kg starts with $v_0 = 3$ m/s on a level floor with $\mu_s = 0.2$ and $\mu_k = 0.15$, with no push, for $t_{\max} = 5$ s. It stops <Value of="roughStopX" /> m on. You will then halve the kinetic friction. Predict first.
+
+<KnowledgeCheck id="lab-newton-half" />
+
+<Reveal after="lab-newton-half">
+
+- **Observe.** The velocity line falls straight to zero at <Value of="roughStopTime" /> s; the table gives $v_0^2/(2\mu_k g)$ beside the place it stops.
+- **Then.** Set $\mu_k$ to 0.075: the block stops after <Value of="labHalfTime" /> s, <Value of="labHalfX" /> m on.
+- **Explain.** The block slows at $\mu_k g$: half the friction takes twice the time to stop it, at the same average speed, so twice the distance, $v_0^2/(2\mu_k g)$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="A heavier block on the slope" preset="slope">
+
+A block of $m = 2$ kg starts with $v_0 = 0$ m/s on a slope of $\theta = 30^\circ$ with $\mu_s = 0.5$ and $\mu_k = 0.4$, with no push, for $t_{\max} = 4$ s. It slides down at <Value of="slopeA" /> m/s². You will then make it five times heavier. Predict first.
+
+<KnowledgeCheck id="lab-newton-heavy" />
+
+<Reveal after="lab-newton-heavy">
+
+- **Observe.** The weight's part along the slope, <Value of="slopeAlong" /> N, beats the kinetic friction, <Value of="slopeFriction" /> N.
+- **Then.** Set $m$ to 10 kg: the weight is <Value of="labHeavySlopeWeight" /> N and every arrow and bar is five times longer in newtons, but the acceleration is still <Value of="labHeavySlopeA" /> m/s².
+- **Explain.** Every force on the block is proportional to its mass, and so is its inertia: $a = g(\sin\theta - \mu_k\cos\theta)$ has no $m$ in it.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="A steeper slope" preset="perch">
+
+A block of $m = 2$ kg starts with $v_0 = 0$ m/s on a slope of $\theta = 20^\circ$ with $\mu_s = 0.5$ and $\mu_k = 0.4$, with no push, for $t_{\max} = 4$ s. It stays put. You will then tilt the slope to 25° and to 30°. Predict first.
+
+<KnowledgeCheck id="lab-newton-steep" />
+
+<Reveal after="lab-newton-steep">
+
+- **Observe.** Static friction holds the block with <Value of="perchFriction" /> N up the slope, the weight's part along it.
+- **Then.** Set $\theta$ to 25°: the friction rises to <Value of="labAlmostFriction" /> N, of the <Value of="labAlmostMax" /> N it can give, and the block holds. Set it to 30°: the block slides, at <Value of="labSteepA" /> m/s², <Value of="labSteepX" /> m in 4 s.
+- **Explain.** The block holds while $\tan\theta \le \mu_s = 0.5$, up to <Value of="reposeAngle" />°. Past that angle the weight's part along the slope is more than static friction can hold.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

@@ -1,0 +1,63 @@
+{/* Leyes de Newton, lección 3 (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Las fuerzas vienen en pares">
+
+Recárgate en una pared y la pared te empuja de vuelta; suelta un globo inflado y sale disparado mientras el aire escapa en sentido contrario. Una fuerza es siempre una interacción entre dos cuerpos, y cada uno empuja o tira del otro.
+
+<Definition term="Tercera ley de Newton">
+
+Cuando un cuerpo A ejerce una fuerza sobre un cuerpo B, B ejerce sobre A una fuerza del mismo tamaño en la dirección opuesta. Las dos fuerzas de un **par** así actúan sobre cuerpos distintos, en el mismo instante, y son del mismo tipo: dos empujes de contacto, o dos tirones de la gravedad.
+
+</Definition>
+
+Como las dos fuerzas de un par actúan sobre cuerpos distintos, nunca se anulan entre sí. Cada cuerpo se mueve según las fuerzas que actúan sobre él y nada más. Cuando una nadadora empuja el agua hacia atrás, el agua la empuja hacia adelante: el empuje sobre ella es lo que la acelera, y el empuje sobre el agua es lo que la manda hacia atrás.
+
+<KnowledgeCheck id="newton-pair-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El peso y la fuerza normal">
+
+La Tierra tira de todo cuerpo hacia su centro. Ese tirón es el **peso** del cuerpo, $mg$, con $g = 9{,}81$ m/s²: un cuerpo de 1 kg pesa 9,81 N. Un bloque apoyado en el piso no cae, así que algo lo sostiene: el piso lo empuja, perpendicularmente a su superficie. Ese empuje es la **fuerza normal** $N$; "normal" quiere decir perpendicular.
+
+<Simulation preset="hold" />
+
+En <Preset name="hold" />, un bloque de $m = 5$ kg parte con $v_0 = 0$ m/s sobre un piso horizontal con $\mu_s = 0{,}4$ y $\mu_k = 0{,}3$, empujado con $F = 15$ N todo el tiempo, durante $t_{\max} = 4$ s. El bloque no se mueve. Su peso es <Value of="holdWeight" /> N hacia abajo y el piso lo empuja hacia arriba con <Value of="holdNormal" /> N: a través del piso la fuerza neta es cero, así que $N = mg$. A lo largo del piso, la mano empuja con 15 N y el rozamiento tira hacia atrás con otro tanto.
+
+<Figure id="newton-pairs" caption="Las fuerzas sobre el bloque y sus parejas. El piso empuja al bloque hacia arriba con N y el bloque empuja al piso hacia abajo con otro tanto; la Tierra tira del bloque hacia abajo con mg y el bloque tira de la Tierra hacia arriba con otro tanto. N y mg actúan las dos sobre el bloque: se equilibran, por la primera ley, pero no son un par." />
+
+El peso y la fuerza normal son iguales aquí, pero no por la tercera ley: actúan sobre el mismo cuerpo, y se equilibran porque el bloque no acelera a través del piso. La pareja del peso es el tirón del bloque sobre la Tierra; la pareja de la fuerza normal es el empuje del bloque sobre el piso. El empujón de la mano y el rozamiento tampoco son un par: los dos actúan sobre el bloque.
+
+<KnowledgeCheck id="newton-partner-check" />
+
+</ConceptSection>
+
+<ConceptSection title="En una pendiente">
+
+En una pendiente la superficie del piso está inclinada un ángulo $\theta$, y la fuerza normal, perpendicular a ella, también se inclina. Para compararla con el peso, descompón el peso en dos partes: una a lo largo de la pendiente, que apunta pendiente abajo, y otra a través de la pendiente, que aprieta el bloque contra ella.
+
+$$
+\text{a lo largo: } mg \operatorname{sen}\theta, \qquad \text{a través: } mg \cos\theta
+$$
+
+A través de la pendiente el bloque no se mueve, así que la fuerza normal equilibra la parte a través: $N = mg\cos\theta$, menor que el peso. A lo largo de la pendiente, la parte $mg\operatorname{sen}\theta$ tira del bloque hacia abajo, y algo debe sujetarlo si ha de quedarse quieto.
+
+<Simulation preset="perch" />
+
+En <Preset name="perch" />, un bloque de $m = 2$ kg parte con $v_0 = 0$ m/s sobre una pendiente de $\theta = 20^\circ$ con $\mu_s = 0{,}5$ y $\mu_k = 0{,}4$, sin empujón, durante $t_{\max} = 4$ s. Su peso es <Value of="perchWeight" /> N; las flechas punteadas son sus dos partes. El piso empuja con $N =$ <Value of="perchNormal" /> N a través de la pendiente, y el rozamiento sujeta al bloque con <Value of="perchFriction" /> N pendiente arriba, justo los <Value of="perchAlong" /> N de la parte del peso a lo largo de ella.
+
+<Figure id="newton-slope" caption="Un bloque en reposo sobre una pendiente de 20°. El peso mg se descompone en mg sen θ pendiente abajo y mg cos θ contra ella. La fuerza normal N equilibra la parte a través de la pendiente y el rozamiento f la parte a lo largo, así que las tres fuerzas sobre el bloque suman cero." />
+
+<KnowledgeCheck id="newton-normal-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Tercera ley: las fuerzas de dos cuerpos uno sobre el otro son iguales en tamaño y opuestas en dirección. Actúan sobre cuerpos distintos, así que nunca se anulan.
+- El peso es el tirón de la Tierra, $mg$, con $g = 9{,}81$ m/s². Su pareja es el tirón del cuerpo sobre la Tierra.
+- La fuerza normal es el empuje de una superficie, perpendicular a ella. Su pareja es el empuje del cuerpo sobre la superficie.
+- En un piso horizontal sin nada más que empuje hacia arriba o hacia abajo, $N = mg$ por la primera ley, no por la tercera.
+- En una pendiente el peso se descompone en $mg\operatorname{sen}\theta$ a lo largo de la pendiente y $mg\cos\theta$ a través de ella, y $N = mg\cos\theta$.
+
+</Summary>

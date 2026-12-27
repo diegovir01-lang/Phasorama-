@@ -1,0 +1,964 @@
+# Newton's laws: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The masses, forces, coefficients and angles a question chooses are inputs, not results.
+
+# --- Lesson 1: the first law ------------------------------------------------------------------------------
+
+- id: newton-first-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A hockey puck slides across ice so smooth that there is no friction at all. The stick has left it. What does
+      the puck do?
+    es: >-
+      Un disco de hockey se desliza sobre un hielo tan liso que no hay ningún rozamiento. El palo ya lo soltó. ¿Qué
+      hace el disco?
+  options:
+    - text:
+        en: It keeps moving in a straight line at the same speed
+        es: Sigue moviéndose en línea recta con la misma rapidez
+      correct: true
+      feedback:
+        en: >-
+          Right. Its weight and the push of the ice cancel, so the net force is zero, and by the first law the puck
+          keeps its velocity.
+        es: >-
+          Correcto. Su peso y el empuje del hielo se anulan, así que la fuerza neta es cero, y por la primera ley el
+          disco conserva su velocidad.
+    - text:
+        en: It slows down as the force of the stick wears off
+        es: Frena a medida que se agota la fuerza del palo
+      feedback:
+        en: >-
+          The stick's force acts only while the stick touches the puck; the puck does not carry it along. Slowing down
+          would need a force against the motion, and without friction there is none.
+        es: >-
+          La fuerza del palo actúa solo mientras el palo toca el disco; el disco no se la lleva consigo. Frenar
+          necesitaría una fuerza en contra del movimiento, y sin rozamiento no hay ninguna.
+    - text:
+        en: It stops at once, since nothing pushes it any more
+        es: Se detiene de inmediato, ya que nada lo empuja
+      feedback:
+        en: >-
+          A body needs no push to keep moving; a force is needed to change its velocity. Stopping at once would be
+          the largest change of all.
+        es: >-
+          Un cuerpo no necesita un empujón para seguir moviéndose; hace falta una fuerza para cambiar su velocidad.
+          Detenerse de inmediato sería el mayor cambio de todos.
+
+- id: newton-nudge-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      On a floor without friction, a block pushed with 8 N for its first second moves at {{nudgeV}} m/s when the
+      push stops. How fast does it move at $t = 3$ s?
+    es: >-
+      Sobre un piso sin rozamiento, un bloque empujado con 8 N durante su primer segundo se mueve a {{nudgeV}} m/s
+      cuando termina el empujón. ¿Qué tan rápido se mueve en $t = 3$ s?
+  options:
+    - text:
+        en: At {{nudgeV3}} m/s, the speed it had when the push stopped
+        es: A {{nudgeV3}} m/s, la rapidez que tenía cuando terminó el empujón
+      correct: true
+      feedback:
+        en: >-
+          Right. After the push the net force is zero, so the velocity stays as it was. The velocity graph is flat
+          from 1 s on.
+        es: >-
+          Correcto. Después del empujón la fuerza neta es cero, así que la velocidad se queda como estaba. La gráfica
+          de la velocidad es horizontal desde 1 s.
+    - text:
+        en: Slower, since it slows down once the push is over
+        es: Más despacio, ya que frena cuando termina el empujón
+      feedback:
+        en: >-
+          Slowing down needs a force against the motion. With no friction there is none: the block keeps the speed
+          the push gave it.
+        es: >-
+          Frenar necesita una fuerza en contra del movimiento. Sin rozamiento no hay ninguna: el bloque conserva la
+          rapidez que le dio el empujón.
+    - text:
+        en: Faster, since it keeps speeding up as it did during the push
+        es: Más rápido, ya que sigue acelerando como durante el empujón
+      feedback:
+        en: >-
+          It sped up while the push acted. Once the push stops, so does the speeding up: no net force, no change of
+          velocity.
+        es: >-
+          Aceleró mientras actuaba el empujón. Cuando el empujón termina, también termina la aceleración: sin fuerza
+          neta, no hay cambio de velocidad.
+
+- id: newton-stop-check
+  kind: concept
+  type: choice
+  prompt:
+    en: A book slid across a table slows down and stops. Why?
+    es: Un libro que se desliza sobre una mesa frena y se detiene. ¿Por qué?
+  options:
+    - text:
+        en: The table's friction acts on it, against its motion
+        es: El rozamiento de la mesa actúa sobre él, en contra de su movimiento
+      correct: true
+      feedback:
+        en: >-
+          Right. Friction is a force like any other; it is the net force along the table, so it changes the
+          velocity, down to zero.
+        es: >-
+          Correcto. El rozamiento es una fuerza como cualquier otra; es la fuerza neta a lo largo de la mesa, así que
+          cambia la velocidad, hasta cero.
+    - text:
+        en: The force of the hand that pushed it runs out
+        es: Se agota la fuerza de la mano que lo empujó
+      feedback:
+        en: >-
+          The hand's force stopped acting when the hand let go. A body does not store a force; on ice the book would
+          slide on with no force at all.
+        es: >-
+          La fuerza de la mano dejó de actuar cuando la mano lo soltó. Un cuerpo no guarda una fuerza; sobre hielo el
+          libro seguiría deslizándose sin ninguna fuerza.
+    - text:
+        en: Nothing acts on it; every motion dies out by itself
+        es: Nada actúa sobre él; todo movimiento se apaga solo
+      feedback:
+        en: >-
+          That is Aristotle's view, and the first law says the opposite: with zero net force a velocity stays as it
+          is. Something must act for the book to stop.
+        es: >-
+          Esa es la idea de Aristóteles, y la primera ley dice lo contrario: con fuerza neta cero una velocidad se
+          queda como está. Algo debe actuar para que el libro se detenga.
+
+# --- Lesson 2: the second law -----------------------------------------------------------------------------
+
+- id: newton-second-check
+  kind: problem
+  type: numeric
+  unit: m/s²
+  prompt:
+    en: A net force of 3000 N acts on a car of 1200 kg. What is its acceleration, in m/s²?
+    es: Una fuerza neta de 3000 N actúa sobre un auto de 1200 kg. ¿Cuál es su aceleración, en m/s²?
+  answer: secondCheck
+  correct:
+    en: Right. $a = \Sigma F / m = 3000 / 1200 =$ {{secondCheck}} m/s².
+    es: Correcto. $a = \Sigma F / m = 3000 / 1200 =$ {{secondCheck}} m/s².
+  mistakes:
+    - answer: secondCheckInverse
+      feedback:
+        en: That is $m / \Sigma F$. The acceleration is the force divided by the mass, $\Sigma F / m$.
+        es: Eso es $m / \Sigma F$. La aceleración es la fuerza dividida entre la masa, $\Sigma F / m$.
+  hint:
+    en: Divide the net force by the mass.
+    es: Divide la fuerza neta entre la masa.
+  solution:
+    en: $a = \Sigma F / m = 3000 / 1200 =$ {{secondCheck}} m/s².
+    es: $a = \Sigma F / m = 3000 / 1200 =$ {{secondCheck}} m/s².
+
+- id: newton-mass-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      The same net force acts on a cart, and then on the same cart loaded to three times its mass. How does the
+      loaded cart's acceleration compare?
+    es: >-
+      La misma fuerza neta actúa sobre un carrito, y luego sobre el mismo carrito cargado hasta el triple de su
+      masa. ¿Cómo se compara la aceleración del carrito cargado?
+  options:
+    - text:
+        en: It is a third as large
+        es: Es la tercera parte
+      correct: true
+      feedback:
+        en: >-
+          Right. $a = \Sigma F / m$: with the force fixed, the acceleration is inversely proportional to the mass.
+        es: >-
+          Correcto. $a = \Sigma F / m$: con la fuerza fija, la aceleración es inversamente proporcional a la masa.
+    - text:
+        en: It is three times as large
+        es: Es el triple
+      feedback:
+        en: >-
+          More mass means more inertia: it is harder to change the velocity of a heavier cart, not easier.
+        es: >-
+          Más masa significa más inercia: es más difícil cambiar la velocidad de un carrito más pesado, no más fácil.
+    - text:
+        en: It is the same, since the force is the same
+        es: Es la misma, ya que la fuerza es la misma
+      feedback:
+        en: >-
+          The force alone does not fix the acceleration; it is shared over the mass. Three times the mass, a third of
+          the acceleration.
+        es: >-
+          La fuerza sola no fija la aceleración; se reparte sobre la masa. El triple de masa, la tercera parte de
+          aceleración.
+
+- id: newton-net-check
+  kind: problem
+  type: numeric
+  unit: m/s²
+  prompt:
+    en: >-
+      A sled of 4 kg is pulled forward with 30 N while friction pulls it back with 6 N. What is its acceleration,
+      in m/s²?
+    es: >-
+      Un trineo de 4 kg se jala hacia adelante con 30 N mientras el rozamiento tira de él hacia atrás con 6 N. ¿Cuál
+      es su aceleración, en m/s²?
+  answer: netCheck
+  correct:
+    en: Right. $\Sigma F = 30 - 6 = 24$ N, and $a = 24 / 4 =$ {{netCheck}} m/s².
+    es: Correcto. $\Sigma F = 30 - 6 = 24$ N, y $a = 24 / 4 =$ {{netCheck}} m/s².
+  mistakes:
+    - answer: netCheckNoFriction
+      feedback:
+        en: That uses the pull alone. The friction acts too; only the net force, $30 - 6$ N, accelerates the sled.
+        es: Eso usa solo el jalón. El rozamiento también actúa; solo la fuerza neta, $30 - 6$ N, acelera el trineo.
+    - answer: netCheckAdd
+      feedback:
+        en: >-
+          That adds the friction to the pull. The friction points the other way, so it has the opposite sign and is
+          subtracted.
+        es: >-
+          Eso suma el rozamiento al jalón. El rozamiento apunta en sentido contrario, así que tiene el signo opuesto y
+          se resta.
+  hint:
+    en: Add the two forces with their signs first, then divide by the mass.
+    es: Primero suma las dos fuerzas con sus signos, luego divide entre la masa.
+  solution:
+    en: Forward is positive. $\Sigma F = 30 - 6 = 24$ N, so $a = 24 / 4 =$ {{netCheck}} m/s².
+    es: Hacia adelante es positivo. $\Sigma F = 30 - 6 = 24$ N, así que $a = 24 / 4 =$ {{netCheck}} m/s².
+
+- id: newton-impulse-check
+  kind: problem
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      A cart of 3 kg rests on a track without friction. It is pushed with 6 N for 2 s. How fast does it move after
+      the push, in m/s?
+    es: >-
+      Un carrito de 3 kg está en reposo sobre una pista sin rozamiento. Se empuja con 6 N durante 2 s. ¿Qué tan
+      rápido se mueve después del empujón, en m/s?
+  answer: impulseCheck
+  correct:
+    en: Right. $v = F T / m = 6 \times 2 / 3 =$ {{impulseCheck}} m/s, and it keeps that speed.
+    es: Correcto. $v = F T / m = 6 \times 2 / 3 =$ {{impulseCheck}} m/s, y conserva esa rapidez.
+  mistakes:
+    - answer: impulseCheckAccel
+      feedback:
+        en: That is the acceleration, $F / m$ in m/s². The push lasts 2 s, so multiply by the time.
+        es: Esa es la aceleración, $F / m$ en m/s². El empujón dura 2 s, así que multiplica por el tiempo.
+    - answer: impulseCheckNoMass
+      feedback:
+        en: That is the impulse $F T$, in N·s. Divide by the mass to get the velocity.
+        es: Ese es el impulso $F T$, en N·s. Divide entre la masa para obtener la velocidad.
+  hint:
+    en: The push gives an acceleration $F/m$ for 2 s, starting from rest.
+    es: El empujón da una aceleración $F/m$ durante 2 s, partiendo del reposo.
+  solution:
+    en: $a = 6 / 3 = 2$ m/s² for 2 s from rest, so $v = 2 \times 2 =$ {{impulseCheck}} m/s.
+    es: $a = 6 / 3 = 2$ m/s² durante 2 s desde el reposo, así que $v = 2 \times 2 =$ {{impulseCheck}} m/s.
+
+# --- Lesson 3: the third law and the normal force ------------------------------------------------------------
+
+- id: newton-pair-check
+  kind: concept
+  type: choice
+  prompt:
+    en: A heavy truck collides with a small car. During the collision, which pushes harder on the other?
+    es: Un camión pesado choca con un auto pequeño. Durante el choque, ¿cuál empuja más fuerte al otro?
+  options:
+    - text:
+        en: They push on each other equally hard
+        es: Se empujan uno al otro con la misma fuerza
+      correct: true
+      feedback:
+        en: >-
+          Right. The two forces are a third-law pair, equal and opposite. The car fares worse because the same force
+          on its smaller mass gives it a much larger acceleration.
+        es: >-
+          Correcto. Las dos fuerzas son un par de la tercera ley, iguales y opuestas. Al auto le va peor porque la
+          misma fuerza sobre su masa menor le da una aceleración mucho mayor.
+    - text:
+        en: The truck, because it is heavier
+        es: El camión, porque es más pesado
+      feedback:
+        en: >-
+          The masses decide the accelerations, not the forces. The forces of a pair are always equal; the lighter car
+          simply accelerates more.
+        es: >-
+          Las masas deciden las aceleraciones, no las fuerzas. Las fuerzas de un par siempre son iguales;
+          simplemente el auto, más ligero, acelera más.
+    - text:
+        en: The truck, because it was moving faster
+        es: El camión, porque se movía más rápido
+      feedback:
+        en: >-
+          Speeds do not enter the third law. Whatever their speeds, the two vehicles push on each other with forces
+          of the same size.
+        es: >-
+          Las rapideces no entran en la tercera ley. Sean cuales sean sus rapideces, los dos vehículos se empujan con
+          fuerzas del mismo tamaño.
+
+- id: newton-partner-check
+  kind: concept
+  type: choice
+  prompt:
+    en: A book rests on a table. What is the third-law partner of the table's upward push on the book?
+    es: Un libro está apoyado en una mesa. ¿Cuál es la pareja, por la tercera ley, del empuje de la mesa hacia arriba sobre el libro?
+  options:
+    - text:
+        en: The book's downward push on the table
+        es: El empuje del libro hacia abajo sobre la mesa
+      correct: true
+      feedback:
+        en: >-
+          Right. The table pushes the book and the book pushes the table: the same two bodies, the same kind of
+          force, on different bodies.
+        es: >-
+          Correcto. La mesa empuja al libro y el libro empuja a la mesa: los mismos dos cuerpos, el mismo tipo de
+          fuerza, sobre cuerpos distintos.
+    - text:
+        en: The book's weight
+        es: El peso del libro
+      feedback:
+        en: >-
+          The weight is equal and opposite here, but it acts on the book, like the table's push, and it is the
+          Earth's pull. They balance by the first law; the weight's partner is the book's pull on the Earth.
+        es: >-
+          El peso es igual y opuesto aquí, pero actúa sobre el libro, como el empuje de la mesa, y es el tirón de la
+          Tierra. Se equilibran por la primera ley; la pareja del peso es el tirón del libro sobre la Tierra.
+    - text:
+        en: The floor's upward push on the table's legs
+        es: El empuje del piso hacia arriba sobre las patas de la mesa
+      feedback:
+        en: >-
+          That force involves the floor, a third body. A pair is always the same two bodies acting on each other.
+        es: >-
+          Esa fuerza involucra al piso, un tercer cuerpo. Un par es siempre los mismos dos cuerpos actuando uno sobre
+          el otro.
+
+- id: newton-normal-check
+  kind: problem
+  type: numeric
+  unit: N
+  prompt:
+    en: A box of 8 kg rests on a slope of 30°. How large is the normal force on it, in newtons?
+    es: Una caja de 8 kg está en reposo sobre una pendiente de 30°. ¿Qué tan grande es la fuerza normal sobre ella, en newtons?
+  answer: normalCheck
+  correct:
+    en: Right. $N = mg\cos\theta = 8 \times 9.81 \times \cos 30^\circ =$ {{normalCheck}} N.
+    es: Correcto. $N = mg\cos\theta = 8 \times 9{,}81 \times \cos 30^\circ =$ {{normalCheck}} N.
+  mistakes:
+    - answer: normalCheckWeight
+      feedback:
+        en: >-
+          That is the whole weight, $mg$. On a slope the floor balances only the weight's part across it,
+          $mg\cos\theta$.
+        es: >-
+          Ese es el peso entero, $mg$. En una pendiente el piso equilibra solo la parte del peso a través de ella,
+          $mg\cos\theta$.
+    - answer: normalCheckSin
+      feedback:
+        en: That is $mg\sin\theta$, the weight's part along the slope. The normal force is across it.
+        es: Eso es $mg\operatorname{sen}\theta$, la parte del peso a lo largo de la pendiente. La fuerza normal es a través de ella.
+  hint:
+    en: The normal force balances the weight's part across the slope.
+    es: La fuerza normal equilibra la parte del peso a través de la pendiente.
+  solution:
+    en: $mg = 8 \times 9.81 = 78.48$ N, and $N = 78.48 \times \cos 30^\circ =$ {{normalCheck}} N.
+    es: $mg = 8 \times 9{,}81 = 78{,}48$ N, y $N = 78{,}48 \times \cos 30^\circ =$ {{normalCheck}} N.
+
+# --- Lesson 4: friction --------------------------------------------------------------------------------
+
+- id: newton-static-check
+  kind: problem
+  type: numeric
+  unit: N
+  prompt:
+    en: >-
+      A crate of 10 kg rests on a level floor with $\mu_s = 0.5$ and $\mu_k = 0.4$. You push it horizontally with
+      45 N. How large is the friction on it, in newtons?
+    es: >-
+      Una caja de 10 kg está en reposo sobre un piso horizontal con $\mu_s = 0{,}5$ y $\mu_k = 0{,}4$. La empujas
+      horizontalmente con 45 N. ¿Qué tan grande es el rozamiento sobre ella, en newtons?
+  answer: staticCheck
+  correct:
+    en: >-
+      Right. Static friction could give up to $0.5 \times 98.1 =$ {{staticCheckMax}} N, more than the push, so the
+      crate stays put and the friction is just the push, {{staticCheck}} N.
+    es: >-
+      Correcto. El rozamiento estático podría dar hasta $0{,}5 \times 98{,}1 =$ {{staticCheckMax}} N, más que el
+      empujón, así que la caja se queda quieta y el rozamiento es justo el empujón, {{staticCheck}} N.
+  mistakes:
+    - answer: staticCheckMax
+      feedback:
+        en: >-
+          That is the most static friction can give, $\mu_s N$. It gives only what it takes to hold the crate: as much
+          as the push.
+        es: >-
+          Eso es lo más que puede dar el rozamiento estático, $\mu_s N$. Da solo lo que hace falta para sujetar la
+          caja: tanto como el empujón.
+    - answer: staticCheckKinetic
+      feedback:
+        en: >-
+          That is the kinetic friction, $\mu_k N$, which acts only while the crate slides. First check whether it
+          slides at all.
+        es: >-
+          Ese es el rozamiento cinético, $\mu_k N$, que actúa solo mientras la caja desliza. Primero revisa si desliza.
+  hint:
+    en: Compare the push with $\mu_s N$ first. If the crate stays at rest, what must the net force be?
+    es: Primero compara el empujón con $\mu_s N$. Si la caja sigue en reposo, ¿cuánto debe valer la fuerza neta?
+  solution:
+    en: >-
+      $N = 98.1$ N and $\mu_s N =$ {{staticCheckMax}} N $> 45$ N: the crate holds, the net force is zero, and the
+      friction is {{staticCheck}} N against the push.
+    es: >-
+      $N = 98{,}1$ N y $\mu_s N =$ {{staticCheckMax}} N $> 45$ N: la caja se sostiene, la fuerza neta es cero y el
+      rozamiento es {{staticCheck}} N en contra del empujón.
+
+- id: newton-stopping-check
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A puck slides on a level rink at 6 m/s, with $\mu_k = 0.1$. How far does it slide before it stops, in meters?
+    es: >-
+      Un disco se desliza sobre una pista horizontal a 6 m/s, con $\mu_k = 0{,}1$. ¿Cuánto se desliza antes de
+      detenerse, en metros?
+  answer: stopCheck
+  correct:
+    en: Right. $d = v_0^2 / (2\mu_k g) = 36 / (2 \times 0.1 \times 9.81) =$ {{stopCheck}} m.
+    es: Correcto. $d = v_0^2 / (2\mu_k g) = 36 / (2 \times 0{,}1 \times 9{,}81) =$ {{stopCheck}} m.
+  mistakes:
+    - answer: stopCheckNoTwo
+      feedback:
+        en: That leaves out the 2 in $v_0^2 / (2\mu_k g)$, which comes from the average speed, half of $v_0$.
+        es: Eso omite el 2 de $v_0^2 / (2\mu_k g)$, que viene de la rapidez media, la mitad de $v_0$.
+    - answer: stopCheckNoG
+      feedback:
+        en: >-
+          That uses $\mu_k$ as the deceleration. The deceleration is $\mu_k g$, in m/s²: the friction $\mu_k mg$
+          divided by $m$.
+        es: >-
+          Eso usa $\mu_k$ como la desaceleración. La desaceleración es $\mu_k g$, en m/s²: el rozamiento $\mu_k mg$
+          dividido entre $m$.
+  hint:
+    en: The puck slows at $\mu_k g$; use the braking distance of uniformly accelerated motion.
+    es: El disco frena a $\mu_k g$; usa la distancia de frenado del movimiento uniformemente acelerado.
+  solution:
+    en: $a = \mu_k g = 0.981$ m/s², and $d = v_0^2 / 2a = 36 / 1.962 =$ {{stopCheck}} m.
+    es: $a = \mu_k g = 0{,}981$ m/s², y $d = v_0^2 / 2a = 36 / 1{,}962 =$ {{stopCheck}} m.
+
+- id: newton-angle-check
+  kind: problem
+  type: numeric
+  unit: °
+  prompt:
+    en: >-
+      A block rests on a board with $\mu_s = 0.7$. You tilt the board slowly. At what angle, in degrees, does the
+      block start to slide?
+    es: >-
+      Un bloque está en reposo sobre una tabla con $\mu_s = 0{,}7$. Inclinas la tabla poco a poco. ¿A qué ángulo, en
+      grados, empieza a deslizar el bloque?
+  answer: angleCheck
+  correct:
+    en: Right. It starts when $\tan\theta = \mu_s = 0.7$, at $\theta =$ {{angleCheck}}°, whatever its mass.
+    es: Correcto. Empieza cuando $\tan\theta = \mu_s = 0{,}7$, en $\theta =$ {{angleCheck}}°, sea cual sea su masa.
+  mistakes:
+    - answer: angleCheckSin
+      feedback:
+        en: >-
+          That solves $\sin\theta = 0.7$. The weight's part along the board, $mg\sin\theta$, is compared with
+          $\mu_s mg\cos\theta$, so it is the tangent that equals $\mu_s$.
+        es: >-
+          Eso resuelve $\operatorname{sen}\theta = 0{,}7$. La parte del peso a lo largo de la tabla,
+          $mg\operatorname{sen}\theta$, se compara con $\mu_s mg\cos\theta$, así que es la tangente la que vale $\mu_s$.
+    - answer: angleCheckCos
+      feedback:
+        en: >-
+          That solves $\cos\theta = 0.7$. Divide $mg\sin\theta = \mu_s mg\cos\theta$ by $mg\cos\theta$: $\tan\theta =
+          \mu_s$.
+        es: >-
+          Eso resuelve $\cos\theta = 0{,}7$. Divide $mg\operatorname{sen}\theta = \mu_s mg\cos\theta$ entre
+          $mg\cos\theta$: $\tan\theta = \mu_s$.
+  hint:
+    en: Set the weight's part along the board equal to the most static friction can hold.
+    es: Iguala la parte del peso a lo largo de la tabla con lo más que puede sujetar el rozamiento estático.
+  solution:
+    en: $mg\sin\theta = 0.7\, mg\cos\theta$ gives $\tan\theta = 0.7$, so $\theta =$ {{angleCheck}}°.
+    es: $mg\operatorname{sen}\theta = 0{,}7\, mg\cos\theta$ da $\tan\theta = 0{,}7$, así que $\theta =$ {{angleCheck}}°.
+
+# --- Lesson 5: the laboratory's predictions -----------------------------------------------------------------
+
+- id: lab-newton-mass
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      You double the block's mass to 4 kg, with the same push of 10 N on ice. How far does it go in the 4 s, in
+      meters?
+    es: >-
+      Duplicas la masa del bloque a 4 kg, con el mismo empujón de 10 N sobre hielo. ¿Cuánto avanza en los 4 s, en
+      metros?
+  answer: labHeavyX
+  correct:
+    en: >-
+      Right. The acceleration halves, to {{labHeavyA}} m/s², and so does $\tfrac12 a t^2$: {{labHeavyX}} m.
+    es: >-
+      Correcto. La aceleración se reduce a la mitad, a {{labHeavyA}} m/s², y con ella $\tfrac12 a t^2$:
+      {{labHeavyX}} m.
+  mistakes:
+    - answer: labMassSame
+      feedback:
+        en: >-
+          With no friction the mass still matters: it is the block's inertia. The same force on twice the mass gives
+          half the acceleration.
+        es: >-
+          Sin rozamiento la masa sigue importando: es la inercia del bloque. La misma fuerza sobre el doble de masa da
+          la mitad de aceleración.
+    - answer: labMassQuarter
+      feedback:
+        en: >-
+          A quarter of the distance would come from half the time. At a fixed time the distance is proportional to
+          the acceleration, which halves.
+        es: >-
+          La cuarta parte de la distancia vendría de la mitad del tiempo. A tiempo fijo la distancia es proporcional
+          a la aceleración, que se reduce a la mitad.
+  hint:
+    en: Find the new acceleration $F/m$, then use $x = \tfrac12 a t^2$.
+    es: Halla la nueva aceleración $F/m$, luego usa $x = \tfrac12 a t^2$.
+  solution:
+    en: $a = 10 / 4 =$ {{labHeavyA}} m/s², and $x = \tfrac12 \times 2.5 \times 16 =$ {{labHeavyX}} m.
+    es: $a = 10 / 4 =$ {{labHeavyA}} m/s², y $x = \tfrac12 \times 2{,}5 \times 16 =$ {{labHeavyX}} m.
+
+- id: lab-newton-longer
+  kind: prediction
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      The push of 8 N on the 2 kg block now lasts 2 s instead of 1 s. How fast does the block move after it, in
+      m/s?
+    es: >-
+      El empujón de 8 N sobre el bloque de 2 kg ahora dura 2 s en vez de 1 s. ¿Qué tan rápido se mueve el bloque
+      después, en m/s?
+  answer: labLongerV
+  correct:
+    en: Right. $v = F T / m = 8 \times 2 / 2 =$ {{labLongerV}} m/s, twice as fast for twice the impulse.
+    es: Correcto. $v = F T / m = 8 \times 2 / 2 =$ {{labLongerV}} m/s, el doble de rápido con el doble de impulso.
+  mistakes:
+    - answer: labLongerSquare
+      feedback:
+        en: >-
+          The velocity grows in proportion to the time of the push, not its square; it is the distance that grows as
+          $T^2$.
+        es: >-
+          La velocidad crece en proporción al tiempo del empujón, no a su cuadrado; es la distancia la que crece como
+          $T^2$.
+    - answer: labLongerSame
+      feedback:
+        en: >-
+          The push keeps speeding the block up for as long as it acts. Twice the time at the same acceleration gives
+          twice the velocity.
+        es: >-
+          El empujón sigue acelerando al bloque mientras actúa. El doble de tiempo con la misma aceleración da el
+          doble de velocidad.
+  hint:
+    en: The acceleration is $F/m$ while the push lasts.
+    es: La aceleración es $F/m$ mientras dura el empujón.
+  solution:
+    en: >-
+      $a = 8 / 2 = 4$ m/s² for 2 s from rest: $v =$ {{labLongerV}} m/s.
+    es: >-
+      $a = 8 / 2 = 4$ m/s² durante 2 s desde el reposo: $v =$ {{labLongerV}} m/s.
+
+- id: lab-newton-harder
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The 5 kg block holds against a push of 15 N, with $\mu_s = 0.4$ and $\mu_k = 0.3$. You push with 20 N
+      instead. What does it do?
+    es: >-
+      El bloque de 5 kg se sostiene contra un empujón de 15 N, con $\mu_s = 0{,}4$ y $\mu_k = 0{,}3$. Ahora empujas
+      con 20 N. ¿Qué hace?
+  options:
+    - text:
+        en: It slides, gently, pushed by 20 N minus the kinetic friction
+        es: Desliza, suavemente, empujado por 20 N menos el rozamiento cinético
+      correct: true
+      feedback:
+        en: >-
+          Right. 20 N is more than the {{holdMax}} N static friction can hold. Sliding, friction is $\mu_k N$,
+          14.7 N, so the net force is {{labHarderNet}} N and the acceleration {{labHarderA}} m/s².
+        es: >-
+          Correcto. 20 N es más que los {{holdMax}} N que puede sujetar el rozamiento estático. Deslizando, el
+          rozamiento es $\mu_k N$, 14,7 N, así que la fuerza neta es {{labHarderNet}} N y la aceleración
+          {{labHarderA}} m/s².
+    - text:
+        en: It stays put, since friction grows to match any push
+        es: Se queda quieto, ya que el rozamiento crece para igualar cualquier empujón
+      feedback:
+        en: >-
+          Static friction grows only up to $\mu_s N = 0.4 \times 49.05 =$ {{holdMax}} N. A push of 20 N is past
+          that limit.
+        es: >-
+          El rozamiento estático crece solo hasta $\mu_s N = 0{,}4 \times 49{,}05 =$ {{holdMax}} N. Un empujón de
+          20 N pasa ese límite.
+    - text:
+        en: It slides at $20/5 = 4$ m/s², since friction stops acting once it moves
+        es: Desliza a $20/5 = 4$ m/s², ya que el rozamiento deja de actuar cuando se mueve
+      feedback:
+        en: >-
+          Friction keeps acting while the block slides: kinetic friction, $\mu_k N$, smaller than the static limit
+          but not zero.
+        es: >-
+          El rozamiento sigue actuando mientras el bloque desliza: el cinético, $\mu_k N$, menor que el límite
+          estático pero no cero.
+
+- id: lab-newton-half
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      The block slides at 3 m/s and stops {{roughStopX}} m on with $\mu_k = 0.15$. You halve $\mu_k$ to 0.075. How
+      far does it slide now, in meters?
+    es: >-
+      El bloque se desliza a 3 m/s y se detiene a {{roughStopX}} m con $\mu_k = 0{,}15$. Reduces $\mu_k$ a la mitad,
+      a 0,075. ¿Cuánto se desliza ahora, en metros?
+  answer: labHalfX
+  correct:
+    en: >-
+      Right. $d = v_0^2 / (2\mu_k g)$ is inversely proportional to $\mu_k$: twice as far, {{labHalfX}} m.
+    es: >-
+      Correcto. $d = v_0^2 / (2\mu_k g)$ es inversamente proporcional a $\mu_k$: el doble, {{labHalfX}} m.
+  mistakes:
+    - answer: labHalfRoot
+      feedback:
+        en: >-
+          That multiplies by $\sqrt 2$. The distance is inversely proportional to $\mu_k$ itself, not to its square
+          root.
+        es: >-
+          Eso multiplica por $\sqrt 2$. La distancia es inversamente proporcional a $\mu_k$ mismo, no a su raíz
+          cuadrada.
+    - answer: labHalfFour
+      feedback:
+        en: >-
+          Four times as far would come from twice the speed. Half the friction halves the deceleration, which doubles
+          the distance.
+        es: >-
+          Cuatro veces más lejos vendría del doble de rapidez. La mitad del rozamiento reduce a la mitad la
+          desaceleración, lo que duplica la distancia.
+  hint:
+    en: How does $d = v_0^2 / (2\mu_k g)$ change when $\mu_k$ halves?
+    es: ¿Cómo cambia $d = v_0^2 / (2\mu_k g)$ cuando $\mu_k$ se reduce a la mitad?
+  solution:
+    en: $d = 9 / (2 \times 0.075 \times 9.81) =$ {{labHalfX}} m, twice {{roughStopX}} m.
+    es: $d = 9 / (2 \times 0{,}075 \times 9{,}81) =$ {{labHalfX}} m, el doble de {{roughStopX}} m.
+
+- id: lab-newton-heavy
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The 2 kg block slides down the 30° slope at {{slopeA}} m/s². You make it five times heavier, 10 kg. What
+      happens to its acceleration?
+    es: >-
+      El bloque de 2 kg desliza por la pendiente de 30° a {{slopeA}} m/s². Lo haces cinco veces más pesado, 10 kg.
+      ¿Qué pasa con su aceleración?
+  options:
+    - text:
+        en: It stays the same
+        es: Sigue igual
+      correct: true
+      feedback:
+        en: >-
+          Right. The weight's part along the slope and the friction both grow five times, and so does the inertia:
+          $a = g(\sin\theta - \mu_k\cos\theta)$ has no $m$.
+        es: >-
+          Correcto. La parte del peso a lo largo de la pendiente y el rozamiento crecen cinco veces, y también la
+          inercia: $a = g(\operatorname{sen}\theta - \mu_k\cos\theta)$ no tiene $m$.
+    - text:
+        en: It is five times larger, since the weight pulling it down is five times larger
+        es: Es cinco veces mayor, ya que el peso que tira de él es cinco veces mayor
+      feedback:
+        en: >-
+          The weight is five times larger, but so is the mass it has to accelerate, and so is the friction. The
+          ratio does not change.
+        es: >-
+          El peso es cinco veces mayor, pero también la masa que debe acelerar, y también el rozamiento. El cociente
+          no cambia.
+    - text:
+        en: It is five times smaller, since the block has five times the inertia
+        es: Es cinco veces menor, ya que el bloque tiene cinco veces la inercia
+      feedback:
+        en: >-
+          The inertia is five times larger, but so is the net force on the block. Each force on it is proportional to
+          its mass.
+        es: >-
+          La inercia es cinco veces mayor, pero también la fuerza neta sobre el bloque. Cada fuerza sobre él es
+          proporcional a su masa.
+
+- id: lab-newton-steep
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The block rests on a 20° slope with $\mu_s = 0.5$. You tilt the slope to 25°, and then to 30°. What does it
+      do?
+    es: >-
+      El bloque está en reposo sobre una pendiente de 20° con $\mu_s = 0{,}5$. Inclinas la pendiente a 25°, y luego
+      a 30°. ¿Qué hace?
+  options:
+    - text:
+        en: It holds at 25° and slides at 30°
+        es: Se sostiene a 25° y desliza a 30°
+      correct: true
+      feedback:
+        en: >-
+          Right. It holds while $\tan\theta \le 0.5$, up to {{reposeAngle}}°: $\tan 25^\circ = 0.47$ is below, and
+          $\tan 30^\circ = 0.58$ above.
+        es: >-
+          Correcto. Se sostiene mientras $\tan\theta \le 0{,}5$, hasta {{reposeAngle}}°: $\tan 25^\circ = 0{,}47$ está
+          por debajo, y $\tan 30^\circ = 0{,}58$ por encima.
+    - text:
+        en: It slides already at 25°
+        es: Desliza ya a 25°
+      feedback:
+        en: >-
+          At 25° the weight's part along the slope is {{labAlmostFriction}} N, still less than the
+          {{labAlmostMax}} N static friction can give.
+        es: >-
+          A 25° la parte del peso a lo largo de la pendiente es {{labAlmostFriction}} N, todavía menos que los
+          {{labAlmostMax}} N que puede dar el rozamiento estático.
+    - text:
+        en: It holds at both, since static friction keeps a resting block at rest
+        es: Se sostiene en ambos, ya que el rozamiento estático mantiene en reposo a un bloque en reposo
+      feedback:
+        en: >-
+          Static friction has a limit, $\mu_s mg\cos\theta$, which shrinks as the slope steepens while the pull down
+          it, $mg\sin\theta$, grows.
+        es: >-
+          El rozamiento estático tiene un límite, $\mu_s mg\cos\theta$, que se reduce al empinarse la pendiente
+          mientras el tirón hacia abajo, $mg\operatorname{sen}\theta$, crece.
+
+# --- Lesson 6: final assessment ---------------------------------------------------------------------------
+
+- id: final-newton-first
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A space probe far from any star or planet moves at 15 km/s with its engines off. What happens to its
+      velocity?
+    es: >-
+      Una sonda espacial lejos de cualquier estrella o planeta se mueve a 15 km/s con los motores apagados. ¿Qué
+      pasa con su velocidad?
+  options:
+    - text:
+        en: It stays the same, in size and direction
+        es: Se queda igual, en tamaño y dirección
+      correct: true
+      feedback:
+        en: >-
+          Right. With no net force the first law holds: the probe keeps its velocity, with no fuel spent.
+        es: >-
+          Correcto. Sin fuerza neta se cumple la primera ley: la sonda conserva su velocidad, sin gastar combustible.
+    - text:
+        en: It slowly decreases, since the engines are off
+        es: Disminuye poco a poco, ya que los motores están apagados
+      feedback:
+        en: >-
+          The engines are needed to change the velocity, not to keep it. With nothing to slow it, the probe keeps its
+          15 km/s.
+        es: >-
+          Los motores hacen falta para cambiar la velocidad, no para mantenerla. Sin nada que la frene, la sonda
+          conserva sus 15 km/s.
+    - text:
+        en: It drops to zero at once
+        es: Baja a cero de inmediato
+      feedback:
+        en: >-
+          That would be an enormous change of velocity, which would need an enormous force. Here there is none.
+        es: >-
+          Eso sería un cambio de velocidad enorme, que necesitaría una fuerza enorme. Aquí no hay ninguna.
+
+- id: final-newton-net
+  final: true
+  kind: problem
+  type: numeric
+  unit: m/s²
+  prompt:
+    en: A cart of 80 kg is pushed with 600 N against a friction of 200 N. What is its acceleration, in m/s²?
+    es: Un carro de 80 kg se empuja con 600 N contra un rozamiento de 200 N. ¿Cuál es su aceleración, en m/s²?
+  answer: finalNet
+  correct:
+    en: Right. $\Sigma F = 600 - 200 = 400$ N and $a = 400 / 80 =$ {{finalNet}} m/s².
+    es: Correcto. $\Sigma F = 600 - 200 = 400$ N y $a = 400 / 80 =$ {{finalNet}} m/s².
+  mistakes:
+    - answer: finalNetNoFriction
+      feedback:
+        en: That uses the push alone. The friction takes 200 N of it; only the net force accelerates the cart.
+        es: Eso usa solo el empujón. El rozamiento se lleva 200 N; solo la fuerza neta acelera el carro.
+    - answer: finalNetAdd
+      feedback:
+        en: That adds the friction. It points against the push, so it is subtracted.
+        es: Eso suma el rozamiento. Apunta en contra del empujón, así que se resta.
+  hint:
+    en: Net force first, with signs; then divide by the mass.
+    es: Primero la fuerza neta, con signos; luego divide entre la masa.
+  solution:
+    en: $a = (600 - 200) / 80 =$ {{finalNet}} m/s².
+    es: $a = (600 - 200) / 80 =$ {{finalNet}} m/s².
+
+- id: final-newton-pairs
+  final: true
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A horse pulls a cart forward, and by the third law the cart pulls the horse back just as hard. How can the
+      two start moving forward?
+    es: >-
+      Un caballo jala un carro hacia adelante, y por la tercera ley el carro jala al caballo hacia atrás con la
+      misma fuerza. ¿Cómo pueden empezar a moverse hacia adelante?
+  options:
+    - text:
+        en: >-
+          The two forces act on different bodies; the horse moves forward because the ground pushes it forward
+          harder than the cart pulls it back
+        es: >-
+          Las dos fuerzas actúan sobre cuerpos distintos; el caballo avanza porque el suelo lo empuja hacia adelante
+          con más fuerza de la que el carro lo jala hacia atrás
+      correct: true
+      feedback:
+        en: >-
+          Right. Each body moves under the forces on it. The horse pushes the ground back, the ground pushes it
+          forward, and that beats the cart's pull; the cart moves because the horse's pull beats its friction.
+        es: >-
+          Correcto. Cada cuerpo se mueve bajo las fuerzas que actúan sobre él. El caballo empuja el suelo hacia atrás,
+          el suelo lo empuja hacia adelante, y eso le gana al jalón del carro; el carro avanza porque el jalón del
+          caballo le gana a su rozamiento.
+    - text:
+        en: The horse pulls a little harder than the cart pulls back
+        es: El caballo jala un poco más fuerte de lo que el carro jala hacia atrás
+      feedback:
+        en: >-
+          The forces of a pair are always equal, even while the two speed up. What differs is the other forces on
+          each body.
+        es: >-
+          Las fuerzas de un par siempre son iguales, incluso mientras los dos aceleran. Lo que cambia son las demás
+          fuerzas sobre cada cuerpo.
+    - text:
+        en: They cannot; the two forces cancel, so nothing moves
+        es: No pueden; las dos fuerzas se anulan, así que nada se mueve
+      feedback:
+        en: >-
+          Forces cancel only when they act on the same body. The horse's pull acts on the cart and the cart's pull on
+          the horse.
+        es: >-
+          Las fuerzas se anulan solo cuando actúan sobre el mismo cuerpo. El jalón del caballo actúa sobre el carro y
+          el del carro sobre el caballo.
+
+- id: final-newton-normal
+  final: true
+  kind: problem
+  type: numeric
+  unit: N
+  prompt:
+    en: A suitcase of 12 kg rests on a ramp tilted 25°. How large is the normal force on it, in newtons?
+    es: Una maleta de 12 kg está en reposo sobre una rampa inclinada 25°. ¿Qué tan grande es la fuerza normal sobre ella, en newtons?
+  answer: finalNormal
+  correct:
+    en: Right. $N = mg\cos\theta = 12 \times 9.81 \times \cos 25^\circ =$ {{finalNormal}} N.
+    es: Correcto. $N = mg\cos\theta = 12 \times 9{,}81 \times \cos 25^\circ =$ {{finalNormal}} N.
+  mistakes:
+    - answer: finalNormalWeight
+      feedback:
+        en: That is the whole weight. On a ramp the normal force balances only the part across it, $mg\cos\theta$.
+        es: Ese es el peso entero. En una rampa la fuerza normal equilibra solo la parte a través de ella, $mg\cos\theta$.
+    - answer: finalNormalSin
+      feedback:
+        en: That is $mg\sin\theta$, the weight's part along the ramp, which friction holds.
+        es: Eso es $mg\operatorname{sen}\theta$, la parte del peso a lo largo de la rampa, que sujeta el rozamiento.
+  hint:
+    en: Across the ramp nothing moves.
+    es: A través de la rampa nada se mueve.
+  solution:
+    en: $N = mg\cos 25^\circ = 117.72 \times 0.906 =$ {{finalNormal}} N.
+    es: $N = mg\cos 25^\circ = 117{,}72 \times 0{,}906 =$ {{finalNormal}} N.
+
+- id: final-newton-static
+  final: true
+  kind: problem
+  type: numeric
+  unit: N
+  prompt:
+    en: >-
+      A crate of 20 kg rests on a level floor with $\mu_s = 0.4$ and $\mu_k = 0.3$. You push it with 50 N. How large
+      is the friction on it, in newtons?
+    es: >-
+      Una caja de 20 kg está en reposo sobre un piso horizontal con $\mu_s = 0{,}4$ y $\mu_k = 0{,}3$. La empujas con
+      50 N. ¿Qué tan grande es el rozamiento sobre ella, en newtons?
+  answer: finalStatic
+  correct:
+    en: >-
+      Right. $\mu_s N =$ {{finalStaticMax}} N is more than the push, so the crate holds and the friction is
+      {{finalStatic}} N.
+    es: >-
+      Correcto. $\mu_s N =$ {{finalStaticMax}} N es más que el empujón, así que la caja se sostiene y el rozamiento
+      es {{finalStatic}} N.
+  mistakes:
+    - answer: finalStaticMax
+      feedback:
+        en: That is the most static friction can hold. It gives only what the push asks for.
+        es: Eso es lo más que puede sujetar el rozamiento estático. Da solo lo que pide el empujón.
+    - answer: finalStaticKinetic
+      feedback:
+        en: That is kinetic friction, for a sliding crate. This one does not slide.
+        es: Ese es el rozamiento cinético, para una caja que desliza. Esta no desliza.
+  hint:
+    en: Does the crate move? Compare the push with $\mu_s N$.
+    es: ¿Se mueve la caja? Compara el empujón con $\mu_s N$.
+  solution:
+    en: $\mu_s N = 0.4 \times 196.2 =$ {{finalStaticMax}} N $> 50$ N, so the friction balances the push, {{finalStatic}} N.
+    es: $\mu_s N = 0{,}4 \times 196{,}2 =$ {{finalStaticMax}} N $> 50$ N, así que el rozamiento equilibra el empujón, {{finalStatic}} N.
+
+- id: final-newton-stop
+  final: true
+  kind: problem
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A car skids to a stop from 20 m/s on a level road with $\mu_k = 0.7$. How far does it slide, in meters?
+    es: >-
+      Un auto derrapa hasta detenerse desde 20 m/s en un camino horizontal con $\mu_k = 0{,}7$. ¿Cuánto se desliza,
+      en metros?
+  answer: finalStop
+  correct:
+    en: Right. $d = v_0^2 / (2\mu_k g) = 400 / 13.734 =$ {{finalStop}} m, whatever the car's mass.
+    es: Correcto. $d = v_0^2 / (2\mu_k g) = 400 / 13{,}734 =$ {{finalStop}} m, sea cual sea la masa del auto.
+  mistakes:
+    - answer: finalStopNoTwo
+      feedback:
+        en: That leaves out the 2. The car covers the stop at its average speed, half of $v_0$.
+        es: Eso omite el 2. El auto recorre el frenado a su rapidez media, la mitad de $v_0$.
+    - answer: finalStopLinear
+      feedback:
+        en: That uses $v_0$ instead of $v_0^2$. The distance grows as the square of the speed.
+        es: Eso usa $v_0$ en vez de $v_0^2$. La distancia crece con el cuadrado de la rapidez.
+  hint:
+    en: The car slows at $\mu_k g$.
+    es: El auto frena a $\mu_k g$.
+  solution:
+    en: $a = 0.7 \times 9.81 = 6.867$ m/s², and $d = 400 / (2 \times 6.867) =$ {{finalStop}} m.
+    es: $a = 0{,}7 \times 9{,}81 = 6{,}867$ m/s², y $d = 400 / (2 \times 6{,}867) =$ {{finalStop}} m.
