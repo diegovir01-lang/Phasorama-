@@ -1,0 +1,74 @@
+{/* Energía cinética y potencial, lección 3 (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="La energía de un resorte">
+
+La fuerza de un resorte también es conservativa. En la unidad anterior su trabajo de $x_1$ a $x_2$ era la diferencia de dos triángulos, $W_e = \tfrac12 k x_1^2 - \tfrac12 k x_2^2$: solo depende de dónde empieza y termina el movimiento. Así que un resorte tiene una energía potencial propia.
+
+<Definition term="Energía potencial elástica">
+
+Un resorte de constante $k$, comprimido o estirado $x$ desde su longitud libre, tiene la **energía potencial elástica**
+
+$$
+U_e = \tfrac12\, k\, x^2
+$$
+
+en joules, de modo que el trabajo del resorte es $W_e = -\Delta U_e$. Es cero en la longitud libre y positiva en los dos sentidos, comprimido o estirado.
+
+</Definition>
+
+Con la gravedad y un resorte actuando a la vez, la energía mecánica tiene tres términos, y sin rozamiento sigue sin cambiar:
+
+$$
+E = K + U_g + U_e
+$$
+
+<Figure id="energy-spring" caption="Un resorte de 1000 N/m comprimido 0,2 m, contra la posición: U_e = ½kx², una parábola, empieza en 20 J. Mientras el resorte empuja al carrito hacia afuera, K = E − U_e crece tanto como baja U_e, y en x = 0 los 20 J son todos cinéticos." />
+
+<KnowledgeCheck id="energy-stretch-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Un lanzamiento">
+
+<Simulation preset="launch" />
+
+En <Preset name="launch" />, un carrito de $m = 1$ kg parte de $x_0 = -0{,}2$ m con $v_0 = 0$ m/s sobre una pista plana, con un resorte de $k = 1000$ N/m, durante $t_{\max} = 3$ s. El resorte empieza comprimido 0,2 m y guarda $\tfrac12 \times 1000 \times 0{,}2^2 =$ <Value of="launchU" /> J. Empuja al carrito hacia afuera, y cuando el carrito lo deja, en $x = 0$ después de <Value of="launchTime" /> ms, todo eso es cinético: $\tfrac12 m v^2 = \tfrac12 k x_0^2$, y
+
+$$
+v = |x_0|\,\sqrt{\frac{k}{m}}
+$$
+
+$0{,}2 \times \sqrt{1000/1} =$ <Value of="launchV" /> m/s.
+
+<KnowledgeCheck id="energy-launch-check" />
+
+</ConceptSection>
+
+<ConceptSection title="De un resorte a una altura, y de vuelta">
+
+<Simulation preset="launchup" />
+
+En <Preset name="launchup" />, un carrito de $m = 1$ kg parte de $x_0 = -0{,}2$ m con $v_0 = 0$ m/s antes de una subida de $H = 3$ m de alto, con un resorte de $k = 1000$ N/m, durante $t_{\max} = 5$ s. Los 20 J del resorte se vuelven energía cinética y luego gravitatoria: el carrito sube hasta que $m g h = 20$ J, a <Value of="launchupH" /> m, sin llegar a lo alto de la subida de 3 m. Vuelve, comprime el resorte los mismos 0,2 m a los <Value of="launchupBackTime" /> s, y sale lanzado otra vez. La energía pasa de $U_e$ a $K$ a $U_g$ y de vuelta, y $E$ se queda en 20 J.
+
+<Simulation preset="bounce" />
+
+En <Preset name="bounce" />, un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s sobre una colina de $H = 4$ m de alto, con un resorte de $k = 200$ N/m, durante $t_{\max} = 5$ s. Parte a media altura del lado izquierdo de la colina, a 2 m sobre el suelo, con $U_g =$ <Value of="bounceU" /> J. Baja hasta el resorte al pie de la colina y lo comprime hasta que todo eso está en el resorte, $\tfrac12 k c^2 = m g h$, con una compresión de
+
+$$
+c = \sqrt{\frac{2 m g h}{k}}
+$$
+
+$\sqrt{2 \times 19{,}62 / 200} =$ <Value of="bounceC" /> m. Luego el resorte lo devuelve hasta los 2 m de los que vino.
+
+<KnowledgeCheck id="energy-bounce-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- La fuerza de un resorte es conservativa: un resorte de constante $k$ comprimido o estirado $x$ guarda la energía potencial elástica $U_e = \tfrac12 k x^2$, con $W_e = -\Delta U_e$.
+- $U_e$ es la misma para una compresión y un estiramiento del mismo tamaño, y cero en la longitud libre.
+- Sin rozamiento la energía mecánica $E = K + U_g + U_e$ se mantiene mientras la energía pasa de un término a otro.
+- Un resorte comprimido $x$ lanza una masa $m$ a $v = |x|\sqrt{k/m}$; un cuerpo de energía $E$ lo comprime $c = \sqrt{2E/k}$.
+
+</Summary>

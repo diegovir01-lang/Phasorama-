@@ -1,0 +1,66 @@
+{/* Energía cinética y potencial, lección 1 (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="La energía del movimiento">
+
+La unidad anterior terminó con una cuenta: los trabajos de todas las fuerzas sobre un cuerpo suman el cambio de una sola cantidad, $\tfrac12 m v^2$. Esa cantidad merece un nombre propio, porque describe al cuerpo en un momento, no a una fuerza a lo largo de un tramo del movimiento.
+
+<Definition term="Energía cinética">
+
+Un cuerpo de masa $m$ que se mueve con rapidez $v$ tiene la **energía cinética**
+
+$$
+K = \tfrac12\, m\, v^2
+$$
+
+en joules, 1 J = 1 kg·m²/s². Por el teorema trabajo-energía es el trabajo neto que cuesta llevar el cuerpo del reposo a $v$, y el trabajo que puede hacer sobre lo que lo detenga.
+
+</Definition>
+
+<Simulation preset="cruise" />
+
+En <Preset name="cruise" />, un carrito de $m = 2$ kg parte de $x_0 = 0$ m con $v_0 = 4$ m/s sobre una pista plana, durante $t_{\max} = 4$ s. Los carritos de esta unidad corren por pistas sin rozamiento, sujetos a sus rieles. Sobre este no actúa ninguna fuerza a lo largo de la pista: su peso y el empuje de los rieles son ambos perpendiculares al movimiento, así que ninguno hace trabajo. El carrito mantiene sus 4 m/s, y la barra azul mantiene $K = \tfrac12 \times 2 \times 4^2 =$ <Value of="cruiseK" /> J hasta el final de la pista, al que llega después de <Value of="cruiseExit" /> s.
+
+La energía cinética no tiene dirección: la rapidez entra al cuadrado, así que un carrito que va a la izquierda a 4 m/s tiene la misma $K$ que uno que va a la derecha a 4 m/s. Nunca es negativa, y es cero solo en reposo.
+
+<KnowledgeCheck id="energy-kinetic-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El doble de rápido">
+
+Como la rapidez va al cuadrado, la energía cinética crece mucho más deprisa que la rapidez. El doble de rápido es cuatro veces la energía cinética, el triple de rápido nueve veces. El doble de masa a la misma rapidez es solo el doble de energía cinética.
+
+<Figure id="energy-square" caption="La energía cinética del carrito de 2 kg contra su rapidez: una parábola. A 4 m/s es 16 J; a 8 m/s, el doble de rápido, es 64 J, cuatro veces más." />
+
+Por eso la rapidez importa tanto en un choque: a 100 km/h un auto lleva cuatro veces la energía cinética que tiene a 50 km/h, y sus frenos, o aquello contra lo que choque, deben absorberla toda.
+
+<KnowledgeCheck id="energy-double-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Cambiar rapidez por altura">
+
+<Simulation preset="climb" />
+
+En <Preset name="climb" />, un carrito de $m = 2$ kg parte de $x_0 = 0$ m con $v_0 = 6$ m/s antes de una subida de $H = 10$ m de alto, durante $t_{\max} = 4$ s. Parte con <Value of="climbK" /> J. En la subida su peso tiene una parte a lo largo de la pista, cuesta abajo, y el carrito se frena; se detiene a una altura de <Value of="climbH" /> m después de <Value of="climbTurnTime" /> s y vuelve a bajar. De vuelta en el tramo plano se mueve otra vez a <Value of="climbBackV" /> m/s, la rapidez con que partió, y lleva sus 36 J hasta la pared del extremo izquierdo de la pista.
+
+El trabajo de la gravedad en la subida, $-m g h$, se llevó los 36 J; su trabajo en la bajada, $+m g h$, los devolvió. El teorema trabajo-energía dice hasta dónde sube el carrito: todo $K_0$ se ha ido cuando $m g h = \tfrac12 m v_0^2$, a
+
+$$
+h = \frac{v_0^2}{2g}
+$$
+
+$6^2 / (2 \times 9{,}81) =$ <Value of="climbH" /> m, sea cual sea la masa, ya que $m$ se cancela. La lección siguiente convierte el trabajo de la gravedad en una energía de posición, para que los 36 J no se pierdan en la subida, solo se guarden.
+
+<KnowledgeCheck id="energy-height-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Un cuerpo de masa $m$ con rapidez $v$ tiene la energía cinética $K = \tfrac12 m v^2$, en joules: el trabajo neto que costó llevarlo del reposo a $v$.
+- La energía cinética no tiene dirección y nunca es negativa; crece con el cuadrado de la rapidez: el doble de rápido, cuatro veces la energía.
+- En una pista plana sin rozamiento ninguna fuerza hace trabajo a lo largo del movimiento, y $K$ se mantiene.
+- Al subir, un cuerpo pierde su energía cinética por el trabajo de la gravedad y la recupera toda al bajar; si parte con $v_0$, sube $h = v_0^2/(2g)$, sea cual sea su masa.
+
+</Summary>

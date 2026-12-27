@@ -1,0 +1,115 @@
+{/* Energía cinética y potencial, lección 5: el laboratorio (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El panel de arriba muestra el carrito, visto de lado, sobre su pista, con las alturas $h$ en metros a la izquierda y las posiciones $x$ abajo. La pista va de una pared en $x = -2$ m hasta su final en $x = 12$ m, y cuando $k > 0$ un resorte a la izquierda tiene su extremo libre en $x = 0$. La flecha azul sobre el carrito es su velocidad. Una línea naranja discontinua marca $h_{\text{ref}}$, donde $U_g = 0$, y una línea naranja discontinua más corta que sube de ella hasta el carrito es la altura del carrito sobre ella.
+
+El panel del medio es el diagrama de energía, sobre el mismo eje $x$: $U_g(x)$ en naranja, la $U_e$ del resorte en magenta donde actúa, y $E$ como una recta horizontal negra. El punto azul sobre la curva es el carrito, y el segmento azul encima de él, hasta la recta, es su energía cinética $K = E - U$. La franja sombreada y los marcadores huecos muestran dónde $U \le E$, el tramo al que puede llegar el carrito, y sus puntos de retorno. El panel de abajo muestra $K$, $U_g$, $U_e$ y $E$ como barras, en joules. El menú de capas oculta la altura y los puntos de retorno.
+
+Los controles fijan la forma $\hat h(x)$ de la pista y su altura $H$; la masa $m$ del carrito; la constante $k$ del resorte, 0 para ninguno; dónde parte el carrito, $x_0$, y su velocidad inicial $v_0$ a lo largo de la pista; la altura $h_{\text{ref}}$ donde $U_g = 0$; y la duración $t_{\max}$ de la corrida. La ecuación sobre los controles muestra cómo entra cada uno. Debajo de los controles, la tabla de **resultados** lee el último momento de la corrida: cada energía junto a su fórmula, $E$ junto a $E_0$, el tramo donde $U \le E$, dónde el carrito se da la vuelta por primera vez o pasa por un punto plano de su pista, y cuánto comprime el resorte.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, córrela y compara. Qué observar, y por qué ocurre, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="El doble de rapidez" preset="climb">
+
+Un carrito de $m = 2$ kg parte de $x_0 = 0$ m con $v_0 = 6$ m/s antes de una subida de $H = 10$ m de alto, durante $t_{\max} = 4$ s. Sube hasta <Value of="climbH" /> m antes de darse la vuelta. Después duplicarás su rapidez inicial. Predice primero.
+
+<KnowledgeCheck id="lab-energy-fast" />
+
+<Reveal after="lab-energy-fast">
+
+- **Observa.** La barra azul se vacía en la naranja mientras el carrito sube; en el punto de retorno $K = 0$ y $U_g = 36$ J.
+- **Después.** Pon $v_0$ en 12 m/s: el carrito parte con <Value of="labFastK" /> J y sube hasta <Value of="labFastH" /> m.
+- **Explica.** $h = v_0^2/(2g)$: el doble de rapidez es cuatro veces la energía cinética, y cuatro veces la altura.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Un carrito más pesado" preset="slide">
+
+Un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s sobre un tobogán de $H = 10$ m de alto, durante $t_{\max} = 3$ s. Llega abajo a <Value of="slideV" /> m/s. Después duplicarás su masa. Predice primero.
+
+<KnowledgeCheck id="lab-energy-heavy" />
+
+<Reveal after="lab-energy-heavy">
+
+- **Observa.** Al bajar, la barra naranja cae de 49,05 J a cero, y la azul sube a los mismos 49,05 J.
+- **Después.** Pon $m$ en 2 kg: cada barra es el doble de alta, <Value of="labHeavyU" /> J al inicio, y el carrito llega abajo a <Value of="labHeavyV" /> m/s, en el mismo momento.
+- **Explica.** Las dos energías son proporcionales a la masa, $\tfrac12 m v^2 = m g h$, y $m$ se cancela: la rapidez, $\sqrt{2gh}$, solo depende de la altura.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="La mitad de alto" preset="slide">
+
+Un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s sobre un tobogán de $H = 10$ m de alto, durante $t_{\max} = 3$ s. Parte a 5 m de altura y llega abajo a <Value of="slideV" /> m/s. Después reducirás la altura del tobogán a la mitad. Predice primero.
+
+<KnowledgeCheck id="lab-energy-half" />
+
+<Reveal after="lab-energy-half">
+
+- **Observa.** El carrito parte a 5 m de altura, a medio camino del tobogán, y $E = 49{,}05$ J.
+- **Después.** Pon $H$ en 5 m: ahora el carrito parte a 2,5 m de altura con <Value of="labHalfU" /> J y llega abajo a <Value of="labHalfV" /> m/s.
+- **Explica.** La mitad de altura es la mitad de energía, pero la rapidez va con su raíz cuadrada: $9{,}90/\sqrt2 = 7{,}00$ m/s, no la mitad.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Cuatro veces la constante del resorte" preset="bounce">
+
+Un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s sobre una colina de $H = 4$ m de alto, con un resorte de $k = 200$ N/m, durante $t_{\max} = 5$ s. Comprime el resorte <Value of="bounceC" /> m. Después harás la constante del resorte cuatro veces mayor. Predice primero.
+
+<KnowledgeCheck id="lab-energy-stiff" />
+
+<Reveal after="lab-energy-stiff">
+
+- **Observa.** Cuando el carrito se detiene sobre el resorte, la barra magenta guarda todos los 19,62 J con que partió el carrito.
+- **Después.** Pon $k$ en 800 N/m: el carrito baja con la misma energía y comprime el resorte <Value of="labStiffC" /> m.
+- **Explica.** $\tfrac12 k c^2$ debe seguir valiendo 19,62 J, así que $c = \sqrt{2E/k}$: cuatro veces la constante del resorte, la mitad de compresión.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="El doble de compresión" preset="launch">
+
+Un carrito de $m = 1$ kg parte de $x_0 = -0{,}2$ m con $v_0 = 0$ m/s sobre una pista plana, con un resorte de $k = 1000$ N/m, durante $t_{\max} = 3$ s. El resorte lo lanza a <Value of="launchV" /> m/s. Después comprimirás el resorte el doble. Predice primero.
+
+<KnowledgeCheck id="lab-energy-deeper" />
+
+<Reveal after="lab-energy-deeper">
+
+- **Observa.** La barra magenta empieza en 20 J y se vacía en la azul en una fracción de segundo.
+- **Después.** Pon $x_0$ en −0,4 m: el resorte guarda <Value of="labDeeperU" /> J, y el carrito lo deja a <Value of="labDeeperV" /> m/s, después de los mismos <Value of="launchTime" /> ms.
+- **Explica.** $U_e = \tfrac12 k x_0^2$ es cuatro veces mayor, así que la rapidez, $|x_0|\sqrt{k/m}$, es el doble. El tiempo sobre el resorte, un cuarto de su oscilación, no depende de cuánto se comprimió.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Por encima de la colina" preset="trapped">
+
+Un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 10$ m/s sobre una montaña rusa de $H = 10$ m de alto, durante $t_{\max} = 6$ s. Se da la vuelta a <Value of="trappedH" /> m, por debajo de la cima de 6 m. Después lo harás partir a 12 m/s. Predice primero.
+
+<KnowledgeCheck id="lab-energy-over" />
+
+<Reveal after="lab-energy-over">
+
+- **Observa.** En el diagrama de energía la recta $E = 50$ J pasa por debajo de la cima, y la franja sombreada se detiene antes de ella.
+- **Después.** Pon $v_0$ en 12 m/s: $E =$ <Value of="overE" /> J pasa por encima de la cima, y el carrito la cruza a <Value of="overTopV" /> m/s.
+- **Explica.** En la cima $K = E - m g\, 6 = 72 - 58{,}86 = 13{,}14$ J, así que $v = \sqrt{2 \times 13{,}14 / 1}$. Las energías se restan; las rapideces no.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

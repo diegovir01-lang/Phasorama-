@@ -1,0 +1,66 @@
+{/* Kinetic and potential energy, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The energy of motion">
+
+The last unit ended with an account: the works of all the forces on a body add up to the change in one quantity, $\tfrac12 m v^2$. That quantity deserves a name of its own, because it describes the body at one moment, not a force over a stretch of motion.
+
+<Definition term="Kinetic energy">
+
+A body of mass $m$ moving at speed $v$ has the **kinetic energy**
+
+$$
+K = \tfrac12\, m\, v^2
+$$
+
+in joules, 1 J = 1 kg·m²/s². By the work–energy theorem it is the net work it takes to bring the body from rest to $v$, and the work it can do on whatever stops it.
+
+</Definition>
+
+<Simulation preset="cruise" />
+
+In <Preset name="cruise" />, a car of $m = 2$ kg starts at $x_0 = 0$ m with $v_0 = 4$ m/s on a level track, for $t_{\max} = 4$ s. The cars of this unit run on tracks without friction, held on their rails. No force along the track acts on this one: its weight and the push of the rails are both perpendicular to the motion, so neither does work. The car keeps its 4 m/s, and the blue bar keeps $K = \tfrac12 \times 2 \times 4^2 =$ <Value of="cruiseK" /> J all the way to the end of the track, which it reaches after <Value of="cruiseExit" /> s.
+
+Kinetic energy has no direction: the speed enters squared, so a car moving left at 4 m/s has the same $K$ as one moving right at 4 m/s. It is never negative, and it is zero only at rest.
+
+<KnowledgeCheck id="energy-kinetic-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Twice as fast">
+
+Because the speed is squared, the kinetic energy grows much faster than the speed. Twice as fast is four times the kinetic energy, three times as fast nine times. Twice the mass at the same speed is only twice the kinetic energy.
+
+<Figure id="energy-square" caption="The kinetic energy of the 2 kg car against its speed: a parabola. At 4 m/s it is 16 J; at 8 m/s, twice as fast, it is 64 J, four times as much." />
+
+This is why speed matters so much in a crash: at 100 km/h a car carries four times the kinetic energy it has at 50 km/h, and its brakes, or whatever it hits, must take all of it.
+
+<KnowledgeCheck id="energy-double-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Trading speed for height">
+
+<Simulation preset="climb" />
+
+In <Preset name="climb" />, a car of $m = 2$ kg starts at $x_0 = 0$ m with $v_0 = 6$ m/s before a rise $H = 10$ m high, for $t_{\max} = 4$ s. It starts with <Value of="climbK" /> J. On the rise its weight has a part along the track, down the slope, and the car slows; it stops at a height of <Value of="climbH" /> m after <Value of="climbTurnTime" /> s and rolls back down. Back on the level it moves at <Value of="climbBackV" /> m/s again, the speed it started with, and carries its 36 J on to the wall at the left end of the track.
+
+Gravity's work on the way up, $-m g h$, took the 36 J away; its work on the way down, $+m g h$, gave them back. The work–energy theorem says how high the car gets: all of $K_0$ is gone when $m g h = \tfrac12 m v_0^2$, at
+
+$$
+h = \frac{v_0^2}{2g}
+$$
+
+$6^2 / (2 \times 9.81) =$ <Value of="climbH" /> m, whatever the mass, since $m$ cancels. The next lesson turns gravity's work into an energy of position, so that the 36 J are not lost on the way up, only stored.
+
+<KnowledgeCheck id="energy-height-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- A body of mass $m$ at speed $v$ has the kinetic energy $K = \tfrac12 m v^2$, in joules: the net work it took to bring it from rest to $v$.
+- Kinetic energy has no direction and is never negative; it grows with the square of the speed: twice as fast, four times the energy.
+- On a level track without friction no force does work along the motion, and $K$ stays the same.
+- Climbing, a body loses its kinetic energy to gravity's work and gets all of it back coming down; starting at $v_0$, it rises $h = v_0^2/(2g)$, whatever its mass.
+
+</Summary>

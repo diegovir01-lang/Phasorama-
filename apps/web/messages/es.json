@@ -1321,6 +1321,95 @@
         "leaveValue": "en t = {t} s, v = {v} m/s",
         "leaveNote": "en x = 0, el extremo libre del resorte"
       }
+    },
+    "energy-track": {
+      "title": "Un carrito en una pista y su energía",
+      "describe": "Un carrito de masa m = {m} kg en una pista sin rozamiento, visto de lado: {track, select, level {una pista plana} slide {un tobogán de {H} m de alto hasta un suelo plano} drop {una caída de {H} m de alto, el doble de empinada que el tobogán} valley {un valle entre dos lados de {H} m de alto} hill {una colina de {H} m de alto} step {una subida desde un suelo plano a un nivel {H} m más alto} other {una montaña rusa: un valle, una colina de 0,6 H, un valle de 0,2 H y una subida hasta H = {H} m}}{spring, select, yes {, con un resorte de k = {k} N/m al principio, su extremo libre en x = 0} other {}}. Debajo están la energía potencial U frente a la posición x, con la energía total E como una recta, y las energías como barras. Sale de x₀ = {x0} m, a h = {h0} m, con v₀ = {v0} m/s; U_g vale cero en h_ref = {href} m, así que K = {K0} J, U_g = {Ug0} J, U_e = {Ue0} J y E = {E0} J.{turns, select, yes { Se da la vuelta por primera vez en t = {turnTime} s, en x = {turnX} m y h = {turnH} m, donde U = E.} other {}}{passes, select, yes { Pasa primero por x = {passX} m, donde la pista está plana, a {passV} m/s.} other {}}{leaves, select, yes { Deja el resorte a {leaveV} m/s.} other {}}{exits, select, yes { Llega a un extremo de la pista en t = {exitTime} s, a {exitV} m/s.} other {}} Después de {time} s está en x = {x} m con v = {v} m/s: K = {K} J, U_g = {Ug} J, U_e = {Ue} J, y E sigue valiendo {E} J.",
+      "params": {
+        "track": "ĥ(x), la forma de la pista",
+        "H": "H, la altura de la pista (m)",
+        "m": "m, la masa del carrito (kg)",
+        "k": "k, la constante del resorte (N/m), 0 para ninguno",
+        "x0": "x₀, dónde sale el carrito (m)",
+        "v0": "v₀, la velocidad inicial a lo largo de la pista (m/s)",
+        "href": "h_ref, la altura donde U_g = 0 (m)",
+        "duration": "tₘₐₓ, la duración de la corrida (s)"
+      },
+      "options": {
+        "track": {
+          "level": "Plana",
+          "slide": "Un tobogán hasta el suelo",
+          "drop": "Una caída más empinada",
+          "valley": "Un valle",
+          "hill": "Una colina",
+          "step": "Una subida a un nivel más alto",
+          "coaster": "Una montaña rusa: valle, colina, valle, subida"
+        }
+      },
+      "presets": {
+        "valley": "Soltado a 5 m en un valle",
+        "cruise": "Rodando en una pista plana",
+        "climb": "Rodando cuesta arriba",
+        "slide": "Por un tobogán",
+        "drop": "Por una caída más empinada",
+        "zero": "El cero de U_g movido a 5 m",
+        "launch": "Lanzado por un resorte",
+        "launchup": "Lanzado cuesta arriba",
+        "bounce": "Por una colina hasta un resorte",
+        "trapped": "Atrapado bajo una colina",
+        "over": "Por encima de la colina",
+        "perch": "En reposo en la cima",
+        "nudge": "Empujado desde la cima"
+      },
+      "layers": {
+        "height": "La altura del carrito sobre h_ref",
+        "turning": "Donde U = E: los puntos de retorno"
+      },
+      "canvas": {
+        "track": "el carrito en su pista, alturas h (m)",
+        "diagram": "diagrama de energía: U(x) y E (J)",
+        "bars": "energía (J)",
+        "kinetic": "cinética",
+        "gravity": "gravitatoria",
+        "spring": "elástica",
+        "total": "total"
+      },
+      "readout": {
+        "title": "Resultados: las energías",
+        "time": "Tiempo t",
+        "timeValue": "t = {t} s",
+        "timeNote": "{exits, select, yes {donde el carrito llega a un extremo de la pista} other {la duración de la corrida, tₘₐₓ}}",
+        "position": "Posición y altura",
+        "positionValue": "x = {x} m, h = {h} m",
+        "positionNote": "desde x₀ = {x0} m, donde h = {h0} m",
+        "kinetic": "Energía cinética",
+        "kineticValue": "K = ½mv² = {K} J",
+        "kineticNote": "v = {v} m/s; al inicio K₀ = {K0} J",
+        "gravity": "Energía potencial gravitatoria",
+        "gravityValue": "U_g = mg(h − h_ref) = {U} J",
+        "gravityNote": "{m} × 9,81 × ({h} − {href}); al inicio {U0} J",
+        "spring": "Energía potencial elástica",
+        "springValue": "U_e = ½kx² = {U} J",
+        "springNote": "{pressed, select, yes {½ × {k} × {c}², el resorte comprimido {c} m} other {cero mientras el carrito no toca el resorte, x ≥ 0}}; al inicio {U0} J",
+        "total": "Energía mecánica",
+        "totalValue": "E = K + U_g + U_e = {E} J",
+        "totalNote": "al inicio E₀ = {E0} J: sin rozamiento no cambia",
+        "turn": "Dónde se da la vuelta",
+        "turnValue": "en t = {t} s, x = {x} m, h = {h} m",
+        "turnNote": "{spring, select, yes {sobre el resorte, donde ½kx² = E − U_g} other {donde U_g = E: v² / (2g) por encima de donde se movía a v}}",
+        "pass": "Dónde pasa por un punto plano de la pista",
+        "passValue": "en x = {x} m, h = {h} m, v = {v} m/s",
+        "passNote": "√(2(E − U)/m) ahí",
+        "compression": "Lo más que se comprime el resorte",
+        "compressionValue": "{c} m",
+        "compressionNote": "donde ½kx² = E − U_g",
+        "leave": "Dónde deja el resorte",
+        "leaveValue": "en t = {t} s, v = {v} m/s",
+        "leaveNote": "en x = 0, el extremo libre del resorte",
+        "region": "Por dónde puede ir el carrito",
+        "regionValue": "{wall, select, yes {desde la pared} other {desde x = {left} m}} {escapes, select, yes {hasta el final de la pista} other {hasta x = {right} m}}",
+        "regionNote": "donde U(x) ≤ E"
+      }
     }
   },
   "privacy": {

@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { ANGLES as PROJ_ANGLES, BASIC as PROJ_BASIC, CLIFF as PROJ_CLIFF, flight as projFlight, LIGHT as PROJ_LIGHT, LINEAR as PROJ_LINEAR, preset as projPreset, rangeCurve as projRangeCurve, RANGE_TERMINALS, stateAt as projStateAt, trace as projTrace } from "../src/components/learn/figures/projectile-data";
 import { FIGURE_IDS } from "../src/components/learn/figure-ids";
 import { acceleration as nlAcceleration, COAST as NL_COAST, forces as nlForces, frictionFor, HOLD as NL_HOLD, NUDGE as NL_NUDGE, PERCH as NL_PERCH, ROUGH as NL_ROUGH, scene as nlScene, state as nlState } from "../src/components/learn/figures/newton-data";
+import { CRUISE as EN_CRUISE, LAUNCH as EN_LAUNCH, OVER as EN_OVER, pieces as enPieces, potentialAt as enU, reach as enReach, rests as enRests, SLIDE as EN_SLIDE, SPEEDS as EN_SPEEDS, kinetic as enK, startEnergy as enE, TRAPPED as EN_TRAPPED, VALLEY as EN_VALLEY, ZERO as EN_ZERO } from "../src/components/learn/figures/energy-data";
 import { BRAKE as WK_BRAKE, brakingDistance, LAUNCH as WK_LAUNCH, PULL as WK_PULL, ropeWork, scene as wkScene, springForce as wkSpring, UPDOWN as WK_UPDOWN, workCurves, worksAt } from "../src/components/learn/figures/work-data";
 import { CHASE as AM_CHASE, curve as amCurve, MOVING as AM_MOVING, scene as amScene, START as AM_START, stateA as amStateA, stateB as amStateB, STOP_SPEEDS, stopping as amStopping, THROW as AM_THROW, MIRROR_OFFSETS } from "../src/components/learn/figures/motion-data";
 import { FIGURES } from "../src/components/learn/figures";
@@ -1785,5 +1786,73 @@ describe("mechanical work figures agree with the lessons' equations", () => {
     expect(worksAt(WK_LAUNCH, wkScene(WK_LAUNCH).contacts[0]!.time).spring).toBeCloseTo(n.launchWe!, 12);
     both("work-area", "pushes with 20 N", "empuja con 20 N");
     both("work-area", "its area, 1 J", "su área, 1 J");
+  });
+});
+
+describe("kinetic and potential energy figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES["kinetic-potential-energy"]!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["kinetic-potential-energy"]!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+  const both = (id: string, en: string, es: string) => {
+    expect(label(id, "en")).toContain(en);
+    expect(label(id, "es")).toContain(es);
+  };
+  const g = 9.81;
+
+  it("energy-square: K = ½mv², twice the speed four times the energy", () => {
+    expect(EN_SPEEDS[1]).toBe(2 * EN_SPEEDS[0]);
+    expect(enK(EN_CRUISE.m, EN_SPEEDS[0])).toBe(n.squareLow);
+    expect(enK(EN_CRUISE.m, EN_SPEEDS[1])).toBe(n.squareHigh);
+    expect(enE(EN_CRUISE)).toBe(n.cruiseK);
+    both("energy-square", "16 J at 4 m/s and 64 J at 8 m/s", "16 J a 4 m/s y 64 J a 8 m/s");
+  });
+
+  it("energy-steps: the drops of the pieces add up to the whole height, whatever their slopes", () => {
+    const parts = enPieces(EN_SLIDE);
+    expect(parts).toHaveLength(5);
+    for (let i = 1; i < parts.length; i++) expect(parts[i]!.drop).toBeLessThan(parts[i - 1]!.drop);
+    expect(parts.reduce((s, q) => s + q.drop, 0)).toBeCloseTo(5, 12);
+    expect(EN_SLIDE.m * g * 5).toBeCloseTo(n.slideU!, 12);
+    both("energy-steps", "they add up to 5 m", "suman 5 m");
+    both("energy-steps", "= 49.05 J", "= 49,05 J");
+  });
+
+  it("energy-zero: moving the zero shifts U_g and E by m g h_ref, and the turning points stay at 3 m and 9 m", () => {
+    for (const x of [0, 2, 3, 6, 9, 12]) expect(enU(EN_ZERO, x)).toBeCloseTo(enU(EN_VALLEY, x) - g * 5, 12);
+    expect(enE(EN_VALLEY)).toBeCloseTo(n.valleyE!, 12);
+    expect(enE(EN_ZERO)).toBeCloseTo(0, 12);
+    for (const p of [EN_VALLEY, EN_ZERO]) {
+      expect(enReach(p).left).toBeCloseTo(3, 9);
+      expect(enReach(p).right).toBeCloseTo(9, 9);
+    }
+    both("energy-zero", "from 98.1 J at the ends", "de 98,1 J en los extremos");
+    both("energy-zero", "from 49.05 J down to −49.05 J", "de 49,05 J a −49,05 J");
+  });
+
+  it("energy-spring: U_e = ½kx² starts at 20 J and K = E − U_e grows to all of it at x = 0", () => {
+    expect(enU(EN_LAUNCH, -0.2)).toBeCloseTo(0.5 * 1000 * 0.04, 12);
+    expect(enE(EN_LAUNCH)).toBeCloseTo(n.launchU!, 12);
+    expect(enE(EN_LAUNCH) - enU(EN_LAUNCH, -0.1)).toBeCloseTo(15, 12);
+    expect(enU(EN_LAUNCH, 0)).toBe(0);
+    expect(enU(EN_LAUNCH, 0.05)).toBe(0);
+    both("energy-spring", "a black line at 20 J", "una recta negra en 20 J");
+    both("energy-spring", "the kinetic energy there, 15 J", "la energía cinética ahí, 15 J");
+  });
+
+  it("energy-diagram: turning points where E meets U, and stable valleys around an unstable hilltop", () => {
+    expect(enE(EN_TRAPPED)).toBe(n.trappedE);
+    expect(enE(EN_OVER)).toBe(n.overE);
+    expect(enReach(EN_TRAPPED).left).toBeCloseTo(n.trappedLeft!, 12);
+    expect(enReach(EN_TRAPPED).right).toBeCloseTo(n.trappedRight!, 12);
+    expect(enReach(EN_OVER).left).toBeCloseTo(n.overLeft!, 12);
+    expect(enReach(EN_OVER).right).toBeCloseTo(n.overRight!, 12);
+    for (const p of [EN_TRAPPED, EN_OVER]) for (const x of [enReach(p).left, enReach(p).right]) expect(enU(p, x)).toBeCloseTo(enE(p), 9);
+    expect(enU(EN_TRAPPED, 6)).toBeCloseTo(n.hillU!, 12);
+    expect(enRests(EN_TRAPPED).map((e) => e.kind)).toEqual(["stable", "unstable", "stable"]);
+    both("energy-diagram", "whose top has U = 58.86 J", "cuya cima tiene U = 58,86 J");
+    both("energy-diagram", "x = 1.49 m and x = 5.05 m", "x = 1,49 m y x = 5,05 m");
+    both("energy-diagram", "x = 1.16 m and x = 10.74 m", "x = 1,16 m y x = 10,74 m");
   });
 });

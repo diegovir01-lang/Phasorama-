@@ -330,3 +330,15 @@ export {
   type WorkParams,
   type WorkScene,
 } from "./work-block";
+export {
+  energyTrack,
+  follow as energyFollow,
+  heightAt as energyHeightAt,
+  potential as energyPotential,
+  profile as energyProfile,
+  region as energyRegion,
+  sceneFor as energyScene,
+  type EnergyParams,
+  type EnergyScene,
+  type TrackEvent as EnergyEvent,
+} from "./energy-track";

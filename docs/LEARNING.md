@@ -219,7 +219,9 @@ for the string (its T, μ, c, γ, start shape, x₀ or n and height, and the bar
 `projectile-lessons.test.ts` for the thrown ball (its v₀, θ, h₀, g, air and vₜ, and the landings, tops, best
 angles and energy its lessons state in words), `uniform-acceleration-lessons.test.ts` for motion along a line (A's
 x₀, v₀, a and reaction time, the rule at rest, B and t_max, and the gaps, stops, turns, meetings and falls its lessons
-state in words) and `newtons-laws-lessons.test.ts` for the block (its m, v₀, floor or slope, friction, push and
+state in words), `newtons-laws-lessons.test.ts` for the block (its m, v₀, floor or slope, friction, push and
 t_max, and the velocities kept, the friction that holds or vanishes, the stops and the turns its lessons state in
-words) and `work-lessons.test.ts` for the pulled block (its m, x₀, v₀, floor or slope, friction, rope, spring and
-t_max, and the works, stops, turns and returns its lessons state in words, with ΣW = ΔK in every run).
+words), `work-lessons.test.ts` for the pulled block (its m, x₀, v₀, floor or slope, friction, rope, spring and
+t_max, and the works, stops, turns and returns its lessons state in words, with ΣW = ΔK in every run) and
+`energy-lessons.test.ts` for the car on its track (its m, x₀, v₀, track and height, spring, h_ref and t_max, and the
+speeds, turns, compressions and rests its lessons state in words, with E kept in every run).

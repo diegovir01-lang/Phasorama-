@@ -15,6 +15,7 @@
     "./lotka-volterra": "./src/lotka-volterra/index.ts",
     "./newton-block": "./src/newton-block/index.ts",
     "./work-block": "./src/work-block/index.ts",
+    "./energy-track": "./src/energy-track/index.ts",
     "./orbits": "./src/orbits/index.ts",
     "./accelerated-motion": "./src/accelerated-motion/index.ts",
     "./coupled-oscillators": "./src/coupled-oscillators/index.ts",

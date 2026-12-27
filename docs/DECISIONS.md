@@ -1501,6 +1501,70 @@ and a spring, the work–energy theorem and power, the ideas the energy units af
 - *Work and energy* gains its first module; nineteen units in all.
 - Pro gains a unit; the free path is unchanged.
 
+## ADR-053 · A new unit: kinetic and potential energy, with a car on a frictionless track and a spring at its start (Pro, first lesson free) · accepted (your instruction) · 2026-12-27
+
+**Context.** After mechanical work (ADR-052) the standing instruction is to keep building the modules marked "coming
+soon", in the style of the others. *Work and energy* listed *Kinetic and potential energy* as planned, and the work unit
+already pointed on to it. It turns the work–energy theorem into energies a body stores: ½mv², m g h and ½kx², the
+mechanical energy that a frictionless motion keeps, and the energy diagram that tells where a body can go before it
+is solved.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: kinetic energy (½mv² from the work–energy theorem, twice the speed four times the
+  energy, a car that climbs v₀²/(2g) and comes back at its start speed); gravitational potential energy (gravity's work
+  −m g Δh whatever the path, U_g = m g (h − h_ref), every slide giving √(2gh) at the bottom, a valley the car leaves and
+  climbs back to the same height, and a moved zero that shifts U_g and E but not the motion); elastic potential energy
+  (Hooke's law, ½kx² as the triangle under kx, the same stretched or compressed, a launch at |x₀|√(k/m), a launch onto a
+  rise, a car caught by a spring at the foot of a hill); energy diagrams (K = E − U, turning points where U = E, a car
+  trapped in a valley or over the hill, F = −dU/dx, stable valleys and an unstable hilltop, a car that rests on the top
+  until it is nudged); the laboratory (six experiments, each with a prediction before the explanation); and the
+  synthesis. It points back to mechanical work and on to conservation of energy, simple harmonic motion and equilibria
+  and linearization.
+- **Its simulation** (`packages/sims/src/energy-track`, version 1.0.0) follows a car of mass m on a track h(x), held on
+  its rails, with no friction: m v̇ = −m g sin α + Fₑ and ẋ = v cos α along the track, tan α = h′(x), and Fₑ = −kx for
+  x < 0, where a spring's free end sits at x = 0 in front of a wall at x = −2 m. Seven tracks (`level`, `slide`, `drop`,
+  `valley`, `hill`, `step`, `coaster`) are nodes joined by smooth steps of degree seven, level at every node, scaled by
+  the height H, so that fixed-step RK4 (0.5 ms) keeps its fourth order through the nodes; on the level start with or
+  without the spring the motion is exact. The run finds the turns, the nodes passed, where the car touches and leaves
+  the spring and where it reaches an end of the track, which ends the run. The parameters are the track, H, m, k, x₀,
+  v₀, h_ref (where U_g = 0) and t_max. Every frame carries h, K, U_g, U_e and their sum E. It draws three panels: the car
+  on its track with its velocity, the wall and the spring, and h_ref dashed; the energy diagram on the same x axis, U(x)
+  with the level line E, the car as a dot on U and the gap up to E as its K; and the energies as bars, K, U_g, U_e and E.
+  Layers: `height` (the car's height above h_ref) and `turning` (the band where U ≤ E and its ends). Presets: `valley`,
+  `cruise`, `climb`, `slide`, `drop`, `zero`, `launch`, `launchup`, `bounce`, `trapped`, `over`, `perch`, `nudge`. The
+  readout (`EnergyTrackReadout`) gives the time, the position and height, K beside ½mv₀², U_g with m, h and h_ref, U_e
+  while the spring is pressed, E beside its start value, the interval the energy allows, the first turn, the first node
+  passed, the greatest compression and where the car leaves the spring.
+- **Its references** (`science/phasorama_science/energy_track.py`, `energy-track-structure.json`). SciPy's DOP853
+  (rtol = atol = 1e-13) integrates the same law for every preset and 60 random runs, segment by segment, with terminal
+  events at the segment edges and events where the velocity reaches zero; SymPy derives the kinetic energy from the
+  theorem, gravity's work along any path, the zero work of the normal force, that E is kept, the speed at the bottom,
+  the height of a climb, the spring's area, the launch speed and the smooth step's flatness at the nodes. The TypeScript
+  tests check the runs against DOP853 to 1e-8, E at every frame, and what the lessons state.
+- **Its figures** (`figures/energy.tsx`, numbers from `figures/energy-data.ts`, the module's own `profile`, `heightAt`,
+  `potential`, `energies`, `region` and `equilibria`): blue, the car and its kinetic energy; orange, gravity and U_g;
+  magenta, the spring and U_e; ink, the mechanical energy E; gray, the track and the guides. Five figures: K against v
+  for the 2 kg car, 16 J at 4 m/s and 64 J at 8 m/s; the slide cut into five straight pieces whose drops add up to 5 m;
+  U_g along the valley for h_ref = 0 and 5 m, 49.05 J apart, with the same turning points; the spring's ½kx² for
+  1000 N/m with E = 20 J and K = E − U_e; and the coaster's energy diagram with E = 50 J trapped below the 58.86 J
+  hilltop, E = 72 J over it, and the stable and unstable rests. The cover is the car on the coaster above its energy
+  diagram. Tests check each against the lessons and the formulas.
+- **What a lesson describes, its simulation loads.** `energy-lessons.test.ts` checks that every simulation and experiment
+  names m, x₀, v₀, the track and its height, the spring, h_ref and t_max, and that the descriptions in words hold: E
+  kept in every run, the cruise's constant speed, the climb that comes back at 6 m/s, the same speed from every slide,
+  the moved zero that leaves the motion unchanged, the launch speed and the compression, the turning points, the car
+  that stays on the hilltop, and every experiment's comparison.
+- **Its laboratory equation** shows m v̇ = −m g sin α + Fₑ, ẋ = v cos α, h(x) = H ĥ(x) with tan α = h′(x), g, the spring's
+  Fₑ and U_e for x < 0 and zero beyond, E = ½mv² + m g (h − h_ref) + U_e, x(0) = x₀, v(0) = v₀ and 0 ≤ t ≤ t_max, every
+  control marked (ADR-039); the track's shape is ĥ. The spring's force and energy are written Fₑ and U_e (elastic), as
+  in the work unit. The clock reads t in seconds.
+
+**Consequences.**
+- *Work and energy* gains its second module; twenty units in all.
+- Pro gains a unit; the free path is unchanged.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

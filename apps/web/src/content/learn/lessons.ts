@@ -490,4 +490,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/work/06-synthesis.es.mdx"),
     },
   },
+  "kinetic-potential-energy": {
+    kinetic: {
+      en: () => import("../../../../../content/learn/kinetic-potential-energy/01-kinetic.en.mdx"),
+      es: () => import("../../../../../content/learn/kinetic-potential-energy/01-kinetic.es.mdx"),
+    },
+    gravitational: {
+      en: () => import("../../../../../content/learn/kinetic-potential-energy/02-gravitational.en.mdx"),
+      es: () => import("../../../../../content/learn/kinetic-potential-energy/02-gravitational.es.mdx"),
+    },
+    elastic: {
+      en: () => import("../../../../../content/learn/kinetic-potential-energy/03-elastic.en.mdx"),
+      es: () => import("../../../../../content/learn/kinetic-potential-energy/03-elastic.es.mdx"),
+    },
+    diagrams: {
+      en: () => import("../../../../../content/learn/kinetic-potential-energy/04-diagrams.en.mdx"),
+      es: () => import("../../../../../content/learn/kinetic-potential-energy/04-diagrams.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/kinetic-potential-energy/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/kinetic-potential-energy/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/kinetic-potential-energy/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/kinetic-potential-energy/06-synthesis.es.mdx"),
+    },
+  },
 };

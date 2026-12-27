@@ -443,3 +443,22 @@ lessons state.
 | 4 Variable forces and power | Work as an area | The area under a force that varies | `work-area`: the spring's force against position, the triangle under it and five midpoint strips | Graph (exact) | done |
 | 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the arrows, the F(x) panel, the bars and the readout; lessons 1–4 explain them | — | not needed |
 | Unit page | — | What the unit is about | Cover: a block dragged by a rope at 30° with its forces, beside the bars of the rope's and the friction's works, their sum and ΔK | Cover (data) | done |
+
+## Kinetic and potential energy (done)
+
+Every figure is drawn from the unit's own model (`energy-data.ts`, which calls the simulation's `profile`, `heightAt`,
+`potential`, `energies`, `region` and `equilibria`, the functions the laboratory evaluates at every frame). Colors, as in
+the simulation: blue, the car and its kinetic energy; orange, gravity and its potential energy U_g; magenta, the spring
+and its U_e; ink, the mechanical energy E; gray, the track and the guides. Tests check each figure's numbers against the
+lesson; `energy-lessons.test.ts` checks that each simulation's description names the car's mass, start, start velocity,
+track and height, spring, zero of U_g and duration, and the speeds, turns and rests its lessons state.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 Kinetic energy | Twice the speed | Why the speed counts twice | `energy-square`: K against v for the 2 kg car, 16 J at 4 m/s and 64 J at 8 m/s | Graph (exact) | done |
+| 2 Gravitational potential energy | The work of gravity | Why the path does not matter | `energy-steps`: the slide from 5 m cut into five straight pieces, their drops adding up to 5 m | Diagram (exact) | done |
+| 2 | Where U_g is zero | Moving the zero moves E, not the motion | `energy-zero`: U_g along the valley for h_ref = 0 and 5 m, 49.05 J apart, with the same turning points | Graph (exact) | done |
+| 3 Elastic potential energy | The launch | How U_e turns into K | `energy-spring`: ½kx² for 1000 N/m from 0.2 m, the line E = 20 J and K = E − U_e | Graph (exact) | done |
+| 4 Energy diagrams | Turning points | Where a car can go | `energy-diagram`: the coaster's U(x) with E = 50 J below the 58.86 J hilltop and E = 72 J above it, the turning points and the stable and unstable rests | Graph (exact) | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the track, the energy diagram, the bars and the readout; lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: the car on the coaster above its energy diagram, the gap from U up to E its kinetic energy | Cover (data) | done |

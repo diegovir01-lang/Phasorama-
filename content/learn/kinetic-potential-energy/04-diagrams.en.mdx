@@ -1,0 +1,64 @@
+{/* Kinetic and potential energy, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Reading U(x)">
+
+The middle panel of the simulation is an **energy diagram**: the potential energy $U(x) = U_g + U_e$ against the position, and the mechanical energy $E$ as a horizontal line, since it does not change. At every position the gap between the two is the kinetic energy:
+
+$$
+K = E - U(x)
+$$
+
+Kinetic energy is never negative, so the car can only be where $U(x) \le E$, under the line. Where the curve meets the line, $K = 0$: the car stops there for an instant and turns back. These are the **turning points**, and between them lies the stretch of track the car can reach.
+
+<Simulation preset="trapped" />
+
+In <Preset name="trapped" />, a car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 10$ m/s on a coaster $H = 10$ m high, for $t_{\max} = 6$ s. It starts at the bottom of the first valley, where $U = 0$, so $E = K_0 =$ <Value of="trappedE" /> J. The hill to its right is 6 m high, and $U$ there is $1 \times 9.81 \times 6 =$ <Value of="hillU" /> J, more than $E$: the line passes under the hilltop. The car climbs to <Value of="trappedH" /> m on either side, turning back at $x =$ <Value of="trappedLeft" /> m and $x =$ <Value of="trappedRight" /> m, and stays trapped in the valley.
+
+<Figure id="energy-diagram" caption="The coaster's energy diagram for the 1 kg car: U(x) with its two valleys and the 6 m hill between them. The line E = 50 J meets the curve at the turning points x = 1.49 m and x = 5.05 m, under the hilltop's 58.86 J; the line E = 72 J clears the hilltop and meets the curve at x = 1.16 m and x = 10.74 m." />
+
+<KnowledgeCheck id="energy-trapped-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Over the hill">
+
+<Simulation preset="over" />
+
+In <Preset name="over" />, a car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 12$ m/s on a coaster $H = 10$ m high, for $t_{\max} = 8$ s. Now $E =$ <Value of="overE" /> J, above the hilltop's 58.86 J. The car slows on the way up but crosses the top with $K = E - U$ left, at <Value of="overTopV" /> m/s, after <Value of="overTopTime" /> s. It speeds up through the second valley, climbs the last rise to <Value of="overH" /> m, where $U = E$ again, and comes back the same way.
+
+The diagram also shows the force. Along a level stretch, a short step $\Delta x$ lets a force $F$ do the work $F\,\Delta x = -\Delta U$, so $F = -\Delta U/\Delta x$, and for steps that shrink:
+
+$$
+F = -\frac{dU}{dx}
+$$
+
+For the spring, $U_e = \tfrac12 k x^2$ gives $F = -k x$, Hooke's law. On a slope the same holds along the track: the force along it, $-m g \sin\alpha$, is minus the rate at which $U_g$ grows with the distance along the track. Either way the force points down the slope of the diagram, toward lower $U$, and it is zero where the curve is flat.
+
+<KnowledgeCheck id="energy-force-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Equilibrium">
+
+Where the force is zero, a car at rest stays at rest: an **equilibrium**. On the diagram that is where $U(x)$ is flat, at the bottom of a valley or the top of a hill, and the two are very different. Nudged from a valley's bottom, a car feels a force back toward it and rocks about it: a **stable** equilibrium, a minimum of $U$. Nudged from a hilltop, it feels a force that pushes it farther away: an **unstable** equilibrium, a maximum of $U$.
+
+<Simulation preset="perch" />
+
+In <Preset name="perch" />, a car of $m = 1$ kg starts at $x_0 = 6$ m with $v_0 = 0$ m/s on a coaster $H = 10$ m high, for $t_{\max} = 4$ s. It sits on the hilltop, where the track is level, and stays there: no force acts along the track.
+
+<Simulation preset="nudge" />
+
+In <Preset name="nudge" />, a car of $m = 1$ kg starts at $x_0 = 6$ m with $v_0 = 0.5$ m/s on a coaster $H = 10$ m high, for $t_{\max} = 12$ s. The push gives it only <Value of="nudgeK" /> J, but the slope does the rest: it runs down through the second valley at <Value of="nudgeV" /> m/s, climbs the last rise, comes back over the hilltop at the 0.5 m/s it started with, and turns back on the far side of the first valley at <Value of="nudgeH" /> m, just above the hilltop's 6 m. A car at rest at a valley's bottom would stay there, and a small push would only rock it.
+
+<KnowledgeCheck id="energy-equilibrium-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- An energy diagram draws $U(x)$ and the constant $E$ against the position; the gap between them is the kinetic energy, $K = E - U(x)$.
+- A body can only be where $U(x) \le E$; it turns back at the **turning points**, where $U = E$.
+- The force is minus the slope of the potential energy, $F = -dU/dx$: it points toward lower $U$.
+- Where $U$ is flat the force is zero: a minimum of $U$ is a **stable** equilibrium, a maximum an **unstable** one.
+
+</Summary>

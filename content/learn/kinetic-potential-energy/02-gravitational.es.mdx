@@ -1,0 +1,98 @@
+{/* Energía cinética y potencial, lección 2 (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Un trabajo que solo depende de la altura">
+
+En la unidad anterior la gravedad hizo el trabajo $-m g\, d \operatorname{sen}\theta = -m g\, \Delta h$ sobre un bloque que subió una distancia $d$ por una pendiente de ángulo $\theta$: solo contaba el cambio de altura. Una pista con colinas y valles no es más difícil. Córtala en tramos tan cortos que sean rectos, cada uno una pequeña pendiente que sube $\Delta h_i$: la gravedad hace $-m g\, \Delta h_i$ en cada uno, y las subidas suman el cambio de altura completo.
+
+<Figure id="energy-steps" caption="Un tobogán curvo de 5 m de alto cortado en cinco tramos rectos, cada uno con su bajada. En cada tramo la gravedad hace m g por su bajada, sea cual sea su pendiente; sumados, m g por los 5 m completos." />
+
+$$
+W_g = -m g\,(h - h_0)
+$$
+
+El camino no importa, solo las alturas de sus extremos. Una fuerza cuyo trabajo solo depende de dónde empieza y termina el movimiento se llama **conservativa**, y su trabajo se puede guardar como una energía de posición.
+
+<Definition term="Energía potencial gravitatoria">
+
+Un cuerpo de masa $m$ a la altura $h$ tiene la **energía potencial gravitatoria**
+
+$$
+U_g = m g\, h
+$$
+
+en joules, de modo que el trabajo de la gravedad es menos su cambio, $W_g = -\Delta U_g$. Al subir, el trabajo de la gravedad es negativo y $U_g$ crece; al bajar, al revés.
+
+</Definition>
+
+<KnowledgeCheck id="energy-ug-check" />
+
+</ConceptSection>
+
+<ConceptSection title="La energía mecánica">
+
+En las pistas de la simulación actúan dos fuerzas sobre el carrito: su peso y el empuje de los rieles, perpendicular a la pista. El empuje no hace trabajo, así que el trabajo neto es solo el de la gravedad, y el teorema trabajo-energía dice $K - K_0 = W_g = -(U_g - U_{g0})$. Junta los términos de cada momento de un lado:
+
+$$
+K + U_g = K_0 + U_{g0}
+$$
+
+<Definition term="Energía mecánica">
+
+La suma $E = K + U$ de las energías cinética y potencial de un cuerpo es su **energía mecánica**. Cuando solo hacen trabajo fuerzas conservativas, no cambia: lo que pierde $K$ lo gana $U$, y al revés.
+
+</Definition>
+
+<Simulation preset="slide" />
+
+En <Preset name="slide" />, un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s sobre un tobogán de $H = 10$ m de alto, durante $t_{\max} = 3$ s. Parte a 5 m de altura con $U_g = 1 \times 9{,}81 \times 5 =$ <Value of="slideU" /> J y sin energía cinética. Al bajar, la barra naranja de $U_g$ se encoge y la barra azul de $K$ crece otro tanto, y la barra negra de $E$ no se mueve. Abajo toda es cinética: $\tfrac12 m v^2 = m g h$, y
+
+$$
+v = \sqrt{2 g h}
+$$
+
+$\sqrt{2 \times 9{,}81 \times 5} =$ <Value of="slideV" /> m/s, que alcanza después de <Value of="slideTime" /> s.
+
+<Simulation preset="drop" />
+
+En <Preset name="drop" />, un carrito de $m = 1$ kg parte de $x_0 = 1{,}5$ m con $v_0 = 0$ m/s sobre una caída de $H = 10$ m de alto, durante $t_{\max} = 3$ s. La caída es el doble de empinada que el tobogán, y el carrito también parte en ella a 5 m de altura. Llega abajo antes, después de <Value of="dropTime" /> s, pero con los mismos <Value of="dropV" /> m/s: la rapidez depende de cuánto bajó el carrito, no de la forma del camino. El doble de masa tampoco la cambiaría, ya que $m$ se cancela en $\tfrac12 m v^2 = m g h$.
+
+<KnowledgeCheck id="energy-drop-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Subir por el otro lado">
+
+<Simulation preset="valley" />
+
+En <Preset name="valley" />, un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s en un valle de $H = 10$ m de profundidad, durante $t_{\max} = 6$ s. Baja, pasa por el fondo a <Value of="valleyV" /> m/s y sube por el otro lado, donde se detiene en $x =$ <Value of="valleyTurnX" /> m, a <Value of="valleyTurnH" /> m de altura, la altura de la que partió, después de <Value of="valleyTurnTime" /> s. Luego vuelve y se detiene otra vez donde partió. Su energía, $E =$ <Value of="valleyE" /> J, lo lleva exactamente hasta esa altura de cada lado, y no más arriba.
+
+Sin rozamiento el carrito va y viene entre esos dos puntos mientras dure la corrida. El diagrama de energía del panel del medio muestra por qué debe detenerse donde se detiene; la lección 4 lo lee.
+
+</ConceptSection>
+
+<ConceptSection title="¿Dónde está el cero?">
+
+La altura $h$ de $U_g = m g h$ se mide desde un nivel que elegimos: el suelo, una mesa, el fondo del valle. Si se elige otro, cada $U_g$ cambia en la misma cantidad, así que cada diferencia de $U_g$, y cada trabajo, queda igual. En la simulación el nivel donde $U_g = 0$ es $h_{\text{ref}}$, dibujado como una línea naranja discontinua:
+
+$$
+U_g = m g\,(h - h_{\text{ref}})
+$$
+
+<Simulation preset="zero" />
+
+En <Preset name="zero" />, un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s en un valle de $H = 10$ m de profundidad, con $U_g = 0$ en $h_{\text{ref}} = 5$ m, durante $t_{\max} = 6$ s. Es el valle anterior con el cero movido a la altura de la que parte el carrito: ahí $U_g = 0$, así que $E =$ <Value of="zeroE" /> J, y en el fondo $U_g =$ <Value of="zeroBottomU" /> J, negativa porque el fondo está por debajo del cero. El carrito se mueve exactamente igual que antes.
+
+<Figure id="energy-zero" caption="La energía potencial gravitatoria del carrito a lo largo del valle para dos elecciones del cero: h_ref = 0 m, el fondo, y h_ref = 5 m, donde parte el carrito. Las dos curvas tienen la misma forma, separadas 49,05 J, y cada una toca su propia energía E donde el carrito se da la vuelta, en x = 3 m y x = 9 m." />
+
+<KnowledgeCheck id="energy-zero-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- El trabajo de la gravedad por cualquier camino es $W_g = -m g\,(h - h_0)$: solo depende de las alturas de los extremos, así que la gravedad es una fuerza conservativa.
+- Su energía potencial es $U_g = m g h$, con $W_g = -\Delta U_g$.
+- Cuando solo la gravedad hace trabajo, la energía mecánica $E = K + U_g$ se mantiene. Soltado desde una altura $h$, un cuerpo llega abajo con $v = \sqrt{2 g h}$, sea cual sea la forma del camino y sea cual sea su masa.
+- El cero de $U_g$ se puede poner a cualquier altura $h_{\text{ref}}$: eso desplaza cada $U_g$, y $E$, en la misma cantidad, y no cambia ninguna diferencia, ningún trabajo ni el movimiento.
+
+</Summary>

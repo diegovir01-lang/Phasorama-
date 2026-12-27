@@ -1,0 +1,908 @@
+# Kinetic and potential energy: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The masses, speeds, heights and springs a question chooses are inputs, not results.
+
+# --- Lesson 1: kinetic energy ------------------------------------------------------------------------------
+
+- id: energy-kinetic-check
+  kind: concept
+  type: numeric
+  unit: J
+  prompt:
+    en: >-
+      A baseball of 0.145 kg leaves the pitcher's hand at 40 m/s. What is its kinetic energy, in joules?
+    es: >-
+      Una pelota de béisbol de 0,145 kg sale de la mano del lanzador a 40 m/s. ¿Cuál es su energía cinética, en
+      joules?
+  answer: kinCheck
+  correct:
+    en: Right. $K = \tfrac12 m v^2 = \tfrac12 \times 0.145 \times 40^2 =$ {{kinCheck}} J.
+    es: Correcto. $K = \tfrac12 m v^2 = \tfrac12 \times 0{,}145 \times 40^2 =$ {{kinCheck}} J.
+  mistakes:
+    - answer: kinCheckNoHalf
+      feedback:
+        en: That is $m v^2$, twice the kinetic energy. The formula has a factor $\tfrac12$.
+        es: Eso es $m v^2$, el doble de la energía cinética. La fórmula tiene un factor $\tfrac12$.
+    - answer: kinCheckNoSquare
+      feedback:
+        en: That is $\tfrac12 m v$, with the speed not squared. Kinetic energy goes with $v^2$.
+        es: Eso es $\tfrac12 m v$, con la rapidez sin elevar al cuadrado. La energía cinética va con $v^2$.
+  hint:
+    en: Square the speed, multiply by the mass and take half.
+    es: Eleva la rapidez al cuadrado, multiplica por la masa y toma la mitad.
+  solution:
+    en: $K = \tfrac12 \times 0.145 \times 1600 = 0.0725 \times 1600 =$ {{kinCheck}} J.
+    es: $K = \tfrac12 \times 0{,}145 \times 1600 = 0{,}0725 \times 1600 =$ {{kinCheck}} J.
+
+- id: energy-double-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A car speeds up from 50 km/h to 100 km/h. What happens to its kinetic energy?
+    es: >-
+      Un auto acelera de 50 km/h a 100 km/h. ¿Qué le pasa a su energía cinética?
+  options:
+    - text:
+        en: It becomes four times as large
+        es: Se vuelve cuatro veces mayor
+      correct: true
+      feedback:
+        en: >-
+          Right. $K = \tfrac12 m v^2$ goes with the square of the speed: twice the speed, $2^2 = 4$ times the energy.
+          The brakes must take four times as much to stop it.
+        es: >-
+          Correcto. $K = \tfrac12 m v^2$ va con el cuadrado de la rapidez: el doble de rapidez, $2^2 = 4$ veces la
+          energía. Los frenos deben absorber cuatro veces más para detenerlo.
+    - text:
+        en: It doubles, like the speed
+        es: Se duplica, como la rapidez
+      feedback:
+        en: >-
+          That would be true if $K$ were proportional to $v$. It is proportional to $v^2$, so doubling the speed
+          multiplies it by four.
+        es: >-
+          Eso sería cierto si $K$ fuera proporcional a $v$. Es proporcional a $v^2$, así que duplicar la rapidez la
+          multiplica por cuatro.
+    - text:
+        en: It stays the same, since the car's mass does not change
+        es: Se queda igual, ya que la masa del auto no cambia
+      feedback:
+        en: >-
+          The mass is the same, but kinetic energy depends on the speed too, and on its square.
+        es: >-
+          La masa es la misma, pero la energía cinética también depende de la rapidez, y de su cuadrado.
+
+- id: energy-height-check
+  kind: concept
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A ball is thrown straight up at 15 m/s. Ignoring the air, how high does it rise above the point where it left the
+      hand, in meters?
+    es: >-
+      Se lanza una pelota hacia arriba a 15 m/s. Sin contar el aire, ¿cuánto sube por encima del punto donde dejó la
+      mano, en metros?
+  answer: heightCheck
+  correct:
+    en: Right. All of $\tfrac12 m v_0^2$ goes into gravity's work, so $h = v_0^2/(2g) = 15^2/(2 \times 9.81) =$ {{heightCheck}} m.
+    es: Correcto. Todo el $\tfrac12 m v_0^2$ se va en el trabajo de la gravedad, así que $h = v_0^2/(2g) = 15^2/(2 \times 9{,}81) =$ {{heightCheck}} m.
+  mistakes:
+    - answer: heightCheckNoTwo
+      feedback:
+        en: >-
+          That is $v_0^2/g$, twice the height. From $m g h = \tfrac12 m v_0^2$ the half stays: $h = v_0^2/(2g)$.
+        es: >-
+          Eso es $v_0^2/g$, el doble de la altura. De $m g h = \tfrac12 m v_0^2$ queda la mitad: $h = v_0^2/(2g)$.
+    - answer: heightCheckTime
+      feedback:
+        en: That is $v_0/g$, the time it takes to reach the top, in seconds, not the height.
+        es: Eso es $v_0/g$, el tiempo que tarda en llegar arriba, en segundos, no la altura.
+  hint:
+    en: The ball stops when gravity's work, $-m g h$, has taken all of its kinetic energy.
+    es: La pelota se detiene cuando el trabajo de la gravedad, $-m g h$, se ha llevado toda su energía cinética.
+  solution:
+    en: $m g h = \tfrac12 m v_0^2$, so $h = 225/19.62 =$ {{heightCheck}} m, whatever the ball's mass.
+    es: $m g h = \tfrac12 m v_0^2$, así que $h = 225/19{,}62 =$ {{heightCheck}} m, sea cual sea la masa de la pelota.
+
+# --- Lesson 2: gravitational potential energy --------------------------------------------------------------
+
+- id: energy-ug-check
+  kind: concept
+  type: numeric
+  unit: kJ
+  prompt:
+    en: >-
+      A hiker of 60 kg climbs a mountain by a winding path 2 km long that ends 500 m higher than it starts. By how
+      much does the hiker's gravitational potential energy grow, in kilojoules?
+    es: >-
+      Una excursionista de 60 kg sube una montaña por un sendero sinuoso de 2 km de largo que termina 500 m más alto
+      de donde empieza. ¿Cuánto crece su energía potencial gravitatoria, en kilojoules?
+  answer: ugCheck
+  correct:
+    en: >-
+      Right. Only the rise counts: $\Delta U_g = m g\,\Delta h = 60 \times 9.81 \times 500$ J $=$ {{ugCheck}} kJ.
+    es: >-
+      Correcto. Solo cuenta la subida: $\Delta U_g = m g\,\Delta h = 60 \times 9{,}81 \times 500$ J $=$ {{ugCheck}} kJ.
+  mistakes:
+    - answer: ugCheckPath
+      feedback:
+        en: >-
+          That uses the path's 2 km. Gravity's work, and so $U_g$, depends only on the change in height, 500 m, not on
+          the length of the way.
+        es: >-
+          Eso usa los 2 km del sendero. El trabajo de la gravedad, y con él $U_g$, solo depende del cambio de altura,
+          500 m, no de la longitud del camino.
+    - answer: ugCheckNoG
+      feedback:
+        en: That is $m\,\Delta h$, without $g$. The weight is $m g$, so $\Delta U_g = m g\,\Delta h$.
+        es: Eso es $m\,\Delta h$, sin $g$. El peso es $m g$, así que $\Delta U_g = m g\,\Delta h$.
+  hint:
+    en: Multiply the weight $m g$ by the change in height, then divide by 1000 for kilojoules.
+    es: Multiplica el peso $m g$ por el cambio de altura, y luego divide entre 1000 para tener kilojoules.
+  solution:
+    en: $\Delta U_g = 588.6 \text{ N} \times 500 \text{ m} = 294\,300$ J $=$ {{ugCheck}} kJ.
+    es: $\Delta U_g = 588{,}6 \text{ N} \times 500 \text{ m} = 294\,300$ J $=$ {{ugCheck}} kJ.
+
+- id: energy-drop-check
+  kind: concept
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      A skier starts from rest at the top of a slope 20 m high and glides down without friction. How fast is the
+      skier going at the bottom, in m/s?
+    es: >-
+      Una esquiadora parte del reposo en lo alto de una pendiente de 20 m de alto y se desliza sin rozamiento. ¿Con
+      qué rapidez llega abajo, en m/s?
+  answer: dropCheck
+  correct:
+    en: Right. $\tfrac12 m v^2 = m g h$, so $v = \sqrt{2 g h} = \sqrt{2 \times 9.81 \times 20} =$ {{dropCheck}} m/s, whatever the slope's shape.
+    es: Correcto. $\tfrac12 m v^2 = m g h$, así que $v = \sqrt{2 g h} = \sqrt{2 \times 9{,}81 \times 20} =$ {{dropCheck}} m/s, sea cual sea la forma de la pendiente.
+  mistakes:
+    - answer: dropCheckNoRoot
+      feedback:
+        en: That is $2 g h$, which is $v^2$. Take its square root to get the speed.
+        es: Eso es $2 g h$, que es $v^2$. Saca su raíz cuadrada para obtener la rapidez.
+    - answer: dropCheckNoTwo
+      feedback:
+        en: >-
+          That is $\sqrt{g h}$. From $\tfrac12 v^2 = g h$, $v^2 = 2 g h$: the 2 stays under the root.
+        es: >-
+          Eso es $\sqrt{g h}$. De $\tfrac12 v^2 = g h$, $v^2 = 2 g h$: el 2 se queda bajo la raíz.
+  hint:
+    en: All the $U_g$ the skier loses becomes kinetic energy; the mass cancels.
+    es: Toda la $U_g$ que pierde la esquiadora se vuelve energía cinética; la masa se cancela.
+  solution:
+    en: $v^2 = 2 \times 9.81 \times 20 = 392.4$ m²/s², so $v =$ {{dropCheck}} m/s.
+    es: $v^2 = 2 \times 9{,}81 \times 20 = 392{,}4$ m²/s², así que $v =$ {{dropCheck}} m/s.
+
+- id: energy-zero-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      Two students find the gravitational potential energy of a book on a shelf. One measures heights from the floor,
+      the other from a table top, and they get different numbers. The book then falls to the floor. What do they find
+      for the speed it hits the floor with?
+    es: >-
+      Dos estudiantes hallan la energía potencial gravitatoria de un libro en un estante. Uno mide las alturas desde
+      el suelo, el otro desde una mesa, y obtienen números distintos. Luego el libro cae al suelo. ¿Qué rapidez de
+      llegada al suelo hallan?
+  options:
+    - text:
+        en: The same speed, since the drop in $U_g$ is the same for both
+        es: La misma rapidez, ya que la bajada de $U_g$ es la misma para los dos
+      correct: true
+      feedback:
+        en: >-
+          Right. Moving the zero shifts every $U_g$ by the same amount, so the change from shelf to floor, $m g$ times
+          the drop, is the same, and so is the kinetic energy it becomes.
+        es: >-
+          Correcto. Mover el cero desplaza cada $U_g$ en la misma cantidad, así que el cambio del estante al suelo, $m g$
+          por la caída, es el mismo, y también la energía cinética en que se convierte.
+    - text:
+        en: Different speeds; the one who measured from the floor is right
+        es: Rapideces distintas; tiene razón quien midió desde el suelo
+      feedback:
+        en: >-
+          Neither zero is more right than the other. Only differences of $U_g$ have a physical meaning, and those
+          agree.
+        es: >-
+          Ningún cero es más correcto que el otro. Solo las diferencias de $U_g$ tienen sentido físico, y esas
+          coinciden.
+    - text:
+        en: The one who measured from the table cannot find it, since the floor has a negative $U_g$
+        es: Quien midió desde la mesa no puede hallarla, ya que el suelo tiene $U_g$ negativa
+      feedback:
+        en: >-
+          A negative $U_g$ only means below the chosen zero. The change from shelf to floor is the same, and gives
+          the same speed.
+        es: >-
+          Una $U_g$ negativa solo significa por debajo del cero elegido. El cambio del estante al suelo es el mismo, y
+          da la misma rapidez.
+
+# --- Lesson 3: elastic potential energy --------------------------------------------------------------------
+
+- id: energy-stretch-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      The same spring is stretched 10 cm, then compressed 10 cm. How do its elastic potential energies compare?
+    es: >-
+      El mismo resorte se estira 10 cm y luego se comprime 10 cm. ¿Cómo se comparan sus energías potenciales
+      elásticas?
+  options:
+    - text:
+        en: They are equal and positive
+        es: Son iguales y positivas
+      correct: true
+      feedback:
+        en: >-
+          Right. $U_e = \tfrac12 k x^2$ depends on $x^2$, the same for $x = +0.1$ m and $x = -0.1$ m. Either way the
+          spring has been worked on, and can give the work back.
+        es: >-
+          Correcto. $U_e = \tfrac12 k x^2$ depende de $x^2$, igual para $x = +0{,}1$ m y $x = -0{,}1$ m. En los dos
+          casos se ha hecho trabajo sobre el resorte, y puede devolverlo.
+    - text:
+        en: The stretched one is positive, the compressed one negative
+        es: La del estirado es positiva, la del comprimido negativa
+      feedback:
+        en: >-
+          The force changes sign, but the energy does not: it goes with $x^2$, which is positive either way.
+        es: >-
+          La fuerza cambia de signo, pero la energía no: va con $x^2$, que es positivo en los dos casos.
+    - text:
+        en: The compressed one is larger, since compressing takes more force
+        es: La del comprimido es mayor, ya que comprimir cuesta más fuerza
+      feedback:
+        en: >-
+          An ideal spring pushes back with $k x$ in either direction: the same force at the same distance, and the
+          same energy.
+        es: >-
+          Un resorte ideal responde con $k x$ en los dos sentidos: la misma fuerza a la misma distancia, y la misma
+          energía.
+
+- id: energy-launch-check
+  kind: concept
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      A toy launcher has a spring of 400 N/m compressed 0.1 m behind a ball of 0.5 kg on a level, frictionless track.
+      How fast does the ball leave the spring, in m/s?
+    es: >-
+      Un lanzador de juguete tiene un resorte de 400 N/m comprimido 0,1 m detrás de una bola de 0,5 kg sobre una pista
+      plana sin rozamiento. ¿Con qué rapidez deja la bola el resorte, en m/s?
+  answer: launchCheck
+  correct:
+    en: >-
+      Right. The spring stores $\tfrac12 \times 400 \times 0.1^2 = 2$ J, all of it kinetic when the ball leaves:
+      $v = \sqrt{2 \times 2/0.5} =$ {{launchCheck}} m/s.
+    es: >-
+      Correcto. El resorte guarda $\tfrac12 \times 400 \times 0{,}1^2 = 2$ J, todo cinético cuando la bola lo deja:
+      $v = \sqrt{2 \times 2/0{,}5} =$ {{launchCheck}} m/s.
+  mistakes:
+    - answer: launchCheckNoHalf
+      feedback:
+        en: That takes the spring's energy as $k x^2 = 4$ J. It is $\tfrac12 k x^2$, the triangle under $kx$.
+        es: Eso toma la energía del resorte como $k x^2 = 4$ J. Es $\tfrac12 k x^2$, el triángulo bajo $kx$.
+    - answer: launchCheckNoSquare
+      feedback:
+        en: That uses $\tfrac12 k x$, with the compression not squared. The energy is $\tfrac12 k x^2$.
+        es: Eso usa $\tfrac12 k x$, con la compresión sin elevar al cuadrado. La energía es $\tfrac12 k x^2$.
+  hint:
+    en: Find the spring's $\tfrac12 k x^2$, then the speed from $\tfrac12 m v^2$.
+    es: Halla el $\tfrac12 k x^2$ del resorte, y luego la rapidez de $\tfrac12 m v^2$.
+  solution:
+    en: $\tfrac12 \times 0.5 \times v^2 = 2$ J, so $v^2 = 8$ m²/s² and $v =$ {{launchCheck}} m/s; or $v = x\sqrt{k/m} = 0.1 \times \sqrt{800}$.
+    es: $\tfrac12 \times 0{,}5 \times v^2 = 2$ J, así que $v^2 = 8$ m²/s² y $v =$ {{launchCheck}} m/s; o $v = x\sqrt{k/m} = 0{,}1 \times \sqrt{800}$.
+
+- id: energy-bounce-check
+  kind: concept
+  type: numeric
+  unit: cm
+  prompt:
+    en: >-
+      A cart of 2 kg rolls at 3 m/s along a level, frictionless track into a spring of 800 N/m. How far does it
+      compress the spring before it stops, in centimeters?
+    es: >-
+      Un carro de 2 kg rueda a 3 m/s por una pista plana sin rozamiento hacia un resorte de 800 N/m. ¿Cuánto comprime
+      el resorte antes de detenerse, en centímetros?
+  answer: bounceCheck
+  correct:
+    en: Right. $\tfrac12 k c^2 = \tfrac12 m v^2$, so $c = v\sqrt{m/k} = 3 \times \sqrt{2/800} = 0.15$ m $=$ {{bounceCheck}} cm.
+    es: Correcto. $\tfrac12 k c^2 = \tfrac12 m v^2$, así que $c = v\sqrt{m/k} = 3 \times \sqrt{2/800} = 0{,}15$ m $=$ {{bounceCheck}} cm.
+  mistakes:
+    - answer: bounceCheckNoRoot
+      feedback:
+        en: That is $m v^2/k$, which is $c^2$ in m². Take its square root.
+        es: Eso es $m v^2/k$, que es $c^2$ en m². Saca su raíz cuadrada.
+    - answer: bounceCheckHalf
+      feedback:
+        en: >-
+          That keeps a $\tfrac12$ on one side only. Both energies have it, $\tfrac12 k c^2 = \tfrac12 m v^2$, and they
+          cancel.
+        es: >-
+          Eso deja un $\tfrac12$ en un solo lado. Las dos energías lo tienen, $\tfrac12 k c^2 = \tfrac12 m v^2$, y se
+          cancelan.
+  hint:
+    en: The cart stops when the spring holds all of its kinetic energy.
+    es: El carro se detiene cuando el resorte guarda toda su energía cinética.
+  solution:
+    en: $K = \tfrac12 \times 2 \times 3^2 = 9$ J $= \tfrac12 \times 800 \times c^2$, so $c^2 = 0.0225$ m² and $c =$ {{bounceCheck}} cm.
+    es: $K = \tfrac12 \times 2 \times 3^2 = 9$ J $= \tfrac12 \times 800 \times c^2$, así que $c^2 = 0{,}0225$ m² y $c =$ {{bounceCheck}} cm.
+
+# --- Lesson 4: energy diagrams -----------------------------------------------------------------------------
+
+- id: energy-trapped-check
+  kind: concept
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      On the coaster, the car sits at the bottom of the first valley, $h = 0$, and the hill beside it is 6 m high.
+      What is the least speed it must have there to get over the hill, in m/s?
+    es: >-
+      En la montaña rusa, el carrito está en el fondo del primer valle, $h = 0$, y la colina de al lado tiene 6 m de
+      alto. ¿Cuál es la menor rapidez que debe tener ahí para pasar la colina, en m/s?
+  answer: trappedCheck
+  correct:
+    en: >-
+      Right. $E$ must at least reach the hilltop's $U = m g\, 6$: $\tfrac12 m v^2 = m g h$, $v = \sqrt{2 \times 9.81 \times 6} =$ {{trappedCheck}} m/s.
+    es: >-
+      Correcto. $E$ debe llegar al menos a la $U = m g\, 6$ de la cima: $\tfrac12 m v^2 = m g h$, $v = \sqrt{2 \times 9{,}81 \times 6} =$ {{trappedCheck}} m/s.
+  mistakes:
+    - answer: trappedCheckNoRoot
+      feedback:
+        en: That is $2 g h$, which is $v^2$. Take its square root.
+        es: Eso es $2 g h$, que es $v^2$. Saca su raíz cuadrada.
+    - answer: trappedCheckNoTwo
+      feedback:
+        en: That is $\sqrt{g h}$. From $\tfrac12 v^2 = g h$, the 2 stays under the root.
+        es: Eso es $\sqrt{g h}$. De $\tfrac12 v^2 = g h$, el 2 se queda bajo la raíz.
+  hint:
+    en: On the energy diagram, the line $E$ must reach at least the top of the hill's $U$.
+    es: En el diagrama de energía, la recta $E$ debe llegar al menos a la cima de la $U$ de la colina.
+  solution:
+    en: $v^2 = 2 \times 9.81 \times 6 = 117.72$ m²/s², so $v =$ {{trappedCheck}} m/s, whatever the car's mass.
+    es: $v^2 = 2 \times 9{,}81 \times 6 = 117{,}72$ m²/s², así que $v =$ {{trappedCheck}} m/s, sea cual sea la masa del carrito.
+
+- id: energy-force-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      At some point of a level stretch the energy diagram rises steeply to the right: $U(x)$ grows with $x$. Which way
+      does the force on the car point there?
+    es: >-
+      En un punto de un tramo plano el diagrama de energía sube empinado hacia la derecha: $U(x)$ crece con $x$.
+      ¿Hacia dónde apunta ahí la fuerza sobre el carrito?
+  options:
+    - text:
+        en: To the left, toward lower $U$
+        es: Hacia la izquierda, hacia menor $U$
+      correct: true
+      feedback:
+        en: >-
+          Right. $F = -dU/dx$: a positive slope gives a negative force, to the left, and a steeper slope a larger one.
+          A spring compressed at $x < 0$ is the other way round: $U_e$ falls to the right, and it pushes right.
+        es: >-
+          Correcto. $F = -dU/dx$: una pendiente positiva da una fuerza negativa, hacia la izquierda, y una pendiente
+          más empinada una mayor. Un resorte comprimido en $x < 0$ es al revés: $U_e$ baja hacia la derecha, y empuja
+          hacia la derecha.
+    - text:
+        en: To the right, up the curve
+        es: Hacia la derecha, subiendo la curva
+      feedback:
+        en: >-
+          The force points down the slope of $U$, like a ball on the curve: $F = -dU/dx$, with the minus sign.
+        es: >-
+          La fuerza apunta cuesta abajo en $U$, como una bola sobre la curva: $F = -dU/dx$, con el signo menos.
+    - text:
+        en: Nowhere; the force depends on $K$, not on $U$
+        es: A ningún lado; la fuerza depende de $K$, no de $U$
+      feedback:
+        en: >-
+          The force depends on where the car is, through the slope of $U(x)$, not on how fast it is going.
+        es: >-
+          La fuerza depende de dónde está el carrito, por la pendiente de $U(x)$, no de qué tan rápido va.
+
+- id: energy-equilibrium-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      On the coaster's energy diagram, $U(x)$ has a minimum at $x = 3$ m, a maximum at $x = 6$ m and another minimum at
+      $x = 9$ m. Where could a car at rest stay at rest, and which of these equilibria are stable?
+    es: >-
+      En el diagrama de energía de la montaña rusa, $U(x)$ tiene un mínimo en $x = 3$ m, un máximo en $x = 6$ m y otro
+      mínimo en $x = 9$ m. ¿Dónde podría quedarse en reposo un carrito en reposo, y cuáles de esos equilibrios son
+      estables?
+  options:
+    - text:
+        en: At all three; the two minima are stable, the maximum unstable
+        es: En los tres; los dos mínimos son estables, el máximo inestable
+      correct: true
+      feedback:
+        en: >-
+          Right. Where $U$ is flat the force is zero, so a car at rest stays. Nudged from a minimum it is pushed back;
+          nudged from the maximum, it is pushed away, as in the nudge preset.
+        es: >-
+          Correcto. Donde $U$ está plana la fuerza es cero, así que un carrito en reposo se queda. Empujado un poco
+          desde un mínimo, vuelve; empujado un poco desde el máximo, se aleja, como en el preset del empujón.
+    - text:
+        en: Only at the two minima; a car cannot rest on a hilltop
+        es: Solo en los dos mínimos; un carrito no puede reposar en una cima
+      feedback:
+        en: >-
+          At the hilltop the force is zero too, so a car exactly at rest there stays, as in the perch preset. It is an
+          equilibrium, only an unstable one.
+        es: >-
+          En la cima la fuerza también es cero, así que un carrito exactamente en reposo ahí se queda, como en el
+          preset de la cima. Es un equilibrio, solo que inestable.
+    - text:
+        en: At all three, and all are stable, since the force is zero at each
+        es: En los tres, y todos son estables, ya que la fuerza es cero en cada uno
+      feedback:
+        en: >-
+          Zero force makes an equilibrium; stability depends on what happens nearby. Off the hilltop the force points
+          away from it.
+        es: >-
+          La fuerza nula hace un equilibrio; la estabilidad depende de lo que pasa cerca. Fuera de la cima la fuerza
+          apunta lejos de ella.
+
+# --- Lesson 5: the laboratory's predictions ----------------------------------------------------------------
+
+- id: lab-energy-fast
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      The 2 kg car now starts at 12 m/s instead of 6 m/s toward the same 10 m rise. How high does it climb, in meters?
+    es: >-
+      El carrito de 2 kg parte ahora a 12 m/s en vez de 6 m/s hacia la misma subida de 10 m. ¿Hasta qué altura sube,
+      en metros?
+  answer: labFastH
+  correct:
+    en: Right. $h = v_0^2/(2g) = 144/19.62 =$ {{labFastH}} m, four times the {{climbH}} m it climbed at 6 m/s.
+    es: Correcto. $h = v_0^2/(2g) = 144/19{,}62 =$ {{labFastH}} m, cuatro veces los {{climbH}} m que subió a 6 m/s.
+  mistakes:
+    - answer: labFastDouble
+      feedback:
+        en: >-
+          That doubles the height with the speed. The height goes with $v_0^2$: twice the speed, four times the height.
+        es: >-
+          Eso duplica la altura con la rapidez. La altura va con $v_0^2$: el doble de rapidez, cuatro veces la altura.
+    - answer: climbH
+      feedback:
+        en: That is the height at 6 m/s. With twice the speed the car has four times the kinetic energy to give up.
+        es: Esa es la altura a 6 m/s. Con el doble de rapidez el carrito tiene cuatro veces la energía cinética que ceder.
+  hint:
+    en: All of $\tfrac12 m v_0^2$ becomes $m g h$ at the turning point.
+    es: Todo el $\tfrac12 m v_0^2$ se vuelve $m g h$ en el punto de retorno.
+  solution:
+    en: $h = 12^2/(2 \times 9.81) =$ {{labFastH}} m; the mass, 2 kg, cancels.
+    es: $h = 12^2/(2 \times 9{,}81) =$ {{labFastH}} m; la masa, 2 kg, se cancela.
+
+- id: lab-energy-heavy
+  kind: prediction
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      The car on the slide now has 2 kg instead of 1 kg and starts from the same 5 m. How fast is it at the bottom,
+      in m/s?
+    es: >-
+      El carrito del tobogán tiene ahora 2 kg en vez de 1 kg y parte de los mismos 5 m. ¿Con qué rapidez llega abajo,
+      en m/s?
+  answer: labHeavyV
+  correct:
+    en: >-
+      Right. $\tfrac12 m v^2 = m g h$ and the mass cancels: $v = \sqrt{2 g h} =$ {{labHeavyV}} m/s, as for 1 kg.
+    es: >-
+      Correcto. $\tfrac12 m v^2 = m g h$ y la masa se cancela: $v = \sqrt{2 g h} =$ {{labHeavyV}} m/s, igual que con 1 kg.
+  mistakes:
+    - answer: labHeavyMore
+      feedback:
+        en: >-
+          The heavier car has twice the $U_g$, but it needs twice the kinetic energy for the same speed: the speed
+          does not grow.
+        es: >-
+          El carrito más pesado tiene el doble de $U_g$, pero necesita el doble de energía cinética para la misma
+          rapidez: la rapidez no crece.
+    - answer: labHeavyLess
+      feedback:
+        en: >-
+          A heavier car is not slower: its $U_g$ grows with its mass exactly as fast as the kinetic energy it needs.
+        es: >-
+          Un carrito más pesado no es más lento: su $U_g$ crece con su masa exactamente tanto como la energía cinética
+          que necesita.
+  hint:
+    en: Write $\tfrac12 m v^2 = m g h$ and see what happens to $m$.
+    es: Escribe $\tfrac12 m v^2 = m g h$ y mira qué pasa con $m$.
+  solution:
+    en: $v = \sqrt{2 \times 9.81 \times 5} =$ {{labHeavyV}} m/s, with no $m$ in it.
+    es: $v = \sqrt{2 \times 9{,}81 \times 5} =$ {{labHeavyV}} m/s, sin $m$.
+
+- id: lab-energy-half
+  kind: prediction
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      The slide is now 5 m high instead of 10 m, so the 1 kg car starts 2.5 m up instead of 5 m. How fast is it at
+      the bottom, in m/s?
+    es: >-
+      El tobogán tiene ahora 5 m de alto en vez de 10 m, así que el carrito de 1 kg parte a 2,5 m de altura en vez de
+      5 m. ¿Con qué rapidez llega abajo, en m/s?
+  answer: labHalfV
+  correct:
+    en: >-
+      Right. $v = \sqrt{2 \times 9.81 \times 2.5} =$ {{labHalfV}} m/s: half the energy, $1/\sqrt2$ of the speed.
+    es: >-
+      Correcto. $v = \sqrt{2 \times 9{,}81 \times 2{,}5} =$ {{labHalfV}} m/s: la mitad de energía, $1/\sqrt2$ de la rapidez.
+  mistakes:
+    - answer: labHalfHalf
+      feedback:
+        en: >-
+          That halves the speed with the height. The speed goes with the square root of the height: half the height,
+          71 % of the speed.
+        es: >-
+          Eso reduce la rapidez a la mitad con la altura. La rapidez va con la raíz cuadrada de la altura: la mitad de
+          altura, el 71 % de la rapidez.
+    - answer: slideV
+      feedback:
+        en: That is the speed from 5 m. Starting lower, the car has less $U_g$ to turn into kinetic energy.
+        es: Esa es la rapidez desde 5 m. Partiendo más abajo, el carrito tiene menos $U_g$ que volver energía cinética.
+  hint:
+    en: Use $v = \sqrt{2 g h}$ with the new start height.
+    es: Usa $v = \sqrt{2 g h}$ con la nueva altura de partida.
+  solution:
+    en: $v^2 = 2 \times 9.81 \times 2.5 = 49.05$ m²/s², so $v =$ {{labHalfV}} m/s.
+    es: $v^2 = 2 \times 9{,}81 \times 2{,}5 = 49{,}05$ m²/s², así que $v =$ {{labHalfV}} m/s.
+
+- id: lab-energy-stiff
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      The spring at the foot of the hill now has 800 N/m instead of 200 N/m, and the car comes down from the same 2 m.
+      How far does it compress the spring, in meters?
+    es: >-
+      El resorte al pie de la colina tiene ahora 800 N/m en vez de 200 N/m, y el carrito baja desde los mismos 2 m.
+      ¿Cuánto comprime el resorte, en metros?
+  answer: labStiffC
+  correct:
+    en: >-
+      Right. $\tfrac12 k c^2 = m g h = 19.62$ J, so $c = \sqrt{2 \times 19.62/800} =$ {{labStiffC}} m: half the {{bounceC}} m.
+    es: >-
+      Correcto. $\tfrac12 k c^2 = m g h = 19{,}62$ J, así que $c = \sqrt{2 \times 19{,}62/800} =$ {{labStiffC}} m: la mitad de {{bounceC}} m.
+  mistakes:
+    - answer: labStiffQuarter
+      feedback:
+        en: >-
+          That divides the compression by four with $k$. The energy is $\tfrac12 k c^2$, so $c$ goes with
+          $1/\sqrt{k}$: four times $k$, half the compression.
+        es: >-
+          Eso divide la compresión entre cuatro con $k$. La energía es $\tfrac12 k c^2$, así que $c$ va con
+          $1/\sqrt{k}$: cuatro veces $k$, la mitad de compresión.
+    - answer: bounceC
+      feedback:
+        en: That is the compression with 200 N/m. The same energy fits in a shorter compression of a spring with a larger $k$.
+        es: Esa es la compresión con 200 N/m. La misma energía cabe en una compresión más corta de un resorte con mayor $k$.
+  hint:
+    en: The spring must hold the same 19.62 J; solve $\tfrac12 k c^2 = 19.62$ J for $c$.
+    es: El resorte debe guardar los mismos 19,62 J; despeja $c$ de $\tfrac12 k c^2 = 19{,}62$ J.
+  solution:
+    en: $c^2 = 2 \times 19.62/800 = 0.049$ m², so $c =$ {{labStiffC}} m.
+    es: $c^2 = 2 \times 19{,}62/800 = 0{,}049$ m², así que $c =$ {{labStiffC}} m.
+
+- id: lab-energy-deeper
+  kind: prediction
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      The spring of 1000 N/m is now compressed 0.4 m instead of 0.2 m behind the same 1 kg car. How fast does the car
+      leave it, in m/s?
+    es: >-
+      El resorte de 1000 N/m está ahora comprimido 0,4 m en vez de 0,2 m detrás del mismo carrito de 1 kg. ¿Con qué
+      rapidez lo deja el carrito, en m/s?
+  answer: labDeeperV
+  correct:
+    en: Right. The spring stores $\tfrac12 \times 1000 \times 0.4^2 =$ {{labDeeperU}} J, and $v = \sqrt{2 \times 80/1} =$ {{labDeeperV}} m/s, twice the speed.
+    es: Correcto. El resorte guarda $\tfrac12 \times 1000 \times 0{,}4^2 =$ {{labDeeperU}} J, y $v = \sqrt{2 \times 80/1} =$ {{labDeeperV}} m/s, el doble de rapidez.
+  mistakes:
+    - answer: labDeeperFour
+      feedback:
+        en: >-
+          The energy is four times as large, but the speed goes with its square root: twice, not four times.
+        es: >-
+          La energía es cuatro veces mayor, pero la rapidez va con su raíz cuadrada: el doble, no cuatro veces.
+    - answer: labDeeperRoot
+      feedback:
+        en: >-
+          That takes the energy as twice as large. It goes with $x^2$: twice the compression is four times the energy.
+        es: >-
+          Eso toma la energía como el doble. Va con $x^2$: el doble de compresión es cuatro veces la energía.
+  hint:
+    en: Find the new $\tfrac12 k x^2$, then the speed from $\tfrac12 m v^2$; or use $v = |x|\sqrt{k/m}$.
+    es: Halla el nuevo $\tfrac12 k x^2$, y luego la rapidez de $\tfrac12 m v^2$; o usa $v = |x|\sqrt{k/m}$.
+  solution:
+    en: $v = 0.4 \times \sqrt{1000/1} =$ {{labDeeperV}} m/s.
+    es: $v = 0{,}4 \times \sqrt{1000/1} =$ {{labDeeperV}} m/s.
+
+- id: lab-energy-over
+  kind: prediction
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      The 1 kg car now starts at the bottom of the first valley at 12 m/s instead of 10 m/s. How fast does it cross
+      the top of the 6 m hill, in m/s?
+    es: >-
+      El carrito de 1 kg parte ahora del fondo del primer valle a 12 m/s en vez de 10 m/s. ¿Con qué rapidez cruza la
+      cima de la colina de 6 m, en m/s?
+  answer: overTopV
+  correct:
+    en: Right. At the top $K = \tfrac12 \times 12^2 - 9.81 \times 6 = 13.14$ J, so $v = \sqrt{2 \times 13.14} =$ {{overTopV}} m/s.
+    es: Correcto. En la cima $K = \tfrac12 \times 12^2 - 9{,}81 \times 6 = 13{,}14$ J, así que $v = \sqrt{2 \times 13{,}14} =$ {{overTopV}} m/s.
+  mistakes:
+    - answer: labOverDiff
+      feedback:
+        en: >-
+          That subtracts the least speed for the hill, 10.85 m/s, from 12 m/s. Speeds do not subtract; energies do.
+        es: >-
+          Eso resta la menor rapidez para la colina, 10,85 m/s, de 12 m/s. Las rapideces no se restan; las energías sí.
+    - answer: labOverNoTwo
+      feedback:
+        en: >-
+          That takes $v^2 = v_0^2 - g h$. From $\tfrac12 v^2 = \tfrac12 v_0^2 - g h$, it is $v^2 = v_0^2 - 2 g h$.
+        es: >-
+          Eso toma $v^2 = v_0^2 - g h$. De $\tfrac12 v^2 = \tfrac12 v_0^2 - g h$, queda $v^2 = v_0^2 - 2 g h$.
+  hint:
+    en: Subtract the hilltop's $U_g$ from $E$ to find $K$ there, then the speed.
+    es: Resta la $U_g$ de la cima a $E$ para hallar $K$ ahí, y luego la rapidez.
+  solution:
+    en: $v^2 = 12^2 - 2 \times 9.81 \times 6 = 26.28$ m²/s², so $v =$ {{overTopV}} m/s.
+    es: $v^2 = 12^2 - 2 \times 9{,}81 \times 6 = 26{,}28$ m²/s², así que $v =$ {{overTopV}} m/s.
+
+# --- Final assessment ----------------------------------------------------------------------------------------
+
+- id: final-energy-speed
+  kind: concept
+  type: numeric
+  unit: m/s
+  final: true
+  prompt:
+    en: >-
+      A car of 1200 kg has a kinetic energy of 240 kJ. How fast is it going, in m/s?
+    es: >-
+      Un auto de 1200 kg tiene una energía cinética de 240 kJ. ¿Con qué rapidez va, en m/s?
+  answer: finalSpeed
+  correct:
+    en: Right. $v = \sqrt{2K/m} = \sqrt{2 \times 240\,000/1200} =$ {{finalSpeed}} m/s.
+    es: Correcto. $v = \sqrt{2K/m} = \sqrt{2 \times 240\,000/1200} =$ {{finalSpeed}} m/s.
+  mistakes:
+    - answer: finalSpeedNoRoot
+      feedback:
+        en: That is $2K/m$, which is $v^2$. Take its square root.
+        es: Eso es $2K/m$, que es $v^2$. Saca su raíz cuadrada.
+    - answer: finalSpeedNoTwo
+      feedback:
+        en: That is $\sqrt{K/m}$. From $K = \tfrac12 m v^2$, $v^2 = 2K/m$.
+        es: Eso es $\sqrt{K/m}$. De $K = \tfrac12 m v^2$, $v^2 = 2K/m$.
+  hint:
+    en: Solve $K = \tfrac12 m v^2$ for $v$, with $K$ in joules.
+    es: Despeja $v$ de $K = \tfrac12 m v^2$, con $K$ en joules.
+  solution:
+    en: $v^2 = 480\,000/1200 = 400$ m²/s², so $v =$ {{finalSpeed}} m/s.
+    es: $v^2 = 480\,000/1200 = 400$ m²/s², así que $v =$ {{finalSpeed}} m/s.
+
+- id: final-energy-shape
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      Two children let go from the top of two frictionless slides of the same height: one straight, one curving and
+      steeper at the start. The second child is twice as heavy. How do their speeds at the bottom compare?
+    es: >-
+      Dos niños se sueltan desde lo alto de dos toboganes sin rozamiento de la misma altura: uno recto, otro curvo y
+      más empinado al principio. El segundo niño pesa el doble. ¿Cómo se comparan sus rapideces abajo?
+  options:
+    - text:
+        en: They are equal
+        es: Son iguales
+      correct: true
+      feedback:
+        en: >-
+          Right. $\tfrac12 m v^2 = m g h$ gives $v = \sqrt{2 g h}$: neither the shape of the slide nor the mass enters.
+          The steeper slide only gets its child down sooner.
+        es: >-
+          Correcto. $\tfrac12 m v^2 = m g h$ da $v = \sqrt{2 g h}$: no entran ni la forma del tobogán ni la masa. El
+          tobogán más empinado solo lleva a su niño abajo antes.
+    - text:
+        en: The heavier child is faster
+        es: El niño más pesado es más rápido
+      feedback:
+        en: >-
+          The heavier child has twice the $U_g$, but needs twice the kinetic energy for the same speed: the mass
+          cancels.
+        es: >-
+          El niño más pesado tiene el doble de $U_g$, pero necesita el doble de energía cinética para la misma
+          rapidez: la masa se cancela.
+    - text:
+        en: The child on the steeper, curving slide is faster
+        es: El niño del tobogán curvo y más empinado es más rápido
+      feedback:
+        en: >-
+          Gravity's work depends only on the drop in height, the same for both slides; the shape changes when they
+          arrive, not how fast.
+        es: >-
+          El trabajo de la gravedad solo depende de la bajada de altura, la misma en los dos toboganes; la forma
+          cambia cuándo llegan, no qué tan rápido.
+
+- id: final-energy-pendulum
+  kind: concept
+  type: numeric
+  unit: m/s
+  final: true
+  prompt:
+    en: >-
+      A pendulum's bob is pulled aside until it is 0.45 m above its lowest point and let go. The string's tension is
+      always perpendicular to the motion. How fast does the bob pass the lowest point, in m/s?
+    es: >-
+      Se aparta la lenteja de un péndulo hasta que queda 0,45 m por encima de su punto más bajo y se suelta. La
+      tensión del hilo siempre es perpendicular al movimiento. ¿Con qué rapidez pasa la lenteja por el punto más bajo,
+      en m/s?
+  answer: finalPendulum
+  correct:
+    en: >-
+      Right. The tension does no work, like the rails of the track, so $E$ is kept: $v = \sqrt{2 g h} = \sqrt{2 \times 9.81 \times 0.45} =$ {{finalPendulum}} m/s.
+    es: >-
+      Correcto. La tensión no hace trabajo, como los rieles de la pista, así que $E$ se mantiene: $v = \sqrt{2 g h} = \sqrt{2 \times 9{,}81 \times 0{,}45} =$ {{finalPendulum}} m/s.
+  mistakes:
+    - answer: finalPendulumNoRoot
+      feedback:
+        en: That is $2 g h$, which is $v^2$. Take its square root.
+        es: Eso es $2 g h$, que es $v^2$. Saca su raíz cuadrada.
+    - answer: finalPendulumNoTwo
+      feedback:
+        en: That is $\sqrt{g h}$. From $\tfrac12 v^2 = g h$, the 2 stays under the root.
+        es: Eso es $\sqrt{g h}$. De $\tfrac12 v^2 = g h$, el 2 se queda bajo la raíz.
+  hint:
+    en: Only gravity does work on the bob; its $U_g$ at 0.45 m becomes kinetic energy at the bottom.
+    es: Solo la gravedad hace trabajo sobre la lenteja; su $U_g$ a 0,45 m se vuelve energía cinética abajo.
+  solution:
+    en: $v^2 = 2 \times 9.81 \times 0.45 = 8.83$ m²/s², so $v =$ {{finalPendulum}} m/s, whatever the bob's mass.
+    es: $v^2 = 2 \times 9{,}81 \times 0{,}45 = 8{,}83$ m²/s², así que $v =$ {{finalPendulum}} m/s, sea cual sea la masa de la lenteja.
+
+- id: final-energy-spring
+  kind: concept
+  type: numeric
+  unit: cm
+  final: true
+  prompt:
+    en: >-
+      A ball of 0.2 kg is pressed 5 cm down onto a vertical spring of 500 N/m and let go. Ignoring the air, how high
+      does it rise above the point where it was let go, in centimeters?
+    es: >-
+      Se presiona una bola de 0,2 kg 5 cm hacia abajo sobre un resorte vertical de 500 N/m y se suelta. Sin contar el
+      aire, ¿cuánto sube por encima del punto donde se soltó, en centímetros?
+  answer: finalSpring
+  correct:
+    en: >-
+      Right. The spring's $\tfrac12 \times 500 \times 0.05^2 = 0.625$ J all becomes $U_g$ at the top: $h = 0.625/(0.2 \times 9.81)$ m $=$ {{finalSpring}} cm.
+    es: >-
+      Correcto. Los $\tfrac12 \times 500 \times 0{,}05^2 = 0{,}625$ J del resorte se vuelven toda $U_g$ arriba: $h = 0{,}625/(0{,}2 \times 9{,}81)$ m $=$ {{finalSpring}} cm.
+  mistakes:
+    - answer: finalSpringNoHalf
+      feedback:
+        en: That takes the spring's energy as $k x^2$. It is $\tfrac12 k x^2$, half as much.
+        es: Eso toma la energía del resorte como $k x^2$. Es $\tfrac12 k x^2$, la mitad.
+    - answer: finalSpringNoSquare
+      feedback:
+        en: That uses $\tfrac12 k x$, with the compression not squared. The energy is $\tfrac12 k x^2$.
+        es: Eso usa $\tfrac12 k x$, con la compresión sin elevar al cuadrado. La energía es $\tfrac12 k x^2$.
+  hint:
+    en: From the moment it is let go to the top, $U_e$ becomes $U_g$; set $\tfrac12 k x^2 = m g h$.
+    es: Desde que se suelta hasta arriba, $U_e$ se vuelve $U_g$; iguala $\tfrac12 k x^2 = m g h$.
+  solution:
+    en: $h = \tfrac12 k x^2/(m g) = 0.625/1.962 = 0.319$ m $=$ {{finalSpring}} cm.
+    es: $h = \tfrac12 k x^2/(m g) = 0{,}625/1{,}962 = 0{,}319$ m $=$ {{finalSpring}} cm.
+
+- id: final-energy-turning
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      On an energy diagram the line $E$ crosses $U(x)$ at $x = 1$ m and $x = 4$ m, and $U(x)$ lies below the line
+      between them and above it outside. What does the body do?
+    es: >-
+      En un diagrama de energía la recta $E$ corta $U(x)$ en $x = 1$ m y $x = 4$ m, y $U(x)$ está bajo la recta entre
+      ellos y sobre ella fuera. ¿Qué hace el cuerpo?
+  options:
+    - text:
+        en: It goes back and forth between 1 m and 4 m, stopping for an instant at each
+        es: Va y viene entre 1 m y 4 m, deteniéndose un instante en cada uno
+      correct: true
+      feedback:
+        en: >-
+          Right. Outside the stretch $K = E - U$ would be negative, which cannot be. At 1 m and 4 m, $K = 0$: the
+          turning points.
+        es: >-
+          Correcto. Fuera del tramo $K = E - U$ sería negativa, lo que no puede ser. En 1 m y 4 m, $K = 0$: los puntos
+          de retorno.
+    - text:
+        en: It stops for good at 1 m or at 4 m, whichever it reaches first
+        es: Se detiene para siempre en 1 m o en 4 m, el que alcance primero
+      feedback:
+        en: >-
+          At a turning point the velocity is zero, but the force, $-dU/dx$, is not: it pushes the body back into the
+          stretch.
+        es: >-
+          En un punto de retorno la velocidad es cero, pero la fuerza, $-dU/dx$, no: empuja al cuerpo de vuelta al
+          tramo.
+    - text:
+        en: It can go anywhere, since $E$ does not change
+        es: Puede ir a cualquier lado, ya que $E$ no cambia
+      feedback:
+        en: >-
+          Because $E$ does not change, the body can never be where $U > E$: that would need a negative kinetic energy.
+        es: >-
+          Precisamente porque $E$ no cambia, el cuerpo nunca puede estar donde $U > E$: eso exigiría una energía
+          cinética negativa.
+
+- id: final-energy-stable
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      A marble rests at the bottom of a bowl, and another on top of an upturned bowl. Both are nudged gently. What
+      happens?
+    es: >-
+      Una canica reposa en el fondo de un tazón, y otra encima de un tazón boca abajo. Las dos reciben un empujón
+      suave. ¿Qué pasa?
+  options:
+    - text:
+        en: The first rocks about the bottom; the second rolls away
+        es: La primera se mece alrededor del fondo; la segunda se aleja rodando
+      correct: true
+      feedback:
+        en: >-
+          Right. The bottom of the bowl is a minimum of $U_g$, a stable equilibrium: the force points back to it. The
+          top of the upturned bowl is a maximum, an unstable one: the force points away.
+        es: >-
+          Correcto. El fondo del tazón es un mínimo de $U_g$, un equilibrio estable: la fuerza apunta de vuelta hacia
+          él. La cima del tazón boca abajo es un máximo, uno inestable: la fuerza apunta lejos.
+    - text:
+        en: Both roll away, since both were nudged
+        es: Las dos se alejan rodando, ya que las dos recibieron un empujón
+      feedback:
+        en: >-
+          In the bowl, a nudge only gives the marble a little kinetic energy; it climbs until $U = E$, turns back and
+          rocks about the bottom.
+        es: >-
+          En el tazón, el empujón solo le da a la canica un poco de energía cinética; sube hasta que $U = E$, se da la
+          vuelta y se mece alrededor del fondo.
+    - text:
+        en: Both stay where they are, since both were in equilibrium
+        es: Las dos se quedan donde están, ya que las dos estaban en equilibrio
+      feedback:
+        en: >-
+          Both were in equilibrium, but only the one in the bowl is stable. Off the top of the upturned bowl the force
+          points away from it.
+        es: >-
+          Las dos estaban en equilibrio, pero solo la del tazón es estable. Fuera de la cima del tazón boca abajo la
+          fuerza apunta lejos de ella.

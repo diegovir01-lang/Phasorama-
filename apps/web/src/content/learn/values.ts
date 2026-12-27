@@ -49,6 +49,7 @@ import {
   type SirParams,
 } from "@phasorama/sims";
 import { newtonBlock, workBlock, type BlockParams, type WorkParams } from "@phasorama/sims";
+import { energyTrack, energyHeightAt, type EnergyParams } from "@phasorama/sims";
 import type { RunConfig } from "@phasorama/sim-core";
 import { linearMaps, mapsApply, mapsEllipseArea, mapsMeasureVector, type MapParams } from "@phasorama/sims";
 import { LYAPUNOV_N } from "@phasorama/sims/logistic-map";
@@ -3329,6 +3330,168 @@ function workValues(decimal: "." | ","): UnitValues {
   return values;
 }
 
+/** A run of the energy-track laboratory: a preset, with parameters changed as an experiment asks. */
+export function energyRun(preset: string, params: Partial<EnergyParams> = {}) {
+  const p = energyTrack.presets[preset]!;
+  const config = parseRunConfig(energyTrack, {
+    simId: energyTrack.id,
+    simVersion: energyTrack.version,
+    seed: 0,
+    ...p,
+    params: { ...energyTrack.defaults, ...p.params, ...params },
+  });
+  return energyTrack.simulate(config);
+}
+
+/**
+ * The kinetic and potential energy unit's numbers, from the module the laboratory runs: each preset's energies at the
+ * start, where the car first passes a level point of its track, turns back, leaves the spring and reaches an end of the
+ * track, the laboratory's variations, and the checks' answers. Energies and speeds print with two decimals, as the
+ * laboratory shows them; whole numbers where the setup makes them whole.
+ */
+const energyCache = new Map<string, UnitValues>();
+function energyValues(decimal: "." | ","): UnitValues {
+  const cached = energyCache.get(decimal);
+  if (cached) return cached;
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const g = 9.81;
+  type ERun = ReturnType<typeof energyRun>;
+  const first = (run: ERun, kind: string, nth = 0) => run.scene.events.filter((e) => e.kind === kind)[nth]!;
+  const heightOf = (run: ERun, x: number) => energyHeightAt(run.scene.profile, x);
+
+  const cruise = energyRun("cruise");
+  const climb = energyRun("climb");
+  const slide = energyRun("slide");
+  const drop = energyRun("drop");
+  const valley = energyRun("valley");
+  const zero = energyRun("zero");
+  const launch = energyRun("launch");
+  const launchup = energyRun("launchup");
+  const bounce = energyRun("bounce");
+  const trapped = energyRun("trapped");
+  const over = energyRun("over");
+  const nudge = energyRun("nudge");
+  const fast = energyRun("climb", { v0: 12 });
+  const heavy = energyRun("slide", { m: 2 });
+  const half = energyRun("slide", { H: 5 });
+  const stiff = energyRun("bounce", { k: 800 });
+  const deeper = energyRun("launch", { x0: -0.4 });
+
+  const hillU = 1 * g * 6;
+  const overTop = over.scene.events.find((e) => e.kind === "pass" && e.x === 6)!;
+  const numbers: Record<string, number> = {
+    // Lesson 1: kinetic energy.
+    cruiseK: cruise.scene.start.K,
+    cruiseExit: cruise.scene.exit!.time,
+    squareLow: 0.5 * 2 * 4 * 4,
+    squareHigh: 0.5 * 2 * 8 * 8,
+    climbK: climb.scene.start.K,
+    climbH: heightOf(climb, first(climb, "turn").x),
+    climbTurnTime: first(climb, "turn").time,
+    climbBackV: Math.abs(first(climb, "pass", 1).v),
+    kinCheck: 0.5 * 0.145 * 40 * 40,
+    kinCheckNoHalf: 0.145 * 40 * 40,
+    kinCheckNoSquare: 0.5 * 0.145 * 40,
+    heightCheck: (15 * 15) / (2 * g),
+    heightCheckNoTwo: (15 * 15) / g,
+    heightCheckTime: 15 / g,
+    // Lesson 2: gravitational potential energy.
+    ugCheck: (60 * g * 500) / 1000,
+    ugCheckNoG: (60 * 500) / 1000,
+    ugCheckPath: (60 * g * 2000) / 1000,
+    slideU: slide.scene.start.gravity,
+    slideV: first(slide, "pass").v,
+    slideTime: first(slide, "pass").time,
+    dropV: first(drop, "pass").v,
+    dropTime: first(drop, "pass").time,
+    dropCheck: Math.sqrt(2 * g * 20),
+    dropCheckNoRoot: 2 * g * 20,
+    dropCheckNoTwo: Math.sqrt(g * 20),
+    valleyV: first(valley, "pass").v,
+    valleyTurnX: first(valley, "turn").x,
+    valleyTurnH: heightOf(valley, first(valley, "turn").x),
+    valleyTurnTime: first(valley, "turn").time,
+    valleyE: valley.scene.start.E,
+    zeroBottomU: 1 * g * (0 - zero.config.params.href),
+    zeroE: zero.scene.start.E,
+    // Lesson 3: elastic potential energy.
+    launchU: launch.scene.start.spring,
+    launchTime: first(launch, "leave").time * 1000, // in ms
+    launchV: first(launch, "leave").v,
+    launchCheck: Math.sqrt((2 * (0.5 * 400 * 0.1 * 0.1)) / 0.5),
+    launchCheckNoHalf: Math.sqrt((2 * (400 * 0.1 * 0.1)) / 0.5),
+    launchCheckNoSquare: Math.sqrt((2 * (0.5 * 400 * 0.1)) / 0.5),
+    launchupH: heightOf(launchup, first(launchup, "turn").x),
+    launchupBackTime: first(launchup, "turn", 1).time,
+    bounceU: bounce.scene.start.gravity,
+    bounceC: bounce.scene.compression,
+    // In cm: a 2 kg cart at 3 m/s into a spring of 800 N/m.
+    bounceCheck: 100 * 3 * Math.sqrt(2 / 800),
+    bounceCheckNoRoot: (100 * 2 * 3 * 3) / 800,
+    bounceCheckHalf: 100 * 3 * Math.sqrt(2 / (2 * 800)),
+    // Lesson 4: energy diagrams.
+    trappedE: trapped.scene.start.E,
+    hillU,
+    trappedH: heightOf(trapped, first(trapped, "turn").x),
+    trappedLeft: trapped.scene.region.left,
+    trappedRight: trapped.scene.region.right,
+    trappedCheck: Math.sqrt(2 * g * 6),
+    trappedCheckNoRoot: 2 * g * 6,
+    trappedCheckNoTwo: Math.sqrt(g * 6),
+    overE: over.scene.start.E,
+    overTopV: overTop.v,
+    overTopTime: overTop.time,
+    overH: heightOf(over, first(over, "turn").x),
+    overLeft: over.scene.region.left,
+    overRight: over.scene.region.right,
+    nudgeK: nudge.scene.start.K,
+    nudgeV: first(nudge, "pass").v,
+    nudgeH: heightOf(nudge, first(nudge, "turn").x),
+    // Lesson 5: the laboratory.
+    labFastK: fast.scene.start.K,
+    labFastH: heightOf(fast, first(fast, "turn").x),
+    labFastDouble: 2 * heightOf(climb, first(climb, "turn").x),
+    labHeavyU: heavy.scene.start.gravity,
+    labHeavyV: first(heavy, "pass").v,
+    labHeavyMore: Math.SQRT2 * first(slide, "pass").v,
+    labHeavyLess: first(slide, "pass").v / Math.SQRT2,
+    labHalfU: half.scene.start.gravity,
+    labHalfV: first(half, "pass").v,
+    labHalfHalf: first(slide, "pass").v / 2,
+    labStiffC: stiff.scene.compression,
+    labStiffQuarter: bounce.scene.compression / 4,
+    labDeeperU: deeper.scene.start.spring,
+    labDeeperV: first(deeper, "leave").v,
+    labDeeperFour: 4 * first(launch, "leave").v,
+    labDeeperRoot: Math.SQRT2 * first(launch, "leave").v,
+    labOverDiff: 12 - Math.sqrt(2 * g * 6),
+    labOverNoTwo: Math.sqrt(144 - g * 6),
+    // Lesson 6: the final assessment.
+    finalSpeed: Math.sqrt((2 * 240000) / 1200),
+    finalSpeedNoRoot: (2 * 240000) / 1200,
+    finalSpeedNoTwo: Math.sqrt(240000 / 1200),
+    finalPendulum: Math.sqrt(2 * g * 0.45),
+    finalPendulumNoRoot: 2 * g * 0.45,
+    finalPendulumNoTwo: Math.sqrt(g * 0.45),
+    // In cm: a 0.2 kg ball pressed 5 cm into a spring of 500 N/m.
+    finalSpring: (100 * (0.5 * 500 * 0.05 * 0.05)) / (0.2 * g),
+    finalSpringNoHalf: (100 * (500 * 0.05 * 0.05)) / (0.2 * g),
+    finalSpringNoSquare: (100 * (0.5 * 500 * 0.05)) / (0.2 * g),
+  };
+  // Energies, speeds, heights and times with two decimals, as the laboratory shows them; whole numbers where the setup makes them whole.
+  const WHOLE = new Set([
+    "cruiseK", "squareLow", "squareHigh", "climbK", "climbBackV", "kinCheck", "kinCheckNoHalf", "ugCheckNoG", "launchU", "trappedE", "overE", "labFastK", "labDeeperU",
+    "finalSpeed", "finalSpeedNoRoot",
+  ]);
+  const ONE = new Set(["kinCheckNoSquare", "ugCheck", "ugCheckPath", "dropCheckNoRoot", "launchTime", "bounceCheck", "finalSpringNoSquare"]);
+  const THREE = new Set(["nudgeK"]);
+  const digits = (name: string) => (WHOLE.has(name) ? 0 : ONE.has(name) ? 1 : THREE.has(name) ? 3 : 2);
+  const text = Object.fromEntries(Object.entries(numbers).map(([name, x]) => [name, (x < -1e-12 ? "−" : "") + f(Math.abs(x), digits(name))]));
+  const values = { text, numbers };
+  energyCache.set(decimal, values);
+  return values;
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -3350,4 +3513,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "uniform-acceleration": motionValues,
   "newtons-laws": blockValues,
   work: workValues,
+  "kinetic-potential-energy": energyValues,
 };

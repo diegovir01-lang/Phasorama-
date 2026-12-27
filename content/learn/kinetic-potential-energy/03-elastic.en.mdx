@@ -1,0 +1,74 @@
+{/* Kinetic and potential energy, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The energy in a spring">
+
+A spring's force is conservative too. In the last unit its work from $x_1$ to $x_2$ was the difference of two triangles, $W_e = \tfrac12 k x_1^2 - \tfrac12 k x_2^2$: it depends only on where the motion starts and ends. So a spring has a potential energy of its own.
+
+<Definition term="Elastic potential energy">
+
+A spring of spring constant $k$, compressed or stretched by $x$ from its free length, has the **elastic potential energy**
+
+$$
+U_e = \tfrac12\, k\, x^2
+$$
+
+in joules, so that the spring's work is $W_e = -\Delta U_e$. It is zero at the free length and positive either way, compressed or stretched.
+
+</Definition>
+
+With gravity and a spring both acting, the mechanical energy has three terms, and without friction it still does not change:
+
+$$
+E = K + U_g + U_e
+$$
+
+<Figure id="energy-spring" caption="A spring of 1000 N/m compressed 0.2 m, against the position: U_e = ½kx², a parabola, starts at 20 J. As the spring pushes the car out, K = E − U_e grows by as much as U_e falls, and at x = 0 all 20 J are kinetic." />
+
+<KnowledgeCheck id="energy-stretch-check" />
+
+</ConceptSection>
+
+<ConceptSection title="A launch">
+
+<Simulation preset="launch" />
+
+In <Preset name="launch" />, a car of $m = 1$ kg starts at $x_0 = -0.2$ m with $v_0 = 0$ m/s on a level track, with a spring of $k = 1000$ N/m, for $t_{\max} = 3$ s. The spring starts compressed 0.2 m and stores $\tfrac12 \times 1000 \times 0.2^2 =$ <Value of="launchU" /> J. It pushes the car out, and when the car leaves it, at $x = 0$ after <Value of="launchTime" /> ms, all of that is kinetic: $\tfrac12 m v^2 = \tfrac12 k x_0^2$, and
+
+$$
+v = |x_0|\,\sqrt{\frac{k}{m}}
+$$
+
+$0.2 \times \sqrt{1000/1} =$ <Value of="launchV" /> m/s.
+
+<KnowledgeCheck id="energy-launch-check" />
+
+</ConceptSection>
+
+<ConceptSection title="From a spring to a height and back">
+
+<Simulation preset="launchup" />
+
+In <Preset name="launchup" />, a car of $m = 1$ kg starts at $x_0 = -0.2$ m with $v_0 = 0$ m/s before a rise $H = 3$ m high, with a spring of $k = 1000$ N/m, for $t_{\max} = 5$ s. The spring's 20 J become kinetic energy, then gravitational: the car climbs until $m g h = 20$ J, to <Value of="launchupH" /> m, short of the top of the 3 m rise. It rolls back, compresses the spring the same 0.2 m at <Value of="launchupBackTime" /> s, and is launched again. The energy passes from $U_e$ to $K$ to $U_g$ and back, and $E$ stays at 20 J.
+
+<Simulation preset="bounce" />
+
+In <Preset name="bounce" />, a car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s on a hill $H = 4$ m high, with a spring of $k = 200$ N/m, for $t_{\max} = 5$ s. It starts halfway up the hill's left side, 2 m above the floor, with $U_g =$ <Value of="bounceU" /> J. It runs down to the spring at the hill's foot and compresses it until all of that is in the spring, $\tfrac12 k c^2 = m g h$, at a compression of
+
+$$
+c = \sqrt{\frac{2 m g h}{k}}
+$$
+
+$\sqrt{2 \times 19.62 / 200} =$ <Value of="bounceC" /> m. The spring then sends it back up to the 2 m it came from.
+
+<KnowledgeCheck id="energy-bounce-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- A spring's force is conservative: a spring of spring constant $k$ compressed or stretched by $x$ stores the elastic potential energy $U_e = \tfrac12 k x^2$, with $W_e = -\Delta U_e$.
+- $U_e$ is the same for a compression and a stretch of the same size, and zero at the free length.
+- Without friction the mechanical energy $E = K + U_g + U_e$ stays the same while energy passes between its terms.
+- A spring compressed by $x$ launches a mass $m$ at $v = |x|\sqrt{k/m}$; a body of energy $E$ compresses it by $c = \sqrt{2E/k}$.
+
+</Summary>

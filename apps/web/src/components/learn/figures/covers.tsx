@@ -20,6 +20,7 @@ import { ProjectileCoverDrawing } from "./projectile";
 import { MotionCoverDrawing } from "./motion";
 import { NewtonCoverDrawing } from "./newton";
 import { WorkCoverDrawing } from "./work";
+import { EnergyCoverDrawing } from "./energy";
 
 /**
  * Unit covers (ADR-033): the one picture a unit builds up to, computed from the unit's own model and shown on its
@@ -107,6 +108,11 @@ const TEXT = {
       label: "On the left, a block on a rough floor seen from the side, pulled by a rope at 30° above the floor: an orange arrow along the rope, and a dashed orange arrow, its part along the floor. Its weight points down and the floor's push up, in black, the push shorter than the weight because the rope lifts part of it; a magenta arrow along the floor, against the motion, is the friction; and a black arrow under the block marks its displacement. On the right, four bars for the work done after 4 s: the rope's, a tall orange bar above zero; the friction's, a shorter magenta bar below zero; their sum, a blue bar; and the change in kinetic energy, a blue outline just as tall.",
       caption: "A block dragged by a rope at an angle, beside the work each force has done and the kinetic energy it gained. By the end of the unit you can say which forces do work and with what sign, why the net work is the change in ½mv², how far a body slides before it stops, what a spring gives back, and how fast a force does its work.",
     },
+    "kinetic-potential-energy": {
+      label: "Above, the coaster's track seen from the side: a gray curve with a first valley, a hill 6 m high, a shallower second valley and a last rise, with a blue car on its way down into the second valley. Below, the same car's energy diagram: an orange curve U(x) with the track's shape, a black line at E = 72 J above the hilltop, and a blue segment from the curve up to the line under the car, its kinetic energy there. Hollow markers on the line, where it meets the curve near both ends of the track, are the turning points.",
+      caption:
+        "A car on a coaster above its energy diagram. By the end of the unit you will be able to say how fast a body goes from its kinetic energy, how much gravitational and elastic potential energy it stores and where the zero lies, how fast it arrives at the bottom of any slide, where it turns back, whether it gets over a hill and which resting points are stable.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -187,6 +193,11 @@ const TEXT = {
     work: {
       label: "A la izquierda, un bloque sobre un piso áspero visto de lado, tirado por una cuerda a 30° sobre el piso: una flecha naranja a lo largo de la cuerda, y una flecha naranja discontinua, su parte a lo largo del piso. Su peso apunta hacia abajo y el empuje del piso hacia arriba, en negro, el empuje más corto que el peso porque la cuerda levanta parte de él; una flecha magenta a lo largo del piso, en contra del movimiento, es el rozamiento; y una flecha negra bajo el bloque marca su desplazamiento. A la derecha, cuatro barras para el trabajo hecho a los 4 s: el de la cuerda, una barra naranja alta sobre el cero; el del rozamiento, una barra magenta más corta bajo el cero; su suma, una barra azul; y el cambio de energía cinética, un contorno azul igual de alto.",
       caption: "Un bloque arrastrado por una cuerda en ángulo, junto al trabajo que ha hecho cada fuerza y la energía cinética que ganó. Al final de la unidad sabrás decir qué fuerzas hacen trabajo y con qué signo, por qué el trabajo neto es el cambio de ½mv², cuánto se desliza un cuerpo antes de detenerse, qué devuelve un resorte y qué tan rápido hace una fuerza su trabajo.",
+    },
+    "kinetic-potential-energy": {
+      label: "Arriba, la pista de la montaña rusa vista de lado: una curva gris con un primer valle, una colina de 6 m de alto, un segundo valle menos hondo y una última subida, con un carrito azul que baja hacia el segundo valle. Abajo, el diagrama de energía del mismo carrito: una curva naranja U(x) con la forma de la pista, una recta negra en E = 72 J por encima de la cima, y un segmento azul de la curva a la recta bajo el carrito, su energía cinética ahí. Unos marcadores huecos sobre la recta, donde toca la curva cerca de los dos extremos de la pista, son los puntos de retorno.",
+      caption:
+        "Un carrito en una montaña rusa sobre su diagrama de energía. Al final de la unidad sabrás decir qué tan rápido va un cuerpo a partir de su energía cinética, cuánta energía potencial gravitatoria y elástica guarda y dónde está el cero, con qué rapidez llega al fondo de cualquier tobogán, dónde se da la vuelta, si pasa una colina y qué puntos de reposo son estables.",
     },
   },
 } as const;
@@ -310,6 +321,11 @@ function WorkCover({ locale }: { locale: Locale }) {
   return <WorkCoverDrawing label={TEXT[locale].work.label} />;
 }
 
+/** Kinetic and potential energy: the car on the coaster above its energy diagram. */
+function EnergyCover({ locale }: { locale: Locale }) {
+  return <EnergyCoverDrawing label={TEXT[locale]["kinetic-potential-energy"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -330,6 +346,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "uniform-acceleration": MotionCover,
   "newtons-laws": NewtonCover,
   work: WorkCover,
+  "kinetic-potential-energy": EnergyCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

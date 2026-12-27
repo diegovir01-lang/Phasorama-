@@ -1,0 +1,115 @@
+{/* Kinetic and potential energy, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The top panel shows the car, seen from the side, on its track, with heights $h$ in meters on the left and positions $x$ below. The track runs from a wall at $x = -2$ m to its end at $x = 12$ m, and when $k > 0$ a spring at the left has its free end at $x = 0$. The blue arrow on the car is its velocity. A dashed orange line marks $h_{\text{ref}}$, where $U_g = 0$, and a shorter dashed orange line from it up to the car is the car's height above it.
+
+The middle panel is the energy diagram, on the same $x$ axis: $U_g(x)$ in orange, the spring's $U_e$ in magenta where it acts, and $E$ as a black horizontal line. The blue dot on the curve is the car, and the blue segment above it, up to the line, is its kinetic energy $K = E - U$. The shaded band and the hollow markers show where $U \le E$, the stretch the car can reach, and its turning points. The bottom panel shows $K$, $U_g$, $U_e$ and $E$ as bars, in joules. The layers menu hides the height and the turning points.
+
+The controls set the track's shape $\hat h(x)$ and its height $H$; the car's mass $m$; the spring constant $k$, 0 for no spring; where the car starts, $x_0$, and its start velocity $v_0$ along the track; the height $h_{\text{ref}}$ where $U_g = 0$; and the run's length $t_{\max}$. The equation above the controls shows how each one enters. Under the controls, the **results** table reads the run's last moment: each energy beside its formula, $E$ beside $E_0$, the stretch where $U \le E$, where the car first turns back or passes a level point of its track, and how far it compresses the spring.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="Twice the speed" preset="climb">
+
+A car of $m = 2$ kg starts at $x_0 = 0$ m with $v_0 = 6$ m/s before a rise $H = 10$ m high, for $t_{\max} = 4$ s. It climbs to <Value of="climbH" /> m before it turns back. You will then double its start speed. Predict first.
+
+<KnowledgeCheck id="lab-energy-fast" />
+
+<Reveal after="lab-energy-fast">
+
+- **Observe.** The blue bar empties into the orange one as the car climbs; at the turning point $K = 0$ and $U_g = 36$ J.
+- **Then.** Set $v_0$ to 12 m/s: the car starts with <Value of="labFastK" /> J and climbs to <Value of="labFastH" /> m.
+- **Explain.** $h = v_0^2/(2g)$: twice the speed is four times the kinetic energy, and four times the height.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="A heavier car" preset="slide">
+
+A car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s on a slide $H = 10$ m high, for $t_{\max} = 3$ s. It reaches the bottom at <Value of="slideV" /> m/s. You will then double its mass. Predict first.
+
+<KnowledgeCheck id="lab-energy-heavy" />
+
+<Reveal after="lab-energy-heavy">
+
+- **Observe.** On the way down the orange bar falls from 49.05 J to zero, and the blue one rises to the same 49.05 J.
+- **Then.** Set $m$ to 2 kg: every bar is twice as tall, <Value of="labHeavyU" /> J at the start, and the car reaches the bottom at <Value of="labHeavyV" /> m/s, at the same moment.
+- **Explain.** Both energies are proportional to the mass, $\tfrac12 m v^2 = m g h$, and $m$ cancels: the speed, $\sqrt{2gh}$, depends only on the height.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Half as high" preset="slide">
+
+A car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s on a slide $H = 10$ m high, for $t_{\max} = 3$ s. It starts 5 m up and reaches the bottom at <Value of="slideV" /> m/s. You will then halve the slide's height. Predict first.
+
+<KnowledgeCheck id="lab-energy-half" />
+
+<Reveal after="lab-energy-half">
+
+- **Observe.** The car's start is 5 m up, halfway down the slide, and $E = 49.05$ J.
+- **Then.** Set $H$ to 5 m: the car now starts 2.5 m up with <Value of="labHalfU" /> J and reaches the bottom at <Value of="labHalfV" /> m/s.
+- **Explain.** Half the height is half the energy, but the speed goes with its square root: $9.90/\sqrt2 = 7.00$ m/s, not half.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Four times the spring constant" preset="bounce">
+
+A car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s on a hill $H = 4$ m high, with a spring of $k = 200$ N/m, for $t_{\max} = 5$ s. It compresses the spring <Value of="bounceC" /> m. You will then make the spring constant four times as large. Predict first.
+
+<KnowledgeCheck id="lab-energy-stiff" />
+
+<Reveal after="lab-energy-stiff">
+
+- **Observe.** When the car stops on the spring, the magenta bar holds all of the 19.62 J the car started with.
+- **Then.** Set $k$ to 800 N/m: the car comes down with the same energy and compresses the spring <Value of="labStiffC" /> m.
+- **Explain.** $\tfrac12 k c^2$ must still be 19.62 J, so $c = \sqrt{2E/k}$: four times the spring constant, half the compression.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Twice the compression" preset="launch">
+
+A car of $m = 1$ kg starts at $x_0 = -0.2$ m with $v_0 = 0$ m/s on a level track, with a spring of $k = 1000$ N/m, for $t_{\max} = 3$ s. The spring launches it at <Value of="launchV" /> m/s. You will then compress the spring twice as far. Predict first.
+
+<KnowledgeCheck id="lab-energy-deeper" />
+
+<Reveal after="lab-energy-deeper">
+
+- **Observe.** The magenta bar starts at 20 J and empties into the blue one in a fraction of a second.
+- **Then.** Set $x_0$ to −0.4 m: the spring stores <Value of="labDeeperU" /> J, and the car leaves it at <Value of="labDeeperV" /> m/s, after the same <Value of="launchTime" /> ms.
+- **Explain.** $U_e = \tfrac12 k x_0^2$ is four times as large, so the speed, $|x_0|\sqrt{k/m}$, is twice as large. The time on the spring, a quarter of its swing, does not depend on how far it was compressed.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Over the hill" preset="trapped">
+
+A car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 10$ m/s on a coaster $H = 10$ m high, for $t_{\max} = 6$ s. It turns back at <Value of="trappedH" /> m, below the 6 m hilltop. You will then start it at 12 m/s. Predict first.
+
+<KnowledgeCheck id="lab-energy-over" />
+
+<Reveal after="lab-energy-over">
+
+- **Observe.** On the energy diagram the line $E = 50$ J passes under the hilltop, and the shaded band stops short of it.
+- **Then.** Set $v_0$ to 12 m/s: $E =$ <Value of="overE" /> J clears the hilltop, and the car crosses it at <Value of="overTopV" /> m/s.
+- **Explain.** At the top $K = E - m g\, 6 = 72 - 58.86 = 13.14$ J, so $v = \sqrt{2 \times 13.14 / 1}$. Energies subtract; speeds do not.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

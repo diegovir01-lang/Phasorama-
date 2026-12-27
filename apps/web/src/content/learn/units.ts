@@ -1792,6 +1792,105 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["kinetic-potential-energy", "energy-conservation", "riemann-sums"],
   },
+  {
+    id: "kinetic-potential-energy",
+    slug: { en: "kinetic-and-potential-energy", es: "energia-cinetica-y-potencial" },
+    title: { en: "Kinetic and potential energy", es: "Energía cinética y potencial" },
+    summary: {
+      en: "The kinetic energy ½mv², the potential energies of gravity and a spring, m g h and ½kx², the mechanical energy that stays the same, and energy diagrams.",
+      es: "La energía cinética ½mv², las energías potenciales de la gravedad y de un resorte, m g h y ½kx², la energía mecánica que se mantiene y los diagramas de energía.",
+    },
+    intro: {
+      en: "Let a car go from the top of a slide and it reaches the bottom at the same speed whether the slide is gentle or steep, and whether the car is light or heavy; give a car a push in a valley and it climbs the other side to exactly the height it started from. Energy explains both without a single force diagram. A moving body has kinetic energy, ½mv²; a body up high, or a compressed spring, has potential energy, m g h or ½kx², the work gravity or the spring will give back. Without friction their sum, the mechanical energy, never changes: what one loses the other gains. Drawn against position, the potential energy becomes a map of where a body can go, where it turns back, and where it can rest. A simulation runs a car on tracks of hills and valleys, with a spring at the start, and shows its energies as bars beside that map.",
+      es: "Suelta un carrito desde lo alto de un tobogán y llega abajo con la misma rapidez tanto si el tobogán es suave como si es empinado, y tanto si el carrito es liviano como si es pesado; dale un empujón en un valle y sube por el otro lado exactamente hasta la altura de la que partió. La energía explica las dos cosas sin un solo diagrama de fuerzas. Un cuerpo en movimiento tiene energía cinética, ½mv²; un cuerpo en lo alto, o un resorte comprimido, tiene energía potencial, m g h o ½kx², el trabajo que la gravedad o el resorte devolverán. Sin rozamiento su suma, la energía mecánica, nunca cambia: lo que una pierde la otra lo gana. Dibujada contra la posición, la energía potencial se vuelve un mapa de por dónde puede ir un cuerpo, dónde se da la vuelta y dónde puede quedarse en reposo. Una simulación lleva un carrito por pistas con colinas y valles, con un resorte al principio, y muestra sus energías como barras junto a ese mapa.",
+    },
+    access: "pro",
+    sim: { id: "energy-track", preset: "valley", presets: ["valley", "cruise", "climb", "slide", "drop", "zero", "launch", "launchup", "bounce", "trapped", "over", "perch", "nudge"] },
+    applications: [
+      {
+        en: "Roller coasters: the first hill is the tallest because the car never gains energy after it; every later hill must be lower, or the car would stop short of its top, and the speed at each dip is set by how far below the first top it lies.",
+        es: "Las montañas rusas: la primera colina es la más alta porque el carrito nunca gana energía después de ella; cada colina siguiente debe ser más baja, o el carrito no llegaría a su cima, y la rapidez en cada hondonada la fija cuánto más abajo de la primera cima está.",
+      },
+      {
+        en: "Hydroelectric dams: water stored high up holds m g h of potential energy, which becomes kinetic energy as it falls through the turbines and then electric energy; a dam twice as tall stores twice the energy in every kilogram.",
+        es: "Las represas hidroeléctricas: el agua almacenada en lo alto guarda m g h de energía potencial, que se vuelve energía cinética al caer por las turbinas y luego energía eléctrica; una represa el doble de alta almacena el doble de energía en cada kilogramo.",
+      },
+      {
+        en: "Pole vaults and trampolines: an athlete's kinetic energy is stored in the bent pole or the stretched bed as elastic energy and given back as height; at most, a run at v lifts the center of mass v²/(2g).",
+        es: "El salto con pértiga y las camas elásticas: la energía cinética del atleta se guarda en la pértiga doblada o en la lona estirada como energía elástica y se devuelve como altura; como mucho, una carrera a v eleva el centro de masa v²/(2g).",
+      },
+    ],
+    objectives: [
+      { en: "Compute a body's kinetic energy, K = ½mv², and say how it changes with the speed and the mass.", es: "Calcular la energía cinética de un cuerpo, K = ½mv², y decir cómo cambia con la rapidez y con la masa." },
+      { en: "Derive the gravitational potential energy U_g = m g h from gravity's work on any path, and choose where it is zero.", es: "Deducir la energía potencial gravitatoria U_g = m g h a partir del trabajo de la gravedad por cualquier camino, y elegir dónde vale cero." },
+      { en: "Use the elastic potential energy of a spring, U_e = ½kx², to find launch speeds and compressions.", es: "Usar la energía potencial elástica de un resorte, U_e = ½kx², para hallar rapideces de lanzamiento y compresiones." },
+      { en: "Apply the constancy of the mechanical energy E = K + U_g + U_e without friction to find speeds and heights.", es: "Aplicar que la energía mecánica E = K + U_g + U_e se mantiene sin rozamiento para hallar rapideces y alturas." },
+      { en: "Read an energy diagram: the region where U ≤ E, the turning points, the force as minus the slope of U, and stable and unstable equilibria.", es: "Leer un diagrama de energía: la región donde U ≤ E, los puntos de retorno, la fuerza como menos la pendiente de U, y los equilibrios estables e inestables." },
+    ],
+    prerequisites: {
+      units: ["work"],
+      concepts: [
+        { en: "The work of a force, W = F d cos φ, gravity's −m g Δh and a spring's ½k x₁² − ½k x₂².", es: "El trabajo de una fuerza, W = F d cos φ, el −m g Δh de la gravedad y el ½k x₁² − ½k x₂² de un resorte." },
+        { en: "The work–energy theorem, ΣW = ½mv² − ½mv₀².", es: "El teorema trabajo-energía, ΣW = ½mv² − ½mv₀²." },
+        { en: "Square roots, and reading a graph of one quantity against another.", es: "Las raíces cuadradas, y leer la gráfica de una cantidad contra otra." },
+      ],
+    },
+    lessons: [
+      {
+        id: "kinetic",
+        slug: { en: "kinetic-energy", es: "energia-cinetica" },
+        title: { en: "Kinetic energy", es: "Energía cinética" },
+        summary: { en: "K = ½mv², an energy without direction, twice the speed and four times the energy, and a car that trades its speed for height.", es: "K = ½mv², una energía sin dirección, el doble de rapidez y cuatro veces la energía, y un carrito que cambia su rapidez por altura." },
+        kind: "concepts",
+        minutes: 20,
+        preview: true,
+      },
+      {
+        id: "gravitational",
+        slug: { en: "gravitational-potential-energy", es: "energia-potencial-gravitatoria" },
+        title: { en: "Gravitational potential energy", es: "Energía potencial gravitatoria" },
+        summary: { en: "Gravity's work depends only on height, U_g = m g h, the mechanical energy, the speed √(2gh) on any slope, and where to put the zero.", es: "El trabajo de la gravedad solo depende de la altura, U_g = m g h, la energía mecánica, la rapidez √(2gh) en cualquier pendiente y dónde poner el cero." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "elastic",
+        slug: { en: "elastic-potential-energy", es: "energia-potencial-elastica" },
+        title: { en: "Elastic potential energy", es: "Energía potencial elástica" },
+        summary: { en: "A spring's ½kx², a launch, a launch up a rise, and a car that runs down a hill into a spring.", es: "El ½kx² de un resorte, un lanzamiento, un lanzamiento cuesta arriba y un carrito que baja una colina hasta un resorte." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "diagrams",
+        slug: { en: "energy-diagrams", es: "diagramas-de-energia" },
+        title: { en: "Energy diagrams", es: "Diagramas de energía" },
+        summary: { en: "U(x) and E on one graph, where a body can go, turning points, the force as the slope of U, and equilibria.", es: "U(x) y E en una gráfica, por dónde puede ir un cuerpo, los puntos de retorno, la fuerza como la pendiente de U y los equilibrios." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: {
+          en: "Six experiments: twice the speed, a heavier car, half the height, four times the spring constant, twice the compression, and over the hill.",
+          es: "Seis experimentos: el doble de rapidez, un carrito más pesado, la mitad de altura, cuatro veces la constante del resorte, el doble de compresión y por encima de la colina.",
+        },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["energy-conservation", "simple-harmonic-motion", "equilibria-and-linearization"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

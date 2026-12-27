@@ -1,0 +1,64 @@
+{/* Energía cinética y potencial, lección 4 (español). Los números salen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Leer U(x)">
+
+El panel del medio de la simulación es un **diagrama de energía**: la energía potencial $U(x) = U_g + U_e$ contra la posición, y la energía mecánica $E$ como una recta horizontal, ya que no cambia. En cada posición la distancia entre las dos es la energía cinética:
+
+$$
+K = E - U(x)
+$$
+
+La energía cinética nunca es negativa, así que el carrito solo puede estar donde $U(x) \le E$, bajo la recta. Donde la curva toca la recta, $K = 0$: el carrito se detiene ahí un instante y se da la vuelta. Esos son los **puntos de retorno**, y entre ellos está el tramo de pista al que el carrito puede llegar.
+
+<Simulation preset="trapped" />
+
+En <Preset name="trapped" />, un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 10$ m/s sobre una montaña rusa de $H = 10$ m de alto, durante $t_{\max} = 6$ s. Parte del fondo del primer valle, donde $U = 0$, así que $E = K_0 =$ <Value of="trappedE" /> J. La colina a su derecha tiene 6 m de alto, y $U$ ahí vale $1 \times 9{,}81 \times 6 =$ <Value of="hillU" /> J, más que $E$: la recta pasa por debajo de la cima. El carrito sube hasta <Value of="trappedH" /> m de cada lado, se da la vuelta en $x =$ <Value of="trappedLeft" /> m y en $x =$ <Value of="trappedRight" /> m, y queda atrapado en el valle.
+
+<Figure id="energy-diagram" caption="El diagrama de energía de la montaña rusa para el carrito de 1 kg: U(x) con sus dos valles y la colina de 6 m entre ellos. La recta E = 50 J toca la curva en los puntos de retorno x = 1,49 m y x = 5,05 m, por debajo de los 58,86 J de la cima; la recta E = 72 J pasa por encima de la cima y toca la curva en x = 1,16 m y x = 10,74 m." />
+
+<KnowledgeCheck id="energy-trapped-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Por encima de la colina">
+
+<Simulation preset="over" />
+
+En <Preset name="over" />, un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 12$ m/s sobre una montaña rusa de $H = 10$ m de alto, durante $t_{\max} = 8$ s. Ahora $E =$ <Value of="overE" /> J, más que los 58,86 J de la cima. El carrito se frena al subir pero cruza la cima con $K = E - U$ de sobra, a <Value of="overTopV" /> m/s, después de <Value of="overTopTime" /> s. Se acelera por el segundo valle, sube la última cuesta hasta <Value of="overH" /> m, donde otra vez $U = E$, y vuelve por el mismo camino.
+
+El diagrama también muestra la fuerza. En un tramo plano, un paso corto $\Delta x$ deja que una fuerza $F$ haga el trabajo $F\,\Delta x = -\Delta U$, así que $F = -\Delta U/\Delta x$, y para pasos cada vez más cortos:
+
+$$
+F = -\frac{dU}{dx}
+$$
+
+Para el resorte, $U_e = \tfrac12 k x^2$ da $F = -k x$, la ley de Hooke. En una pendiente vale lo mismo a lo largo de la pista: la fuerza a lo largo de ella, $-m g \operatorname{sen}\alpha$, es menos el ritmo al que crece $U_g$ con la distancia recorrida por la pista. En los dos casos la fuerza apunta cuesta abajo en el diagrama, hacia menor $U$, y es cero donde la curva está plana.
+
+<KnowledgeCheck id="energy-force-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El equilibrio">
+
+Donde la fuerza es cero, un carrito en reposo se queda en reposo: un **equilibrio**. En el diagrama es donde $U(x)$ está plana, en el fondo de un valle o en la cima de una colina, y los dos son muy distintos. Empujado un poco desde el fondo de un valle, un carrito siente una fuerza que lo devuelve y se mece alrededor de él: un equilibrio **estable**, un mínimo de $U$. Empujado un poco desde una cima, siente una fuerza que lo aleja todavía más: un equilibrio **inestable**, un máximo de $U$.
+
+<Simulation preset="perch" />
+
+En <Preset name="perch" />, un carrito de $m = 1$ kg parte de $x_0 = 6$ m con $v_0 = 0$ m/s sobre una montaña rusa de $H = 10$ m de alto, durante $t_{\max} = 4$ s. Está en la cima de la colina, donde la pista está plana, y se queda ahí: ninguna fuerza actúa a lo largo de la pista.
+
+<Simulation preset="nudge" />
+
+En <Preset name="nudge" />, un carrito de $m = 1$ kg parte de $x_0 = 6$ m con $v_0 = 0{,}5$ m/s sobre una montaña rusa de $H = 10$ m de alto, durante $t_{\max} = 12$ s. El empujón le da solo <Value of="nudgeK" /> J, pero la pendiente hace el resto: baja por el segundo valle a <Value of="nudgeV" /> m/s, sube la última cuesta, vuelve a pasar por la cima a los 0,5 m/s con que partió, y se da la vuelta del otro lado del primer valle a <Value of="nudgeH" /> m, apenas por encima de los 6 m de la cima. Un carrito en reposo en el fondo de un valle se quedaría ahí, y un empujón pequeño solo lo mecería.
+
+<KnowledgeCheck id="energy-equilibrium-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Un diagrama de energía dibuja $U(x)$ y la $E$ constante contra la posición; la distancia entre ellas es la energía cinética, $K = E - U(x)$.
+- Un cuerpo solo puede estar donde $U(x) \le E$; se da la vuelta en los **puntos de retorno**, donde $U = E$.
+- La fuerza es menos la pendiente de la energía potencial, $F = -dU/dx$: apunta hacia menor $U$.
+- Donde $U$ está plana la fuerza es cero: un mínimo de $U$ es un equilibrio **estable**, un máximo uno **inestable**.
+
+</Summary>

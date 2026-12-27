@@ -1,0 +1,98 @@
+{/* Kinetic and potential energy, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Work that depends only on height">
+
+In the last unit gravity did the work $-m g\, d \sin\theta = -m g\, \Delta h$ on a block that moved a distance $d$ up a slope of angle $\theta$: only the change in height counted. A track with hills and valleys is no harder. Cut it into pieces short enough to be straight, each a small slope that rises $\Delta h_i$: gravity does $-m g\, \Delta h_i$ on each, and the rises add up to the whole change in height.
+
+<Figure id="energy-steps" caption="A curved slide 5 m high cut into five straight pieces, each with its drop. On each piece gravity does m g times its drop, whatever its slope; added up, m g times the whole 5 m." />
+
+$$
+W_g = -m g\,(h - h_0)
+$$
+
+The path does not matter, only the heights of its ends. A force whose work depends only on where the motion starts and ends is called **conservative**, and its work can be kept as an energy of position.
+
+<Definition term="Gravitational potential energy">
+
+A body of mass $m$ at height $h$ has the **gravitational potential energy**
+
+$$
+U_g = m g\, h
+$$
+
+in joules, so that gravity's work is minus its change, $W_g = -\Delta U_g$. Going up, gravity's work is negative and $U_g$ grows; coming down, the reverse.
+
+</Definition>
+
+<KnowledgeCheck id="energy-ug-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Mechanical energy">
+
+On the tracks of the simulation two forces act on the car: its weight, and the push of the rails, perpendicular to the track. The push does no work, so the net work is gravity's alone, and the work–energy theorem reads $K - K_0 = W_g = -(U_g - U_{g0})$. Gather each moment's terms on one side:
+
+$$
+K + U_g = K_0 + U_{g0}
+$$
+
+<Definition term="Mechanical energy">
+
+The sum $E = K + U$ of a body's kinetic and potential energies is its **mechanical energy**. When only conservative forces do work, it does not change: what $K$ loses $U$ gains, and the other way round.
+
+</Definition>
+
+<Simulation preset="slide" />
+
+In <Preset name="slide" />, a car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s on a slide $H = 10$ m high, for $t_{\max} = 3$ s. It starts 5 m up with $U_g = 1 \times 9.81 \times 5 =$ <Value of="slideU" /> J and no kinetic energy. As it runs down, the orange bar of $U_g$ shrinks and the blue bar of $K$ grows by as much, and the black bar of $E$ does not move. At the bottom all of it is kinetic: $\tfrac12 m v^2 = m g h$, and
+
+$$
+v = \sqrt{2 g h}
+$$
+
+$\sqrt{2 \times 9.81 \times 5} =$ <Value of="slideV" /> m/s, reached after <Value of="slideTime" /> s.
+
+<Simulation preset="drop" />
+
+In <Preset name="drop" />, a car of $m = 1$ kg starts at $x_0 = 1.5$ m with $v_0 = 0$ m/s on a drop $H = 10$ m high, for $t_{\max} = 3$ s. The drop is twice as steep as the slide, and the car starts on it 5 m up as well. It reaches the bottom sooner, after <Value of="dropTime" /> s, but at the same <Value of="dropV" /> m/s: the speed depends on how far the car came down, not on the shape of the way. Twice the mass would not change it either, since $m$ cancels from $\tfrac12 m v^2 = m g h$.
+
+<KnowledgeCheck id="energy-drop-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Up the other side">
+
+<Simulation preset="valley" />
+
+In <Preset name="valley" />, a car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s in a valley $H = 10$ m deep, for $t_{\max} = 6$ s. It runs down through the bottom at <Value of="valleyV" /> m/s and up the other side, where it stops at $x =$ <Value of="valleyTurnX" /> m, <Value of="valleyTurnH" /> m up, the height it started from, after <Value of="valleyTurnTime" /> s. Then it rolls back and stops again where it started. Its energy, $E =$ <Value of="valleyE" /> J, takes it to exactly that height on either side, and no higher.
+
+Without friction the car swings between those two points for as long as the run lasts. The energy diagram in the middle panel shows why it must stop where it does; lesson 4 reads it.
+
+</ConceptSection>
+
+<ConceptSection title="Where is zero?">
+
+The height $h$ in $U_g = m g h$ is measured from a level of our choosing: the floor, a table, the bottom of the valley. Choose another, and every $U_g$ changes by the same amount, so every difference of $U_g$, and every work, stays as it was. In the simulation the level where $U_g = 0$ is $h_{\text{ref}}$, drawn as a dashed orange line:
+
+$$
+U_g = m g\,(h - h_{\text{ref}})
+$$
+
+<Simulation preset="zero" />
+
+In <Preset name="zero" />, a car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s in a valley $H = 10$ m deep, with $U_g = 0$ at $h_{\text{ref}} = 5$ m, for $t_{\max} = 6$ s. It is the last valley with the zero moved to the height the car starts at: there $U_g = 0$, so $E =$ <Value of="zeroE" /> J, and at the bottom $U_g =$ <Value of="zeroBottomU" /> J, negative because the bottom lies below the zero. The car moves exactly as before.
+
+<Figure id="energy-zero" caption="The car's gravitational potential energy along the valley for two choices of zero: h_ref = 0 m, the bottom, and h_ref = 5 m, where the car starts. The two curves have the same shape, 49.05 J apart, and each meets its own energy E where the car turns back, at x = 3 m and x = 9 m." />
+
+<KnowledgeCheck id="energy-zero-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Gravity's work on any path is $W_g = -m g\,(h - h_0)$: it depends only on the heights of the ends, so gravity is a conservative force.
+- Its potential energy is $U_g = m g h$, with $W_g = -\Delta U_g$.
+- When only gravity does work, the mechanical energy $E = K + U_g$ stays the same. Let go from a height $h$, a body reaches $v = \sqrt{2 g h}$ at the bottom, whatever the shape of the way down and whatever its mass.
+- The zero of $U_g$ can be put at any height $h_{\text{ref}}$: that shifts every $U_g$, and $E$, by the same amount, and changes no difference, no work and no motion.
+
+</Summary>

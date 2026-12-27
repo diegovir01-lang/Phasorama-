@@ -181,4 +181,10 @@ export const FIGURE_IDS = [
   "work-round-trip",
   "work-braking",
   "work-area",
+  // Kinetic and potential energy
+  "energy-square",
+  "energy-steps",
+  "energy-zero",
+  "energy-spring",
+  "energy-diagram",
 ] as const;

@@ -2,6 +2,7 @@ import type { AnySimModule } from "@phasorama/sim-core";
 import { acceleratedMotion } from "./accelerated-motion";
 import { coupledOscillators } from "./coupled-oscillators";
 import { doubleWell } from "./double-well";
+import { energyTrack } from "./energy-track";
 import { drivenOscillator } from "./driven-oscillator";
 import { linearMaps } from "./linear-maps";
 import { linearPlane } from "./linear-plane";
@@ -27,6 +28,7 @@ export const registry = {
   "accelerated-motion": acceleratedMotion,
   "coupled-oscillators": coupledOscillators,
   "double-well": doubleWell,
+  "energy-track": energyTrack,
   "driven-oscillator": drivenOscillator,
   "linear-maps": linearMaps,
   "linear-plane": linearPlane,
