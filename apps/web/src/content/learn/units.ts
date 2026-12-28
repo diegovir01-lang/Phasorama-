@@ -1891,6 +1891,104 @@ export const UNITS: readonly UnitDef[] = [
     ],
     next: ["energy-conservation", "simple-harmonic-motion", "equilibria-and-linearization"],
   },
+  {
+    id: "energy-conservation",
+    slug: { en: "conservation-of-energy", es: "conservacion-de-la-energia" },
+    title: { en: "Conservation of energy", es: "Conservación de la energía" },
+    summary: {
+      en: "Friction lowers the mechanical energy and turns it into thermal energy, the total stays the same, stopping distances v²/(2μg), friction on slopes and curves, and the power friction dissipates.",
+      es: "El rozamiento baja la energía mecánica y la convierte en energía térmica, el total se mantiene, las distancias de frenado v²/(2μg), el rozamiento en pendientes y curvas, y la potencia que disipa el rozamiento.",
+    },
+    intro: {
+      en: "A car let go in a valley without friction climbs the other side to the height it started from, again and again. On a real track it climbs a little less each time and finally comes to rest at the bottom, and its mechanical energy seems to have vanished. It has not: friction has turned it, joule by joule, into thermal energy in the car and the track, which warm up. Counting that energy too, the total never changes; that is the law of conservation of energy, the most general law of physics. Friction's work, −μN times the distance, says exactly how much: it gives the distance a car needs to stop, v²/(2μg), whatever its mass; how far it slides after a slide or a spring; when friction can hold it on a slope; and how fast it heats, the power μN|v|. A simulation runs a car on tracks with a rough stretch and shows, at every moment, its kinetic and potential energies and the heat that friction has taken, adding up to the energy it started with.",
+      es: "Un carrito soltado en un valle sin rozamiento sube por el otro lado hasta la altura de la que partió, una y otra vez. En una pista real sube un poco menos cada vez y al final queda en reposo en el fondo, y su energía mecánica parece haber desaparecido. No es así: el rozamiento la ha convertido, joule a joule, en energía térmica en el carrito y la pista, que se calientan. Contando también esa energía, el total nunca cambia; esa es la ley de conservación de la energía, la ley más general de la física. El trabajo del rozamiento, −μN por la distancia, dice exactamente cuánto: da la distancia que un carrito necesita para frenar, v²/(2μg), sea cual sea su masa; cuánto se desliza después de un tobogán o de un resorte; cuándo el rozamiento puede sujetarlo en una pendiente; y qué tan rápido calienta, la potencia μN|v|. Una simulación lleva un carrito por pistas con un tramo rugoso y muestra, en cada momento, sus energías cinética y potencial y el calor que se ha llevado el rozamiento, que suman la energía con la que empezó.",
+    },
+    access: "pro",
+    sim: { id: "friction-track", preset: "valley", presets: ["valley", "smooth", "patch", "stop", "slide", "launch", "rough", "stick", "slip", "hill", "coaster"] },
+    applications: [
+      {
+        en: "Braking distances: a car's brakes turn its kinetic energy into heat in the discs and pads; on a dry road with μ ≈ 0.7 a car at 20 m/s needs about 29 m to stop, and twice as fast it needs four times as far, which is why speed limits drop near schools.",
+        es: "Las distancias de frenado: los frenos de un auto convierten su energía cinética en calor en los discos y las pastillas; en una carretera seca con μ ≈ 0,7 un auto a 20 m/s necesita unos 29 m para detenerse, y al doble de rapidez necesita cuatro veces más, por eso los límites de velocidad bajan cerca de las escuelas.",
+      },
+      {
+        en: "Runaway truck ramps: steep roads have escape lanes of deep gravel beside them; a truck whose brakes fail climbs one, and the gravel's large friction and the climb take its kinetic energy in a few tens of meters.",
+        es: "Las rampas de frenado para camiones: las carreteras empinadas tienen carriles de escape de grava profunda a un lado; un camión que se queda sin frenos sube por uno, y el gran rozamiento de la grava y la subida se llevan su energía cinética en unas pocas decenas de metros.",
+      },
+      {
+        en: "Regenerative braking: electric cars and trains brake with their motors, turning kinetic energy back into electric energy in the battery instead of into heat; the energy is conserved either way, but only one way can be used again.",
+        es: "El frenado regenerativo: los autos y trenes eléctricos frenan con sus motores, que convierten la energía cinética de nuevo en energía eléctrica en la batería en vez de en calor; la energía se conserva de las dos maneras, pero solo una se puede volver a usar.",
+      },
+    ],
+    objectives: [
+      { en: "Explain where a body's mechanical energy goes when friction acts, and state the conservation of energy, E + Q = E₀.", es: "Explicar adónde va la energía mecánica de un cuerpo cuando actúa el rozamiento, y enunciar la conservación de la energía, E + Q = E₀." },
+      { en: "Compute the work of kinetic friction, −μN d, and use W_nc = ΔE to find speeds, stopping distances and how far a body slides.", es: "Calcular el trabajo del rozamiento cinético, −μN d, y usar W_nc = ΔE para hallar rapideces, distancias de frenado y cuánto se desliza un cuerpo." },
+      { en: "Find the normal force on a slope and on a curve, N = m(g cos α + κv²), and decide when friction can hold a body at rest, tan α ≤ μ.", es: "Hallar la fuerza normal en una pendiente y en una curva, N = m(g cos α + κv²), y decidir cuándo el rozamiento puede sujetar un cuerpo en reposo, tan α ≤ μ." },
+      { en: "Read how the energies change over time, and compute the power friction dissipates, P = μN|v|.", es: "Leer cómo cambian las energías con el tiempo, y calcular la potencia que disipa el rozamiento, P = μN|v|." },
+    ],
+    prerequisites: {
+      units: ["kinetic-potential-energy"],
+      concepts: [
+        { en: "The kinetic energy ½mv², the potential energies m g h and ½kx², and the mechanical energy E = K + U_g + U_e.", es: "La energía cinética ½mv², las energías potenciales m g h y ½kx², y la energía mecánica E = K + U_g + U_e." },
+        { en: "Kinetic friction, f = μN, against the motion, and the normal force N.", es: "El rozamiento cinético, f = μN, contra el movimiento, y la fuerza normal N." },
+        { en: "The work of a force, W = F d cos φ, and the work–energy theorem.", es: "El trabajo de una fuerza, W = F d cos φ, y el teorema trabajo-energía." },
+      ],
+    },
+    lessons: [
+      {
+        id: "heat",
+        slug: { en: "where-the-energy-goes", es: "adonde-va-la-energia" },
+        title: { en: "Where the energy goes", es: "Adónde va la energía" },
+        summary: { en: "A valley with and without friction, the work of friction, the thermal energy Q, and the total E + Q that never changes.", es: "Un valle con y sin rozamiento, el trabajo del rozamiento, la energía térmica Q y el total E + Q que nunca cambia." },
+        kind: "concepts",
+        minutes: 20,
+        preview: true,
+      },
+      {
+        id: "stopping",
+        slug: { en: "the-work-of-friction", es: "el-trabajo-del-rozamiento" },
+        title: { en: "The work of friction", es: "El trabajo del rozamiento" },
+        summary: { en: "W_nc = ΔE, the stopping distance v₀²/(2μg) whatever the mass, a slide onto a rough floor, h/μ, and a spring, ½kx²/(μmg).", es: "W_nc = ΔE, la distancia de frenado v₀²/(2μg) sea cual sea la masa, un tobogán hasta un suelo rugoso, h/μ, y un resorte, ½kx²/(μmg)." },
+        kind: "derivation",
+        minutes: 25,
+      },
+      {
+        id: "slopes",
+        slug: { en: "slopes-and-curves", es: "pendientes-y-curvas" },
+        title: { en: "Friction on slopes and curves", es: "El rozamiento en pendientes y curvas" },
+        summary: { en: "The normal force m g cos α on a slope and m(g cos α + κv²) on a curve, held at rest where tan α ≤ μ, and a hill friction makes too high.", es: "La fuerza normal m g cos α en una pendiente y m(g cos α + κv²) en una curva, en reposo donde tan α ≤ μ, y una colina que el rozamiento vuelve demasiado alta." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "power",
+        slug: { en: "dissipation-and-power", es: "disipacion-y-potencia" },
+        title: { en: "Dissipation over time and power", es: "La disipación en el tiempo y la potencia" },
+        summary: { en: "Swings that climb less each time, the energies against time, the power μN|v| friction takes, and a coaster that ends in its first valley.", es: "Oscilaciones que suben menos cada vez, las energías frente al tiempo, la potencia μN|v| que se lleva el rozamiento y una montaña rusa que termina en su primer valle." },
+        kind: "analysis",
+        minutes: 25,
+      },
+      {
+        id: "lab",
+        slug: { en: "laboratory", es: "laboratorio" },
+        title: { en: "Laboratory", es: "Laboratorio" },
+        summary: {
+          en: "Six experiments: a longer rough patch, a heavier car, half the speed, twice as rough, half the compression, and faster at the hill.",
+          es: "Seis experimentos: un tramo rugoso más largo, un carrito más pesado, la mitad de rapidez, el doble de rugoso, la mitad de compresión y más rápido hacia la colina.",
+        },
+        kind: "lab",
+        minutes: 25,
+      },
+      {
+        id: "synthesis",
+        slug: { en: "synthesis-and-assessment", es: "sintesis-y-evaluacion" },
+        title: { en: "Synthesis and final assessment", es: "Síntesis y evaluación final" },
+        summary: { en: "The unit on one page, the usual mistakes, and the final questions.", es: "La unidad en una página, los errores frecuentes y las preguntas finales." },
+        kind: "assessment",
+        minutes: 20,
+      },
+    ],
+    next: ["simple-harmonic-motion", "damped-oscillations", "orbits-and-keplers-laws"],
+  },
 ];
 
 export const unitById = (id: string): UnitDef | undefined => UNITS.find((u) => u.id === id);

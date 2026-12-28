@@ -187,4 +187,10 @@ export const FIGURE_IDS = [
   "energy-zero",
   "energy-spring",
   "energy-diagram",
+  // Conservation of energy
+  "conservation-ledger",
+  "conservation-stopping",
+  "conservation-slope",
+  "conservation-swings",
+  "conservation-power",
 ] as const;

@@ -1565,6 +1565,64 @@ is solved.
 - *Work and energy* gains its second module; twenty units in all.
 - Pro gains a unit; the free path is unchanged.
 
+## ADR-054 · A new unit: conservation of energy, with a car on a track with a rough stretch (Pro, first lesson free) · accepted (your instruction) · 2026-12-27
+
+**Context.** After kinetic and potential energy (ADR-053) the standing instruction is to keep building the modules marked
+"coming soon", in the style of the others. *Work and energy* listed *Conservation of energy* as planned, and the energy
+unit already pointed on to it. It adds what the frictionless track left out: friction takes mechanical energy, which
+becomes thermal energy, so that E + Q stays E₀; the work of the non-conservative forces is ΔE; and stopping distances,
+slopes, curves and the power of friction follow from it.
+
+**Decision.**
+- **Access.** **Pro with its first lesson free** (`preview: true`), as the other Pro units. As `BILLING` sets it:
+  nothing is locked while it is `preview`, except for the owner.
+- **The unit** has six lessons: where the energy goes (a valley with and without friction, f = μN, the work −μ m g d of
+  friction on a rough patch, and E + Q = E₀); the work of friction (W_nc = ΔE, the stopping distance v₀²/(2μg) whatever
+  the mass, d = h/μ after a smooth drop, and a spring's ½kx² taken by a rough floor); friction on slopes and curves
+  (N = m g cos α, friction's work −μ m g Δx on a straight slope, a car held where tan α ≤ μ, and N = m(g cos α + κv²) on
+  a curve, so that a valley's bottom takes more and a hill can become too high); dissipation over time and power
+  (swings that climb less until friction holds the car, U_g, U_e, K and Q stacked to E₀, P = dQ/dt = μN|v|, K linear in
+  distance but parabolic in time, a rough coaster); the laboratory (six experiments, each with a prediction before the
+  explanation); and the synthesis. It points back to kinetic and potential energy and on to simple harmonic motion,
+  damped oscillations and orbits.
+- **Its simulation** (`packages/sims/src/friction-track`, version 1.0.0) keeps the energy track's tracks, spring and wall
+  (it imports their shapes) and adds kinetic friction μ on a stretch from x_a to x_b: m v̇ = −m g sin α − f + Fₑ,
+  ẋ = v cos α, f = μ|N| sgn v on the stretch and 0 off it, N = m(g cos α + κv²) with κ = h″cos³α, and Q̇ = f v. At a
+  turn the car stays where the track is level or, on the rough stretch, where |h′| ≤ μ. RK4 at 0.5 ms with the step cut
+  at the nodes, the stretch's ends, the turns, the track's ends and, on the stretch, where N changes sign and |N| has a
+  kink (found by Illinois false position), so that the runs agree with DOP853 to 5e-9. The parameters are the track, H,
+  m, k, μ, x_a, x_b, x₀, v₀ and t_max. Every frame carries h, K, U_g, U_e, Q and E. It draws three panels: the car on its
+  track with the rough stretch in magenta and its μ, the wall and the spring; the energy diagram with E₀ dashed, E now,
+  K up to E and Q from E up to E₀; and U_g, U_e, K and Q stacked against time under E₀. Layers: `height` and `turning`.
+  Presets: `valley`, `smooth`, `patch`, `stop`, `slide`, `launch`, `rough`, `stick`, `slip`, `hill`, `coaster`. The
+  readout (`FrictionTrackReadout`) gives the time, the position, each energy beside its formula, E beside E₀, Q with
+  E + Q, whether the car is on the rough stretch, and the first turn, the stop and the exit.
+- **Its references** (`science/phasorama_science/friction_track.py`, `friction-track-structure.json`). SciPy's DOP853
+  (rtol = atol = 1e-13) integrates the same law for every preset and 60 random runs, piece by piece, with terminal
+  events at the nodes, the stretch's ends, the turns and the sign changes of N; SymPy derives friction's work, the
+  stopping distance, d = h/μ, the spring's launch distance, the balance E + Q = E₀, the normal force on a curve, the
+  holding rule tan α ≤ μ and the smooth step's bend. The TypeScript tests check the runs against DOP853 to 1e-8,
+  E + Q = E₀ at every frame, and what the lessons state.
+- **Its figures** (`figures/conservation.tsx`, numbers from `figures/conservation-data.ts`, the module's own `follow`,
+  `profile` and `heightAt`): blue, the car and K; orange, gravity, U_g and the height; magenta, friction and Q; ink, the
+  track's forces and the total; gray, the track and the guides. Five figures: the patch's ledger, K and Q before, on and
+  after the patch, always 18 J; K against the distance slid, a straight line to zero at 6.12 m; the forces on a car at
+  rest on a slope, N = mg cos α and f ≤ μN; the heights the car turns back at in the rough valley, 5 m, 2.78 m, 1.52 m,
+  0.80 m, 0.37 m, 0.12 m and rest; and K and Q against time for the stopped car with the tangent 17.66 W. The cover is
+  the car in the rough valley above U_g, K and Q stacked against time. Tests check each against the lessons.
+- **What a lesson describes, its simulation loads.** `conservation-lessons.test.ts` checks that every simulation and
+  experiment names m, x₀, v₀, the track and its height, μ with x_a and x_b (or "without friction"), the spring and t_max,
+  and that the descriptions in words hold: E + Q = E₀ and Q never falling in every run, the patch's μmg·4 m, the stop
+  that stays, d = v₀²/(2μg) and h/μ, the car held where the slope is under μ, curves that cost more than μmgΔx, lower
+  swings, the coaster that crosses the hill twice, and every experiment's comparison.
+- **Its laboratory equation** shows m v̇ = −m g sin α − f + Fₑ, ẋ = v cos α, h(x) = H ĥ(x), g, f = μ|N| sgn v on
+  [x_a, x_b] with N = m(g cos α + κv²) and κ = h″cos³α, f = 0 off it, the spring's Fₑ and U_e, E and Q̇ = f v, x(0) = x₀,
+  v(0) = v₀ and 0 ≤ t ≤ t_max, every control marked (ADR-039). The clock reads t in seconds.
+
+**Consequences.**
+- *Work and energy* gains its third module; twenty-one units in all.
+- Pro gains a unit; the free path is unchanged.
+
 ## Pending decisions (yours)
 
 | Id | Decision | Needed by | My recommendation |

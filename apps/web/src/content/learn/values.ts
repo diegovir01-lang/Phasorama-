@@ -50,6 +50,7 @@ import {
 } from "@phasorama/sims";
 import { newtonBlock, workBlock, type BlockParams, type WorkParams } from "@phasorama/sims";
 import { energyTrack, energyHeightAt, type EnergyParams } from "@phasorama/sims";
+import { frictionTrack, frictionHeightAt, type FrictionParams } from "@phasorama/sims";
 import type { RunConfig } from "@phasorama/sim-core";
 import { linearMaps, mapsApply, mapsEllipseArea, mapsMeasureVector, type MapParams } from "@phasorama/sims";
 import { LYAPUNOV_N } from "@phasorama/sims/logistic-map";
@@ -3492,6 +3493,183 @@ function energyValues(decimal: "." | ","): UnitValues {
   return values;
 }
 
+/** A run of the friction-track laboratory: a preset, with parameters changed as an experiment asks. */
+export function conservationRun(preset: string, params: Partial<FrictionParams> = {}) {
+  const p = frictionTrack.presets[preset]!;
+  const config = parseRunConfig(frictionTrack, {
+    simId: frictionTrack.id,
+    simVersion: frictionTrack.version,
+    seed: 0,
+    ...p,
+    params: { ...frictionTrack.defaults, ...p.params, ...params },
+  });
+  return frictionTrack.simulate(config);
+}
+
+/**
+ * The conservation of energy unit's numbers, from the module the laboratory runs: each preset's energy at the start,
+ * where the car passes the bottom, turns back, enters and leaves the rough stretch, stops or reaches an end of the
+ * track, the heat friction has taken there, the laboratory's variations, and the checks' answers. Energies, speeds,
+ * distances and times print with two decimals, as the laboratory shows them; whole numbers where the setup makes them
+ * whole.
+ */
+const conservationCache = new Map<string, UnitValues>();
+function conservationValues(decimal: "." | ","): UnitValues {
+  const cached = conservationCache.get(decimal);
+  if (cached) return cached;
+  const f = (x: number, digits: number) => formatFixed(x, digits, decimal);
+  const g = 9.81;
+  type CRun = ReturnType<typeof conservationRun>;
+  const first = (run: CRun, kind: string, nth = 0) => run.scene.events.filter((e) => e.kind === kind)[nth]!;
+  const heightOf = (run: CRun, x: number) => frictionHeightAt(run.scene.profile, x);
+  const lastOf = (run: CRun, i: number) => run.timeline[0]![(run.frameCount - 1) * run.dim + i]!;
+
+  const smooth = conservationRun("smooth");
+  const valley = conservationRun("valley");
+  const patch = conservationRun("patch");
+  const stop = conservationRun("stop");
+  const slide = conservationRun("slide");
+  const launch = conservationRun("launch");
+  const rough = conservationRun("rough");
+  const slip = conservationRun("slip");
+  const hill = conservationRun("hill");
+  const coaster = conservationRun("coaster");
+  const longer = conservationRun("patch", { xb: 12 });
+  const heavy = conservationRun("stop", { m: 4 });
+  const slow = conservationRun("stop", { v0: 3 });
+  const rougher = conservationRun("slide", { mu: 0.8 });
+  const softer = conservationRun("launch", { x0: -0.1 });
+  const faster = conservationRun("hill", { v0: 11 });
+
+  const valleyTurns = valley.scene.events.filter((e) => e.kind === "turn");
+  const coasterOver = coaster.scene.events.filter((e) => e.kind === "pass" && e.x === 6);
+  const rad = Math.PI / 180;
+  const numbers: Record<string, number> = {
+    // Lesson 1: where the energy goes.
+    smoothE: smooth.scene.start.E,
+    smoothV: first(smooth, "pass").v,
+    smoothTurnH: heightOf(smooth, first(smooth, "turn").x),
+    smoothTurnX: first(smooth, "turn").x,
+    valleyV: first(valley, "pass").v,
+    valleyQ1: first(valley, "pass").Q,
+    valleyTurnH: heightOf(valley, valleyTurns[0]!.x),
+    valleyTurnX: valleyTurns[0]!.x,
+    valleyStopTime: valley.scene.stop!.time,
+    valleyStopX: valley.scene.stop!.x,
+    valleyStopH: heightOf(valley, valley.scene.stop!.x),
+    valleyQ: lastOf(valley, 7),
+    valleyEnd: lastOf(valley, 8),
+    patchK0: patch.scene.start.K,
+    patchF: 0.2 * 1 * g,
+    patchQ: first(patch, "smooth").Q,
+    patchW: -first(patch, "smooth").Q,
+    patchV: first(patch, "smooth").v,
+    patchK: 0.5 * first(patch, "smooth").v ** 2,
+    patchEnter: first(patch, "rough").time,
+    patchLeave: first(patch, "smooth").time,
+    heatCheck: 0.4 * 5 * g * 3,
+    heatCheckNoG: 0.4 * 5 * 3,
+    heatCheckNoMu: 5 * g * 3,
+    puckCheck: Math.sqrt(25 - 2 * 0.25 * g * 3),
+    puckCheckNoRoot: 25 - 2 * 0.25 * g * 3,
+    puckCheckNoTwo: Math.sqrt(25 - 0.25 * g * 3),
+    // Lesson 2: the work of friction and stopping distances.
+    stopF: 0.3 * 1 * g,
+    stopD: stop.scene.stop!.x,
+    stopTime: stop.scene.stop!.time,
+    stopQ: lastOf(stop, 7),
+    slideH: slide.scene.h0,
+    slideE: slide.scene.start.E,
+    slideV: first(slide, "rough").v,
+    slideD: slide.scene.stop!.x - 6,
+    slideStopX: slide.scene.stop!.x,
+    slideStopTime: slide.scene.stop!.time,
+    launchU: launch.scene.start.spring,
+    launchV: first(launch, "leave").v,
+    launchD: launch.scene.stop!.x,
+    launchTime: launch.scene.stop!.time,
+    brakeCheck: (20 * 20) / (2 * 0.7 * g),
+    brakeCheckNoTwo: (20 * 20) / (0.7 * g),
+    brakeCheckNoSquare: 20 / (2 * 0.7 * g),
+    sledCheck: 1.5 / 0.3,
+    sledCheckTimes: 1.5 * 0.3,
+    sledCheckHalf: 1.5 / (2 * 0.3),
+    // Lesson 3: friction on slopes and curves.
+    roughV: first(rough, "pass").v,
+    roughFree: Math.sqrt(2 * g * 5),
+    roughQ: first(rough, "pass").Q,
+    roughFlat: 0.1 * 1 * g * 3,
+    slipExitV: slip.scene.exit!.v,
+    slipExitTime: slip.scene.exit!.time,
+    hillE: hill.scene.start.E,
+    hillFree: Math.sqrt(2 * g * 4),
+    hillTurnH: heightOf(hill, first(hill, "turn").x),
+    hillTurnX: first(hill, "turn").x,
+    hillTurnQ: first(hill, "turn").Q,
+    hillExitV: Math.abs(hill.scene.exit!.v),
+    rampCheck: 0.2 * 2 * g * Math.cos(30 * rad) * 4,
+    rampCheckNoCos: 0.2 * 2 * g * 4,
+    rampCheckSin: 0.2 * 2 * g * Math.sin(30 * rad) * 4,
+    // Lesson 4: dissipation over time, and power.
+    valleyTurnH2: heightOf(valley, valleyTurns[1]!.x),
+    valleyTurnH3: heightOf(valley, valleyTurns[2]!.x),
+    stopP0: 0.3 * 1 * g * 6,
+    stopPMean: lastOf(stop, 7) / stop.scene.stop!.time,
+    coasterE: coaster.scene.start.E,
+    coasterOverV: coasterOver[0]!.v,
+    coasterBackV: Math.abs(coasterOver[1]!.v),
+    coasterBackTime: coasterOver[1]!.time,
+    coasterQ: lastOf(coaster, 7),
+    coasterEnd: lastOf(coaster, 8),
+    powerCheck: (6000 * 25) / 1000,
+    powerCheckDivide: 6000 / 25,
+    powerCheckHalf: (6000 * 25) / 2000,
+    bounceCheck: 100 * (1 - 1.5 / 2),
+    bounceCheckKept: 100 * (1.5 / 2),
+    bounceCheckRoot: 100 * (1 - Math.sqrt(1.5 / 2)),
+    // Lesson 5: the laboratory.
+    labLongerQ: first(longer, "smooth").Q,
+    labLongerV: first(longer, "smooth").v,
+    labLongerLinear: 6 - 2 * (6 - first(patch, "smooth").v),
+    labHeavyD: heavy.scene.stop!.x,
+    labHeavyQ: lastOf(heavy, 7),
+    labHeavyQuarter: stop.scene.stop!.x / 4,
+    labHeavyFour: 4 * stop.scene.stop!.x,
+    labSlowD: slow.scene.stop!.x,
+    labSlowTime: slow.scene.stop!.time,
+    labSlowHalf: stop.scene.stop!.x / 2,
+    labRougherD: rougher.scene.stop!.x - 6,
+    labRougherStopX: rougher.scene.stop!.x,
+    labRougherDouble: 2 * (slide.scene.stop!.x - 6),
+    labRougherQuarter: (slide.scene.stop!.x - 6) / 4,
+    labSofterU: softer.scene.start.spring,
+    labSofterD: softer.scene.stop!.x,
+    labSofterHalf: launch.scene.stop!.x / 2,
+    labFasterTopV: first(faster, "pass").v,
+    labFasterTopQ: first(faster, "pass").Q,
+    labFasterFree: Math.sqrt(11 * 11 - 2 * g * 4),
+    labFasterExitV: faster.scene.exit!.v,
+    // Lesson 6: the final assessment.
+    finalBrake: (30 * 30) / (2 * 0.8 * g),
+    finalBrakeNoTwo: (30 * 30) / (0.8 * g),
+    finalBrakeNoSquare: 30 / (2 * 0.8 * g),
+    finalHeat: 40 * g * 10 - 0.5 * 40 * 12 * 12,
+    finalHeatSum: 40 * g * 10 + 0.5 * 40 * 12 * 12,
+    finalHeatK: 0.5 * 40 * 12 * 12,
+    finalPower: (0.7 * 1000 * g * 20) / 1000,
+    finalPowerHalf: (0.7 * 1000 * g * 20) / 2000,
+    finalPowerNoG: (0.7 * 1000 * 20) / 1000,
+  };
+  // Energies, speeds, distances and times with two decimals, as the laboratory shows them; whole numbers where the setup makes them whole.
+  const WHOLE = new Set(["patchK0", "stopQ", "launchU", "powerCheck", "powerCheckDivide", "bounceCheck", "bounceCheckKept", "finalHeat", "finalHeatSum", "finalHeatK", "labSofterU", "slideH"]);
+  const ONE = new Set(["sledCheck", "powerCheckHalf"]);
+  const digits = (name: string) => (WHOLE.has(name) ? 0 : ONE.has(name) ? 1 : 2);
+  const text = Object.fromEntries(Object.entries(numbers).map(([name, x]) => [name, (x < -1e-12 ? "−" : "") + f(Math.abs(x), digits(name))]));
+  const values = { text, numbers };
+  conservationCache.set(decimal, values);
+  return values;
+}
+
 /** Each unit's numbers, by unit id. A test checks every name the unit's lessons and questions use. */
 export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "simple-pendulum": pendulumValues,
@@ -3514,4 +3692,5 @@ export const UNIT_VALUES: Record<string, (decimal: "." | ",") => UnitValues> = {
   "newtons-laws": blockValues,
   work: workValues,
   "kinetic-potential-energy": energyValues,
+  "energy-conservation": conservationValues,
 };

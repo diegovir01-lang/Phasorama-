@@ -1,0 +1,115 @@
+{/* Conservación de la energía, lección 5: el laboratorio (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Qué estás viendo">
+
+El panel de arriba muestra el carrito, visto de lado, en su pista, con las alturas $h$ sobre el suelo en metros a la izquierda y las posiciones $x$ abajo. La pista va de una pared en $x = -2$ m hasta su final en $x = 12$ m, y cuando $k > 0$ un resorte a la izquierda tiene su extremo libre en $x = 0$. El tramo rugoso, de $x_a$ a $x_b$, está dibujado en magenta a lo largo de la pista y marcado con su $\mu$ por un corchete arriba. La flecha azul sobre el carrito es su velocidad, y una línea naranja discontinua desde el suelo hasta el carrito es su altura.
+
+El panel del medio es el diagrama de energía, sobre el mismo eje $x$: $U_g(x)$ en naranja, y la $U_e$ del resorte en negro donde actúa. La recta discontinua es la energía con la que empezó el carrito, $E_0$, y la recta negra debajo de ella es su energía mecánica $E$ ahora. El punto azul sobre la curva es el carrito; el segmento azul encima de él, hasta $E$, es su energía cinética, y el segmento magenta de $E$ hasta $E_0$ es la energía térmica $Q$. La banda sombreada y los marcadores huecos muestran dónde $U \le E$, el tramo al que el carrito todavía puede llegar. El panel de abajo apila $U_g$, $U_e$, $K$ y $Q$ frente al tiempo, con el valor de cada una encima. El menú de capas oculta la altura y los puntos de retorno.
+
+Los controles fijan la forma de la pista $\hat h(x)$ y su altura $H$; la masa del carrito $m$; la constante del resorte $k$, 0 para ninguno; el coeficiente de rozamiento $\mu$, 0 para ninguno, y los extremos del tramo rugoso, $x_a$ y $x_b$; dónde sale el carrito, $x_0$, y su velocidad inicial $v_0$ a lo largo de la pista; y la duración de la corrida $t_{\max}$. La ecuación sobre los controles muestra cómo entra cada uno. Debajo de los controles, la tabla de **resultados** lee el último momento de la corrida: cada energía junto a su fórmula, $E$ junto a $E_0$, el calor $Q$ con $E + Q$, y dónde el carrito se da la vuelta por primera vez, se detiene o sale de la pista.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experimentos">
+
+Cada experimento empieza con una predicción. Respóndela, luego carga la configuración en el laboratorio, ejecútala y compara. Qué observar, y por qué pasa, se abre cuando respondes; el botón bajo el experimento lo abre antes, si prefieres no predecir.
+
+<Experiment n={1} title="Un tramo rugoso más largo" preset="patch">
+
+Un carrito de $m = 1$ kg parte de $x_0 = 0$ m con $v_0 = 6$ m/s sobre una pista plana, con rozamiento $\mu = 0{,}2$ de $x_a = 4$ m a $x_b = 8$ m, durante $t_{\max} = 3$ s. Pierde <Value of="patchQ" /> J en el tramo y sale de él a <Value of="patchV" /> m/s. Luego harás el tramo el doble de largo. Predice primero.
+
+<KnowledgeCheck id="lab-cons-longer" />
+
+<Reveal after="lab-cons-longer">
+
+- **Observa.** En el tramo la banda azul del panel de abajo se adelgaza y la magenta de encima se engrosa en la misma cantidad.
+- **Después.** Pon $x_b$ en 12 m: el rozamiento se lleva <Value of="labLongerQ" /> J, el doble, y el carrito llega al final de la pista a <Value of="labLongerV" /> m/s.
+- **Explica.** El doble de distancia es el doble de trabajo, pero la rapidez sigue a la energía que queda, $\sqrt{2 \times (18 - 15{,}70)}$: baja mucho más que en el tramo corto.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="Un carrito más pesado" preset="stop">
+
+Un carrito de $m = 1$ kg parte de $x_0 = 0$ m con $v_0 = 6$ m/s sobre una pista plana, con rozamiento $\mu = 0{,}3$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 3$ s. Se detiene después de <Value of="stopD" /> m. Luego lo harás cuatro veces más pesado. Predice primero.
+
+<KnowledgeCheck id="lab-cons-heavy" />
+
+<Reveal after="lab-cons-heavy">
+
+- **Observa.** La banda magenta sube hasta tener los 18 J, y el carrito se detiene en 6,12 m.
+- **Después.** Pon $m$ en 4 kg: el carrito sale con cuatro veces la energía y convierte <Value of="labHeavyQ" /> J en calor, pero se detiene en los mismos <Value of="labHeavyD" /> m, en el mismo momento.
+- **Explica.** El rozamiento, $\mu m g$, también es cuatro veces mayor, así que $d = v_0^2/(2\mu g)$ no tiene $m$.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="La mitad de rapidez" preset="stop">
+
+Un carrito de $m = 1$ kg parte de $x_0 = 0$ m con $v_0 = 6$ m/s sobre una pista plana, con rozamiento $\mu = 0{,}3$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 3$ s. Se detiene después de <Value of="stopD" /> m y <Value of="stopTime" /> s. Luego reducirás su rapidez inicial a la mitad. Predice primero.
+
+<KnowledgeCheck id="lab-cons-slow" />
+
+<Reveal after="lab-cons-slow">
+
+- **Observa.** El carrito frena de manera pareja: su rapidez baja lo mismo cada segundo.
+- **Después.** Pon $v_0$ en 3 m/s: el carrito se detiene después de <Value of="labSlowD" /> m, un cuarto de la distancia, y <Value of="labSlowTime" /> s, la mitad del tiempo.
+- **Explica.** La distancia va con $v_0^2$ y el tiempo, $v_0/(\mu g)$, con $v_0$: la mitad de rapidez, un cuarto de la energía que quitar, al mismo ritmo por metro.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="El doble de rugoso" preset="slide">
+
+Un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s sobre un tobogán de $H = 4$ m de alto, con rozamiento $\mu = 0{,}4$ de $x_a = 6$ m a $x_b = 12$ m, durante $t_{\max} = 4$ s. Se desliza <Value of="slideD" /> m sobre el suelo rugoso. Luego duplicarás el coeficiente de rozamiento. Predice primero.
+
+<KnowledgeCheck id="lab-cons-rougher" />
+
+<Reveal after="lab-cons-rougher">
+
+- **Observa.** Por el tobogán liso $Q$ se queda en cero; empieza a crecer solo en el suelo rugoso.
+- **Después.** Pon $\mu$ en 0,8: el carrito llega al suelo a los mismos <Value of="slideV" /> m/s y se detiene después de <Value of="labRougherD" /> m, en $x =$ <Value of="labRougherStopX" /> m.
+- **Explica.** $d = h/\mu$: el rozamiento se lleva los mismos 19,62 J, el doble de rápido por metro, así que en la mitad de distancia.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="La mitad de compresión" preset="launch">
+
+Un carrito de $m = 1$ kg parte de $x_0 = -0{,}2$ m con $v_0 = 0$ m/s sobre una pista plana, con rozamiento $\mu = 0{,}25$ de $x_a = 0$ m a $x_b = 12$ m, y un resorte de $k = 1000$ N/m, durante $t_{\max} = 4$ s. Se desliza <Value of="launchD" /> m antes de detenerse. Luego comprimirás el resorte la mitad. Predice primero.
+
+<KnowledgeCheck id="lab-cons-softer" />
+
+<Reveal after="lab-cons-softer">
+
+- **Observa.** La energía del resorte se vuelve energía cinética en una fracción de segundo; luego el suelo rugoso la convierte en calor a lo largo de metros.
+- **Después.** Pon $x_0$ en −0,1 m: el resorte guarda solo <Value of="labSofterU" /> J, y el carrito se detiene después de <Value of="labSofterD" /> m.
+- **Explica.** $\tfrac12 k x_0^2$ es un cuarto, y el suelo se lleva los mismos 2,45 J por metro: un cuarto de la distancia.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Más rápido hacia la colina" preset="hill">
+
+Un carrito de $m = 1$ kg parte de $x_0 = 0$ m con $v_0 = 9$ m/s sobre una colina de $H = 4$ m de alto, con rozamiento $\mu = 0{,}1$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 5$ s. Se da la vuelta a <Value of="hillTurnH" /> m, sin llegar a la cima. Luego lo harás salir a 11 m/s. Predice primero.
+
+<KnowledgeCheck id="lab-cons-faster" />
+
+<Reveal after="lab-cons-faster">
+
+- **Observa.** A 9 m/s la recta $E$ baja por debajo de los 39,24 J de la cima antes de que el carrito llegue ahí.
+- **Después.** Pon $v_0$ en 11 m/s: el carrito cruza la cima a <Value of="labFasterTopV" /> m/s, con <Value of="labFasterTopQ" /> J ya convertidos en calor, y llega al final de la pista a <Value of="labFasterExitV" /> m/s.
+- **Explica.** Sin rozamiento cruzaría a <Value of="labFasterFree" /> m/s; el rozamiento se lleva su parte en el camino, así que el margen debe ser mayor de lo que dice $m g h$ solo.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

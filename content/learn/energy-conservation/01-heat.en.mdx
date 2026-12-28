@@ -1,0 +1,66 @@
+{/* Conservation of energy, lesson 1 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="A valley with and without friction">
+
+The last unit's cars ran without friction, and their mechanical energy $E = K + U_g + U_e$ never changed. Real tracks rub. This unit adds friction over a **rough stretch** of the track, from $x_a$ to $x_b$, with a coefficient $\mu$, and follows where the energy goes. Heights $h$ are measured from the ground, so $U_g = m g h$.
+
+<Simulation preset="smooth" />
+
+In <Preset name="smooth" />, a car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s in a valley $H = 10$ m deep, without friction, for $t_{\max} = 6$ s. It starts 5 m up with $E =$ <Value of="smoothE" /> J, passes the bottom at <Value of="smoothV" /> m/s and climbs to <Value of="smoothTurnH" /> m on the other side, at $x =$ <Value of="smoothTurnX" /> m, as the last unit said it would. The black line $E$ in the energy diagram stays on the dashed line $E_0$.
+
+<Simulation preset="valley" />
+
+In <Preset name="valley" />, a car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s in a valley $H = 10$ m deep, with friction $\mu = 0.1$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 12$ s. Now it passes the bottom at only <Value of="valleyV" /> m/s and climbs to <Value of="valleyTurnH" /> m, at $x =$ <Value of="valleyTurnX" /> m. Each swing climbs less, and after <Value of="valleyStopTime" /> s the car stays at rest near the bottom. Its mechanical energy has fallen from 49.05 J to <Value of="valleyEnd" /> J.
+
+<KnowledgeCheck id="cons-where-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The work of friction">
+
+Kinetic friction acts along the track, against the motion, with the magnitude
+
+$$
+f = \mu\, N
+$$
+
+where $N$ is the push of the track across itself, the **normal force**. On level ground the track holds up the whole weight, $N = m g$, so $f = \mu m g$. Over a distance $d$, always against the motion, friction does the work
+
+$$
+W_f = -f\, d = -\mu\, m\, g\, d
+$$
+
+which is negative: friction always takes kinetic energy, it never gives it.
+
+<Simulation preset="patch" />
+
+In <Preset name="patch" />, a car of $m = 1$ kg starts at $x_0 = 0$ m with $v_0 = 6$ m/s on a level track, with friction $\mu = 0.2$ from $x_a = 4$ m to $x_b = 8$ m, for $t_{\max} = 3$ s. It rolls freely with $K_0 =$ <Value of="patchK0" /> J to the rough patch, which it enters after <Value of="patchEnter" /> s. On the patch friction pushes back with $f = 0.2 \times 1 \times 9.81 =$ <Value of="patchF" /> N, and over its 4 m does the work $W_f = -1.962 \times 4$, that is <Value of="patchW" /> J. The car leaves it after <Value of="patchLeave" /> s with $K =$ <Value of="patchK" /> J, at <Value of="patchV" /> m/s, and rolls on at that speed.
+
+<KnowledgeCheck id="cons-heat-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Energy is not lost">
+
+The 7.85 J the car lost on the patch did not disappear. Rubbing warms the car's wheels and the track: friction turns mechanical energy into **thermal energy**, the energy of the random motion of their atoms. Calling $Q$ the thermal energy friction has produced since the start, every joule $E$ loses, $Q$ gains:
+
+$$
+E + Q = E_0
+$$
+
+This is the **conservation of energy**: energy changes form, but the total never changes. Mechanical energy is conserved only when no friction acts; energy, counted in all its forms, always is. The energy diagram draws $E$ as a black line falling below the dashed $E_0$, with the gap between them, in magenta, being $Q$; the bottom panel stacks $U_g$, $U_e$, $K$ and $Q$ against time, and their total stays on $E_0$.
+
+<Figure id="conservation-ledger" caption="The 1 kg car's energy before, during and after the rough patch: at first K = 18 J; on the patch K shrinks and Q grows by the same amount; after it K = 10.15 J and Q = 7.85 J. The total is always 18 J." />
+
+<KnowledgeCheck id="cons-puck-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Without friction a car's mechanical energy $E = K + U_g + U_e$ stays the same; with friction it falls, and a car in a valley climbs less on every swing until it stops.
+- Kinetic friction pushes against the motion with $f = \mu N$, where $N$ is the normal force; on level ground $N = m g$.
+- Over a distance $d$, friction does the negative work $W_f = -\mu N d$: it always takes kinetic energy.
+- The energy friction takes becomes thermal energy $Q$ in the surfaces that rub, so that $E + Q = E_0$: energy is conserved, though mechanical energy is not.
+
+</Summary>

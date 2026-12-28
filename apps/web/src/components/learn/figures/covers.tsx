@@ -21,6 +21,7 @@ import { MotionCoverDrawing } from "./motion";
 import { NewtonCoverDrawing } from "./newton";
 import { WorkCoverDrawing } from "./work";
 import { EnergyCoverDrawing } from "./energy";
+import { ConservationCoverDrawing } from "./conservation";
 
 /**
  * Unit covers (ADR-033): the one picture a unit builds up to, computed from the unit's own model and shown on its
@@ -113,6 +114,11 @@ const TEXT = {
       caption:
         "A car on a coaster above its energy diagram. By the end of the unit you will be able to say how fast a body goes from its kinetic energy, how much gravitational and elastic potential energy it stores and where the zero lies, how fast it arrives at the bottom of any slide, where it turns back, whether it gets over a hill and which resting points are stable.",
     },
+    "energy-conservation": {
+      label: "Above, a valley seen from the side: a curve drawn in magenta, rough all along, with a blue car on its way up the right side. Below, the same car's energies stacked against time over 12 s: an orange band, its gravitational potential energy, and a blue one, its kinetic energy, that trade places on every swing and shrink, while a magenta band on top, the thermal energy, grows until it fills almost all of it. The stack's top stays on a dashed black line, the energy the car started with.",
+      caption:
+        "A car in a rough valley above its energies stacked against time. By the end of the unit you will be able to say where the energy friction takes goes, why energy is conserved when mechanical energy is not, how far a body slides before it stops, when friction holds it on a slope, why a curve presses it harder, and how fast friction turns energy into heat.",
+    },
   },
   es: {
     "simple-pendulum": {
@@ -198,6 +204,11 @@ const TEXT = {
       label: "Arriba, la pista de la montaña rusa vista de lado: una curva gris con un primer valle, una colina de 6 m de alto, un segundo valle menos hondo y una última subida, con un carrito azul que baja hacia el segundo valle. Abajo, el diagrama de energía del mismo carrito: una curva naranja U(x) con la forma de la pista, una recta negra en E = 72 J por encima de la cima, y un segmento azul de la curva a la recta bajo el carrito, su energía cinética ahí. Unos marcadores huecos sobre la recta, donde toca la curva cerca de los dos extremos de la pista, son los puntos de retorno.",
       caption:
         "Un carrito en una montaña rusa sobre su diagrama de energía. Al final de la unidad sabrás decir qué tan rápido va un cuerpo a partir de su energía cinética, cuánta energía potencial gravitatoria y elástica guarda y dónde está el cero, con qué rapidez llega al fondo de cualquier tobogán, dónde se da la vuelta, si pasa una colina y qué puntos de reposo son estables.",
+    },
+    "energy-conservation": {
+      label: "Arriba, un valle visto de lado: una curva dibujada en magenta, rugosa en toda su extensión, con un carrito azul que sube por el lado derecho. Abajo, las energías del mismo carrito apiladas frente al tiempo durante 12 s: una banda naranja, su energía potencial gravitatoria, y una azul, su energía cinética, que se intercambian en cada oscilación y se encogen, mientras una banda magenta encima, la energía térmica, crece hasta ocuparlo casi todo. La cima de la pila se queda sobre una recta negra discontinua, la energía con la que empezó el carrito.",
+      caption:
+        "Un carrito en un valle rugoso sobre sus energías apiladas frente al tiempo. Al final de la unidad sabrás decir adónde va la energía que se lleva el rozamiento, por qué la energía se conserva aunque la energía mecánica no, cuánto se desliza un cuerpo antes de detenerse, cuándo lo sujeta el rozamiento en una pendiente, por qué una curva lo aprieta más y qué tan rápido convierte el rozamiento la energía en calor.",
     },
   },
 } as const;
@@ -326,6 +337,11 @@ function EnergyCover({ locale }: { locale: Locale }) {
   return <EnergyCoverDrawing label={TEXT[locale]["kinetic-potential-energy"].label} />;
 }
 
+/** Conservation of energy: the car in the rough valley above its energies stacked against time. */
+function ConservationCover({ locale }: { locale: Locale }) {
+  return <ConservationCoverDrawing label={TEXT[locale]["energy-conservation"].label} />;
+}
+
 const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> = {
   "simple-pendulum": PendulumCover,
   "lorenz-attractor": LorenzCover,
@@ -347,6 +363,7 @@ const COVERS: Partial<Record<string, (props: { locale: Locale }) => ReactNode>> 
   "newtons-laws": NewtonCover,
   work: WorkCover,
   "kinetic-potential-energy": EnergyCover,
+  "energy-conservation": ConservationCover,
 };
 
 const CAPTIONS: Partial<Record<string, Record<Locale, string>>> = Object.fromEntries(

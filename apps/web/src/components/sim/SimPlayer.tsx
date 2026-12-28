@@ -21,6 +21,7 @@ const PLAYERS: Record<SimId, ComponentType<LoadedProps>> = {
   "newton-block": dynamic(() => import("./players/newton-block")),
   "work-block": dynamic(() => import("./players/work-block")),
   "energy-track": dynamic(() => import("./players/energy-track")),
+  "friction-track": dynamic(() => import("./players/friction-track")),
   orbits: dynamic(() => import("./players/orbits")),
   pendulum: dynamic(() => import("./players/pendulum")),
   projectile: dynamic(() => import("./players/projectile")),

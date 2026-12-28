@@ -1410,6 +1410,91 @@
         "regionValue": "{wall, select, yes {desde la pared} other {desde x = {left} m}} {escapes, select, yes {hasta el final de la pista} other {hasta x = {right} m}}",
         "regionNote": "donde U(x) ≤ E"
       }
+    },
+    "friction-track": {
+      "title": "Un carrito en una pista con rozamiento, y adónde va su energía",
+      "describe": "Un carrito de masa m = {m} kg en una pista, visto de lado: {track, select, level {una pista plana} slide {un tobogán de {H} m de alto hasta un suelo plano} drop {una caída de {H} m de alto, el doble de empinada que el tobogán} valley {un valle entre dos lados de {H} m de alto} hill {una colina de {H} m de alto} step {una subida desde un suelo plano a un nivel {H} m más alto} other {una montaña rusa: un valle, una colina de 0,6 H, un valle de 0,2 H y una subida hasta H = {H} m}}{rough, select, yes {, rugosa de x = {xa} m a x = {xb} m con un coeficiente de rozamiento μ = {mu}} other {, sin rozamiento}}{spring, select, yes {, con un resorte de k = {k} N/m al principio, su extremo libre en x = 0} other {}}. Debajo están la energía potencial U frente a la posición x, con la energía mecánica E como una recta y la energía inicial E₀ discontinua, y las energías frente al tiempo, apiladas. Sale de x₀ = {x0} m, a h = {h0} m, con v₀ = {v0} m/s, y E₀ = {E0} J.{turns, select, yes { Se da la vuelta por primera vez en t = {turnTime} s, en x = {turnX} m y h = {turnH} m.} other {}}{stops, select, yes { El rozamiento lo sujeta en reposo desde t = {stopTime} s, en x = {stopX} m.} other {}}{exits, select, yes { Llega a un extremo de la pista en t = {exitTime} s, a {exitV} m/s.} other {}} Después de {time} s está en x = {x} m con v = {v} m/s: K = {K} J, U_g = {Ug} J, U_e = {Ue} J, así que E = {E} J, y el rozamiento ha convertido Q = {Q} J en calor: E + Q sigue valiendo E₀.",
+      "params": {
+        "track": "ĥ(x), la forma de la pista",
+        "H": "H, la altura de la pista (m)",
+        "m": "m, la masa del carrito (kg)",
+        "k": "k, la constante del resorte (N/m), 0 para ninguno",
+        "mu": "μ, el coeficiente de rozamiento, 0 para ninguno",
+        "xa": "x_a, un extremo del tramo rugoso (m)",
+        "xb": "x_b, el otro extremo del tramo rugoso (m)",
+        "x0": "x₀, dónde sale el carrito (m)",
+        "v0": "v₀, la velocidad inicial a lo largo de la pista (m/s)",
+        "duration": "tₘₐₓ, la duración de la corrida (s)"
+      },
+      "options": {
+        "track": {
+          "level": "Plana",
+          "slide": "Un tobogán hasta el suelo",
+          "drop": "Una caída más empinada",
+          "valley": "Un valle",
+          "hill": "Una colina",
+          "step": "Una subida a un nivel más alto",
+          "coaster": "Una montaña rusa: valle, colina, valle, subida"
+        }
+      },
+      "presets": {
+        "valley": "Un valle rugoso",
+        "smooth": "El valle sin rozamiento",
+        "patch": "Por un tramo rugoso",
+        "stop": "Frenado por el rozamiento",
+        "slide": "Por un tobogán hasta un suelo rugoso",
+        "launch": "Lanzado sobre un suelo rugoso",
+        "rough": "Por un tobogán rugoso",
+        "stick": "Sujeto en la pendiente",
+        "slip": "Resbalando por la pendiente",
+        "hill": "Sin llegar a la cima",
+        "coaster": "Una montaña rusa rugosa"
+      },
+      "layers": {
+        "height": "La altura del carrito sobre el suelo",
+        "turning": "Donde U = E: hasta dónde puede llegar todavía"
+      },
+      "canvas": {
+        "track": "el carrito en su pista, alturas h (m)",
+        "diagram": "diagrama de energía: U(x), E y E₀ (J)",
+        "energies": "energías frente al tiempo (J)"
+      },
+      "readout": {
+        "title": "Resultados: adónde fue la energía",
+        "time": "Tiempo t",
+        "timeValue": "t = {t} s",
+        "timeNote": "{exits, select, yes {donde el carrito llega a un extremo de la pista} other {la duración de la corrida, tₘₐₓ}}",
+        "position": "Posición y altura",
+        "positionValue": "x = {x} m, h = {h} m",
+        "positionNote": "desde x₀ = {x0} m, donde h = {h0} m",
+        "kinetic": "Energía cinética",
+        "kineticValue": "K = ½mv² = {K} J",
+        "kineticNote": "v = {v} m/s; al inicio K₀ = {K0} J",
+        "gravity": "Energía potencial gravitatoria",
+        "gravityValue": "U_g = mgh = {U} J",
+        "gravityNote": "{m} × 9,81 × {h}; al inicio {U0} J",
+        "spring": "Energía potencial elástica",
+        "springValue": "U_e = ½kx² = {U} J",
+        "springNote": "{pressed, select, yes {½ × {k} × {c}², el resorte comprimido {c} m} other {cero mientras el carrito no toca el resorte, x ≥ 0}}; al inicio {U0} J",
+        "total": "Energía mecánica",
+        "totalValue": "E = K + U_g + U_e = {E} J",
+        "totalNote": "al inicio E₀ = {E0} J",
+        "heat": "Energía térmica",
+        "heatValue": "Q = {Q} J",
+        "heatNote": "lo que se ha llevado el rozamiento: E + Q = {sum} J, todavía E₀",
+        "rough": "El tramo rugoso",
+        "roughValue": "{rough, select, yes {μ = {mu} de x = {xa} m a x = {xb} m} other {ninguno: la pista es lisa}}",
+        "roughNote": "{rough, select, yes {rozamiento μN contra el movimiento, N el empuje de la pista} other {con μ = 0, o x_a = x_b, E no cambia}}",
+        "turn": "Dónde se da la vuelta por primera vez",
+        "turnValue": "en t = {t} s, x = {x} m, h = {h} m",
+        "turnNote": "donde v = 0",
+        "stop": "Dónde lo sujeta el rozamiento",
+        "stopValue": "desde t = {t} s, en x = {x} m",
+        "stopNote": "en reposo donde la pendiente es a lo sumo μ: tan α ≤ μ",
+        "exit": "Dónde sale de la pista",
+        "exitValue": "en t = {t} s, a {v} m/s",
+        "exitNote": "en la pared o en el final de la pista"
+      }
     }
   },
   "privacy": {

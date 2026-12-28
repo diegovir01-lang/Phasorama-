@@ -224,4 +224,7 @@ t_max, and the velocities kept, the friction that holds or vanishes, the stops a
 words), `work-lessons.test.ts` for the pulled block (its m, x₀, v₀, floor or slope, friction, rope, spring and
 t_max, and the works, stops, turns and returns its lessons state in words, with ΣW = ΔK in every run) and
 `energy-lessons.test.ts` for the car on its track (its m, x₀, v₀, track and height, spring, h_ref and t_max, and the
-speeds, turns, compressions and rests its lessons state in words, with E kept in every run).
+speeds, turns, compressions and rests its lessons state in words, with E kept in every run) and
+`conservation-lessons.test.ts` for the car on a rough track (its m, x₀, v₀, track and height, μ with x_a and x_b or
+"without friction", spring and t_max, and the heat, stops, turns and crossings its lessons state in words, with
+E + Q = E₀ in every run).

@@ -66,7 +66,7 @@ export const CATALOG: readonly DisciplineDef[] = [
             units: [
               { unit: "work" },
               { unit: "kinetic-potential-energy" },
-              { id: "energy-conservation", title: { en: "Conservation of energy", es: "Conservación de la energía" }, status: "planned" },
+              { unit: "energy-conservation" },
             ],
           },
           {

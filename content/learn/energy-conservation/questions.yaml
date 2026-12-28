@@ -1,0 +1,1019 @@
+# Conservation of energy: every question of the unit (ADR-030, schema in apps/web/src/lib/learn/model.ts).
+#
+# - Questions without `final` are asked once each, inside a lesson, with <KnowledgeCheck id="..." />.
+# - Questions with `final: true` make up the final assessment, in this order.
+# - Numbers are never typed here: {{name}} prints a value of apps/web/src/content/learn/values.ts, and a
+#   numeric answer names one. The masses, speeds, distances and coefficients a question chooses are inputs, not results.
+
+# --- Lesson 1: where the energy goes -----------------------------------------------------------------------
+
+- id: cons-where-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      In the rough valley the car's mechanical energy falls from 49.05 J to almost zero. Where did it go?
+    es: >-
+      En el valle rugoso la energía mecánica del carrito baja de 49,05 J a casi cero. ¿Adónde fue?
+  options:
+    - text:
+        en: It became thermal energy in the car and the track, which warm up
+        es: Se volvió energía térmica en el carrito y la pista, que se calientan
+      correct: true
+      feedback:
+        en: >-
+          Right. Friction turns mechanical energy into thermal energy where the surfaces rub; counting it, the total
+          stays 49.05 J.
+        es: >-
+          Correcto. El rozamiento convierte la energía mecánica en energía térmica donde las superficies se frotan;
+          contándola, el total sigue siendo 49,05 J.
+    - text:
+        en: It was destroyed by friction
+        es: El rozamiento la destruyó
+      feedback:
+        en: >-
+          Energy is never destroyed. Friction changes its form, from mechanical to thermal, and the total stays the
+          same.
+        es: >-
+          La energía nunca se destruye. El rozamiento cambia su forma, de mecánica a térmica, y el total se mantiene.
+    - text:
+        en: It is still stored as potential energy at the bottom
+        es: Sigue guardada como energía potencial en el fondo
+      feedback:
+        en: >-
+          At rest near the bottom the car has almost no height and no speed, so almost no potential or kinetic energy:
+          it is all elsewhere.
+        es: >-
+          En reposo cerca del fondo el carrito casi no tiene altura ni rapidez, así que casi no tiene energía potencial
+          ni cinética: está toda en otro lado.
+
+- id: cons-heat-check
+  kind: concept
+  type: numeric
+  unit: J
+  prompt:
+    en: >-
+      A box of 5 kg slides 3 m across a level floor with a coefficient of friction of 0.4. How much thermal energy
+      does friction produce, in joules?
+    es: >-
+      Una caja de 5 kg se desliza 3 m por un suelo plano con un coeficiente de rozamiento de 0,4. ¿Cuánta energía
+      térmica produce el rozamiento, en joules?
+  answer: heatCheck
+  correct:
+    en: >-
+      Right. $Q = \mu m g\, d = 0.4 \times 5 \times 9.81 \times 3 =$ {{heatCheck}} J, the work friction takes.
+    es: >-
+      Correcto. $Q = \mu m g\, d = 0{,}4 \times 5 \times 9{,}81 \times 3 =$ {{heatCheck}} J, el trabajo que se lleva
+      el rozamiento.
+  mistakes:
+    - answer: heatCheckNoG
+      feedback:
+        en: >-
+          That leaves out $g$. The normal force is the weight, $m g$, not the mass.
+        es: >-
+          Eso deja fuera $g$. La fuerza normal es el peso, $m g$, no la masa.
+    - answer: heatCheckNoMu
+      feedback:
+        en: >-
+          That is the weight times the distance. Friction is only $\mu$ times the normal force.
+        es: >-
+          Eso es el peso por la distancia. El rozamiento es solo $\mu$ veces la fuerza normal.
+  hint:
+    en: >-
+      Find the friction force $\mu m g$, then its work over the 3 m.
+    es: >-
+      Halla la fuerza de rozamiento $\mu m g$ y luego su trabajo en los 3 m.
+  solution:
+    en: >-
+      $f = 0.4 \times 5 \times 9.81 = 19.62$ N, and $Q = 19.62 \times 3 =$ {{heatCheck}} J.
+    es: >-
+      $f = 0{,}4 \times 5 \times 9{,}81 = 19{,}62$ N, y $Q = 19{,}62 \times 3 =$ {{heatCheck}} J.
+
+- id: cons-puck-check
+  kind: concept
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      A puck of 2 kg slides at 5 m/s onto a rough strip 3 m long, with $\mu = 0.25$, on level ice that is otherwise
+      smooth. How fast does it leave the strip, in m/s?
+    es: >-
+      Un disco de 2 kg se desliza a 5 m/s hasta una franja rugosa de 3 m, con $\mu = 0{,}25$, sobre hielo plano que es
+      liso en el resto. ¿Con qué rapidez sale de la franja, en m/s?
+  answer: puckCheck
+  correct:
+    en: >-
+      Right. $v^2 = v_0^2 - 2\mu g\, d = 25 - 2 \times 0.25 \times 9.81 \times 3$, so $v =$ {{puckCheck}} m/s; the
+      mass cancels.
+    es: >-
+      Correcto. $v^2 = v_0^2 - 2\mu g\, d = 25 - 2 \times 0{,}25 \times 9{,}81 \times 3$, así que $v =$ {{puckCheck}}
+      m/s; la masa se cancela.
+  mistakes:
+    - answer: puckCheckNoRoot
+      feedback:
+        en: >-
+          That is $v^2$, in m²/s². Take its square root.
+        es: >-
+          Eso es $v^2$, en m²/s². Saca su raíz cuadrada.
+    - answer: puckCheckNoTwo
+      feedback:
+        en: >-
+          That takes $v^2 = v_0^2 - \mu g\, d$. From $\tfrac12 m v^2 = \tfrac12 m v_0^2 - \mu m g\, d$, it is
+          $v^2 = v_0^2 - 2\mu g\, d$.
+        es: >-
+          Eso toma $v^2 = v_0^2 - \mu g\, d$. De $\tfrac12 m v^2 = \tfrac12 m v_0^2 - \mu m g\, d$, queda
+          $v^2 = v_0^2 - 2\mu g\, d$.
+  hint:
+    en: >-
+      Subtract friction's $\mu m g\, d$ from the puck's kinetic energy, then find the speed.
+    es: >-
+      Resta el $\mu m g\, d$ del rozamiento a la energía cinética del disco y luego halla la rapidez.
+  solution:
+    en: >-
+      $K_0 = 25$ J, friction takes $0.25 \times 2 \times 9.81 \times 3 = 14.72$ J, so $K = 10.29$ J and
+      $v = \sqrt{2 \times 10.29 / 2} =$ {{puckCheck}} m/s.
+    es: >-
+      $K_0 = 25$ J, el rozamiento se lleva $0{,}25 \times 2 \times 9{,}81 \times 3 = 14{,}72$ J, así que $K = 10{,}29$ J
+      y $v = \sqrt{2 \times 10{,}29 / 2} =$ {{puckCheck}} m/s.
+
+# --- Lesson 2: the work of friction ------------------------------------------------------------------------
+
+- id: cons-brake-check
+  kind: concept
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A car at 20 m/s locks its wheels on a dry road with $\mu = 0.7$. How far does it slide before it stops, in
+      meters?
+    es: >-
+      Un auto a 20 m/s bloquea sus ruedas en una carretera seca con $\mu = 0{,}7$. ¿Cuánto se desliza antes de
+      detenerse, en metros?
+  answer: brakeCheck
+  correct:
+    en: >-
+      Right. $d = v_0^2/(2\mu g) = 400/(2 \times 0.7 \times 9.81) =$ {{brakeCheck}} m, whatever the car's mass.
+    es: >-
+      Correcto. $d = v_0^2/(2\mu g) = 400/(2 \times 0{,}7 \times 9{,}81) =$ {{brakeCheck}} m, sea cual sea la masa del
+      auto.
+  mistakes:
+    - answer: brakeCheckNoTwo
+      feedback:
+        en: >-
+          That is $v_0^2/(\mu g)$, twice the distance. The kinetic energy is $\tfrac12 m v_0^2$.
+        es: >-
+          Eso es $v_0^2/(\mu g)$, el doble de la distancia. La energía cinética es $\tfrac12 m v_0^2$.
+    - answer: brakeCheckNoSquare
+      feedback:
+        en: >-
+          That uses $v_0$, not $v_0^2$. The distance goes with the square of the speed.
+        es: >-
+          Eso usa $v_0$, no $v_0^2$. La distancia va con el cuadrado de la rapidez.
+  hint:
+    en: >-
+      Friction must take all of $\tfrac12 m v_0^2$, at $\mu m g$ per meter.
+    es: >-
+      El rozamiento debe llevarse todo el $\tfrac12 m v_0^2$, a $\mu m g$ por metro.
+  solution:
+    en: >-
+      $\mu m g\, d = \tfrac12 m v_0^2$ gives $d = 20^2/(2 \times 0.7 \times 9.81) =$ {{brakeCheck}} m.
+    es: >-
+      $\mu m g\, d = \tfrac12 m v_0^2$ da $d = 20^2/(2 \times 0{,}7 \times 9{,}81) =$ {{brakeCheck}} m.
+
+- id: cons-heavy-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A loaded truck and a small car both brake from the same speed, with their wheels locked on the same road. Which
+      one slides farther?
+    es: >-
+      Un camión cargado y un auto pequeño frenan desde la misma rapidez, con las ruedas bloqueadas en la misma
+      carretera. ¿Cuál se desliza más?
+  options:
+    - text:
+        en: >-
+          Neither: they slide the same distance
+        es: >-
+          Ninguno: se deslizan la misma distancia
+      correct: true
+      feedback:
+        en: >-
+          Right. The truck has more kinetic energy, but presses harder on the road, so friction is larger in the same
+          proportion: $d = v_0^2/(2\mu g)$ has no mass in it.
+        es: >-
+          Correcto. El camión tiene más energía cinética, pero aprieta más la carretera, así que el rozamiento es mayor
+          en la misma proporción: $d = v_0^2/(2\mu g)$ no tiene masa.
+    - text:
+        en: The truck, because it has more kinetic energy
+        es: El camión, porque tiene más energía cinética
+      feedback:
+        en: >-
+          It does, but friction, $\mu m g$, grows with the mass as fast as the kinetic energy does.
+        es: >-
+          La tiene, pero el rozamiento, $\mu m g$, crece con la masa tanto como la energía cinética.
+    - text:
+        en: The car, because it presses less on the road
+        es: El auto, porque aprieta menos la carretera
+      feedback:
+        en: >-
+          It presses less, so friction is smaller, but it also has less kinetic energy to lose, in the same proportion.
+        es: >-
+          Aprieta menos, así que el rozamiento es menor, pero también tiene menos energía cinética que perder, en la
+          misma proporción.
+
+- id: cons-sled-check
+  kind: concept
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      A sled starts from rest 1.5 m up an icy, frictionless slope and slides onto level snow with $\mu = 0.3$. How far
+      does it slide on the snow, in meters?
+    es: >-
+      Un trineo parte del reposo 1,5 m arriba en una pendiente helada sin rozamiento y llega a nieve plana con
+      $\mu = 0{,}3$. ¿Cuánto se desliza sobre la nieve, en metros?
+  answer: sledCheck
+  correct:
+    en: >-
+      Right. $m g h = \mu m g\, d$ gives $d = h/\mu = 1.5/0.3 =$ {{sledCheck}} m, whatever the sled's mass.
+    es: >-
+      Correcto. $m g h = \mu m g\, d$ da $d = h/\mu = 1{,}5/0{,}3 =$ {{sledCheck}} m, sea cual sea la masa del
+      trineo.
+  mistakes:
+    - answer: sledCheckTimes
+      feedback:
+        en: >-
+          That is $h\mu$. Solving $m g h = \mu m g\, d$ for $d$ divides by $\mu$.
+        es: >-
+          Eso es $h\mu$. Despejar $d$ de $m g h = \mu m g\, d$ divide entre $\mu$.
+    - answer: sledCheckHalf
+      feedback:
+        en: >-
+          That puts a factor $\tfrac12$ in. All of $m g h$ becomes kinetic energy at the bottom, and friction takes all
+          of it.
+        es: >-
+          Eso mete un factor $\tfrac12$. Todo el $m g h$ se vuelve energía cinética abajo, y el rozamiento se lo lleva
+          todo.
+  hint:
+    en: >-
+      The snow must take the $m g h$ the slope gave, at $\mu m g$ per meter.
+    es: >-
+      La nieve debe llevarse el $m g h$ que dio la pendiente, a $\mu m g$ por metro.
+  solution:
+    en: >-
+      $d = h/\mu = 1.5/0.3 =$ {{sledCheck}} m; $m$ and $g$ cancel.
+    es: >-
+      $d = h/\mu = 1{,}5/0{,}3 =$ {{sledCheck}} m; $m$ y $g$ se cancelan.
+
+# --- Lesson 3: friction on slopes and curves ---------------------------------------------------------------
+
+- id: cons-ramp-check
+  kind: concept
+  type: numeric
+  unit: J
+  prompt:
+    en: >-
+      A box of 2 kg slides 4 m down a straight ramp at 30° with $\mu = 0.2$. How much thermal energy does friction
+      produce, in joules?
+    es: >-
+      Una caja de 2 kg se desliza 4 m por una rampa recta a 30° con $\mu = 0{,}2$. ¿Cuánta energía térmica produce el
+      rozamiento, en joules?
+  answer: rampCheck
+  correct:
+    en: >-
+      Right. $N = m g \cos 30° = 16.99$ N, so $Q = \mu N\, s = 0.2 \times 16.99 \times 4 =$ {{rampCheck}} J.
+    es: >-
+      Correcto. $N = m g \cos 30° = 16{,}99$ N, así que $Q = \mu N\, s = 0{,}2 \times 16{,}99 \times 4 =$ {{rampCheck}}
+      J.
+  mistakes:
+    - answer: rampCheckNoCos
+      feedback:
+        en: >-
+          That takes $N = m g$, as on level ground. On the ramp the track holds up only $m g \cos\alpha$.
+        es: >-
+          Eso toma $N = m g$, como en suelo plano. En la rampa la pista sostiene solo $m g \cos\alpha$.
+    - answer: rampCheckSin
+      feedback:
+        en: >-
+          That uses $m g \sin\alpha$, the part of the weight along the ramp. The normal force is the part across it,
+          $m g \cos\alpha$.
+        es: >-
+          Eso usa $m g\,\operatorname{sen}\alpha$, la parte del peso a lo largo de la rampa. La fuerza normal es la
+          parte perpendicular, $m g \cos\alpha$.
+  hint:
+    en: >-
+      Find the normal force on the ramp, then friction's work over the 4 m.
+    es: >-
+      Halla la fuerza normal en la rampa y luego el trabajo del rozamiento en los 4 m.
+  solution:
+    en: >-
+      $Q = \mu m g \cos 30° \times 4 = 0.2 \times 2 \times 9.81 \times 0.866 \times 4 =$ {{rampCheck}} J.
+    es: >-
+      $Q = \mu m g \cos 30° \times 4 = 0{,}2 \times 2 \times 9{,}81 \times 0{,}866 \times 4 =$ {{rampCheck}} J.
+
+- id: cons-hold-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A crate rests on a ramp at 20°, where $\tan 20° = 0.36$, and the coefficient of friction between them is 0.3.
+      What happens when it is let go?
+    es: >-
+      Una caja está sobre una rampa a 20°, donde $\tan 20° = 0{,}36$, y el coeficiente de rozamiento entre ellas es
+      0,3. ¿Qué pasa al soltarla?
+  options:
+    - text:
+        en: It slides down, since the slope is more than μ
+        es: Se desliza hacia abajo, porque la pendiente es mayor que μ
+      correct: true
+      feedback:
+        en: >-
+          Right. Friction can hold it only where $\tan\alpha \le \mu$; here $0.36 > 0.3$, so the part of the weight
+          along the ramp wins.
+        es: >-
+          Correcto. El rozamiento solo puede sujetarla donde $\tan\alpha \le \mu$; aquí $0{,}36 > 0{,}3$, así que gana
+          la parte del peso a lo largo de la rampa.
+    - text:
+        en: It stays, since friction always holds a body at rest
+        es: Se queda, porque el rozamiento siempre sujeta a un cuerpo en reposo
+      feedback:
+        en: >-
+          Friction can give at most $\mu N$. On a steep enough slope the weight's part along it is larger.
+        es: >-
+          El rozamiento puede dar como mucho $\mu N$. En una pendiente bastante empinada la parte del peso a lo largo
+          de ella es mayor.
+    - text:
+        en: It depends on the crate's mass
+        es: Depende de la masa de la caja
+      feedback:
+        en: >-
+          Both the weight's part along the ramp and the most friction can give are proportional to $m$: the mass
+          cancels from $\tan\alpha \le \mu$.
+        es: >-
+          Tanto la parte del peso a lo largo de la rampa como lo máximo que puede dar el rozamiento son proporcionales
+          a $m$: la masa se cancela de $\tan\alpha \le \mu$.
+
+- id: cons-curve-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A car rolls through a rough valley. Where does friction take the most energy per meter?
+    es: >-
+      Un carrito pasa por un valle rugoso. ¿Dónde se lleva el rozamiento más energía por metro?
+  options:
+    - text:
+        en: At the bottom, where the track curves up and the car is fastest
+        es: En el fondo, donde la pista se curva hacia arriba y el carrito va más rápido
+      correct: true
+      feedback:
+        en: >-
+          Right. There $N = m (g\cos\alpha + \kappa v^2)$ is largest: the track must bend the car's fast path upward as
+          well as hold it up.
+        es: >-
+          Correcto. Ahí $N = m (g\cos\alpha + \kappa v^2)$ es máxima: la pista debe curvar hacia arriba el camino
+          rápido del carrito además de sostenerlo.
+    - text:
+        en: On the steepest part of the sides
+        es: En la parte más empinada de los lados
+      feedback:
+        en: >-
+          On a steep side the track holds up only $m g\cos\alpha$, less than the weight, so friction is smaller there.
+        es: >-
+          En un lado empinado la pista sostiene solo $m g\cos\alpha$, menos que el peso, así que ahí el rozamiento es
+          menor.
+    - text:
+        en: The same everywhere, since μ is the same
+        es: Igual en todas partes, porque μ es el mismo
+      feedback:
+        en: >-
+          Friction is $\mu N$, and $N$ changes along the track with the slope, the curve and the speed.
+        es: >-
+          El rozamiento es $\mu N$, y $N$ cambia a lo largo de la pista con la pendiente, la curva y la rapidez.
+
+# --- Lesson 4: dissipation over time and power -------------------------------------------------------------
+
+- id: cons-bounce-check
+  kind: concept
+  type: numeric
+  unit: "%"
+  prompt:
+    en: >-
+      A ball let go from 2 m bounces back up to 1.5 m. What percentage of its energy became heat and sound in the
+      bounce?
+    es: >-
+      Una pelota soltada desde 2 m rebota hasta 1,5 m. ¿Qué porcentaje de su energía se volvió calor y sonido en el
+      rebote?
+  answer: bounceCheck
+  correct:
+    en: >-
+      Right. $m g h$ fell from $m g \times 2$ to $m g \times 1.5$, so $1 - 1.5/2 =$ {{bounceCheck}} % went elsewhere.
+    es: >-
+      Correcto. $m g h$ bajó de $m g \times 2$ a $m g \times 1{,}5$, así que $1 - 1{,}5/2 =$ {{bounceCheck}} % se fue
+      a otra parte.
+  mistakes:
+    - answer: bounceCheckKept
+      feedback:
+        en: >-
+          That is the share it kept, $1.5/2$. The question asks for the share it lost.
+        es: >-
+          Esa es la parte que conservó, $1{,}5/2$. La pregunta pide la parte que perdió.
+    - answer: bounceCheckRoot
+      feedback:
+        en: >-
+          That compares the speeds, $\sqrt{1.5/2}$. Energy is proportional to the height itself.
+        es: >-
+          Eso compara las rapideces, $\sqrt{1{,}5/2}$. La energía es proporcional a la altura misma.
+  hint:
+    en: >-
+      At the top of each bounce all the ball's mechanical energy is $m g h$.
+    es: >-
+      En lo alto de cada rebote toda la energía mecánica de la pelota es $m g h$.
+  solution:
+    en: >-
+      It kept $1.5/2 = 75$ % of $m g h$, so it lost {{bounceCheck}} %.
+    es: >-
+      Conservó $1{,}5/2 = 75$ % de $m g h$, así que perdió {{bounceCheck}} %.
+
+- id: cons-power-check
+  kind: concept
+  type: numeric
+  unit: kW
+  prompt:
+    en: >-
+      A car's brakes push back with 6000 N while it moves at 25 m/s. At what rate do they turn its energy into heat,
+      in kilowatts?
+    es: >-
+      Los frenos de un auto empujan hacia atrás con 6000 N mientras va a 25 m/s. ¿A qué ritmo convierten su energía en
+      calor, en kilovatios?
+  answer: powerCheck
+  correct:
+    en: >-
+      Right. $P = f\,v = 6000 \times 25 = 150\,000$ W, that is {{powerCheck}} kW.
+    es: >-
+      Correcto. $P = f\,v = 6000 \times 25 = 150\,000$ W, es decir {{powerCheck}} kW.
+  mistakes:
+    - answer: powerCheckDivide
+      feedback:
+        en: >-
+          That is $f/v$. Power is force times speed, the work per second.
+        es: >-
+          Eso es $f/v$. La potencia es fuerza por rapidez, el trabajo por segundo.
+    - answer: powerCheckHalf
+      feedback:
+        en: >-
+          That halves $f\,v$. At this moment the brakes take $f\,v$; half of it would be an average over a stop.
+        es: >-
+          Eso divide $f\,v$ entre dos. En este momento los frenos se llevan $f\,v$; la mitad sería un promedio en una
+          frenada.
+  hint:
+    en: >-
+      In one second the car moves 25 m against the 6000 N.
+    es: >-
+      En un segundo el auto avanza 25 m contra los 6000 N.
+  solution:
+    en: >-
+      $P = 6000 \times 25 = 150\,000$ J each second, {{powerCheck}} kW.
+    es: >-
+      $P = 6000 \times 25 = 150\,000$ J por segundo, {{powerCheck}} kW.
+
+- id: cons-dissipation-check
+  kind: concept
+  type: choice
+  prompt:
+    en: >-
+      A car slides to a stop on rough level ground. How does its kinetic energy fall against time?
+    es: >-
+      Un carrito se desliza hasta detenerse en suelo plano rugoso. ¿Cómo baja su energía cinética con el tiempo?
+  options:
+    - text:
+        en: Fast at first and slowly at the end, along a parabola
+        es: Rápido al principio y lento al final, siguiendo una parábola
+      correct: true
+      feedback:
+        en: >-
+          Right. Friction takes $P = \mu m g\, v$, largest at the start and zero at the stop; $K$ falls in a straight
+          line only against the distance.
+        es: >-
+          Correcto. El rozamiento se lleva $P = \mu m g\, v$, máxima al principio y nula al detenerse; $K$ baja en línea
+          recta solo frente a la distancia.
+    - text:
+        en: In a straight line, at the same rate all along
+        es: En línea recta, al mismo ritmo todo el tiempo
+      feedback:
+        en: >-
+          That holds against the distance, $\mu m g$ per meter. Per second friction takes $\mu m g\, v$, less as the
+          car slows.
+        es: >-
+          Eso vale frente a la distancia, $\mu m g$ por metro. Por segundo el rozamiento se lleva $\mu m g\, v$, menos a
+          medida que el carrito frena.
+    - text:
+        en: Slowly at first and fast at the end
+        es: Lento al principio y rápido al final
+      feedback:
+        en: >-
+          The rate is $\mu m g\, v$, and the speed is largest at the start: the fall is fastest then.
+        es: >-
+          El ritmo es $\mu m g\, v$, y la rapidez es máxima al principio: la bajada es más rápida entonces.
+
+# --- Lesson 5: the laboratory's predictions ----------------------------------------------------------------
+
+- id: lab-cons-longer
+  kind: prediction
+  type: numeric
+  unit: m/s
+  prompt:
+    en: >-
+      The rough patch is now 8 m long instead of 4 m, with the same $\mu = 0.2$. How fast does the 1 kg car leave it,
+      in m/s?
+    es: >-
+      El tramo rugoso mide ahora 8 m en vez de 4 m, con el mismo $\mu = 0{,}2$. ¿Con qué rapidez sale de él el carrito
+      de 1 kg, en m/s?
+  answer: labLongerV
+  correct:
+    en: >-
+      Right. Friction takes $0.2 \times 9.81 \times 8 = 15.70$ J of the 18 J, so $v = \sqrt{2 \times 2.30} =$
+      {{labLongerV}} m/s.
+    es: >-
+      Correcto. El rozamiento se lleva $0{,}2 \times 9{,}81 \times 8 = 15{,}70$ J de los 18 J, así que
+      $v = \sqrt{2 \times 2{,}30} =$ {{labLongerV}} m/s.
+  mistakes:
+    - answer: labLongerLinear
+      feedback:
+        en: >-
+          That doubles the drop in speed. Twice the distance doubles the energy taken, not the speed lost.
+        es: >-
+          Eso duplica la bajada de rapidez. El doble de distancia duplica la energía que se lleva, no la rapidez que se
+          pierde.
+    - answer: patchV
+      feedback:
+        en: >-
+          That is the speed after the 4 m patch. The longer patch takes twice the energy.
+        es: >-
+          Esa es la rapidez después del tramo de 4 m. El tramo más largo se lleva el doble de energía.
+  hint:
+    en: >-
+      Subtract $\mu m g\, d$ for the 8 m from the 18 J, then find the speed.
+    es: >-
+      Resta $\mu m g\, d$ de los 8 m a los 18 J y luego halla la rapidez.
+  solution:
+    en: >-
+      $K = 18 - 15.70 = 2.30$ J, so $v = \sqrt{2 \times 2.30 / 1} =$ {{labLongerV}} m/s.
+    es: >-
+      $K = 18 - 15{,}70 = 2{,}30$ J, así que $v = \sqrt{2 \times 2{,}30 / 1} =$ {{labLongerV}} m/s.
+
+- id: lab-cons-heavy
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      The car now has 4 kg instead of 1 kg and starts at the same 6 m/s on the same rough track. How far does it slide
+      before it stops, in meters?
+    es: >-
+      El carrito tiene ahora 4 kg en vez de 1 kg y parte a los mismos 6 m/s sobre la misma pista rugosa. ¿Cuánto se
+      desliza antes de detenerse, en metros?
+  answer: labHeavyD
+  correct:
+    en: >-
+      Right. $d = v_0^2/(2\mu g) =$ {{labHeavyD}} m, as for 1 kg: four times the energy, four times the friction.
+    es: >-
+      Correcto. $d = v_0^2/(2\mu g) =$ {{labHeavyD}} m, igual que con 1 kg: cuatro veces la energía, cuatro veces el
+      rozamiento.
+  mistakes:
+    - answer: labHeavyFour
+      feedback:
+        en: >-
+          The heavier car has four times the energy, but friction, $\mu m g$, is four times as large too.
+        es: >-
+          El carrito más pesado tiene cuatro veces la energía, pero el rozamiento, $\mu m g$, también es cuatro veces
+          mayor.
+    - answer: labHeavyQuarter
+      feedback:
+        en: >-
+          Four times the friction would stop it in a quarter of the distance only if its energy stayed the same; it is
+          four times as large.
+        es: >-
+          Cuatro veces el rozamiento lo frenaría en un cuarto de la distancia solo si su energía no cambiara; es cuatro
+          veces mayor.
+  hint:
+    en: >-
+      Write $\mu m g\, d = \tfrac12 m v_0^2$ and see what happens to $m$.
+    es: >-
+      Escribe $\mu m g\, d = \tfrac12 m v_0^2$ y mira qué pasa con $m$.
+  solution:
+    en: >-
+      $d = 6^2/(2 \times 0.3 \times 9.81) =$ {{labHeavyD}} m, with no $m$ in it.
+    es: >-
+      $d = 6^2/(2 \times 0{,}3 \times 9{,}81) =$ {{labHeavyD}} m, sin $m$.
+
+- id: lab-cons-slow
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      The 1 kg car now starts at 3 m/s instead of 6 m/s on the same rough track. How far does it slide before it
+      stops, in meters?
+    es: >-
+      El carrito de 1 kg parte ahora a 3 m/s en vez de 6 m/s sobre la misma pista rugosa. ¿Cuánto se desliza antes de
+      detenerse, en metros?
+  answer: labSlowD
+  correct:
+    en: >-
+      Right. $d = 3^2/(2 \times 0.3 \times 9.81) =$ {{labSlowD}} m, a quarter of the {{stopD}} m at 6 m/s.
+    es: >-
+      Correcto. $d = 3^2/(2 \times 0{,}3 \times 9{,}81) =$ {{labSlowD}} m, un cuarto de los {{stopD}} m a 6 m/s.
+  mistakes:
+    - answer: labSlowHalf
+      feedback:
+        en: >-
+          That halves the distance with the speed. It goes with $v_0^2$: half the speed, a quarter of the distance.
+        es: >-
+          Eso reduce la distancia a la mitad con la rapidez. Va con $v_0^2$: la mitad de rapidez, un cuarto de la
+          distancia.
+    - answer: stopD
+      feedback:
+        en: >-
+          That is the distance at 6 m/s. At 3 m/s the car has a quarter of the energy to lose.
+        es: >-
+          Esa es la distancia a 6 m/s. A 3 m/s el carrito tiene un cuarto de la energía que perder.
+  hint:
+    en: >-
+      The stopping distance is $v_0^2/(2\mu g)$.
+    es: >-
+      La distancia de frenado es $v_0^2/(2\mu g)$.
+  solution:
+    en: >-
+      $d = 9/5.886 =$ {{labSlowD}} m.
+    es: >-
+      $d = 9/5{,}886 =$ {{labSlowD}} m.
+
+- id: lab-cons-rougher
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      The floor after the slide is now twice as rough, $\mu = 0.8$ instead of 0.4, and the car starts from the same
+      2 m. How far does it slide on the floor, in meters?
+    es: >-
+      El suelo después del tobogán es ahora el doble de rugoso, $\mu = 0{,}8$ en vez de 0,4, y el carrito parte de
+      los mismos 2 m. ¿Cuánto se desliza sobre el suelo, en metros?
+  answer: labRougherD
+  correct:
+    en: >-
+      Right. $d = h/\mu = 2/0.8 =$ {{labRougherD}} m, half the {{slideD}} m with $\mu = 0.4$.
+    es: >-
+      Correcto. $d = h/\mu = 2/0{,}8 =$ {{labRougherD}} m, la mitad de los {{slideD}} m con $\mu = 0{,}4$.
+  mistakes:
+    - answer: labRougherDouble
+      feedback:
+        en: >-
+          A rougher floor stops the car sooner, not later: $d = h/\mu$ falls as $\mu$ grows.
+        es: >-
+          Un suelo más rugoso frena antes al carrito, no después: $d = h/\mu$ baja cuando $\mu$ crece.
+    - answer: labRougherQuarter
+      feedback:
+        en: >-
+          The distance is inversely proportional to $\mu$, not to its square: twice $\mu$, half the distance.
+        es: >-
+          La distancia es inversamente proporcional a $\mu$, no a su cuadrado: el doble de $\mu$, la mitad de distancia.
+  hint:
+    en: >-
+      The floor takes the same $m g h$, at $\mu m g$ per meter.
+    es: >-
+      El suelo se lleva el mismo $m g h$, a $\mu m g$ por metro.
+  solution:
+    en: >-
+      $d = 2/0.8 =$ {{labRougherD}} m, so the car stops at $x = 8.5$ m.
+    es: >-
+      $d = 2/0{,}8 =$ {{labRougherD}} m, así que el carrito se detiene en $x = 8{,}5$ m.
+
+- id: lab-cons-softer
+  kind: prediction
+  type: numeric
+  unit: m
+  prompt:
+    en: >-
+      The spring is now compressed 0.1 m instead of 0.2 m. How far does the car slide on the rough floor, in meters?
+    es: >-
+      El resorte se comprime ahora 0,1 m en vez de 0,2 m. ¿Cuánto se desliza el carrito sobre el suelo rugoso, en
+      metros?
+  answer: labSofterD
+  correct:
+    en: >-
+      Right. The spring stores $\tfrac12 \times 1000 \times 0.1^2 = 5$ J, and $d = 5/(0.25 \times 9.81) =$
+      {{labSofterD}} m, a quarter of {{launchD}} m.
+    es: >-
+      Correcto. El resorte guarda $\tfrac12 \times 1000 \times 0{,}1^2 = 5$ J, y $d = 5/(0{,}25 \times 9{,}81) =$
+      {{labSofterD}} m, un cuarto de {{launchD}} m.
+  mistakes:
+    - answer: labSofterHalf
+      feedback:
+        en: >-
+          That halves the distance with the compression. The spring's energy goes with $x^2$: half the compression, a
+          quarter of the energy.
+        es: >-
+          Eso reduce la distancia a la mitad con la compresión. La energía del resorte va con $x^2$: la mitad de
+          compresión, un cuarto de la energía.
+    - answer: launchD
+      feedback:
+        en: >-
+          That is the distance with 0.2 m of compression and 20 J. Now the spring stores much less.
+        es: >-
+          Esa es la distancia con 0,2 m de compresión y 20 J. Ahora el resorte guarda mucho menos.
+  hint:
+    en: >-
+      Find $\tfrac12 k x^2$, then divide by friction's $\mu m g$ per meter.
+    es: >-
+      Halla $\tfrac12 k x^2$ y luego divide entre el $\mu m g$ por metro del rozamiento.
+  solution:
+    en: >-
+      $d = \tfrac12 k x^2/(\mu m g) = 5/2.4525 =$ {{labSofterD}} m.
+    es: >-
+      $d = \tfrac12 k x^2/(\mu m g) = 5/2{,}4525 =$ {{labSofterD}} m.
+
+- id: lab-cons-faster
+  kind: prediction
+  type: choice
+  prompt:
+    en: >-
+      The car now starts at 11 m/s instead of 9 m/s toward the same rough hill, 4 m high. What happens?
+    es: >-
+      El carrito parte ahora a 11 m/s en vez de 9 m/s hacia la misma colina rugosa de 4 m. ¿Qué pasa?
+  options:
+    - text:
+        en: It crosses the top, more slowly than it would without friction
+        es: Cruza la cima, más despacio de lo que lo haría sin rozamiento
+      correct: true
+      feedback:
+        en: >-
+          Right. With $\tfrac12 \times 11^2 = 60.5$ J it has enough to pay the hilltop's 39.24 J and friction's share
+          on the way, and crosses at {{labFasterTopV}} m/s instead of {{labFasterFree}} m/s.
+        es: >-
+          Correcto. Con $\tfrac12 \times 11^2 = 60{,}5$ J tiene suficiente para pagar los 39,24 J de la cima y la parte
+          del rozamiento en el camino, y cruza a {{labFasterTopV}} m/s en vez de {{labFasterFree}} m/s.
+    - text:
+        en: It turns back again, since friction always stops it
+        es: Vuelve a darse la vuelta, porque el rozamiento siempre lo detiene
+      feedback:
+        en: >-
+          Friction takes a share, not everything: with enough energy at the start, enough is left at the top.
+        es: >-
+          El rozamiento se lleva una parte, no todo: con suficiente energía al principio, queda suficiente en la cima.
+    - text:
+        en: It stops on the hilltop, where friction holds it
+        es: Se detiene en la cima, donde el rozamiento lo sujeta
+      feedback:
+        en: >-
+          It would stop only where its speed reached zero; at 11 m/s it still has kinetic energy at the top and rolls
+          over.
+        es: >-
+          Solo se detendría donde su rapidez llegara a cero; a 11 m/s todavía tiene energía cinética en la cima y pasa
+          al otro lado.
+
+# --- Final assessment ----------------------------------------------------------------------------------------
+
+- id: final-cons-brake
+  kind: concept
+  type: numeric
+  unit: m
+  final: true
+  prompt:
+    en: >-
+      A car at 30 m/s brakes with locked wheels on a road with $\mu = 0.8$. How far does it slide before it stops, in
+      meters?
+    es: >-
+      Un auto a 30 m/s frena con las ruedas bloqueadas en una carretera con $\mu = 0{,}8$. ¿Cuánto se desliza antes
+      de detenerse, en metros?
+  answer: finalBrake
+  correct:
+    en: >-
+      Right. $d = v_0^2/(2\mu g) = 900/(2 \times 0.8 \times 9.81) =$ {{finalBrake}} m.
+    es: >-
+      Correcto. $d = v_0^2/(2\mu g) = 900/(2 \times 0{,}8 \times 9{,}81) =$ {{finalBrake}} m.
+  mistakes:
+    - answer: finalBrakeNoTwo
+      feedback:
+        en: >-
+          That is $v_0^2/(\mu g)$, twice the distance: the kinetic energy is $\tfrac12 m v_0^2$.
+        es: >-
+          Eso es $v_0^2/(\mu g)$, el doble de la distancia: la energía cinética es $\tfrac12 m v_0^2$.
+    - answer: finalBrakeNoSquare
+      feedback:
+        en: >-
+          That uses $v_0$ instead of $v_0^2$. The distance goes with the square of the speed.
+        es: >-
+          Eso usa $v_0$ en vez de $v_0^2$. La distancia va con el cuadrado de la rapidez.
+  hint:
+    en: >-
+      Friction takes $\mu m g$ per meter from $\tfrac12 m v_0^2$.
+    es: >-
+      El rozamiento se lleva $\mu m g$ por metro de $\tfrac12 m v_0^2$.
+  solution:
+    en: >-
+      $d = 30^2/(2 \times 0.8 \times 9.81) = 900/15.696 =$ {{finalBrake}} m.
+    es: >-
+      $d = 30^2/(2 \times 0{,}8 \times 9{,}81) = 900/15{,}696 =$ {{finalBrake}} m.
+
+- id: final-cons-conserved
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      A book slides across a table and stops. Which statement is right?
+    es: >-
+      Un libro se desliza sobre una mesa y se detiene. ¿Qué afirmación es correcta?
+  options:
+    - text:
+        en: Its mechanical energy fell, and the total energy stayed the same
+        es: Su energía mecánica bajó, y la energía total se mantuvo
+      correct: true
+      feedback:
+        en: >-
+          Right. Its kinetic energy became thermal energy in the book and the table: $E$ fell, $E + Q$ did not.
+        es: >-
+          Correcto. Su energía cinética se volvió energía térmica en el libro y la mesa: $E$ bajó, $E + Q$ no.
+    - text:
+        en: Energy was not conserved, since the book stopped
+        es: La energía no se conservó, porque el libro se detuvo
+      feedback:
+        en: >-
+          Mechanical energy was not conserved; energy was. The kinetic energy is now thermal energy.
+        es: >-
+          La energía mecánica no se conservó; la energía sí. La energía cinética ahora es energía térmica.
+    - text:
+        en: Its mechanical energy was conserved, since the table is level
+        es: Su energía mecánica se conservó, porque la mesa está plana
+      feedback:
+        en: >-
+          On a level table $U_g$ does not change, but $K$ went from its start value to zero: $E$ fell.
+        es: >-
+          En una mesa plana $U_g$ no cambia, pero $K$ pasó de su valor inicial a cero: $E$ bajó.
+
+- id: final-cons-sled
+  kind: concept
+  type: numeric
+  unit: J
+  final: true
+  prompt:
+    en: >-
+      A sled of 40 kg starts from rest at the top of a snowy hill 10 m high and reaches the bottom at 12 m/s. How much
+      energy did friction turn into heat, in joules?
+    es: >-
+      Un trineo de 40 kg parte del reposo en lo alto de una colina nevada de 10 m y llega abajo a 12 m/s. ¿Cuánta
+      energía convirtió el rozamiento en calor, en joules?
+  answer: finalHeat
+  correct:
+    en: >-
+      Right. $Q = m g h - \tfrac12 m v^2 = 3924 - 2880 =$ {{finalHeat}} J, what the sled did not keep.
+    es: >-
+      Correcto. $Q = m g h - \tfrac12 m v^2 = 3924 - 2880 =$ {{finalHeat}} J, lo que el trineo no conservó.
+  mistakes:
+    - answer: finalHeatSum
+      feedback:
+        en: >-
+          That adds the two energies. The heat is what is missing: $E_0 - E$.
+        es: >-
+          Eso suma las dos energías. El calor es lo que falta: $E_0 - E$.
+    - answer: finalHeatK
+      feedback:
+        en: >-
+          That is the kinetic energy at the bottom, what the sled kept. Subtract it from $m g h$.
+        es: >-
+          Esa es la energía cinética abajo, lo que el trineo conservó. Réstala de $m g h$.
+  hint:
+    en: >-
+      Compare the energy at the top, $m g h$, with the energy at the bottom, $\tfrac12 m v^2$.
+    es: >-
+      Compara la energía arriba, $m g h$, con la energía abajo, $\tfrac12 m v^2$.
+  solution:
+    en: >-
+      $E_0 = 40 \times 9.81 \times 10 = 3924$ J, $E = \tfrac12 \times 40 \times 144 = 2880$ J, so $Q =$ {{finalHeat}} J.
+    es: >-
+      $E_0 = 40 \times 9{,}81 \times 10 = 3924$ J, $E = \tfrac12 \times 40 \times 144 = 2880$ J, así que
+      $Q =$ {{finalHeat}} J.
+
+- id: final-cons-slope
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      A block rests on a slope at 25°, where $\tan 25° = 0.47$, with a coefficient of friction of 0.5. What happens?
+    es: >-
+      Un bloque está sobre una pendiente a 25°, donde $\tan 25° = 0{,}47$, con un coeficiente de rozamiento de 0,5.
+      ¿Qué pasa?
+  options:
+    - text:
+        en: It stays at rest
+        es: Se queda en reposo
+      correct: true
+      feedback:
+        en: >-
+          Right. $\tan\alpha = 0.47 \le \mu = 0.5$: friction can cancel the part of the weight along the slope.
+        es: >-
+          Correcto. $\tan\alpha = 0{,}47 \le \mu = 0{,}5$: el rozamiento puede anular la parte del peso a lo largo de
+          la pendiente.
+    - text:
+        en: It slides down slowly
+        es: Se desliza hacia abajo despacio
+      feedback:
+        en: >-
+          It slides only where $\tan\alpha > \mu$; here the slope, 0.47, is less than 0.5.
+        es: >-
+          Solo se desliza donde $\tan\alpha > \mu$; aquí la pendiente, 0,47, es menor que 0,5.
+    - text:
+        en: It depends on its mass
+        es: Depende de su masa
+      feedback:
+        en: >-
+          Both sides of $m g\,\sin\alpha \le \mu m g \cos\alpha$ are proportional to $m$, which cancels.
+        es: >-
+          Los dos lados de $m g\,\operatorname{sen}\alpha \le \mu m g \cos\alpha$ son proporcionales a $m$, que se
+          cancela.
+
+- id: final-cons-power
+  kind: concept
+  type: numeric
+  unit: kW
+  final: true
+  prompt:
+    en: >-
+      A car of 1000 kg slides with locked wheels at 20 m/s on a road with $\mu = 0.7$. At what rate does friction turn
+      its energy into heat at that moment, in kilowatts?
+    es: >-
+      Un auto de 1000 kg se desliza con las ruedas bloqueadas a 20 m/s en una carretera con $\mu = 0{,}7$. ¿A qué
+      ritmo convierte el rozamiento su energía en calor en ese momento, en kilovatios?
+  answer: finalPower
+  correct:
+    en: >-
+      Right. $P = \mu m g\, v = 0.7 \times 1000 \times 9.81 \times 20 = 137\,340$ W, {{finalPower}} kW.
+    es: >-
+      Correcto. $P = \mu m g\, v = 0{,}7 \times 1000 \times 9{,}81 \times 20 = 137\,340$ W, {{finalPower}} kW.
+  mistakes:
+    - answer: finalPowerHalf
+      feedback:
+        en: >-
+          That is the average over the whole stop. At 20 m/s, the moment asked about, it is the full $\mu m g\, v$.
+        es: >-
+          Ese es el promedio en toda la frenada. A 20 m/s, el momento que se pregunta, es el $\mu m g\, v$ completo.
+    - answer: finalPowerNoG
+      feedback:
+        en: >-
+          That leaves out $g$: the normal force is the weight, $m g$.
+        es: >-
+          Eso deja fuera $g$: la fuerza normal es el peso, $m g$.
+  hint:
+    en: >-
+      Find the friction force, then multiply by the speed.
+    es: >-
+      Halla la fuerza de rozamiento y multiplícala por la rapidez.
+  solution:
+    en: >-
+      $f = 0.7 \times 1000 \times 9.81 = 6867$ N, and $P = 6867 \times 20 = 137\,340$ W.
+    es: >-
+      $f = 0{,}7 \times 1000 \times 9{,}81 = 6867$ N, y $P = 6867 \times 20 = 137\,340$ W.
+
+- id: final-cons-rest
+  kind: concept
+  type: choice
+  final: true
+  prompt:
+    en: >-
+      A car is let go high on one side of a valley that is rough all along. How does its motion end?
+    es: >-
+      Se suelta un carrito en lo alto de un lado de un valle rugoso en toda su extensión. ¿Cómo termina su movimiento?
+  options:
+    - text:
+        en: It swings lower each time and comes to rest near the bottom
+        es: Oscila cada vez más bajo y queda en reposo cerca del fondo
+      correct: true
+      feedback:
+        en: >-
+          Right. Each swing turns more of $E$ into heat; the car stops for good at a turn where the slope is at most
+          $\mu$, near the bottom.
+        es: >-
+          Correcto. Cada oscilación convierte más de $E$ en calor; el carrito se detiene del todo en una vuelta donde la
+          pendiente es a lo sumo $\mu$, cerca del fondo.
+    - text:
+        en: It swings forever between the same two heights
+        es: Oscila para siempre entre las mismas dos alturas
+      feedback:
+        en: >-
+          That happens only without friction. With it, $E$ falls on every swing.
+        es: >-
+          Eso solo pasa sin rozamiento. Con él, $E$ baja en cada oscilación.
+    - text:
+        en: It stops at the first turning point and stays there
+        es: Se detiene en el primer punto de retorno y se queda ahí
+      feedback:
+        en: >-
+          Up a valley's steep side the slope is larger than a small $\mu$, so friction cannot hold the car there: it
+          slides back.
+        es: >-
+          En el lado empinado de un valle la pendiente es mayor que un $\mu$ pequeño, así que el rozamiento no puede
+          sujetar ahí al carrito: vuelve a bajar.

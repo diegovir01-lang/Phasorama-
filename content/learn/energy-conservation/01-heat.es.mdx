@@ -1,0 +1,66 @@
+{/* Conservación de la energía, lección 1 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Un valle con y sin rozamiento">
+
+Los carritos de la unidad anterior iban sin rozamiento, y su energía mecánica $E = K + U_g + U_e$ nunca cambiaba. Las pistas reales rozan. Esta unidad agrega rozamiento en un **tramo rugoso** de la pista, de $x_a$ a $x_b$, con un coeficiente $\mu$, y sigue adónde va la energía. Las alturas $h$ se miden desde el suelo, así que $U_g = m g h$.
+
+<Simulation preset="smooth" />
+
+En <Preset name="smooth" />, un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s en un valle de $H = 10$ m de profundidad, sin rozamiento, durante $t_{\max} = 6$ s. Sale 5 m arriba con $E =$ <Value of="smoothE" /> J, pasa por el fondo a <Value of="smoothV" /> m/s y sube hasta <Value of="smoothTurnH" /> m del otro lado, en $x =$ <Value of="smoothTurnX" /> m, como dijo la unidad anterior. La recta negra $E$ del diagrama de energía se queda sobre la recta discontinua $E_0$.
+
+<Simulation preset="valley" />
+
+En <Preset name="valley" />, un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s en un valle de $H = 10$ m de profundidad, con rozamiento $\mu = 0{,}1$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 12$ s. Ahora pasa por el fondo a solo <Value of="valleyV" /> m/s y sube hasta <Value of="valleyTurnH" /> m, en $x =$ <Value of="valleyTurnX" /> m. Cada oscilación sube menos, y después de <Value of="valleyStopTime" /> s el carrito queda en reposo cerca del fondo. Su energía mecánica bajó de 49,05 J a <Value of="valleyEnd" /> J.
+
+<KnowledgeCheck id="cons-where-check" />
+
+</ConceptSection>
+
+<ConceptSection title="El trabajo del rozamiento">
+
+El rozamiento cinético actúa a lo largo de la pista, contra el movimiento, con la magnitud
+
+$$
+f = \mu\, N
+$$
+
+donde $N$ es el empuje de la pista perpendicular a ella, la **fuerza normal**. En suelo plano la pista sostiene todo el peso, $N = m g$, así que $f = \mu m g$. En una distancia $d$, siempre contra el movimiento, el rozamiento hace el trabajo
+
+$$
+W_f = -f\, d = -\mu\, m\, g\, d
+$$
+
+que es negativo: el rozamiento siempre se lleva energía cinética, nunca la da.
+
+<Simulation preset="patch" />
+
+En <Preset name="patch" />, un carrito de $m = 1$ kg parte de $x_0 = 0$ m con $v_0 = 6$ m/s sobre una pista plana, con rozamiento $\mu = 0{,}2$ de $x_a = 4$ m a $x_b = 8$ m, durante $t_{\max} = 3$ s. Rueda libre con $K_0 =$ <Value of="patchK0" /> J hasta el tramo rugoso, donde entra después de <Value of="patchEnter" /> s. En el tramo el rozamiento empuja hacia atrás con $f = 0{,}2 \times 1 \times 9{,}81 =$ <Value of="patchF" /> N, y en sus 4 m hace el trabajo $W_f = -1{,}962 \times 4$, es decir <Value of="patchW" /> J. El carrito sale después de <Value of="patchLeave" /> s con $K =$ <Value of="patchK" /> J, a <Value of="patchV" /> m/s, y sigue a esa rapidez.
+
+<KnowledgeCheck id="cons-heat-check" />
+
+</ConceptSection>
+
+<ConceptSection title="La energía no se pierde">
+
+Los 7,85 J que perdió el carrito en el tramo no desaparecieron. El frotamiento calienta las ruedas del carrito y la pista: el rozamiento convierte energía mecánica en **energía térmica**, la energía del movimiento desordenado de sus átomos. Llamando $Q$ a la energía térmica que ha producido el rozamiento desde el inicio, cada joule que pierde $E$ lo gana $Q$:
+
+$$
+E + Q = E_0
+$$
+
+Esta es la **conservación de la energía**: la energía cambia de forma, pero el total nunca cambia. La energía mecánica solo se conserva cuando no actúa el rozamiento; la energía, contada en todas sus formas, siempre. El diagrama de energía dibuja $E$ como una recta negra que baja por debajo de la recta discontinua $E_0$, y el hueco entre ellas, en magenta, es $Q$; el panel de abajo apila $U_g$, $U_e$, $K$ y $Q$ frente al tiempo, y su total se queda en $E_0$.
+
+<Figure id="conservation-ledger" caption="La energía del carrito de 1 kg antes, durante y después del tramo rugoso: al principio K = 18 J; en el tramo K se encoge y Q crece en la misma cantidad; después K = 10,15 J y Q = 7,85 J. El total siempre es 18 J." />
+
+<KnowledgeCheck id="cons-puck-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Sin rozamiento la energía mecánica de un carrito $E = K + U_g + U_e$ se mantiene; con rozamiento baja, y un carrito en un valle sube menos en cada oscilación hasta que se detiene.
+- El rozamiento cinético empuja contra el movimiento con $f = \mu N$, donde $N$ es la fuerza normal; en suelo plano $N = m g$.
+- En una distancia $d$, el rozamiento hace el trabajo negativo $W_f = -\mu N d$: siempre se lleva energía cinética.
+- La energía que se lleva el rozamiento se vuelve energía térmica $Q$ en las superficies que se frotan, así que $E + Q = E_0$: la energía se conserva, aunque la energía mecánica no.
+
+</Summary>

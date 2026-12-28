@@ -462,3 +462,24 @@ track and height, spring, zero of U_g and duration, and the speeds, turns and re
 | 4 Energy diagrams | Turning points | Where a car can go | `energy-diagram`: the coaster's U(x) with E = 50 J below the 58.86 J hilltop and E = 72 J above it, the turning points and the stable and unstable rests | Graph (exact) | done |
 | 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the track, the energy diagram, the bars and the readout; lessons 1–4 explain them | — | not needed |
 | Unit page | — | What the unit is about | Cover: the car on the coaster above its energy diagram, the gap from U up to E its kinetic energy | Cover (data) | done |
+
+## Conservation of energy (done)
+
+Every figure is drawn from the unit's own model (`conservation-data.ts`, which calls the simulation's `follow`,
+`profile` and `heightAt`, the functions the laboratory evaluates at every frame). Colors, as in the simulation: blue,
+the car and its kinetic energy K; orange, gravity, U_g and the height; magenta, friction and the thermal energy Q; ink,
+the track's forces and the total energy; gray, the track and the guides. Tests check each figure's numbers against the
+lesson; `conservation-lessons.test.ts` checks that each simulation's description names the car's mass, start, start
+velocity, track and height, friction and its stretch, spring and duration, and the heat, stops, turns and crossings its
+lessons state.
+
+| Lesson | Section | Hard to picture | Figure | Type | Status |
+|---|---|---|---|---|---|
+| 1 Where the energy goes | Energy is not lost | K becomes Q, the total stays | `conservation-ledger`: K and Q before, halfway along and after the patch, always 18 J | Graph (exact) | done |
+| 2 The work of friction | The stopping distance | μmg per meter, whatever the speed | `conservation-stopping`: K against the distance slid, a straight line from 18 J to zero at 6.12 m | Graph (exact) | done |
+| 3 Friction on slopes and curves | The normal force on a slope | Why N is less than mg, and what friction can hold | `conservation-slope`: the forces on a car at rest on a slope, N = mg cos α and f ≤ μN | Diagram | done |
+| 4 Dissipation and power | Swings that climb less | Each swing a smaller share | `conservation-swings`: the turning heights in the rough valley, 5 m down to 0.12 m, then rest | Graph (exact) | done |
+| 4 | The power of friction | A rate that falls with the speed | `conservation-power`: K and Q against time for the stopped car, with the tangent 17.66 W | Graph (exact) | done |
+| 5 Laboratory | What you are looking at | Which mark is which | The lesson describes the track, the energy diagram, the stacked bands and the readout; lessons 1–4 explain them | — | not needed |
+| Unit page | — | What the unit is about | Cover: the car in the rough valley above U_g, K and Q stacked against time | Cover (data) | done |
+

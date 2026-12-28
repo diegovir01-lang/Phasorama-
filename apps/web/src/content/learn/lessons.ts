@@ -516,4 +516,30 @@ export const LESSONS: Record<string, Record<string, Record<Locale, Lesson>>> = {
       es: () => import("../../../../../content/learn/kinetic-potential-energy/06-synthesis.es.mdx"),
     },
   },
+  "energy-conservation": {
+    heat: {
+      en: () => import("../../../../../content/learn/energy-conservation/01-heat.en.mdx"),
+      es: () => import("../../../../../content/learn/energy-conservation/01-heat.es.mdx"),
+    },
+    stopping: {
+      en: () => import("../../../../../content/learn/energy-conservation/02-stopping.en.mdx"),
+      es: () => import("../../../../../content/learn/energy-conservation/02-stopping.es.mdx"),
+    },
+    slopes: {
+      en: () => import("../../../../../content/learn/energy-conservation/03-slopes.en.mdx"),
+      es: () => import("../../../../../content/learn/energy-conservation/03-slopes.es.mdx"),
+    },
+    power: {
+      en: () => import("../../../../../content/learn/energy-conservation/04-power.en.mdx"),
+      es: () => import("../../../../../content/learn/energy-conservation/04-power.es.mdx"),
+    },
+    lab: {
+      en: () => import("../../../../../content/learn/energy-conservation/05-lab.en.mdx"),
+      es: () => import("../../../../../content/learn/energy-conservation/05-lab.es.mdx"),
+    },
+    synthesis: {
+      en: () => import("../../../../../content/learn/energy-conservation/06-synthesis.en.mdx"),
+      es: () => import("../../../../../content/learn/energy-conservation/06-synthesis.es.mdx"),
+    },
+  },
 };

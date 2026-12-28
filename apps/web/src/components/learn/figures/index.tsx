@@ -14,6 +14,7 @@ import { MOTION_FIGURES } from "./motion";
 import { NEWTON_FIGURES } from "./newton";
 import { WORK_FIGURES } from "./work";
 import { ENERGY_FIGURES } from "./energy";
+import { CONSERVATION_FIGURES } from "./conservation";
 import { RESONANCE_FIGURES } from "./resonance";
 import { RIEMANN_FIGURES } from "./riemann";
 import { SIR_FIGURES } from "./sir";
@@ -50,6 +51,7 @@ export const FIGURES: Record<(typeof FIGURE_IDS)[number], (props: FigureProps) =
   ...NEWTON_FIGURES,
   ...WORK_FIGURES,
   ...ENERGY_FIGURES,
+  ...CONSERVATION_FIGURES,
 };
 
 /**

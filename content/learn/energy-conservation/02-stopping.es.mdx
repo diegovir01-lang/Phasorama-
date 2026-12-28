@@ -1,0 +1,63 @@
+{/* Conservación de la energía, lección 2 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Trabajo y energía con rozamiento">
+
+Separa las fuerzas sobre un cuerpo en las conservativas, la gravedad y los resortes, cuyo trabajo ya se cuenta como $-\Delta U$, y las demás, las fuerzas **no conservativas** como el rozamiento. El teorema trabajo-energía queda entonces $W_{\text{nc}} - \Delta U = \Delta K$, es decir
+
+$$
+W_{\text{nc}} = \Delta E = E - E_0
+$$
+
+El trabajo de las fuerzas no conservativas es el cambio de la energía mecánica. El trabajo del rozamiento es negativo, así que $E$ baja; el empuje de un motor sería trabajo positivo y la subiría.
+
+<Simulation preset="stop" />
+
+En <Preset name="stop" />, un carrito de $m = 1$ kg parte de $x_0 = 0$ m con $v_0 = 6$ m/s sobre una pista plana, con rozamiento $\mu = 0{,}3$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 3$ s. El rozamiento empuja hacia atrás con $f = 0{,}3 \times 1 \times 9{,}81 =$ <Value of="stopF" /> N todo el camino. El carrito se detiene después de <Value of="stopTime" /> s, en $x =$ <Value of="stopD" /> m, y se queda ahí: sus <Value of="stopQ" /> J de energía cinética ahora son todos energía térmica.
+
+<KnowledgeCheck id="cons-brake-check" />
+
+</ConceptSection>
+
+<ConceptSection title="La distancia de frenado">
+
+En suelo plano solo el rozamiento hace trabajo, y el carrito se detiene cuando se ha llevado todo $K_0$: $-\mu m g\, d = 0 - \tfrac12 m v_0^2$, así que
+
+$$
+d = \frac{v_0^2}{2 \mu g}
+$$
+
+Para el carrito, $6^2 / (2 \times 0{,}3 \times 9{,}81) =$ <Value of="stopD" /> m. La masa se cancela: un carrito más pesado tiene más energía cinética, pero aprieta más la pista y lo frena más en la misma proporción. La rapidez va al cuadrado: el doble de rápido necesita cuatro veces la distancia. Por eso un auto a 100 km/h necesita cuatro veces la distancia de frenado que necesita a 50 km/h.
+
+<Figure id="conservation-stopping" caption="La energía cinética del carrito frente a la distancia que lleva deslizándose sobre la pista rugosa: una recta de 18 J a cero en 6,12 m, porque en cada metro el rozamiento se lleva μmg = 2,94 J." />
+
+<KnowledgeCheck id="cons-heavy-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Por un tobogán, y desde un resorte">
+
+<Simulation preset="slide" />
+
+En <Preset name="slide" />, un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s sobre un tobogán de $H = 4$ m de alto, con rozamiento $\mu = 0{,}4$ de $x_a = 6$ m a $x_b = 12$ m, durante $t_{\max} = 4$ s. El tobogán es liso y el suelo después de él, rugoso. El carrito sale <Value of="slideH" /> m arriba con <Value of="slideE" /> J y llega al suelo a <Value of="slideV" /> m/s, todo el $m g h$ convertido en energía cinética; luego el suelo se la lleva en <Value of="slideD" /> m, y el carrito se detiene en $x =$ <Value of="slideStopX" /> m. Con $m g h = \mu m g\, d$,
+
+$$
+d = \frac{h}{\mu}
+$$
+
+$2 / 0{,}4 = 5$ m, sea cual sea la masa y sea cual sea $g$.
+
+<Simulation preset="launch" />
+
+En <Preset name="launch" />, un carrito de $m = 1$ kg parte de $x_0 = -0{,}2$ m con $v_0 = 0$ m/s sobre una pista plana, con rozamiento $\mu = 0{,}25$ de $x_a = 0$ m a $x_b = 12$ m, y un resorte de $k = 1000$ N/m, durante $t_{\max} = 4$ s. El resorte, comprimido 0,2 m, guarda <Value of="launchU" /> J y lanza el carrito a <Value of="launchV" /> m/s; el suelo rugoso se lleva los 20 J en $d = \tfrac12 k x^2 / (\mu m g) =$ <Value of="launchD" /> m. La mitad de compresión guardaría un cuarto de la energía, y el carrito se deslizaría un cuarto de la distancia.
+
+<KnowledgeCheck id="cons-sled-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- El trabajo de las fuerzas no conservativas es el cambio de la energía mecánica, $W_{\text{nc}} = \Delta E$; el trabajo del rozamiento es negativo y baja $E$.
+- En suelo plano un cuerpo a $v_0$ se detiene después de $d = v_0^2/(2\mu g)$: cuatro veces más lejos al doble de rapidez, y a la misma distancia sea cual sea su masa.
+- Después de una bajada lisa $h$, un suelo rugoso detiene a un cuerpo en $d = h/\mu$; después de un resorte comprimido $x$, en $d = \tfrac12 k x^2/(\mu m g)$.
+
+</Summary>

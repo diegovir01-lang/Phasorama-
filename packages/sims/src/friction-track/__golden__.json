@@ -1,0 +1,94 @@
+{
+  "id": "friction-track",
+  "version": "1.0.0",
+  "presets": {
+    "coaster": {
+      "timeline": "d25e8e1cdafa10f4425090f708fe8d7306ca7fe77ab907c297df99888c0033bd",
+      "draw": {
+        "0": "17396a8cffbb72156b656ce81bd8ff1f70411845b5187c3942c22bc2f5503d24",
+        "500": "8f8d978306be477c8c3d05e9c9fa3c0561a6071d1cf2232cf5dcda96059daf93",
+        "1000": "e5885059ae315794e8c02e26f085a73b338e76fe774e797dee868e9c291a2406"
+      }
+    },
+    "hill": {
+      "timeline": "ff3a501c41a095d62e1f5f99c4c25f50b44ce5e920726042028934540a06ec57",
+      "draw": {
+        "0": "df25926d383a7662d55e49ff970b18c80a142fc0968c6297ebbeff27079dd269",
+        "67": "bbce359b098857f7d820b64ddea6990d44556f193020f9fcabbca3c866ccdc22",
+        "134": "455edb5e8d3af6f8f1b44f300d52c5e856d2ab75fd3ba3f1c07b683d54db5c39"
+      }
+    },
+    "launch": {
+      "timeline": "e4ce46d9bfe8ca1995d7aa98c1f2f21dd90324b2df7ffdd08f73e636cab5cf21",
+      "draw": {
+        "0": "63139d738ce49aaf630604533cb5295274a1f5dfbe1ab211955b34c7afcb6ff4",
+        "100": "fb4f82f68658becbed1509de1cb13b7f83afc7073888e2045314584ae0de6dfc",
+        "200": "9d5fea9bb7f04d57762907a007bc7a9a5fed1b21df623eeaecac9229707eaf18"
+      }
+    },
+    "patch": {
+      "timeline": "5cd282d3eea76fcc5b413360266ef3ca6b91bebe2fcdc4966fd58c580a79ba9f",
+      "draw": {
+        "0": "d29594f4baae1104039e377185bd5d902bde7fd417844bdf002ea9a1cd3872c9",
+        "58": "b477087d0a7dfd686b9c41c948c5d9c4a523db1ee1c0747c4d8bcb38cbff755c",
+        "116": "a16dba98d5307ba4579667ee26976e23b2690d7c26f1dbab94d67fd8215796fe"
+      }
+    },
+    "rough": {
+      "timeline": "0aba1382c5c9f6163603b007f0553607ca7c1ca682870e3f5121926852dfe78f",
+      "draw": {
+        "0": "03c819158501db2ccb53526ca352259975a742c9bda1cb1895177b776f24c46e",
+        "48": "54d1024df60472560358e757e38944d670c703390ac45c082d44c07534c655ae",
+        "97": "cddd7ecec303b500aa72b2e631d5e34ae8aff580712ec3876573205d50c359ce"
+      }
+    },
+    "slide": {
+      "timeline": "c483c4474f7878f5e82ef4a7d37eb484a75214ee1f6bd0a714acd794a5165073",
+      "draw": {
+        "0": "834ed2e465031debf8c3ce81539b353bb08dd18a3e21db405685019342f170e0",
+        "100": "34c6aea878077ddefbe0e0420df88f875096ea154bdac4371ee381e8f69dba76",
+        "200": "8f94f52b7ee7def350e1d1d22f16fab95f8c704e568157f3a5c488efad8842e9"
+      }
+    },
+    "slip": {
+      "timeline": "af7c5e79137501f7ea60c55f4103d0b9d0426ea5f7fc596dfabd02d1c6f55dc1",
+      "draw": {
+        "0": "aaf4ef079edb8231abfaf656882fa359634e591ff9daa39816eeec9ce6851218",
+        "73": "6c077860d0963ec6ac8fd4516eb51d4c520bd9fb3549430225981365b5a6b812",
+        "147": "abc4c49c5a1e53a07100de504ff78467e654959b6b822f51cf27801e6aa6fd03"
+      }
+    },
+    "smooth": {
+      "timeline": "2de3e16964049d387b355bd4a525f8a86f47714a09ce040e75c7b71023c64c97",
+      "draw": {
+        "0": "83aa3aebcc06f584604d379155a18db8fb140d339ef08fbc8209df308ef178bc",
+        "150": "38495ac7c01d428193127570794868c3ee1330e82e4343172196315daa232f93",
+        "300": "8e24323618ca2066c5ba43d3f4f38dae089bc77122563ee51a40654e746533f0"
+      }
+    },
+    "stick": {
+      "timeline": "28accde4044334ea9a9c949d3e22effaca2d743d513ed1f3f801e81444e30d3e",
+      "draw": {
+        "0": "c43eb82099499bc969bcea80ede571e9483a9c933d49343cad5376daf84b0361",
+        "75": "74d79824216e54b83c50ef5353d285de67e2b98d04bde0d065254e71cd124415",
+        "150": "8c9669cc0edaef93edfb4bed5e58bc2c7a7dcb58ae435c1c50233db44848266b"
+      }
+    },
+    "stop": {
+      "timeline": "bf0565c8c608aa5ad60b0d69bb1fc3a65448fb70d6a01fd559c8361f5d85efca",
+      "draw": {
+        "0": "ec288daaa8fe8a417be07d7fc50c118becf96a7f635c27227d124d5bfd1e48c7",
+        "75": "50d904da9a87355ba2d67e388e19ecbb05b029a9cba769a44a37e13e992624a6",
+        "150": "77be044181983de5a6a661faf8f891270718ce1c72c567b74459b22b6b59d395"
+      }
+    },
+    "valley": {
+      "timeline": "9f12e880721b514d54486bbdbd7bcd0885c6e7655bef1853f2e645d344bc693a",
+      "draw": {
+        "0": "4e64424ca1d7d45fdd32a2f3b1699b23331bea6b989626e8afd5ed1a1a09bdec",
+        "300": "01eb5b737b6714514979ce64365d2d693131dd7ef8981f88259cafd5649f2594",
+        "600": "84d27a05369dc4cbd83fa5e0d1aa1a9140835fea1e3de801b31471263938532f"
+      }
+    }
+  }
+}

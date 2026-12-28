@@ -342,3 +342,15 @@ export {
   type EnergyScene,
   type TrackEvent as EnergyEvent,
 } from "./energy-track";
+export {
+  follow as frictionFollow,
+  frictionTrack,
+  heightAt as frictionHeightAt,
+  potential as frictionPotential,
+  profile as frictionProfile,
+  region as frictionRegion,
+  sceneFor as frictionScene,
+  type FrictionParams,
+  type FrictionScene,
+  type TrackEvent as FrictionEvent,
+} from "./friction-track";

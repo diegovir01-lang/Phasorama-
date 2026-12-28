@@ -1,0 +1,115 @@
+{/* Conservation of energy, lesson 5: the laboratory (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="What you are looking at">
+
+The top panel shows the car, seen from the side, on its track, with heights $h$ above the ground in meters on the left and positions $x$ below. The track runs from a wall at $x = -2$ m to its end at $x = 12$ m, and when $k > 0$ a spring at the left has its free end at $x = 0$. The rough stretch, from $x_a$ to $x_b$, is drawn in magenta along the track and marked with its $\mu$ by a bracket at the top. The blue arrow on the car is its velocity, and a dashed orange line from the ground up to the car is its height.
+
+The middle panel is the energy diagram, on the same $x$ axis: $U_g(x)$ in orange, and the spring's $U_e$ in black where it acts. The dashed line is the energy the car started with, $E_0$, and the black line below it is its mechanical energy $E$ now. The blue dot on the curve is the car; the blue segment above it, up to $E$, is its kinetic energy, and the magenta segment from $E$ up to $E_0$ is the thermal energy $Q$. The shaded band and the hollow markers show where $U \le E$, the stretch the car can still reach. The bottom panel stacks $U_g$, $U_e$, $K$ and $Q$ against time, with each one's value above it. The layers menu hides the height and the turning points.
+
+The controls set the track's shape $\hat h(x)$ and its height $H$; the car's mass $m$; the spring constant $k$, 0 for no spring; the coefficient of friction $\mu$, 0 for none, and the ends of the rough stretch, $x_a$ and $x_b$; where the car starts, $x_0$, and its start velocity $v_0$ along the track; and the run's length $t_{\max}$. The equation above the controls shows how each one enters. Under the controls, the **results** table reads the run's last moment: each energy beside its formula, $E$ beside $E_0$, the heat $Q$ with $E + Q$, and where the car first turns back, stops or leaves the track.
+
+</ConceptSection>
+
+<Laboratory />
+
+<ConceptSection title="Experiments">
+
+Each experiment starts with a prediction. Answer it, then load the setup into the laboratory, run it and compare. What to look for, and why it happens, opens when you answer; the button under the experiment opens it sooner, if you would rather not predict.
+
+<Experiment n={1} title="A longer rough patch" preset="patch">
+
+A car of $m = 1$ kg starts at $x_0 = 0$ m with $v_0 = 6$ m/s on a level track, with friction $\mu = 0.2$ from $x_a = 4$ m to $x_b = 8$ m, for $t_{\max} = 3$ s. It loses <Value of="patchQ" /> J on the patch and leaves it at <Value of="patchV" /> m/s. You will then make the patch twice as long. Predict first.
+
+<KnowledgeCheck id="lab-cons-longer" />
+
+<Reveal after="lab-cons-longer">
+
+- **Observe.** On the patch the blue band in the bottom panel thins and the magenta one above it thickens by the same amount.
+- **Then.** Set $x_b$ to 12 m: friction takes <Value of="labLongerQ" /> J, twice as much, and the car reaches the track's end at <Value of="labLongerV" /> m/s.
+- **Explain.** Twice the distance is twice the work, but the speed follows the energy left, $\sqrt{2 \times (18 - 15.70)}$: it drops by much more than it did on the shorter patch.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={2} title="A heavier car" preset="stop">
+
+A car of $m = 1$ kg starts at $x_0 = 0$ m with $v_0 = 6$ m/s on a level track, with friction $\mu = 0.3$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 3$ s. It stops after <Value of="stopD" /> m. You will then make it four times as heavy. Predict first.
+
+<KnowledgeCheck id="lab-cons-heavy" />
+
+<Reveal after="lab-cons-heavy">
+
+- **Observe.** The magenta band rises until it holds all 18 J, and the car stops at 6.12 m.
+- **Then.** Set $m$ to 4 kg: the car starts with four times the energy and turns <Value of="labHeavyQ" /> J into heat, but stops at the same <Value of="labHeavyD" /> m, at the same moment.
+- **Explain.** Friction, $\mu m g$, is four times as large too, so $d = v_0^2/(2\mu g)$ has no $m$ in it.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={3} title="Half the speed" preset="stop">
+
+A car of $m = 1$ kg starts at $x_0 = 0$ m with $v_0 = 6$ m/s on a level track, with friction $\mu = 0.3$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 3$ s. It stops after <Value of="stopD" /> m and <Value of="stopTime" /> s. You will then halve its start speed. Predict first.
+
+<KnowledgeCheck id="lab-cons-slow" />
+
+<Reveal after="lab-cons-slow">
+
+- **Observe.** The car slows steadily: its speed falls by the same amount every second.
+- **Then.** Set $v_0$ to 3 m/s: the car stops after <Value of="labSlowD" /> m, a quarter of the distance, and <Value of="labSlowTime" /> s, half the time.
+- **Explain.** The distance goes with $v_0^2$ and the time, $v_0/(\mu g)$, with $v_0$: half the speed, a quarter of the energy to take, at the same rate per meter.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={4} title="Twice as rough" preset="slide">
+
+A car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s on a slide $H = 4$ m high, with friction $\mu = 0.4$ from $x_a = 6$ m to $x_b = 12$ m, for $t_{\max} = 4$ s. It slides <Value of="slideD" /> m across the rough floor. You will then double the coefficient of friction. Predict first.
+
+<KnowledgeCheck id="lab-cons-rougher" />
+
+<Reveal after="lab-cons-rougher">
+
+- **Observe.** Down the smooth slide $Q$ stays zero; it starts to grow only on the rough floor.
+- **Then.** Set $\mu$ to 0.8: the car reaches the floor at the same <Value of="slideV" /> m/s and stops after <Value of="labRougherD" /> m, at $x =$ <Value of="labRougherStopX" /> m.
+- **Explain.** $d = h/\mu$: friction takes the same 19.62 J, twice as fast per meter, so in half the distance.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={5} title="Half the compression" preset="launch">
+
+A car of $m = 1$ kg starts at $x_0 = -0.2$ m with $v_0 = 0$ m/s on a level track, with friction $\mu = 0.25$ from $x_a = 0$ m to $x_b = 12$ m, and a spring of $k = 1000$ N/m, for $t_{\max} = 4$ s. It slides <Value of="launchD" /> m before it stops. You will then compress the spring half as far. Predict first.
+
+<KnowledgeCheck id="lab-cons-softer" />
+
+<Reveal after="lab-cons-softer">
+
+- **Observe.** The spring's energy becomes kinetic energy in a fraction of a second; the rough floor then turns it into heat over meters.
+- **Then.** Set $x_0$ to −0.1 m: the spring stores only <Value of="labSofterU" /> J, and the car stops after <Value of="labSofterD" /> m.
+- **Explain.** $\tfrac12 k x_0^2$ is a quarter as large, and the floor takes the same 2.45 J per meter: a quarter of the distance.
+
+</Reveal>
+
+</Experiment>
+
+<Experiment n={6} title="Faster at the hill" preset="hill">
+
+A car of $m = 1$ kg starts at $x_0 = 0$ m with $v_0 = 9$ m/s on a hill $H = 4$ m high, with friction $\mu = 0.1$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 5$ s. It turns back at <Value of="hillTurnH" /> m, short of the top. You will then start it at 11 m/s. Predict first.
+
+<KnowledgeCheck id="lab-cons-faster" />
+
+<Reveal after="lab-cons-faster">
+
+- **Observe.** At 9 m/s the line $E$ falls below the hilltop's 39.24 J before the car gets there.
+- **Then.** Set $v_0$ to 11 m/s: the car crosses the top at <Value of="labFasterTopV" /> m/s, with <Value of="labFasterTopQ" /> J already turned into heat, and reaches the track's end at <Value of="labFasterExitV" /> m/s.
+- **Explain.** Without friction it would cross at <Value of="labFasterFree" /> m/s; friction takes its share on the way, so the margin must be larger than $m g h$ alone says.
+
+</Reveal>
+
+</Experiment>
+
+</ConceptSection>

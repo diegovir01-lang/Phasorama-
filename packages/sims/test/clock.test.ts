@@ -33,6 +33,7 @@ describe("every simulation has a clock in its lessons' notation", () => {
     "newton-block": { symbol: "t", unit: "s" },
   "work-block": { symbol: "t", unit: "s" },
     "energy-track": { symbol: "t", unit: "s" },
+    "friction-track": { symbol: "t", unit: "s" },
   };
 
   it("covers the whole catalogue", () => {

@@ -393,6 +393,21 @@ def write_energy_track(check: bool) -> int:
     return 0
 
 
+def write_friction_track(check: bool) -> int:
+    from .friction_track import build as build_friction
+
+    data = build_friction()
+    path = path_for("friction-track-structure")
+    if check:
+        stored = json.loads(path.read_text())
+        ok = _close(data, stored, 1e-9)
+        print(f"friction-track-structure: regenerated vs stored {'ok' if ok else 'MISMATCH'}")
+        return 0 if ok else 1
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
+    print(f"friction-track-structure: wrote {path.name} ({len(data['presets'])} presets, {len(data['grid'])} random runs)")
+    return 0
+
+
 def _close(a, b, rel: float) -> bool:
     """Same structure and strings, and every number within rel (relative, or absolute below 1)."""
     if isinstance(a, dict):
@@ -427,6 +442,7 @@ def main(argv: list[str]) -> int:
     status |= write_newton_block(check)
     status |= write_work_block(check)
     status |= write_energy_track(check)
+    status |= write_friction_track(check)
     for system in SYSTEMS.values():
         data = build(system)
         path = path_for(system.id)

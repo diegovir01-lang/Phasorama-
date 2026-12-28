@@ -1,0 +1,54 @@
+{/* Conservación de la energía, lección 4 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Oscilaciones que suben menos">
+
+<Simulation preset="valley" />
+
+En <Preset name="valley" />, un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s en un valle de $H = 10$ m de profundidad, con rozamiento $\mu = 0{,}1$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 12$ s. Mira el panel de abajo: $U_g$ y $K$ se intercambian en cada oscilación, mientras la $Q$ magenta de arriba solo crece, y la altura de la pila se queda en $E_0 =$ <Value of="smoothE" /> J. El carrito se da la vuelta a <Value of="valleyTurnH" /> m, luego a <Value of="valleyTurnH2" /> m, luego a <Value of="valleyTurnH3" /> m, y cada oscilación pierde una buena parte de lo que queda.
+
+En el diagrama de energía, la recta $E$ baja un escalón en cada oscilación, y el tramo donde $U \le E$, el único al que el carrito todavía puede llegar, se cierra alrededor del fondo. Después de <Value of="valleyStopTime" /> s el carrito queda en reposo en $x =$ <Value of="valleyStopX" /> m, donde la pista está tan cerca de ser plana que el rozamiento lo sujeta, con $Q =$ <Value of="valleyQ" /> J: casi toda la energía con la que empezó es calor.
+
+<Figure id="conservation-swings" caption="Las alturas a las que se da la vuelta el carrito en el valle rugoso: 5 m al inicio, luego 2,78 m, 1,52 m, 0,80 m, 0,37 m y 0,12 m, cada una una parte menor de la anterior, hasta que el carrito se detiene cerca del fondo." />
+
+<KnowledgeCheck id="cons-bounce-check" />
+
+</ConceptSection>
+
+<ConceptSection title="La potencia del rozamiento">
+
+Qué tan rápido convierte el rozamiento la energía mecánica en calor es una **potencia**: en un tiempo corto $\Delta t$ el carrito avanza $|v|\,\Delta t$ contra la fuerza $f$, y el rozamiento se lleva $f\,|v|\,\Delta t$. Así
+
+$$
+P = \frac{dQ}{dt} = f\, |v| = \mu\, N\, |v|
+$$
+
+en vatios, joules por segundo. Un auto rápido calienta sus frenos mucho más deprisa que uno lento con la misma fuerza de frenado.
+
+<Simulation preset="stop" />
+
+En <Preset name="stop" />, un carrito de $m = 1$ kg parte de $x_0 = 0$ m con $v_0 = 6$ m/s sobre una pista plana, con rozamiento $\mu = 0{,}3$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 3$ s. Al principio el rozamiento se lleva $P = 2{,}943 \times 6 =$ <Value of="stopP0" /> W. La fuerza se mantiene mientras el carrito frena, así que la potencia baja con la rapidez, hasta cero cuando se detiene: en promedio <Value of="stopPMean" /> W en los <Value of="stopTime" /> s, la mitad del primer valor. En el panel de abajo $Q$ sube empinada al principio y se aplana, mientras que $K$, una recta frente a la distancia, se curva frente al tiempo.
+
+<Figure id="conservation-power" caption="Las energías del carrito frenado frente al tiempo: K baja de 18 J a cero en 2,04 s siguiendo una parábola, y Q sube en la misma cantidad, empinada al principio y plana al final; la pendiente de Q es la potencia, 17,66 W al principio y cero al detenerse." />
+
+<KnowledgeCheck id="cons-power-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Una montaña rusa rugosa">
+
+<Simulation preset="coaster" />
+
+En <Preset name="coaster" />, un carrito de $m = 1$ kg parte de $x_0 = 0{,}5$ m con $v_0 = 0$ m/s sobre una montaña rusa de $H = 10$ m de alto, con rozamiento $\mu = 0{,}03$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 20$ s. Sale cerca de lo alto con <Value of="coasterE" /> J, cruza la colina de 6 m a <Value of="coasterOverV" /> m/s, sube la última subida y vuelve a cruzar la colina, más despacio, a <Value of="coasterBackV" /> m/s, después de <Value of="coasterBackTime" /> s. Nunca vuelve a cruzarla: su energía, pronto por debajo de los 58,86 J de la cima, lo mantiene en el primer valle, donde cada oscilación es más baja. Después de 20 s el rozamiento se ha llevado <Value of="coasterQ" /> J y quedan <Value of="coasterEnd" /> J.
+
+<KnowledgeCheck id="cons-dissipation-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- Con rozamiento las oscilaciones de un carrito suben menos cada vez; la recta $E$ del diagrama de energía baja a escalones, y el tramo al que puede llegar se cierra hasta que el rozamiento lo sujeta en reposo.
+- Apiladas frente al tiempo, $U_g + U_e + K + Q$ siempre suman $E_0$: la energía pasa de una forma a otra, y $Q$ solo crece.
+- El rozamiento convierte energía mecánica en calor al ritmo $P = dQ/dt = \mu N |v|$, en vatios: más rápido cuanto más rápido va el cuerpo.
+- En suelo plano con rozamiento constante, $K$ baja en línea recta frente a la distancia pero siguiendo una parábola frente al tiempo.
+
+</Summary>

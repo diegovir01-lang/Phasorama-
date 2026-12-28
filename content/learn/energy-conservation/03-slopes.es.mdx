@@ -1,0 +1,70 @@
+{/* Conservación de la energía, lección 3 (español). Los números vienen de <Value>, calculados en apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="La fuerza normal en una pendiente">
+
+En una pendiente con un ángulo $\alpha$ el peso $m g$ se separa en una parte a lo largo de la pista, $m g\,\operatorname{sen}\alpha$, y una parte perpendicular a ella, $m g \cos\alpha$. En una pendiente recta la pista solo empuja contra esa segunda parte, así que
+
+$$
+N = m g \cos\alpha , \qquad f = \mu\, m g \cos\alpha
+$$
+
+menos que en suelo plano. En una longitud $s$ a lo largo de una pendiente recta, el rozamiento hace el trabajo $-\mu m g \cos\alpha \, s$; y como $s \cos\alpha$ es la distancia horizontal $\Delta x$ que recorre el cuerpo, eso es $-\mu m g\, \Delta x$, como si la pendiente fuera plana.
+
+<Figure id="conservation-slope" caption="Un carrito en reposo en una pendiente recta de ángulo α: su peso mg se separa en mg sen α a lo largo de la pendiente y mg cos α perpendicular a ella; la pista empuja con N = mg cos α, y el rozamiento puede sujetar al carrito con hasta μN pendiente arriba." />
+
+<KnowledgeCheck id="cons-ramp-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Sujeto en reposo">
+
+Un cuerpo en reposo en una pendiente se queda solo si el rozamiento puede anular la parte del peso a lo largo de la pendiente, $m g\,\operatorname{sen}\alpha \le \mu\, m g \cos\alpha$, es decir donde
+
+$$
+\tan\alpha \le \mu
+$$
+
+La pendiente $\tan\alpha = h'(x)$ es lo empinada que está la pista, así que esto pregunta si ahí la pendiente es a lo sumo $\mu$. Las superficies reales sujetan un poco mejor en reposo de lo que rozan en movimiento, un coeficiente estático mayor que el cinético; el laboratorio usa un solo $\mu$ para los dos.
+
+<Simulation preset="stick" />
+
+En <Preset name="stick" />, un carrito de $m = 1$ kg parte de $x_0 = 0{,}6$ m con $v_0 = 0$ m/s sobre un tobogán de $H = 10$ m de alto, con rozamiento $\mu = 0{,}3$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 3$ s. Cerca de lo alto del tobogán la pendiente es solo 0,17, menos que 0,3: el rozamiento sujeta al carrito, que nunca se mueve.
+
+<Simulation preset="slip" />
+
+En <Preset name="slip" />, un carrito de $m = 1$ kg parte de $x_0 = 0{,}6$ m con $v_0 = 0$ m/s sobre un tobogán de $H = 10$ m de alto, con rozamiento $\mu = 0{,}1$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 3$ s. Ahora 0,17 es más que 0,1: el rozamiento no puede sujetar al carrito, que baja deslizándose y llega al final de la pista después de <Value of="slipExitTime" /> s, a <Value of="slipExitV" /> m/s.
+
+<KnowledgeCheck id="cons-hold-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Más apretado en un valle">
+
+En una pista curva la fuerza normal hace un trabajo más: curva el camino del carrito. Donde la pista se curva hacia arriba, como en el fondo de un valle, debe empujar más que el peso; donde se curva hacia abajo, sobre la cima de una colina, menos. Con la curvatura de la pista $\kappa = h''\cos^3\alpha$,
+
+$$
+N = m\,(g \cos\alpha + \kappa\, v^2)
+$$
+
+así que un carrito rápido en el fondo de un valle queda muy apretado contra la pista, y ahí el rozamiento se lleva mucho más.
+
+<Simulation preset="rough" />
+
+En <Preset name="rough" />, un carrito de $m = 1$ kg parte de $x_0 = 3$ m con $v_0 = 0$ m/s sobre un tobogán de $H = 10$ m de alto, con rozamiento $\mu = 0{,}1$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 4$ s. Sale 5 m arriba y llega al fondo a <Value of="roughV" /> m/s, no a los <Value of="roughFree" /> m/s que tendría sin rozamiento: el rozamiento se llevó <Value of="roughQ" /> J. Por una pendiente recta, o en suelo plano, los mismos 3 m horizontales costarían solo $\mu m g \, \Delta x =$ <Value of="roughFlat" /> J; el resto se va donde el tobogán se curva hacia el suelo y el carrito va más rápido.
+
+<Simulation preset="hill" />
+
+En <Preset name="hill" />, un carrito de $m = 1$ kg parte de $x_0 = 0$ m con $v_0 = 9$ m/s sobre una colina de $H = 4$ m de alto, con rozamiento $\mu = 0{,}1$ de $x_a = 0$ m a $x_b = 12$ m, durante $t_{\max} = 5$ s. Sin rozamiento <Value of="hillFree" /> m/s bastarían para llegar a la cima. Con rozamiento el carrito se da la vuelta a una altura de <Value of="hillTurnH" /> m, después de perder <Value of="hillTurnQ" /> J, y vuelve rodando hasta la pared a <Value of="hillExitV" /> m/s.
+
+<KnowledgeCheck id="cons-curve-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- En una pendiente recta de ángulo $\alpha$, $N = m g \cos\alpha$ y el trabajo del rozamiento en la pendiente es $-\mu m g\, \Delta x$, con $\Delta x$ la distancia horizontal.
+- Un cuerpo en reposo en una pendiente se queda donde $\tan\alpha \le \mu$: el rozamiento puede entonces anular la parte del peso a lo largo de la pendiente.
+- En una curva la fuerza normal también curva el camino, $N = m (g\cos\alpha + \kappa v^2)$: mayor en el fondo de un valle, menor sobre la cima de una colina, y el rozamiento crece con ella.
+- El rozamiento puede volver demasiado alta una colina: una rapidez que bastaría sin rozamiento se queda corta con él.
+
+</Summary>

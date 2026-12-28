@@ -3,6 +3,7 @@ import { acceleratedMotion } from "./accelerated-motion";
 import { coupledOscillators } from "./coupled-oscillators";
 import { doubleWell } from "./double-well";
 import { energyTrack } from "./energy-track";
+import { frictionTrack } from "./friction-track";
 import { drivenOscillator } from "./driven-oscillator";
 import { linearMaps } from "./linear-maps";
 import { linearPlane } from "./linear-plane";
@@ -29,6 +30,7 @@ export const registry = {
   "coupled-oscillators": coupledOscillators,
   "double-well": doubleWell,
   "energy-track": energyTrack,
+  "friction-track": frictionTrack,
   "driven-oscillator": drivenOscillator,
   "linear-maps": linearMaps,
   "linear-plane": linearPlane,

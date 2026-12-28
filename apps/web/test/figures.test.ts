@@ -9,6 +9,7 @@ import { ANGLES as PROJ_ANGLES, BASIC as PROJ_BASIC, CLIFF as PROJ_CLIFF, flight
 import { FIGURE_IDS } from "../src/components/learn/figure-ids";
 import { acceleration as nlAcceleration, COAST as NL_COAST, forces as nlForces, frictionFor, HOLD as NL_HOLD, NUDGE as NL_NUDGE, PERCH as NL_PERCH, ROUGH as NL_ROUGH, scene as nlScene, state as nlState } from "../src/components/learn/figures/newton-data";
 import { CRUISE as EN_CRUISE, LAUNCH as EN_LAUNCH, OVER as EN_OVER, pieces as enPieces, potentialAt as enU, reach as enReach, rests as enRests, SLIDE as EN_SLIDE, SPEEDS as EN_SPEEDS, kinetic as enK, startEnergy as enE, TRAPPED as EN_TRAPPED, VALLEY as EN_VALLEY, ZERO as EN_ZERO } from "../src/components/learn/figures/energy-data";
+import { dissipation as csDissipation, ledger as csLedger, stopping as csStopping, swings as csSwings } from "../src/components/learn/figures/conservation-data";
 import { BRAKE as WK_BRAKE, brakingDistance, LAUNCH as WK_LAUNCH, PULL as WK_PULL, ropeWork, scene as wkScene, springForce as wkSpring, UPDOWN as WK_UPDOWN, workCurves, worksAt } from "../src/components/learn/figures/work-data";
 import { CHASE as AM_CHASE, curve as amCurve, MOVING as AM_MOVING, scene as amScene, START as AM_START, stateA as amStateA, stateB as amStateB, STOP_SPEEDS, stopping as amStopping, THROW as AM_THROW, MIRROR_OFFSETS } from "../src/components/learn/figures/motion-data";
 import { FIGURES } from "../src/components/learn/figures";
@@ -1854,5 +1855,63 @@ describe("kinetic and potential energy figures agree with the lessons' equations
     both("energy-diagram", "whose top has U = 58.86 J", "cuya cima tiene U = 58,86 J");
     both("energy-diagram", "x = 1.49 m and x = 5.05 m", "x = 1,49 m y x = 5,05 m");
     both("energy-diagram", "x = 1.16 m and x = 10.74 m", "x = 1,16 m y x = 10,74 m");
+  });
+});
+
+describe("conservation of energy figures agree with the lessons' equations", () => {
+  const { numbers: n } = UNIT_VALUES["energy-conservation"]!(".");
+  const label = (id: string, locale: "en" | "es") => {
+    const html = renderToStaticMarkup(createElement(FIGURES[id as keyof typeof FIGURES]!, { locale, numbers: UNIT_VALUES["energy-conservation"]!(DECIMAL[locale]).numbers }));
+    return /aria-label="([^"]*)"/.exec(html)![1]!;
+  };
+  const both = (id: string, en: string, es: string) => {
+    expect(label(id, "en")).toContain(en);
+    expect(label(id, "es")).toContain(es);
+  };
+  const g = 9.81;
+
+  it("conservation-ledger: K + Q stays 18 J, and the patch takes μmg per meter", () => {
+    const rows = csLedger();
+    for (const r of rows) expect(r.K + r.Q).toBeCloseTo(18, 9);
+    expect(rows[1].Q).toBeCloseTo(0.2 * g * 2, 9);
+    expect(rows[2].Q).toBeCloseTo(n.patchQ!, 9);
+    expect(rows[2].K).toBeCloseTo(n.patchK!, 9);
+    both("conservation-ledger", "K = 14.08 J with Q = 3.92 J", "K = 14,08 J con Q = 3,92 J");
+    both("conservation-ledger", "K = 10.15 J and Q = 7.85 J", "K = 10,15 J y Q = 7,85 J");
+  });
+
+  it("conservation-stopping: K falls in a straight line, μmg per meter, to zero at v₀²/(2μg)", () => {
+    const { pts, d, perMeter } = csStopping();
+    expect(d).toBeCloseTo(n.stopD!, 12);
+    for (const [x, K] of pts) expect(K).toBeCloseTo(18 - perMeter * x, 9);
+    expect(perMeter).toBeCloseTo(n.stopF!, 12);
+    both("conservation-stopping", "down to zero at 6.12 m", "hasta cero en 6,12 m");
+    both("conservation-stopping", "falling 2.94 J in each meter", "baja 2,94 J en cada metro");
+  });
+
+  it("conservation-swings: each turn lower than the one before, until friction holds the car", () => {
+    const hs = csSwings();
+    expect(hs[0]).toBe(5);
+    expect(hs[1]).toBeCloseTo(n.valleyTurnH!, 12);
+    expect(hs[2]).toBeCloseTo(n.valleyTurnH2!, 12);
+    expect(hs[3]).toBeCloseTo(n.valleyTurnH3!, 12);
+    for (let i = 1; i < hs.length; i++) expect(hs[i]).toBeLessThan(hs[i - 1]!);
+    for (let i = 2; i < 6; i++) expect(hs[i]! / hs[i - 1]!).toBeLessThan(hs[i - 1]! / hs[i - 2]!);
+    expect(hs).toHaveLength(7);
+    expect(hs[6]).toBeCloseTo(n.valleyStopH!, 2);
+    both("conservation-swings", "2.78, 1.52, 0.80, 0.37, 0.12 m", "2,78, 1,52, 0,80, 0,37, 0,12 m");
+  });
+
+  it("conservation-power: Q rises as K falls, at μmg|v|, and K is a parabola in t", () => {
+    const d = csDissipation();
+    expect(d.stop).toBeCloseTo(n.stopTime!, 12);
+    expect(d.P0).toBeCloseTo(n.stopP0!, 12);
+    d.K.forEach(([t, K], i) => {
+      expect(K + d.Q[i]![1]).toBeCloseTo(18, 9);
+      const v = t < d.stop ? 6 - 0.3 * g * t : 0;
+      expect(K).toBeCloseTo(0.5 * v * v, 9);
+    });
+    both("conservation-power", "zero at 2.04 s", "cero en 2,04 s");
+    both("conservation-power", "has the slope 17.66 W", "tiene la pendiente 17,66 W");
   });
 });

@@ -1410,6 +1410,91 @@
         "regionValue": "{wall, select, yes {from the wall} other {from x = {left} m}} {escapes, select, yes {to the track's end} other {to x = {right} m}}",
         "regionNote": "where U(x) ≤ E"
       }
+    },
+    "friction-track": {
+      "title": "A car on a track with friction, and where its energy goes",
+      "describe": "A car of mass m = {m} kg on a track, seen from the side: {track, select, level {a level track} slide {a slide {H} m high down to a level floor} drop {a drop {H} m high, twice as steep as the slide} valley {a valley between two sides {H} m high} hill {a hill {H} m high} step {a rise from a level floor to a level {H} m higher} other {a coaster: a valley, a hill of 0.6 H, a valley of 0.2 H and a rise to H = {H} m}}{rough, select, yes {, rough from x = {xa} m to x = {xb} m with a coefficient of friction μ = {mu}} other {, without friction}}{spring, select, yes {, with a spring of k = {k} N/m at its start, its free end at x = 0} other {}}. Below are the potential energy U against the position x, with the mechanical energy E as a line and the energy at the start E₀ dashed, and the energies against time, stacked. It starts at x₀ = {x0} m, at h = {h0} m, with v₀ = {v0} m/s, and E₀ = {E0} J.{turns, select, yes { It first turns back at t = {turnTime} s, at x = {turnX} m and h = {turnH} m.} other {}}{stops, select, yes { Friction holds it at rest from t = {stopTime} s, at x = {stopX} m.} other {}}{exits, select, yes { It reaches an end of the track at t = {exitTime} s, at {exitV} m/s.} other {}} After {time} s it is at x = {x} m with v = {v} m/s: K = {K} J, U_g = {Ug} J, U_e = {Ue} J, so E = {E} J, and friction has turned Q = {Q} J into heat: E + Q is still E₀.",
+      "params": {
+        "track": "ĥ(x), the track's shape",
+        "H": "H, the track's height (m)",
+        "m": "m, the car's mass (kg)",
+        "k": "k, the spring constant (N/m), 0 for none",
+        "mu": "μ, the coefficient of friction, 0 for none",
+        "xa": "x_a, one end of the rough stretch (m)",
+        "xb": "x_b, the other end of the rough stretch (m)",
+        "x0": "x₀, where the car starts (m)",
+        "v0": "v₀, the start velocity along the track (m/s)",
+        "duration": "tₘₐₓ, the run's length (s)"
+      },
+      "options": {
+        "track": {
+          "level": "Level",
+          "slide": "A slide down to the floor",
+          "drop": "A steeper drop",
+          "valley": "A valley",
+          "hill": "A hill",
+          "step": "A rise to a higher level",
+          "coaster": "A coaster: valley, hill, valley, rise"
+        }
+      },
+      "presets": {
+        "valley": "A rough valley",
+        "smooth": "The valley without friction",
+        "patch": "Through a rough patch",
+        "stop": "Stopped by friction",
+        "slide": "Down a slide onto a rough floor",
+        "launch": "Launched onto a rough floor",
+        "rough": "Down a rough slide",
+        "stick": "Held on the slope",
+        "slip": "Slipping down the slope",
+        "hill": "Short of the hilltop",
+        "coaster": "A rough coaster"
+      },
+      "layers": {
+        "height": "The car's height above the ground",
+        "turning": "Where U = E: how far it can still go"
+      },
+      "canvas": {
+        "track": "the car on its track, heights h (m)",
+        "diagram": "energy diagram: U(x), E and E₀ (J)",
+        "energies": "energies against time (J)"
+      },
+      "readout": {
+        "title": "Results: where the energy went",
+        "time": "Time t",
+        "timeValue": "t = {t} s",
+        "timeNote": "{exits, select, yes {where the car reaches an end of the track} other {the run's length, tₘₐₓ}}",
+        "position": "Position and height",
+        "positionValue": "x = {x} m, h = {h} m",
+        "positionNote": "from x₀ = {x0} m, where h = {h0} m",
+        "kinetic": "Kinetic energy",
+        "kineticValue": "K = ½mv² = {K} J",
+        "kineticNote": "v = {v} m/s; at the start K₀ = {K0} J",
+        "gravity": "Gravitational potential energy",
+        "gravityValue": "U_g = mgh = {U} J",
+        "gravityNote": "{m} × 9.81 × {h}; at the start {U0} J",
+        "spring": "Elastic potential energy",
+        "springValue": "U_e = ½kx² = {U} J",
+        "springNote": "{pressed, select, yes {½ × {k} × {c}², the spring pressed {c} m} other {zero while the car is off the spring, x ≥ 0}}; at the start {U0} J",
+        "total": "Mechanical energy",
+        "totalValue": "E = K + U_g + U_e = {E} J",
+        "totalNote": "at the start E₀ = {E0} J",
+        "heat": "Thermal energy",
+        "heatValue": "Q = {Q} J",
+        "heatNote": "what friction has taken: E + Q = {sum} J, E₀ still",
+        "rough": "The rough stretch",
+        "roughValue": "{rough, select, yes {μ = {mu} from x = {xa} m to x = {xb} m} other {none: the track is smooth}}",
+        "roughNote": "{rough, select, yes {friction μN against the motion, N the track's push} other {with μ = 0, or x_a = x_b, E does not change}}",
+        "turn": "Where it first turns back",
+        "turnValue": "at t = {t} s, x = {x} m, h = {h} m",
+        "turnNote": "where v = 0",
+        "stop": "Where friction holds it",
+        "stopValue": "from t = {t} s, at x = {x} m",
+        "stopNote": "at rest where the slope is at most μ: tan α ≤ μ",
+        "exit": "Where it leaves the track",
+        "exitValue": "at t = {t} s, {v} m/s",
+        "exitNote": "at the wall or the track's end"
+      }
     }
   },
   "privacy": {

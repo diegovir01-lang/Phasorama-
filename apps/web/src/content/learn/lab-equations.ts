@@ -112,6 +112,22 @@ export const LAB_EQUATIONS: Record<SimId, LabEquation> = {
     },
     initial: {},
   },
+  "friction-track": {
+    tex: String.raw`\begin{gathered} \p{m}\,\dot v = -\p{m}\,g \sin\alpha - f + F_e \\ \dot x = v \cos\alpha, \quad \tan\alpha = h'(x) \\ h(x) = \p{H}\,\p{\hat h}(x), \quad g = 9.81\ \mathrm{m/s^2} \\[4pt] \p{x_a} \le x \le \p{x_b}\!: \ \ f = \p{\mu}\,|N| \operatorname{sgn} v \\ N = \p{m}\,(g \cos\alpha + \kappa\, v^2), \quad \kappa = h'' \cos^3\alpha \\ x \notin [\p{x_a}, \p{x_b}]\!: \ \ f = 0 \\[4pt] x < 0\!: \ \ F_e = -\p{k}\,x, \quad U_e = \tfrac12\,\p{k}\,x^2 \\ x \ge 0\!: \ \ F_e = 0, \quad U_e = 0 \\[4pt] E = \tfrac12\,\p{m}\,v^2 + \p{m}\,g\,h + U_e, \quad \dot Q = f\,v \\[4pt] x(0) = \p{x_0}, \quad v(0) = \p{v_0}, \quad 0 \le t \le \p{t_{\max}} \end{gathered}`,
+    params: {
+      track: String.raw`\hat h`,
+      H: "H",
+      m: "m",
+      k: "k",
+      mu: String.raw`\mu`,
+      xa: "x_a",
+      xb: "x_b",
+      x0: "x_0",
+      v0: "v_0",
+      duration: String.raw`t_{\max}`,
+    },
+    initial: {},
+  },
   "double-well": {
     tex: String.raw`\begin{gathered} \dot x = y \\ \dot y = x - x^3 - \p{\gamma}\, y + \p{F} \\ (x(0),\ y(0)) = (\p{x_0},\ \p{y_0}) \end{gathered}`,
     params: { gamma: String.raw`\gamma`, force: "F" },

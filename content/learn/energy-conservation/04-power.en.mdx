@@ -1,0 +1,54 @@
+{/* Conservation of energy, lesson 4 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Swings that climb less">
+
+<Simulation preset="valley" />
+
+In <Preset name="valley" />, a car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s in a valley $H = 10$ m deep, with friction $\mu = 0.1$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 12$ s. Watch the bottom panel: $U_g$ and $K$ trade places on every swing, while the magenta $Q$ on top only grows, and the stack's height stays $E_0 =$ <Value of="smoothE" /> J. The car turns back at <Value of="valleyTurnH" /> m, then <Value of="valleyTurnH2" /> m, then <Value of="valleyTurnH3" /> m, each swing losing a large share of what is left.
+
+In the energy diagram, the line $E$ steps down with each swing, and the stretch where $U \le E$, the only one the car can still reach, closes around the bottom. After <Value of="valleyStopTime" /> s the car comes to rest at $x =$ <Value of="valleyStopX" /> m, where the track is so nearly level that friction holds it, with $Q =$ <Value of="valleyQ" /> J: almost all of the energy it started with is heat.
+
+<Figure id="conservation-swings" caption="The heights the car turns back at in the rough valley: 5 m at the start, then 2.78 m, 1.52 m, 0.80 m, 0.37 m and 0.12 m, each a smaller share of the one before, until the car stops near the bottom." />
+
+<KnowledgeCheck id="cons-bounce-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The power of friction">
+
+How fast friction turns mechanical energy into heat is a **power**: in a short time $\Delta t$ the car moves $|v|\,\Delta t$ against the force $f$, and friction takes $f\,|v|\,\Delta t$. So
+
+$$
+P = \frac{dQ}{dt} = f\, |v| = \mu\, N\, |v|
+$$
+
+in watts, joules per second. A fast car heats its brakes much faster than a slow one with the same braking force.
+
+<Simulation preset="stop" />
+
+In <Preset name="stop" />, a car of $m = 1$ kg starts at $x_0 = 0$ m with $v_0 = 6$ m/s on a level track, with friction $\mu = 0.3$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 3$ s. At the start friction takes $P = 2.943 \times 6 =$ <Value of="stopP0" /> W. The force stays the same while the car slows, so the power falls with the speed, to zero when it stops: on average <Value of="stopPMean" /> W over the <Value of="stopTime" /> s, half the first value. In the bottom panel $Q$ rises steeply at first and levels off, while $K$, a straight line against the distance, curves against the time.
+
+<Figure id="conservation-power" caption="The stopped car's energies against time: K falls from 18 J to zero in 2.04 s along a parabola, and Q rises by the same amount, steep at first and level at the end; the slope of Q is the power, 17.66 W at the start and zero at the stop." />
+
+<KnowledgeCheck id="cons-power-check" />
+
+</ConceptSection>
+
+<ConceptSection title="A rough coaster">
+
+<Simulation preset="coaster" />
+
+In <Preset name="coaster" />, a car of $m = 1$ kg starts at $x_0 = 0.5$ m with $v_0 = 0$ m/s on a coaster $H = 10$ m high, with friction $\mu = 0.03$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 20$ s. It starts near the top with <Value of="coasterE" /> J, clears the 6 m hill at <Value of="coasterOverV" /> m/s, climbs the last rise and comes back over the hill, more slowly, at <Value of="coasterBackV" /> m/s, after <Value of="coasterBackTime" /> s. It never crosses it again: its energy, soon below the hilltop's 58.86 J, keeps it in the first valley, where each swing is lower. After 20 s friction has taken <Value of="coasterQ" /> J and <Value of="coasterEnd" /> J are left.
+
+<KnowledgeCheck id="cons-dissipation-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- With friction a car's swings climb less every time; the line $E$ in the energy diagram steps down, and the stretch the car can reach closes in until friction holds it at rest.
+- Stacked against time, $U_g + U_e + K + Q$ always adds up to $E_0$: energy moves between its forms, and $Q$ only grows.
+- Friction turns mechanical energy into heat at the rate $P = dQ/dt = \mu N |v|$, in watts: fastest when the body is fastest.
+- On level ground with steady friction, $K$ falls in a straight line against the distance but along a parabola against the time.
+
+</Summary>

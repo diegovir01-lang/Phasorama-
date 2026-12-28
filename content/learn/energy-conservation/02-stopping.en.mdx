@@ -1,0 +1,63 @@
+{/* Conservation of energy, lesson 2 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="Work–energy with friction">
+
+Split the forces on a body into the conservative ones, gravity and springs, whose work is already counted as $-\Delta U$, and the rest, the **non-conservative** forces such as friction. The work–energy theorem then reads $W_{\text{nc}} - \Delta U = \Delta K$, that is
+
+$$
+W_{\text{nc}} = \Delta E = E - E_0
+$$
+
+The work of the non-conservative forces is the change in the mechanical energy. Friction's work is negative, so $E$ falls; a push from a motor would be positive work and raise it.
+
+<Simulation preset="stop" />
+
+In <Preset name="stop" />, a car of $m = 1$ kg starts at $x_0 = 0$ m with $v_0 = 6$ m/s on a level track, with friction $\mu = 0.3$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 3$ s. Friction pushes back with $f = 0.3 \times 1 \times 9.81 =$ <Value of="stopF" /> N all the way. The car stops after <Value of="stopTime" /> s, at $x =$ <Value of="stopD" /> m, and stays there: its <Value of="stopQ" /> J of kinetic energy are all thermal energy now.
+
+<KnowledgeCheck id="cons-brake-check" />
+
+</ConceptSection>
+
+<ConceptSection title="The stopping distance">
+
+On level ground only friction does work, and the car stops when it has taken all of $K_0$: $-\mu m g\, d = 0 - \tfrac12 m v_0^2$, so
+
+$$
+d = \frac{v_0^2}{2 \mu g}
+$$
+
+For the car, $6^2 / (2 \times 0.3 \times 9.81) =$ <Value of="stopD" /> m. The mass cancels: a heavier car has more kinetic energy, but presses harder on the track and is braked harder in the same proportion. The speed is squared: twice as fast needs four times the distance. That is why a car at 100 km/h needs four times the braking distance it needs at 50 km/h.
+
+<Figure id="conservation-stopping" caption="The car's kinetic energy against the distance it has slid on the rough track: a straight line from 18 J down to zero at 6.12 m, since every meter friction takes μmg = 2.94 J." />
+
+<KnowledgeCheck id="cons-heavy-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Down a slide, and off a spring">
+
+<Simulation preset="slide" />
+
+In <Preset name="slide" />, a car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s on a slide $H = 4$ m high, with friction $\mu = 0.4$ from $x_a = 6$ m to $x_b = 12$ m, for $t_{\max} = 4$ s. The slide is smooth and the floor after it rough. The car starts <Value of="slideH" /> m up with <Value of="slideE" /> J and reaches the floor at <Value of="slideV" /> m/s, all of $m g h$ turned into kinetic energy; the floor then takes it in <Value of="slideD" /> m, and the car stops at $x =$ <Value of="slideStopX" /> m. With $m g h = \mu m g\, d$,
+
+$$
+d = \frac{h}{\mu}
+$$
+
+$2 / 0.4 = 5$ m, whatever the mass and whatever $g$.
+
+<Simulation preset="launch" />
+
+In <Preset name="launch" />, a car of $m = 1$ kg starts at $x_0 = -0.2$ m with $v_0 = 0$ m/s on a level track, with friction $\mu = 0.25$ from $x_a = 0$ m to $x_b = 12$ m, and a spring of $k = 1000$ N/m, for $t_{\max} = 4$ s. The spring, compressed 0.2 m, stores <Value of="launchU" /> J and sends the car off at <Value of="launchV" /> m/s; the rough floor takes the 20 J over $d = \tfrac12 k x^2 / (\mu m g) =$ <Value of="launchD" /> m. Half the compression would store a quarter of the energy, and the car would slide a quarter as far.
+
+<KnowledgeCheck id="cons-sled-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- The work of the non-conservative forces is the change in the mechanical energy, $W_{\text{nc}} = \Delta E$; friction's work is negative and lowers $E$.
+- On level ground a body at $v_0$ stops after $d = v_0^2/(2\mu g)$: four times as far at twice the speed, and the same distance whatever its mass.
+- After a smooth drop $h$, a rough floor stops a body in $d = h/\mu$; after a spring compressed by $x$, in $d = \tfrac12 k x^2/(\mu m g)$.
+
+</Summary>

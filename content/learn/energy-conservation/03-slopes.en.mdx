@@ -1,0 +1,70 @@
+{/* Conservation of energy, lesson 3 (English). Numbers come from <Value>, computed in apps/web/src/content/learn/values.ts. */}
+
+<ConceptSection title="The normal force on a slope">
+
+On a slope at an angle $\alpha$ the weight $m g$ splits into a part along the track, $m g \sin\alpha$, and a part across it, $m g \cos\alpha$. On a straight slope the track pushes back on that second part only, so
+
+$$
+N = m g \cos\alpha , \qquad f = \mu\, m g \cos\alpha
+$$
+
+less than on level ground. Over a length $s$ along a straight slope, friction does the work $-\mu m g \cos\alpha \, s$; and since $s \cos\alpha$ is the horizontal distance $\Delta x$ the body covers, that is $-\mu m g\, \Delta x$, as if the slope were level.
+
+<Figure id="conservation-slope" caption="A car at rest on a straight slope at angle α: its weight mg splits into mg sin α along the slope and mg cos α across it; the track pushes back with N = mg cos α, and friction can hold the car with up to μN up the slope." />
+
+<KnowledgeCheck id="cons-ramp-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Held at rest">
+
+A body at rest on a slope stays only if friction can cancel the part of the weight along the slope, $m g \sin\alpha \le \mu\, m g \cos\alpha$, that is where
+
+$$
+\tan\alpha \le \mu
+$$
+
+The slope $\tan\alpha = h'(x)$ is the track's steepness, so this asks whether the slope there is at most $\mu$. Real surfaces hold a little better at rest than they rub in motion, a static coefficient above the kinetic one; the laboratory uses one $\mu$ for both.
+
+<Simulation preset="stick" />
+
+In <Preset name="stick" />, a car of $m = 1$ kg starts at $x_0 = 0.6$ m with $v_0 = 0$ m/s on a slide $H = 10$ m high, with friction $\mu = 0.3$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 3$ s. Near the top of the slide the slope is only 0.17, less than 0.3: friction holds the car, and it never moves.
+
+<Simulation preset="slip" />
+
+In <Preset name="slip" />, a car of $m = 1$ kg starts at $x_0 = 0.6$ m with $v_0 = 0$ m/s on a slide $H = 10$ m high, with friction $\mu = 0.1$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 3$ s. Now 0.17 is more than 0.1: friction cannot hold the car, which slides down and reaches the track's end after <Value of="slipExitTime" /> s, at <Value of="slipExitV" /> m/s.
+
+<KnowledgeCheck id="cons-hold-check" />
+
+</ConceptSection>
+
+<ConceptSection title="Pressed harder in a valley">
+
+On a curved track the normal force does one more job: it bends the car's path. Where the track curves up, as at the bottom of a valley, it must push harder than the weight; where it curves down, over a hilltop, less. With the track's curvature $\kappa = h''\cos^3\alpha$,
+
+$$
+N = m\,(g \cos\alpha + \kappa\, v^2)
+$$
+
+so a fast car in a valley's bottom is pressed hard into the track, and friction there takes much more.
+
+<Simulation preset="rough" />
+
+In <Preset name="rough" />, a car of $m = 1$ kg starts at $x_0 = 3$ m with $v_0 = 0$ m/s on a slide $H = 10$ m high, with friction $\mu = 0.1$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 4$ s. It starts 5 m up and reaches the bottom at <Value of="roughV" /> m/s, not the <Value of="roughFree" /> m/s it would without friction: friction took <Value of="roughQ" /> J. Down a straight slope, or on level ground, the same 3 m across would cost only $\mu m g \, \Delta x =$ <Value of="roughFlat" /> J; the rest goes where the slide curves into the floor and the car is fastest.
+
+<Simulation preset="hill" />
+
+In <Preset name="hill" />, a car of $m = 1$ kg starts at $x_0 = 0$ m with $v_0 = 9$ m/s on a hill $H = 4$ m high, with friction $\mu = 0.1$ from $x_a = 0$ m to $x_b = 12$ m, for $t_{\max} = 5$ s. Without friction <Value of="hillFree" /> m/s would be enough to reach the top. With friction the car turns back at a height of <Value of="hillTurnH" /> m, having lost <Value of="hillTurnQ" /> J, and rolls back to the wall at <Value of="hillExitV" /> m/s.
+
+<KnowledgeCheck id="cons-curve-check" />
+
+</ConceptSection>
+
+<Summary>
+
+- On a straight slope at angle $\alpha$, $N = m g \cos\alpha$ and friction's work over the slope is $-\mu m g\, \Delta x$, with $\Delta x$ the horizontal distance.
+- A body at rest on a slope stays where $\tan\alpha \le \mu$: friction can then cancel the part of the weight along the slope.
+- On a curve the normal force also bends the path, $N = m (g\cos\alpha + \kappa v^2)$: larger in a valley's bottom, smaller over a hilltop, and friction grows with it.
+- Friction can make a hill too high: a speed that would clear it without friction falls short with it.
+
+</Summary>
